@@ -15,6 +15,7 @@ from agents.report import DailyReportAgent
 from agents.social import SocialPostAgent
 from approvals import ApprovalQueue
 from jobs import load_jobs
+from settings import Settings
 
 logging.basicConfig(
     level=logging.INFO,
@@ -22,6 +23,8 @@ logging.basicConfig(
 )
 
 approval_queue = ApprovalQueue()
+settings = Settings()
+agents_by_name: dict = {}
 application: Application | None = None
 
 
@@ -30,6 +33,11 @@ def chat_id_path() -> str:
 
 
 def load_chat_id():
+    if config.CHAT_ID:
+        try:
+            return int(config.CHAT_ID)
+        except ValueError:
+            pass
     path = chat_id_path()
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as handle:
@@ -98,6 +106,46 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     )
 
 
+async def jobs_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    lines = [f"{name}: every {agent.interval_seconds}s" for name, agent in agents_by_name.items()]
+    await update.message.reply_text(
+        "Active jobs:\n"
+        + ("\n".join(lines) if lines else "none")
+        + "\n\n/addtopic <text> - article topic add karo\n"
+        "/setinterval <job> <seconds> - job ka schedule badlo"
+    )
+
+
+async def addtopic(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    text = " ".join(context.args).strip()
+    agent = agents_by_name.get("article")
+    if not text or agent is None:
+        await update.message.reply_text("Usage: /addtopic <article topic>")
+        return
+    agent.topics.append(text)
+    settings.set("article", "topics", agent.topics)
+    await update.message.reply_text(f"Topic added: {text}")
+
+
+async def setinterval(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if len(context.args) != 2:
+        await update.message.reply_text("Usage: /setinterval <job> <seconds>")
+        return
+    name = context.args[0]
+    try:
+        seconds = int(context.args[1])
+    except ValueError:
+        await update.message.reply_text("Seconds must be a number.")
+        return
+    agent = agents_by_name.get(name)
+    if agent is None or seconds < 60:
+        await update.message.reply_text("Unknown job ya interval 60s se kam nahi ho sakta.")
+        return
+    agent.interval_seconds = seconds
+    settings.set(name, "interval_seconds", seconds)
+    await update.message.reply_text(f"{name} interval set to {seconds}s")
+
+
 async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     query = update.callback_query
     action, proposal_id = query.data.split(":", 1)
@@ -151,6 +199,7 @@ def build_agents(jobs: dict) -> list:
 async def post_init(application: Application) -> None:
     jobs = load_jobs(config.JOBS_FILE)
     for agent in build_agents(jobs):
+        agents_by_name[agent.name] = agent
         approval_queue.register_executor(agent.name, agent.execute)
         application.create_task(agent.start())
 
@@ -168,6 +217,9 @@ def main() -> None:
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("pending", pending))
     application.add_handler(CommandHandler("status", status))
+    application.add_handler(CommandHandler("jobs", jobs_cmd))
+    application.add_handler(CommandHandler("addtopic", addtopic))
+    application.add_handler(CommandHandler("setinterval", setinterval))
     application.add_handler(CallbackQueryHandler(on_button))
     application.run_polling(allowed_updates=Update.ALL_TYPES)
 

@@ -55,21 +55,34 @@ article:
 - `interval_seconds` kam karo = zyada proposals
 - Topics apne hisaab se badlo = wahi earning content
 
-## 24/7 chalana
+## 24/7 chalana - ZERO manual work
 
-Bot ko kahin bhi host kar sakte ho jahan Python chale:
+### Option A: GitHub Actions pe (recommended, free)
+1. Is repo me ye secrets add karo (Settings -> Secrets and variables -> Actions -> New repository secret):
+   - `TELEGRAM_BOT_TOKEN` - BotFather wala token
+   - `GITHUB_TOKEN` - contents write permission wala token (note: Actions ka built-in GITHUB_TOKEN bhi kaam kar sakta hai agar workflow permissions me write:contents on ho)
+   - `MISTRAL_API_KEY` (optional) - AI articles ke liye
+   - `POSTING_WEBHOOK_URL` (optional) - social posts ke liye
+   - `CHAT_ID` (optional) - apna Telegram chat id, to /start bhi na karna pade
+2. Bas. Workflow har 30 min me khud restart hota hai aur bot 24/7 GitHub ke server pe chalta hai.
+3. Aapka PC band bhi ho to koi fark nahi padta.
 
-- **VPS** (Hetzner/DigitalOcean ~$4-5/mo): `python main.py` under `systemd` ya `screen`
-- **Railway / Render / fly.io**: repo connect karo, start command `python main.py`
-- **Apne PC/laptop pe**: jab tak on rahega, bot chalega
+### Option B: VPS pe
+- Railway / Render / Hetzner VPS: start command `python main.py`
 
-## Commands
+## Sab kuch Telegram se control karo
 
 | Command | Kaam |
 |---|---|
-| `/start` | Chat register karna (pehli baar zaroori) |
-| `/pending` | Queue me pade saare proposals dekho |
+| `/start` | Chat register karna |
+| `/jobs` | Active jobs + schedule dekho |
+| `/addtopic <text>` | Naya article topic add karo |
+| `/setinterval <job> <seconds>` | Job ka schedule badlo |
+| `/pending` | Queue me pade proposals |
 | `/status` | Bot/repo status |
+
+Files edit karne ki koi zaroorat nahi - sab bot ke andar se hota hai.
+
 
 ## Security
 

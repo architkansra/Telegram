@@ -1,0 +1,38 @@
+name: bot
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: telegram-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Keep bot alive
+        run: |
+          python - <<'PYEOF'
+          import subprocess, sys, time
+          while True:
+              proc = subprocess.Popen([sys.executable, "main.py"])
+              proc.wait()
+              time.sleep(5)
+          PYEOF
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+          GITHUB_BRANCH: ${{ github.ref_name }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          POSTING_WEBHOOK_URL: ${{ secrets.POSTING_WEBHOOK_URL }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
