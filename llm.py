@@ -12,6 +12,8 @@ BRAIN_BIG = "openai/gpt-oss-120b"
 BRAIN_FAST = "openai/gpt-oss-20b"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GEMINI_BIG = "gemini-3.8-flash"
+NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
+NIM_MODEL = "deepseek-ai/deepseek-v4.1-flash"
 MAX_REVIEW_ROUNDS = 3
 _gemini_dead: dict = {"date": "", "keys": set()}
 
@@ -85,6 +87,29 @@ async def _groq(model: str, messages: list, temperature: float, max_tokens: int)
     return ""
 
 
+async def _nim(model: str, messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.NVIDIA_API_KEY:
+        return ""
+    try:
+        async with httpx.AsyncClient(timeout=90) as client:
+            response = await client.post(
+                NVIDIA_URL,
+                headers={"Authorization": f"Bearer {config.NVIDIA_API_KEY}"},
+                json={
+                    "model": model,
+                    "messages": messages,
+                    "temperature": temperature,
+                    "max_tokens": max_tokens,
+                },
+            )
+        if response.status_code == 200:
+            return _content(response.json())
+        logging.warning("nim brain fail (%s): %s", response.status_code, response.text[:120])
+    except Exception as exc:
+        logging.warning("nim brain error: %s", exc)
+    return ""
+
+
 async def brain(prompt: str, system: str = "", big: bool = False) -> str:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system_line = system or (
@@ -99,12 +124,14 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
     if text:
         return text
     if config.GROQ_API_KEY:
-        return await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600)
-    return ""
+        text = await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600)
+        if text:
+            return text
+    return await _nim(NIM_MODEL, messages, 0.8, 1600)
 
 
 async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY:
         return True, "", False
     if not draft:
         return True, "", False
@@ -132,6 +159,16 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
             1200,
         )
     if not text:
+        text = await _nim(
+            NIM_MODEL,
+            [
+                {"role": "system", "content": system},
+                {"role": "user", "content": prompt},
+            ],
+            0.3,
+            1200,
+        )
+    if not text:
         return True, "", False
     text = re.sub(r"```(?:json)?", "", text)
     match = re.search(r"\{.*\}", text, re.S)
@@ -151,7 +188,7 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
 async def polish_until_approved(content: str, work_label: str, topic: str, big: bool) -> tuple[str, bool]:
     from radar import research_brief
 
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY:
         return content, False
     if not content:
         return content, False

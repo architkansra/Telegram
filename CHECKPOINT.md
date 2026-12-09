@@ -261,3 +261,17 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 5. Smoke9 5/5 (main-brain, rotation, groq-takeover, manager-fallback, no-key)
    + smoke7 8/8 regression. User ko 6 keys comma-separated GEMINI_API_KEY
    secret me daalne hain.
+
+## Round: Third brain — NVIDIA NIM last resort (user: "tisra backup last option")
+1. Research (Nov-Dec 2026 verified): NVIDIA NIM free tier — no card, free
+   Developer Program key, ~40 RPM, OpenAI-compatible at
+   integrate.api.nvidia.com/v1. Free smart models: deepseek-v4.1-flash
+   (added Oct 2026), glm-5.3-flash, kimi-k3, nemotron-3-ultra.
+2. llm.py _nim() third layer: brain() Gemini->Groq->NIM(deepseek-v4.1-flash);
+   manager_review() bhi Gemini->Groq->NIM. Guard functions ab NVIDIA key bhi
+   dekhte hain (bug fix: NIM-only setup me manager unhealthy return kar raha tha).
+3. config.NVIDIA_API_KEY + .env.example + bot.yml wired.
+4. Full chain: 6 Gemini keys rotate -> Groq -> NVIDIA DeepSeek -> human card
+   (fail-closed). Capacity ab ~1000+ calls/day vs need ~100/day.
+5. Smoke10 3/3 (NIM-only, full-chain failover, all-down fail-safe) + smoke9 5/5
+   + smoke7 8/8 regression pass.
