@@ -497,3 +497,8 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 5. 1/day works already at 3/day (28800): telegraph, printify,
    stars_paid_media. 30d trackers unchanged.
 6. Smoke7 9/9 + interval assert ok.
+
+## Round: Interval boost 4 (user request)
+1. User: 30 din wale trackers har 7 din kar do.
+2. 604800: ads_revenue, apify, rapidapi, github_sponsors, mini_app.
+3. Smoke7 9/9 + interval verify ok.
