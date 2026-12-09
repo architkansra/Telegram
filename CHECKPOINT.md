@@ -77,7 +77,12 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    Telegram channel monetization toggles (subscribers pe auto-unlock),
    PayPal/gateway account (OTP error tha, browser se retry karna hai).
    Tumblr OAuth token DONE — secrets added, executor live.
-7. Ab: channel DP set, pehla Yes-approval smoke test (channel post + devto/bluesky live), fir PR #1 merge
+7. RECHECK bonus: Gumroad API ne Sep 2026 me POST /v2/products add kiya —
+   exec_gumroad ab ZERO-CLICK (create + auto-publish, warning handling ke saath).
+   RapidAPI Provisioning API mila (listing automatable — par live origin API chahiye pehle).
+   itch.io project-create ab bhi dashboard-only (official issue #60 open hai).
+   Naya status: 14 zero-click, 2 one-click (itchio, rapidapi), 3 growth-gated.
+8. Ab: pehla Yes-approval smoke test (channel post + devto/bluesky live), fir PR #1 merge
 4. B7 parallel: GitHub Sponsors (Stripe bank link)
 5. Category C automation: RapidAPI listing, Mini App attach (abhi checklist mode)
 
