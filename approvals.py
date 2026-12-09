@@ -61,6 +61,15 @@ class ApprovalQueue:
     def get(self, proposal_id: str) -> Proposal | None:
         return self._pending.get(proposal_id)
 
+    async def auto_execute(self, proposal: Proposal) -> str:
+        executor = self._executors.get(proposal.job)
+        if executor is None:
+            return f"(no executor registered for job '{proposal.job}')"
+        try:
+            return await executor(proposal)
+        except Exception as exc:
+            return f"execution failed: {exc}"
+
     async def resolve(self, proposal_id: str, approved: bool) -> tuple[bool, str]:
         async with self._lock:
             proposal = self._pending.pop(proposal_id, None)

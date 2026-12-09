@@ -197,6 +197,13 @@ class GenericWorkAgent(BaseAgent):
             topic = self.work.label
         self._index += 1
         content = await make_ai_draft(self.work, topic)
+        approved = False
+        if content:
+            from llm import polish_until_approved
+
+            content, approved = await polish_until_approved(
+                content, self.work.label, topic, big=self.work.name in BIG_BRAIN_JOBS
+            )
         if not content:
             slug, content = make_draft(self.work, topic)
         else:
@@ -208,6 +215,7 @@ class GenericWorkAgent(BaseAgent):
                 title=f"{self.work.label}: {topic}",
                 body=content,
                 payload={"slug": slug, "content": content, "topic": topic},
+                requires_approval=not approved,
             )
         ]
 

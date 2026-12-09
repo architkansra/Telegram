@@ -169,3 +169,27 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 4. LIVE TEST pass: radar ne real internet se 15 current topics kheenche
    (Microsoft AI news, EY Techathon, neuralese...). Prompt-injection tests 5/5.
 5. Flow ab: RADAR (6 sources) -> BRIEF -> BRAIN (Groq) -> draft -> Yes/No card.
+
+## Round: AI Manager — auto-Yes + auto-post (user: "yes karke hi uthe, bas humko dikha de kya post kiya")
+1. llm.manager_review() ab (ok, issues, healthy) triple return karta hai —
+   healthy=False jab Groq down/no-key/HTTP fail. Fail-safe design: manager
+   available na ho to draft HUMAN card pe jata hai, kabhi blind auto-post nahi.
+2. llm.polish_until_approved(): 3-round reject-remake loop (MAX_REVIEW_ROUNDS=3).
+   Manager reject kare to issues feedback ke sath brain se remake on-the-spot,
+   jab tak approve na ho. Cap pe (content, False) -> human card.
+3. approvals.auto_execute(proposal) added: executor lookup by job, exception-safe,
+   missing executor pe informative string.
+4. BaseAgent.tick() split: requires_approval=True -> queue + card (unchanged);
+   False -> auto_execute + "✅ Manager approved + auto-posted" notification
+   (NOT queued). User ko sirf result dikhta hai.
+5. GenericWorkAgent + ArticleAgent: requires_approval = not approved — sirf
+   manager-approved content auto-post hota hai. Template fallback (unreviewed)
+   hamesha human card pe.
+6. Safety matrix: approve-first-pass -> auto-post | reject->remake->approve ->
+   auto-post | 3-round cap -> human card | manager down/no-key -> human card.
+   Fail-closed, kabhi fail-open nahi.
+7. Smoke 8/8 (fake Groq clients): APPROVE_FIRST_PASS, REJECT_REMAKE_APPROVE,
+   CAP_3_HUMAN_CARD, MANAGER_DOWN_HUMAN_CARD, NO_KEY_HUMAN_CARD, AUTO_POST_FLOW
+   (no queue), HUMAN_CARD_PATH, ARTICLE_AUTO_APPROVED — ALL PASS.
+8. Quota note: manager ~1-3 extra 70B calls per big draft — projected ~480/day
+   vs 1000 quota. Logs me 429 watch karna; zaroorat pade to batching.

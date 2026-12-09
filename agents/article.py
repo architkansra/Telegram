@@ -28,7 +28,7 @@ class ArticleAgent(BaseAgent):
         else:
             topic = self.topics[self._index % len(self.topics)]
         self._index += 1
-        content = await self._write(topic)
+        content, approved = await self._write(topic)
         slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
         return [
             Proposal(
@@ -37,6 +37,7 @@ class ArticleAgent(BaseAgent):
                 title=f"Publish article: {topic}",
                 body=content,
                 payload={"slug": slug, "content": content},
+                requires_approval=not approved,
             )
         ]
 
@@ -83,7 +84,14 @@ class ArticleAgent(BaseAgent):
             ),
             big=True,
         )
-        return ai_article or self._template_article(topic)
+        if ai_article:
+            from llm import polish_until_approved
+
+            ai_article, approved = await polish_until_approved(
+                ai_article, "Blog Article", topic, big=True
+            )
+            return ai_article, approved
+        return self._template_article(topic), False
 
     def _template_article(self, topic: str) -> str:
         return (
