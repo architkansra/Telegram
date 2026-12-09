@@ -158,6 +158,51 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
     return True, "", False
 
 
+async def post_manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, bool]:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY:
+        return False, False
+    if not draft:
+        return False, False
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    system = (
+        "You are the final post-manager giving a second confirmation before "
+        "publishing. A first QA manager already rejected this draft once, and "
+        f"it was remade. Today is {today}. Approve only if the draft is genuinely "
+        "publishable for the public: readable, complete, no false claims. "
+        "Perfection is not required; normal quality is. "
+        'Respond with ONLY a JSON object: {"verdict": "approve" or "reject", '
+        '"issues": ["specific issue", "..."]}'
+    )
+    prompt = f"Work: {work_label}\n"
+    if brief:
+        prompt += f"Latest research from our trend radar:\n{brief}\n"
+    prompt += f"\nFinal draft for second confirmation:\n{draft[:3000]}"
+    nim_messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt},
+    ]
+    text = await _gemini(prompt, system, 0.3, 1200)
+    if not text:
+        text = await _nim(NIM_MODEL, nim_messages, 0.3, 1200)
+    if not text and config.GROQ_API_KEY:
+        text = await _groq(BRAIN_FAST, nim_messages, 0.3, 1200)
+    if not text:
+        return False, False
+    text = re.sub(r"```(?:json)?", "", text)
+    match = re.search(r"\{.*\}", text, re.S)
+    if match:
+        try:
+            data = json.loads(match.group(0))
+        except ValueError:
+            logging.warning("post-manager bad-json: %s", text[:200])
+            return False, False
+        verdict = str(data.get("verdict", "approve")).lower()
+        issues = data.get("issues", [])
+        return verdict != "reject", "; ".join(str(i) for i in issues)[:500]
+    logging.warning("post-manager no-json: %s", text[:200])
+    return False, False
+
+
 async def polish_until_approved(content: str, work_label: str, topic: str, big: bool) -> tuple[str, bool]:
     from radar import research_brief
 
@@ -185,4 +230,8 @@ async def polish_until_approved(content: str, work_label: str, topic: str, big: 
         if not remake:
             return content, False
         content = remake
+    ok2, _ = await post_manager_review(content, work_label, brief)
+    if ok2:
+        logging.info("post-manager approved after %d rounds", MAX_REVIEW_ROUNDS)
+        return content, True
     return content, False

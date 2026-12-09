@@ -401,3 +401,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    zero-cost rule pe FAIL. Drop. Marketing ab 7 live channels pe focus.
 3. AMAZON_PARTNER_TAG secret added (saanchitagent-21). FORCE RUN for
    verification: NVIDIA new key + Amazon + Pinterest pin.
+
+## Round: Post Manager (second confirmation) — user request
+1. User: jab manager unsure ho to human card ki jagah dusra manager final
+   confirm kare. Yes => auto-post, No => human card.
+2. llm.post_manager_review(): final QA layer — 3 rounds reject hone ke BAAD
+   chalta hai. Order Gemini -> NVIDIA -> Groq (first manager se alag order,
+   fresh framing: "normal quality sufficient, perfection not required").
+   Post-manager approve => approved=True (auto-post), reject => human card.
+3. First-pass approve pe post-manager SKIP hota hai (ek hi extra call jab
+   zaroori ho — quota safe).
+4. Smoke: 3/3 (post-approve => auto, post-reject => card, first-pass skip) +
+   smoke7 8/8 regression.
