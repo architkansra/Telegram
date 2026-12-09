@@ -144,6 +144,9 @@ async def trending_topics(limit: int = 15) -> list[str]:
                     return name, await fn(client)
                 except Exception as exc:
                     logging.warning("radar source %s fail: %s", name, exc)
+                    import errorbox
+
+                    errorbox.record_error("radar", f"source {name} fail: {exc}")
                     return name, []
 
             results = await asyncio.gather(*(run(name, fn) for name, fn in SOURCES))
@@ -153,6 +156,9 @@ async def trending_topics(limit: int = 15) -> list[str]:
         logging.info("radar sources: %s", {k: len(v) for k, v in buckets.items()})
     except Exception as exc:
         logging.warning("radar fetch fail: %s", exc)
+        import errorbox
+
+        errorbox.record_error("radar", f"fetch fail: {exc}")
     topics = _score_topics(buckets) or FALLBACK_TOPICS
     _RADAR_CACHE["at"] = now
     _RADAR_CACHE["topics"] = topics

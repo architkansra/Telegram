@@ -129,15 +129,23 @@ class GenericWorkAgent(BaseAgent):
         self._index = 0
 
     async def propose(self) -> list[Proposal]:
+        import state_store
+
         from radar import trending_topics
 
         fresh = await trending_topics()
-        if fresh:
-            topic = fresh[self._index % len(fresh)]
-        elif self.work.topics:
-            topic = self.work.topics[self._index % len(self.work.topics)]
-        else:
-            topic = self.work.label
+        seen = state_store.load().get("posted_slugs", {}).get(self.work.name, [])
+        candidates = fresh or self.work.topics or [self.work.label]
+        topic = candidates[self._index % len(candidates)]
+        for offset in range(len(candidates)):
+            candidate = candidates[(self._index + offset) % len(candidates)]
+            slug = re.sub(r"[^a-z0-9]+", "-", candidate.lower()).strip("-")[:60]
+            if slug not in seen:
+                topic = candidate
+                break
+            import errorbox
+
+            errorbox.record_event("dupe_skip", self.work.name, f"repeat topic skip: {candidate[:50]}")
         self._index += 1
         content = await make_ai_draft(self.work, topic)
         approved = False
@@ -154,6 +162,13 @@ class GenericWorkAgent(BaseAgent):
         if not content:
             return []
         slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
+        if content:
+            state = state_store.load()
+            history = state.setdefault("posted_slugs", {}).setdefault(self.work.name, [])
+            if slug not in history:
+                history.append(slug)
+                del history[:-50]
+            state_store.save(state)
         content = with_promo(self.work.kind, content)
         return [
             Proposal(

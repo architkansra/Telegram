@@ -413,6 +413,34 @@ async def run_once() -> None:
             logging.exception("failed to process update %s", update.update_id)
         offset = max(offset or 0, update.update_id + 1)
 
+    reminders = state.setdefault("pending_reminders", {})
+    now_ts = time.time()
+    active_ids = set(approval_queue.pending_ids())
+    for pid in approval_queue.pending_ids():
+        prop = approval_queue.get(pid)
+        if prop is None:
+            continue
+        info = reminders.get(pid)
+        if not info:
+            reminders[pid] = {"first_seen": now_ts, "reminded": False}
+            continue
+        if not info.get("reminded") and now_ts - info.get("first_seen", now_ts) > 6 * 3600:
+            info["reminded"] = True
+            errorbox.record_event("reminder", prop.job, f"{prop.title[:80]} - 6h+ se Yes/No ka intezaar")
+            target = load_chat_id()
+            if target is not None:
+                try:
+                    await bot.send_message(
+                        chat_id=target,
+                        text=("\u23f3 Yaad dilao: \"" + prop.title[:100] + "\" 6 ghante se "
+                              "tumhare Yes/No ka intezaar kar raha hai. /pending se dekho."),
+                    )
+                except Exception:
+                    pass
+    for pid in list(reminders):
+        if pid not in active_ids:
+            del reminders[pid]
+
     last_run = state.get("last_run", {})
     today = time.strftime("%Y-%m-%d", time.gmtime())
     today_state = state.get("today", {})
@@ -448,6 +476,17 @@ async def run_once() -> None:
         if proposal is not None
     ]
     state_store.save(state)
+    try:
+        sale_events = await errorbox.check_earnings(state)
+        target = load_chat_id()
+        if sale_events and target is not None:
+            await application.bot.send_message(
+                chat_id=target,
+                text=("\U0001f389 SALE ALERT\n"
+                      + "\n".join(f"- {w}: {d}" for w, d in sale_events)),
+            )
+    except Exception:
+        logging.exception("earnings check fail")
     for ledger_path in (errorbox.ERRORS_PATH, errorbox.MESSAGES_PATH):
         if os.path.exists(ledger_path):
             try:

@@ -787,6 +787,10 @@ async def commit_site_file(path: str, content: str) -> bool:
             if sha.status_code == 200:
                 body["sha"] = sha.json()["sha"]
                 response = await client.put(url, headers=headers, json=body)
+        if response.status_code >= 300:
+            import errorbox
+
+            errorbox.record_error("pages", f"commit fail {path}: HTTP {response.status_code}")
         return response.status_code < 300
     return False
 

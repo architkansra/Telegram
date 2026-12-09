@@ -761,3 +761,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 5. Run heartbeat: state["heartbeat"] har run start pe; 1.5h+ gap = "runs miss hue"
    error - cron/queue fail pakda jayega.
 6. Tests: brain throttle, expiry past/near/far, dead-link 404, sab purane suites pass.
+
+## Round: Last 6 bombs (user: "or kahi bomb reh gaya?" -> "lagao")
+1. Radar source health: har source (news/hn/trends/devto/github) fail = "radar" error record.
+2. Duplicate content: posted_slugs history per work (50 tak) - repeat topic skip +
+   "dupe_skip" event; same post dobara publish nahi hoga.
+3. Stuck approval reminder: 6h+ pending Yes/No pe reminder message + "reminder" event.
+4. State corruption guard: state.json parse fail = backup (.corrupt-TS) + "state" error
+   record + fresh start (silent reset pakda gaya).
+5. Earnings tracker: Gumroad sales + Printify orders poll har run pe - badhe to
+   "sale" event + "SALE ALERT" message. Pehli earning ab bot khud bolega.
+6. Pages commit fail: site/state.json commit non-2xx = "pages" error record.
+7. Tests: corruption backup+record, earnings no-keys no-crash, sab purane suites pass.

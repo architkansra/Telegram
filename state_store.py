@@ -15,8 +15,20 @@ def load() -> dict:
                 data = json.load(handle)
             if isinstance(data, dict):
                 return data
-        except (json.JSONDecodeError, OSError):
-            pass
+        except (json.JSONDecodeError, OSError) as exc:
+            import time as time_mod
+
+            import errorbox
+
+            try:
+                os.replace(path(), path() + f".corrupt-{int(time_mod.time())}")
+            except OSError:
+                pass
+            errorbox.record_error(
+                "state",
+                f"state.json corrupt ({type(exc).__name__}) - backup + fresh start, timers reset",
+                heal="backup state/*.corrupt me saved hai",
+            )
     return {
         "update_offset": None,
         "chat_id": None,

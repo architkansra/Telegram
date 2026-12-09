@@ -208,6 +208,60 @@ def proactive_scan(state: dict, agents: list) -> None:
                 record_error("setup", f"missing key {key} for work {work.name}", heal="GitHub secrets me add karo")
 
 
+async def check_earnings(state: dict) -> list:
+    import httpx
+
+    import config
+
+    earnings = state.setdefault("earnings", {})
+    events = []
+
+    if config.GUMROAD_ACCESS_TOKEN:
+        try:
+            async with httpx.AsyncClient(timeout=20) as client:
+                res = await client.get(
+                    "https://api.gumroad.com/v2/sales",
+                    params={"access_token": config.GUMROAD_ACCESS_TOKEN},
+                )
+            if res.status_code == 200:
+                count = len(res.json().get("sales", []))
+                prev = earnings.get("gumroad", 0)
+                if count > prev:
+                    events.append(("gumroad", f"{count - prev} nayi sale! total {count}"))
+                earnings["gumroad"] = count
+            else:
+                record_error("earnings", f"gumroad poll fail HTTP {res.status_code}")
+        except Exception as exc:
+            record_error("earnings", f"gumroad poll error {type(exc).__name__}")
+
+    if config.PRINTIFY_TOKEN:
+        try:
+            async with httpx.AsyncClient(timeout=20) as client:
+                headers = {"Authorization": f"Bearer {config.PRINTIFY_TOKEN}"}
+                shops_res = await client.get("https://api.printify.com/v1/shops.json", headers=headers)
+                shops = shops_res.json() if shops_res.status_code == 200 else []
+                if isinstance(shops, list) and shops:
+                    orders_res = await client.get(
+                        f"https://api.printify.com/v1/shops/{shops[0]['id']}/orders.json?limit=50",
+                        headers=headers,
+                    )
+                    if orders_res.status_code == 200:
+                        data = orders_res.json()
+                        count = len(data.get("data", data)) if isinstance(data, dict) else len(data)
+                        prev = earnings.get("printify", 0)
+                        if count > prev:
+                            events.append(("printify", f"{count - prev} naya order! total {count}"))
+                        earnings["printify"] = count
+                    else:
+                        record_error("earnings", f"printify orders fail HTTP {orders_res.status_code}")
+        except Exception as exc:
+            record_error("earnings", f"printify poll error {type(exc).__name__}")
+
+    for work, detail in events:
+        record_event("sale", work, f"\U0001f389 {detail}")
+    return events
+
+
 def load_errors(limit: int = 30) -> list:
     try:
         with open(ERRORS_PATH, encoding="utf-8") as handle:
