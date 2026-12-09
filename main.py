@@ -2,6 +2,7 @@ import asyncio
 import logging
 import os
 import sys
+import time
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import (
@@ -19,6 +20,8 @@ from agents.social import SocialPostAgent
 from approvals import ApprovalQueue, Proposal
 from jobs import load_jobs
 from settings import Settings
+import executors
+import works
 
 logging.basicConfig(
     level=logging.INFO,
@@ -222,16 +225,26 @@ def build_agents(jobs: dict) -> list:
     return agents
 
 
+def register_agents(agents: list) -> None:
+    for agent in agents:
+        agents_by_name[agent.name] = agent
+        if hasattr(agent, "work_executor"):
+            approval_queue.register_executor(agent.work.name, agent.work_executor)
+        else:
+            approval_queue.register_executor(agent.name, agent.execute)
+
+
 async def run_once() -> None:
     global application
     application = Application.builder().token(config.TELEGRAM_BOT_TOKEN).build()
     await application.initialize()
+    executors.set_bot(lambda: application.bot)
 
     state = state_store.load()
-    agents = build_agents(load_jobs(config.JOBS_FILE))
-    for agent in agents:
-        agents_by_name[agent.name] = agent
-        approval_queue.register_executor(agent.name, agent.execute)
+    agents = build_agents(load_jobs(config.JOBS_FILE)) + works.build_work_agents(
+        approval_queue, notify
+    )
+    register_agents(agents)
     for data in state.get("pending", []):
         try:
             proposal = Proposal.from_dict(data)
@@ -250,11 +263,17 @@ async def run_once() -> None:
             logging.exception("failed to process update %s", update.update_id)
         offset = max(offset or 0, update.update_id + 1)
 
+    last_run = state.get("last_run", {})
+    now = time.time()
     for agent in agents:
+        if now - last_run.get(agent.name, 0) < agent.interval_seconds:
+            continue
         try:
             await agent.tick()
+            last_run[agent.name] = now
         except Exception:
             logging.exception("agent %s tick failed", agent.name)
+    state["last_run"] = last_run
 
     state["update_offset"] = offset
     state["pending"] = [
@@ -267,10 +286,11 @@ async def run_once() -> None:
 
 
 async def post_init(application: Application) -> None:
+    executors.set_bot(lambda: application.bot)
     jobs = load_jobs(config.JOBS_FILE)
-    for agent in build_agents(jobs):
-        agents_by_name[agent.name] = agent
-        approval_queue.register_executor(agent.name, agent.execute)
+    agents = build_agents(jobs) + works.build_work_agents(approval_queue, notify)
+    register_agents(agents)
+    for agent in agents:
         application.create_task(agent.start())
 
 

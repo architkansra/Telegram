@@ -1,0 +1,256 @@
+import base64
+import logging
+from datetime import datetime, timezone
+
+import httpx
+
+import config
+from approvals import Proposal
+
+_bot_getter = None
+
+
+def set_bot(getter) -> None:
+    global _bot_getter
+    _bot_getter = getter
+
+
+def _bot():
+    return _bot_getter() if _bot_getter else None
+
+
+def _title(proposal: Proposal) -> str:
+    topic = proposal.payload.get("topic", "")
+    if topic:
+        return topic
+    body = proposal.body.lstrip("# ").splitlines()
+    return body[0][:80] if body else proposal.title
+
+
+def _missing(keys: list[str]) -> list[str]:
+    values = {
+        "TELEGRAM_BOT_TOKEN": config.TELEGRAM_BOT_TOKEN,
+        "TELEGRAM_CHANNEL_ID": config.TELEGRAM_CHANNEL_ID,
+        "DEVTO_API_KEY": config.DEVTO_API_KEY,
+        "BLUESKY_HANDLE": config.BLUESKY_HANDLE,
+        "BLUESKY_APP_PASSWORD": config.BLUESKY_APP_PASSWORD,
+        "WORDPRESS_SITE_URL": config.WORDPRESS_SITE_URL,
+        "WORDPRESS_USER": config.WORDPRESS_USER,
+        "WORDPRESS_APP_PASSWORD": config.WORDPRESS_APP_PASSWORD,
+        "BUTTONDOWN_API_KEY": config.BUTTONDOWN_API_KEY,
+        "AMAZON_PARTNER_TAG": config.AMAZON_PARTNER_TAG,
+    }
+    return [key for key in keys if not values.get(key)]
+
+
+async def commit_draft(job: str, slug: str, content: str) -> str:
+    token = config.GITHUB_TOKEN
+    if not token:
+        return ""
+    date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    stamp = datetime.now(timezone.utc).strftime("%H%M%S")
+    path = f"drafts/{job}/{date}-{stamp}-{slug}.md"
+    encoded = base64.b64encode(content.encode()).decode()
+    url = f"https://api.github.com/repos/{config.GITHUB_REPO}/contents/{path}"
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    body = {
+        "message": f"draft archive: {job}",
+        "content": encoded,
+        "branch": config.GITHUB_BRANCH,
+    }
+    async with httpx.AsyncClient(timeout=60) as client:
+        response = await client.put(url, headers=headers, json=body)
+        if response.status_code == 422:
+            sha_response = await client.get(f"{url}?ref={config.GITHUB_BRANCH}", headers=headers)
+            if sha_response.status_code == 200:
+                body["sha"] = sha_response.json()["sha"]
+                response = await client.put(url, headers=headers, json=body)
+        if response.status_code >= 300:
+            logging.warning("draft commit failed for %s: %s", job, response.text[:200])
+            return ""
+    return path
+
+
+def _archived(message: str, path: str) -> str:
+    if path:
+        return f"{message}\nArchive: {path}"
+    return message
+
+
+def _key_missing(job: str, keys: list[str]) -> str:
+    listing = ", ".join(keys)
+    return (
+        f"{job} approved, par publish nahi hua: {listing} key(s) missing hai. "
+        "Repo Settings > Secrets > Actions me add karo, agli approval pe live chalega."
+    )
+
+
+async def exec_devto(proposal: Proposal) -> str:
+    keys = _missing(["DEVTO_API_KEY"])
+    if keys:
+        await _archive(proposal)
+        return _key_missing("dev.to", keys)
+    url = "https://dev.to/api/articles"
+    headers = {"api-key": config.DEVTO_API_KEY, "Content-Type": "application/json"}
+    payload = {
+        "article": {
+            "title": _title(proposal),
+            "body_markdown": proposal.payload.get("content", proposal.body),
+            "published": True,
+        }
+    }
+    async with httpx.AsyncClient(timeout=60) as client:
+        response = await client.post(url, headers=headers, json=payload)
+        response.raise_for_status()
+        article_url = response.json().get("url", "dev.to")
+    path = await _archive(proposal)
+    return _archived(f"dev.to pe publish ho gaya: {article_url}", path)
+
+
+async def exec_bluesky(proposal: Proposal) -> str:
+    keys = _missing(["BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD"])
+    if keys:
+        await _archive(proposal)
+        return _key_missing("Bluesky", keys)
+    text = proposal.payload.get("content", proposal.body)[:300]
+    base = "https://bsky.social/xrpc"
+    async with httpx.AsyncClient(timeout=60) as client:
+        session = await client.post(
+            f"{base}/com.atproto.server.createSession",
+            json={"identifier": config.BLUESKY_HANDLE, "password": config.BLUESKY_APP_PASSWORD},
+        )
+        session.raise_for_status()
+        access = session.json()["accessJwt"]
+        did = session.json()["did"]
+        record = {
+            "repo": did,
+            "collection": "app.bsky.feed.post",
+            "record": {"text": text, "createdAt": datetime.now(timezone.utc).isoformat()},
+        }
+        response = await client.post(
+            f"{base}/com.atproto.repo.createRecord",
+            headers={"Authorization": f"Bearer {access}"},
+            json=record,
+        )
+        response.raise_for_status()
+    path = await _archive(proposal)
+    return _archived("Bluesky pe post ho gaya.", path)
+
+
+async def exec_wordpress(proposal: Proposal) -> str:
+    keys = _missing(["WORDPRESS_SITE_URL", "WORDPRESS_USER", "WORDPRESS_APP_PASSWORD"])
+    if keys:
+        await _archive(proposal)
+        return _key_missing("WordPress", keys)
+    site = config.WORDPRESS_SITE_URL.rstrip("/")
+    if not site.startswith("http"):
+        site = f"https://{site}"
+    auth = base64.b64encode(
+        f"{config.WORDPRESS_USER}:{config.WORDPRESS_APP_PASSWORD}".encode()
+    ).decode()
+    payload = {
+        "title": _title(proposal),
+        "content": proposal.payload.get("content", proposal.body),
+        "status": "publish",
+    }
+    async with httpx.AsyncClient(timeout=60) as client:
+        response = await client.post(
+            f"{site}/wp-json/wp/v2/posts",
+            headers={"Authorization": f"Basic {auth}"},
+            json=payload,
+        )
+        response.raise_for_status()
+        link = response.json().get("link", site)
+    path = await _archive(proposal)
+    return _archived(f"WordPress pe publish ho gaya: {link}", path)
+
+
+async def exec_buttondown(proposal: Proposal) -> str:
+    keys = _missing(["BUTTONDOWN_API_KEY"])
+    if keys:
+        await _archive(proposal)
+        return _key_missing("Buttondown", keys)
+    payload = {
+        "subject": _title(proposal),
+        "body": proposal.payload.get("content", proposal.body),
+    }
+    async with httpx.AsyncClient(timeout=60) as client:
+        response = await client.post(
+            "https://api.buttondown.email/v1/emails",
+            headers={"Authorization": f"Token {config.BUTTONDOWN_API_KEY}"},
+            json=payload,
+        )
+        response.raise_for_status()
+    path = await _archive(proposal)
+    return _archived("Newsletter draft Buttondown pe queue ho gaya (drafts me review karo).", path)
+
+
+async def _send_channel(text: str) -> str:
+    keys = _missing(["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHANNEL_ID"])
+    if keys:
+        return _key_missing("Telegram channel", keys)
+    bot = _bot()
+    if bot is None:
+        return "Bot session available nahi tha; draft archive me safe hai."
+    channel = config.TELEGRAM_CHANNEL_ID
+    if not channel.startswith("-"):
+        channel = f"@{channel}" if not channel.isdigit() else channel
+    await bot.send_message(chat_id=channel, text=text[:4000])
+    return f"Channel pe post ho gaya: {channel}"
+
+
+async def exec_telegram_channel(proposal: Proposal) -> str:
+    result = await _send_channel(proposal.payload.get("content", proposal.body))
+    path = await _archive(proposal)
+    return _archived(result, path)
+
+
+async def exec_stars_channel(proposal: Proposal) -> str:
+    text = (
+        "⭐ Members-only content\n\n"
+        + proposal.payload.get("content", proposal.body)
+        + "\n\n(Channel settings me Stars monetization on hai.)"
+    )
+    result = await _send_channel(text)
+    path = await _archive(proposal)
+    return _archived(result, path)
+
+
+async def exec_affiliate(proposal: Proposal) -> str:
+    keys = _missing(["AMAZON_PARTNER_TAG"])
+    if keys:
+        await _archive(proposal)
+        return _key_missing("Amazon Associates", keys)
+    path = await _archive(proposal)
+    return _archived(
+        f"Deal draft ready hai (tag: {config.AMAZON_PARTNER_TAG}). "
+        "Channel pe post karne ke liye telegram_channel approval do ya is draft ko use karo.",
+        path,
+    )
+
+
+async def exec_draft(proposal: Proposal) -> str:
+    path = await _archive(proposal)
+    if path:
+        return _archived("Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.", path)
+    return "Approved, par GITHUB_TOKEN missing hai — draft repo me save nahi hua."
+
+
+async def _archive(proposal: Proposal) -> str:
+    slug = proposal.payload.get("slug", "post")
+    return await commit_draft(
+        proposal.job, slug, proposal.payload.get("content", proposal.body)
+    )
+
+
+EXECUTORS = {
+    "devto": exec_devto,
+    "bluesky": exec_bluesky,
+    "wordpress": exec_wordpress,
+    "buttondown": exec_buttondown,
+    "telegram_channel": exec_telegram_channel,
+    "stars_paid_media": exec_stars_channel,
+    "star_subscriptions": exec_stars_channel,
+    "affiliate_deals": exec_affiliate,
+}
+DRAFT_EXECUTOR = exec_draft
