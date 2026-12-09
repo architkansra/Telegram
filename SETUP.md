@@ -32,7 +32,7 @@ Status legend: `[ ] pending | [x] done`
 
 - [ ] **Draft2Digital** -> `D2D_API_KEY`
       draft2digital.com signup -> API access request form
-- [ ] **Apify** (actors becho) -> `APIFY_TOKEN`
+- [x] **Apify** (actors becho) -> `APIFY_TOKEN`
       apify.com signup -> Settings -> Integrations -> API token
 - [ ] **RapidAPI** (API becho) -> apna Workers endpoint + `RAPIDAPI_APP_NAME`
       Cloudflare Workers free deploy -> rapidapi.com/studio -> import OpenAPI
