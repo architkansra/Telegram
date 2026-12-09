@@ -3,7 +3,7 @@
   "chat_id": null,
   "pending": [
     {
-      "id": "article-8f179a1e",
+      "id": "article-bedcd3c6",
       "job": "article",
       "title": "Publish article: AI tools for passive income",
       "body": "# AI tools for passive income\n\nAI tools for passive income is one of the fastest growing opportunities online today.\n\n## Why it matters\n\nMore people are looking for flexible ways to earn online, and this space keeps growing every year.\n\n## Getting started\n\n1. Pick a niche you genuinely care about.\n2. Publish consistently and track what works.\n3. Reinvest early wins into better tools and reach.\n\n## Conclusion\n\nStart small, stay consistent, and results will compound over time.\n",
@@ -14,25 +14,25 @@
       "requires_approval": true
     },
     {
-      "id": "social-3515d56c",
+      "id": "social-33cc3154",
       "job": "social",
-      "title": "Post to social: Tip of the day: Freelancing tips for beginners 💡 #",
-      "body": "Tip of the day: Freelancing tips for beginners 💡 #sidehustle",
+      "title": "Post to social: New article idea: How to make money with a newslet",
+      "body": "New article idea: How to make money with a newsletter \ud83d\udd25 #blogging #income",
       "payload": {
-        "text": "Tip of the day: Freelancing tips for beginners 💡 #sidehustle"
+        "text": "New article idea: How to make money with a newsletter \ud83d\udd25 #blogging #income"
       },
       "requires_approval": true
     },
     {
-      "id": "report-18e85877",
+      "id": "report-6df51df8",
       "job": "report",
       "title": "Daily report",
-      "body": "Daily report\n- pending approvals: 2\n  - [article] Publish article: AI tools for passive income\n  - [social] Post to social: Tip of the day: Freelancing tips for beginners 💡 #",
+      "body": "Daily report\n- pending approvals: 2\n  - [article] Publish article: AI tools for passive income\n  - [social] Post to social: New article idea: How to make money with a newslet",
       "payload": {},
       "requires_approval": false
     },
     {
-      "id": "devto-e3152d4e",
+      "id": "devto-964dc769",
       "job": "devto",
       "title": "dev.to article: AI tools for passive income",
       "body": "# AI tools for passive income\n\nAI tools for passive income is one of the fastest growing opportunities online today.\n\n## Why it matters\n\nAgents can now handle the repetitive 90 percent, and your approval keeps the quality high.\n\n## Getting started\n\n1. Set up the free account and API key.\n2. Let agents draft the work.\n3. Approve from Telegram and publish.\n\n## Conclusion\n\nStart small, stay consistent, and let the system compound.\n",
@@ -44,7 +44,7 @@
       "requires_approval": true
     },
     {
-      "id": "telegraph-e60ede6f",
+      "id": "telegraph-8e5cb2de",
       "job": "telegraph",
       "title": "Telegraph article: Passive income systems",
       "body": "# Passive income systems\n\nPassive income systems is one of the fastest growing opportunities online today.\n\n## Why it matters\n\nAgents can now handle the repetitive 90 percent, and your approval keeps the quality high.\n\n## Getting started\n\n1. Set up the free account and API key.\n2. Let agents draft the work.\n3. Approve from Telegram and publish.\n\n## Conclusion\n\nStart small, stay consistent, and let the system compound.\n",
@@ -56,7 +56,7 @@
       "requires_approval": true
     },
     {
-      "id": "wordpress-fd1d933a",
+      "id": "wordpress-a9a705ba",
       "job": "wordpress",
       "title": "WordPress post: Content automation",
       "body": "# Content automation\n\nContent automation is one of the fastest growing opportunities online today.\n\n## Why it matters\n\nAgents can now handle the repetitive 90 percent, and your approval keeps the quality high.\n\n## Getting started\n\n1. Set up the free account and API key.\n2. Let agents draft the work.\n3. Approve from Telegram and publish.\n\n## Conclusion\n\nStart small, stay consistent, and let the system compound.\n",
@@ -68,7 +68,7 @@
       "requires_approval": true
     },
     {
-      "id": "bluesky-37041cdf",
+      "id": "bluesky-ba05056b",
       "job": "bluesky",
       "title": "Bluesky post: AI agents",
       "body": "AI agents: automate it, approve it, earn from it. Full guide coming to the blog.\n\n#automation #ai #sidehustle",
@@ -80,7 +80,7 @@
       "requires_approval": true
     },
     {
-      "id": "tumblr-bf26e8a3",
+      "id": "tumblr-d3785138",
       "job": "tumblr",
       "title": "Tumblr post: Side hustles",
       "body": "Side hustles: automate it, approve it, earn from it. Full guide coming to the blog.\n\n#automation #ai #sidehustle",
@@ -92,7 +92,7 @@
       "requires_approval": true
     },
     {
-      "id": "buttondown-6201bd05",
+      "id": "buttondown-b55923a5",
       "job": "buttondown",
       "title": "Newsletter issue: Weekly AI earning digest",
       "body": "# Weekly AI earning digest\n\nThis week in automation and online earning:\n\n1. One new agent pipeline shipped\n2. Best tool we tested\n3. One actionable tip you can apply today\n",
@@ -104,7 +104,7 @@
       "requires_approval": true
     },
     {
-      "id": "telegram_channel-41d8c62a",
+      "id": "telegram_channel-35825ec4",
       "job": "telegram_channel",
       "title": "Telegram channel post: AI earning tips",
       "body": "AI earning tips: automate it, approve it, earn from it. Full guide coming to the blog.\n\n#automation #ai #sidehustle",
@@ -116,7 +116,7 @@
       "requires_approval": true
     },
     {
-      "id": "stars_paid_media-d2ed9ab3",
+      "id": "stars_paid_media-48b5ce52",
       "job": "stars_paid_media",
       "title": "Stars paid content: Premium automation guide",
       "body": "# Premium automation guide (Members only)\n\nStep-by-step playbook:\n\n1. Setup requirements\n2. The exact workflow agents run\n3. Approval checkpoints\n4. Monetization math\n",
@@ -128,7 +128,7 @@
       "requires_approval": true
     },
     {
-      "id": "star_subscriptions-8b74c5b9",
+      "id": "star_subscriptions-7ca226bc",
       "job": "star_subscriptions",
       "title": "Subscriber-only post: Monthly deep dive",
       "body": "# Monthly deep dive (Members only)\n\nStep-by-step playbook:\n\n1. Setup requirements\n2. The exact workflow agents run\n3. Approval checkpoints\n4. Monetization math\n",
@@ -140,31 +140,31 @@
       "requires_approval": true
     },
     {
-      "id": "suggested_posts-7b4d33c8",
+      "id": "suggested_posts-df949864",
       "job": "suggested_posts",
       "title": "Suggested posts checklist: Enable Suggested Posts on channel",
-      "body": "# Enable Suggested Posts on channel — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+      "body": "# Enable Suggested Posts on channel \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
       "payload": {
         "slug": "enable-suggested-posts-on-channel",
-        "content": "# Enable Suggested Posts on channel — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+        "content": "# Enable Suggested Posts on channel \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
         "topic": "Enable Suggested Posts on channel"
       },
       "requires_approval": true
     },
     {
-      "id": "ads_revenue-16f9b126",
+      "id": "ads_revenue-88a46d50",
       "job": "ads_revenue",
       "title": "Ads revenue checkpoint: Channel 1000+ subscribers status",
-      "body": "# Channel 1000+ subscribers status — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+      "body": "# Channel 1000+ subscribers status \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
       "payload": {
         "slug": "channel-1000-subscribers-status",
-        "content": "# Channel 1000+ subscribers status — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+        "content": "# Channel 1000+ subscribers status \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
         "topic": "Channel 1000+ subscribers status"
       },
       "requires_approval": true
     },
     {
-      "id": "affiliate_deals-102ccec9",
+      "id": "affiliate_deals-964a5a5d",
       "job": "affiliate_deals",
       "title": "Affiliate deal post: Best AI tools deals",
       "body": "Deal pick: Best AI tools deals\n\nCheck it out here: https://www.amazon.com/\n\n#deals #tools",
@@ -176,7 +176,7 @@
       "requires_approval": true
     },
     {
-      "id": "printify-ba3c7697",
+      "id": "printify-1b399e8c",
       "job": "printify",
       "title": "POD design listing: Motivational quote tees",
       "body": "# POD listing: Motivational quote tees\n\nDesign text: see title\nSuggested products: classic tee, mug, sticker\nTags: quote, minimalist, gift\nPublish target: Printify Pop-Up Store\n",
@@ -188,7 +188,7 @@
       "requires_approval": true
     },
     {
-      "id": "itchio-24f5a8a7",
+      "id": "itchio-8368016d",
       "job": "itchio",
       "title": "itch.io product: Notion-style templates",
       "body": "# Notion-style templates\n\nA ready-to-sell digital product draft.\n\n## What's inside\n- Curated templates\n- Quick start guide\n- Bonus checklist\n## Pricing\n- Launch: $9\n",
@@ -200,7 +200,7 @@
       "requires_approval": true
     },
     {
-      "id": "gumroad-3cf0db80",
+      "id": "gumroad-4654bd99",
       "job": "gumroad",
       "title": "Gumroad launch plan: Beginner guide to AI income",
       "body": "# Beginner guide to AI income\n\n## Chapter plan\n1. Why this opportunity exists\n2. Tools setup (all free)\n3. The automated workflow\n4. First rupee roadmap\n5. Scaling with agents\n",
@@ -212,7 +212,7 @@
       "requires_approval": true
     },
     {
-      "id": "apify-3bafa298",
+      "id": "apify-bd2a2dda",
       "job": "apify",
       "title": "Apify actor spec: Price tracker actor",
       "body": "# Price tracker actor\n\n## Input\n- target URL / parameters\n\n## Output\n- structured JSON\n\n## Pricing\n- pay per event\n\n## Platform\n- Apify Store / RapidAPI\n",
@@ -224,7 +224,7 @@
       "requires_approval": true
     },
     {
-      "id": "rapidapi-f4545e31",
+      "id": "rapidapi-a0041e26",
       "job": "rapidapi",
       "title": "RapidAPI listing: Text tools API",
       "body": "# Text tools API\n\n## Input\n- target URL / parameters\n\n## Output\n- structured JSON\n\n## Pricing\n- pay per event\n\n## Platform\n- Apify Store / RapidAPI\n",
@@ -236,59 +236,54 @@
       "requires_approval": true
     },
     {
-      "id": "github_sponsors-d662cb31",
+      "id": "github_sponsors-67199dab",
       "job": "github_sponsors",
       "title": "Sponsors project update: Open-source tool release",
-      "body": "# Open-source tool release — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+      "body": "# Open-source tool release \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
       "payload": {
         "slug": "open-source-tool-release",
-        "content": "# Open-source tool release — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+        "content": "# Open-source tool release \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
         "topic": "Open-source tool release"
       },
       "requires_approval": true
     },
     {
-      "id": "mini_app-01a69659",
+      "id": "mini_app-982fcc96",
       "job": "mini_app",
       "title": "Mini App milestone: Storefront mini app build",
-      "body": "# Storefront mini app build — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+      "body": "# Storefront mini app build \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
       "payload": {
         "slug": "storefront-mini-app-build",
-        "content": "# Storefront mini app build — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+        "content": "# Storefront mini app build \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
         "topic": "Storefront mini app build"
       },
       "requires_approval": true
     }
   ],
   "last_run": {
-    "article": 1796820765.9125464,
-    "social": 1796820765.9125464,
-    "report": 1796820765.9125464,
-    "devto": 1796820765.9125464,
-    "telegraph": 1796820765.9125464,
-    "wordpress": 1796820765.9125464,
-    "bluesky": 1796820765.9125464,
-    "tumblr": 1796820765.9125464,
-    "buttondown": 1796820765.9125464,
-    "telegram_channel": 1796820765.9125464,
-    "stars_paid_media": 1796820765.9125464,
-    "star_subscriptions": 1796820765.9125464,
-    "suggested_posts": 1796820765.9125464,
-    "ads_revenue": 1796820765.9125464,
-    "affiliate_deals": 1796820765.9125464,
-    "printify": 1796820765.9125464,
-    "itchio": 1796820765.9125464,
-    "gumroad": 1796820765.9125464,
-    "apify": 1796820765.9125464,
-    "rapidapi": 1796820765.9125464,
-    "github_sponsors": 1796820765.9125464,
-    "mini_app": 1796820765.9125464
+    "article": 1796823376.248041,
+    "social": 1796823376.248041,
+    "report": 1796823376.248041,
+    "devto": 1796823376.248041,
+    "telegraph": 1796823376.248041,
+    "wordpress": 1796823376.248041,
+    "bluesky": 1796823376.248041,
+    "tumblr": 1796823376.248041,
+    "buttondown": 1796823376.248041,
+    "telegram_channel": 1796823376.248041,
+    "stars_paid_media": 1796823376.248041,
+    "star_subscriptions": 1796823376.248041,
+    "suggested_posts": 1796823376.248041,
+    "ads_revenue": 1796823376.248041,
+    "affiliate_deals": 1796823376.248041,
+    "printify": 1796823376.248041,
+    "itchio": 1796823376.248041,
+    "gumroad": 1796823376.248041,
+    "apify": 1796823376.248041,
+    "rapidapi": 1796823376.248041,
+    "github_sponsors": 1796823376.248041,
+    "mini_app": 1796823376.248041
   },
-<<<<<<< Updated upstream
-  "last_commit": "2e529413b158b6f8bad3fa9042ca02cd13d874f2",
-  "next_action": "RAPIDAPI_KEY + RAPIDAPI_OWNER_ID secrets user ne add kar diye. 17/19 works zero-click, sirf itchio 1-click. Ab: pehla Yes-approval smoke test Telegram pe (rapidapi card pe Yes = pehli auto-listing banegi), fir PR #1 merge."
-=======
-  "last_commit": "0d3e9294f4f39e69da4445074e64cac6f242a1db",
-  "next_action": "GROQ AI BRAIN LIVE: llm.py (70B big + 8B fast routing, date-aware prompts, template fallback) wired into GenericWorkAgent (19 works), ArticleAgent (Mistral removed), SocialAgent, ReportAgent (tip of day). Smoke 7/7 pass. Ab: pehla Yes-approval smoke test, fir PR #1 merge."
->>>>>>> Stashed changes
+  "last_commit": "91d4c5a47c795d2abf979764dab8fa604a6f5f1d",
+  "next_action": "Read CHECKPOINT.md pending section"
 }
