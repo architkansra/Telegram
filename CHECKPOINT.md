@@ -711,3 +711,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 4. main.py card status ab: ✅ AUTO-POSTED (link ke saath) / 📝 DRAFT READY /
    ⚠️ POST FAIL (reason ke saath, auto-retry next run).
 5. Test: 8 result-classification cases + 2 card-status cases pass, py_compile OK.
+
+## Round: Truth audit — X + channel never posted (logs evidence)
+1. Run 48415573167 logs: ZERO api.twitter.com calls — X ne kabhi tweet POST nahi kiya
+   (executor pre-HTTP fail/draft-empty path pe gaya, card ne phir bhi "auto-posted" bola).
+2. t.me/s/saanchitagents preview: sirf service messages (created/photo/name) —
+   channel pe bot ka koi post nahi. telegram_channel executor bhi fail hua tha.
+3. REAL posts confirm: dev.to POST 201 Created, Tumblr POST 201 Created,
+   Buttondown email 201 Created, Bluesky post LIVE (public API se verify).
+4. Fix: base.py me result logging (work <job> result=<status>: <detail>) — ab har
+   executor ka asli result logs me milega, claim-vs-reality traceable.
+5. X root-cause open: _x_access_token pre-HTTP fail ya _split_tweets empty — agle run
+   ke logs se exact reason (result logging ke baad).

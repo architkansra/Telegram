@@ -56,6 +56,7 @@ class BaseAgent:
                 continue
             result = await self.queue.auto_execute(proposal)
             status = result_status(result)
+            logging.info("work %s result=%s: %s", proposal.job, status, (result or "")[:300])
             body = f"{proposal.summary()}\n\nResult: {result}"
             links = re.findall(r"https?://\S+", result or "")
             if links:
