@@ -237,6 +237,90 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
     return text
 
 
+async def council_fix(content: str, work_label: str, brief: str, topic: str, big: bool) -> tuple[str, bool]:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY:
+        return content, False
+    ok1, iss1, healthy1 = await manager_review(content, work_label, brief)
+    if not healthy1:
+        return content, False
+    ok2, iss2 = await post_manager_review(content, work_label, brief)
+    ok3, iss3 = await _ceo_critique(content, work_label, brief)
+    feedbacks = []
+    if not ok1 and iss1:
+        feedbacks.append(f"QA Manager: {iss1}")
+    if not ok2 and iss2:
+        feedbacks.append(f"Post Manager: {iss2}")
+    if not ok3 and iss3:
+        feedbacks.append(f"CEO: {iss3}")
+    if not feedbacks:
+        return content, True
+    merged = " | ".join(feedbacks)[:1500]
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    system = (
+        "You are the emergency joint council of the publishing system: QA Manager, "
+        "Post Manager and CEO have reviewed together and merged their feedback. "
+        f"Think harder, step by step. Today is {today}. Rewrite the draft end-to-end "
+        "fixing EVERY point from all three leaders. Keep it public-worthy: accurate, "
+        "complete, readable. Return ONLY the full corrected content in markdown."
+    )
+    prompt = f"Topic: {topic}\nWork: {work_label}\n"
+    if brief:
+        prompt += f"Latest research:\n{brief}\n"
+    prompt += f"\nMerged council feedback:\n{merged}\n\nDraft:\n{content[:3000]}"
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt},
+    ]
+    text = await _nim(NIM_MODEL, messages, 0.4, 4000)
+    if not text:
+        text = await _gemini(prompt, system, 0.4, 4000)
+    if not text and config.GROQ_API_KEY:
+        text = await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high")
+    if not text:
+        return content, False
+    text = re.sub(r"```(?:json)?", "", text)
+    if len(text.strip()) < 200:
+        logging.warning("council rewrite too short: %s", text[:120])
+        return content, False
+    return text, True
+
+
+async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, str]:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    system = (
+        "You are the CEO giving your final critique in the joint council. Think "
+        f"deeply. Today is {today}. Judge only real, publishable problems. "
+        'Respond with ONLY a JSON object: {"verdict": "approve" or "reject", '
+        '"issues": ["specific issue", "..."]}'
+    )
+    prompt = f"Work: {work_label}\n"
+    if brief:
+        prompt += f"Latest research:\n{brief}\n"
+    prompt += f"\nDraft:\n{draft[:3000]}"
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt},
+    ]
+    text = await _nim(NIM_MODEL, messages, 0.3, 1200)
+    if not text:
+        text = await _gemini(prompt, system, 0.3, 1200)
+    if not text and config.GROQ_API_KEY:
+        text = await _groq(BRAIN_BIG, messages, 0.3, 1200, reasoning_effort="high")
+    if not text:
+        return False, ""
+    text = re.sub(r"```(?:json)?", "", text)
+    match = re.search(r"\{.*\}", text, re.S)
+    if match:
+        try:
+            data = json.loads(match.group(0))
+        except ValueError:
+            return False, ""
+        verdict = str(data.get("verdict", "approve")).lower()
+        issues = data.get("issues", [])
+        return verdict != "reject", "; ".join(str(i) for i in issues)[:500]
+    return False, ""
+
+
 async def polish_until_approved(content: str, work_label: str, topic: str, big: bool) -> tuple[str, bool]:
     from radar import research_brief
 
@@ -272,4 +356,5 @@ async def polish_until_approved(content: str, work_label: str, topic: str, big: 
     if fixed:
         logging.info("ceo fix applied after post-manager reject")
         return fixed, True
-    return content, False
+    logging.info("ceo fix empty - joint council takeover")
+    return await council_fix(content, work_label, brief, topic, big)

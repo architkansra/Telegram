@@ -425,3 +425,19 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    (auto-publish) -> human card (sirf CEO bhi fail ho to).
 4. Smoke: 3/3 (CEO save => post, CEO down => card, post-approve => CEO skip)
    + smoke7 8/8 regression.
+
+## Round: Joint Council layer (teeno leaders ka merged review) — user request
+1. User: "ceo bhi fail ho jaye to teeno managers ko sath may lagao — teeno
+   milke resolve kare and fix and post".
+2. llm._ceo_critique(): CEO JSON critique (verdict + issues), chain
+   NIM -> Gemini -> Groq(high). llm.council_fix(): manager_review +
+   post_manager_review + _ceo_critique sab pe ek sath chalte hain; jo reject
+   kare uska feedback "QA Manager:" / "Post Manager:" / "CEO:" prefix ke sath
+   merge hota hai (1500 chars cap); sab approve => original content post;
+   warna merged feedback pe ek final rewrite (NIM -> Gemini -> Groq high
+   reasoning, 4000 tokens). Rewrite <200 chars => fail.
+3. polish_until_approved end ab: post_manager reject => ceo_fix =>
+   empty => council_fix => (content, ok). ok=False => human card.
+4. Smoke: council 3/3 (rewrite => post, all-approve => original post,
+   rewrite fail => human card) + smoke7 8/8 (CAP_3 ab r=4 expected —
+   council ka +1 manager_review call by design; human card preserved).
