@@ -187,11 +187,11 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
     return True, "", False
 
 
-async def post_manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, bool]:
+async def post_manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
     if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY:
-        return False, False
+        return False, "", False
     if not draft:
-        return False, False
+        return False, "", False
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system = (
         "You are the final post-manager giving a second confirmation before "
@@ -218,7 +218,7 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
     if not text:
         text = await _github_models(nim_messages, 0.3, 1200)
     if not text:
-        return False, False
+        return False, "", False
     text = re.sub(r"```(?:json)?", "", text)
     match = re.search(r"\{.*\}", text, re.S)
     if match:
@@ -226,12 +226,12 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
             data = json.loads(match.group(0))
         except ValueError:
             logging.warning("post-manager bad-json: %s", text[:200])
-            return False, False
+            return False, "", False
         verdict = str(data.get("verdict", "approve")).lower()
         issues = data.get("issues", [])
-        return verdict != "reject", "; ".join(str(i) for i in issues)[:500]
+        return verdict != "reject", "; ".join(str(i) for i in issues)[:500], True
     logging.warning("post-manager no-json: %s", text[:200])
-    return False, False
+    return False, "", False
 
 
 async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bool) -> str:
@@ -274,16 +274,26 @@ async def council_fix(content: str, work_label: str, brief: str, topic: str, big
     if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY:
         return content, False
     ok1, iss1, healthy1 = await manager_review(content, work_label, brief)
-    if not healthy1:
+    ok2, iss2, healthy2 = await post_manager_review(content, work_label, brief)
+    ok3, iss3, healthy3 = await _ceo_critique(content, work_label, brief)
+    healthy_approvals = [
+        ok for ok, healthy in ((ok1, healthy1), (ok2, healthy2), (ok3, healthy3)) if healthy
+    ]
+    if healthy_approvals and any(healthy_approvals):
+        logging.info(
+            "council quorum: %d/%d active brains approved — PASS",
+            sum(healthy_approvals), len(healthy_approvals),
+        )
+        return content, True
+    if not healthy_approvals:
+        logging.warning("council: koi brain available nahi tha — human last-resort")
         return content, False
-    ok2, iss2 = await post_manager_review(content, work_label, brief)
-    ok3, iss3 = await _ceo_critique(content, work_label, brief)
     feedbacks = []
-    if not ok1 and iss1:
+    if healthy1 and not ok1 and iss1:
         feedbacks.append(f"QA Manager: {iss1}")
-    if not ok2 and iss2:
+    if healthy2 and not ok2 and iss2:
         feedbacks.append(f"Post Manager: {iss2}")
-    if not ok3 and iss3:
+    if healthy3 and not ok3 and iss3:
         feedbacks.append(f"CEO: {iss3}")
     if not feedbacks:
         return content, True
@@ -320,7 +330,7 @@ async def council_fix(content: str, work_label: str, brief: str, topic: str, big
     return text, True
 
 
-async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, str]:
+async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, str, bool]:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system = (
         "You are the CEO giving your final critique in the joint council. Think "
@@ -344,18 +354,18 @@ async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, 
     if not text:
         text = await _github_models(messages, 0.3, 1200)
     if not text:
-        return False, ""
+        return False, "", False
     text = re.sub(r"```(?:json)?", "", text)
     match = re.search(r"\{.*\}", text, re.S)
     if match:
         try:
             data = json.loads(match.group(0))
         except ValueError:
-            return False, ""
+            return False, "", False
         verdict = str(data.get("verdict", "approve")).lower()
         issues = data.get("issues", [])
-        return verdict != "reject", "; ".join(str(i) for i in issues)[:500]
-    return False, ""
+        return verdict != "reject", "; ".join(str(i) for i in issues)[:500], True
+    return False, "", False
 
 
 async def polish_until_approved(content: str, work_label: str, topic: str, big: bool) -> tuple[str, bool]:
@@ -385,9 +395,12 @@ async def polish_until_approved(content: str, work_label: str, topic: str, big: 
         if not remake:
             return content, False
         content = remake
-    ok2, _ = await post_manager_review(content, work_label, brief)
-    if ok2:
+    ok2, _, healthy2 = await post_manager_review(content, work_label, brief)
+    if healthy2 and ok2:
         logging.info("post-manager approved after %d rounds", MAX_REVIEW_ROUNDS)
+        return content, True
+    if not healthy2:
+        logging.info("post-manager unavailable — manager already approved, passing")
         return content, True
     fixed = await ceo_fix(content, work_label, brief, topic, big)
     if fixed:

@@ -268,7 +268,15 @@ async def exec_bluesky(proposal: Proposal) -> str:
             json=record,
         )
         response.raise_for_status()
+        uri = response.json().get("uri", "")
+        post_url = ""
+        if uri:
+            rkey = uri.rsplit("/", 1)[-1]
+            handle = config.BLUESKY_HANDLE.lstrip("@")
+            post_url = f"https://bsky.app/profile/{handle}/post/{rkey}"
     path = await _archive(proposal)
+    if post_url:
+        return _archived(f"Bluesky pe post LIVE: {post_url}", path)
     return _archived("Bluesky pe post ho gaya.", path)
 
 
@@ -325,7 +333,10 @@ async def _send_channel(text: str) -> str:
     channel = config.TELEGRAM_CHANNEL_ID
     if not channel.startswith("-"):
         channel = f"@{channel}" if not channel.isdigit() else channel
-    await bot.send_message(chat_id=channel, text=text[:4000])
+    sent = await bot.send_message(chat_id=channel, text=text[:4000])
+    if not channel.startswith("-"):
+        link = f"https://t.me/{channel.lstrip('@')}/{sent.message_id}"
+        return f"Channel pe post LIVE: {link}"
     return f"Channel pe post ho gaya: {channel}"
 
 
@@ -395,6 +406,9 @@ async def exec_tumblr(proposal: Proposal) -> str:
         resp = await client.post(url, data=body, headers=headers)
     if resp.status_code in (200, 201):
         post_id = resp.json().get("response", {}).get("id")
+        post_url = f"https://{blog}.tumblr.com/post/{post_id}" if post_id else ""
+        if post_url:
+            return f"Tumblr pe LIVE publish ho gaya: {post_url} Draft backup: {path}"
         return f"Tumblr pe LIVE publish ho gaya (blog: {blog}, post id: {post_id}). Draft backup: {path}"
     return f"Tumblr post fail hua ({resp.status_code}): {resp.text[:200]} Draft safe: {path}"
 

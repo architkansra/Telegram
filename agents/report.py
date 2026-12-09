@@ -1,3 +1,8 @@
+import time
+
+import state_store
+import works
+
 from agents.base import BaseAgent
 from approvals import Proposal
 
@@ -16,6 +21,16 @@ class DailyReportAgent(BaseAgent):
                     body += f"{number}. {proposal.title}\n\n"
         else:
             body += "\u2705 PENDING APPROVALS: 0 \u2014 sab auto-post ho gaya\n\n"
+        today = time.strftime("%Y-%m-%d", time.gmtime())
+        today_state = state_store.load().get("today", {})
+        counts = today_state.get("counts", {}) if today_state.get("date") == today else {}
+        body += "\U0001f4c8 AAJ KA PROGRESS\n\n"
+        for work in works.CATALOG:
+            done = counts.get(work.name, 0)
+            expected = round(86400 / work.interval_seconds, 1)
+            mark = "\u2705" if done >= expected else "\u23f3"
+            body += f"{mark} {work.name}: {done}/{expected}\n"
+        body += "\n"
         from llm import brain
 
         tip = await brain(
