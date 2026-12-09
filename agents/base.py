@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import re
 import uuid
 
 from approvals import ApprovalQueue, Proposal
@@ -30,11 +31,15 @@ class BaseAgent:
                 await self.notifier(proposal)
                 continue
             result = await self.queue.auto_execute(proposal)
+            body = f"{proposal.summary()}\n\nResult: {result}"
+            links = re.findall(r"https?://\S+", result or "")
+            if links:
+                body += "\n\n\U0001f517 PUBLISHED LINKS\n" + "\n".join(dict.fromkeys(links))
             report = Proposal(
                 id=f"{proposal.id}-auto",
                 job=proposal.job,
                 title=f"✅ Manager approved + auto-posted: {proposal.title}",
-                body=f"{proposal.summary()}\n\nResult: {result}",
+                body=body,
                 requires_approval=False,
             )
             await self.notifier(report)

@@ -502,3 +502,14 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 1. User: 30 din wale trackers har 7 din kar do.
 2. 604800: ads_revenue, apify, rapidapi, github_sponsors, mini_app.
 3. Smoke7 9/9 + interval verify ok.
+
+## Round: Zero-approval mode + published links (user request)
+1. User: "yes no nikal do" — teeno brains (Groq+NVIDIA+Gemini) se errors
+   rectify hone ke baad bina poochhe upload ho; koi card nahi kabhi.
+2. works.py + agents/article.py + agents/social.py: requires_approval=False
+   — QA chain (Manager->PostManager->CEO->Council) ab sirf quality loop hai,
+   kabhi publish block nahi karta. Content ho to hamesha auto-post.
+3. agents/base.py: auto-post report me ab result se URLs nikaal ke neeche
+   "LINK PUBLISHED LINKS" section me dikhaye jaate hain (dedup, sab links).
+4. Smoke: smoke7 9/9 + WORKS_NEVER_ASKS_OK + SOCIAL_NEVER_ASKS_OK +
+   LINK_IN_REPORT_OK.

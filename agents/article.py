@@ -41,8 +41,8 @@ class ArticleAgent(BaseAgent):
                 job=self.name,
                 title=f"Publish article: {topic}",
                 body=content,
-                payload={"slug": slug, "content": content, "last_resort": not approved},
-                requires_approval=not approved,
+                payload={"slug": slug, "content": content},
+                requires_approval=False,
             )
         ]
 

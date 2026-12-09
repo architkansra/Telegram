@@ -141,8 +141,8 @@ class GenericWorkAgent(BaseAgent):
                 job=self.work.name,
                 title=f"{self.work.label}: {topic}",
                 body=content,
-                payload={"slug": slug, "content": content, "topic": topic, "last_resort": not approved},
-                requires_approval=not approved,
+                payload={"slug": slug, "content": content, "topic": topic},
+                requires_approval=False,
             )
         ]
 

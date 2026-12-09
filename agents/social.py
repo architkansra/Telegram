@@ -36,6 +36,7 @@ class SocialPostAgent(BaseAgent):
                 title=f"Post to social: {text[:50]}",
                 body=text,
                 payload={"text": text},
+                requires_approval=False,
             )
         ]
 
