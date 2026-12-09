@@ -38,8 +38,7 @@ def _missing(keys: list[str]) -> list[str]:
         "BLUESKY_HANDLE": config.BLUESKY_HANDLE,
         "BLUESKY_APP_PASSWORD": config.BLUESKY_APP_PASSWORD,
         "WORDPRESS_SITE_URL": config.WORDPRESS_SITE_URL,
-        "WORDPRESS_USER": config.WORDPRESS_USER,
-        "WORDPRESS_APP_PASSWORD": config.WORDPRESS_APP_PASSWORD,
+        "WORDPRESS_ACCESS_TOKEN": config.WORDPRESS_ACCESS_TOKEN,
         "BUTTONDOWN_API_KEY": config.BUTTONDOWN_API_KEY,
         "AMAZON_PARTNER_TAG": config.AMAZON_PARTNER_TAG,
     }
@@ -141,16 +140,11 @@ async def exec_bluesky(proposal: Proposal) -> str:
 
 
 async def exec_wordpress(proposal: Proposal) -> str:
-    keys = _missing(["WORDPRESS_SITE_URL", "WORDPRESS_USER", "WORDPRESS_APP_PASSWORD"])
+    keys = _missing(["WORDPRESS_SITE_URL", "WORDPRESS_ACCESS_TOKEN"])
     if keys:
         await _archive(proposal)
         return _key_missing("WordPress", keys)
-    site = config.WORDPRESS_SITE_URL.rstrip("/")
-    if not site.startswith("http"):
-        site = f"https://{site}"
-    auth = base64.b64encode(
-        f"{config.WORDPRESS_USER}:{config.WORDPRESS_APP_PASSWORD}".encode()
-    ).decode()
+    site = config.WORDPRESS_SITE_URL.rstrip("/").replace("https://", "").replace("http://", "")
     payload = {
         "title": _title(proposal),
         "content": proposal.payload.get("content", proposal.body),
@@ -158,12 +152,12 @@ async def exec_wordpress(proposal: Proposal) -> str:
     }
     async with httpx.AsyncClient(timeout=60) as client:
         response = await client.post(
-            f"{site}/wp-json/wp/v2/posts",
-            headers={"Authorization": f"Basic {auth}"},
-            json=payload,
+            f"https://public-api.wordpress.com/rest/v1.1/sites/{site}/posts/new",
+            headers={"Authorization": f"Bearer {config.WORDPRESS_ACCESS_TOKEN}"},
+            data=payload,
         )
         response.raise_for_status()
-        link = response.json().get("link", site)
+        link = response.json().get("URL", f"https://{site}")
     path = await _archive(proposal)
     return _archived(f"WordPress pe publish ho gaya: {link}", path)
 
