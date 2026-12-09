@@ -47,7 +47,7 @@ CATALOG = [
          ["Motivational quote tees", "AI humor merch", "Minimalist slogan designs"]),
     Work("itchio", "itch.io product", 604800, "product", ["ITCHIO_API_KEY"],
          ["Notion-style templates", "Prompt packs", "Indie toolkits"]),
-    Work("gumroad", "Gumroad product", 604800, "ebook", ["GUMROAD_ACCESS_TOKEN"],
+    Work("gumroad", "Gumroad launch plan", 604800, "ebook", ["GUMROAD_ACCESS_TOKEN"],
          ["Beginner guide to AI income", "Automation playbook", "Agent prompt pack"]),
     Work("apify", "Apify actor spec", 2592000, "spec", ["APIFY_TOKEN"],
          ["Price tracker actor", "Deal scraper actor", "Review collector actor"]),

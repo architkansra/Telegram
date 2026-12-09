@@ -327,19 +327,22 @@ async def exec_gumroad(proposal: Proposal) -> str:
     if not config.GUMROAD_ACCESS_TOKEN:
         await _archive(proposal)
         return _key_missing("Gumroad", ["GUMROAD_ACCESS_TOKEN"])
-    payload = {
-        "access_token": config.GUMROAD_ACCESS_TOKEN,
-        "name": _title(proposal),
-        "price": 900,
-        "description": proposal.payload.get("content", proposal.body)[:2000],
-    }
     async with httpx.AsyncClient(timeout=60) as client:
-        response = await client.post("https://api.gumroad.com/v2/products", data=payload)
+        response = await client.get(
+            "https://api.gumroad.com/v2/sales",
+            params={"access_token": config.GUMROAD_ACCESS_TOKEN},
+        )
         response.raise_for_status()
-        product = response.json().get("product", {})
-        short_url = product.get("short_url", "gumroad.com")
+        sales = response.json().get("sales", [])
+        total = sum(float(s.get("price", 0)) for s in sales) / 100
     path = await _archive(proposal)
-    return _archived(f"Gumroad pe product live ho gaya: {short_url} ($9)", path)
+    listing = _title(proposal)
+    return _archived(
+        f"Gumroad check ho gaya: {len(sales)} sales, ${total:.2f} revenue. "
+        f'Launch plan approved: "{listing}" — ye product Gumroad dashboard me 1 click me "New product" se '
+        "publish karo (Gumroad API se product create nahi hota, baaki sab automation pe hai).",
+        path,
+    )
 
 
 EXECUTORS = {
