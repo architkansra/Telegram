@@ -41,6 +41,7 @@ def _missing(keys: list[str]) -> list[str]:
         "TELEGRAM_CHANNEL_ID": config.TELEGRAM_CHANNEL_ID,
         "DEVTO_API_KEY": config.DEVTO_API_KEY,
         "HASHNODE_API_KEY": config.HASHNODE_API_KEY,
+        "PINTEREST_TOKEN": config.PINTEREST_TOKEN,
         "BLUESKY_HANDLE": config.BLUESKY_HANDLE,
         "BLUESKY_APP_PASSWORD": config.BLUESKY_APP_PASSWORD,
         "WORDPRESS_SITE_URL": config.WORDPRESS_SITE_URL,
@@ -203,6 +204,42 @@ async def exec_hashnode(proposal: Proposal) -> str:
         article_url = post_data.get("data", {}).get("createPost", {}).get("post", {}).get("url", "hashnode")
     path = await _archive(proposal)
     return _archived(f"Hashnode pe publish ho gaya: {article_url}", path)
+
+
+async def exec_pin(proposal: Proposal) -> str:
+    keys = _missing(["PINTEREST_TOKEN"])
+    if keys:
+        await _archive(proposal)
+        return _key_missing("Pinterest", keys)
+    headers = {"Authorization": f"Bearer {config.PINTEREST_TOKEN}", "Content-Type": "application/json"}
+    image_b64 = _render_design_png(_title(proposal))
+    if not image_b64:
+        raise RuntimeError("Pinterest pin image render fail")
+    async with httpx.AsyncClient(timeout=120) as client:
+        boards_res = await client.get("https://api.pinterest.com/v5/boards", headers=headers)
+        boards_res.raise_for_status()
+        boards = boards_res.json().get("items", [])
+        if not boards:
+            raise RuntimeError("Pinterest pe koi board nahi mila — ek board banao")
+        wanted = (config.PINTEREST_BOARD_NAME or "").strip().lower()
+        board = next((b for b in boards if str(b.get("name", "")).strip().lower() == wanted), boards[0])
+        pin_payload = {
+            "title": _title(proposal)[:100],
+            "description": _devto_description(proposal)[:500],
+            "board_id": board["id"],
+            "media_source": {"source_type": "image_base64", "data": image_b64},
+        }
+        link = proposal.payload.get("link") or proposal.payload.get("product_url")
+        if link:
+            pin_payload["link"] = link
+        pin_res = await client.post(
+            "https://api.pinterest.com/v5/pins", headers=headers, json={"pin": pin_payload}
+        )
+        if pin_res.status_code not in (200, 201):
+            raise RuntimeError(f"Pinterest pin fail ({pin_res.status_code}): {pin_res.text[:150]}")
+        pin_url = f"https://pinterest.com/pin/{pin_res.json().get('id', '')}"
+    path = await _archive(proposal)
+    return _archived(f"Pinterest pe pin ho gaya ({board.get('name', 'board')}): {pin_url}", path)
 
 
 async def exec_bluesky(proposal: Proposal) -> str:
@@ -944,6 +981,7 @@ EXECUTORS = {
     "gumroad": exec_gumroad,
     "devto": exec_devto,
     "hashnode": exec_hashnode,
+    "pinterest": exec_pin,
     "bluesky": exec_bluesky,
     "wordpress": exec_wordpress,
     "buttondown": exec_buttondown,

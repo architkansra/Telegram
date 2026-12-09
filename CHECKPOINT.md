@@ -366,3 +366,18 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    hai) + naye marketing works (Medium, Pinterest) ke keys+code pending.
 2. works.py CATALOG me wordpress requires outdated tha (USER/APP_PASSWORD vs
    actual ACCESS_TOKEN flow) — metadata fix, gating pe asar nahi.
+
+## Round: Pinterest wiring (21st work) — token approval pending
+1. User ne Pinterest business account + developer app "bot-publisher"
+   (App ID 1652394) banaya. Status: "Trial access pending" — token approval
+   ke baad hi generate hoga (Manage -> Generate token).
+2. Medium drop kiya: Medium ne API deprecated ki (naye integration tokens
+   2023 se nahi milte) — automation impossible. Mastodon bhi drop (user
+   choice), sirf Pinterest pe focus.
+3. PRIVACY.md repo me add kiya (Pinterest form ke liye company-name URL
+   requirement — WordPress pe privacy-policy page bana ne ka step diya user ko).
+4. exec_pin: GET /v5/boards (PINTEREST_BOARD_NAME match, warna pehla board),
+   _render_design_png se base64 image, POST /v5/pins (title<=100,
+   description<=500, link payload se). _missing me PINTEREST_TOKEN added.
+5. Smoke: happy path (board B1 + base64 PNG + PIN123) + key-missing — 2/2.
+   Works count = 21. Token secret aate hi live.

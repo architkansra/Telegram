@@ -38,6 +38,8 @@ CATALOG = [
          ["AI tools for passive income", "Freelancing with AI agents", "Automation side hustles"]),
     Work("hashnode", "Hashnode article", 43200, "article", ["HASHNODE_API_KEY"],
          ["AI agent workflows", "Zero-cost automation", "Developer productivity with AI"]),
+    Work("pinterest", "Pinterest design pin", 43200, "design", ["PINTEREST_TOKEN"],
+         ["Automation merch quote", "AI agents tee design", "Earning motivation design"]),
     Work("telegraph", "Telegraph article", 86400, "article", [],
          ["Passive income systems", "AI workflows", "Online earning basics"]),
     Work("wordpress", "WordPress post", 43200, "article",
