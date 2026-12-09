@@ -21,7 +21,7 @@
     "printify": 1796856703.6047745,
     "itchio": 1796856703.6047745,
     "gumroad": 0,
-    "apify": 0,
+    "apify": 1796856703.6047745,
     "rapidapi": 0,
     "github_sponsors": 0,
     "mini_app": 0,
@@ -38,7 +38,8 @@
       "ads_revenue": 1,
       "affiliate_deals": 1,
       "printify": 1,
-      "itchio": 1
+      "itchio": 1,
+      "apify": 1
     }
   }
 }
