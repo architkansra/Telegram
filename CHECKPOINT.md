@@ -73,9 +73,11 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 5. B4/B5/B6 growth-gated: Edit menu me Monetization/Subscriptions/Suggested posts
    abhi nahi dikhte (1-subscriber channel) — subscribers badhne pe khud unlock honge.
    Category B ka manual kaam 100% complete.
-6. PENDING (user ne defer kiya): Tumblr OAuth 1.0a access token (consumer secret
-   chahiye jab user ready ho) + GitHub Sponsors staff approval (auto, wait only)
-7. Ab: pehla Yes-approval smoke test (channel post + devto/bluesky live), fir PR #1 merge
+6. PENDING (user ne defer kiya): GitHub Sponsors staff approval (auto, wait),
+   Telegram channel monetization toggles (subscribers pe auto-unlock),
+   PayPal/gateway account (OTP error tha, browser se retry karna hai).
+   Tumblr OAuth token DONE — secrets added, executor live.
+7. Ab: channel DP set, pehla Yes-approval smoke test (channel post + devto/bluesky live), fir PR #1 merge
 4. B7 parallel: GitHub Sponsors (Stripe bank link)
 5. Category C automation: RapidAPI listing, Mini App attach (abhi checklist mode)
 
