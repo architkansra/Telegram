@@ -29,6 +29,9 @@ class ArticleAgent(BaseAgent):
             topic = self.topics[self._index % len(self.topics)]
         self._index += 1
         content, approved = await self._write(topic)
+        from works import with_promo
+
+        content = with_promo("article", content)
         slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
         return [
             Proposal(

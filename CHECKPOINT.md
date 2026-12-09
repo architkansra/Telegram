@@ -294,3 +294,18 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    3.8 Flash -> 3) Groq gpt-oss-120b/20b. brain() + manager_review() dono me.
 5. Smoke12 4/4 (rank order nim>gemini>groq, manager chain alive) + smoke7 8/8
    regression. NIM_MODEL ab live-verified id pe.
+
+## Round: Marketing wiring — promo footer (user: "public tak pohnchega kaise?")
+1. Gap: poore system me zero cross-promotion tha — har post standalone ja rahi
+   thi, koi usse channel/newsletter/products pe nahi le ja raha tha.
+2. works.with_promo(kind, content): public kinds (article, post, digest, deal,
+   design, product, ebook) ke approved content me channel CTA footer inject.
+   Premium/checklist/spec clean rehte hain (paid/internal). Duplicate-safe
+   (agar AI khud channel mention kare to footer nahi judta).
+3. Wired in GenericWorkAgent.propose + ArticleAgent.propose (manager approval ke
+   BAAD append hota hai — manager promo ko QA me flag nahi kar sakta).
+4. Flywheel logic: content works (devto/wordpress/bluesky/tumblr/telegraph =
+   SEO + reach) har post ke footer se channel pe traffic laate hain; channel
+   subscribers = buyers for product works (gumroad/printify/itch/stars) +
+   newsletter subs (buttondown) + sponsors.
+5. Promo smoke 4/4 + smoke7 8/8 regression pass.

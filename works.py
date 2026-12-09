@@ -17,6 +17,21 @@ class Work:
     topics: list = field(default_factory=list)
 
 
+PROMO_FOOTER = (
+    "\n\n---\n\n"
+    "🤖 *Ye content AI agents ne khud banaya aur publish kiya.* "
+    "Roz automation + earning tips ke liye follow karo: "
+    "[@saanchitagents](https://t.me/saanchitagents)"
+)
+PUBLIC_KINDS = {"article", "post", "digest", "deal", "design", "product", "ebook"}
+
+
+def with_promo(kind: str, content: str) -> str:
+    if kind not in PUBLIC_KINDS or not content or "t.me/saanchitagents" in content:
+        return content
+    return content.rstrip() + PROMO_FOOTER
+
+
 CATALOG = [
     Work("devto", "dev.to article", 21600, "article", ["DEVTO_API_KEY"],
          ["AI tools for passive income", "Freelancing with AI agents", "Automation side hustles"]),
@@ -208,6 +223,7 @@ class GenericWorkAgent(BaseAgent):
             slug, content = make_draft(self.work, topic)
         else:
             slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
+        content = with_promo(self.work.kind, content)
         return [
             Proposal(
                 id="pending",
