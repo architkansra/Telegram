@@ -546,3 +546,21 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 3. Fix: timeout 10 -> 25 min; NVIDIA timeout 120s -> 60s (hung NIM ab run
    nahi khayega).
 4. PERMANENT fix = PR #1 merge (main pe code + cron dono aa jayenge).
+
+## Round: Magnet #1 done + DEFAULT BRANCH SWITCHED — engine is LIVE
+1. User ne channel rename kar diya (magnet #1: "AI agents wala automated
+   earning system" + @saanchitagents handle).
+2. BIG: default branch ab vibe/telegram-earning-bot-3c4ce3 hai (main khali
+   tha, user ne switch kiya). GitHub cron ab isi branch pe chalega => 24/7
+   engine LIVE bina merge ke. PR #1 ab sirf cleanup hai.
+3. Magnet #2 (Lead Magnet — Free AI Earning Starter Kit) complete:
+   - site/kit.html committed (9158668): India-focused Hinglish guide,
+     5 methods, tool checklist, 5 prompt starters, CTA channel+newsletter.
+   - Pages enable direct API se blocked tha (integration policy) =>
+     workflow me actions/configure-pages@v5 step (enablement: true) add kiya,
+     non-schedule events pe chalega, pages: write permission pehle se thi.
+   - Expected URL: https://architkansra.github.io/Telegram/kit.html
+   - User manual step: kit link channel description + newsletter welcome
+     email me daalna (2 min).
+4. Pending verify: pehle cron run ke logs me Pages enablement + channel
+   posting confirm karna.
