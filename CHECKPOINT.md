@@ -1,0 +1,79 @@
+# CHECKPOINT — Telegram Earning Bot (Project Diary)
+
+Har session ka poora record: kya bana, kyu, kya seekha. Naya session sabse pehle YE padhe.
+
+## Project kya hai
+Ek Telegram bot (`architkansra/Telegram`) jisme 19 earning works parallel chalte hain.
+User ka rule: **0% manual** — sirf Yes/No tap karna, initial account+key setup chhodkar.
+Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Actions hosting.
+
+## User ke non-negotiable rules
+- Ek hi bot, 19 ke 19 works, har ek ka Yes/No
+- Zero cost shuru me (koi bhi platform jo ₹0.1 bhi maange = rejected)
+- Bot sab kuch kare — sirf signup/OTP/key-paste manual (wo bhi one-time)
+- Control sirf Telegram se (`/jobs`, `/addtopic`, `/setinterval`) — file editing nahi
+- Insta/YouTube/Facebook excluded
+- ToS-safe: 30-min short scheduled runs (Clipping- repo pattern), keep-alive loop NAHI
+
+## Build history (kya hua, kyu)
+
+### Round 1 — Bot v1 (3 works)
+- ArticleAgent (Mistral → GitHub publish), SocialPostAgent (webhook), DailyReportAgent
+- PR #1 draft khola (`vibe/telegram-earning-bot-3c4ce3`)
+- Seekha: empty repo me branch push karne ke liye `main` banana pada,
+  orphan branch ko `git commit-tree -p FETCH_HEAD` se re-parent kiya
+
+### Round 2 — Hands-free + hosting
+- Telegram commands add kiye, `settings.py` (overrides.json), CHAT_ID env
+- Pehle 6-hour keep-alive workflow tha — user ne Clipping- repo pattern dikhaya
+- Switch: 30-min cron + `--run-once`, state repo me commit hoti hai
+- Seekha: GitHub pe "24/7" ka ToS-safe tareeka = short scheduled runs + state commit
+
+### Round 3 — Deep research (kaafi rounds)
+- Verified rejects: Medium ($5/mo), Hashnode ($5/mo June 2026), Etsy ($0.20/listing),
+  Lemon Squeezy (closed to new sellers Nov 2026), Shutterstock/Getty (AI ban),
+  Reddit (commercial ban), Patreon (read-only API), X API (paid)
+- Verified keepers: dev.to, Bluesky (1666/hr), Printify + Pop-Up Store, Pinterest
+  (sandbox-only, conditional), Tumblr, GitHub Sponsors (0% fee), Whop (conditional),
+  Buttondown (100 subs free), Draft2Digital, itch.io, Apify Store (20% cut),
+  RapidAPI (25% fee), Telegram Stars/paid-media/subscriptions/ads-revenue/suggested-posts
+- Final: 19 pure works + 3 conditional (Threads/Pinterest/Whop — excluded from catalog)
+
+### Round 4 — 19-work build
+- `works.py`: CATALOG (19 Work objects), `make_draft()` (10 kinds),
+  `GenericWorkAgent`, `build_work_agents()`
+- `executors.py`: GitHub contents API `commit_draft()` (422-sha retry pattern),
+  real executors (devto/bluesky/wordpress/buttondown/telegram_channel/stars/affiliate),
+  default `exec_draft` (repo archive), `set_bot()` se circular import avoid
+- `main.py` wiring: `register_agents()`, `last_run` due-check (har 30-min run me
+  sirf due agents tick hote hain — flood nahi)
+- Seekha: Telegraph ka naya account turant `ACCOUNT_NOT_FOUND` deta hai
+  (replication lag) → 4-retry backoff (3s,6s,9s) fix
+
+### Round 5 — Blogger replace
+- Blogger ka live publish Google OAuth one-time setup mangta hai = manual → rule break
+- Replace: **Telegraph** — zero key, bot khud `createAccount` karta hai,
+  token `state/telegraph_token.json` me (gitignored!)
+- LIVE PROOF: https://telegra.ph/Passive-income-systems-12-09 (bot ne khud banaya)
+
+## Current capability snapshot
+- 19 agents sab wired; 8 works live-publish capable abhi (keys aate hi),
+  Telegraph + channel bina key ke bhi publish karte hain
+- Baaki works draft-mode: approve karne pe repo me `drafts/<job>/` archive
+- Test proof: propose → Yes/No → executor dispatch → Hinglish error if key missing
+
+## Pending (exact next actions)
+1. User se: TELEGRAM_BOT_TOKEN + CHAT_ID (BotFather + userinfobot)
+2. Secrets set (`gh secret set`, fallback: manual Settings > Secrets > Actions)
+3. Pehli live fire + merge PR #1
+4. Phase 2 keys: channel, WordPress, Tumblr, Printify, Buttondown, itch.io
+5. Phase 3: Apify, D2D, Amazon, RapidAPI, Sponsors
+6. Category C automation: RapidAPI listing, Mini App attach (abhi checklist mode)
+
+## GIT lessons (dobarra na bhoolein)
+- History-rewrite push: plain `--force-with-lease` "stale info" deta hai —
+  `git ls-remote` se exact old sha lo, phir `--force-with-lease=<ref>:<sha>`
+- Integration se repo secrets LIST nahi ho sakte (403) — `gh secret set` try karo,
+  fail ho to user ko manual bolo
+- State repo me commit hoti hai isliye `state/telegraph_token.json` gitignored hai
+  (public repo = token leak warna)

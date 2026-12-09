@@ -274,6 +274,7 @@ async def run_once() -> None:
         except Exception:
             logging.exception("agent %s tick failed", agent.name)
     state["last_run"] = last_run
+    state["last_commit"] = os.getenv("GITHUB_SHA", state.get("last_commit"))
 
     state["update_offset"] = offset
     state["pending"] = [

@@ -1,0 +1,8 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "User se TELEGRAM_BOT_TOKEN + CHAT_ID paste hone hain -> gh secret set -> pehli live fire -> PR #1 merge"
+}

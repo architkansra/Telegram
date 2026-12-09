@@ -17,7 +17,14 @@ def load() -> dict:
                 return data
         except (json.JSONDecodeError, OSError):
             pass
-    return {"update_offset": None, "chat_id": None, "pending": []}
+    return {
+        "update_offset": None,
+        "chat_id": None,
+        "pending": [],
+        "last_run": {},
+        "last_commit": None,
+        "next_action": "Read CHECKPOINT.md pending section",
+    }
 
 
 def save(state: dict) -> None:
