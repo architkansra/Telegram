@@ -14,6 +14,8 @@ GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:ge
 GEMINI_BIG = "gemini-3.8-flash"
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 NIM_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
+GITHUB_MODELS_URL = "https://models.inference.ai.azure.com/chat/completions"
+GITHUB_MODEL = "gpt-4o-mini"
 MAX_REVIEW_ROUNDS = 3
 
 
@@ -94,6 +96,29 @@ async def _nim(model: str, messages: list, temperature: float, max_tokens: int) 
     return ""
 
 
+async def _github_models(messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.GITHUB_TOKEN:
+        return ""
+    try:
+        async with httpx.AsyncClient(timeout=90) as client:
+            response = await client.post(
+                GITHUB_MODELS_URL,
+                headers={"Authorization": f"Bearer {config.GITHUB_TOKEN}"},
+                json={
+                    "model": GITHUB_MODEL,
+                    "messages": messages,
+                    "temperature": temperature,
+                    "max_tokens": max_tokens,
+                },
+            )
+        if response.status_code == 200:
+            return _content(response.json())
+        logging.warning("github models brain fail (%s): %s", response.status_code, response.text[:120])
+    except Exception as exc:
+        logging.warning("github models brain error: %s", exc)
+    return ""
+
+
 async def brain(prompt: str, system: str = "", big: bool = False) -> str:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system_line = system or (
@@ -111,8 +136,10 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
     if text:
         return text
     if config.GROQ_API_KEY:
-        return await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600)
-    return ""
+        text = await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600)
+        if text:
+            return text
+    return await _github_models(messages, 0.8, 1600)
 
 
 async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
@@ -141,6 +168,8 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
         text = await _gemini(prompt, system, 0.3, 1200)
     if not text and config.GROQ_API_KEY:
         text = await _groq(BRAIN_BIG, nim_messages, 0.3, 1200)
+    if not text:
+        text = await _github_models(nim_messages, 0.3, 1200)
     if not text:
         return True, "", False
     text = re.sub(r"```(?:json)?", "", text)
@@ -187,6 +216,8 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
     if not text and config.GROQ_API_KEY:
         text = await _groq(BRAIN_FAST, nim_messages, 0.3, 1200)
     if not text:
+        text = await _github_models(nim_messages, 0.3, 1200)
+    if not text:
         return False, False
     text = re.sub(r"```(?:json)?", "", text)
     match = re.search(r"\{.*\}", text, re.S)
@@ -228,6 +259,8 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
         text = await _gemini(prompt, system, 0.4, 4000)
     if not text and config.GROQ_API_KEY:
         text = await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high")
+    if not text:
+        text = await _github_models(messages, 0.4, 4000)
     if not text:
         return ""
     text = re.sub(r"```(?:json)?", "", text)
@@ -277,6 +310,8 @@ async def council_fix(content: str, work_label: str, brief: str, topic: str, big
     if not text and config.GROQ_API_KEY:
         text = await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high")
     if not text:
+        text = await _github_models(messages, 0.4, 4000)
+    if not text:
         return content, False
     text = re.sub(r"```(?:json)?", "", text)
     if len(text.strip()) < 200:
@@ -306,6 +341,8 @@ async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, 
         text = await _gemini(prompt, system, 0.3, 1200)
     if not text and config.GROQ_API_KEY:
         text = await _groq(BRAIN_BIG, messages, 0.3, 1200, reasoning_effort="high")
+    if not text:
+        text = await _github_models(messages, 0.3, 1200)
     if not text:
         return False, ""
     text = re.sub(r"```(?:json)?", "", text)

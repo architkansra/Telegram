@@ -513,3 +513,13 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    "LINK PUBLISHED LINKS" section me dikhaye jaate hain (dedup, sab links).
 4. Smoke: smoke7 9/9 + WORKS_NEVER_ASKS_OK + SOCIAL_NEVER_ASKS_OK +
    LINK_IN_REPORT_OK.
+
+## Round: Brain #4 — GitHub Models (user request: "4th backup bana lo")
+1. User: Groq+Gemini+NVIDIA ke alawa ek aur backup brain.
+2. GitHub Models chuna (models.inference.ai.azure.com, gpt-4o-mini) —
+   naya signup nahi chahiye, existing GITHUB_TOKEN se chalta hai, free tier.
+3. llm._github_models() helper; teeno review chains (manager, post-manager,
+   ceo critique) + ceo_fix + council rewrite + brain() — sab me 4th fallback
+   ke roop me wired: NIM -> Gemini -> Groq -> GitHub Models.
+4. Smoke: smoke7 9/9 + GITHUB_MODELS_BRAIN4_OK (mocked 200 response, correct
+   endpoint + order verified).
