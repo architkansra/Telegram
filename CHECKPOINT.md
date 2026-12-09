@@ -472,3 +472,11 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 5. agents/report.py: Daily Report ab numbered sections + spacing. /pending
    bhi numbered.
 6. Smoke: CARD_FORMAT_OK + NO_REGENERATES_NEW_DRAFT_OK + smoke7 8/8.
+
+## Round: Interval boost (user request)
+1. User: din me 1 wale 2 kar do, hafte me 1 wale har 4 din kar do.
+2. 43200 (din me 2): telegraph, stars_paid_media, printify.
+3. 345600 (har 4 din): buttondown, star_subscriptions, suggested_posts,
+   itchio, gumroad.
+4. Baaki same (article/social 6h/4h, 12h wale, 30d milestone trackers).
+5. Smoke7 9/9 pass.
