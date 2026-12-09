@@ -19,8 +19,8 @@ Status legend: `[ ] pending | [x] done`
 
 - [x] **WordPress.com** -> `WORDPRESS_SITE_URL` + `WORDPRESS_ACCESS_TOKEN`
       developer.wordpress.com/apps OAuth app -> authorize -> Bearer token (free plan pe kaam karta hai)
-- [ ] **Tumblr** -> `TUMBLR_CONSUMER_KEY` + `TUMBLR_CONSUMER_SECRET` + `TUMBLR_OAUTH_TOKEN` + `TUMBLR_OAUTH_SECRET`
-      tumblr.com signup -> tumblr.com/oauth/apps -> register app -> keys
+- [x] **Tumblr** -> `TUMBLR_CONSUMER_KEY` + `TUMBLR_CONSUMER_SECRET`
+      tumblr.com signup -> tumblr.com/oauth/apps -> register app -> keys (access token baad me, bot live hote waqt)
 - [ ] **Printify** (POD, zero fees) -> `PRINTIFY_TOKEN` + `PRINTIFY_SHOP_ID`
       printify.com signup -> Pop-Up Store enable -> My Profile -> Connections -> Personal access tokens
 - [ ] **Buttondown** (newsletter) -> `BUTTONDOWN_API_KEY`
