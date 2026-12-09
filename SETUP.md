@@ -1,0 +1,54 @@
+# Key Setup Tracker
+
+Har platform ka account banao, key generate karo, aur mujhe do — main GitHub secrets me store kar dunga.
+
+Status legend: `[ ] pending | [x] done`
+
+## Phase 1 — Aaj (20 min, sabse aasan)
+
+- [ ] **Telegram Bot** -> `TELEGRAM_BOT_TOKEN` + `CHAT_ID`
+      @BotFather -> /newbot -> token copy | @userinfobot -> /start -> Id copy
+- [ ] **Telegram Channel** (deals/posting ke liye) -> `TELEGRAM_CHANNEL_ID`
+      Channel banao -> bot ko admin banao (post permission) -> @username ya -100... id
+- [ ] **Bluesky** -> `BLUESKY_HANDLE` + `BLUESKY_APP_PASSWORD`
+      bsky.app signup (email only) -> Settings -> App Passwords -> generate
+- [ ] **dev.to** -> `DEVTO_API_KEY`
+      dev.to signup -> Settings -> Extensions -> DEV Community API Keys -> generate
+
+## Phase 2 — Is hafte (30 min)
+
+- [ ] **WordPress.com** -> `WORDPRESS_SITE_URL` + `WORDPRESS_USER` + `WORDPRESS_APP_PASSWORD`
+      wordpress.com free site -> user profile -> Application Passwords generate
+- [ ] **Tumblr** -> `TUMBLR_CONSUMER_KEY` + `TUMBLR_CONSUMER_SECRET` + `TUMBLR_OAUTH_TOKEN` + `TUMBLR_OAUTH_SECRET`
+      tumblr.com signup -> tumblr.com/oauth/apps -> register app -> keys
+- [ ] **Printify** (POD, zero fees) -> `PRINTIFY_TOKEN` + `PRINTIFY_SHOP_ID`
+      printify.com signup -> Pop-Up Store enable -> My Profile -> Connections -> Personal access tokens
+- [ ] **Buttondown** (newsletter) -> `BUTTONDOWN_API_KEY`
+      buttondown.com signup (free 100 subs) -> Settings -> API keys
+- [ ] **itch.io** (digital products) -> `ITCHIO_API_KEY` + `ITCHIO_USER`
+      itch.io signup -> user settings -> API keys -> generate
+
+## Phase 3 — Advanced (jab Phase 1-2 chal raha ho)
+
+- [ ] **Draft2Digital** -> `D2D_API_KEY`
+      draft2digital.com signup -> API access request form
+- [ ] **Apify** (actors becho) -> `APIFY_TOKEN`
+      apify.com signup -> Settings -> Integrations -> API token
+- [ ] **RapidAPI** (API becho) -> apna Workers endpoint + `RAPIDAPI_APP_NAME`
+      Cloudflare Workers free deploy -> rapidapi.com/studio -> import OpenAPI
+- [ ] **Amazon Associates** (deals channel ke liye) -> `AMAZON_PARTNER_TAG`
+      affiliate-program.amazon.in signup (Telegram channel chalega)
+- [ ] **GitHub Sponsors** -> koi key nahi (same repo) — bas Sponsors profile enable karo
+- [ ] **Telegram Mini App** -> bot ke andar hi banta hai — alag key nahi
+
+## Conditional (approval ke baad)
+
+- [ ] Threads (Meta app review)
+- [ ] Pinterest (standard API access approval)
+- [ ] Whop (dashboard listing)
+
+## Rules
+
+- Keys kabhi code me nahi — sirf GitHub Secrets / .env me
+- Main key chat me paste karke bhej sakte ho, main turant secret set kar dunga
+- Ya khud daalo: Settings -> Secrets and variables -> Actions -> New repository secret
