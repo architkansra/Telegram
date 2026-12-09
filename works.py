@@ -21,7 +21,8 @@ PROMO_FOOTER = (
     "\n\n---\n\n"
     "🤖 *Ye content AI agents ne khud banaya aur publish kiya.* "
     "Roz automation + earning tips ke liye follow karo: "
-    "[@saanchitagents](https://t.me/saanchitagents)"
+    "[@saanchitagents](https://t.me/saanchitagents) "
+    "| 📬 Free newsletter: [buttondown.email/saanchit](https://buttondown.email/saanchit)"
 )
 PUBLIC_KINDS = {"article", "post", "digest", "deal", "design", "product", "ebook"}
 

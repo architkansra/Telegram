@@ -309,3 +309,13 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    subscribers = buyers for product works (gumroad/printify/itch/stars) +
    newsletter subs (buttondown) + sponsors.
 5. Promo smoke 4/4 + smoke7 8/8 regression pass.
+
+## Round: Marketing round 2 — SEO + README public marketing
+1. dev.to SEO: executors me DEVTO_TAG_WHITELIST (~25 tags) + _devto_tags() +
+   _devto_description() (140-char clean) — exec_devto payload me wired.
+2. Footer v2: PROMO_FOOTER me newsletter link added (buttondown.email/saanchit
+   live-verified 200). Promo smoke 4/4 + smoke7 8/8 pass.
+3. README.md poora rewrite — outdated Mistral/webhook/3-jobs content hataya,
+   ab: 19 works table, brain chain (NVIDIA>Gemini>Groq), manager flow, setup
+   secrets list, marketing flywheel section. Public Google-indexed page —
+   channel + newsletter links top pe.

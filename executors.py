@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import json
 import logging
+import re
 import os
 import time
 from datetime import datetime, timezone
@@ -97,6 +98,38 @@ def _key_missing(job: str, keys: list[str]) -> str:
     )
 
 
+DEVTO_TAG_WHITELIST = {
+    "ai": "ai", "artificialintelligence": "ai", "agents": "ai", "agent": "ai",
+    "automation": "automation", "automate": "automation", "workflow": "automation",
+    "productivity": "productivity", "tools": "productivity", "money": "career",
+    "earning": "career", "income": "career", "freelancing": "career", "career": "career",
+    "beginners": "beginners", "beginner": "beginners", "basics": "beginners",
+    "tutorial": "tutorial", "guide": "tutorial", "howto": "tutorial",
+    "python": "python", "javascript": "javascript", "webdev": "webdev",
+    "programming": "programming", "coding": "programming", "code": "programming",
+    "chatgpt": "ai", "llm": "ai", "gpt": "ai",
+}
+
+
+def _devto_tags(topic: str) -> list[str]:
+    words = re.findall(r"[a-zA-Z]+", (topic or "").lower())
+    tags = []
+    for word in words:
+        tag = DEVTO_TAG_WHITELIST.get(word)
+        if tag and tag not in tags:
+            tags.append(tag)
+        if len(tags) == 4:
+            break
+    return tags or ["ai", "automation"]
+
+
+def _devto_description(proposal: Proposal) -> str:
+    text = proposal.payload.get("content", proposal.body)
+    text = re.sub(r"[#*`_\[\]()>!\-]", " ", text or "")
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:140]
+
+
 async def exec_devto(proposal: Proposal) -> str:
     keys = _missing(["DEVTO_API_KEY"])
     if keys:
@@ -108,6 +141,8 @@ async def exec_devto(proposal: Proposal) -> str:
         "article": {
             "title": _title(proposal),
             "body_markdown": proposal.payload.get("content", proposal.body),
+            "description": _devto_description(proposal),
+            "tags": _devto_tags(proposal.payload.get("topic", "")),
             "published": True,
         }
     }

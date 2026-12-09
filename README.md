@@ -1,93 +1,81 @@
-# Telegram Earning Bot
+# Telegram Earning Bot — Saanchit Agents
 
-Ek hi Telegram bot ke andar multiple earning jobs 24/7 chalte hain. Aapko sirf **Yes / No** buttons tap karne hain — baaki saara kaam agents khud karte hain.
+Ek hi Telegram bot, **19 earning works**, ek team of AI agents jo sab kuch khud banati hai. Aapka kaam: sirf **Yes / No** buttons. Baaki — research, content, quality-check, publish, promotion — sab automatic.
+
+🤖 Channel: [@saanchitagents](https://t.me/saanchitagents) · 📬 Free newsletter: [buttondown.email/saanchit](https://buttondown.email/saanchit)
 
 ## Kaise kaam karta hai
 
 ```
-Agent (24/7 chalta hai)
-   -> kaam ka draft/proposal banata hai
-   -> Telegram par message + [Yes] [No] buttons
-   -> Yes  => agent turant execute karta hai (GitHub publish / webhook post)
-   -> No   => proposal reject, agent next kaam pe chala jata hai
+GitHub Actions cron (har 30 min, zero cost)
+   -> Research agent: trending topics, market/competition check
+   -> Work agent: draft banata hai (article / product / digest / design ...)
+   -> AI Manager: draft ko latest knowledge se QA karta hai
+        reject => khud remake karwata hai (max 3 rounds)
+        approve => auto-publish (ya Yes/No card, agar unsure ho)
+   -> Har public content ke saath CTA footer: channel + newsletter
+   -> Flywheel: content -> channel subscribers -> product buyers
 ```
 
-## Jobs (built-in)
+## 19 Works
 
-| Job | Kya karta hai | Approval ke baad |
+| Work | Kya karta hai | Publish kahan |
 |---|---|---|
-| `article` | AI se article likhta hai (Mistral API) | GitHub repo ke `articles/` folder me publish |
-| `social` | Social post ka draft banata hai | Webhook (Zapier/Make/Buffer etc.) par post |
-| `report` | Daily report bhejta hai (approval nahi chahiye) | Direct message |
+| Telegraph | Auto-generated articles | telegra.ph (zero signup) |
+| dev.to | SEO-tagged AI articles | dev.to |
+| WordPress | Blog posts | saanchitagents.wordpress.com |
+| Bluesky | Social posts | bsky.app |
+| Tumblr | Blog posts | tumblr.com |
+| Buttondown | Newsletter digest | buttondown.email/saanchit |
+| Gumroad | Digital products (ebook/packs) | gumroad.com |
+| itch.io | Game/asset product specs + uploads | itch.io |
+| Printify | Print-on-demand designs | printify.com pop-up store |
+| Draft2Digital | Ebook distribution | draft2digital.com |
+| Apify | Actor/scraper specs | apify.com |
+| RapidAPI | API listing (OpenAPI + GitHub Pages backend) | rapidapi.com |
+| Amazon Associates | Affiliate deal posts | affiliate links |
+| Mini App | Telegram Mini App code | GitHub Pages |
+| Stars paid content | Paid channel posts | @saanchitagents |
+| Star subscriptions | Monthly subs | @saanchitagents |
+| Suggested posts | Channel feed monetization | @saanchitagents |
+| Ads revenue | Channel milestone tracking | @saanchitagents |
+| Radar | Daily trend/market/competition research | bot reports |
 
-Naye jobs add karne ke liye `agents/` me naya agent banao aur `jobs.yaml` me enable karo — bot khud usko parallel chalayega.
+## Brain chain (smartness-ranked, fail-closed)
 
-## Setup
+1. **NVIDIA NIM** — `nvidia/nemotron-3-ultra-550b-a55b` (sabse smart, centre brain)
+2. **Gemini** — `gemini-3.8-flash` (single optional key)
+3. **Groq** — `openai/gpt-oss-120b` / `gpt-oss-20b`
+4. Sab fail => human card (kuch bhi bina quality-check publish nahi hota)
 
-1. **Telegram bot token lo**: Telegram me [@BotFather](https://t.me/BotFather) kholo -> `/newbot` -> token copy karo.
-2. **GitHub token lo**: [github.com/settings/tokens](https://github.com/settings/tokens) -> fine-grained token banao with `Contents: Read and write` permission on this repo.
-3. **Mistral API key** (optional, for AI articles): [console.mistral.ai](https://console.mistral.ai) se lo. Without it, template articles generate honge.
-4. **Posting webhook** (optional, for social jobs): Zapier/Make/Buffer ka webhook URL.
-5. Configure karo:
+AI Manager har draft ko 3 rounds tak QA karta hai; sirf approved content public jata hai.
 
-```bash
-cp .env.example .env
-# .env me tokens bharo
-pip install -r requirements.txt
-python main.py
-```
+## Setup (one-time)
 
-6. Telegram me apne bot ko `/start` bhejo — chat register ho jayega aur agents turant kaam shuru kar denge.
+1. Repo fork/clone karo, GitHub Actions already `*/30` cron pe hai.
+2. `Settings -> Secrets -> Actions` me keys daalo (sab free, koi card nahi):
+   `TELEGRAM_BOT_TOKEN`, `CHAT_ID`, `TELEGRAM_CHANNEL_ID`, `GROQ_API_KEY`, `NVIDIA_API_KEY`, `GEMINI_API_KEY` (optional), `DEVTO_API_KEY`, `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD`, `WORDPRESS_SITE_URL`, `WORDPRESS_ACCESS_TOKEN`, `TUMBLR_CONSUMER_KEY`, `TUMBLR_CONSUMER_SECRET`, `BUTTONDOWN_API_KEY`, `PRINTIFY_TOKEN`, `ITCHIO_API_KEY`, `ITCHIO_USER`, `GUMROAD_ACCESS_TOKEN`, `APIFY_TOKEN`, `RAPIDAPI_KEY`, `RAPIDAPI_OWNER_ID`, `GITHUB_TOKEN`.
+3. Bas. Bot khud account ke andar publish karega, state repo me commit karega (`state/state.json`), CHECKPOINT.md diary likhta hai.
 
-## Jobs customize karna
-
-`jobs.yaml` edit karo:
-
-```yaml
-article:
-  enabled: true
-  interval_seconds: 21600   # har 6 ghante me naya proposal
-  topics:
-    - "AI tools for passive income"
-    - "Freelancing tips for beginners"
-```
-
-- `interval_seconds` kam karo = zyada proposals
-- Topics apne hisaab se badlo = wahi earning content
-
-## 24/7 chalana - ZERO manual work
-
-### Option A: GitHub Actions pe (recommended, free, ToS-safe)
-1. Is repo me ye secrets add karo (Settings -> Secrets and variables -> Actions -> New repository secret):
-   - `TELEGRAM_BOT_TOKEN` - BotFather wala token
-   - `GITHUB_TOKEN` - contents write permission wala token (Actions ka built-in GITHUB_TOKEN bhi kaam karta hai)
-   - `MISTRAL_API_KEY` (optional) - AI articles ke liye
-   - `POSTING_WEBHOOK_URL` (optional) - social posts ke liye
-   - `CHAT_ID` (optional) - apna Telegram chat id, to /start bhi na karna pade
-2. Bas. Har 30 min me ek chhota run hota hai (2-5 min):
-   - pending approvals process karta hai (Telegram updates 24h tak store hote hain, to aap jab bhi Yes/No dabao, agle run me execute hoga)
-   - naye proposals Telegram pe bhejta hai
-   - apni state repo me commit kar deta hai (`state/state.json`)
-3. Ye pattern ToS-safe hai - lambi 24/7 running jobs nahi, chhote scheduled runs. Aapka PC band bhi ho to koi fark nahi padta.
-
-### Option B: VPS pe (instant approvals)
-- Railway / Render / Hetzner VPS: start command `python main.py` (long-polling mode, approve karte hi turant execute)
-
-## Sab kuch Telegram se control karo
+## Telegram control
 
 | Command | Kaam |
 |---|---|
-| `/start` | Chat register karna |
-| `/jobs` | Active jobs + schedule dekho |
-| `/addtopic <text>` | Naya article topic add karo |
-| `/setinterval <job> <seconds>` | Job ka schedule badlo |
+| `/start` | Chat register |
+| `/jobs` | Saare 19 works + schedule |
+| `/addtopic <text>` | Naya topic |
+| `/setinterval <job> <seconds>` | Schedule badlo |
 | `/pending` | Queue me pade proposals |
-| `/status` | Bot/repo status |
+| `/status` | Bot status |
 
-Files edit karne ki koi zaroorat nahi - sab bot ke andar se hota hai.
+## Marketing flywheel
 
+- Har public post ke footer me **channel CTA + newsletter link** (manager approval ke baad inject, duplicate-safe).
+- dev.to posts me **SEO tags + meta description** auto-generate.
+- Content works traffic laate hain -> channel/subscribers -> product works + newsletter + Stars monetization.
 
 ## Security
 
-- `.env` ko kabhi commit mat karo (already gitignored)
-- Telegram token aur GitHub token sirf environment me rakho
+- Keys sirf GitHub Secrets me — code me kabhi nahi.
+- Fail-closed: brain/manager down ho to content publish NAHI hota, human card aata hai.
+- ToS-safe hosting: chhote scheduled runs (30-min cron), koi keep-alive loop nahi.
