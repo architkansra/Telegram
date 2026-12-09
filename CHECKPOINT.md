@@ -93,3 +93,20 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
   fail ho to user ko manual bolo
 - State repo me commit hoti hai isliye `state/telegraph_token.json` gitignored hai
   (public repo = token leak warna)
+
+## Round: 3 Automation Upgrades (user "karo" approval)
+1. exec_printify REWRITTEN → full zero-click product pipeline: shops → PIL design render
+   (2000×2400 PNG, DejaVu fallback) → base64 upload → blueprint (tee preferred) →
+   print provider → 3 variants → create ($14.99) → publish. Fake-API smoke: LIVE message OK.
+2. exec_gumroad: file attach added (presign → S3 PUT → complete → PUT product files[]).
+   BUG FIX mila: attach block `async with` ke BAHAR closed client use kar raha tha →
+   har baar silent RuntimeError. Ab andar move kiya. Smoke: LIVE, draft+warning,
+   attach-fail fallback — teeno pass.
+3. exec_mini_app: MINI_APP_URL gate HATA diya (obsolete tha) — ab bot khud site/index.html
+   commit karta hai (storefront HTML), GitHub Pages enable (201/204/409=ready),
+   Pages URL derive karke setChatMenuButton lagata hai. Smoke: full path + Pages-fail
+   fallback pass.
+4. Infra: requirements.txt me Pillow==11.0.0, bot.yml permissions me pages: write.
+5. Seekha: `async with` scope se bahar client use = silent try/except me dafan bug —
+   smoke test hi pakadta hai, compile nahi.
+6. Ab: pehla user Yes-approval smoke test, fir PR #1 merge.

@@ -395,23 +395,40 @@ async def exec_apify(proposal: Proposal) -> str:
 
 async def exec_mini_app(proposal: Proposal) -> str:
     path = await _archive(proposal)
-    if not config.MINI_APP_URL:
-        guide = (
-            "[1-CLICK MANUAL] Mini App ka code bot bana dega. "
-            "Jab URL ready ho, MINI_APP_URL secret me daalo — "
-            "bot menu button KHUD attach kar dega, tumhara koi click nahi."
-        )
-        return _archived(f"Mini App milestone draft saved.\n\n{guide}", path)
-    bot = _bot()
-    if bot is None:
-        return _archived("Bot instance nahi mila, baad me dobara try hoga.", path)
+    if not config.GITHUB_TOKEN:
+        return _key_missing("Mini App", ["GITHUB_TOKEN"])
     from telegram import MenuButtonWebApp, WebAppInfo
 
+    site_ok = await commit_site_file("site/index.html", _storefront_html())
+    if not site_ok:
+        return _archived(
+            "Mini App site commit fail (GITHUB_TOKEN?). Draft safe: " + path,
+            path,
+        )
+    pages_url = _pages_url()
+    headers = {"Authorization": f"Bearer {config.GITHUB_TOKEN}", "Accept": "application/vnd.github+json"}
+    async with httpx.AsyncClient(timeout=60) as client:
+        enable = await client.post(
+            f"https://api.github.com/repos/{config.GITHUB_REPO}/pages",
+            headers=headers,
+            json={"source": {"branch": config.GITHUB_BRANCH, "path": "/"}},
+        )
+    pages_ready = enable.status_code in (201, 204, 409)
+    if not pages_ready:
+        return _archived(
+            f"Mini App site bana diya ({pages_url}) par Pages enable nahi hua ({enable.status_code}). "
+            "Repo Settings -> Pages -> branch select karo (1 click), phir menu button khud lag jayega. "
+            "Draft safe: " + path,
+            path,
+        )
+    bot = _bot()
+    if bot is None:
+        return _archived(f"Mini App site live: {pages_url} (menu button agli run pe attach hoga). Draft safe: {path}", path)
     await bot.set_chat_menu_button(
-        menu_button=MenuButtonWebApp(text="Open App", web_app=WebAppInfo(url=config.MINI_APP_URL))
+        menu_button=MenuButtonWebApp(text="Open App", web_app=WebAppInfo(url=pages_url))
     )
     return _archived(
-        f"Mini App menu button KHUD attach ho gaya (zero click!). URL: {config.MINI_APP_URL}",
+        f"Mini App ZERO-CLICK LIVE! Site: {pages_url} + menu button attach ho gaya. Draft backup: {path}",
         path,
     )
 
@@ -489,34 +506,199 @@ async def exec_telegraph(proposal: Proposal) -> str:
     return _archived(f"Telegraph pe live publish ho gaya: {page_url}", path)
 
 
+def _load_bold_font(size: int):
+    candidates = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    ]
+    try:
+        import matplotlib
+
+        candidates.append(
+            os.path.join(os.path.dirname(matplotlib.__file__), "mpl-data", "fonts", "ttf", "DejaVuSans-Bold.ttf")
+        )
+    except Exception:
+        pass
+    from PIL import ImageFont
+
+    for path in candidates:
+        try:
+            return ImageFont.truetype(path, size)
+        except Exception:
+            continue
+    return ImageFont.load_default()
+
+
+def _render_design_png(quote: str):
+    try:
+        import io
+        import textwrap
+
+        from PIL import Image, ImageDraw
+    except Exception:
+        return None
+    w, h = 2000, 2400
+    img = Image.new("RGB", (w, h), (250, 248, 243))
+    d = ImageDraw.Draw(img)
+    font = _load_bold_font(150)
+    lines = textwrap.wrap(quote, width=16)[:6]
+    if not lines:
+        lines = ["Saanchit Agents"]
+    bbox = d.textbbox((0, 0), "Ag", font=font)
+    line_h = (bbox[3] - bbox[1]) + 60
+    y = (h - line_h * len(lines)) // 2
+    for line in lines:
+        lb = d.textbbox((0, 0), line, font=font)
+        x = (w - (lb[2] - lb[0])) // 2
+        d.text((x, y), line, font=font, fill=(35, 30, 60))
+        y += line_h
+    d.ellipse([w // 2 - 60, h - 260, w // 2 + 60, h - 140], fill=(0, 230, 190))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+async def commit_site_file(path: str, content: str) -> bool:
+    token = config.GITHUB_TOKEN
+    if not token:
+        return False
+    encoded = base64.b64encode(content.encode()).decode()
+    url = f"https://api.github.com/repos/{config.GITHUB_REPO}/contents/{path}"
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    body = {"message": f"site update: {path}", "content": encoded, "branch": config.GITHUB_BRANCH}
+    async with httpx.AsyncClient(timeout=60) as client:
+        response = await client.put(url, headers=headers, json=body)
+        if response.status_code == 422:
+            sha = await client.get(f"{url}?ref={config.GITHUB_BRANCH}", headers=headers)
+            if sha.status_code == 200:
+                body["sha"] = sha.json()["sha"]
+                response = await client.put(url, headers=headers, json=body)
+        return response.status_code < 300
+    return False
+
+
+def _pages_url() -> str:
+    owner, name = config.GITHUB_REPO.split("/", 1)
+    return f"https://{owner}.github.io/{name}/"
+
+
+def _storefront_html() -> str:
+    return """<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saanchit Agents Store</title>
+<style>
+body{font-family:sans-serif;background:#1a0f3c;color:#fff;margin:0;text-align:center;padding:40px}
+h1{color:#00e6be}p{color:#cfc6ff}
+.card{background:#2c1a66;border-radius:16px;padding:24px;max-width:420px;margin:20px auto}
+a{color:#00e6be}
+</style></head><body>
+<h1>Saanchit Agents</h1>
+<p>AI agents wala automated earning system</p>
+<div class="card"><h3>Merch</h3><p>T-shirts &amp; designs (Printify)</p><a href="https://saanchitkannsra.printify.me" target="_blank">Visit store</a></div>
+<div class="card"><h3>Ebooks</h3><p>Guides &amp; prompt packs (Gumroad)</p><a href="https://gumroad.com" target="_blank">Coming up</a></div>
+<div class="card"><h3>Newsletter</h3><p>Weekly AI earning digest</p><a href="https://buttondown.email/saanchit" target="_blank">Subscribe</a></div>
+<p>24/7 automated - just approve</p>
+</body></html>"""
+
+
 async def exec_printify(proposal: Proposal) -> str:
-    keys = _missing([])
     if not config.PRINTIFY_TOKEN:
         await _archive(proposal)
         return _key_missing("Printify", ["PRINTIFY_TOKEN"])
     headers = {"Authorization": f"Bearer {config.PRINTIFY_TOKEN}"}
-    async with httpx.AsyncClient(timeout=60) as client:
+    path = await _archive(proposal)
+    quote = _title(proposal)
+    async with httpx.AsyncClient(timeout=120) as client:
         shops = await client.get("https://api.printify.com/v1/shops.json", headers=headers)
-        shops.raise_for_status()
+        if shops.status_code != 200:
+            return _archived(f"Printify shops fetch fail ({shops.status_code}). Draft safe: {path}", path)
         shop_list = shops.json()
         if not shop_list:
-            path = await _archive(proposal)
-            return _archived("Printify token sahi hai par koi shop nahi mila — Pop-Up Store on karo.", path)
+            return _archived(f"Printify token sahi hai par koi shop nahi mila — Pop-Up Store on karo. Draft safe: {path}", path)
         shop = shop_list[0]
         shop_id = config.PRINTIFY_SHOP_ID or str(shop["id"])
-        products = await client.get(
-            f"https://api.printify.com/v1/shops/{shop_id}/products.json?limit=20",
+
+        image_b64 = _render_design_png(quote)
+        image_id = ""
+        if image_b64:
+            up = await client.post(
+                "https://api.printify.com/v1/uploads/images.json",
+                headers=headers,
+                json={
+                    "file_name": f"design-{quote[:20].strip().replace(' ', '-') or 'agents'}.png",
+                    "contents": f"data:image/png;base64,{image_b64}",
+                },
+            )
+            if up.status_code in (200, 201):
+                image_id = up.json().get("id", "")
+
+        blueprints = await client.get("https://api.printify.com/v1/catalog/blueprints.json", headers=headers)
+        blueprint_id = ""
+        if blueprints.status_code == 200:
+            bp_list = blueprints.json()
+            tee = next((b for b in bp_list if "tee" in str(b.get("title", "")).lower()), None)
+            chosen = tee or (bp_list[0] if bp_list else None)
+            blueprint_id = str(chosen["id"]) if chosen else ""
+        if not blueprint_id:
+            return _archived(f"Printify blueprint catalog fetch fail. Draft safe: {path}", path)
+
+        providers = await client.get(
+            f"https://api.printify.com/v1/catalog/blueprints/{blueprint_id}/print_providers.json", headers=headers
+        )
+        if providers.status_code != 200 or not providers.json():
+            return _archived(f"Printify print-provider fetch fail. Draft safe: {path}", path)
+        provider_id = str(providers.json()[0]["id"])
+
+        variants = await client.get(
+            f"https://api.printify.com/v1/catalog/blueprints/{blueprint_id}/{provider_id}/variants.json",
             headers=headers,
         )
-        products.raise_for_status()
-        live = [p["title"] for p in products.json().get("data", [])]
-    listing = proposal.payload.get("content", proposal.body)
-    path = await _archive(proposal)
-    summary = (
-        f"Printify shop '{shop.get('title')}' connected — {len(live)} live products.\n"
-        "New listing plan approved:\n" + listing[:300]
-    )
-    return _archived(summary, path)
+        if variants.status_code != 200 or not variants.json():
+            return _archived(f"Printify variants fetch fail. Draft safe: {path}", path)
+        variant_list = variants.json()[:3]
+        variant_ids = [str(v["id"]) for v in variant_list]
+
+        payload = {
+            "title": quote[:80],
+            "description": f"{quote} — automated by Saanchit Agents.",
+            "blueprint_id": int(blueprint_id),
+            "print_provider_id": int(provider_id),
+            "variants": [{"id": int(vid), "price": 1499, "is_enabled": True} for vid in variant_ids],
+        }
+        if image_id:
+            payload["print_areas"] = [
+                {
+                    "variant_ids": [int(vid) for vid in variant_ids],
+                    "placeholders": [
+                        {
+                            "position": "front",
+                            "images": [{"id": image_id, "x": 0.5, "y": 0.5, "scale": 1, "angle": 0}],
+                        }
+                    ],
+                }
+            ]
+        create = await client.post(
+            f"https://api.printify.com/v1/shops/{shop_id}/products.json", headers=headers, json=payload
+        )
+        if create.status_code not in (200, 201):
+            return _archived(
+                f"Printify product create fail ({create.status_code}): {create.text[:200]} Draft safe: {path}", path
+            )
+        product = create.json()
+        product_id = product.get("id", "")
+        pub = await client.post(
+            f"https://api.printify.com/v1/shops/{shop_id}/products/{product_id}/publish.json",
+            headers=headers,
+            json={"title": True, "description": True, "images": True, "variants": True, "tags": True},
+        )
+        status = "LIVE publish ho gaya!" if pub.status_code in (200, 201) else "ban gaya (publish pending)."
+        design_note = "bot-generated design ke saath" if image_id else "design ke bina (image render fail hua tha)"
+        return _archived(
+            f"Printify product {status} {design_note} "
+            f"(shop: {shop.get('title')}, $14.99). "
+            f"Console: https://printify.com/app/products/{product_id} Draft backup: {path}",
+            path,
+        )
 
 
 async def exec_gumroad(proposal: Proposal) -> str:
@@ -541,21 +723,47 @@ async def exec_gumroad(proposal: Proposal) -> str:
                 "description": proposal.payload.get("content", proposal.body)[:5000],
             },
         )
-    if create.status_code not in (200, 201):
-        return _archived(
-            f"Gumroad product create fail ({create.status_code}): {create.text[:200]} "
-            f"Sales ab tak: {len(sales)}, ${total:.2f}. Draft safe: {path}",
-            path,
-        )
-    data = create.json().get("data") or create.json()
-    product = data.get("product", data) if isinstance(data, dict) else {}
+        if create.status_code not in (200, 201):
+            return _archived(
+                f"Gumroad product create fail ({create.status_code}): {create.text[:200]} "
+                f"Sales ab tak: {len(sales)}, ${total:.2f}. Draft safe: {path}",
+                path,
+            )
+        data = create.json().get("data") or create.json()
+        product = data.get("product", data) if isinstance(data, dict) else {}
+        product_id = product.get("id", "")
+        if product_id:
+            try:
+                body = proposal.payload.get("content", proposal.body)
+                presign = await client.post(
+                    "https://api.gumroad.com/v2/uploads/presign",
+                    params={"access_token": token},
+                    data={"name": f"{product.get('permalink', 'ebook') or 'ebook'}.txt", "file_size": str(len(body.encode()))},
+                )
+                if presign.status_code in (200, 201):
+                    upload = presign.json().get("data") or presign.json()
+                    upload_url = upload.get("presigned_url") or upload.get("url") or ""
+                    upload_id = upload.get("id", "")
+                    if upload_url and upload_id:
+                        await client.put(upload_url, content=body.encode(), headers={"Content-Type": "text/plain"})
+                        await client.post(
+                            f"https://api.gumroad.com/v2/uploads/{upload_id}/complete",
+                            params={"access_token": token},
+                        )
+                        await client.put(
+                            f"https://api.gumroad.com/v2/products/{product_id}",
+                            params={"access_token": token},
+                            data={"files[]": upload_id},
+                        )
+            except Exception as exc:
+                logging.warning("gumroad file attach skipped: %s", exc)
     published = product.get("published")
     warning = data.get("warning") or product.get("warning")
     url = product.get("short_url") or product.get("preview_url") or ""
     sales_note = f"Sales ab tak: {len(sales)}, ${total:.2f}. "
     if published:
         return _archived(
-            f"Gumroad product ZERO-CLICK LIVE ho gaya! 🎉 {url} {sales_note}Draft backup: {path}",
+            f"Gumroad product ZERO-CLICK LIVE ho gaya! \U0001f389 {url} {sales_note}Draft backup: {path}",
             path,
         )
     note = f" Warning: {warning}" if warning else ""
