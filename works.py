@@ -152,6 +152,26 @@ def make_draft(work: Work, topic: str) -> tuple[str, str]:
     return slug, content
 
 
+BIG_BRAIN_JOBS = {"article", "gumroad", "itchio", "printify"}
+
+
+async def make_ai_draft(work: Work, topic: str) -> str:
+    from llm import brain
+
+    big = work.name in BIG_BRAIN_JOBS
+    system = (
+        f"You generate ready-to-publish content for the '{work.label}' work "
+        "of an automated online-earning system. Content must be complete, "
+        "specific and immediately usable."
+    )
+    prompt = (
+        f"Topic: {topic}\n"
+        "Write complete ready-to-publish content in markdown. "
+        "Start with a title heading."
+    )
+    return await brain(prompt, system=system, big=big)
+
+
 class GenericWorkAgent(BaseAgent):
     def __init__(self, queue, notifier, work: Work) -> None:
         super().__init__(queue, notifier, work.interval_seconds)
@@ -162,7 +182,11 @@ class GenericWorkAgent(BaseAgent):
     async def propose(self) -> list[Proposal]:
         topic = self.work.topics[self._index % len(self.work.topics)] if self.work.topics else self.work.label
         self._index += 1
-        slug, content = make_draft(self.work, topic)
+        content = await make_ai_draft(self.work, topic)
+        if not content:
+            slug, content = make_draft(self.work, topic)
+        else:
+            slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
         return [
             Proposal(
                 id="pending",

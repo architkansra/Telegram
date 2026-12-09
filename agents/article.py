@@ -61,29 +61,17 @@ class ArticleAgent(BaseAgent):
         return f"Published to {config.GITHUB_REPO}:{path}"
 
     async def _write(self, topic: str) -> str:
-        if not config.MISTRAL_API_KEY:
-            return self._template_article(topic)
-        payload = {
-            "model": "mistral-small-latest",
-            "messages": [
-                {
-                    "role": "system",
-                    "content": (
-                        "You are a professional blog writer. Write a complete, "
-                        "original, engaging article in markdown with headings."
-                    ),
-                },
-                {"role": "user", "content": f"Write an original article about: {topic}"},
-            ],
-        }
-        async with httpx.AsyncClient(timeout=120) as client:
-            response = await client.post(
-                MISTRAL_URL,
-                headers={"Authorization": f"Bearer {config.MISTRAL_API_KEY}"},
-                json=payload,
-            )
-            response.raise_for_status()
-            return response.json()["choices"][0]["message"]["content"]
+        from llm import brain
+
+        ai_article = await brain(
+            f"Write an original article about: {topic}",
+            system=(
+                "You are a professional blog writer. Write a complete, "
+                "original, engaging article in markdown with headings."
+            ),
+            big=True,
+        )
+        return ai_article or self._template_article(topic)
 
     def _template_article(self, topic: str) -> str:
         return (

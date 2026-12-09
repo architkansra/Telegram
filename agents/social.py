@@ -15,8 +15,18 @@ class SocialPostAgent(BaseAgent):
         self.templates = templates
 
     async def propose(self) -> list[Proposal]:
-        template = random.choice(self.templates)
-        text = template.format(topic=random.choice(self.topics()))
+        topic = random.choice(self.topics())
+        from llm import brain
+
+        text = await brain(
+            f"Write one short social media post (max 220 characters) about: {topic}. "
+            "Include 2-3 relevant hashtags. No quotes around the text.",
+            system="You write punchy, human-sounding viral-style posts.",
+            big=False,
+        )
+        if not text:
+            text = random.choice(self.templates).format(topic=topic)
+        text = text.strip().strip('"')
         return [
             Proposal(
                 id="pending",

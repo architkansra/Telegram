@@ -127,3 +127,19 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    upload-fail fallback \u2014 4/4 pass.
 6. User-side ek baar: rapidapi.com provider account -> RAPIDAPI_KEY + RAPIDAPI_OWNER_ID
    secrets. Payout PayPal-only (25% fee).
+
+## Round: Groq Central AI Brain (user done + "make it everything")
+1. llm.py naya module: brain(prompt, system, big) -> Groq chat completions.
+   Routing: big=True = llama-3.3-70b-versatile (1000/day, quality), default =
+   llama-3.1-8b-instant (14400/day, fast). System prompt me today's date = time-aware
+   content. Koi bhi fail (quota/429/network) -> "" return, caller template pe girta hai.
+2. Wiring: works.py GenericWorkAgent ab make_ai_draft() pehle try karta hai
+   (BIG_BRAIN_JOBS = article/gumroad/itchio/printify -> 70B, baaki 8B);
+   ArticleAgent ka Mistral code replace (Groq 70B); SocialAgent punchy posts (8B);
+   ReportAgent "Tip of the day" (8B).
+3. Quota math: ~900 drafts/day projected vs 15,400 combined free quota -> ~6% use.
+4. Infra: config.GROQ_API_KEY, bot.yml env, .env.example.
+5. Smoke 7/7: no-key, happy big, model routing, 429 fallback, work AI draft,
+   article AI + template fallback, social AI. (Real 401 bhi dekha = invalid key
+   detect hota hai, crash nahi.)
+6. Ab: pehla Yes-approval smoke test, fir PR #1 merge.

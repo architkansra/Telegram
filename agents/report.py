@@ -12,12 +12,22 @@ class DailyReportAgent(BaseAgent):
             proposal = self.queue.get(proposal_id)
             if proposal is not None:
                 lines.append(f"  - [{proposal.job}] {proposal.title}")
+        from llm import brain
+
+        tip = await brain(
+            "Give one short practical tip (max 120 characters) about "
+            "automating online earning with AI agents.",
+            big=False,
+        )
+        body = "Daily report\n" + "\n".join(lines)
+        if tip:
+            body += f"\n\nTip of the day: {tip.strip()}"
         return [
             Proposal(
                 id="pending",
                 job=self.name,
                 title="Daily report",
-                body="Daily report\n" + "\n".join(lines),
+                body=body,
                 requires_approval=False,
             )
         ]
