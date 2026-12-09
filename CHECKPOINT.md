@@ -63,12 +63,11 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 - Test proof: propose → Yes/No → executor dispatch → Hinglish error if key missing
 
 ## Pending (exact next actions)
-1. User se: TELEGRAM_BOT_TOKEN + CHAT_ID (BotFather + userinfobot)
-2. Secrets set (`gh secret set`, fallback: manual Settings > Secrets > Actions)
-3. Pehli live fire + merge PR #1
-4. Phase 2 keys: channel, WordPress, Tumblr, Printify, Buttondown, itch.io
-5. Phase 3: Apify, D2D, Amazon, RapidAPI, Sponsors
-6. Category C automation: RapidAPI listing, Mini App attach (abhi checklist mode)
+1. DONE: B1 channel ban gaya -> t.me/saanchitagents (public)
+2. User se: TELEGRAM_CHANNEL_ID (@saanchitagents) + TELEGRAM_BOT_TOKEN + CHAT_ID secrets
+3. B2: bot ko channel admin banao (Post Messages permission) -> pehli live fire + merge PR #1
+4. B7 parallel: GitHub Sponsors (Stripe bank link)
+5. Category C automation: RapidAPI listing, Mini App attach (abhi checklist mode)
 
 ## GIT lessons (dobarra na bhoolein)
 - History-rewrite push: plain `--force-with-lease` "stale info" deta hai —
