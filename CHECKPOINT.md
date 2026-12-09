@@ -833,3 +833,19 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    hai (no_draft / fail diagnosis) - agli cycle auto-retry.
 4. Tests: /tmp/test_retrytillpass.py + /tmp/test_postretry.py + sab purane
    suites pass. Compile OK.
+
+## Round: Link-content-verify bomb (user: link khol ke content check ho)
+1. Naya verify_link_content(): post hue har published link (max 3) ko kholta
+   hai - HTTP status + page ka asli text (HTML strip karke) check karta hai.
+2. Verdicts:
+   - page < 200 chars -> "link_empty" error (khali page live dikh raha tha)
+   - hamare content ke keywords (title/body se 8) page pe hi nahi mile ->
+     "link_no_content" error (post hua par dikha nahi)
+   - keywords mile -> "link_content_ok" event (n/8 keywords, chars)
+   - x.com/twitter/t.me/instagram/facebook auth-walls -> status-only ok
+     (JS app pe keyword check false-positive nahi dena chahiye)
+   - 404/5xx/timeout -> purana "dead_link" error
+3. base.tick ab posted links pe check_links + verify_link_content dono
+   chalata hai - "PUBLISHED LINKS" wali report ka har link verified.
+4. Tests: /tmp/test_linkcontent.py (local HTTP server se 4 scenarios) + sab
+   purane suites pass. Compile OK.

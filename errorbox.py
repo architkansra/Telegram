@@ -53,6 +53,74 @@ async def check_links(links) -> None:
 
     await asyncio.gather(*(one(u) for u in list(links)[:5]))
 
+
+_AUTH_WALL_PREFIXES = (
+    "https://x.com",
+    "https://twitter.com",
+    "https://t.me",
+    "https://telegram.me",
+    "https://www.instagram.com",
+    "https://facebook.com",
+    "https://www.facebook.com",
+)
+
+
+def _strip_html(html: str) -> str:
+    import re as re_mod
+
+    text = re_mod.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html or "", flags=re_mod.S | re_mod.I)
+    text = re_mod.sub(r"<[^>]+>", " ", text)
+    return re_mod.sub(r"\s+", " ", text).strip()
+
+
+async def verify_link_content(links, expected_text: str) -> None:
+    import asyncio
+    import httpx
+    import re
+
+    keywords = [
+        w
+        for w in re.sub(r"[^a-z0-9 ]", " ", (expected_text or "").lower()).split()
+        if len(w) > 5
+    ][:8]
+
+    async def one(url: str) -> None:
+        low = url.lower()
+        auth_wall = any(low.startswith(p) for p in _AUTH_WALL_PREFIXES)
+        try:
+            async with httpx.AsyncClient(
+                timeout=15, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0"}
+            ) as client:
+                response = await client.get(url)
+            if response.status_code >= 400:
+                record_error("dead_link", f"{url}: HTTP {response.status_code}")
+                return
+            if auth_wall:
+                record_event("link_content_ok", "publish", f"{url} (auth-wall, status-only ok)")
+                return
+            text = _strip_html(response.text).lower()
+            if len(text) < 200:
+                record_error("link_empty", f"{url}: page khali/near-empty ({len(text)} chars)")
+                return
+            hits = 0
+            if keywords:
+                hits = sum(1 for k in keywords if k in text)
+                if hits == 0:
+                    record_error(
+                        "link_no_content",
+                        f"{url}: page live hai par hamara content nahi mila ({len(text)} chars)",
+                    )
+                    return
+            record_event(
+                "link_content_ok",
+                "publish",
+                f"{url} ({hits}/{len(keywords) if keywords else 'n/a'} keywords, {len(text)} chars)",
+            )
+        except Exception as exc:
+            record_error("dead_link", f"{url}: {type(exc).__name__}")
+
+    await asyncio.gather(*(one(u) for u in list(links)[:3]))
+
 STATE_DIR = os.path.join("state")
 ERRORS_PATH = os.path.join(STATE_DIR, "errors.jsonl")
 MESSAGES_PATH = os.path.join(STATE_DIR, "messages.jsonl")
