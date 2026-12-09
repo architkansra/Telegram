@@ -351,12 +351,9 @@ async def exec_affiliate(proposal: Proposal) -> str:
     if keys:
         await _archive(proposal)
         return _key_missing("Amazon Associates", keys)
+    result = await _send_channel(proposal.payload.get("content", proposal.body))
     path = await _archive(proposal)
-    return _archived(
-        f"Deal draft ready hai (tag: {config.AMAZON_PARTNER_TAG}). "
-        "Channel pe post karne ke liye telegram_channel approval do ya is draft ko use karo.",
-        path,
-    )
+    return _archived(f"Deal channel pe post hui (tag: {config.AMAZON_PARTNER_TAG}). {result}", path)
 
 
 def _tumblr_auth_header(method: str, url: str, body_params: dict) -> str:

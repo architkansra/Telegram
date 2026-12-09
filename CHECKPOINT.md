@@ -523,3 +523,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    ke roop me wired: NIM -> Gemini -> Groq -> GitHub Models.
 4. Smoke: smoke7 9/9 + GITHUB_MODELS_BRAIN4_OK (mocked 200 response, correct
    endpoint + order verified).
+
+## Round: Amazon deals live (user: "amazon ka kuch kar hi nahi rahe?")
+1. Honest audit: affiliate_deals har 5 ghante deal post banata tha (tag
+   saanchitagent-21 ke sath) par sirf repo me draft save hota tha — public
+   post nahi hota, isliye clicks/sales ka chance zero tha.
+2. Fix: exec_affiliate ab _send_channel() se deal content seedha
+   @saanchitagents channel pe auto-post karta hai (telegram_channel ke same
+   mechanism se), fir draft archive hota hai. Zero-approval flow ke sath
+   consistent.
+3. Amazon rule note: 3 mahine me 3 sales chahiye warna review — isliye
+   public posting zaroori thi.
+4. Smoke7 9/9 pass.
