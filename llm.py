@@ -49,7 +49,7 @@ async def _gemini(prompt: str, system: str, temperature: float, max_tokens: int)
     return ""
 
 
-async def _groq(model: str, messages: list, temperature: float, max_tokens: int) -> str:
+async def _groq(model: str, messages: list, temperature: float, max_tokens: int, reasoning_effort: str = "low") -> str:
     try:
         async with httpx.AsyncClient(timeout=90) as client:
             response = await client.post(
@@ -60,7 +60,7 @@ async def _groq(model: str, messages: list, temperature: float, max_tokens: int)
                     "messages": messages,
                     "temperature": temperature,
                     "max_tokens": max_tokens,
-                    "reasoning_effort": "low",
+                    "reasoning_effort": reasoning_effort,
                 },
             )
         if response.status_code == 200:
@@ -203,6 +203,40 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
     return False, False
 
 
+async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bool) -> str:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY:
+        return ""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    system = (
+        "You are the CEO of the publishing system with FULL authority and MAXIMUM "
+        f"reasoning power. Think harder, step by step, deeply. Today is {today}. "
+        "Both the QA manager and the post-manager rejected this draft, but you have "
+        "the final say. Rewrite it end-to-end: fix every factual, structural and "
+        "clarity problem, make it genuinely worth publishing for the public. "
+        "Return ONLY the full corrected content in markdown, nothing else."
+    )
+    prompt = f"Topic: {topic}\nWork: {work_label}\n"
+    if brief:
+        prompt += f"Latest research:\n{brief}\n"
+    prompt += f"\nDraft to fix and finalize:\n{content[:3000]}"
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt},
+    ]
+    text = await _nim(NIM_MODEL, messages, 0.4, 4000)
+    if not text:
+        text = await _gemini(prompt, system, 0.4, 4000)
+    if not text and config.GROQ_API_KEY:
+        text = await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high")
+    if not text:
+        return ""
+    text = re.sub(r"```(?:json)?", "", text)
+    if len(text.strip()) < 200:
+        logging.warning("ceo fix too short: %s", text[:120])
+        return ""
+    return text
+
+
 async def polish_until_approved(content: str, work_label: str, topic: str, big: bool) -> tuple[str, bool]:
     from radar import research_brief
 
@@ -234,4 +268,8 @@ async def polish_until_approved(content: str, work_label: str, topic: str, big: 
     if ok2:
         logging.info("post-manager approved after %d rounds", MAX_REVIEW_ROUNDS)
         return content, True
+    fixed = await ceo_fix(content, work_label, brief, topic, big)
+    if fixed:
+        logging.info("ceo fix applied after post-manager reject")
+        return fixed, True
     return content, False

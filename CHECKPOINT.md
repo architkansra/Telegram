@@ -413,3 +413,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    zaroori ho — quota safe).
 4. Smoke: 3/3 (post-approve => auto, post-reject => card, first-pass skip) +
    smoke7 8/8 regression.
+
+## Round: CEO layer (full-power final fix) — user request
+1. User: post-manager bhi reject kare to human card se pehle CEO (100% brain,
+   think-harder) content khud theek karke post karwaye.
+2. _groq ab reasoning_effort param leta hai (default low, CEO = high).
+   llm.ceo_fix(): chain NIM(4000 tok) -> Gemini(4000) -> Groq(high reasoning),
+   system "CEO with FULL authority, think harder step by step", full rewrite
+   returns. <200 chars => fail (junk guard).
+3. Flow ab: QA Manager (3 rounds) -> Post Manager (2nd confirm) -> CEO fix
+   (auto-publish) -> human card (sirf CEO bhi fail ho to).
+4. Smoke: 3/3 (CEO save => post, CEO down => card, post-approve => CEO skip)
+   + smoke7 8/8 regression.
