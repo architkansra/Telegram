@@ -621,3 +621,9 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 5. Run logs se confirm: dev.to + hashnode articles LIVE, manager chain
    (post-manager reject -> CEO fix) working, Gemini 429 pe NVIDIA/Groq
    fallback working. NIM ReadTimeouts abhi bhi 60s pe ho rahe hain.
+6. MAGNET #4 DONE: Buttondown "After confirming" redirect -> kit URL
+   set (user ne save kiya). Newsletter confirm = kit page landing.
+   Welcome email text free plan pe editable nahi — redirect hi funnel hai.
+   NOTE: user ne pehle galat field (After subscribing) me daala tha, usse
+   clear karwaya. Newsletter name: Saanchit Agents Weekly, handle
+   buttondown.email/saanchit.
