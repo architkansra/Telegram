@@ -972,6 +972,98 @@ async def exec_gumroad(proposal: Proposal) -> str:
     )
 
 
+def _oauth1_header(url: str, method: str, consumer_key: str, consumer_secret: str,
+                   token: str, token_secret: str) -> str:
+    import hashlib
+    import hmac
+    import time
+    import uuid as uuid_mod
+    from urllib.parse import quote
+
+    def enc(value: str) -> str:
+        return quote(str(value), safe="")
+
+    oauth_params = {
+        "oauth_consumer_key": consumer_key,
+        "oauth_nonce": uuid_mod.uuid4().hex,
+        "oauth_signature_method": "HMAC-SHA1",
+        "oauth_timestamp": str(int(time.time())),
+        "oauth_token": token,
+        "oauth_version": "1.0",
+    }
+    base_params = "&".join(f"{enc(k)}={enc(v)}" for k, v in sorted(oauth_params.items()))
+    base_string = "&".join([method.upper(), enc(url), enc(base_params)])
+    signing_key = f"{enc(consumer_secret)}&{enc(token_secret)}"
+    digest = hmac.new(signing_key.encode(), base_string.encode(), hashlib.sha1).digest()
+    oauth_params["oauth_signature"] = base64.b64encode(digest).decode()
+    return "OAuth " + ", ".join(f'{enc(k)}="{enc(v)}"' for k, v in sorted(oauth_params.items()))
+
+
+def _split_tweets(content: str, limit: int = 5) -> list:
+    import re as re_mod
+
+    text = re_mod.sub(r"[*_`#>]", "", content or "").strip()
+    if not text:
+        return []
+    parts = [p.strip() for p in text.split("---") if p.strip()] if "---" in text else [text]
+    tweets: list = []
+    for part in parts:
+        while part and len(tweets) < limit:
+            if len(part) <= 270:
+                tweets.append(part)
+                part = ""
+            else:
+                cut = part.rfind(" ", 0, 270)
+                cut = cut if cut > 80 else 270
+                tweets.append(part[:cut].strip())
+                part = part[cut:].strip()
+        if len(tweets) >= limit:
+            break
+    if tweets and "t.me/saanchitagents" not in tweets[-1]:
+        cta = "\U0001f916 AI automation system: https://t.me/saanchitagents"
+        if len(tweets[-1]) + len(cta) + 2 <= 280:
+            tweets[-1] = f"{tweets[-1]}\n\n{cta}"
+        else:
+            tweets.append(cta)
+    return tweets
+
+
+async def exec_x(proposal: Proposal) -> str:
+    keys = _missing(["X_CONSUMER_KEY", "X_CONSUMER_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_TOKEN_SECRET"])
+    if keys:
+        await _archive(proposal)
+        return _key_missing("X (Twitter)", keys)
+    tweets = _split_tweets(proposal.payload.get("content", proposal.body))
+    if not tweets:
+        path = await _archive(proposal)
+        return _archived("X: khali draft, kuch post nahi hua.", path)
+    url = "https://api.twitter.com/2/tweets"
+    reply_to = None
+    last_id = None
+    async with httpx.AsyncClient(timeout=60) as client:
+        for tweet in tweets:
+            body = {"text": tweet}
+            if reply_to:
+                body["reply"] = {"in_reply_to_tweet_id": reply_to}
+            headers = {
+                "Authorization": _oauth1_header(
+                    url, "POST", config.X_CONSUMER_KEY, config.X_CONSUMER_SECRET,
+                    config.X_ACCESS_TOKEN, config.X_ACCESS_TOKEN_SECRET,
+                ),
+                "Content-Type": "application/json",
+            }
+            response = await client.post(url, headers=headers, json=body)
+            if response.status_code not in (200, 201):
+                path = await _archive(proposal)
+                detail = response.text[:200]
+                return _archived(f"X API fail ({response.status_code}): {detail}. Draft safe: {path}", path)
+            last_id = response.json().get("data", {}).get("id")
+            reply_to = last_id
+    link = f"https://x.com/i/web/status/{last_id}" if last_id else "https://x.com"
+    path = await _archive(proposal)
+    return _archived(f"X pe {len(tweets)}-tweet thread LIVE ho gaya: {link}", path)
+
+
 EXECUTORS = {
     "telegraph": exec_telegraph,
     "printify": exec_printify,
@@ -980,6 +1072,7 @@ EXECUTORS = {
     "hashnode": exec_hashnode,
     "pinterest": exec_pin,
     "bluesky": exec_bluesky,
+    "x": exec_x,
     "wordpress": exec_wordpress,
     "buttondown": exec_buttondown,
     "telegram_channel": exec_telegram_channel,

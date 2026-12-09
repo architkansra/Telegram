@@ -564,3 +564,18 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
      email me daalna (2 min).
 4. Pending verify: pehle cron run ke logs me Pages enablement + channel
    posting confirm karna.
+
+## Round: Magnet #3 — X (Twitter) thread posting system built
+1. 25th work add hua: "x" (X thread post), har 6h (21600s) — 4 threads/day,
+   X free tier write limit safe (~120/month vs 500).
+2. exec_x: OAuth 1.0a HMAC-SHA1 signing khud implement kiya (_oauth1_header,
+   koi nayi dependency nahi). POST api.twitter.com/2/tweets, reply-chain se
+   3-5 tweet thread, CTA (t.me/saanchitagents) last tweet me.
+3. _split_tweets: '---' se tweets split, markdown strip, 270-char safe cuts.
+4. make_ai_draft me X-specific prompt: hook tweet + 260-char limit per tweet.
+5. Env: X_CONSUMER_KEY, X_CONSUMER_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET
+   (bot.yml + .env.example dono).
+6. USER MANUAL (one-time): developer.x.com > app > Keys and tokens >
+   "Access Token and Secret" > Generate > 4 secrets GitHub me check karein
+   (consumer 2 ho sakte hain pehle se, access 2 naye hain).
+7. Local tests pass: split, OAuth header, executor wiring (22 works total).

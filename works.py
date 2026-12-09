@@ -47,6 +47,9 @@ CATALOG = [
          ["Content automation", "Agent pipelines", "Creator economy"]),
     Work("bluesky", "Bluesky post", 14400, "post", ["BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD"],
          ["AI agents", "Automation tips", "Earning online"]),
+    Work("x", "X thread post", 21600, "post",
+         ["X_CONSUMER_KEY", "X_CONSUMER_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_TOKEN_SECRET"],
+         ["AI earning automation", "AI agents side hustle", "Free AI tools for creators"]),
     Work("tumblr", "Tumblr post", 17280, "post", ["TUMBLR_CONSUMER_KEY"],
          ["Side hustles", "AI tools", "Digital products"]),
     Work("buttondown", "Newsletter issue", 259200, "digest", ["BUTTONDOWN_API_KEY"],
@@ -94,6 +97,19 @@ async def make_ai_draft(work: Work, topic: str) -> str:
         "specific and immediately usable."
     )
     context = f"\n\nCurrent research from our trend radar:\n{brief}" if brief else ""
+    if work.name == "x":
+        prompt = (
+            f"Topic: {topic}\n"
+            "Write an X (Twitter) thread: 3-5 tweets, each strictly under 260 characters, "
+            "separated by a line containing only '---'. "
+            "Tweet 1 is a strong curiosity hook, the last tweet ends with a call "
+            "to action to follow the account. Plain text only, no markdown, "
+            "maximum 2 hashtags in the first tweet."
+            f"{context}\n"
+            "Use the research to make it current, specific and better than "
+            "competing content on the same topic."
+        )
+        return await brain(prompt, system=system, big=big)
     prompt = (
         f"Topic: {topic}\n"
         "Write complete ready-to-publish content in markdown. "

@@ -71,6 +71,10 @@ jobs:
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
           RAPIDAPI_OWNER_ID: ${{ secrets.RAPIDAPI_OWNER_ID }}
           MINI_APP_URL: ${{ secrets.MINI_APP_URL }}
+          X_CONSUMER_KEY: ${{ secrets.X_CONSUMER_KEY }}
+          X_CONSUMER_SECRET: ${{ secrets.X_CONSUMER_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
       - name: Commit state
         run: |
           git config user.name "earning-bot"
