@@ -5,6 +5,30 @@ import uuid
 
 from approvals import ApprovalQueue, Proposal
 
+_FAILURE_MARKERS = (
+    "execution failed",
+    "key missing",
+    "no executor",
+    "fail",
+    "error",
+    "not found",
+    "nahi mila",
+    "nahi hua",
+    "chat not found",
+    "draft safe",
+    "available nahi tha",
+)
+_DRAFT_MARKERS = ("review karo", "queue ho gaya")
+
+
+def result_status(result: str) -> str:
+    text = (result or "").lower()
+    if any(m in text for m in _FAILURE_MARKERS):
+        return "failed"
+    if any(m in text for m in _DRAFT_MARKERS):
+        return "draft"
+    return "posted"
+
 
 class BaseAgent:
     name = "base"
@@ -31,16 +55,23 @@ class BaseAgent:
                 await self.notifier(proposal)
                 continue
             result = await self.queue.auto_execute(proposal)
+            status = result_status(result)
             body = f"{proposal.summary()}\n\nResult: {result}"
             links = re.findall(r"https?://\S+", result or "")
             if links:
                 body += "\n\n\U0001f517 PUBLISHED LINKS\n" + "\n".join(dict.fromkeys(links))
+            prefix = {
+                "posted": "\u2705 Manager approved + auto-posted: ",
+                "draft": "\U0001f4dd Draft ready (review karo): ",
+                "failed": "\u26a0\ufe0f Post FAIL (agle run me retry): ",
+            }[status]
             report = Proposal(
                 id=f"{proposal.id}-auto",
                 job=proposal.job,
-                title=f"✅ Manager approved + auto-posted: {proposal.title}",
+                title=f"{prefix}{proposal.title}",
                 body=body,
                 requires_approval=False,
+                payload={"post_status": status},
             )
             await self.notifier(report)
 

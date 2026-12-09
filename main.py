@@ -104,7 +104,16 @@ def _card_text(proposal) -> tuple[str, str]:
         else:
             status = "\U0001f7e0 <b>APPROVAL CHAHIYE</b> \u2014 Yes = publish, No = naya draft banega"
     else:
-        status = "\u2705 <b>AUTO-POSTED</b> \u2014 manager chain ne approve kiya"
+        post_status = proposal.payload.get("post_status", "posted")
+        if post_status == "failed":
+            status = (
+                "\u26a0\ufe0f <b>POST FAIL</b> \u2014 draft safe hai, agle run me "
+                "dobara try hoga. Neeche Result me exact reason dekho"
+            )
+        elif post_status == "draft":
+            status = "\U0001f4dd <b>DRAFT READY</b> \u2014 publish nahi hua, review ke liye queue me hai"
+        else:
+            status = "\u2705 <b>AUTO-POSTED</b> \u2014 manager chain ne approve kiya, niche LIVE link hai"
     joined = "\n\n".join(part for part in (body, result_line, links_line) if part)
     text = (
         f"{CARD_LINE}\n\n"

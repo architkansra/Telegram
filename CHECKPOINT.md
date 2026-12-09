@@ -699,3 +699,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    hamesha dikhte hain (Result max 500 chars). Long body truncate hota hai, links nahi.
 4. Test: fake proposal (900-line body + link) — links survive, approval card untouched,
    py_compile OK (main.py, llm.py).
+
+## Round: Honest cards — claim vs reality fix (user: "posted dikhata hai par hota nahi")
+1. Reality probe: Bluesky par ASLI post LIVE (saanchitkannsra.bsky.social, 1 post).
+   WordPress site live. dev.to profile 404, Tumblr public 404, X/channel logs pending.
+2. Root cause: base.py tick() hamesha title "✅ auto-posted" dikhata tha — chahe
+   executor fail ho. main.py card bhi hamesha "AUTO-POSTED" status.
+3. Fix: agents/base.py me result_status() — result text se posted/draft/failed
+   classify (failure markers: execution failed, key missing, fail, nahi mila,
+   draft safe...; draft markers: review karo). Title + payload["post_status"] honest.
+4. main.py card status ab: ✅ AUTO-POSTED (link ke saath) / 📝 DRAFT READY /
+   ⚠️ POST FAIL (reason ke saath, auto-retry next run).
+5. Test: 8 result-classification cases + 2 card-status cases pass, py_compile OK.
