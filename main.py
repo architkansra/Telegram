@@ -65,6 +65,9 @@ def save_chat_id(chat_id: int) -> None:
         handle.write(str(chat_id))
 
 
+CARD_LINE = "\u2501" * 22
+
+
 def _card_tag(job: str) -> str:
     if job in executors.MANUAL_CLICK_JOBS:
         return "\U0001f7e1 1-CLICK MANUAL \u2014 Yes ke baad sirf 1 final click tumhara"
@@ -77,7 +80,7 @@ async def notify(proposal) -> None:
         logging.warning("no chat registered yet; proposal %s held in queue", proposal.id)
         return
     bot = application.bot
-    tagged = f"{_card_tag(proposal.job)}\n\n{proposal.summary()}"
+    tagged = f"{CARD_LINE}\n{_card_tag(proposal.job)}\n{CARD_LINE}\n\n{proposal.summary()}\n\n{CARD_LINE}"
     if not proposal.requires_approval:
         await bot.send_message(chat_id=target, text=tagged)
         return
