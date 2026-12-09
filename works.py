@@ -47,7 +47,7 @@ CATALOG = [
          ["Motivational quote tees", "AI humor merch", "Minimalist slogan designs"]),
     Work("itchio", "itch.io product", 604800, "product", ["ITCHIO_API_KEY"],
          ["Notion-style templates", "Prompt packs", "Indie toolkits"]),
-    Work("d2d", "Ebook distribution", 2592000, "ebook", ["D2D_API_KEY"],
+    Work("leanpub", "Leanpub ebook", 2592000, "ebook", ["LEANPUB_API_KEY", "LEANPUB_BOOK_SLUG"],
          ["Beginner guide to AI income", "Automation playbook"]),
     Work("apify", "Apify actor spec", 2592000, "spec", ["APIFY_TOKEN"],
          ["Price tracker actor", "Deal scraper actor", "Review collector actor"]),

@@ -30,8 +30,9 @@ Status legend: `[ ] pending | [x] done`
 
 ## Phase 3 — Advanced (jab Phase 1-2 chal raha ho)
 
-- [ ] **Draft2Digital** -> `D2D_API_KEY`
-      draft2digital.com signup -> API access request form
+- [ ] **Leanpub** -> `LEANPUB_API_KEY` + `LEANPUB_BOOK_SLUG`
+      leanpub.com signup (free) -> ek book create karo -> Settings/API key -> slug = book URL wala naam
+      (Draft2Digital REJECTED: $20 activation fee, zero-cost rule break)
 - [x] **Apify** (actors becho) -> `APIFY_TOKEN`
       apify.com signup -> Settings -> Integrations -> API token
 - [ ] **RapidAPI** (API becho) -> apna Workers endpoint + `RAPIDAPI_APP_NAME`

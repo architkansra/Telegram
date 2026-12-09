@@ -323,9 +323,32 @@ async def exec_printify(proposal: Proposal) -> str:
     return _archived(summary, path)
 
 
+async def exec_leanpub(proposal: Proposal) -> str:
+    if not config.LEANPUB_API_KEY or not config.LEANPUB_BOOK_SLUG:
+        await _archive(proposal)
+        return _key_missing("Leanpub", ["LEANPUB_API_KEY", "LEANPUB_BOOK_SLUG"])
+    base = f"https://leanpub.com/{config.LEANPUB_BOOK_SLUG}"
+    async with httpx.AsyncClient(timeout=60) as client:
+        response = await client.put(
+            f"{base}/manuscript.json",
+            params={"api_key": config.LEANPUB_API_KEY},
+            json={"content": proposal.payload.get("content", proposal.body)},
+        )
+        response.raise_for_status()
+        preview = await client.post(f"{base}/preview.json", params={"api_key": config.LEANPUB_API_KEY})
+        preview.raise_for_status()
+    path = await _archive(proposal)
+    return _archived(
+        f"Leanpub manuscript update ho gaya aur preview build start (book: {config.LEANPUB_BOOK_SLUG}). "
+        "Email aayegi preview ke sath — approve karne pe main publish kar dunga.",
+        path,
+    )
+
+
 EXECUTORS = {
     "telegraph": exec_telegraph,
     "printify": exec_printify,
+    "leanpub": exec_leanpub,
     "devto": exec_devto,
     "bluesky": exec_bluesky,
     "wordpress": exec_wordpress,
