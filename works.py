@@ -148,6 +148,14 @@ class GenericWorkAgent(BaseAgent):
             errorbox.record_event("dupe_skip", self.work.name, f"repeat topic skip: {candidate[:50]}")
         self._index += 1
         content = await make_ai_draft(self.work, topic)
+        if not content:
+            import errorbox
+
+            errorbox.record_error(
+                "no_draft",
+                f"{self.work.name}: draft khali aaya - saare brains down/quota khatam?",
+                heal="agle run me auto-retry",
+            )
         approved = False
         if content:
             from llm import polish_until_approved

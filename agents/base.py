@@ -43,7 +43,10 @@ class BaseAgent:
         while True:
             try:
                 await self.tick()
-            except Exception:
+            except Exception as exc:
+                import errorbox
+
+                errorbox.record_error(self.name, f"tick crashed: {type(exc).__name__}: {exc}")
                 logging.exception("agent %s tick failed", self.name)
             await asyncio.sleep(self.interval_seconds)
 

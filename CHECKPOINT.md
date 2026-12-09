@@ -773,3 +773,14 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    "sale" event + "SALE ALERT" message. Pehli earning ab bot khud bolega.
 6. Pages commit fail: site/state.json commit non-2xx = "pages" error record.
 7. Tests: corruption backup+record, earnings no-keys no-crash, sab purane suites pass.
+
+## Round: Aakhri 3 bombs (user: "or kahi bomb reh gaya ho?")
+1. no_draft: draft khali aaya (saare brains down/quota) = "no_draft" error record -
+   pehle ye silently kuch nahi hota tha.
+2. Tick crash ledger: har agent (article/social/report/works) ka crash ab errors.jsonl
+   me bhi - sirf log nahi.
+3. Telegram polling fail: get_updates fail = "telegram" error record (is cycle
+   approvals skip hote hain, wo record hota hai ab).
+4. Amazon affiliate earnings poll possible nahi (PA-API approval chahiye, abhi
+   tracking-Id ready) - manual dashboard. Apify actor costs minor, skip.
+5. Tests pass, compile OK.

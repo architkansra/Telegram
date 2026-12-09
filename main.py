@@ -405,6 +405,9 @@ async def run_once() -> None:
         updates = await bot.get_updates(offset=offset, timeout=5)
     except Exception as exc:
         logging.warning("get_updates network fail (%s) — is cycle approvals skip, agli run me retry", exc)
+        import errorbox
+
+        errorbox.record_error("telegram", f"get_updates fail: {exc} - is cycle approvals skip", heal="agle run me auto-retry")
         updates = []
     for update in updates:
         try:
