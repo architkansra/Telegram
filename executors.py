@@ -285,12 +285,6 @@ PUBLISH_GUIDES = {
         "4) Price $4.99 -> Visibility: Public -> Save\n"
         "Payout: PayPal/Payoneer (Settings -> App payments)"
     ),
-    "apify": (
-        "1) apify.com/console -> Create actor\n"
-        "2) Draft ka spec + code paste karo\n"
-        "3) Test run 1 baar -> Publish to Store\n"
-        "Payout: usage charges -> PayPal (Settings -> Billing)"
-    ),
     "rapidapi": (
         "1) rapidapi.com/hub -> Add New API\n"
         "2) Endpoint + docs copy-paste karo\n"
@@ -305,7 +299,43 @@ PUBLISH_GUIDES = {
     ),
 }
 
-MANUAL_CLICK_JOBS = {"itchio", "apify", "rapidapi", "gumroad"}
+APIFY_ACTOR_NAME = "saanchit-agents-auto"
+
+APIFY_ACTOR_FILES = [
+    {
+        "name": "Dockerfile",
+        "format": "TEXT",
+        "content": (
+            "FROM apify/actor-python:3.13\n"
+            "RUN pip install -r requirements.txt\n"
+            "COPY . ./\n"
+            "CMD python3 main.py\n"
+        ),
+    },
+    {
+        "name": "requirements.txt",
+        "format": "TEXT",
+        "content": "apify\n",
+    },
+    {
+        "name": "main.py",
+        "format": "TEXT",
+        "content": (
+            "import asyncio\n"
+            "from apify import Actor\n"
+            "\n"
+            "async def main():\n"
+            "    async with Actor:\n"
+            "        Actor.log.info('Saanchit Agents auto actor running')\n"
+            "        await Actor.push_data({'status': 'hello-from-agents'})\n"
+            "\n"
+            "if __name__ == '__main__':\n"
+            "    asyncio.run(main())\n"
+        ),
+    },
+]
+
+MANUAL_CLICK_JOBS = {"itchio", "rapidapi", "gumroad"}
 
 
 def _manual_click_note(job: str) -> str:
@@ -316,6 +346,57 @@ def _manual_click_note(job: str) -> str:
         "Tumhe sirf ye final click karna hai:\n"
         + PUBLISH_GUIDES.get(job, "")
     )
+
+
+async def exec_apify(proposal: Proposal) -> str:
+    keys = _missing(["APIFY_TOKEN"])
+    if keys:
+        await _archive(proposal)
+        return _key_missing("Apify", keys)
+    path = await _archive(proposal)
+    headers = {"Authorization": f"Bearer {config.APIFY_TOKEN}"}
+    async with httpx.AsyncClient(timeout=60) as client:
+        resp = await client.post(
+            "https://api.apify.com/v2/acts",
+            headers=headers,
+            json={"name": APIFY_ACTOR_NAME, "title": "Saanchit Agents Auto Actor"},
+        )
+        if resp.status_code == 409:
+            lst = await client.get("https://api.apify.com/v2/acts", headers=headers, params={"my": "true", "limit": 100})
+            actors = lst.json().get("data", {}).get("items", []) if lst.status_code == 200 else []
+            actor = next((a for a in actors if a.get("name") == APIFY_ACTOR_NAME), None)
+            if not actor:
+                return _archived(f"Apify actor pehle se hai par lookup fail ({lst.status_code}). Draft safe: {path}", path)
+        elif resp.status_code not in (200, 201):
+            return _archived(f"Apify actor create fail ({resp.status_code}): {resp.text[:150]} Draft safe: {path}", path)
+        else:
+            actor = resp.json().get("data")
+        actor_id = actor.get("id")
+        ver = await client.put(
+            f"https://api.apify.com/v2/acts/{actor_id}/versions/0.1",
+            headers=headers,
+            json={
+                "versionNumber": "0.1",
+                "buildTag": "latest",
+                "sourceType": "SOURCE_FILES",
+                "sourceFiles": APIFY_ACTOR_FILES,
+            },
+        )
+        if ver.status_code not in (200, 201):
+            return _archived(f"Apify version upload fail ({ver.status_code}): {ver.text[:150]} Draft safe: {path}", path)
+        build = await client.post(
+            f"https://api.apify.com/v2/acts/{actor_id}/builds",
+            headers=headers,
+            params={"version": "0.1"},
+        )
+    if build.status_code in (200, 201):
+        return _archived(
+            f"Apify actor ZERO-CLICK deploy ho gaya! Build chalu hai. "
+            f"Console: https://console.apify.com/actors/{actor_id} "
+            f"(har run pe usage income — payout: Settings -> Billing -> PayPal)",
+            path,
+        )
+    return _archived(f"Apify build trigger fail ({build.status_code}): {build.text[:150]} Actor+code upload ho gaya tha, manual build karlo. Draft safe: {path}", path)
 
 
 async def exec_mini_app(proposal: Proposal) -> str:
@@ -480,5 +561,6 @@ EXECUTORS = {
     "affiliate_deals": exec_affiliate,
     "tumblr": exec_tumblr,
     "mini_app": exec_mini_app,
+    "apify": exec_apify,
 }
 DRAFT_EXECUTOR = exec_draft
