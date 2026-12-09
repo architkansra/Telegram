@@ -18,7 +18,7 @@
     "suggested_posts": 1796856703.6047745,
     "ads_revenue": 1796856703.6047745,
     "affiliate_deals": 1796856703.6047745,
-    "printify": 0,
+    "printify": 1796856703.6047745,
     "itchio": 0,
     "gumroad": 0,
     "apify": 0,
@@ -36,7 +36,8 @@
     "counts": {
       "suggested_posts": 1,
       "ads_revenue": 1,
-      "affiliate_deals": 1
+      "affiliate_deals": 1,
+      "printify": 1
     }
   }
 }
