@@ -284,6 +284,6 @@
     "github_sponsors": 1796820765.9125464,
     "mini_app": 1796820765.9125464
   },
-  "last_commit": "0d3e9294f4f39e69da4445074e64cac6f242a1db",
+  "last_commit": "2e529413b158b6f8bad3fa9042ca02cd13d874f2",
   "next_action": "RAPIDAPI_KEY + RAPIDAPI_OWNER_ID secrets user ne add kar diye. 17/19 works zero-click, sirf itchio 1-click. Ab: pehla Yes-approval smoke test Telegram pe (rapidapi card pe Yes = pehli auto-listing banegi), fir PR #1 merge."
 }
