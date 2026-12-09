@@ -605,3 +605,19 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    bhi secrets me dalne ko bola.
 8. Bot ab auto: har run pe enc token file check -> expired to refresh ->
    encrypted file re-commit. Bootstrap X_REFRESH_TOKEN se.
+
+## Round: Timeout-loop bug FIXED + Pages LIVE + Magnet #4
+1. 25-min run cancel hua tha, root cause: last_run state sirf run END me
+   save hota tha -> cancel = sab works retry -> infinite timeout loop.
+2. FIX: main.py me har agent complete hone pe state_store.save +
+   commit_site_file(state/state.json) — mid-run durability. bot.yml:
+   timeout 25->50, final Commit state step pull --rebase + || true guards.
+3. Pages deploy SUCCESS (user ne manually "Deploy from a branch" enable
+   kiya, branch = vibe branch, root). Kit URL:
+   https://architkansra.github.io/Telegram/kit.html
+4. Magnet #4 (newsletter funnel): free plan pe welcome email text
+   customizable NAHI hai (Standard plan required). Par Redirects free me
+   hain: "After confirming" -> kit URL set karwaya ja raha hai (user step).
+5. Run logs se confirm: dev.to + hashnode articles LIVE, manager chain
+   (post-manager reject -> CEO fix) working, Gemini 429 pe NVIDIA/Groq
+   fallback working. NIM ReadTimeouts abhi bhi 60s pe ho rahe hain.
