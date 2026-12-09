@@ -180,7 +180,15 @@ class GenericWorkAgent(BaseAgent):
         self._index = 0
 
     async def propose(self) -> list[Proposal]:
-        topic = self.work.topics[self._index % len(self.work.topics)] if self.work.topics else self.work.label
+        from radar import trending_topics
+
+        fresh = await trending_topics()
+        if fresh and self._index % 2 == 0:
+            topic = fresh[self._index % len(fresh)]
+        elif self.work.topics:
+            topic = self.work.topics[self._index % len(self.work.topics)]
+        else:
+            topic = self.work.label
         self._index += 1
         content = await make_ai_draft(self.work, topic)
         if not content:

@@ -1,0 +1,159 @@
+import logging
+import re
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+
+import httpx
+
+import config
+
+_RADAR_CACHE = {"at": 0.0, "topics": []}
+CACHE_TTL = 1500
+SOURCE_TIMEOUT = 20
+
+FALLBACK_TOPICS = [
+    "AI tools for passive income",
+    "AI agents for automating a business",
+    "Best free side hustles this year",
+    "Automating content creation with AI",
+    "Digital products that sell on autopilot",
+]
+
+
+def _clean(text: str) -> str:
+    return re.sub(r"<[^>]+>", "", text).replace("&amp;", "&").replace("&#39;", "'").replace("&quot;", '"').strip()
+
+
+async def _google_news(client) -> list[str]:
+    response = await client.get(
+        "https://news.google.com/rss/search?q=AI+OR+%22make+money+online%22+OR+automation+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+    )
+    if response.status_code != 200:
+        return []
+    titles = re.findall(r"<title>(.*?)</title>", response.text, re.S)
+    return [_clean(t) for t in titles[1:8] if len(_clean(t)) > 25]
+
+
+async def _hacker_news(client) -> list[str]:
+    response = await client.get(
+        "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=8"
+    )
+    if response.status_code != 200:
+        return []
+    hits = response.json().get("hits", [])
+    return [_clean(h.get("title", "")) for h in hits if len(h.get("title", "")) > 25][:6]
+
+
+async def _google_trends(client) -> list[str]:
+    response = await client.get("https://trends.google.com/trending/rss?geo=IN")
+    if response.status_code != 200:
+        return []
+    titles = re.findall(r"<title>(.*?)</title>", response.text, re.S)
+    return [_clean(t) for t in titles[1:8] if len(_clean(t)) > 20][:6]
+
+
+async def _reddit(client) -> list[str]:
+    topics = []
+    for sub in ("SideHustle", "passive_income", "artificial"):
+        try:
+            response = await client.get(f"https://www.reddit.com/r/{sub}/top/.rss?t=day")
+            if response.status_code != 200:
+                continue
+            titles = re.findall(r"<title[^>]*>(.*?)</title>", response.text, re.S)
+            topics.extend(_clean(t) for t in titles[1:4] if len(_clean(t)) > 25)
+        except Exception:
+            continue
+    return topics[:6]
+
+
+async def _devto(client) -> list[str]:
+    response = await client.get("https://dev.to/api/articles?top=1&per_page=8")
+    if response.status_code != 200:
+        return []
+    articles = response.json()
+    return [
+        f"{a.get('title', '')} [{a.get('tag_list', [''])[0]}]"
+        for a in articles
+        if len(a.get("title", "")) > 25
+    ][:5]
+
+
+async def _github_trending(client) -> list[str]:
+    headers = {}
+    if config.GITHUB_TOKEN:
+        headers["Authorization"] = f"Bearer {config.GITHUB_TOKEN}"
+    since = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
+    response = await client.get(
+        f"https://api.github.com/search/repositories?q=created:>={since}&sort=stars&order=desc&per_page=6",
+        headers=headers,
+    )
+    if response.status_code != 200:
+        return []
+    repos = response.json().get("items", [])
+    return [
+        f"trending tool: {r.get('name', '')} — {str(r.get('description', ''))[:70]}"
+        for r in repos
+        if r.get("name")
+    ][:5]
+
+
+SOURCES = [
+    ("news", _google_news),
+    ("hn", _hacker_news),
+    ("trends", _google_trends),
+    ("reddit", _reddit),
+    ("devto", _devto),
+    ("github", _github_trending),
+]
+
+
+def _score_topics(buckets: dict[str, list[str]]) -> list[str]:
+    counts: dict[str, int] = {}
+    for topics in buckets.values():
+        for topic in topics:
+            key = topic[:60].lower()
+            counts[key] = counts.get(key, 0) + 1
+    ranked = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)
+    seen = set()
+    ordered = []
+    for key, _ in ranked:
+        for topics in buckets.values():
+            for topic in topics:
+                if topic[:60].lower() == key and topic not in seen:
+                    seen.add(topic)
+                    ordered.append(topic)
+    for topics in buckets.values():
+        for topic in topics:
+            if topic not in seen and len(ordered) < 18:
+                seen.add(topic)
+                ordered.append(topic)
+    return ordered[:15]
+
+
+async def trending_topics(limit: int = 15) -> list[str]:
+    now = datetime.now(timezone.utc).timestamp()
+    if _RADAR_CACHE["topics"] and now - _RADAR_CACHE["at"] < CACHE_TTL:
+        return _RADAR_CACHE["topics"][:limit]
+    buckets: dict[str, list[str]] = {}
+    try:
+        async with httpx.AsyncClient(timeout=SOURCE_TIMEOUT, follow_redirects=True) as client:
+            import asyncio
+
+            async def run(name, fn):
+                try:
+                    return name, await fn(client)
+                except Exception as exc:
+                    logging.warning("radar source %s fail: %s", name, exc)
+                    return name, []
+
+            results = await asyncio.gather(*(run(name, fn) for name, fn in SOURCES))
+        for name, topics in results:
+            if topics:
+                buckets[name] = topics
+        logging.info("radar sources: %s", {k: len(v) for k, v in buckets.items()})
+    except Exception as exc:
+        logging.warning("radar fetch fail: %s", exc)
+    topics = _score_topics(buckets) or FALLBACK_TOPICS
+    _RADAR_CACHE["at"] = now
+    _RADAR_CACHE["topics"] = topics
+    return topics[:limit]

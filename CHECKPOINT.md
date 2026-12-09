@@ -143,3 +143,17 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    article AI + template fallback, social AI. (Real 401 bhi dekha = invalid key
    detect hota hai, crash nahi.)
 6. Ab: pehla Yes-approval smoke test, fir PR #1 merge.
+
+## Round: TREND RADAR research team (user "karo + best research team")
+1. radar.py: 6 free sources parallel (asyncio.gather, per-source try/except):
+   Google News RSS (2d window), Hacker News front_page, Google Trends IN,
+   Reddit top/day (SideHustle/passive_income/artificial), dev.to top articles,
+   GitHub trending (official search API, GITHUB_TOKEN, created>=7d sort stars).
+2. Scoring: same topic (first-60-chars key) multi-source = upar; cache 25 min;
+   sab fail -> FALLBACK_TOPICS (kaam kabhi nahi rukta). Partial fail tolerated.
+3. Wiring: GenericWorkAgent + ArticleAgent alternate karte hain fresh radar topic
+   (index%2==0) vs native list — har dusra draft aaj ke trend pe.
+4. Cost: sab public free feeds/APIs, koi key nahi (GitHub trending existing token se).
+5. Smoke 4/4: sources+scoring, cache, total-fail fallback, partial-fail.
+6. Ab: system self-updating hai — Brain (Groq) + Research (radar) + 19 works.
+   Pehla Yes-approval test, fir PR #1 merge.

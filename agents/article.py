@@ -20,7 +20,13 @@ class ArticleAgent(BaseAgent):
         self._index = 0
 
     async def propose(self) -> list[Proposal]:
-        topic = self.topics[self._index % len(self.topics)]
+        from radar import trending_topics
+
+        fresh = await trending_topics()
+        if fresh and self._index % 2 == 0:
+            topic = fresh[self._index % len(fresh)]
+        else:
+            topic = self.topics[self._index % len(self.topics)]
         self._index += 1
         content = await self._write(topic)
         slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
