@@ -361,13 +361,20 @@ async def exec_stars_channel(proposal: Proposal) -> str:
 
 
 async def exec_affiliate(proposal: Proposal) -> str:
+    import errorbox
+
     keys = _missing(["AMAZON_PARTNER_TAG"])
     if keys:
         await _archive(proposal)
         return _key_missing("Amazon Associates", keys)
-    result = await _send_channel(proposal.payload.get("content", proposal.body))
+    content = proposal.payload.get("content", proposal.body)
+    deal_links = re.findall(r"https?://(?:www\.)?amazon\.\S+", content)
+    for link in deal_links[:5]:
+        errorbox.record_event("affiliate", "amazon", link[:150])
+    result = await _send_channel(content)
+    link_note = f" {len(deal_links)} Amazon links tracked." if deal_links else " Content me koi Amazon link nahi mila."
     path = await _archive(proposal)
-    return _archived(f"Deal channel pe post hui (tag: {config.AMAZON_PARTNER_TAG}). {result}", path)
+    return _archived(f"Deal channel pe post hui (tag: {config.AMAZON_PARTNER_TAG}).{link_note} {result}", path)
 
 
 def _tumblr_auth_header(method: str, url: str, body_params: dict) -> str:
@@ -476,6 +483,8 @@ def _manual_click_note(job: str) -> str:
 
 
 async def exec_apify(proposal: Proposal) -> str:
+    import errorbox
+
     keys = _missing(["APIFY_TOKEN"])
     if keys:
         await _archive(proposal)
@@ -493,8 +502,10 @@ async def exec_apify(proposal: Proposal) -> str:
             actors = lst.json().get("data", {}).get("items", []) if lst.status_code == 200 else []
             actor = next((a for a in actors if a.get("name") == APIFY_ACTOR_NAME), None)
             if not actor:
+                errorbox.record_error("apify", f"actor lookup fail HTTP {lst.status_code}")
                 return _archived(f"Apify actor pehle se hai par lookup fail ({lst.status_code}). Draft safe: {path}", path)
         elif resp.status_code not in (200, 201):
+            errorbox.record_error("apify", f"actor create fail {resp.status_code}: {resp.text[:150]}")
             return _archived(f"Apify actor create fail ({resp.status_code}): {resp.text[:150]} Draft safe: {path}", path)
         else:
             actor = resp.json().get("data")
@@ -510,6 +521,7 @@ async def exec_apify(proposal: Proposal) -> str:
             },
         )
         if ver.status_code not in (200, 201):
+            errorbox.record_error("apify", f"version upload fail {ver.status_code}: {ver.text[:150]}")
             return _archived(f"Apify version upload fail ({ver.status_code}): {ver.text[:150]} Draft safe: {path}", path)
         build = await client.post(
             f"https://api.apify.com/v2/acts/{actor_id}/builds",
@@ -517,12 +529,14 @@ async def exec_apify(proposal: Proposal) -> str:
             params={"version": "0.1"},
         )
     if build.status_code in (200, 201):
+        errorbox.record_event("apify_actor", "apify", f"actor deployed: https://console.apify.com/actors/{actor_id}")
         return _archived(
             f"Apify actor ZERO-CLICK deploy ho gaya! Build chalu hai. "
             f"Console: https://console.apify.com/actors/{actor_id} "
             f"(har run pe usage income — payout: Settings -> Billing -> PayPal)",
             path,
         )
+    errorbox.record_error("apify", f"build trigger fail {build.status_code}: {build.text[:150]}")
     return _archived(f"Apify build trigger fail ({build.status_code}): {build.text[:150]} Actor+code upload ho gaya tha, manual build karlo. Draft safe: {path}", path)
 
 

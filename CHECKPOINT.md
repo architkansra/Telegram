@@ -784,3 +784,18 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 4. Amazon affiliate earnings poll possible nahi (PA-API approval chahiye, abhi
    tracking-Id ready) - manual dashboard. Apify actor costs minor, skip.
 5. Tests pass, compile OK.
+
+## Round: Work-tracking bombs (Amazon affiliate + Apify)
+1. exec_affiliate: content me jo Amazon deal links hain (max 5) wo sab
+   "affiliate" event me record hote hain (link detail me, 150 char). Result
+   string me "N Amazon links tracked" ya "koi link nahi mila" note. Ab pata
+   chalega kaam hua ya nahi, aur kaunse links gaye.
+2. exec_apify: actor lifecycle ke har step pe bomb -
+   - actor create fail / lookup fail -> "apify" error record
+   - version upload fail -> "apify" error record
+   - build trigger fail -> "apify" error record
+   - deploy success -> "apify_actor" event (console link ke sath)
+3. Tests: /tmp/test_workbombs.py (affiliate links record + apify create-fail
+   record) + purane suites pass. Compile OK.
+4. Note: earnings poll (Amazon PA-API / Apify cost) possible nahi, par ab
+   kaam-kya-hua ledger me pakka dikhega.
