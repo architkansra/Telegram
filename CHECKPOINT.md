@@ -671,3 +671,8 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    itchio, gumroad) 259200 -> 216000 sec = 2.5 days.
 5. Git note: rebase pe state.json conflict aya tha — resolved (bot runtime
    state + my next_action merged). Pushes ab pehle pull --rebase ke sath.
+6. QUORUM UPDATE (user ask): GitHub Models (4th backup brain) ab sab
+   guards me count hota hai — manager_review, post_manager_review,
+   ceo_fix, council_fix, polish_until_approved. Naya rule: 4 brains
+   (Gemini/Groq/NVIDIA/GitHub) me se koi EK bhi active+approve = PASS.
+   Teeno main down ho to bhi GitHub brain akela sambhal sakta hai.
