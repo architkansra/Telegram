@@ -248,3 +248,16 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    se free key leni hai (no card) -> GEMINI_API_KEY secret.
 5. Smoke: smoke8 6/6 (gemini-primary, groq-primary, big-fallback, fast-fallback,
    manager-fallback, no-keys fail-safe) + smoke7 8/8 regression pass.
+
+## Round: Gemini = MAIN brain + 6-key rotation (user: 6 alag accounts ki keys)
+1. brain() ab hamesha Gemini-first: sab jobs (big+fast) Gemini 3.8 Flash se,
+   sab Gemini keys dead/fail -> Groq (big=gpt-oss-120b, fast=20b).
+2. manager_review bhi Gemini-primary -> Groq fallback.
+3. Key rotation: GEMINI_API_KEY me comma-separated N keys. 429/403 -> key din
+   bhar ke liye dead-mark -> agla key. Sab dead -> Groq. Sab fail -> human card
+   (fail-closed). Date change pe dead-keys reset (midnight UTC).
+4. Honest note: alag accounts ki keys quota evasion ho sakti hai — Google
+   accounts restrict kar sakta hai; Groq pe ye kiya nahi (wahan org-level quota).
+5. Smoke9 5/5 (main-brain, rotation, groq-takeover, manager-fallback, no-key)
+   + smoke7 8/8 regression. User ko 6 keys comma-separated GEMINI_API_KEY
+   secret me daalne hain.

@@ -13,6 +13,16 @@ BRAIN_FAST = "openai/gpt-oss-20b"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GEMINI_BIG = "gemini-3.8-flash"
 MAX_REVIEW_ROUNDS = 3
+_gemini_dead: dict = {"date": "", "keys": set()}
+
+
+def _gemini_keys() -> list[str]:
+    keys = [k.strip() for k in config.GEMINI_API_KEY.split(",") if k.strip()]
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if _gemini_dead["date"] != today:
+        _gemini_dead["date"] = today
+        _gemini_dead["keys"].clear()
+    return [k for k in keys if k not in _gemini_dead["keys"]]
 
 
 def _content(payload: dict) -> str:
@@ -24,26 +34,32 @@ def _content(payload: dict) -> str:
 
 
 async def _gemini(prompt: str, system: str, temperature: float, max_tokens: int) -> str:
-    if not config.GEMINI_API_KEY:
-        return ""
-    try:
-        async with httpx.AsyncClient(timeout=90) as client:
-            response = await client.post(
-                GEMINI_URL.format(model=GEMINI_BIG),
-                headers={"x-goog-api-key": config.GEMINI_API_KEY},
-                json={
-                    "systemInstruction": {"parts": [{"text": system}]},
-                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                    "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
-                },
-            )
-        if response.status_code == 200:
-            candidates = response.json().get("candidates", [])
-            parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
-            return "".join(part.get("text", "") for part in parts).strip()
-        logging.warning("gemini brain fail (%s): %s", response.status_code, response.text[:120])
-    except Exception as exc:
-        logging.warning("gemini brain error: %s", exc)
+    keys = _gemini_keys()
+    for key in keys:
+        try:
+            async with httpx.AsyncClient(timeout=90) as client:
+                response = await client.post(
+                    GEMINI_URL.format(model=GEMINI_BIG),
+                    headers={"x-goog-api-key": key},
+                    json={
+                        "systemInstruction": {"parts": [{"text": system}]},
+                        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                        "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
+                    },
+                )
+            if response.status_code == 200:
+                candidates = response.json().get("candidates", [])
+                parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
+                return "".join(part.get("text", "") for part in parts).strip()
+            if response.status_code in (429, 403):
+                _gemini_dead["keys"].add(key)
+                logging.warning("gemini key exhausted (%s), switching", response.status_code)
+                continue
+            logging.warning("gemini brain fail (%s): %s", response.status_code, response.text[:120])
+            return ""
+        except Exception as exc:
+            logging.warning("gemini brain error: %s", exc)
+            return ""
     return ""
 
 
@@ -79,16 +95,11 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         {"role": "system", "content": system_line},
         {"role": "user", "content": prompt},
     ]
-    if big and config.GEMINI_API_KEY:
-        text = await _gemini(prompt, system_line, 0.8, 1600)
-        if text:
-            return text
+    text = await _gemini(prompt, system_line, 0.8, 1600)
+    if text:
+        return text
     if config.GROQ_API_KEY:
-        text = await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600)
-        if text:
-            return text
-    if not big and config.GEMINI_API_KEY:
-        return await _gemini(prompt, system_line, 0.8, 1600)
+        return await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600)
     return ""
 
 
@@ -109,8 +120,8 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
     if brief:
         prompt += f"Latest research from our trend radar:\n{brief}\n"
     prompt += f"\nDraft to review:\n{draft[:3000]}"
-    text = ""
-    if config.GROQ_API_KEY:
+    text = await _gemini(prompt, system, 0.3, 1200)
+    if not text and config.GROQ_API_KEY:
         text = await _groq(
             BRAIN_BIG,
             [
@@ -120,8 +131,6 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
             0.3,
             1200,
         )
-    if not text and config.GEMINI_API_KEY:
-        text = await _gemini(prompt, system, 0.3, 1200)
     if not text:
         return True, "", False
     text = re.sub(r"```(?:json)?", "", text)
