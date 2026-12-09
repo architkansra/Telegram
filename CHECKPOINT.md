@@ -799,3 +799,13 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    record) + purane suites pass. Compile OK.
 4. Note: earnings poll (Amazon PA-API / Apify cost) possible nahi, par ab
    kaam-kya-hua ledger me pakka dikhega.
+
+## Round: Duplicate-work bomb (user: same content repeat ho raha, stage stuck)
+1. Content fingerprint dedupe: har draft ka normalized SHA1 (16 char) state ke
+   naye "content_hashes[work]" me (last 20). Same content dobara bana to:
+   - "dupe_content" error record (kis topic ka repeat tha)
+   - dusre unseen topic se auto-regen -> fresh content post
+   - regen bhi duplicate -> "dupe_content" (skip) + cycle skip - junk post nahi
+2. stale_source event: trending radar khali aaya to per-work "stale_source"
+   event - fallback topics pe chalna ab invisible nahi.
+3. Tests: /tmp/test_dupework.py (3 scenarios) + purane sab suites pass. Compile OK.

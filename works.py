@@ -1,3 +1,4 @@
+import hashlib
 import re
 import uuid
 from dataclasses import dataclass, field
@@ -85,6 +86,11 @@ CATALOG = [
 BIG_BRAIN_JOBS = {"article", "gumroad", "itchio", "printify"}
 
 
+def _content_fp(text: str) -> str:
+    norm = re.sub(r"\s+", " ", (text or "").lower()).strip()
+    return hashlib.sha1(norm.encode("utf-8")).hexdigest()[:16]
+
+
 async def make_ai_draft(work: Work, topic: str) -> str:
     from llm import brain
     from radar import research_brief
@@ -134,6 +140,12 @@ class GenericWorkAgent(BaseAgent):
         from radar import trending_topics
 
         fresh = await trending_topics()
+        if not fresh:
+            import errorbox
+
+            errorbox.record_event(
+                "stale_source", self.work.name, "trending radar khali - purane fallback topics use hue"
+            )
         seen = state_store.load().get("posted_slugs", {}).get(self.work.name, [])
         candidates = fresh or self.work.topics or [self.work.label]
         topic = candidates[self._index % len(candidates)]
@@ -169,14 +181,53 @@ class GenericWorkAgent(BaseAgent):
                 errorbox.record_event("reject", self.work.name, f"topic: {topic[:60]}")
         if not content:
             return []
+        state = state_store.load()
+        hashes = state.setdefault("content_hashes", {}).setdefault(self.work.name, [])
+        fp = _content_fp(content)
+        if fp in hashes:
+            import errorbox
+
+            errorbox.record_error(
+                "dupe_content",
+                f"{self.work.name}: same content dobara bana (topic: {topic[:50]}) - naya angle try",
+                heal="topics rotate + regen",
+            )
+            seen_slugs = state.get("posted_slugs", {}).get(self.work.name, [])
+            alt = next(
+                (
+                    c
+                    for c in candidates
+                    if c != topic
+                    and re.sub(r"[^a-z0-9]+", "-", c.lower()).strip("-")[:60] not in seen_slugs
+                ),
+                None,
+            )
+            if alt:
+                topic = alt
+                content = await make_ai_draft(self.work, topic)
+                if content:
+                    content, approved = await polish_until_approved(
+                        content, self.work.label, topic, big=self.work.name in BIG_BRAIN_JOBS
+                    )
+                fp = _content_fp(content)
+            if not content or fp in hashes:
+                if content:
+                    import errorbox
+
+                    errorbox.record_error(
+                        "dupe_content",
+                        f"{self.work.name}: regen ke baad bhi duplicate - cycle skip (junk post nahi hogi)",
+                    )
+                return []
         slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
-        if content:
-            state = state_store.load()
-            history = state.setdefault("posted_slugs", {}).setdefault(self.work.name, [])
-            if slug not in history:
-                history.append(slug)
-                del history[:-50]
-            state_store.save(state)
+        history = state.setdefault("posted_slugs", {}).setdefault(self.work.name, [])
+        if slug not in history:
+            history.append(slug)
+            del history[:-50]
+        if fp not in hashes:
+            hashes.append(fp)
+            del hashes[:-20]
+        state_store.save(state)
         content = with_promo(self.work.kind, content)
         return [
             Proposal(
