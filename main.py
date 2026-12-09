@@ -79,7 +79,21 @@ def _card_tag(job: str) -> str:
 
 def _card_text(proposal) -> tuple[str, str]:
     task_counter["n"] += 1
-    body = proposal.body if len(proposal.body) <= 3500 else proposal.body[:3500] + "\n\n... (truncated)"
+    body = proposal.body
+    result_line = ""
+    links_line = ""
+    if "\n\nResult: " in body:
+        body, rest = body.split("\n\nResult: ", 1)
+        if "\n\n\U0001f517 PUBLISHED LINKS" in rest:
+            result_line, links_rest = rest.split("\n\n\U0001f517 PUBLISHED LINKS", 1)
+            links_line = "\U0001f517 PUBLISHED LINKS" + links_rest
+        else:
+            result_line = rest
+        result_line = f"Result: {result_line}"
+    if len(result_line) > 500:
+        result_line = result_line[:500] + " ..."
+    if len(body) > 3500:
+        body = body[:3500] + "\n\n... (truncated)"
     if proposal.requires_approval:
         if proposal.payload.get("last_resort"):
             status = (
@@ -91,11 +105,12 @@ def _card_text(proposal) -> tuple[str, str]:
             status = "\U0001f7e0 <b>APPROVAL CHAHIYE</b> \u2014 Yes = publish, No = naya draft banega"
     else:
         status = "\u2705 <b>AUTO-POSTED</b> \u2014 manager chain ne approve kiya"
+    joined = "\n\n".join(part for part in (body, result_line, links_line) if part)
     text = (
         f"{CARD_LINE}\n\n"
         f"<b>\U0001f539 Task #{task_counter['n']} \u00b7 {html.escape(proposal.job.upper())}</b>\n"
         f"{html.escape(proposal.title)}\n\n"
-        f"{html.escape(body)}\n\n"
+        f"{html.escape(joined)}\n\n"
         f"{status}\n\n"
         f"{CARD_LINE}"
     )

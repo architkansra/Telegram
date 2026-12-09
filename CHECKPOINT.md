@@ -689,3 +689,13 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    to human card. Kabhi raw soch publish nahi hogi.
 5. Test: leak-dropped=True, good-kept=True, harmony-stripped=True, closed-tag-strip=True,
    py_compile OK (llm/config/main/executors/radar).
+
+## Round: Deep audit — scratchpad scan + links fix (root-cause chain)
+1. Scratchpad scan: 9/9 drafts checked, sirf 1 leak (X, already fixed round me).
+   Baaki 8 drafts clean — reasoning-leak scrubber pehle se kaam kar raha hai.
+2. Bug #2 mila: _card_text() body 3500-char truncation Result + PUBLISHED LINKS
+   section ko kaat deta tha (wo body ke end me the) — isliye X post ka link nahi dikha.
+3. Fix: Result line + links ab truncation se PEHLE alag extract hote hain aur card me
+   hamesha dikhte hain (Result max 500 chars). Long body truncate hota hai, links nahi.
+4. Test: fake proposal (900-line body + link) — links survive, approval card untouched,
+   py_compile OK (main.py, llm.py).
