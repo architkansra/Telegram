@@ -143,7 +143,7 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
 
 
 async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.GITHUB_TOKEN:
         return True, "", False
     if not draft:
         return True, "", False
@@ -188,7 +188,7 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
 
 
 async def post_manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.GITHUB_TOKEN:
         return False, "", False
     if not draft:
         return False, "", False
@@ -235,7 +235,7 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
 
 
 async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bool) -> str:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.GITHUB_TOKEN:
         return ""
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system = (
@@ -271,7 +271,7 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
 
 
 async def council_fix(content: str, work_label: str, brief: str, topic: str, big: bool) -> tuple[str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.GITHUB_TOKEN:
         return content, False
     ok1, iss1, healthy1 = await manager_review(content, work_label, brief)
     ok2, iss2, healthy2 = await post_manager_review(content, work_label, brief)
@@ -371,7 +371,7 @@ async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, 
 async def polish_until_approved(content: str, work_label: str, topic: str, big: bool) -> tuple[str, bool]:
     from radar import research_brief
 
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.GITHUB_TOKEN:
         return content, False
     if not content:
         return content, False
