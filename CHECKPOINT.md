@@ -809,3 +809,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 2. stale_source event: trending radar khali aaya to per-work "stale_source"
    event - fallback topics pe chalna ab invisible nahi.
 3. Tests: /tmp/test_dupework.py (3 scenarios) + purane sab suites pass. Compile OK.
+
+## Round: Dupe-bomb upgrade - round skip NahiN hoga (user demand)
+1. Pehle: regen 1 baar -> phir bhi duplicate to cycle SKIP. Ab: NEVER SKIP.
+2. Naya flow: dupe detect -> max 5 regen attempts (baaki unseen topics +
+   "topic - <date> update" stamped angle) -> har attempt "dupe_regen" event
+   me track -> jis attempt me fresh content mila wahi post.
+3. 5 attempts ke baad bhi similar (brain echo mode) -> "forced fresh post"
+   error + post phir bhi jayega - round skip nahi, cadence kabhi nahi tootega.
+4. Draft khali aaya (saare brains down) to hi round miss hoga - wo no_draft
+   error me record hota hai, agli cycle auto-retry.
+5. Tests: /tmp/test_dupework.py updated (dupe->regen->fresh, 5-attempt
+   forced-fresh, stale_source) + sab purane suites pass. Compile OK.

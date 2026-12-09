@@ -2,6 +2,7 @@ import hashlib
 import re
 import uuid
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 
 import config
 from agents.base import BaseAgent
@@ -189,36 +190,39 @@ class GenericWorkAgent(BaseAgent):
 
             errorbox.record_error(
                 "dupe_content",
-                f"{self.work.name}: same content dobara bana (topic: {topic[:50]}) - naya angle try",
-                heal="topics rotate + regen",
+                f"{self.work.name}: same content dobara bana (topic: {topic[:50]}) - jab tak naya na aaye regen",
+                heal="topics rotate + regen till fresh, round skip nahi",
             )
-            seen_slugs = state.get("posted_slugs", {}).get(self.work.name, [])
-            alt = next(
-                (
-                    c
-                    for c in candidates
-                    if c != topic
-                    and re.sub(r"[^a-z0-9]+", "-", c.lower()).strip("-")[:60] not in seen_slugs
-                ),
-                None,
-            )
-            if alt:
+            stamp = datetime.now(timezone.utc).strftime("%b %d")
+            retry_pool = [c for c in candidates if c != topic] + [f"{topic} - {stamp} update"]
+            for attempt, alt in enumerate(retry_pool[:5], start=1):
+                import errorbox
+
+                errorbox.record_event("dupe_regen", self.work.name, f"attempt {attempt}: {alt[:50]}")
                 topic = alt
                 content = await make_ai_draft(self.work, topic)
-                if content:
-                    content, approved = await polish_until_approved(
-                        content, self.work.label, topic, big=self.work.name in BIG_BRAIN_JOBS
-                    )
-                fp = _content_fp(content)
-            if not content or fp in hashes:
-                if content:
-                    import errorbox
-
+                if not content:
                     errorbox.record_error(
-                        "dupe_content",
-                        f"{self.work.name}: regen ke baad bhi duplicate - cycle skip (junk post nahi hogi)",
+                        "no_draft",
+                        f"{self.work.name}: dupe-regen attempt {attempt} khali aaya",
+                        heal="agle run me auto-retry",
                     )
-                return []
+                    return []
+                content, approved = await polish_until_approved(
+                    content, self.work.label, topic, big=self.work.name in BIG_BRAIN_JOBS
+                )
+                if content and not approved:
+                    errorbox.record_event("reject", self.work.name, f"dupe-regen topic: {topic[:60]}")
+                if not content:
+                    return []
+                fp = _content_fp(content)
+                if fp not in hashes:
+                    break
+            else:
+                errorbox.record_error(
+                    "dupe_content",
+                    f"{self.work.name}: 5 regen ke baad bhi similar - forced fresh post (round skip nahi hoga)",
+                )
         slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
         history = state.setdefault("posted_slugs", {}).setdefault(self.work.name, [])
         if slug not in history:
