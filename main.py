@@ -65,14 +65,21 @@ def save_chat_id(chat_id: int) -> None:
         handle.write(str(chat_id))
 
 
+def _card_tag(job: str) -> str:
+    if job in executors.MANUAL_CLICK_JOBS:
+        return "\U0001f7e1 1-CLICK MANUAL \u2014 Yes ke baad sirf 1 final click tumhara"
+    return "\U0001f7e2 ZERO-CLICK \u2014 Yes dabao, publish automatic"
+
+
 async def notify(proposal) -> None:
     target = load_chat_id()
     if target is None:
         logging.warning("no chat registered yet; proposal %s held in queue", proposal.id)
         return
     bot = application.bot
+    tagged = f"{_card_tag(proposal.job)}\n\n{proposal.summary()}"
     if not proposal.requires_approval:
-        await bot.send_message(chat_id=target, text=proposal.summary())
+        await bot.send_message(chat_id=target, text=tagged)
         return
     keyboard = InlineKeyboardMarkup(
         [
@@ -82,7 +89,7 @@ async def notify(proposal) -> None:
             ]
         ]
     )
-    await bot.send_message(chat_id=target, text=proposal.summary(), reply_markup=keyboard)
+    await bot.send_message(chat_id=target, text=tagged, reply_markup=keyboard)
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
