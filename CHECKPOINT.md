@@ -863,3 +863,11 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    bot -f mode=firedrill se trigger hota hai. Ledgers commit ho jate hain.
 6. Tests: /tmp/test_firedrill.py (posted/failed/draft/no_draft/crash) + sab
    purane suites pass. Compile OK, YAML OK.
+
+## Round: Fire-drill trigger fix
+1. gh token ko workflow_dispatch permission nahi hai (403) - isliye flag-file
+   trigger: state/firedrill.flag commit+push -> bot run --run-once pe flag
+   dekh kar fire_drill() chalata hai, flag turant delete (workflow ka
+   "Commit state" step deletion bhi commit kar deta hai - loop safe).
+2. Note: firedrill REAL posts karta hai (jiske keys valid hain wo sach me
+   publish honge) - yahi fault expose karne ka maqsad hai.

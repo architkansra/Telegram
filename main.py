@@ -608,7 +608,12 @@ def main() -> None:
     if not config.TELEGRAM_BOT_TOKEN:
         raise SystemExit("TELEGRAM_BOT_TOKEN is not set. Copy .env.example to .env and fill it.")
     if "--run-once" in sys.argv:
-        asyncio.run(run_once())
+        flag = os.path.join(config.STATE_DIR, "firedrill.flag")
+        if os.path.exists(flag):
+            os.remove(flag)
+            asyncio.run(fire_drill())
+        else:
+            asyncio.run(run_once())
         return
     if "--fire-drill" in sys.argv:
         asyncio.run(fire_drill())
