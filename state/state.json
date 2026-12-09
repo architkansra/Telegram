@@ -1,5 +1,5 @@
 {
-  "update_offset": 965743886,
+  "update_offset": 965743887,
   "chat_id": null,
   "pending": [
     {
@@ -541,6 +541,6 @@
     "github_sponsors": 1796815449.365254,
     "mini_app": 1796815449.365254
   },
-  "last_commit": "43340ec0a3f21bd3fb05b5a41311c94b2fbd79e4",
+  "last_commit": "b7631cdeee1f3cd2faa26231bcbeb575615fdf3e",
   "next_action": "LIVE FIRE SUCCESS (run 48290970738, sab 200 OK). Ab: user se pehle Yes/No approvals, B2 channel-admin confirm, fir PR #1 merge"
 }
