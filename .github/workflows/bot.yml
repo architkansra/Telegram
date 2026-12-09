@@ -4,6 +4,14 @@ on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "run = normal cycle, firedrill = force-fire all works"
+        default: run
+        type: choice
+        options:
+          - run
+          - firedrill
   push:
     branches:
       - "vibe/telegram-earning-bot-3c4ce3"
@@ -35,7 +43,12 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Run one bot cycle
-        run: python main.py --run-once
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.mode }}" = "firedrill" ]; then
+            python main.py --fire-drill
+          else
+            python main.py --run-once
+          fi
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

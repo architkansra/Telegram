@@ -500,6 +500,100 @@ async def run_once() -> None:
     await application.shutdown()
 
 
+async def _fire_drill_loop(agents: list, execute, summarize) -> list:
+    import re as re_mod
+
+    from agents.base import result_status
+
+    import errorbox
+
+    results = []
+    for agent in agents:
+        name = agent.name
+        try:
+            proposals = await agent.propose()
+        except Exception as exc:
+            errorbox.record_error(name, f"firedrill propose crash: {type(exc).__name__}: {exc}")
+            results.append((name, "crash", f"{type(exc).__name__}: {str(exc)[:120]}"))
+            continue
+        if not proposals:
+            errorbox.record_error(
+                name, "firedrill: draft nahi bana (propose khali)", heal="brain quota / keys check karo"
+            )
+            results.append((name, "no_draft", "propose khali - draft hi nahi bana"))
+            continue
+        for proposal in proposals:
+            proposal.id = f"{name}-fd-{uuid.uuid4().hex[:6]}"
+            errorbox.record_event("firedrill", name, f"draft ready: {proposal.title[:90]}")
+            try:
+                result = await execute(proposal)
+            except Exception as exc:
+                result = f"execution failed: {type(exc).__name__}: {exc}"
+            status = result_status(result)
+            errorbox.record_event("firedrill_result", name, f"{status}: {(result or '')[:140]}")
+            results.append((name, status, (result or "")[:140]))
+            links = re_mod.findall(r"https?://\S+", result or "")
+            if links:
+                try:
+                    await errorbox.check_links(links)
+                    await errorbox.verify_link_content(links, proposal.body)
+                except Exception:
+                    logging.exception("firedrill link check fail for %s", name)
+    try:
+        await summarize(results)
+    except Exception:
+        logging.exception("firedrill summary fail")
+    return results
+
+
+async def fire_drill() -> None:
+    global application
+    application = Application.builder().token(config.TELEGRAM_BOT_TOKEN).build()
+    await application.initialize()
+    executors.set_bot(lambda: application.bot)
+    import errorbox
+
+    agents = build_agents(load_jobs(config.JOBS_FILE)) + works.build_work_agents(
+        approval_queue, notify
+    )
+    register_agents(agents)
+
+    async def summarize(results: list) -> None:
+        marks = {
+            "posted": "\u2705",
+            "draft": "\U0001f4dd",
+            "failed": "\u274c",
+            "crash": "\U0001f4a5",
+            "no_draft": "\U0001f6d1",
+        }
+        posted = sum(1 for _, status, _ in results if status == "posted")
+        lines = ["\U0001f525 FIRE DRILL REPORT", ""]
+        lines.append(
+            f"Total: {len(results)} works \u00b7 posted: {posted} \u00b7 problem: {len(results) - posted}"
+        )
+        lines.append("")
+        for name, status, detail in results:
+            lines.append(f"{marks.get(status, '\u274c')} {name.upper()} \u2014 {status}: {detail[:110]}")
+        target = load_chat_id()
+        if target is not None:
+            try:
+                await application.bot.send_message(chat_id=target, text="\n".join(lines)[:4000])
+            except Exception as exc:
+                errorbox.record_error(
+                    "telegram_card", f"firedrill summary fail: {type(exc).__name__}: {exc}"
+                )
+
+    await _fire_drill_loop(agents, approval_queue.auto_execute, summarize)
+    for ledger_path in (errorbox.ERRORS_PATH, errorbox.MESSAGES_PATH):
+        if os.path.exists(ledger_path):
+            try:
+                with open(ledger_path, encoding="utf-8") as handle:
+                    await executors.commit_site_file(ledger_path, handle.read())
+            except Exception:
+                logging.exception("firedrill ledger commit fail: %s", ledger_path)
+    await application.shutdown()
+
+
 async def post_init(application: Application) -> None:
     executors.set_bot(lambda: application.bot)
     jobs = load_jobs(config.JOBS_FILE)
@@ -515,6 +609,9 @@ def main() -> None:
         raise SystemExit("TELEGRAM_BOT_TOKEN is not set. Copy .env.example to .env and fill it.")
     if "--run-once" in sys.argv:
         asyncio.run(run_once())
+        return
+    if "--fire-drill" in sys.argv:
+        asyncio.run(fire_drill())
         return
     application = (
         Application.builder()

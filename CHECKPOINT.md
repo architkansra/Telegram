@@ -849,3 +849,17 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    chalata hai - "PUBLISHED LINKS" wali report ka har link verified.
 4. Tests: /tmp/test_linkcontent.py (local HTTP server se 4 scenarios) + sab
    purane suites pass. Compile OK.
+
+## Round: Fire-drill mode (user: 21 ke 21 force-fire, fault tracker me)
+1. main.py --fire-drill: sab agents (article/social/report + saare works) ek
+   hi run me force-fire - propose + auto_execute, bypassing interval timers.
+2. Har work ka result tracker me: "firedrill" event (draft ready),
+   "firedrill_result" event (posted/failed/draft + reason), crash/empty-propose
+   pe "firedrill" error (work ke naam se).
+3. Posted links pe check_links + verify_link_content bhi chalta hai.
+4. End me ONE consolidated FIRE DRILL REPORT card chat pe: Total/posted/
+   problem count + har work ka status line. Channel spam nahi hota.
+5. Workflow: workflow_dispatch input "mode" (run/firedrill) - gh workflow run
+   bot -f mode=firedrill se trigger hota hai. Ledgers commit ho jate hain.
+6. Tests: /tmp/test_firedrill.py (posted/failed/draft/no_draft/crash) + sab
+   purane suites pass. Compile OK, YAML OK.
