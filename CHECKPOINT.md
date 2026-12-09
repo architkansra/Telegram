@@ -579,3 +579,22 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    "Access Token and Secret" > Generate > 4 secrets GitHub me check karein
    (consumer 2 ho sakte hain pehle se, access 2 naye hain).
 7. Local tests pass: split, OAuth header, executor wiring (22 works total).
+
+## Round: X OAuth 1.0a DEAD — rewired to OAuth 2.0 PKCE
+1. User screenshots se confirm hua: X ne Dec 1 2026 ke baad banaye apps se
+   OAuth 1.0a hata diya (Keys & Tokens me "not available"). Pay Per Use plan
+   active hai, app: saanchit-agents-bot.
+2. exec_x poora rewrite: OAuth 2.0 user-context. Auto-refresh via
+   /2/oauth2/token (grant_type=refresh_token). Access token 2h expiry — bot
+   khud refresh karta hai.
+3. Token storage: state/x_oauth.json.enc — PyNaCl SecretBox (key =
+   sha256(X_CLIENT_SECRET)) encrypted, public repo me sirf ciphertext.
+   Initial seed: X_REFRESH_TOKEN secret (one-time PKCE dance se milega).
+4. New secrets contract: X_CLIENT_ID, X_CLIENT_SECRET, X_REFRESH_TOKEN
+   (consumer/access token wale vars hat gaye, .env.example + bot.yml
+   updated). requirements.txt me PyNaCl add hua.
+5. Bootstrap flow (user ke sath chat me): OAuth 2.0 Set up (callback =
+   GitHub repo URL) -> Client ID/Secret -> main PKCE auth URL dunga ->
+   user approve karke ?code= paste karega -> main token exchange karke
+   X_REFRESH_TOKEN value dunga.
+6. Tests pass: encrypt/decrypt roundtrip, syntax, wiring.
