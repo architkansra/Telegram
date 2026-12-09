@@ -193,3 +193,14 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    (no queue), HUMAN_CARD_PATH, ARTICLE_AUTO_APPROVED — ALL PASS.
 8. Quota note: manager ~1-3 extra 70B calls per big draft — projected ~480/day
    vs 1000 quota. Logs me 429 watch karna; zaroorat pade to batching.
+
+## Round: Live verify + Groq model fix (root-cause chain)
+1. Push-trigger run me fail-safe PROVEN: Groq fail -> telegraph draft human card
+   pe gaya (auto-post nahi hua), radar ne real topic kheencha (5 sources 200 OK).
+2. ROOT CAUSE (log se): Groq ne 16 Aug 2026 ko llama-3.1-8b-instant +
+   llama-3.3-70b-versatile free/developer tier se shut down kiye (404).
+3. FIX: llm.py BRAIN_BIG=openai/gpt-oss-120b, BRAIN_FAST=openai/gpt-oss-20b
+   (Groq ke official replacements, dono free tier pe production models).
+4. Quota watch: Dec 14 2026 se free tier tighter ho sakta hai (reports: 10 RPM /
+   100 RPD per model) — agar 429 aaye to batching on karni hogi.
+5. Smoke 8/8 pass after model swap.

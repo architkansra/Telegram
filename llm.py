@@ -8,8 +8,8 @@ import httpx
 import config
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-BRAIN_BIG = "llama-3.3-70b-versatile"
-BRAIN_FAST = "llama-3.1-8b-instant"
+BRAIN_BIG = "openai/gpt-oss-120b"
+BRAIN_FAST = "openai/gpt-oss-20b"
 MAX_REVIEW_ROUNDS = 3
 
 
