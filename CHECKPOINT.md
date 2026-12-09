@@ -676,3 +676,16 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    ceo_fix, council_fix, polish_until_approved. Naya rule: 4 brains
    (Gemini/Groq/NVIDIA/GitHub) me se koi EK bhi active+approve = PASS.
    Teeno main down ho to bhi GitHub brain akela sambhal sakta hai.
+
+## Round: Reasoning-leak fix (root-cause chain)
+1. Problem: X pe "auto-posted" thread asli tweet nahi — NVIDIA reasoning model ka
+   poora chain-of-thought publish ho gaya (drafts/x/2026-12-09-223430-*.md).
+2. Root cause: llm._content() content khali hone pe msg["reasoning"] fallback karta tha
+   + ceo_fix/council_fix/brain raw output ko bina scrub final maan lete the.
+3. Fix: _content() ab content-only; scrub_reasoning() (think-tags + assistantfinal
+   harmony marker) + _is_scratchpad() detector (opener/verb heuristics) + final_text()
+   helper — brain(), ceo_fix(), council_fix() teeno chains me lagaya.
+4. Behavior: scratchpad/think-junk aaye to wo brain drop → next brain try → sab fail
+   to human card. Kabhi raw soch publish nahi hogi.
+5. Test: leak-dropped=True, good-kept=True, harmony-stripped=True, closed-tag-strip=True,
+   py_compile OK (llm/config/main/executors/radar).

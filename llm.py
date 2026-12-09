@@ -21,10 +21,47 @@ MAX_REVIEW_ROUNDS = 3
 
 def _content(payload: dict) -> str:
     msg = payload.get("choices", [{}])[0].get("message", {})
-    text = msg.get("content") or ""
-    if not text.strip():
-        text = msg.get("reasoning") or ""
-    return text.strip()
+    return (msg.get("content") or "").strip()
+
+
+_TAGGED_THINKING_RE = re.compile(
+    r"<think(?:ing)?\b[^>]*>.*?(?:</think(?:ing)?>|\Z)", re.S,
+)
+_HARMONY_RE = re.compile(r"^assistantfinal\b", re.M)
+_SCRATCH_OPEN_RE = re.compile(
+    r"^(?:the user|we must|we need|we should|okay|alright|let's|i need to)\b",
+    re.I,
+)
+_THINK_VERB_RE = re.compile(
+    r"\blet's (?:verify|check|compute|see|think)\b"
+    r"|\bwe (?:need|must|should) to\b"
+    r"|\blet us (?:verify|check|compute)\b",
+    re.I,
+)
+
+
+def scrub_reasoning(text: str) -> str:
+    if not text:
+        return ""
+    text = _TAGGED_THINKING_RE.sub("", text)
+    return _HARMONY_RE.sub("", text).strip()
+
+
+def _is_scratchpad(text: str) -> bool:
+    if not text:
+        return False
+    lines = text.strip().splitlines()[:8]
+    openers = sum(1 for line in lines if _SCRATCH_OPEN_RE.match(line))
+    verbs = len(_THINK_VERB_RE.findall(text[:2000]))
+    return openers >= 2 or verbs >= 3 or (openers >= 1 and verbs >= 2)
+
+
+def final_text(text: str) -> str:
+    cleaned = scrub_reasoning(text or "")
+    if _is_scratchpad(cleaned):
+        logging.warning("brain returned scratchpad instead of content - dropped")
+        return ""
+    return cleaned
 
 
 async def _gemini(prompt: str, system: str, temperature: float, max_tokens: int) -> str:
@@ -129,17 +166,17 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         {"role": "system", "content": system_line},
         {"role": "user", "content": prompt},
     ]
-    text = await _nim(NIM_MODEL, messages, 0.8, 1600)
+    text = final_text(await _nim(NIM_MODEL, messages, 0.8, 1600))
     if text:
         return text
-    text = await _gemini(prompt, system_line, 0.8, 1600)
+    text = final_text(await _gemini(prompt, system_line, 0.8, 1600))
     if text:
         return text
     if config.GROQ_API_KEY:
-        text = await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600)
+        text = final_text(await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600))
         if text:
             return text
-    return await _github_models(messages, 0.8, 1600)
+    return final_text(await _github_models(messages, 0.8, 1600))
 
 
 async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
@@ -254,13 +291,13 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = await _nim(NIM_MODEL, messages, 0.4, 4000)
+    text = final_text(await _nim(NIM_MODEL, messages, 0.4, 4000))
     if not text:
-        text = await _gemini(prompt, system, 0.4, 4000)
+        text = final_text(await _gemini(prompt, system, 0.4, 4000))
     if not text and config.GROQ_API_KEY:
-        text = await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high")
+        text = final_text(await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high"))
     if not text:
-        text = await _github_models(messages, 0.4, 4000)
+        text = final_text(await _github_models(messages, 0.4, 4000))
     if not text:
         return ""
     text = re.sub(r"```(?:json)?", "", text)
@@ -314,13 +351,13 @@ async def council_fix(content: str, work_label: str, brief: str, topic: str, big
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = await _nim(NIM_MODEL, messages, 0.4, 4000)
+    text = final_text(await _nim(NIM_MODEL, messages, 0.4, 4000))
     if not text:
-        text = await _gemini(prompt, system, 0.4, 4000)
+        text = final_text(await _gemini(prompt, system, 0.4, 4000))
     if not text and config.GROQ_API_KEY:
-        text = await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high")
+        text = final_text(await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high"))
     if not text:
-        text = await _github_models(messages, 0.4, 4000)
+        text = final_text(await _github_models(messages, 0.4, 4000))
     if not text:
         return content, False
     text = re.sub(r"```(?:json)?", "", text)
