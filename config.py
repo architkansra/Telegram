@@ -34,6 +34,7 @@ GUMROAD_ACCESS_TOKEN = os.getenv("GUMROAD_ACCESS_TOKEN", "")
 APIFY_TOKEN = os.getenv("APIFY_TOKEN", "")
 RAPIDAPI_KEY = os.getenv("RAPIDAPI_KEY", "")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 RAPIDAPI_OWNER_ID = os.getenv("RAPIDAPI_OWNER_ID", "")
 RAPIDAPI_PLATFORM_URL = os.getenv(
     "RAPIDAPI_PLATFORM_URL", "https://platformv.p.rapidapi.com/v1/apis/rapidapi-file/admin"

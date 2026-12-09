@@ -229,3 +229,22 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    approve tab dikhega jab manager kisi draft ko pass karega.
 5. Pending cards ab 25 (23 old template + 2 AI drafts). Purane template cards
    pe No/skip dabana theek hai.
+
+## Round: Multi-brain upgrade (user: "or better brain dhundo")
+1. Research (Dec 2026): Cerebras ab card mangta hai (out), Mistral/HF free API
+   refused, OpenRouter 50/day, GitHub Models retired. Best no-card free brains:
+   Google Gemini (3.8 Flash / 4 Hydrogen — smartest) + Groq (1000 RPD) +
+   Cloudflare Workers AI (10K neurons/day, future backup).
+2. llm.py ab multi-provider fallback chain:
+   - big=True (articles/products): Gemini 3.8 Flash PRIMARY -> Groq gpt-oss-120b
+     fallback (Gemini smarter, Groq quota bachata hai)
+   - fast jobs: Groq 8B-class PRIMARY -> Gemini fallback
+   - manager_review: Groq primary -> Gemini fallback (Groq down ho to manager
+     zinda rahta hai), bad-json alag warning
+   - No keys / sab fail -> unhealthy -> human card (fail-closed unchanged)
+3. _gemini() REST helper: systemInstruction + contents + generationConfig,
+   x-goog-api-key header, candidates[0].content.parts join.
+4. config.GEMINI_API_KEY + .env.example + bot.yml env wired. User ko AI Studio
+   se free key leni hai (no card) -> GEMINI_API_KEY secret.
+5. Smoke: smoke8 6/6 (gemini-primary, groq-primary, big-fallback, fast-fallback,
+   manager-fallback, no-keys fail-safe) + smoke7 8/8 regression pass.

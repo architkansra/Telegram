@@ -10,6 +10,8 @@ import config
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 BRAIN_BIG = "openai/gpt-oss-120b"
 BRAIN_FAST = "openai/gpt-oss-20b"
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+GEMINI_BIG = "gemini-3.8-flash"
 MAX_REVIEW_ROUNDS = 3
 
 
@@ -21,19 +23,31 @@ def _content(payload: dict) -> str:
     return text.strip()
 
 
-async def brain(prompt: str, system: str = "", big: bool = False) -> str:
-    if not config.GROQ_API_KEY:
+async def _gemini(prompt: str, system: str, temperature: float, max_tokens: int) -> str:
+    if not config.GEMINI_API_KEY:
         return ""
-    model = BRAIN_BIG if big else BRAIN_FAST
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    system_line = system or (
-        "You are the AI brain of Saanchit Agents, an automated earning system. "
-        f"Today is {today}. Write fresh, specific, non-repetitive content."
-    )
-    messages = [
-        {"role": "system", "content": system_line},
-        {"role": "user", "content": prompt},
-    ]
+    try:
+        async with httpx.AsyncClient(timeout=90) as client:
+            response = await client.post(
+                GEMINI_URL.format(model=GEMINI_BIG),
+                headers={"x-goog-api-key": config.GEMINI_API_KEY},
+                json={
+                    "systemInstruction": {"parts": [{"text": system}]},
+                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                    "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
+                },
+            )
+        if response.status_code == 200:
+            candidates = response.json().get("candidates", [])
+            parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
+            return "".join(part.get("text", "") for part in parts).strip()
+        logging.warning("gemini brain fail (%s): %s", response.status_code, response.text[:120])
+    except Exception as exc:
+        logging.warning("gemini brain error: %s", exc)
+    return ""
+
+
+async def _groq(model: str, messages: list, temperature: float, max_tokens: int) -> str:
     try:
         async with httpx.AsyncClient(timeout=90) as client:
             response = await client.post(
@@ -42,8 +56,8 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
                 json={
                     "model": model,
                     "messages": messages,
-                    "temperature": 0.8,
-                    "max_tokens": 1600,
+                    "temperature": temperature,
+                    "max_tokens": max_tokens,
                     "reasoning_effort": "low",
                 },
             )
@@ -55,8 +69,33 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
     return ""
 
 
+async def brain(prompt: str, system: str = "", big: bool = False) -> str:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    system_line = system or (
+        "You are the AI brain of Saanchit Agents, an automated earning system. "
+        f"Today is {today}. Write fresh, specific, non-repetitive content."
+    )
+    messages = [
+        {"role": "system", "content": system_line},
+        {"role": "user", "content": prompt},
+    ]
+    if big and config.GEMINI_API_KEY:
+        text = await _gemini(prompt, system_line, 0.8, 1600)
+        if text:
+            return text
+    if config.GROQ_API_KEY:
+        text = await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600)
+        if text:
+            return text
+    if not big and config.GEMINI_API_KEY:
+        return await _gemini(prompt, system_line, 0.8, 1600)
+    return ""
+
+
 async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY or not draft:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY:
+        return True, "", False
+    if not draft:
         return True, "", False
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system = (
@@ -70,43 +109,42 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
     if brief:
         prompt += f"Latest research from our trend radar:\n{brief}\n"
     prompt += f"\nDraft to review:\n{draft[:3000]}"
-    try:
-        async with httpx.AsyncClient(timeout=90) as client:
-            response = await client.post(
-                GROQ_URL,
-                headers={"Authorization": f"Bearer {config.GROQ_API_KEY}"},
-                json={
-                    "model": BRAIN_BIG,
-                    "messages": [
-                        {"role": "system", "content": system},
-                        {"role": "user", "content": prompt},
-                    ],
-                    "temperature": 0.3,
-                    "max_tokens": 1200,
-                    "reasoning_effort": "low",
-                },
-            )
-        if response.status_code == 200:
-            text = _content(response.json())
-            text = re.sub(r"```(?:json)?", "", text)
-            match = re.search(r"\{.*\}", text, re.S)
-            if match:
-                data = json.loads(match.group(0))
-                verdict = str(data.get("verdict", "approve")).lower()
-                issues = data.get("issues", [])
-                return verdict != "reject", "; ".join(str(i) for i in issues)[:500], True
-            logging.warning("manager review no-json: %s", text[:200])
-        else:
-            logging.warning("manager review fail: %s %s", response.status_code, response.text[:120])
-    except Exception as exc:
-        logging.warning("manager review error: %s", exc)
+    text = ""
+    if config.GROQ_API_KEY:
+        text = await _groq(
+            BRAIN_BIG,
+            [
+                {"role": "system", "content": system},
+                {"role": "user", "content": prompt},
+            ],
+            0.3,
+            1200,
+        )
+    if not text and config.GEMINI_API_KEY:
+        text = await _gemini(prompt, system, 0.3, 1200)
+    if not text:
+        return True, "", False
+    text = re.sub(r"```(?:json)?", "", text)
+    match = re.search(r"\{.*\}", text, re.S)
+    if match:
+        try:
+            data = json.loads(match.group(0))
+        except ValueError:
+            logging.warning("manager review bad-json: %s", text[:200])
+            return True, "", False
+        verdict = str(data.get("verdict", "approve")).lower()
+        issues = data.get("issues", [])
+        return verdict != "reject", "; ".join(str(i) for i in issues)[:500], True
+    logging.warning("manager review no-json: %s", text[:200])
     return True, "", False
 
 
 async def polish_until_approved(content: str, work_label: str, topic: str, big: bool) -> tuple[str, bool]:
     from radar import research_brief
 
-    if not config.GROQ_API_KEY or not content:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY:
+        return content, False
+    if not content:
         return content, False
     brief = await research_brief()
     for _ in range(MAX_REVIEW_ROUNDS):
