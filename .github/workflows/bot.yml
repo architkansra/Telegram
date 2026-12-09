@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - "vibe/telegram-earning-bot-3c4ce3"
 
 permissions:
   contents: write
