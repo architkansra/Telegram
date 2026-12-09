@@ -17,8 +17,8 @@ Status legend: `[ ] pending | [x] done`
 
 ## Phase 2 — Is hafte (30 min)
 
-- [ ] **WordPress.com** -> `WORDPRESS_SITE_URL` + `WORDPRESS_USER` + `WORDPRESS_APP_PASSWORD`
-      wordpress.com free site -> user profile -> Application Passwords generate
+- [x] **WordPress.com** -> `WORDPRESS_SITE_URL` + `WORDPRESS_ACCESS_TOKEN`
+      developer.wordpress.com/apps OAuth app -> authorize -> Bearer token (free plan pe kaam karta hai)
 - [ ] **Tumblr** -> `TUMBLR_CONSUMER_KEY` + `TUMBLR_CONSUMER_SECRET` + `TUMBLR_OAUTH_TOKEN` + `TUMBLR_OAUTH_SECRET`
       tumblr.com signup -> tumblr.com/oauth/apps -> register app -> keys
 - [ ] **Printify** (POD, zero fees) -> `PRINTIFY_TOKEN` + `PRINTIFY_SHOP_ID`
