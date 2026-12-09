@@ -10,7 +10,7 @@ Status legend: `[ ] pending | [x] done`
       @BotFather -> /newbot -> token copy | @userinfobot -> /start -> Id copy
 - [ ] **Telegram Channel** (deals/posting ke liye) -> `TELEGRAM_CHANNEL_ID`
       Channel banao -> bot ko admin banao (post permission) -> @username ya -100... id
-- [ ] **Bluesky** -> `BLUESKY_HANDLE` + `BLUESKY_APP_PASSWORD`
+- [x] **Bluesky** -> `BLUESKY_HANDLE` + `BLUESKY_APP_PASSWORD`
       bsky.app signup (email only) -> Settings -> App Passwords -> generate
 - [ ] **dev.to** -> `DEVTO_API_KEY`
       dev.to signup -> Settings -> Extensions -> DEV Community API Keys -> generate
