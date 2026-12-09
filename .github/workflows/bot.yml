@@ -25,6 +25,7 @@ jobs:
       - name: Ensure GitHub Pages enabled
         if: github.event_name != 'schedule'
         uses: actions/configure-pages@v5
+        continue-on-error: true
         with:
           enablement: true
         env:
