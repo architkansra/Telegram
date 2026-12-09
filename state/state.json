@@ -17,7 +17,7 @@
     "star_subscriptions": 1796853688.3354065,
     "suggested_posts": 1796856703.6047745,
     "ads_revenue": 1796856703.6047745,
-    "affiliate_deals": 0,
+    "affiliate_deals": 1796856703.6047745,
     "printify": 0,
     "itchio": 0,
     "gumroad": 0,
@@ -35,7 +35,8 @@
     "date": "2026-12-09",
     "counts": {
       "suggested_posts": 1,
-      "ads_revenue": 1
+      "ads_revenue": 1,
+      "affiliate_deals": 1
     }
   }
 }
