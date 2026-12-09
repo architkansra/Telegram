@@ -54,6 +54,8 @@ jobs:
           ITCHIO_USER: ${{ secrets.ITCHIO_USER }}
           GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          RAPIDAPI_OWNER_ID: ${{ secrets.RAPIDAPI_OWNER_ID }}
           MINI_APP_URL: ${{ secrets.MINI_APP_URL }}
       - name: Commit state
         run: |

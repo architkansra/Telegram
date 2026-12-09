@@ -541,6 +541,11 @@
     "github_sponsors": 1796815449.365254,
     "mini_app": 1796815449.365254
   },
+<<<<<<< Updated upstream
   "last_commit": "190248eb36d74b259044157108aaa13e39141fbc",
   "next_action": "3 AUTOMATION UPGRADES DONE (Printify full product create+publish, Gumroad file attach, Mini App site build + GitHub Pages + menu button; fake-API smoke tests ALL pass). Ab: user se pehla Yes-approval smoke test Telegram pe, fir PR #1 merge (24/7 default-branch). Pending user-side: PayPal (OTP error tha), Sponsors approval (auto), payout methods Printify/Gumroad/itch.io/Apify me."
+=======
+  "last_commit": "6063ae1efbc97cbc49571fff09775df692c8bcbf",
+  "next_action": "RapidAPI ZERO-CLICK executor added (Pages static JSON backend + OpenAPI spec auto-upload via Platform API; fake-API smoke 4/4 pass). 17/19 works ab zero-click, sirf itchio 1-click. User-side pending: RAPIDAPI_KEY + RAPIDAPI_OWNER_ID secrets (rapidapi.com provider dashboard se), PayPal, payouts. Ab: pehla Yes-approval smoke test Telegram pe, fir PR #1 merge."
+>>>>>>> Stashed changes
 }

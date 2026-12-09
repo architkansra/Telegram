@@ -110,3 +110,20 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 5. Seekha: `async with` scope se bahar client use = silent try/except me dafan bug —
    smoke test hi pakadta hai, compile nahi.
 6. Ab: pehla user Yes-approval smoke test, fir PR #1 merge.
+
+## Round: RapidAPI ZERO-CLICK executor (user YES)
+1. Research confirm: RapidAPI Platform API (POST /v1/apis/rapidapi-file/admin,
+   multipart ownerId+file, x-rapidapi-key header) se listing auto-create hoti hai.
+   "Live API" requirement static JSON backend se milti hai \u2014 GitHub Pages pe
+   api/{slug}.json commit (Pages Mini App round me already enabled).
+2. exec_rapidapi flow: dataset JSON (content se 10 items) -> commit_site_file ->
+   OpenAPI v3.0 spec (version = 1.0.YYYYMMDD, server = Pages URL) -> multipart
+   Platform API upload. Fail fallback: data-file live rehti hai, error + draft safe.
+3. rapidapi ko PUBLISH_GUIDES + MANUAL_CLICK_JOBS se nikala \u2014 ab sirf itchio 1-click hai.
+   17/19 zero-click, 3 growth-gated.
+4. Config: RAPIDAPI_KEY, RAPIDAPI_OWNER_ID, RAPIDAPI_PLATFORM_URL (env-overridable);
+   bot.yml env + .env.example updated.
+5. Smoke tests: missing-keys, happy path (dataset count, ownerId, spec shape, server URL),
+   upload-fail fallback \u2014 4/4 pass.
+6. User-side ek baar: rapidapi.com provider account -> RAPIDAPI_KEY + RAPIDAPI_OWNER_ID
+   secrets. Payout PayPal-only (25% fee).

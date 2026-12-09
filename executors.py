@@ -49,6 +49,8 @@ def _missing(keys: list[str]) -> list[str]:
         "TUMBLR_CONSUMER_SECRET": config.TUMBLR_CONSUMER_SECRET,
         "TUMBLR_OAUTH_TOKEN": config.TUMBLR_OAUTH_TOKEN,
         "TUMBLR_OAUTH_SECRET": config.TUMBLR_OAUTH_SECRET,
+        "RAPIDAPI_KEY": config.RAPIDAPI_KEY,
+        "RAPIDAPI_OWNER_ID": config.RAPIDAPI_OWNER_ID,
     }
     return [key for key in keys if not values.get(key)]
 
@@ -285,12 +287,6 @@ PUBLISH_GUIDES = {
         "4) Price $4.99 -> Visibility: Public -> Save\n"
         "Payout: PayPal/Payoneer (Settings -> App payments)"
     ),
-    "rapidapi": (
-        "1) rapidapi.com/hub -> Add New API\n"
-        "2) Endpoint + docs copy-paste karo\n"
-        "3) Free + $5/mo tier -> Publish\n"
-        "Payout: subscribers -> bank transfer"
-    ),
 }
 
 APIFY_ACTOR_NAME = "saanchit-agents-auto"
@@ -329,7 +325,7 @@ APIFY_ACTOR_FILES = [
     },
 ]
 
-MANUAL_CLICK_JOBS = {"itchio", "rapidapi"}
+MANUAL_CLICK_JOBS = {"itchio"}
 
 
 def _manual_click_note(job: str) -> str:
@@ -391,6 +387,87 @@ async def exec_apify(proposal: Proposal) -> str:
             path,
         )
     return _archived(f"Apify build trigger fail ({build.status_code}): {build.text[:150]} Actor+code upload ho gaya tha, manual build karlo. Draft safe: {path}", path)
+
+
+def _rapidapi_dataset(proposal: Proposal) -> dict:
+    topic = _title(proposal)
+    body = proposal.payload.get("content", proposal.body)
+    items = [line.strip().lstrip("#*- ").strip() for line in body.splitlines()]
+    items = [i for i in items if len(i) > 25][:10]
+    return {
+        "topic": topic,
+        "provider": "Saanchit Agents",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "count": len(items),
+        "items": items or [topic],
+    }
+
+
+def _rapidapi_spec(topic: str, slug: str) -> dict:
+    base = _pages_url().rstrip("/")
+    return {
+        "openapi": "3.0.0",
+        "info": {
+            "title": f"{topic[:60]} by Saanchit Agents",
+            "description": f"Daily-updated {topic.lower()} data, auto-published by the Saanchit Agents automation. Free tier available.",
+            "version": datetime.now(timezone.utc).strftime("1.0.%Y%m%d"),
+            "x-category": "Data",
+        },
+        "servers": [{"url": base}],
+        "paths": {
+            f"/api/{slug}.json": {
+                "get": {
+                    "summary": f"Get {topic[:60]} data",
+                    "operationId": f"get{slug.replace('-', ' ').title().replace(' ', '')}",
+                    "responses": {
+                        "200": {
+                            "description": "JSON dataset",
+                            "content": {"application/json": {"schema": {"type": "object"}}},
+                        }
+                    },
+                }
+            }
+        },
+    }
+
+
+async def exec_rapidapi(proposal: Proposal) -> str:
+    missing = _missing(["RAPIDAPI_KEY", "RAPIDAPI_OWNER_ID"])
+    if missing:
+        await _archive(proposal)
+        return _key_missing("RapidAPI", missing)
+    if not config.GITHUB_TOKEN:
+        await _archive(proposal)
+        return _key_missing("RapidAPI", ["GITHUB_TOKEN"])
+    path = await _archive(proposal)
+    topic = _title(proposal)
+    slug = proposal.payload.get("slug", "dataset")
+    dataset = _rapidapi_dataset(proposal)
+    spec = _rapidapi_spec(topic, slug)
+    if not await commit_site_file(f"api/{slug}.json", json.dumps(dataset, ensure_ascii=False, indent=2)):
+        return _archived(f"RapidAPI data file Pages pe commit nahi hui (GITHUB_TOKEN?). Draft safe: {path}", path)
+    files = {
+        "ownerId": (None, config.RAPIDAPI_OWNER_ID),
+        "file": ("openapi.json", json.dumps(spec), "application/json"),
+    }
+    headers = {"x-rapidapi-key": config.RAPIDAPI_KEY}
+    async with httpx.AsyncClient(timeout=60) as client:
+        response = await client.post(config.RAPIDAPI_PLATFORM_URL, headers=headers, files=files)
+    if response.status_code not in (200, 201):
+        return _archived(
+            f"RapidAPI listing upload fail ({response.status_code}): {response.text[:200]} "
+            f"Data live hai: {_pages_url()}api/{slug}.json Draft safe: {path}",
+            path,
+        )
+    data = response.json() if response.headers.get("content-type", "").startswith("application/json") else {}
+    api_id = data.get("id") or data.get("api_id") or ""
+    hub_link = f"https://rapidapi.com/{api_id}" if api_id else "https://rapidapi.com/developer/dashboard"
+    return _archived(
+        f"RapidAPI listing ZERO-CLICK upload ho gayi! Backend live: {_pages_url()}api/{slug}.json "
+        f"Dashboard: {hub_link} (pricing + publish wahan se verify hota hai, "
+        f"payout: PayPal-only). Draft backup: {path}",
+        path,
+    )
 
 
 async def exec_mini_app(proposal: Proposal) -> str:
@@ -790,5 +867,6 @@ EXECUTORS = {
     "tumblr": exec_tumblr,
     "mini_app": exec_mini_app,
     "apify": exec_apify,
+    "rapidapi": exec_rapidapi,
 }
 DRAFT_EXECUTOR = exec_draft
