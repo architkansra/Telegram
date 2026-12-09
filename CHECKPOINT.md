@@ -351,3 +351,11 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 2. Fix: get_updates try/except — network fail pe warning + empty updates, run
    continue karta hai (agents/state), agle 30-min run me approvals retry.
    Telegram updates 24h store karta hai, kuch miss nahi hota.
+
+## Round: NVIDIA ReadTimeout diagnosis complete
+1. Naye type-logging se confirm: har NIM call = ReadTimeout (30s cap pe).
+   401 kabhi nahi aaya => key valid hai, request server accept karta hai,
+   par nemotron-3-ultra-550b generation timeout se slow/hang.
+2. Timeout 30->120s (aakhri probe): agar ab bhi ReadTimeout aaye to model
+   Actions runners se unusable — user se key regenerate ya model change.
+   Groq fallback pe system 100% healthy chal raha hai (har call 200 OK).

@@ -75,7 +75,7 @@ async def _nim(model: str, messages: list, temperature: float, max_tokens: int) 
     if not config.NVIDIA_API_KEY:
         return ""
     try:
-        async with httpx.AsyncClient(timeout=30) as client:
+        async with httpx.AsyncClient(timeout=120) as client:
             response = await client.post(
                 NVIDIA_URL,
                 headers={"Authorization": f"Bearer {config.NVIDIA_API_KEY}"},
