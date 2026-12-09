@@ -293,8 +293,39 @@ async def exec_telegraph(proposal: Proposal) -> str:
     return _archived(f"Telegraph pe live publish ho gaya: {page_url}", path)
 
 
+async def exec_printify(proposal: Proposal) -> str:
+    keys = _missing([])
+    if not config.PRINTIFY_TOKEN:
+        await _archive(proposal)
+        return _key_missing("Printify", ["PRINTIFY_TOKEN"])
+    headers = {"Authorization": f"Bearer {config.PRINTIFY_TOKEN}"}
+    async with httpx.AsyncClient(timeout=60) as client:
+        shops = await client.get("https://api.printify.com/v1/shops.json", headers=headers)
+        shops.raise_for_status()
+        shop_list = shops.json()
+        if not shop_list:
+            path = await _archive(proposal)
+            return _archived("Printify token sahi hai par koi shop nahi mila — Pop-Up Store on karo.", path)
+        shop = shop_list[0]
+        shop_id = config.PRINTIFY_SHOP_ID or str(shop["id"])
+        products = await client.get(
+            f"https://api.printify.com/v1/shops/{shop_id}/products.json?limit=20",
+            headers=headers,
+        )
+        products.raise_for_status()
+        live = [p["title"] for p in products.json().get("data", [])]
+    listing = proposal.payload.get("content", proposal.body)
+    path = await _archive(proposal)
+    summary = (
+        f"Printify shop '{shop.get('title')}' connected — {len(live)} live products.\n"
+        "New listing plan approved:\n" + listing[:300]
+    )
+    return _archived(summary, path)
+
+
 EXECUTORS = {
     "telegraph": exec_telegraph,
+    "printify": exec_printify,
     "devto": exec_devto,
     "bluesky": exec_bluesky,
     "wordpress": exec_wordpress,
