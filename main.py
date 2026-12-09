@@ -332,7 +332,15 @@ async def run_once() -> None:
             last_run[agent.name] = now
         except Exception:
             logging.exception("agent %s tick failed", agent.name)
-    state["last_run"] = last_run
+        state["last_run"] = last_run
+        state_store.save(state)
+        try:
+            import json as json_mod
+            await executors.commit_site_file(
+                "state/state.json", json_mod.dumps(state, indent=2)
+            )
+        except Exception:
+            logging.exception("mid-run state commit fail for %s", agent.name)
     state["last_commit"] = os.getenv("GITHUB_SHA", state.get("last_commit"))
 
     state["update_offset"] = offset
