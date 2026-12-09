@@ -381,3 +381,13 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    description<=500, link payload se). _missing me PINTEREST_TOKEN added.
 5. Smoke: happy path (board B1 + base64 PNG + PIN123) + key-missing — 2/2.
    Works count = 21. Token secret aate hi live.
+
+## Round: PINTEREST_TOKEN added (24h trial token)
+1. User ne trial token (Production limited) secret me daal diya.
+   EXPIRES: Fri Dec 11 2026 00:04 IST (~24h).
+2. REMINDER: token expire hone pe Pinterest pins 401 fail karenge — ye
+   EXPECTED hai. Trial access approve hote hi user naya production token
+   generate karke PINTEREST_TOKEN secret UPDATE karega (production token
+   long-lived hota hai). Tab tak pins fail = "pending", koi bug nahi.
+3. AMAZON_PARTNER_TAG secret bhi user ne add kiya (reported done).
+   affiliate_deals work ab live publish karega.
