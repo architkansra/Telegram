@@ -598,3 +598,10 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    user approve karke ?code= paste karega -> main token exchange karke
    X_REFRESH_TOKEN value dunga.
 6. Tests pass: encrypt/decrypt roundtrip, syntax, wiring.
+7. PKCE dance DONE: user ne authorize kiya (2nd attempt, 1st code expire
+   hua), token exchange 200 OK. Refresh token (91 chars, scope:
+   tweet.write users.read tweet.read offline.access) user ko diya ->
+   X_REFRESH_TOKEN secret me dalne ko bola. X_CLIENT_ID/X_CLIENT_SECRET
+   bhi secrets me dalne ko bola.
+8. Bot ab auto: har run pe enc token file check -> expired to refresh ->
+   encrypted file re-commit. Bootstrap X_REFRESH_TOKEN se.
