@@ -279,51 +279,75 @@ async def exec_tumblr(proposal: Proposal) -> str:
 
 PUBLISH_GUIDES = {
     "itchio": (
-        "itch.io publish guide:\n"
         "1) itch.io/dashboard pe jao -> Upload new project\n"
-        "2) Title + draft ka description copy-paste karo\n"
-        "3) File me PDF/ZIP attach karo (draft repo me hai)\n"
-        "4) Price set karo (suggest: $4.99) -> Visibility: Public -> Save\n"
-        "Payouts: Settings -> App payments -> PayPal/Payoneer link"
+        "2) Title + description copy-paste karo (bot ne likha hai)\n"
+        "3) PDF/ZIP attach karo (draft repo me hai)\n"
+        "4) Price $4.99 -> Visibility: Public -> Save\n"
+        "Payout: PayPal/Payoneer (Settings -> App payments)"
     ),
     "apify": (
-        "Apify actor guide:\n"
-        "1) apify.com/console -> Create actor -> draft ka spec paste karo\n"
-        "2) Input schema + code deploy karo (bot spec ready deta hai)\n"
-        "3) Test run 1 baar karlo -> Publish to Store\n"
-        "Earning: har usage pe pay -> Settings -> Billing -> PayPal"
+        "1) apify.com/console -> Create actor\n"
+        "2) Draft ka spec + code paste karo\n"
+        "3) Test run 1 baar -> Publish to Store\n"
+        "Payout: usage charges -> PayPal (Settings -> Billing)"
     ),
     "rapidapi": (
-        "RapidAPI listing guide:\n"
         "1) rapidapi.com/hub -> Add New API\n"
-        "2) Endpoint URL (hamara Workers/spec) + docs paste karo\n"
-        "3) Pricing plan set karo (Free + $5/mo tier) -> Publish\n"
-        "Earning: subscribers per month -> bank transfer"
-    ),
-    "mini_app": (
-        "Mini App attach guide:\n"
-        "1) BotFather -> /mybots -> apna bot -> Bot Settings\n"
-        "2) Menu Button -> Configure -> mini app URL paste karo\n"
-        "3) Bot me wapas aao -> /start -> Menu button dikh raha hai = DONE\n"
-        "Earning: app ke andar Stars payments"
+        "2) Endpoint + docs copy-paste karo\n"
+        "3) Free + $5/mo tier -> Publish\n"
+        "Payout: subscribers -> bank transfer"
     ),
     "gumroad": (
-        "Gumroad publish guide:\n"
         "1) gumroad.com/products -> New product\n"
-        "2) Draft ka title/description/price copy karo\n"
-        "3) PDF attach karo -> Publish (1 click)\n"
-        "Earning: har sale pe ~90% -> PayPal/bank payout"
+        "2) Title/description/price copy karo\n"
+        "3) PDF attach -> Publish\n"
+        "Payout: ~90% per sale -> PayPal/bank"
     ),
 }
+
+MANUAL_CLICK_JOBS = {"itchio", "apify", "rapidapi", "gumroad"}
+
+
+def _manual_click_note(job: str) -> str:
+    if job not in MANUAL_CLICK_JOBS:
+        return ""
+    return (
+        "[1-CLICK MANUAL] Bot ne sab kuch bana diya hai. "
+        "Tumhe sirf ye final click karna hai:\n"
+        + PUBLISH_GUIDES.get(job, "")
+    )
+
+
+async def exec_mini_app(proposal: Proposal) -> str:
+    path = await _archive(proposal)
+    if not config.MINI_APP_URL:
+        guide = (
+            "[1-CLICK MANUAL] Mini App ka code bot bana dega. "
+            "Jab URL ready ho, MINI_APP_URL secret me daalo — "
+            "bot menu button KHUD attach kar dega, tumhara koi click nahi."
+        )
+        return _archived(f"Mini App milestone draft saved.\n\n{guide}", path)
+    bot = _bot()
+    if bot is None:
+        return _archived("Bot instance nahi mila, baad me dobara try hoga.", path)
+    from telegram import MenuButtonWebApp, WebAppInfo
+
+    await bot.set_chat_menu_button(
+        menu_button=MenuButtonWebApp(text="Open App", web_app=WebAppInfo(url=config.MINI_APP_URL))
+    )
+    return _archived(
+        f"Mini App menu button KHUD attach ho gaya (zero click!). URL: {config.MINI_APP_URL}",
+        path,
+    )
 
 
 async def exec_draft(proposal: Proposal) -> str:
     path = await _archive(proposal)
-    guide = PUBLISH_GUIDES.get(proposal.job)
+    note = _manual_click_note(proposal.job)
     if path:
         message = "Approved draft repo me save ho gaya."
-        if guide:
-            message = f"{message}\n\n{guide}"
+        if note:
+            message = f"{message}\n\n{note}"
         else:
             message = f"{message} Keys add hone pe ye work live publish karega."
         return _archived(message, path)
@@ -455,5 +479,6 @@ EXECUTORS = {
     "star_subscriptions": exec_stars_channel,
     "affiliate_deals": exec_affiliate,
     "tumblr": exec_tumblr,
+    "mini_app": exec_mini_app,
 }
 DRAFT_EXECUTOR = exec_draft
