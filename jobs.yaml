@@ -9,10 +9,6 @@ article:
 social:
   enabled: true
   interval_seconds: 14400
-  templates:
-    - "New article idea: {topic} 🔥 #blogging #income"
-    - "Tip of the day: {topic} 💡 #sidehustle"
-    - "Working on: {topic} 🚀 #entrepreneur"
 
 report:
   enabled: true

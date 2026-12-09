@@ -441,3 +441,16 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 4. Smoke: council 3/3 (rewrite => post, all-approve => original post,
    rewrite fail => human card) + smoke7 8/8 (CAP_3 ab r=4 expected —
    council ka +1 manager_review call by design; human card preserved).
+
+## Round: Card elimination (user: "ye na aaye, bot khud hi post karega")
+1. Screenshot me purana Yes/No card aya — root cause 2 jagah thi:
+   a) state.json me 28 purane pending proposals (pre-manager era se jama)
+   b) brain down hone pe template-fallback draft seedha human card banta tha
+2. Fix: state pending purge (0 proposals). works.py GenericWorkAgent +
+   agents/article.py + agents/social.py — brain fail ho to ab work SKIP
+   hota hai (koi template card nahi; agli run fresh try karegi).
+3. Dead code removed: works.make_draft, article._template_article,
+   social templates (jobs.yaml + main.py se bhi).
+4. Ab card sirf ek case me aata hai: real content par Manager + Post
+   Manager + CEO + Council charo layers genuinely reject karein.
+5. Smoke: smoke7 8/8 + smoke12 5/5 + BRAIN_DOWN_NO_CARD_OK (naya test).

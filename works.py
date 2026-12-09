@@ -79,99 +79,6 @@ CATALOG = [
          ["Storefront mini app build"]),
 ]
 
-POST_LIMITS = {"post": 280, "deal": 280}
-
-
-def make_draft(work: Work, topic: str) -> tuple[str, str]:
-    slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
-    if work.kind == "post":
-        text = f"{topic}: automate it, approve it, earn from it. Full guide coming to the blog."
-        content = f"{text}\n\n#automation #ai #sidehustle"
-        return slug, content if len(content) <= POST_LIMITS["post"] else text[:280]
-    if work.kind == "digest":
-        content = (
-            f"# {topic}\n\nThis week in automation and online earning:\n\n"
-            "1. One new agent pipeline shipped\n"
-            "2. Best tool we tested\n"
-            "3. One actionable tip you can apply today\n"
-        )
-        return slug, content
-    if work.kind == "premium":
-        content = (
-            f"# {topic} (Members only)\n\n"
-            "Step-by-step playbook:\n\n"
-            "1. Setup requirements\n"
-            "2. The exact workflow agents run\n"
-            "3. Approval checkpoints\n"
-            "4. Monetization math\n"
-        )
-        return slug, content
-    if work.kind == "checklist":
-        content = (
-            f"# {topic} — checklist\n\n"
-            "- [ ] Account + API access verified\n"
-            "- [ ] Bot permissions granted\n"
-            "- [ ] Schedule configured in jobs.yaml\n"
-            "- [ ] First approved run logged\n"
-        )
-        return slug, content
-    if work.kind == "deal":
-        tag = config.AMAZON_PARTNER_TAG
-        link = f"https://www.amazon.com/dp/B0EXAMPLE?tag={tag}" if tag else "https://www.amazon.com/"
-        content = (
-            f"Deal pick: {topic}\n\n"
-            f"Check it out here: {link}\n\n"
-            "#deals #tools"
-        )
-        return slug, content[:280]
-    if work.kind == "design":
-        content = (
-            f"# POD listing: {topic}\n\n"
-            "Design text: see title\n"
-            "Suggested products: classic tee, mug, sticker\n"
-            "Tags: quote, minimalist, gift\n"
-            "Publish target: Printify Pop-Up Store\n"
-        )
-        return slug, content
-    if work.kind == "product":
-        content = (
-            f"# {topic}\n\nA ready-to-sell digital product draft.\n\n"
-            "## What's inside\n- Curated templates\n- Quick start guide\n- Bonus checklist\n"
-            "## Pricing\n- Launch: $9\n"
-        )
-        return slug, content
-    if work.kind == "ebook":
-        content = (
-            f"# {topic}\n\n## Chapter plan\n"
-            "1. Why this opportunity exists\n"
-            "2. Tools setup (all free)\n"
-            "3. The automated workflow\n"
-            "4. First rupee roadmap\n"
-            "5. Scaling with agents\n"
-        )
-        return slug, content
-    if work.kind == "spec":
-        content = (
-            f"# {topic}\n\n## Input\n- target URL / parameters\n\n## Output\n- structured JSON\n\n"
-            "## Pricing\n- pay per event\n\n## Platform\n- Apify Store / RapidAPI\n"
-        )
-        return slug, content
-    content = (
-        f"# {topic}\n\n"
-        f"{topic} is one of the fastest growing opportunities online today.\n\n"
-        "## Why it matters\n\n"
-        "Agents can now handle the repetitive 90 percent, and your approval "
-        "keeps the quality high.\n\n"
-        "## Getting started\n\n"
-        "1. Set up the free account and API key.\n"
-        "2. Let agents draft the work.\n"
-        "3. Approve from Telegram and publish.\n\n"
-        "## Conclusion\n\n"
-        "Start small, stay consistent, and let the system compound.\n"
-    )
-    return slug, content
-
-
 BIG_BRAIN_JOBS = {"article", "gumroad", "itchio", "printify"}
 
 
@@ -225,9 +132,8 @@ class GenericWorkAgent(BaseAgent):
                 content, self.work.label, topic, big=self.work.name in BIG_BRAIN_JOBS
             )
         if not content:
-            slug, content = make_draft(self.work, topic)
-        else:
-            slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
+            return []
+        slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
         content = with_promo(self.work.kind, content)
         return [
             Proposal(

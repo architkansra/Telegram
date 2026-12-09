@@ -217,10 +217,6 @@ def build_agents(jobs: dict) -> list:
                 approval_queue,
                 notify,
                 social_cfg.get("interval_seconds", 14400),
-                social_cfg.get(
-                    "templates",
-                    ["New article idea: {topic} #blogging"],
-                ),
             )
         )
     report_cfg = jobs.get("report", {})

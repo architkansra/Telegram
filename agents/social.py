@@ -10,9 +10,8 @@ from approvals import Proposal
 class SocialPostAgent(BaseAgent):
     name = "social"
 
-    def __init__(self, queue, notifier, interval_seconds: int, templates: list[str]) -> None:
+    def __init__(self, queue, notifier, interval_seconds: int) -> None:
         super().__init__(queue, notifier, interval_seconds)
-        self.templates = templates
 
     async def propose(self) -> list[Proposal]:
         from llm import brain
@@ -28,7 +27,7 @@ class SocialPostAgent(BaseAgent):
             big=False,
         )
         if not text:
-            text = random.choice(self.templates).format(topic=topic)
+            return []
         text = text.strip().strip('"')
         return [
             Proposal(

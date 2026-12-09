@@ -29,6 +29,8 @@ class ArticleAgent(BaseAgent):
             topic = self.topics[self._index % len(self.topics)]
         self._index += 1
         content, approved = await self._write(topic)
+        if not content:
+            return []
         from works import with_promo
 
         content = with_promo("article", content)
@@ -94,19 +96,4 @@ class ArticleAgent(BaseAgent):
                 ai_article, "Blog Article", topic, big=True
             )
             return ai_article, approved
-        return self._template_article(topic), False
-
-    def _template_article(self, topic: str) -> str:
-        return (
-            f"# {topic}\n\n"
-            f"{topic} is one of the fastest growing opportunities online today.\n\n"
-            "## Why it matters\n\n"
-            "More people are looking for flexible ways to earn online, and this "
-            "space keeps growing every year.\n\n"
-            "## Getting started\n\n"
-            "1. Pick a niche you genuinely care about.\n"
-            "2. Publish consistently and track what works.\n"
-            "3. Reinvest early wins into better tools and reach.\n\n"
-            "## Conclusion\n\n"
-            "Start small, stay consistent, and results will compound over time.\n"
-        )
+        return "", False
