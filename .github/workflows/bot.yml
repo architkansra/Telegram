@@ -22,6 +22,13 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Ensure GitHub Pages enabled
+        if: github.event_name != 'schedule'
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
