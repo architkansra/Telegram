@@ -627,3 +627,18 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    NOTE: user ne pehle galat field (After subscribing) me daala tha, usse
    clear karwaya. Newsletter name: Saanchit Agents Weekly, handle
    buttondown.email/saanchit.
+
+## PENDING QUEUE (user ne rok ke deep audit chalu kiya)
+1. Magnet #5 profile funnel: TUMBLR DONE (bio + 8 tags: AI, AI earning,
+   passive income, side hustle, automation, tech, money, AI tools).
+   Bacha: dev.to, Hashnode, WordPress — same bio + kit link + channel link.
+2. Magnet #6: channel pinned post (bot draft dega, user post+pin karega).
+3. Magnet #7: PROMO_FOOTER me kit link add karna.
+4. X thread first-run verify.
+5. PayPal payout setup (Printify/Gumroad/itch.io/Apify), Pinterest
+   production token, PR #1 merge cleanup.
+
+## DEEP AUDIT (abhi chalu)
+Pass 1-4+ chal rahe hain — har pass me: syntax, imports, works-executor
+wiring, secrets-vs-env coverage, YAML validity, llm fallback chain,
+state roundtrip, X OAuth helpers, promo footer, runtime log errors.
