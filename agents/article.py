@@ -23,7 +23,7 @@ class ArticleAgent(BaseAgent):
         from radar import trending_topics
 
         fresh = await trending_topics()
-        if fresh and self._index % 2 == 0:
+        if fresh:
             topic = fresh[self._index % len(fresh)]
         else:
             topic = self.topics[self._index % len(self.topics)]
@@ -68,9 +68,15 @@ class ArticleAgent(BaseAgent):
 
     async def _write(self, topic: str) -> str:
         from llm import brain
+        from radar import research_brief
 
+        brief = await research_brief()
+        context = f"\n\nCurrent research from our trend radar:\n{brief}" if brief else ""
         ai_article = await brain(
-            f"Write an original article about: {topic}",
+            f"Write an original article about: {topic}"
+            f"{context}\n"
+            "Use the research to make the article current, specific and better "
+            "than competing articles on the same topic.",
             system=(
                 "You are a professional blog writer. Write a complete, "
                 "original, engaging article in markdown with headings."

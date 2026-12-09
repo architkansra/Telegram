@@ -157,17 +157,23 @@ BIG_BRAIN_JOBS = {"article", "gumroad", "itchio", "printify"}
 
 async def make_ai_draft(work: Work, topic: str) -> str:
     from llm import brain
+    from radar import research_brief
 
     big = work.name in BIG_BRAIN_JOBS
+    brief = await research_brief()
     system = (
         f"You generate ready-to-publish content for the '{work.label}' work "
         "of an automated online-earning system. Content must be complete, "
         "specific and immediately usable."
     )
+    context = f"\n\nCurrent research from our trend radar:\n{brief}" if brief else ""
     prompt = (
         f"Topic: {topic}\n"
         "Write complete ready-to-publish content in markdown. "
         "Start with a title heading."
+        f"{context}\n"
+        "Use the research to make the content current, specific and better "
+        "than competing content on the same topic."
     )
     return await brain(prompt, system=system, big=big)
 
@@ -183,7 +189,7 @@ class GenericWorkAgent(BaseAgent):
         from radar import trending_topics
 
         fresh = await trending_topics()
-        if fresh and self._index % 2 == 0:
+        if fresh:
             topic = fresh[self._index % len(fresh)]
         elif self.work.topics:
             topic = self.work.topics[self._index % len(self.work.topics)]

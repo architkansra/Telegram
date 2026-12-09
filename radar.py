@@ -157,3 +157,14 @@ async def trending_topics(limit: int = 15) -> list[str]:
     _RADAR_CACHE["at"] = now
     _RADAR_CACHE["topics"] = topics
     return topics[:limit]
+
+
+async def research_brief() -> str:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    topics = await trending_topics()
+    if topics is FALLBACK_TOPICS:
+        return ""
+    lines = [f"Research brief ({today}) — live from 6 sources:"]
+    for index, topic in enumerate(topics[:8], 1):
+        lines.append(f"{index}. {topic}")
+    return "\n".join(lines)

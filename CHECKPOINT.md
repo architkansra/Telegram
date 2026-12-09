@@ -157,3 +157,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 5. Smoke 4/4: sources+scoring, cache, total-fail fallback, partial-fail.
 6. Ab: system self-updating hai — Brain (Groq) + Research (radar) + 19 works.
    Pehla Yes-approval test, fir PR #1 merge.
+
+## Round: A-to-Z research flow (user: "har ek new work me pehle research")
+1. radar.research_brief() naya: trending topics -> dated research brief text
+   (top 8, source-labeled). Fallback topics pe "" return (fake research nahi).
+2. make_ai_draft / ArticleAgent._write ab prompt me brief inject karte hain —
+   brain ko live research context milti hai ("better than competing content").
+3. Topic selection ab radar-primary (alternate nahi): fresh trending topic
+   available to wahi use hoga, native list sirf fallback. SocialAgent bhi
+   fresh trend pick karta hai.
+4. LIVE TEST pass: radar ne real internet se 15 current topics kheenche
+   (Microsoft AI news, EY Techathon, neuralese...). Prompt-injection tests 5/5.
+5. Flow ab: RADAR (6 sources) -> BRIEF -> BRAIN (Groq) -> draft -> Yes/No card.

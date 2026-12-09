@@ -15,11 +15,14 @@ class SocialPostAgent(BaseAgent):
         self.templates = templates
 
     async def propose(self) -> list[Proposal]:
-        topic = random.choice(self.topics())
         from llm import brain
+        from radar import trending_topics
 
+        fresh = await trending_topics()
+        topic = random.choice(fresh) if fresh else random.choice(self.topics())
         text = await brain(
             f"Write one short social media post (max 220 characters) about: {topic}. "
+            "Make it feel current — as if you know today's trends. "
             "Include 2-3 relevant hashtags. No quotes around the text.",
             system="You write punchy, human-sounding viral-style posts.",
             big=False,
