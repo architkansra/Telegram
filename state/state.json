@@ -16,7 +16,7 @@
     "stars_paid_media": 1796853688.3354065,
     "star_subscriptions": 1796853688.3354065,
     "suggested_posts": 1796856703.6047745,
-    "ads_revenue": 0,
+    "ads_revenue": 1796856703.6047745,
     "affiliate_deals": 0,
     "printify": 0,
     "itchio": 0,
@@ -34,7 +34,8 @@
   "today": {
     "date": "2026-12-09",
     "counts": {
-      "suggested_posts": 1
+      "suggested_posts": 1,
+      "ads_revenue": 1
     }
   }
 }
