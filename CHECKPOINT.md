@@ -204,3 +204,12 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 4. Quota watch: Dec 14 2026 se free tier tighter ho sakta hai (reports: 10 RPM /
    100 RPD per model) — agar 429 aaye to batching on karni hogi.
 5. Smoke 8/8 pass after model swap.
+
+## Round: Manager parse fix (gpt-oss reasoning model)
+1. Live log: Groq 200 OK dono calls (brain + manager) — model fix kaam kar gaya.
+2. Par manager review 200 ke baad bhi no-verdict: gpt-oss-120b reasoning model
+   hai, 600 max_tokens me reasoning ne content kha liya (content empty).
+3. FIX llm.py: _content() helper (content empty -> reasoning fallback),
+   reasoning_effort=low dono calls pe, manager max_tokens 600->1200,
+   markdown-fence strip, no-json vs http-fail alag warning (content 200 chars).
+4. Smoke 8/8 pass. Force tick se live verify round-3.

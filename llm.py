@@ -13,6 +13,14 @@ BRAIN_FAST = "openai/gpt-oss-20b"
 MAX_REVIEW_ROUNDS = 3
 
 
+def _content(payload: dict) -> str:
+    msg = payload.get("choices", [{}])[0].get("message", {})
+    text = msg.get("content") or ""
+    if not text.strip():
+        text = msg.get("reasoning") or ""
+    return text.strip()
+
+
 async def brain(prompt: str, system: str = "", big: bool = False) -> str:
     if not config.GROQ_API_KEY:
         return ""
@@ -31,10 +39,16 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
             response = await client.post(
                 GROQ_URL,
                 headers={"Authorization": f"Bearer {config.GROQ_API_KEY}"},
-                json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1600},
+                json={
+                    "model": model,
+                    "messages": messages,
+                    "temperature": 0.8,
+                    "max_tokens": 1600,
+                    "reasoning_effort": "low",
+                },
             )
         if response.status_code == 200:
-            return response.json()["choices"][0]["message"]["content"].strip()
+            return _content(response.json())
         logging.warning("groq brain %s fail (%s): %s", model, response.status_code, response.text[:120])
     except Exception as exc:
         logging.warning("groq brain error: %s", exc)
@@ -68,18 +82,22 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
                         {"role": "user", "content": prompt},
                     ],
                     "temperature": 0.3,
-                    "max_tokens": 600,
+                    "max_tokens": 1200,
+                    "reasoning_effort": "low",
                 },
             )
         if response.status_code == 200:
-            text = response.json()["choices"][0]["message"]["content"]
+            text = _content(response.json())
+            text = re.sub(r"```(?:json)?", "", text)
             match = re.search(r"\{.*\}", text, re.S)
             if match:
                 data = json.loads(match.group(0))
                 verdict = str(data.get("verdict", "approve")).lower()
                 issues = data.get("issues", [])
                 return verdict != "reject", "; ".join(str(i) for i in issues)[:500], True
-        logging.warning("manager review fail: %s %s", response.status_code, response.text[:120])
+            logging.warning("manager review no-json: %s", text[:200])
+        else:
+            logging.warning("manager review fail: %s %s", response.status_code, response.text[:120])
     except Exception as exc:
         logging.warning("manager review error: %s", exc)
     return True, "", False
