@@ -391,3 +391,13 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    long-lived hota hai). Tab tak pins fail = "pending", koi bug nahi.
 3. AMAZON_PARTNER_TAG secret bhi user ne add kiya (reported done).
    affiliate_deals work ab live publish karega.
+
+## Round: X (Twitter) drop — research verdict
+1. X ne 2026 me free tier se posting hata di: POST /2/tweets free pe 403,
+   write ke liye Basic plan $200/month. New apps ke liye OAuth 1.0a bhi band
+   (Dec 1, 2026; screenshot se confirm). OAuth 2.0 = 2h tokens + single-use
+   rotating refresh — Actions/public-repo ke saath impractical.
+2. User ke Consumer/Key/Secret/Bearer bane par unse posting nahi hoti — X
+   zero-cost rule pe FAIL. Drop. Marketing ab 7 live channels pe focus.
+3. AMAZON_PARTNER_TAG secret added (saanchitagent-21). FORCE RUN for
+   verification: NVIDIA new key + Amazon + Pinterest pin.
