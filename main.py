@@ -265,7 +265,11 @@ async def run_once() -> None:
 
     bot = application.bot
     offset = state.get("update_offset")
-    updates = await bot.get_updates(offset=offset, timeout=5)
+    try:
+        updates = await bot.get_updates(offset=offset, timeout=5)
+    except Exception as exc:
+        logging.warning("get_updates network fail (%s) — is cycle approvals skip, agli run me retry", exc)
+        updates = []
     for update in updates:
         try:
             await process_update(update, bot)

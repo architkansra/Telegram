@@ -343,3 +343,11 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    exception type included (ReadTimeout ab visible hoga).
    WATCH: agle run me "nim brain error: ReadTimeout" aaye to NVIDIA key ya
    nemotron-3-ultra model hang kar raha hai — user se key verify karwana.
+
+## Round: Run-failure hardening — polling network blip
+1. Run 48364433719 fail 16s: get_updates me httpx.ConnectError (api.telegram.org
+   transient blip) unhandled — poora run crash. Mere NIM timeout change se
+   related NAHI tha.
+2. Fix: get_updates try/except — network fail pe warning + empty updates, run
+   continue karta hai (agents/state), agle 30-min run me approvals retry.
+   Telegram updates 24h store karta hai, kuch miss nahi hota.
