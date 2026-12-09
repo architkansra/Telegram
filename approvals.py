@@ -20,6 +20,27 @@ class Proposal:
         body = self.body if len(self.body) <= 3500 else self.body[:3500] + "\n\n... (truncated)"
         return f"{header}\n\n{body}"
 
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "job": self.job,
+            "title": self.title,
+            "body": self.body,
+            "payload": self.payload,
+            "requires_approval": self.requires_approval,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Proposal":
+        return cls(
+            id=data["id"],
+            job=data["job"],
+            title=data["title"],
+            body=data["body"],
+            payload=data.get("payload", {}),
+            requires_approval=data.get("requires_approval", True),
+        )
+
 
 class ApprovalQueue:
     def __init__(self) -> None:

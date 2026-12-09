@@ -1,5 +1,7 @@
+import asyncio
 import logging
 import os
+import sys
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import (
@@ -10,10 +12,11 @@ from telegram.ext import (
 )
 
 import config
+import state_store
 from agents.article import ArticleAgent
 from agents.report import DailyReportAgent
 from agents.social import SocialPostAgent
-from approvals import ApprovalQueue
+from approvals import ApprovalQueue, Proposal
 from jobs import load_jobs
 from settings import Settings
 
@@ -38,6 +41,9 @@ def load_chat_id():
             return int(config.CHAT_ID)
         except ValueError:
             pass
+    state = state_store.load()
+    if state.get("chat_id"):
+        return int(state["chat_id"])
     path = chat_id_path()
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as handle:
@@ -48,6 +54,9 @@ def load_chat_id():
 
 
 def save_chat_id(chat_id: int) -> None:
+    state = state_store.load()
+    state["chat_id"] = chat_id
+    state_store.save(state)
     os.makedirs(config.STATE_DIR, exist_ok=True)
     with open(chat_id_path(), "w", encoding="utf-8") as handle:
         handle.write(str(chat_id))
@@ -79,6 +88,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         "Bot live. Agents are running 24/7.\n"
         "You will get proposals here with Yes/No buttons.\n"
         "Commands:\n"
+        "/jobs - active jobs and schedules\n"
+        "/addtopic <text> - add article topic\n"
+        "/setinterval <job> <seconds> - change schedule\n"
         "/pending - list queued proposals\n"
         "/status - agent status"
     )
@@ -146,9 +158,7 @@ async def setinterval(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     await update.message.reply_text(f"{name} interval set to {seconds}s")
 
 
-async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    query = update.callback_query
-    action, proposal_id = query.data.split(":", 1)
+async def resolve_and_reply(query, action: str, proposal_id: str, bot) -> None:
     handled, message = await approval_queue.resolve(proposal_id, action == "approve")
     await query.answer()
     if query.message is not None:
@@ -156,7 +166,23 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             await query.edit_message_reply_markup(reply_markup=None)
         except Exception:
             pass
-        await context.bot.send_message(chat_id=query.message.chat_id, text=message)
+        await bot.send_message(chat_id=query.message.chat_id, text=message)
+
+
+async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    query = update.callback_query
+    action, proposal_id = query.data.split(":", 1)
+    await resolve_and_reply(query, action, proposal_id, context.bot)
+
+
+async def process_update(update: Update, bot) -> None:
+    if update.callback_query:
+        query = update.callback_query
+        action, proposal_id = query.data.split(":", 1)
+        await resolve_and_reply(query, action, proposal_id, bot)
+    elif update.effective_message is not None and update.effective_message.text:
+        if update.effective_message.text.startswith("/start"):
+            save_chat_id(update.effective_chat.id)
 
 
 def build_agents(jobs: dict) -> list:
@@ -196,6 +222,50 @@ def build_agents(jobs: dict) -> list:
     return agents
 
 
+async def run_once() -> None:
+    global application
+    application = Application.builder().token(config.TELEGRAM_BOT_TOKEN).build()
+    await application.initialize()
+
+    state = state_store.load()
+    agents = build_agents(load_jobs(config.JOBS_FILE))
+    for agent in agents:
+        agents_by_name[agent.name] = agent
+        approval_queue.register_executor(agent.name, agent.execute)
+    for data in state.get("pending", []):
+        try:
+            proposal = Proposal.from_dict(data)
+        except (KeyError, TypeError):
+            continue
+        if approval_queue.get(proposal.id) is None:
+            await approval_queue.submit(proposal)
+
+    bot = application.bot
+    offset = state.get("update_offset")
+    updates = await bot.get_updates(offset=offset, timeout=5)
+    for update in updates:
+        try:
+            await process_update(update, bot)
+        except Exception:
+            logging.exception("failed to process update %s", update.update_id)
+        offset = max(offset or 0, update.update_id + 1)
+
+    for agent in agents:
+        try:
+            await agent.tick()
+        except Exception:
+            logging.exception("agent %s tick failed", agent.name)
+
+    state["update_offset"] = offset
+    state["pending"] = [
+        proposal.to_dict()
+        for proposal in (approval_queue.get(pid) for pid in approval_queue.pending_ids())
+        if proposal is not None
+    ]
+    state_store.save(state)
+    await application.shutdown()
+
+
 async def post_init(application: Application) -> None:
     jobs = load_jobs(config.JOBS_FILE)
     for agent in build_agents(jobs):
@@ -208,6 +278,9 @@ def main() -> None:
     global application
     if not config.TELEGRAM_BOT_TOKEN:
         raise SystemExit("TELEGRAM_BOT_TOKEN is not set. Copy .env.example to .env and fill it.")
+    if "--run-once" in sys.argv:
+        asyncio.run(run_once())
+        return
     application = (
         Application.builder()
         .token(config.TELEGRAM_BOT_TOKEN)
