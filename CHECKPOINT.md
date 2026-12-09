@@ -319,3 +319,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    ab: 19 works table, brain chain (NVIDIA>Gemini>Groq), manager flow, setup
    secrets list, marketing flywheel section. Public Google-indexed page —
    channel + newsletter links top pe.
+
+## Round: Hashnode wired as 20th work (user ne Hashnode account + token banaya)
+1. Account setup guide diya: username saanchitagents, brand-consistent; GitHub
+   link + channel CTA about. Token: hashnode.com/settings/developer.
+2. exec_hashnode: GraphQL gql.hashnode.com, publicationId host se resolve
+   (HASHNODE_HOST default saanchitagents.hashnode.dev), createPost markdown +
+   devto-whitelist tags reuse; tags reject ho to bina-tags retry (1 fallback).
+3. BUG FIXED: _missing() hardcoded dict me HASHNODE_API_KEY nahi tha — key
+   present hone pe bhi "missing" branch hit hoti.LESSON: naya key add karo to
+   _missing dict update karna zaroori hai.
+4. Smoke: happy path (PUB123 + markdown + tags), tag-fallback retry 3-calls,
+   key-missing path — 3/3 pass. smoke7 8/8 regression pass. Works count = 20.

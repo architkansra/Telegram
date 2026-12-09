@@ -1,6 +1,6 @@
 # Telegram Earning Bot — Saanchit Agents
 
-Ek hi Telegram bot, **19 earning works**, ek team of AI agents jo sab kuch khud banati hai. Aapka kaam: sirf **Yes / No** buttons. Baaki — research, content, quality-check, publish, promotion — sab automatic.
+Ek hi Telegram bot, **20 earning works**, ek team of AI agents jo sab kuch khud banati hai. Aapka kaam: sirf **Yes / No** buttons. Baaki — research, content, quality-check, publish, promotion — sab automatic.
 
 🤖 Channel: [@saanchitagents](https://t.me/saanchitagents) · 📬 Free newsletter: [buttondown.email/saanchit](https://buttondown.email/saanchit)
 
@@ -23,6 +23,7 @@ GitHub Actions cron (har 30 min, zero cost)
 |---|---|---|
 | Telegraph | Auto-generated articles | telegra.ph (zero signup) |
 | dev.to | SEO-tagged AI articles | dev.to |
+| Hashnode | Developer-blog articles | saanchitagents.hashnode.dev |
 | WordPress | Blog posts | saanchitagents.wordpress.com |
 | Bluesky | Social posts | bsky.app |
 | Tumblr | Blog posts | tumblr.com |
@@ -54,7 +55,7 @@ AI Manager har draft ko 3 rounds tak QA karta hai; sirf approved content public 
 
 1. Repo fork/clone karo, GitHub Actions already `*/30` cron pe hai.
 2. `Settings -> Secrets -> Actions` me keys daalo (sab free, koi card nahi):
-   `TELEGRAM_BOT_TOKEN`, `CHAT_ID`, `TELEGRAM_CHANNEL_ID`, `GROQ_API_KEY`, `NVIDIA_API_KEY`, `GEMINI_API_KEY` (optional), `DEVTO_API_KEY`, `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD`, `WORDPRESS_SITE_URL`, `WORDPRESS_ACCESS_TOKEN`, `TUMBLR_CONSUMER_KEY`, `TUMBLR_CONSUMER_SECRET`, `BUTTONDOWN_API_KEY`, `PRINTIFY_TOKEN`, `ITCHIO_API_KEY`, `ITCHIO_USER`, `GUMROAD_ACCESS_TOKEN`, `APIFY_TOKEN`, `RAPIDAPI_KEY`, `RAPIDAPI_OWNER_ID`, `GITHUB_TOKEN`.
+   `TELEGRAM_BOT_TOKEN`, `CHAT_ID`, `TELEGRAM_CHANNEL_ID`, `GROQ_API_KEY`, `NVIDIA_API_KEY`, `GEMINI_API_KEY` (optional), `DEVTO_API_KEY`, `HASHNODE_API_KEY`, `HASHNODE_HOST`, `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD`, `WORDPRESS_SITE_URL`, `WORDPRESS_ACCESS_TOKEN`, `TUMBLR_CONSUMER_KEY`, `TUMBLR_CONSUMER_SECRET`, `BUTTONDOWN_API_KEY`, `PRINTIFY_TOKEN`, `ITCHIO_API_KEY`, `ITCHIO_USER`, `GUMROAD_ACCESS_TOKEN`, `APIFY_TOKEN`, `RAPIDAPI_KEY`, `RAPIDAPI_OWNER_ID`, `GITHUB_TOKEN`.
 3. Bas. Bot khud account ke andar publish karega, state repo me commit karega (`state/state.json`), CHECKPOINT.md diary likhta hai.
 
 ## Telegram control

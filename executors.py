@@ -40,6 +40,7 @@ def _missing(keys: list[str]) -> list[str]:
         "TELEGRAM_BOT_TOKEN": config.TELEGRAM_BOT_TOKEN,
         "TELEGRAM_CHANNEL_ID": config.TELEGRAM_CHANNEL_ID,
         "DEVTO_API_KEY": config.DEVTO_API_KEY,
+        "HASHNODE_API_KEY": config.HASHNODE_API_KEY,
         "BLUESKY_HANDLE": config.BLUESKY_HANDLE,
         "BLUESKY_APP_PASSWORD": config.BLUESKY_APP_PASSWORD,
         "WORDPRESS_SITE_URL": config.WORDPRESS_SITE_URL,
@@ -152,6 +153,56 @@ async def exec_devto(proposal: Proposal) -> str:
         article_url = response.json().get("url", "dev.to")
     path = await _archive(proposal)
     return _archived(f"dev.to pe publish ho gaya: {article_url}", path)
+
+
+async def exec_hashnode(proposal: Proposal) -> str:
+    keys = _missing(["HASHNODE_API_KEY"])
+    if keys:
+        await _archive(proposal)
+        return _key_missing("Hashnode", keys)
+    endpoint = "https://gql.hashnode.com"
+    headers = {"Authorization": config.HASHNODE_API_KEY, "Content-Type": "application/json"}
+    tags = _devto_tags(proposal.payload.get("topic", ""))
+    async with httpx.AsyncClient(timeout=60) as client:
+        pub_res = await client.post(
+            endpoint,
+            headers=headers,
+            json={
+                "query": "query pub($host: String!) { publication(host: $host) { id } }",
+                "variables": {"host": config.HASHNODE_HOST},
+            },
+        )
+        pub_res.raise_for_status()
+        pub_data = pub_res.json()
+        errors = pub_data.get("errors")
+        if errors or not pub_data.get("data", {}).get("publication"):
+            raise RuntimeError(f"Hashnode publication not found: {errors or pub_data}")
+        publication_id = pub_data["data"]["publication"]["id"]
+        content = proposal.payload.get("content", proposal.body)
+        mutation = (
+            "mutation createPost($input: CreatePostInput!) { createPost(input: $input) "
+            "{ post { url } } }"
+        )
+        base_input = {
+            "publicationId": publication_id,
+            "title": _title(proposal),
+            "content": {"markdown": content},
+        }
+        tagged = dict(base_input, tags=[{"slug": t, "name": t.replace("-", " ").title()} for t in tags])
+        post_res = await client.post(
+            endpoint, headers=headers, json={"query": mutation, "variables": {"input": tagged}}
+        )
+        post_data = post_res.json()
+        if post_data.get("errors"):
+            post_res = await client.post(
+                endpoint, headers=headers, json={"query": mutation, "variables": {"input": base_input}}
+            )
+            post_data = post_res.json()
+            if post_data.get("errors"):
+                raise RuntimeError(f"Hashnode createPost failed: {post_data['errors']}")
+        article_url = post_data.get("data", {}).get("createPost", {}).get("post", {}).get("url", "hashnode")
+    path = await _archive(proposal)
+    return _archived(f"Hashnode pe publish ho gaya: {article_url}", path)
 
 
 async def exec_bluesky(proposal: Proposal) -> str:
@@ -892,6 +943,7 @@ EXECUTORS = {
     "printify": exec_printify,
     "gumroad": exec_gumroad,
     "devto": exec_devto,
+    "hashnode": exec_hashnode,
     "bluesky": exec_bluesky,
     "wordpress": exec_wordpress,
     "buttondown": exec_buttondown,

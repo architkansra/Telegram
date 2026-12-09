@@ -36,6 +36,8 @@ def with_promo(kind: str, content: str) -> str:
 CATALOG = [
     Work("devto", "dev.to article", 21600, "article", ["DEVTO_API_KEY"],
          ["AI tools for passive income", "Freelancing with AI agents", "Automation side hustles"]),
+    Work("hashnode", "Hashnode article", 43200, "article", ["HASHNODE_API_KEY"],
+         ["AI agent workflows", "Zero-cost automation", "Developer productivity with AI"]),
     Work("telegraph", "Telegraph article", 86400, "article", [],
          ["Passive income systems", "AI workflows", "Online earning basics"]),
     Work("wordpress", "WordPress post", 43200, "article",
