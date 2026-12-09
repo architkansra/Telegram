@@ -25,7 +25,7 @@ Status legend: `[ ] pending | [x] done`
       printify.com signup -> Pop-Up Store ("Nice-list Swag") -> Personal access token; SHOP_ID bot khud discover karega
 - [x] **Buttondown** (newsletter) -> `BUTTONDOWN_API_KEY`
       buttondown.com signup (free 100 subs) -> Settings -> API keys
-- [ ] **itch.io** (digital products) -> `ITCHIO_API_KEY` + `ITCHIO_USER`
+- [x] **itch.io** (digital products) -> `ITCHIO_API_KEY` + `ITCHIO_USER`
       itch.io signup -> user settings -> API keys -> generate
 
 ## Phase 3 — Advanced (jab Phase 1-2 chal raha ho)
