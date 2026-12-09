@@ -283,3 +283,14 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 3. User ne NVIDIA_API_KEY secret add kiya (reported done).
 4. Smoke11 3/3 (NIM-only, groq-fail->NIM, single-gemini) + smoke10 + smoke7
    regression pass. Live tick forced to verify real NVIDIA key.
+
+## Round: Smartness-ranked brain order + dead model replace (root-cause chain)
+1. User: "sabse pehle jo brain sabse smart hai usko no.1, then 2, 3."
+2. Live probe se pakda: deepseek-v4.1-flash 16 Nov 2026 ko end-of-life (410 Gone)
+   — research outdated tha. LESSON: NIM model id har baar /v1/models se verify.
+3. Live /v1/models check (33 models): nvidia/nemotron-3-ultra-550b-a55b (smartest,
+   550B MoE), moonshotai/kimi-k3.1-pro, z-ai/glm-5.3-flash available.
+4. Naya order (smartness rank): 1) NVIDIA Nemotron-3-Ultra-550B -> 2) Gemini
+   3.8 Flash -> 3) Groq gpt-oss-120b/20b. brain() + manager_review() dono me.
+5. Smoke12 4/4 (rank order nim>gemini>groq, manager chain alive) + smoke7 8/8
+   regression. NIM_MODEL ab live-verified id pe.

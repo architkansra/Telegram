@@ -13,7 +13,7 @@ BRAIN_FAST = "openai/gpt-oss-20b"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 GEMINI_BIG = "gemini-3.8-flash"
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
-NIM_MODEL = "deepseek-ai/deepseek-v4.1-flash"
+NIM_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
 MAX_REVIEW_ROUNDS = 3
 
 
@@ -104,14 +104,15 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         {"role": "system", "content": system_line},
         {"role": "user", "content": prompt},
     ]
+    text = await _nim(NIM_MODEL, messages, 0.8, 1600)
+    if text:
+        return text
     text = await _gemini(prompt, system_line, 0.8, 1600)
     if text:
         return text
     if config.GROQ_API_KEY:
-        text = await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600)
-        if text:
-            return text
-    return await _nim(NIM_MODEL, messages, 0.8, 1600)
+        return await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600)
+    return ""
 
 
 async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
@@ -131,27 +132,15 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
     if brief:
         prompt += f"Latest research from our trend radar:\n{brief}\n"
     prompt += f"\nDraft to review:\n{draft[:3000]}"
-    text = await _gemini(prompt, system, 0.3, 1200)
-    if not text and config.GROQ_API_KEY:
-        text = await _groq(
-            BRAIN_BIG,
-            [
-                {"role": "system", "content": system},
-                {"role": "user", "content": prompt},
-            ],
-            0.3,
-            1200,
-        )
+    nim_messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt},
+    ]
+    text = await _nim(NIM_MODEL, nim_messages, 0.3, 1200)
     if not text:
-        text = await _nim(
-            NIM_MODEL,
-            [
-                {"role": "system", "content": system},
-                {"role": "user", "content": prompt},
-            ],
-            0.3,
-            1200,
-        )
+        text = await _gemini(prompt, system, 0.3, 1200)
+    if not text and config.GROQ_API_KEY:
+        text = await _groq(BRAIN_BIG, nim_messages, 0.3, 1200)
     if not text:
         return True, "", False
     text = re.sub(r"```(?:json)?", "", text)
