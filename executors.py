@@ -277,10 +277,56 @@ async def exec_tumblr(proposal: Proposal) -> str:
     return f"Tumblr post fail hua ({resp.status_code}): {resp.text[:200]} Draft safe: {path}"
 
 
+PUBLISH_GUIDES = {
+    "itchio": (
+        "itch.io publish guide:\n"
+        "1) itch.io/dashboard pe jao -> Upload new project\n"
+        "2) Title + draft ka description copy-paste karo\n"
+        "3) File me PDF/ZIP attach karo (draft repo me hai)\n"
+        "4) Price set karo (suggest: $4.99) -> Visibility: Public -> Save\n"
+        "Payouts: Settings -> App payments -> PayPal/Payoneer link"
+    ),
+    "apify": (
+        "Apify actor guide:\n"
+        "1) apify.com/console -> Create actor -> draft ka spec paste karo\n"
+        "2) Input schema + code deploy karo (bot spec ready deta hai)\n"
+        "3) Test run 1 baar karlo -> Publish to Store\n"
+        "Earning: har usage pe pay -> Settings -> Billing -> PayPal"
+    ),
+    "rapidapi": (
+        "RapidAPI listing guide:\n"
+        "1) rapidapi.com/hub -> Add New API\n"
+        "2) Endpoint URL (hamara Workers/spec) + docs paste karo\n"
+        "3) Pricing plan set karo (Free + $5/mo tier) -> Publish\n"
+        "Earning: subscribers per month -> bank transfer"
+    ),
+    "mini_app": (
+        "Mini App attach guide:\n"
+        "1) BotFather -> /mybots -> apna bot -> Bot Settings\n"
+        "2) Menu Button -> Configure -> mini app URL paste karo\n"
+        "3) Bot me wapas aao -> /start -> Menu button dikh raha hai = DONE\n"
+        "Earning: app ke andar Stars payments"
+    ),
+    "gumroad": (
+        "Gumroad publish guide:\n"
+        "1) gumroad.com/products -> New product\n"
+        "2) Draft ka title/description/price copy karo\n"
+        "3) PDF attach karo -> Publish (1 click)\n"
+        "Earning: har sale pe ~90% -> PayPal/bank payout"
+    ),
+}
+
+
 async def exec_draft(proposal: Proposal) -> str:
     path = await _archive(proposal)
+    guide = PUBLISH_GUIDES.get(proposal.job)
     if path:
-        return _archived("Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.", path)
+        message = "Approved draft repo me save ho gaya."
+        if guide:
+            message = f"{message}\n\n{guide}"
+        else:
+            message = f"{message} Keys add hone pe ye work live publish karega."
+        return _archived(message, path)
     return "Approved, par GITHUB_TOKEN missing hai — draft repo me save nahi hua."
 
 
