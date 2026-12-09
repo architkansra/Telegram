@@ -213,3 +213,19 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    reasoning_effort=low dono calls pe, manager max_tokens 600->1200,
    markdown-fence strip, no-json vs http-fail alag warning (content 200 chars).
 4. Smoke 8/8 pass. Force tick se live verify round-3.
+
+## Round: LIVE verification complete — full AI Manager pipeline real internet pe chala
+1. Live run evidence: 7 Groq calls sab 200 OK (gpt-oss-120b) = 1 brain draft +
+   3 manager reviews + 3 remakes. Radar 4/6 sources live (Google News, HN,
+   Google Trends, GitHub trending 200; Reddit 404/429 — runner IP blocked,
+   tolerated by design).
+2. Manager ne AI draft ko 3 baar reject kiya (legit QA: AI ke banaye quotes/
+   claims verify nahi ho rahe the), cap 3 pe draft HUMAN card pe gaya — koi
+   auto-post nahi hua. Fail-closed EXACTLY as designed.
+3. AI-written drafts quality dekhne layak hain (dated, real news topic,
+   structured). Best-remaked draft human card me saved.
+4. Ab tak live-proven: radar -> brief -> brain -> manager -> reject-remake ->
+   cap -> human card. Auto-post path smoke-tested (fake clients); pehla real
+   approve tab dikhega jab manager kisi draft ko pass karega.
+5. Pending cards ab 25 (23 old template + 2 AI drafts). Purane template cards
+   pe No/skip dabana theek hai.
