@@ -36,8 +36,8 @@ Status legend: `[ ] pending | [x] done`
       apify.com signup -> Settings -> Integrations -> API token
 - [ ] **RapidAPI** (API becho) -> apna Workers endpoint + `RAPIDAPI_APP_NAME`
       Cloudflare Workers free deploy -> rapidapi.com/studio -> import OpenAPI
-- [ ] **Amazon Associates** (deals channel ke liye) -> `AMAZON_PARTNER_TAG`
-      affiliate-program.amazon.in signup (Telegram channel chalega)
+- [x] **Amazon Associates** (deals channel ke liye) -> `AMAZON_PARTNER_TAG`
+      affiliate-program.amazon.in signup -> Associate ID: sanchitagent-21
 - [ ] **GitHub Sponsors** -> koi key nahi (same repo) — bas Sponsors profile enable karo
 - [ ] **Telegram Mini App** -> bot ke andar hi banta hai — alag key nahi
 
