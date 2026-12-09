@@ -23,7 +23,7 @@ Status legend: `[ ] pending | [x] done`
       tumblr.com signup -> tumblr.com/oauth/apps -> register app -> keys (access token baad me, bot live hote waqt)
 - [x] **Printify** -> `PRINTIFY_TOKEN`
       printify.com signup -> Pop-Up Store ("Nice-list Swag") -> Personal access token; SHOP_ID bot khud discover karega
-- [ ] **Buttondown** (newsletter) -> `BUTTONDOWN_API_KEY`
+- [x] **Buttondown** (newsletter) -> `BUTTONDOWN_API_KEY`
       buttondown.com signup (free 100 subs) -> Settings -> API keys
 - [ ] **itch.io** (digital products) -> `ITCHIO_API_KEY` + `ITCHIO_USER`
       itch.io signup -> user settings -> API keys -> generate
