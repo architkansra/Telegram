@@ -70,7 +70,10 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 3. B2 DONE: bot channel admin ban gaya (Post Messages on) — channel posting live-capable
 4. B7 DONE (99%): GitHub Sponsors application submitted — Stripe Connect + bank +
    payout + tax forms sab complete; bas staff approval pending (auto ho jayega)
-5. Ab: B4/B5/B6 channel toggles (Stars monetization, subscriptions, suggested posts), fir PR #1 merge
+5. B4/B5/B6 growth-gated: Edit menu me Monetization/Subscriptions/Suggested posts
+   abhi nahi dikhte (1-subscriber channel) — subscribers badhne pe khud unlock honge.
+   Category B ka manual kaam 100% complete.
+6. Ab: pehla Yes-approval smoke test (channel post + devto/bluesky live), fir PR #1 merge
 4. B7 parallel: GitHub Sponsors (Stripe bank link)
 5. Category C automation: RapidAPI listing, Mini App attach (abhi checklist mode)
 
