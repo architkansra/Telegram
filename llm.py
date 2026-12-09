@@ -15,16 +15,6 @@ GEMINI_BIG = "gemini-3.8-flash"
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 NIM_MODEL = "deepseek-ai/deepseek-v4.1-flash"
 MAX_REVIEW_ROUNDS = 3
-_gemini_dead: dict = {"date": "", "keys": set()}
-
-
-def _gemini_keys() -> list[str]:
-    keys = [k.strip() for k in config.GEMINI_API_KEY.split(",") if k.strip()]
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    if _gemini_dead["date"] != today:
-        _gemini_dead["date"] = today
-        _gemini_dead["keys"].clear()
-    return [k for k in keys if k not in _gemini_dead["keys"]]
 
 
 def _content(payload: dict) -> str:
@@ -36,32 +26,26 @@ def _content(payload: dict) -> str:
 
 
 async def _gemini(prompt: str, system: str, temperature: float, max_tokens: int) -> str:
-    keys = _gemini_keys()
-    for key in keys:
-        try:
-            async with httpx.AsyncClient(timeout=90) as client:
-                response = await client.post(
-                    GEMINI_URL.format(model=GEMINI_BIG),
-                    headers={"x-goog-api-key": key},
-                    json={
-                        "systemInstruction": {"parts": [{"text": system}]},
-                        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                        "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
-                    },
-                )
-            if response.status_code == 200:
-                candidates = response.json().get("candidates", [])
-                parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
-                return "".join(part.get("text", "") for part in parts).strip()
-            if response.status_code in (429, 403):
-                _gemini_dead["keys"].add(key)
-                logging.warning("gemini key exhausted (%s), switching", response.status_code)
-                continue
-            logging.warning("gemini brain fail (%s): %s", response.status_code, response.text[:120])
-            return ""
-        except Exception as exc:
-            logging.warning("gemini brain error: %s", exc)
-            return ""
+    if not config.GEMINI_API_KEY:
+        return ""
+    try:
+        async with httpx.AsyncClient(timeout=90) as client:
+            response = await client.post(
+                GEMINI_URL.format(model=GEMINI_BIG),
+                headers={"x-goog-api-key": config.GEMINI_API_KEY},
+                json={
+                    "systemInstruction": {"parts": [{"text": system}]},
+                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                    "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
+                },
+            )
+        if response.status_code == 200:
+            candidates = response.json().get("candidates", [])
+            parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
+            return "".join(part.get("text", "") for part in parts).strip()
+        logging.warning("gemini brain fail (%s): %s", response.status_code, response.text[:120])
+    except Exception as exc:
+        logging.warning("gemini brain error: %s", exc)
     return ""
 
 

@@ -275,3 +275,11 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    (fail-closed). Capacity ab ~1000+ calls/day vs need ~100/day.
 5. Smoke10 3/3 (NIM-only, full-chain failover, all-down fail-safe) + smoke9 5/5
    + smoke7 8/8 regression pass.
+
+## Round: Multi-key rotation removed (user: "gemini multi keys ka remove kardo")
+1. _gemini_keys() rotation + dead-key tracking removed. _gemini() ab single
+   GEMINI_API_KEY use karta hai (key ho to Gemini pehle, warna skip).
+2. Chain ab: Gemini(single, optional) -> Groq -> NVIDIA NIM -> human card.
+3. User ne NVIDIA_API_KEY secret add kiya (reported done).
+4. Smoke11 3/3 (NIM-only, groq-fail->NIM, single-gemini) + smoke10 + smoke7
+   regression pass. Live tick forced to verify real NVIDIA key.
