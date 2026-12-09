@@ -333,7 +333,10 @@ async def _send_channel(text: str) -> str:
     channel = config.TELEGRAM_CHANNEL_ID
     if not channel.startswith("-"):
         channel = f"@{channel}" if not channel.isdigit() else channel
-    sent = await bot.send_message(chat_id=channel, text=text[:4000])
+    try:
+        sent = await bot.send_message(chat_id=channel, text=text[:4000])
+    except Exception as exc:
+        return f"channel send fail: {type(exc).__name__}: {exc} - channel admin permission aur @username check karo"
     if not channel.startswith("-"):
         link = f"https://t.me/{channel.lstrip('@')}/{sent.message_id}"
         return f"Channel pe post LIVE: {link}"
@@ -1089,15 +1092,18 @@ async def _x_access_token(client: httpx.AsyncClient):
     refresh_token = (token_data or {}).get("refresh_token") or config.X_REFRESH_TOKEN
     if not refresh_token:
         return None, "no refresh token"
-    response = await client.post(
-        "https://api.twitter.com/2/oauth2/token",
-        auth=(config.X_CLIENT_ID, config.X_CLIENT_SECRET),
-        data={
-            "grant_type": "refresh_token",
-            "refresh_token": refresh_token,
-            "client_id": config.X_CLIENT_ID,
-        },
-    )
+    try:
+        response = await client.post(
+            "https://api.twitter.com/2/oauth2/token",
+            auth=(config.X_CLIENT_ID, config.X_CLIENT_SECRET),
+            data={
+                "grant_type": "refresh_token",
+                "refresh_token": refresh_token,
+                "client_id": config.X_CLIENT_ID,
+            },
+        )
+    except Exception as exc:
+        return None, f"refresh request error: {type(exc).__name__}: {exc}"
     if response.status_code != 200:
         return None, f"refresh fail ({response.status_code}): {response.text[:200]}"
     payload = response.json()
