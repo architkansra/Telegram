@@ -16,10 +16,10 @@
     {
       "id": "social-3515d56c",
       "job": "social",
-      "title": "Post to social: Tip of the day: Freelancing tips for beginners \ud83d\udca1 #",
-      "body": "Tip of the day: Freelancing tips for beginners \ud83d\udca1 #sidehustle",
+      "title": "Post to social: Tip of the day: Freelancing tips for beginners 💡 #",
+      "body": "Tip of the day: Freelancing tips for beginners 💡 #sidehustle",
       "payload": {
-        "text": "Tip of the day: Freelancing tips for beginners \ud83d\udca1 #sidehustle"
+        "text": "Tip of the day: Freelancing tips for beginners 💡 #sidehustle"
       },
       "requires_approval": true
     },
@@ -27,7 +27,7 @@
       "id": "report-18e85877",
       "job": "report",
       "title": "Daily report",
-      "body": "Daily report\n- pending approvals: 2\n  - [article] Publish article: AI tools for passive income\n  - [social] Post to social: Tip of the day: Freelancing tips for beginners \ud83d\udca1 #",
+      "body": "Daily report\n- pending approvals: 2\n  - [article] Publish article: AI tools for passive income\n  - [social] Post to social: Tip of the day: Freelancing tips for beginners 💡 #",
       "payload": {},
       "requires_approval": false
     },
@@ -143,10 +143,10 @@
       "id": "suggested_posts-7b4d33c8",
       "job": "suggested_posts",
       "title": "Suggested posts checklist: Enable Suggested Posts on channel",
-      "body": "# Enable Suggested Posts on channel \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+      "body": "# Enable Suggested Posts on channel — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
       "payload": {
         "slug": "enable-suggested-posts-on-channel",
-        "content": "# Enable Suggested Posts on channel \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+        "content": "# Enable Suggested Posts on channel — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
         "topic": "Enable Suggested Posts on channel"
       },
       "requires_approval": true
@@ -155,10 +155,10 @@
       "id": "ads_revenue-16f9b126",
       "job": "ads_revenue",
       "title": "Ads revenue checkpoint: Channel 1000+ subscribers status",
-      "body": "# Channel 1000+ subscribers status \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+      "body": "# Channel 1000+ subscribers status — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
       "payload": {
         "slug": "channel-1000-subscribers-status",
-        "content": "# Channel 1000+ subscribers status \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+        "content": "# Channel 1000+ subscribers status — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
         "topic": "Channel 1000+ subscribers status"
       },
       "requires_approval": true
@@ -239,10 +239,10 @@
       "id": "github_sponsors-d662cb31",
       "job": "github_sponsors",
       "title": "Sponsors project update: Open-source tool release",
-      "body": "# Open-source tool release \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+      "body": "# Open-source tool release — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
       "payload": {
         "slug": "open-source-tool-release",
-        "content": "# Open-source tool release \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+        "content": "# Open-source tool release — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
         "topic": "Open-source tool release"
       },
       "requires_approval": true
@@ -251,10 +251,10 @@
       "id": "mini_app-01a69659",
       "job": "mini_app",
       "title": "Mini App milestone: Storefront mini app build",
-      "body": "# Storefront mini app build \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+      "body": "# Storefront mini app build — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
       "payload": {
         "slug": "storefront-mini-app-build",
-        "content": "# Storefront mini app build \u2014 checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
+        "content": "# Storefront mini app build — checklist\n\n- [ ] Account + API access verified\n- [ ] Bot permissions granted\n- [ ] Schedule configured in jobs.yaml\n- [ ] First approved run logged\n",
         "topic": "Storefront mini app build"
       },
       "requires_approval": true
@@ -285,5 +285,5 @@
     "mini_app": 1796820765.9125464
   },
   "last_commit": "4652b2274eb6e8a648a1eb4d2d602888b238ff14",
-  "next_action": "Read CHECKPOINT.md pending section"
+  "next_action": "RAPIDAPI_KEY + RAPIDAPI_OWNER_ID secrets user ne add kar diye. 17/19 works zero-click, sirf itchio 1-click. Ab: pehla Yes-approval smoke test Telegram pe (rapidapi card pe Yes = pehli auto-listing banegi), fir PR #1 merge."
 }
