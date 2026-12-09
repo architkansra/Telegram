@@ -291,12 +291,6 @@ PUBLISH_GUIDES = {
         "3) Free + $5/mo tier -> Publish\n"
         "Payout: subscribers -> bank transfer"
     ),
-    "gumroad": (
-        "1) gumroad.com/products -> New product\n"
-        "2) Title/description/price copy karo\n"
-        "3) PDF attach -> Publish\n"
-        "Payout: ~90% per sale -> PayPal/bank"
-    ),
 }
 
 APIFY_ACTOR_NAME = "saanchit-agents-auto"
@@ -335,7 +329,7 @@ APIFY_ACTOR_FILES = [
     },
 ]
 
-MANUAL_CLICK_JOBS = {"itchio", "rapidapi", "gumroad"}
+MANUAL_CLICK_JOBS = {"itchio", "rapidapi"}
 
 
 def _manual_click_note(job: str) -> str:
@@ -529,20 +523,46 @@ async def exec_gumroad(proposal: Proposal) -> str:
     if not config.GUMROAD_ACCESS_TOKEN:
         await _archive(proposal)
         return _key_missing("Gumroad", ["GUMROAD_ACCESS_TOKEN"])
-    async with httpx.AsyncClient(timeout=60) as client:
-        response = await client.get(
-            "https://api.gumroad.com/v2/sales",
-            params={"access_token": config.GUMROAD_ACCESS_TOKEN},
-        )
-        response.raise_for_status()
-        sales = response.json().get("sales", [])
-        total = sum(float(s.get("price", 0)) for s in sales) / 100
     path = await _archive(proposal)
-    listing = _title(proposal)
+    token = config.GUMROAD_ACCESS_TOKEN
+    async with httpx.AsyncClient(timeout=60) as client:
+        sales_resp = await client.get(
+            "https://api.gumroad.com/v2/sales",
+            params={"access_token": token},
+        )
+        sales = sales_resp.json().get("sales", []) if sales_resp.status_code == 200 else []
+        total = sum(float(s.get("price", 0)) for s in sales) / 100
+        create = await client.post(
+            "https://api.gumroad.com/v2/products",
+            params={"access_token": token},
+            data={
+                "name": _title(proposal)[:80],
+                "price": "499",
+                "description": proposal.payload.get("content", proposal.body)[:5000],
+            },
+        )
+    if create.status_code not in (200, 201):
+        return _archived(
+            f"Gumroad product create fail ({create.status_code}): {create.text[:200]} "
+            f"Sales ab tak: {len(sales)}, ${total:.2f}. Draft safe: {path}",
+            path,
+        )
+    data = create.json().get("data") or create.json()
+    product = data.get("product", data) if isinstance(data, dict) else {}
+    published = product.get("published")
+    warning = data.get("warning") or product.get("warning")
+    url = product.get("short_url") or product.get("preview_url") or ""
+    sales_note = f"Sales ab tak: {len(sales)}, ${total:.2f}. "
+    if published:
+        return _archived(
+            f"Gumroad product ZERO-CLICK LIVE ho gaya! 🎉 {url} {sales_note}Draft backup: {path}",
+            path,
+        )
+    note = f" Warning: {warning}" if warning else ""
     return _archived(
-        f"Gumroad check ho gaya: {len(sales)} sales, ${total:.2f} revenue. "
-        f'Launch plan approved: "{listing}" — ye product Gumroad dashboard me 1 click me "New product" se '
-        "publish karo (Gumroad API se product create nahi hota, baaki sab automation pe hai).",
+        f"Gumroad product ban gaya (draft me hai){note}. "
+        f"Payout method connect karke PUT /products/:id/enable ya dashboard se publish karo. "
+        f"{sales_note}Draft backup: {path}",
         path,
     )
 
