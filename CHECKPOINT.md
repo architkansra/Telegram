@@ -331,3 +331,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    _missing dict update karna zaroori hai.
 4. Smoke: happy path (PUB123 + markdown + tags), tag-fallback retry 3-calls,
    key-missing path — 3/3 pass. smoke7 8/8 regression pass. Works count = 20.
+
+## Round: Hashnode key live + NVIDIA timeout diagnosis (live-run evidence)
+1. User ne HASHNODE_API_KEY secret add kiya — next run se hashnode work live
+   tick karega (last_run 0). HASHNODE_HOST default code me hi hai.
+2. Live run 48361489530 (9m) se pakda: har brain call pehle NVIDIA me latki —
+   "nim brain error: " empty str = httpx.ReadTimeout (90s), 5x = 7.5m waste.
+   Groq ne har baar 200 OK se serve kiya (fallback chain proven live).
+   GEMINI_API_KEY bhi empty hai (optional, user ne add nahi kiya).
+3. Fix: _nim timeout 90->30s (worst-case 30s/call waste), error log me
+   exception type included (ReadTimeout ab visible hoga).
+   WATCH: agle run me "nim brain error: ReadTimeout" aaye to NVIDIA key ya
+   nemotron-3-ultra model hang kar raha hai — user se key verify karwana.

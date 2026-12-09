@@ -75,7 +75,7 @@ async def _nim(model: str, messages: list, temperature: float, max_tokens: int) 
     if not config.NVIDIA_API_KEY:
         return ""
     try:
-        async with httpx.AsyncClient(timeout=90) as client:
+        async with httpx.AsyncClient(timeout=30) as client:
             response = await client.post(
                 NVIDIA_URL,
                 headers={"Authorization": f"Bearer {config.NVIDIA_API_KEY}"},
@@ -90,7 +90,7 @@ async def _nim(model: str, messages: list, temperature: float, max_tokens: int) 
             return _content(response.json())
         logging.warning("nim brain fail (%s): %s", response.status_code, response.text[:120])
     except Exception as exc:
-        logging.warning("nim brain error: %s", exc)
+        logging.warning("nim brain error: %s: %s", type(exc).__name__, exc)
     return ""
 
 
