@@ -69,6 +69,7 @@ def save_chat_id(chat_id: int) -> None:
 
 CARD_LINE = "\u2501" * 26
 task_counter = {"n": 0}
+_trackers = {}
 
 
 def _card_tag(job: str) -> str:
@@ -79,6 +80,10 @@ def _card_tag(job: str) -> str:
 
 def _card_text(proposal) -> tuple[str, str]:
     task_counter["n"] += 1
+    import errorbox
+
+    tracker = errorbox.new_tracker()
+    _trackers[proposal.id] = tracker
     body = proposal.body
     result_line = ""
     links_line = ""
@@ -118,6 +123,7 @@ def _card_text(proposal) -> tuple[str, str]:
     text = (
         f"{CARD_LINE}\n\n"
         f"<b>\U0001f539 Task #{task_counter['n']} \u00b7 {html.escape(proposal.job.upper())}</b>\n"
+        f"\U0001f194 {tracker}\n\n"
         f"{html.escape(proposal.title)}\n\n"
         f"{html.escape(joined)}\n\n"
         f"{status}\n\n"
@@ -126,15 +132,33 @@ def _card_text(proposal) -> tuple[str, str]:
     return text, status
 
 
+async def _send_card(bot, target: int, text: str, reply_markup=None) -> tuple[bool, str]:
+    try:
+        await bot.send_message(chat_id=target, text=text, parse_mode="HTML", reply_markup=reply_markup)
+        return True, ""
+    except Exception as exc:
+        try:
+            await bot.send_message(chat_id=target, text=text, reply_markup=reply_markup)
+            return True, f"plain-text fallback ({type(exc).__name__})"
+        except Exception as exc2:
+            return False, f"{type(exc).__name__}: {exc2}"
+
+
 async def notify(proposal) -> None:
+    import errorbox
+
     target = load_chat_id()
     if target is None:
         logging.warning("no chat registered yet; proposal %s held in queue", proposal.id)
         return
     bot = application.bot
     text, _ = _card_text(proposal)
+    tracker = _trackers.get(proposal.id, "-")
     if not proposal.requires_approval:
-        await bot.send_message(chat_id=target, text=text, parse_mode="HTML")
+        ok, detail = await _send_card(bot, target, text)
+        errorbox.record_message(tracker, target, proposal.title, ok, detail)
+        if not ok:
+            errorbox.record_error("telegram_card", f"card send fail: {detail}")
         return
     keyboard = InlineKeyboardMarkup(
         [
@@ -144,7 +168,10 @@ async def notify(proposal) -> None:
             ]
         ]
     )
-    await bot.send_message(chat_id=target, text=text, parse_mode="HTML", reply_markup=keyboard)
+    ok, detail = await _send_card(bot, target, text, reply_markup=keyboard)
+    errorbox.record_message(tracker, target, proposal.title, ok, detail)
+    if not ok:
+        errorbox.record_error("telegram_card", f"approval card fail: {detail}")
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -324,6 +351,9 @@ async def run_once() -> None:
         approval_queue, notify
     )
     register_agents(agents)
+    import errorbox
+
+    errorbox.proactive_scan(state, agents)
     for data in state.get("pending", []):
         try:
             proposal = Proposal.from_dict(data)
@@ -381,6 +411,13 @@ async def run_once() -> None:
         if proposal is not None
     ]
     state_store.save(state)
+    for ledger_path in (errorbox.ERRORS_PATH, errorbox.MESSAGES_PATH):
+        if os.path.exists(ledger_path):
+            try:
+                with open(ledger_path, encoding="utf-8") as handle:
+                    await executors.commit_site_file(ledger_path, handle.read())
+            except Exception:
+                logging.exception("ledger commit fail: %s", ledger_path)
     await application.shutdown()
 
 

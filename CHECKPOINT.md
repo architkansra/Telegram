@@ -723,3 +723,16 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    executor ka asli result logs me milega, claim-vs-reality traceable.
 5. X root-cause open: _x_access_token pre-HTTP fail ya _split_tweets empty — agle run
    ke logs se exact reason (result logging ke baad).
+
+## Round: Error Box + Message Tracker (user: "har ek ke niche error checker box")
+1. Naya errorbox.py: errors.jsonl + messages.jsonl ledger (state/, har run commit hota hai).
+2. Har FAIL card me ab 🩺 AUTO-DIAGNOSIS box (401/403/429/key missing/chat not found/
+   not a member/timeout/quota - har error ka known fix likha aata hai).
+3. Self-heal: X token cache stale ho to khud clear hota hai (fresh refresh next run).
+4. Message tracker: har card pe 🆔 tracker id + state/messages.jsonl me record
+   (kya gaya, kaha gaya, fail hua to reason). Failed cards ka plain-text fallback
+   retry - 400 Bad Request pe card ab bhi deliver hota hai.
+5. Proactive scan har run start pe: overdue works (2x interval + 1h) ka timer reset +
+   missing secrets ki list - errors khud dhoondhta hai.
+6. X + telegram_channel ka last_run 0 kiya - agle run me dono turant retry + reason logs.
+7. Tests: errorbox 10 cases + card + status + compile sab pass.

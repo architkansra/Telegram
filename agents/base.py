@@ -61,6 +61,18 @@ class BaseAgent:
             links = re.findall(r"https?://\S+", result or "")
             if links:
                 body += "\n\n\U0001f517 PUBLISHED LINKS\n" + "\n".join(dict.fromkeys(links))
+            if status == "failed":
+                import errorbox
+
+                fixes = errorbox.diagnose(result)
+                if fixes:
+                    body += "\n\n\U0001fa7a AUTO-DIAGNOSIS\n" + "\n".join(f"- {fix}" for fix in fixes)
+                heal = ""
+                if proposal.job == "x" and ("refresh fail (400" in result or "invalid_grant" in result):
+                    heal = errorbox.clear_x_token_cache()
+                if heal:
+                    body += f"\n\n\U0001f527 AUTO-HEAL: {heal}"
+                errorbox.record_error(proposal.job, result, heal)
             prefix = {
                 "posted": "\u2705 Manager approved + auto-posted: ",
                 "draft": "\U0001f4dd Draft ready (review karo): ",
