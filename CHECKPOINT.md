@@ -652,3 +652,22 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
   sirf names check kiye, token permission ne block kiya to SKIP.
 - Audit scripts: /tmp/audit.py (19 code checks), /tmp/audit2.py
   (14 infra/runtime checks) — future passes ke liye save hain.
+
+## System Update Round (user ke 4 asks) — DONE, audit 5+6 passes green
+1. LINKS FIX: exec_bluesky ab post URL deta hai (bsky.app/profile/handle/
+   post/rkey), exec_tumblr post URL (blog.tumblr.com/post/id),
+   _send_channel message link (t.me/channel/msgid). Ab har publish ka
+   link result + PUBLISHED LINKS section me dikhega.
+2. DAILY PROGRESS: main.py ab state['today'] me per-work aaj ka count
+   track karta hai (UTC date rollover ke sath). Daily Report me naya
+   section: '📈 AAJ KA PROGRESS' — har work: done/expected (86400/interval).
+3. COUNCIL QUORUM: council_fix ab healthy-brain voting karta hai —
+   koi EK bhi active brain approve kare = PASS (unavailable brains
+   count nahi hote, block nahi karte). Sab brains down = human
+   last-resort. post_manager_review/_ceo_critique ab (ok, issues, healthy)
+   return karte hain. polish flow me post-manager unavailable = pass
+   (manager already approve kar chuka hota hai).
+4. INTERVALS: 3-din wale (buttondown, star_subscriptions, suggested_posts,
+   itchio, gumroad) 259200 -> 216000 sec = 2.5 days.
+5. Git note: rebase pe state.json conflict aya tha — resolved (bot runtime
+   state + my next_action merged). Pushes ab pehle pull --rebase ke sath.
