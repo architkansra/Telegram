@@ -68,7 +68,9 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 2. Seekha: pehli baar "Chat not found" aaya kyunki user ne bot START nahi kiya tha —
    Telegram rule: bot pehla message user ko nahi bhej sakta, user ko /start karna padta hai
 3. B2 DONE: bot channel admin ban gaya (Post Messages on) — channel posting live-capable
-4. Ab: B7 GitHub Sponsors (Stripe bank link), B4/B5/B6 toggles, fir PR #1 merge
+4. B7 DONE (99%): GitHub Sponsors application submitted — Stripe Connect + bank +
+   payout + tax forms sab complete; bas staff approval pending (auto ho jayega)
+5. Ab: B4/B5/B6 channel toggles (Stars monetization, subscriptions, suggested posts), fir PR #1 merge
 4. B7 parallel: GitHub Sponsors (Stripe bank link)
 5. Category C automation: RapidAPI listing, Mini App attach (abhi checklist mode)
 
