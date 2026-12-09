@@ -535,3 +535,14 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 3. Amazon rule note: 3 mahine me 3 sales chahiye warna review — isliye
    public posting zaroori thi.
 4. Smoke7 9/9 pass.
+
+## Round: Why nothing posted on channel — root cause found
+1. Default branch (main) khaali hai (sirf init) — GitHub cron default branch
+   pe chalta hai, wahan workflow hai hi nahi => 24/7 engine exist nahi karti.
+   Bot sirf push-triggered runs pe chala, aur har naya push purana run
+   cancel karta raha.
+2. Push runs timeout-minutes: 10 pe kill ho rahe the (21 works x brain calls
+   > 10 min) => aadhe works kabhi pahunchte hi nahi the.
+3. Fix: timeout 10 -> 25 min; NVIDIA timeout 120s -> 60s (hung NIM ab run
+   nahi khayega).
+4. PERMANENT fix = PR #1 merge (main pe code + cron dono aa jayenge).
