@@ -12,7 +12,7 @@ Status legend: `[ ] pending | [x] done`
       Channel banao -> bot ko admin banao (post permission) -> @username ya -100... id
 - [x] **Bluesky** -> `BLUESKY_HANDLE` + `BLUESKY_APP_PASSWORD`
       bsky.app signup (email only) -> Settings -> App Passwords -> generate
-- [ ] **dev.to** -> `DEVTO_API_KEY`
+- [x] **dev.to** -> `DEVTO_API_KEY`
       dev.to signup -> Settings -> Extensions -> DEV Community API Keys -> generate
 
 ## Phase 2 — Is hafte (30 min)
