@@ -48,8 +48,11 @@ class BaseAgent:
             await asyncio.sleep(self.interval_seconds)
 
     async def tick(self) -> None:
+        import errorbox
+
         for proposal in await self.propose():
             proposal.id = f"{self.name}-{uuid.uuid4().hex[:8]}"
+            errorbox.record_event("drafted", proposal.job, proposal.title[:120])
             if proposal.requires_approval:
                 await self.queue.submit(proposal)
                 await self.notifier(proposal)

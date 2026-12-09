@@ -265,7 +265,35 @@ async def regenerate_after_reject(old) -> None:
         await notify(proposal)
 
 
+async def track_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    import errorbox
+
+    state = state_store.load()
+    agents = build_agents(load_jobs(config.JOBS_FILE)) + works.build_work_agents(
+        approval_queue, notify
+    )
+    missed = errorbox.missed_works(state, agents)
+    errs = errorbox.load_errors(10)
+    msgs = errorbox.load_messages(25)
+    fails = [m for m in msgs if m.get("ok") is False or m.get("type") in ("drafted", "button")]
+    lines = ["\U0001f4ca TRACK REPORT", ""]
+    lines.append(f"\U0001f4a5 MISSED ({len(missed)}):")
+    lines += [f"- {m}" for m in missed] or ["- koi nahi, sab on-time"]
+    lines.append("")
+    lines.append(f"\U0001f9a9 RECENT MESSAGES ({len(msgs)}):")
+    for m in msgs[-15:]:
+        mark = "\u2705" if m.get("ok") else ("\U0001f4dd" if m.get("type") in ("drafted", "button") else "\u274c")
+        lines.append(f"{mark} [{m.get('id', '-')}] {m.get('title') or m.get('type')}: {m.get('detail', '')[:80]}")
+    lines.append("")
+    lines.append(f"\U0001f9a7 RECENT ERRORS ({len(errs)}):")
+    lines += [f"- [{e['work']}] {e['detail'][:100]}" for e in errs[-8:]] or ["- koi error nahi"]
+    await update.message.reply_text("\n".join(lines)[:4000])
+
+
 async def resolve_and_reply(query, action: str, proposal_id: str, bot) -> None:
+    import errorbox
+
+    errorbox.record_event("button", proposal_id, f"{action} dabaya gaya")
     old = approval_queue.get(proposal_id) if action == "reject" else None
     handled, message = await approval_queue.resolve(proposal_id, action == "approve")
     if action == "reject" and handled and old is not None:
@@ -444,6 +472,7 @@ def main() -> None:
         .build()
     )
     application.add_handler(CommandHandler("start", start))
+    application.add_handler(CommandHandler("track", track_cmd))
     application.add_handler(CommandHandler("pending", pending))
     application.add_handler(CommandHandler("status", status))
     application.add_handler(CommandHandler("jobs", jobs_cmd))

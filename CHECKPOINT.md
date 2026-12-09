@@ -736,3 +736,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    missing secrets ki list - errors khud dhoondhta hai.
 6. X + telegram_channel ka last_run 0 kiya - agle run me dono turant retry + reason logs.
 7. Tests: errorbox 10 cases + card + status + compile sab pass.
+
+## Round: Full tracking — jo gaya hi nahi wo bhi pakda jaye (user: "bomb laga do")
+1. Har proposal banate hi "drafted" event record — crash mid-tick ho to bhi pata hai
+   ki draft bana tha par message kabhi gaya nahi.
+2. Har Yes/No button press "button" event record — kaunsa button kabhi dabaya.
+3. missed_works(): interval ke 1.5x time tak work nahi chala ya kabhi chala hi nahi
+   = MISS — /track me red flag.
+4. Naya /track command: ek tap me MISSED works + recent messages (✅/❌/📝) +
+   recent errors — poora hisaab.
+5. Ledgers (errors.jsonl + messages.jsonl) har run end pe GitHub pe commit —
+   remotely auditable.
+6. Tests: track/missed/drafted/button + errorbox + card + status sab pass.

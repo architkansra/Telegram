@@ -67,6 +67,35 @@ def record_message(tracker: str, target: str, title: str, ok: bool, detail: str 
     )
 
 
+def record_event(kind: str, work: str, detail: str = "") -> None:
+    _append(MESSAGES_PATH, {"type": kind, "id": work, "detail": str(detail)[:200]})
+
+
+def load_messages(limit: int = 40) -> list:
+    try:
+        with open(MESSAGES_PATH, encoding="utf-8") as handle:
+            lines = handle.readlines()
+        return [json.loads(line) for line in lines[-limit:] if line.strip()]
+    except Exception:
+        return []
+
+
+def missed_works(state: dict, agents: list) -> list:
+    now = time.time()
+    last_run = state.get("last_run", {})
+    missed = []
+    for agent in agents:
+        interval = getattr(agent, "interval_seconds", 0) or 0
+        if interval <= 0:
+            continue
+        last = last_run.get(agent.name, 0)
+        if last and now - last > interval * 1.5:
+            missed.append(f"{agent.name}: {int((now - last) / 3600)}h se pending (har {interval // 3600}h hona chahiye)")
+        elif not last:
+            missed.append(f"{agent.name}: kabhi chala hi nahi")
+    return missed
+
+
 def diagnose(result: str) -> list:
     text = (result or "").lower()
     return [fix for needle, fix in DIAGNOSES if needle in text]
