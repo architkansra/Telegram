@@ -48,7 +48,7 @@ CATALOG = [
     Work("bluesky", "Bluesky post", 14400, "post", ["BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD"],
          ["AI agents", "Automation tips", "Earning online"]),
     Work("x", "X thread post", 21600, "post",
-         ["X_CONSUMER_KEY", "X_CONSUMER_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_TOKEN_SECRET"],
+         ["X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"],
          ["AI earning automation", "AI agents side hustle", "Free AI tools for creators"]),
     Work("tumblr", "Tumblr post", 17280, "post", ["TUMBLR_CONSUMER_KEY"],
          ["Side hustles", "AI tools", "Digital products"]),
