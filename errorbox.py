@@ -1,7 +1,57 @@
+import calendar
 import json
 import logging
 import os
 import time
+
+_BRAIN_LAST = {}
+
+
+def record_brain_fail(name: str, detail: str) -> None:
+    now = time.time()
+    if now - _BRAIN_LAST.get(name, 0) < 600:
+        return
+    _BRAIN_LAST[name] = now
+    record_error("brain", f"{name}: {detail}")
+
+
+KNOWN_EXPIRIES = {
+    "PINTEREST_TOKEN": "2026-12-10T18:34:00Z",
+}
+
+
+def _parse_utc(ts: str) -> float:
+    return calendar.timegm(time.strptime(ts, "%Y-%m-%dT%H:%M:%SZ"))
+
+
+def check_expiries(state: dict) -> None:
+    expiries = dict(KNOWN_EXPIRIES)
+    expiries.update(state.get("key_expiry", {}))
+    now = time.time()
+    for key, ts in expiries.items():
+        left = _parse_utc(ts) - now
+        if left < 0:
+            record_error("expiry", f"{key} EXPIRED ({ts}) - re-auth karo warna kaam ruk jayega", heal="naya token banao")
+        elif left < 48 * 3600:
+            record_error("expiry", f"{key} {int(left // 3600)}h me expire hoga ({ts})", heal="naya token banao")
+
+
+async def check_links(links) -> None:
+    import asyncio
+    import httpx
+
+    async def one(url: str) -> None:
+        try:
+            async with httpx.AsyncClient(
+                timeout=10, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0"}
+            ) as client:
+                response = await client.get(url)
+                if response.status_code >= 400:
+                    record_error("dead_link", f"{url}: HTTP {response.status_code}")
+        except Exception as exc:
+            record_error("dead_link", f"{url}: {type(exc).__name__}")
+
+    await asyncio.gather(*(one(u) for u in list(links)[:5]))
 
 STATE_DIR = os.path.join("state")
 ERRORS_PATH = os.path.join(STATE_DIR, "errors.jsonl")
@@ -26,11 +76,34 @@ def _append(path: str, entry: dict) -> None:
     entry = dict(entry, ts=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     try:
         os.makedirs(STATE_DIR, exist_ok=True)
+        if path == ERRORS_PATH and _recent_duplicate(entry):
+            return
         with open(path, "a", encoding="utf-8") as handle:
             handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
         _trim(path)
     except Exception as exc:
         logging.warning("errorbox append fail (%s): %s", path, exc)
+
+
+def _recent_duplicate(entry: dict, window_hours: int = 12) -> bool:
+    try:
+        with open(ERRORS_PATH, encoding="utf-8") as handle:
+            lines = handle.readlines()
+    except Exception:
+        return False
+    cutoff = time.time() - window_hours * 3600
+    for line in lines[-50:]:
+        try:
+            old = json.loads(line)
+        except ValueError:
+            continue
+        if (
+            old.get("work") == entry.get("work")
+            and old.get("detail") == entry.get("detail")
+            and old.get("ts", "") >= time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(cutoff))
+        ):
+            return True
+    return False
 
 
 def _trim(path: str) -> None:
@@ -113,6 +186,7 @@ def clear_x_token_cache() -> str:
 
 
 def proactive_scan(state: dict, agents: list) -> None:
+    check_expiries(state)
     now = time.time()
     last_run = state.get("last_run", {})
     for agent in agents:

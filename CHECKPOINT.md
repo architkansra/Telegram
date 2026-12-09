@@ -748,3 +748,16 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 5. Ledgers (errors.jsonl + messages.jsonl) har run end pe GitHub pe commit —
    remotely auditable.
 6. Tests: track/missed/drafted/button + errorbox + card + status sab pass.
+
+## Round: 5 extra bombs (user: "lagao")
+1. Brain health: 4 brains (gemini/groq/nim/github_models) ke har fail ka record,
+   10-min throttle per brain - quota/timeout kabhi silent nahi.
+2. Expiry alarm: KNOWN_EXPIRIES map (PINTEREST_TOKEN 2026-12-10T18:34Z) +
+   state["key_expiry"] override - 48h pehle warning, baad me EXPIRED error.
+   Same error 12h me dedupe - ledger spam nahi.
+3. Reject pattern: manager chain ka reject "reject" event - /track me dikhega.
+4. Dead link check: post hone ke baad published link ka HTTP check (max 5 links,
+   10s timeout) - 4xx/5xx pe dead_link error.
+5. Run heartbeat: state["heartbeat"] har run start pe; 1.5h+ gap = "runs miss hue"
+   error - cron/queue fail pakda jayega.
+6. Tests: brain throttle, expiry past/near/far, dead-link 404, sab purane suites pass.

@@ -64,6 +64,10 @@ class BaseAgent:
             links = re.findall(r"https?://\S+", result or "")
             if links:
                 body += "\n\n\U0001f517 PUBLISHED LINKS\n" + "\n".join(dict.fromkeys(links))
+            if status == "posted" and links:
+                import errorbox
+
+                await errorbox.check_links(list(dict.fromkeys(links)))
             if status == "failed":
                 import errorbox
 

@@ -147,6 +147,10 @@ class GenericWorkAgent(BaseAgent):
             content, approved = await polish_until_approved(
                 content, self.work.label, topic, big=self.work.name in BIG_BRAIN_JOBS
             )
+            if content and not approved:
+                import errorbox
+
+                errorbox.record_event("reject", self.work.name, f"topic: {topic[:60]}")
         if not content:
             return []
         slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]

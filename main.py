@@ -381,6 +381,15 @@ async def run_once() -> None:
     register_agents(agents)
     import errorbox
 
+    now_hb = time.time()
+    last_hb = state.get("heartbeat", 0)
+    if last_hb and now_hb - last_hb > 5400:
+        errorbox.record_error(
+            "runs",
+            f"heartbeat gap {int((now_hb - last_hb) / 3600)}h - beech ke runs miss/cancel hue",
+            heal="Actions queue/limits check karo",
+        )
+    state["heartbeat"] = now_hb
     errorbox.proactive_scan(state, agents)
     for data in state.get("pending", []):
         try:

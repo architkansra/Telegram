@@ -82,8 +82,14 @@ async def _gemini(prompt: str, system: str, temperature: float, max_tokens: int)
             candidates = response.json().get("candidates", [])
             parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
             return "".join(part.get("text", "") for part in parts).strip()
+        import errorbox
+
+        errorbox.record_brain_fail("gemini", f"HTTP {response.status_code}")
         logging.warning("gemini brain fail (%s): %s", response.status_code, response.text[:120])
     except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail("gemini", type(exc).__name__)
         logging.warning("gemini brain error: %s", exc)
     return ""
 
@@ -106,6 +112,9 @@ async def _groq(model: str, messages: list, temperature: float, max_tokens: int,
             return _content(response.json())
         logging.warning("groq brain %s fail (%s): %s", model, response.status_code, response.text[:120])
     except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail("groq", type(exc).__name__)
         logging.warning("groq brain error: %s", exc)
     return ""
 
@@ -127,8 +136,14 @@ async def _nim(model: str, messages: list, temperature: float, max_tokens: int) 
             )
         if response.status_code == 200:
             return _content(response.json())
+        import errorbox
+
+        errorbox.record_brain_fail("nim", f"HTTP {response.status_code}")
         logging.warning("nim brain fail (%s): %s", response.status_code, response.text[:120])
     except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail("nim", type(exc).__name__)
         logging.warning("nim brain error: %s: %s", type(exc).__name__, exc)
     return ""
 
@@ -150,8 +165,14 @@ async def _github_models(messages: list, temperature: float, max_tokens: int) ->
             )
         if response.status_code == 200:
             return _content(response.json())
+        import errorbox
+
+        errorbox.record_brain_fail("github_models", f"HTTP {response.status_code}")
         logging.warning("github models brain fail (%s): %s", response.status_code, response.text[:120])
     except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail("github_models", type(exc).__name__)
         logging.warning("github models brain error: %s", exc)
     return ""
 
