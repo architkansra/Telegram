@@ -323,32 +323,29 @@ async def exec_printify(proposal: Proposal) -> str:
     return _archived(summary, path)
 
 
-async def exec_leanpub(proposal: Proposal) -> str:
-    if not config.LEANPUB_API_KEY or not config.LEANPUB_BOOK_SLUG:
+async def exec_gumroad(proposal: Proposal) -> str:
+    if not config.GUMROAD_ACCESS_TOKEN:
         await _archive(proposal)
-        return _key_missing("Leanpub", ["LEANPUB_API_KEY", "LEANPUB_BOOK_SLUG"])
-    base = f"https://leanpub.com/{config.LEANPUB_BOOK_SLUG}"
+        return _key_missing("Gumroad", ["GUMROAD_ACCESS_TOKEN"])
+    payload = {
+        "access_token": config.GUMROAD_ACCESS_TOKEN,
+        "name": _title(proposal),
+        "price": 900,
+        "description": proposal.payload.get("content", proposal.body)[:2000],
+    }
     async with httpx.AsyncClient(timeout=60) as client:
-        response = await client.put(
-            f"{base}/manuscript.json",
-            params={"api_key": config.LEANPUB_API_KEY},
-            json={"content": proposal.payload.get("content", proposal.body)},
-        )
+        response = await client.post("https://api.gumroad.com/v2/products", data=payload)
         response.raise_for_status()
-        preview = await client.post(f"{base}/preview.json", params={"api_key": config.LEANPUB_API_KEY})
-        preview.raise_for_status()
+        product = response.json().get("product", {})
+        short_url = product.get("short_url", "gumroad.com")
     path = await _archive(proposal)
-    return _archived(
-        f"Leanpub manuscript update ho gaya aur preview build start (book: {config.LEANPUB_BOOK_SLUG}). "
-        "Email aayegi preview ke sath — approve karne pe main publish kar dunga.",
-        path,
-    )
+    return _archived(f"Gumroad pe product live ho gaya: {short_url} ($9)", path)
 
 
 EXECUTORS = {
     "telegraph": exec_telegraph,
     "printify": exec_printify,
-    "leanpub": exec_leanpub,
+    "gumroad": exec_gumroad,
     "devto": exec_devto,
     "bluesky": exec_bluesky,
     "wordpress": exec_wordpress,
