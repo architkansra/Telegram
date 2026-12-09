@@ -1,5 +1,8 @@
+import asyncio
 import base64
+import json
 import logging
+import os
 from datetime import datetime, timezone
 
 import httpx
@@ -243,7 +246,61 @@ async def _archive(proposal: Proposal) -> str:
     )
 
 
+def _md_to_nodes(content: str) -> list:
+    nodes = []
+    for block in content.splitlines():
+        line = block.strip().lstrip("#*- ").strip()
+        if not line:
+            continue
+        nodes.append({"tag": "p", "children": [line]})
+    return nodes or [{"tag": "p", "children": [content[:200]]}]
+
+
+async def exec_telegraph(proposal: Proposal) -> str:
+    token_path = os.path.join(config.STATE_DIR, "telegraph_token.json")
+    token = None
+    if os.path.exists(token_path):
+        with open(token_path, "r", encoding="utf-8") as handle:
+            token = json.load(handle).get("access_token")
+    async with httpx.AsyncClient(timeout=60) as client:
+        if not token:
+            response = await client.post(
+                "https://api.telegra.ph/createAccount",
+                json={"short_name": "AgentPress", "author_name": "Agent Team"},
+            )
+            response.raise_for_status()
+            data = response.json()
+            if not data.get("ok"):
+                return f"Telegraph account create nahi hua: {data.get('error', 'unknown')}"
+            token = data["result"]["access_token"]
+            os.makedirs(config.STATE_DIR, exist_ok=True)
+            with open(token_path, "w", encoding="utf-8") as handle:
+                json.dump({"access_token": token}, handle)
+        payload = {
+            "access_token": token,
+            "title": _title(proposal),
+            "content": _md_to_nodes(proposal.payload.get("content", proposal.body)),
+            "return_content": False,
+        }
+        page_data = None
+        for attempt in range(4):
+            page = await client.post("https://api.telegra.ph/createPage", json=payload)
+            page.raise_for_status()
+            page_data = page.json()
+            if page_data.get("ok"):
+                break
+            if page_data.get("error") != "ACCOUNT_NOT_FOUND":
+                return f"Telegraph publish fail: {page_data.get('error', 'unknown')}"
+            await asyncio.sleep(3 * (attempt + 1))
+        if page_data is None or not page_data.get("ok"):
+            return "Telegraph publish fail: account abhi sync nahi hua, dobara approval do."
+        page_url = page_data["result"]["url"]
+    path = await _archive(proposal)
+    return _archived(f"Telegraph pe live publish ho gaya: {page_url}", path)
+
+
 EXECUTORS = {
+    "telegraph": exec_telegraph,
     "devto": exec_devto,
     "bluesky": exec_bluesky,
     "wordpress": exec_wordpress,

@@ -20,7 +20,7 @@ class Work:
 CATALOG = [
     Work("devto", "dev.to article", 21600, "article", ["DEVTO_API_KEY"],
          ["AI tools for passive income", "Freelancing with AI agents", "Automation side hustles"]),
-    Work("blogger", "Blogger post", 86400, "article", [],
+    Work("telegraph", "Telegraph article", 86400, "article", [],
          ["Passive income systems", "AI workflows", "Online earning basics"]),
     Work("wordpress", "WordPress post", 43200, "article",
          ["WORDPRESS_SITE_URL", "WORDPRESS_USER", "WORDPRESS_APP_PASSWORD"],
