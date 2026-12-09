@@ -63,9 +63,11 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 - Test proof: propose → Yes/No → executor dispatch → Hinglish error if key missing
 
 ## Pending (exact next actions)
-1. DONE: B1 channel ban gaya -> t.me/saanchitagents (public)
-2. User se: TELEGRAM_CHANNEL_ID (@saanchitagents) + TELEGRAM_BOT_TOKEN + CHAT_ID secrets
-3. B2: bot ko channel admin banao (Post Messages permission) -> pehli live fire + merge PR #1
+1. LIVE FIRE SUCCESS: 11:24 UTC, run 48290970738, 22+ sendMessage 200 OK,
+   19 agents ke Yes/No cards user ke Telegram pe pahunche
+2. Seekha: pehli baar "Chat not found" aaya kyunki user ne bot START nahi kiya tha —
+   Telegram rule: bot pehla message user ko nahi bhej sakta, user ko /start karna padta hai
+3. Ab: user pehle approvals kare, B2 channel-admin confirm, fir PR #1 merge
 4. B7 parallel: GitHub Sponsors (Stripe bank link)
 5. Category C automation: RapidAPI listing, Mini App attach (abhi checklist mode)
 
