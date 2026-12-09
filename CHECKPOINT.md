@@ -821,3 +821,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    error me record hota hai, agli cycle auto-retry.
 5. Tests: /tmp/test_dupework.py updated (dupe->regen->fresh, 5-attempt
    forced-fresh, stale_source) + sab purane suites pass. Compile OK.
+
+## Round: Failed-task bomb - try max till pass (user demand)
+1. Draft retry: make_ai_draft fail (khali) to _draft_till_pass max 3 tries tak
+   dobara draft banata hai - har fail "draft_retry" event me track. 3rd tak
+   naya aaya to round batch gaya, fail nahi.
+2. Post retry: auto_execute "failed" result laaya to usi proposal pe max 3
+   attempts (5s/10s backoff) - har retry "post_retry" event me. 3rd me pass
+   hua to posted + PUBLISHED LINKS hi jayega, fail report nahi.
+3. Dono hi jagah genuinely down hone pe (saare tries fail) error record hota
+   hai (no_draft / fail diagnosis) - agli cycle auto-retry.
+4. Tests: /tmp/test_retrytillpass.py + /tmp/test_postretry.py + sab purane
+   suites pass. Compile OK.

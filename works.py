@@ -92,6 +92,21 @@ def _content_fp(text: str) -> str:
     return hashlib.sha1(norm.encode("utf-8")).hexdigest()[:16]
 
 
+MAX_DRAFT_TRIES = 3
+
+
+async def _draft_till_pass(work: Work, topic: str, tries: int = MAX_DRAFT_TRIES) -> str:
+    import errorbox
+
+    content = await make_ai_draft(work, topic)
+    for attempt in range(2, tries + 1):
+        if content:
+            break
+        errorbox.record_event("draft_retry", work.name, f"attempt {attempt}/{tries}: {topic[:50]}")
+        content = await make_ai_draft(work, topic)
+    return content
+
+
 async def make_ai_draft(work: Work, topic: str) -> str:
     from llm import brain
     from radar import research_brief
@@ -160,7 +175,7 @@ class GenericWorkAgent(BaseAgent):
 
             errorbox.record_event("dupe_skip", self.work.name, f"repeat topic skip: {candidate[:50]}")
         self._index += 1
-        content = await make_ai_draft(self.work, topic)
+        content = await _draft_till_pass(self.work, topic)
         if not content:
             import errorbox
 
@@ -200,7 +215,7 @@ class GenericWorkAgent(BaseAgent):
 
                 errorbox.record_event("dupe_regen", self.work.name, f"attempt {attempt}: {alt[:50]}")
                 topic = alt
-                content = await make_ai_draft(self.work, topic)
+                content = await _draft_till_pass(self.work, topic)
                 if not content:
                     errorbox.record_error(
                         "no_draft",

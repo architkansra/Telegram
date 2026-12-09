@@ -62,6 +62,17 @@ class BaseAgent:
                 continue
             result = await self.queue.auto_execute(proposal)
             status = result_status(result)
+            attempts = 1
+            while status == "failed" and attempts < 3:
+                import errorbox
+
+                errorbox.record_event(
+                    "post_retry", proposal.job, f"attempt {attempts}/3: {(result or '')[:100]}"
+                )
+                await asyncio.sleep(5 * attempts)
+                result = await self.queue.auto_execute(proposal)
+                status = result_status(result)
+                attempts += 1
             logging.info("work %s result=%s: %s", proposal.job, status, (result or "")[:300])
             body = f"{proposal.summary()}\n\nResult: {result}"
             links = re.findall(r"https?://\S+", result or "")
