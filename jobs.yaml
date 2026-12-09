@@ -1,15 +1,13 @@
 article:
   enabled: true
-  interval_seconds: 21600
-  topics:
-    - "AI tools for passive income"
-    - "Freelancing tips for beginners"
-    - "How to make money with a newsletter"
-
-social:
-  enabled: true
   interval_seconds: 14400
-
+  topics:
+  - AI tools for passive income
+  - Freelancing tips for beginners
+  - How to make money with a newsletter
 report:
   enabled: true
   interval_seconds: 86400
+social:
+  enabled: true
+  interval_seconds: 10800

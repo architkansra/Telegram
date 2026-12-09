@@ -486,3 +486,14 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 2. 28800 (din me 3): hashnode, pinterest, telegraph, wordpress, tumblr,
    telegram_channel, stars_paid_media, affiliate_deals, printify.
 3. Smoke7 9/9 pass.
+
+## Round: Interval boost 3 (user request — original groups remapped)
+1. Original 2/day works => 5/day (17280): hashnode, pinterest, wordpress,
+   tumblr, telegram_channel, affiliate_deals.
+2. Original 4/day => 6/day (14400): devto, bluesky, article (jobs.yaml).
+3. Original 6/day social => 8/day (10800).
+4. Weekly works => every 3 days (259200): buttondown, star_subscriptions,
+   suggested_posts, itchio, gumroad.
+5. 1/day works already at 3/day (28800): telegraph, printify,
+   stars_paid_media. 30d trackers unchanged.
+6. Smoke7 9/9 + interval assert ok.
