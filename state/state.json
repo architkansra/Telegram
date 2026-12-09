@@ -22,7 +22,7 @@
     "itchio": 1796856703.6047745,
     "gumroad": 0,
     "apify": 1796856703.6047745,
-    "rapidapi": 0,
+    "rapidapi": 1796856703.6047745,
     "github_sponsors": 0,
     "mini_app": 0,
     "hashnode": 1796853688.3354065,
@@ -39,7 +39,8 @@
       "affiliate_deals": 1,
       "printify": 1,
       "itchio": 1,
-      "apify": 1
+      "apify": 1,
+      "rapidapi": 1
     }
   }
 }
