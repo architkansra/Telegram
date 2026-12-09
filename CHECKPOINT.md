@@ -454,3 +454,21 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 4. Ab card sirf ek case me aata hai: real content par Manager + Post
    Manager + CEO + Council charo layers genuinely reject karein.
 5. Smoke: smoke7 8/8 + smoke12 5/5 + BRAIN_DOWN_NO_CARD_OK (naya test).
+
+## Round: Clean cards + No-regenerate (user feedback)
+1. User: messages chipke hue the — har task pe bold name + numbering chahiye,
+   spacing chahiye; daily report bhi clean; No dabane pe reject nahi, naya
+   draft regenerate ho; card SIRF tab aaye jab council bhi fail ho aur likha
+   ho "only you can approve now".
+2. main.py notify(): HTML parse mode — har card ab "Task #N · JOB" bold
+   header ke sath, blank-line spacing, status line (AUTO-POSTED / APPROVAL
+   CHAHIYE / ONLY YOU CAN APPROVE NOW last-resort pe). Counter har run reset.
+3. main.py resolve_and_reply(): No => "naya draft bana raha hoon" reply +
+   regenerate_after_reject() — agent.propose() fresh draft banata hai, naya
+   card Yes/No ke sath aata hai.
+4. works.py + agents/article.py: payload["last_resort"]=True jab poora chain
+   (Manager->PostManager->CEO->Council) fail ho — card pe red "ONLY YOU CAN
+   APPROVE NOW" label.
+5. agents/report.py: Daily Report ab numbered sections + spacing. /pending
+   bhi numbered.
+6. Smoke: CARD_FORMAT_OK + NO_REGENERATES_NEW_DRAFT_OK + smoke7 8/8.

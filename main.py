@@ -1,8 +1,10 @@
 import asyncio
+import html
 import logging
 import os
 import sys
 import time
+import uuid
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import (
@@ -65,13 +67,39 @@ def save_chat_id(chat_id: int) -> None:
         handle.write(str(chat_id))
 
 
-CARD_LINE = "\u2501" * 22
+CARD_LINE = "\u2501" * 26
+task_counter = {"n": 0}
 
 
 def _card_tag(job: str) -> str:
     if job in executors.MANUAL_CLICK_JOBS:
-        return "\U0001f7e1 1-CLICK MANUAL \u2014 Yes ke baad sirf 1 final click tumhara"
-    return "\U0001f7e2 ZERO-CLICK \u2014 Yes dabao, publish automatic"
+        return "\U0001f7e1 <b>1-CLICK MANUAL</b> \u2014 Yes ke baad sirf 1 final click tumhara"
+    return "\U0001f7e2 <b>ZERO-CLICK</b> \u2014 Yes dabao, publish automatic"
+
+
+def _card_text(proposal) -> tuple[str, str]:
+    task_counter["n"] += 1
+    body = proposal.body if len(proposal.body) <= 3500 else proposal.body[:3500] + "\n\n... (truncated)"
+    if proposal.requires_approval:
+        if proposal.payload.get("last_resort"):
+            status = (
+                "\U0001f534 <b>ONLY YOU CAN APPROVE NOW</b> \u2014 Manager, Post "
+                "Manager, CEO aur Council (teeno milke) sab fail ho gaye. "
+                "Yes = publish, No = naya draft banega"
+            )
+        else:
+            status = "\U0001f7e0 <b>APPROVAL CHAHIYE</b> \u2014 Yes = publish, No = naya draft banega"
+    else:
+        status = "\u2705 <b>AUTO-POSTED</b> \u2014 manager chain ne approve kiya"
+    text = (
+        f"{CARD_LINE}\n\n"
+        f"<b>\U0001f539 Task #{task_counter['n']} \u00b7 {html.escape(proposal.job.upper())}</b>\n"
+        f"{html.escape(proposal.title)}\n\n"
+        f"{html.escape(body)}\n\n"
+        f"{status}\n\n"
+        f"{CARD_LINE}"
+    )
+    return text, status
 
 
 async def notify(proposal) -> None:
@@ -80,19 +108,19 @@ async def notify(proposal) -> None:
         logging.warning("no chat registered yet; proposal %s held in queue", proposal.id)
         return
     bot = application.bot
-    tagged = f"{CARD_LINE}\n{_card_tag(proposal.job)}\n{CARD_LINE}\n\n{proposal.summary()}\n\n{CARD_LINE}"
+    text, _ = _card_text(proposal)
     if not proposal.requires_approval:
-        await bot.send_message(chat_id=target, text=tagged)
+        await bot.send_message(chat_id=target, text=text, parse_mode="HTML")
         return
     keyboard = InlineKeyboardMarkup(
         [
             [
-                InlineKeyboardButton("Yes", callback_data=f"approve:{proposal.id}"),
-                InlineKeyboardButton("No", callback_data=f"reject:{proposal.id}"),
+                InlineKeyboardButton("\u2705 Yes", callback_data=f"approve:{proposal.id}"),
+                InlineKeyboardButton("\u274c No", callback_data=f"reject:{proposal.id}"),
             ]
         ]
     )
-    await bot.send_message(chat_id=target, text=tagged, reply_markup=keyboard)
+    await bot.send_message(chat_id=target, text=text, parse_mode="HTML", reply_markup=keyboard)
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -115,11 +143,11 @@ async def pending(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await update.message.reply_text("No pending proposals.")
         return
     lines = []
-    for proposal_id in ids:
+    for number, proposal_id in enumerate(ids, 1):
         proposal = approval_queue.get(proposal_id)
         if proposal is not None:
-            lines.append(f"[{proposal.job}] {proposal.title}")
-    await update.message.reply_text("Pending approvals:\n" + "\n".join(lines))
+            lines.append(f"{number}. [{proposal.job.upper()}] {proposal.title}")
+    await update.message.reply_text("\U0001f4dd Pending approvals:\n\n" + "\n\n".join(lines))
 
 
 async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -171,8 +199,26 @@ async def setinterval(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     await update.message.reply_text(f"{name} interval set to {seconds}s")
 
 
+async def regenerate_after_reject(old) -> None:
+    agent = agents_by_name.get(old.job)
+    if agent is None or not hasattr(agent, "propose"):
+        return
+    try:
+        proposals = await agent.propose()
+    except Exception:
+        logging.exception("regenerate failed for %s", old.job)
+        return
+    for proposal in proposals:
+        proposal.id = f"{old.job}-re-{uuid.uuid4().hex[:8]}"
+        await approval_queue.submit(proposal)
+        await notify(proposal)
+
+
 async def resolve_and_reply(query, action: str, proposal_id: str, bot) -> None:
+    old = approval_queue.get(proposal_id) if action == "reject" else None
     handled, message = await approval_queue.resolve(proposal_id, action == "approve")
+    if action == "reject" and handled and old is not None:
+        message = f"\U0001f504 No mila \u2014 naya draft bana raha hoon: {old.title}"
     await query.answer()
     if query.message is not None:
         try:
@@ -180,6 +226,8 @@ async def resolve_and_reply(query, action: str, proposal_id: str, bot) -> None:
         except Exception:
             pass
         await bot.send_message(chat_id=query.message.chat_id, text=message)
+    if action == "reject" and handled and old is not None:
+        await regenerate_after_reject(old)
 
 
 async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -245,6 +293,7 @@ async def run_once() -> None:
     application = Application.builder().token(config.TELEGRAM_BOT_TOKEN).build()
     await application.initialize()
     executors.set_bot(lambda: application.bot)
+    task_counter["n"] = 0
 
     state = state_store.load()
     agents = build_agents(load_jobs(config.JOBS_FILE)) + works.build_work_agents(

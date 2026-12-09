@@ -7,11 +7,15 @@ class DailyReportAgent(BaseAgent):
 
     async def propose(self) -> list[Proposal]:
         pending = self.queue.pending_ids()
-        lines = [f"- pending approvals: {len(pending)}"]
-        for proposal_id in pending:
-            proposal = self.queue.get(proposal_id)
-            if proposal is not None:
-                lines.append(f"  - [{proposal.job}] {proposal.title}")
+        body = "\U0001f4ca Daily Report\n\n"
+        if pending:
+            body += f"\U0001f4dd PENDING APPROVALS: {len(pending)}\n\n"
+            for number, proposal_id in enumerate(pending, 1):
+                proposal = self.queue.get(proposal_id)
+                if proposal is not None:
+                    body += f"{number}. {proposal.title}\n\n"
+        else:
+            body += "\u2705 PENDING APPROVALS: 0 \u2014 sab auto-post ho gaya\n\n"
         from llm import brain
 
         tip = await brain(
@@ -19,14 +23,13 @@ class DailyReportAgent(BaseAgent):
             "automating online earning with AI agents.",
             big=False,
         )
-        body = "Daily report\n" + "\n".join(lines)
         if tip:
-            body += f"\n\nTip of the day: {tip.strip()}"
+            body += f"\U0001f4a1 TIP OF THE DAY\n{tip.strip()}"
         return [
             Proposal(
                 id="pending",
                 job=self.name,
-                title="Daily report",
+                title="Daily Report",
                 body=body,
                 requires_approval=False,
             )
