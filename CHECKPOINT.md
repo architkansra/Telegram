@@ -67,7 +67,8 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    19 agents ke Yes/No cards user ke Telegram pe pahunche
 2. Seekha: pehli baar "Chat not found" aaya kyunki user ne bot START nahi kiya tha —
    Telegram rule: bot pehla message user ko nahi bhej sakta, user ko /start karna padta hai
-3. Ab: user pehle approvals kare, B2 channel-admin confirm, fir PR #1 merge
+3. B2 DONE: bot channel admin ban gaya (Post Messages on) — channel posting live-capable
+4. Ab: B7 GitHub Sponsors (Stripe bank link), B4/B5/B6 toggles, fir PR #1 merge
 4. B7 parallel: GitHub Sponsors (Stripe bank link)
 5. Category C automation: RapidAPI listing, Mini App attach (abhi checklist mode)
 
