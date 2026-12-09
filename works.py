@@ -41,7 +41,7 @@ CATALOG = [
     Work("telegraph", "Telegraph article", 86400, "article", [],
          ["Passive income systems", "AI workflows", "Online earning basics"]),
     Work("wordpress", "WordPress post", 43200, "article",
-         ["WORDPRESS_SITE_URL", "WORDPRESS_USER", "WORDPRESS_APP_PASSWORD"],
+         ["WORDPRESS_SITE_URL", "WORDPRESS_ACCESS_TOKEN"],
          ["Content automation", "Agent pipelines", "Creator economy"]),
     Work("bluesky", "Bluesky post", 21600, "post", ["BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD"],
          ["AI agents", "Automation tips", "Earning online"]),

@@ -359,3 +359,10 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 2. Timeout 30->120s (aakhri probe): agar ab bhi ReadTimeout aaye to model
    Actions runners se unusable — user se key regenerate ya model change.
    Groq fallback pe system 100% healthy chal raha hai (har call 200 OK).
+
+## Round: Keys audit + wordpress catalog metadata fix
+1. Full keys audit code ke against: sab works ki requirements satisfy hain
+   except AMAZON_PARTNER_TAG (user ke paas affiliate ID hai, secret add karna
+   hai) + naye marketing works (Medium, Pinterest) ke keys+code pending.
+2. works.py CATALOG me wordpress requires outdated tha (USER/APP_PASSWORD vs
+   actual ACCESS_TOKEN flow) — metadata fix, gating pe asar nahi.
