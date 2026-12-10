@@ -1,35 +1,18 @@
 {
-  "update_offset": null,
-  "chat_id": null,
-  "pending": [],
-  "last_run": {},
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "firedrill_done": [
-    "ads_revenue",
-    "affiliate_deals",
-    "apify",
-    "article",
-    "bluesky",
-    "buttondown",
-    "devto",
-    "github_sponsors",
-    "gumroad",
-    "hashnode",
-    "itchio",
-    "mini_app",
-    "pinterest",
-    "printify",
-    "rapidapi",
-    "report",
-    "social",
-    "star_subscriptions",
-    "stars_paid_media",
-    "suggested_posts",
-    "telegram_channel",
-    "telegraph",
-    "tumblr",
-    "wordpress",
-    "x"
-  ]
+  "posted_slugs": {
+    "x": [
+      "topic-a",
+      "topic-b",
+      "topic-c",
+      "topic-d",
+      "topic-a-dec-10-update"
+    ]
+  },
+  "content_hashes": {
+    "x": [
+      "d9970060b9817aca",
+      "433dc4162d52b3b8"
+    ]
+  },
+  "last_run": {}
 }

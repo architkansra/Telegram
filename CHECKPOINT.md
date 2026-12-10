@@ -925,3 +925,24 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    verify_platform_links.
 5. Tests: /tmp/test_platform.py (4 ok + 2 temp pakde + no false alarm) + sab
    purane suites pass. Compile OK.
+
+## Round: Bomb-found faults fix (user: "jo pending find kiye karte do")
+1. RapidAPI 404 root cause: `x-rapidapi-host` header missing tha (docs: zaroori).
+   Ab host header auto URL se derive hota, RAPIDAPI_HOST env se override bhi.
+   404 pe clear hint: Platform API key chahiye (Provider Dashboard se).
+2. Telegram "Chat not found" fix: _send_channel ab variants try karta hai
+   (@name, name, -100 numeric), har fail ka diagnostic event record,
+   get_chat cross-check, aur final error me exact ADMIN steps likhe hain
+   (sirf member kaafi nahi - Add Admin > Post Messages ON).
+3. Gumroad warning truncation 200->350 chars - asli filter reason padh jayenge.
+4. Retest re-arm: state.json se x, telegram_channel, stars_paid_media,
+   affiliate_deals, rapidapi hata diye firedrill_done se + flag lagaya -
+   agli run sirf ye 5 re-fire honge (X ke naye secrets + channel admin +
+   RapidAPI header fix verify honge). Gumroad re-fire NAHI kiya (duplicate
+   product ban jata - user ka no-dupe rule).
+5. Pages: live hai (vibe branch se serve). api/*.json 404 purane build ka
+   tha; agla rapidapi run fresh commit karega.
+6. User-pending ab bhi: TUMBLR_OAUTH_TOKEN + TUMBLR_OAUTH_SECRET (values
+   /tmp/tumblr_access.json me the, user ko dena hai), Pinterest token 24h
+   expire (naya chahiye ya production access), Gumroad payout+publish,
+   PayPal.

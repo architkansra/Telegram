@@ -333,14 +333,42 @@ async def _send_channel(text: str) -> str:
     channel = config.TELEGRAM_CHANNEL_ID
     if not channel.startswith("-"):
         channel = f"@{channel}" if not channel.isdigit() else channel
-    try:
-        sent = await bot.send_message(chat_id=channel, text=text[:4000])
-    except Exception as exc:
-        return f"channel send fail: {type(exc).__name__}: {exc} - channel admin permission aur @username check karo"
-    if not channel.startswith("-"):
-        link = f"https://t.me/{channel.lstrip('@')}/{sent.message_id}"
-        return f"Channel pe post LIVE: {link}"
-    return f"Channel pe post ho gaya: {channel}"
+    variants = [channel]
+    if channel.startswith("@"):
+        alt = channel[1:]
+        if alt not in variants:
+            variants.append(alt)
+    elif channel.lstrip("-").isdigit() and not channel.startswith("-100"):
+        variants.append(f"-100{channel.lstrip('-')}")
+    diag = ""
+    for attempt, chat in enumerate(variants):
+        try:
+            sent = await bot.send_message(chat_id=chat, text=text[:4000])
+        except Exception as exc:
+            diag = f"{type(exc).__name__}: {exc}"
+            import errorbox
+
+            errorbox.record_event(
+                "channel_send",
+                f"attempt {attempt + 1}/{len(variants)} chat={chat}",
+                diag[:180],
+            )
+            if "chat not found" in str(exc).lower() and attempt == 0:
+                try:
+                    info = await bot.get_chat(chat)
+                    diag += f" | get_chat OK ({info.id}) par send fail"
+                except Exception as gexc:
+                    diag += f" | get_chat bhi fail: {type(gexc).__name__}"
+            continue
+        if not chat.startswith("-"):
+            link = f"https://t.me/{chat.lstrip('@')}/{sent.message_id}"
+            return f"Channel pe post LIVE: {link}"
+        return f"Channel pe post ho gaya: {chat}"
+    return (
+        f"channel send fail ({diag[:200]}) - FIX: Telegram me channel kholo > "
+        "channel name tap karo > Administrators > Add Admin > apna earning bot select karo > "
+        "Post Messages ON karo. Sirf member banana kaafi nahi, ADMIN hona chahiye."
+    )
 
 
 async def exec_telegram_channel(proposal: Proposal) -> str:
@@ -601,12 +629,21 @@ async def exec_rapidapi(proposal: Proposal) -> str:
         "ownerId": (None, config.RAPIDAPI_OWNER_ID),
         "file": ("openapi.json", json.dumps(spec), "application/json"),
     }
-    headers = {"x-rapidapi-key": config.RAPIDAPI_KEY}
+    from urllib.parse import urlparse
+
+    host = os.getenv("RAPIDAPI_HOST") or urlparse(config.RAPIDAPI_PLATFORM_URL).netloc
+    headers = {"x-rapidapi-key": config.RAPIDAPI_KEY, "x-rapidapi-host": host}
     async with httpx.AsyncClient(timeout=60) as client:
         response = await client.post(config.RAPIDAPI_PLATFORM_URL, headers=headers, files=files)
     if response.status_code not in (200, 201):
+        hint = (
+            " Ye Platform API key nahi hai - Provider Dashboard > Platform API se "
+            "nayi key lo aur RAPIDAPI_KEY update karo."
+            if response.status_code == 404
+            else ""
+        )
         return _archived(
-            f"RapidAPI listing upload fail ({response.status_code}): {response.text[:200]} "
+            f"RapidAPI listing upload fail ({response.status_code}): {response.text[:300]}{hint} "
             f"Data live hai: {_pages_url()}api/{slug}.json Draft safe: {path}",
             path,
         )
@@ -998,7 +1035,7 @@ async def exec_gumroad(proposal: Proposal) -> str:
             f"Gumroad product ZERO-CLICK LIVE ho gaya! \U0001f389 {url} {sales_note}Draft backup: {path}",
             path,
         )
-    note = f" Warning: {warning}" if warning else ""
+    note = f" Warning: {str(warning)[:350]}" if warning else ""
     return _archived(
         f"Gumroad product ban gaya (draft me hai){note}. "
         f"Payout method connect karke PUT /products/:id/enable ya dashboard se publish karo. "

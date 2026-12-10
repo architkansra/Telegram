@@ -1,23 +1,3 @@
-{"type": "error", "work": "article", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T00:37:13Z"}
-{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-10T00:37:21Z"}
-{"type": "error", "work": "dead_link", "detail": "https://gql.hashnode.com': ConnectError", "heal": "", "ts": "2026-12-10T00:41:02Z"}
-{"type": "error", "work": "dead_link", "detail": "https://hashnode.com/announcements/graphql-api': HTTP 404", "heal": "", "ts": "2026-12-10T00:41:03Z"}
-{"type": "error", "work": "link_no_content", "detail": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301: page live hai par hamara content nahi mila (11795 chars)", "heal": "", "ts": "2026-12-10T00:41:03Z"}
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-10T00:43:16Z"}
-{"type": "error", "work": "pinterest", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T00:46:06Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-10T00:48:48Z"}
-{"type": "error", "work": "telegraph", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T00:51:09Z"}
-{"type": "error", "work": "x", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T01:04:33Z"}
-{"type": "error", "work": "telegram_channel", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T01:16:43Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T01:21:47Z"}
-{"type": "error", "work": "hashnode", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T01:34:40Z"}
-{"type": "error", "work": "dead_link", "detail": "https://api.pinterest.com/v5/boards': HTTP 401", "heal": "", "ts": "2026-12-10T01:39:08Z"}
-{"type": "error", "work": "link_no_content", "detail": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401: page live hai par hamara content nahi mila (11391 chars)", "heal": "", "ts": "2026-12-10T01:39:08Z"}
-{"type": "error", "work": "buttondown", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T02:00:17Z"}
-{"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-10T02:09:13Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-10T03:08:17Z"}
-{"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-10T03:11:15Z"}
-{"type": "error", "work": "printify", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T03:11:49Z"}
-{"type": "error", "work": "apify", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T03:24:03Z"}
-{"type": "error", "work": "dead_link", "detail": "https://architkansra.github.io/Telegram/api/how-much-water-and-electricity-does-ai-use-openai.json: HTTP 404", "heal": "", "ts": "2026-12-10T03:29:00Z"}
-{"type": "error", "work": "dead_link", "detail": "https://architkansra.github.io/Telegram/): HTTP 404", "heal": "", "ts": "2026-12-10T03:33:36Z"}
+{"type": "error", "work": "dupe_content", "detail": "x: same content dobara bana (topic: Topic B) - jab tak naya na aaye regen", "heal": "topics rotate + regen till fresh, round skip nahi", "ts": "2026-12-10T08:03:03Z"}
+{"type": "error", "work": "dupe_content", "detail": "x: same content dobara bana (topic: Topic A) - jab tak naya na aaye regen", "heal": "topics rotate + regen till fresh, round skip nahi", "ts": "2026-12-10T08:03:03Z"}
+{"type": "error", "work": "dupe_content", "detail": "x: 5 regen ke baad bhi similar - forced fresh post (round skip nahi hoga)", "heal": "", "ts": "2026-12-10T08:03:03Z"}
