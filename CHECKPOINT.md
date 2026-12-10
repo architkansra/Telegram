@@ -877,3 +877,13 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    sirf end me commit the). Fix: har work ke baad ledgers commit (ab results
    timeout me bhi survive), propose 300s + execute 240s wait_for guards.
 2. Flag re-arm kiya - agla run phir drill karega.
+
+## Round: Drill resumable (2nd run bhi timeout-cancel hua, par data safe)
+1. 2nd drill ne 8 works cover kiye (social/report/devto/wordpress/bluesky/
+   buttondown posted ya draft; hashnode 301 fail; tumblr 401 fail) - phir
+   50-min timeout. Incremental ledger commits ne data bacha liya.
+2. Ab resumable: state "firedrill_done" list - jo work drill me process ho
+   chuka wo agli drill me skip. Drill end ya beech me state.json bhi commit
+   hota hai. Flag abhi bhi armed - agli cycle baaki works (x, telegram_channel,
+   pinterest, printify, itchio, gumroad, apify, rapidapi, article, stars...)
+   fire karegi.

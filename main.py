@@ -506,10 +506,15 @@ async def _fire_drill_loop(agents: list, execute, summarize) -> list:
     from agents.base import result_status
 
     import errorbox
+    import state_store
 
     results = []
+    state = state_store.load()
+    done = set(state.get("firedrill_done", []))
 
     async def _commit_ledgers() -> None:
+        import json as json_mod
+
         for ledger_path in (errorbox.ERRORS_PATH, errorbox.MESSAGES_PATH):
             if os.path.exists(ledger_path):
                 try:
@@ -518,9 +523,22 @@ async def _fire_drill_loop(agents: list, execute, summarize) -> list:
                     await executors.commit_site_file(ledger_path, content)
                 except Exception:
                     pass
+        try:
+            await executors.commit_site_file(
+                "state/state.json", json_mod.dumps(state, indent=2)
+            )
+        except Exception:
+            pass
+
+    def _mark_done(work: str) -> None:
+        done.add(work)
+        state["firedrill_done"] = sorted(done)
+        state_store.save(state)
 
     for agent in agents:
         name = agent.name
+        if name in done:
+            continue
         try:
             proposals = await asyncio.wait_for(agent.propose(), timeout=300)
         except asyncio.TimeoutError:
@@ -530,11 +548,13 @@ async def _fire_drill_loop(agents: list, execute, summarize) -> list:
                 heal="brain slow/down - agli cycle auto-retry",
             )
             results.append((name, "no_draft", "propose timeout (300s)"))
+            _mark_done(name)
             await _commit_ledgers()
             continue
         except Exception as exc:
             errorbox.record_error(name, f"firedrill propose crash: {type(exc).__name__}: {exc}")
             results.append((name, "crash", f"{type(exc).__name__}: {str(exc)[:120]}"))
+            _mark_done(name)
             await _commit_ledgers()
             continue
         if not proposals:
@@ -542,6 +562,8 @@ async def _fire_drill_loop(agents: list, execute, summarize) -> list:
                 name, "firedrill: draft nahi bana (propose khali)", heal="brain quota / keys check karo"
             )
             results.append((name, "no_draft", "propose khali - draft hi nahi bana"))
+            _mark_done(name)
+            await _commit_ledgers()
             continue
         for proposal in proposals:
             proposal.id = f"{name}-fd-{uuid.uuid4().hex[:6]}"
@@ -562,6 +584,7 @@ async def _fire_drill_loop(agents: list, execute, summarize) -> list:
                     await errorbox.verify_link_content(links, proposal.body)
                 except Exception:
                     logging.exception("firedrill link check fail for %s", name)
+        _mark_done(name)
         await _commit_ledgers()
     try:
         await summarize(results)
