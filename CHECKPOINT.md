@@ -1552,3 +1552,12 @@ Round 23 (llm.py internals + circuit breaker):
    (4 brains x 90s) burn karti thi => Actions 50-min budget risk.
    Fix: TimeoutException/ConnectError pe bhi _mark_brain_fail
    (sab 4 providers). test_braincool 6/6.
+Round 24 (executors _archive/commit_draft/commit_site_file):
+   commit_site_file: CLEAN (HTTP fail record_error hai, callers
+   try/except + bomb wrap karte hain). REAL GAP commit_draft me:
+   (1) HTTP>=300 pe sirf logging, koi bomb nahi => archive loss
+   silent; (2) network exception raise => archive hiccup se POORA
+   post fail mark hota tha (posting rukti). Fix: dono paths
+   errorbox.record_error("archive", ...) + exception catch =>
+   return "" (post aage badhta hai, loss bomb ledger me).
+   test_commitdraft 5/5.

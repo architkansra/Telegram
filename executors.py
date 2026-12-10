@@ -75,17 +75,34 @@ async def commit_draft(job: str, slug: str, content: str) -> str:
         "content": encoded,
         "branch": config.GITHUB_BRANCH,
     }
-    async with httpx.AsyncClient(timeout=60) as client:
-        response = await client.put(url, headers=headers, json=body)
-        if response.status_code == 422:
-            sha_response = await client.get(f"{url}?ref={config.GITHUB_BRANCH}", headers=headers)
-            if sha_response.status_code == 200:
-                body["sha"] = sha_response.json()["sha"]
-                response = await client.put(url, headers=headers, json=body)
-        if response.status_code >= 300:
-            logging.warning("draft commit failed for %s: %s", job, response.text[:200])
-            return ""
-    return path
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            response = await client.put(url, headers=headers, json=body)
+            if response.status_code == 422:
+                sha_response = await client.get(f"{url}?ref={config.GITHUB_BRANCH}", headers=headers)
+                if sha_response.status_code == 200:
+                    body["sha"] = sha_response.json()["sha"]
+                    response = await client.put(url, headers=headers, json=body)
+            if response.status_code >= 300:
+                import errorbox
+
+                errorbox.record_error(
+                    "archive",
+                    f"draft commit fail {job}: HTTP {response.status_code}: {response.text[:120]}",
+                    heal="draft card me safe hai - agli approval pe dobara archive hoga",
+                )
+                logging.warning("draft commit failed for %s: %s", job, response.text[:200])
+                return ""
+        return path
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "archive",
+            f"draft commit fail {job}: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="draft card me safe hai - agli approval pe dobara archive hoga",
+        )
+        return ""
 
 
 def _archived(message: str, path: str) -> str:
