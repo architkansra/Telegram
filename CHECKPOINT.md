@@ -1568,3 +1568,11 @@ Round 25 (master.py _channel_line/_newsletter_line + repo-wide
    Repo-wide scan: koi aur missing-f-prefix nahi. Inline test
    PASS (42 members / 7 subscribers render). master3 N4/N5 known
    no-key pollution.
+Round 26 (watchdog 93-237 + auditor helpers):
+   Watchdog: send-fail bomb, probe fail records, 4000-char send
+   cap sab theek. NOISE FIX: pending_line FileNotFoundError =>
+   "kuch pending nahi" (Round 12 policy match; pehle har 15-min
+   "check fail (FileNotFoundError)" dikhta tha jab file abhi bani
+   nahi). Corrupt abhi bhi check-fail. Auditor helpers: CLEAN -
+   parse/lazy/escalation/reminder/master/bomb sab bomb-wrapped.
+   Test 4/4 (tmp CWD).

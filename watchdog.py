@@ -204,6 +204,8 @@ def pending_line() -> str:
         if not items:
             return "kuch pending nahi ✅"
         return f"{len(items)} pending (/reminders se list)"
+    except FileNotFoundError:
+        return "kuch pending nahi ✅"
     except Exception as exc:
         return f"check fail ({type(exc).__name__})"
 
