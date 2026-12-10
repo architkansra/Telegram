@@ -94,7 +94,7 @@ def _channel_line() -> str:
         members = response.json().get("result")
         if not isinstance(members, int):
             raise ValueError(str(response.json().get("description", "bad response"))[:80])
-        return "📣 Channel: {members} members"
+        return f"📣 Channel: {members} members"
     except Exception as exc:
         errorbox.record_error(
             "master",
@@ -119,7 +119,7 @@ def _newsletter_line() -> str:
         count = response.json().get("count")
         if count is None:
             raise ValueError(str(response.json())[:80])
-        return "📧 Newsletter: {count} subscribers"
+        return f"📧 Newsletter: {count} subscribers"
     except Exception as exc:
         errorbox.record_error(
             "master",

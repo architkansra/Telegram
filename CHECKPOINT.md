@@ -1561,3 +1561,10 @@ Round 24 (executors _archive/commit_draft/commit_site_file):
    errorbox.record_error("archive", ...) + exception catch =>
    return "" (post aage badhta hai, loss bomb ledger me).
    test_commitdraft 5/5.
+Round 25 (master.py _channel_line/_newsletter_line + repo-wide
+   f-string scan): BUG - dono lines me f-prefix missing tha =>
+   master report har 2h literal "{members}"/"{count}" dikhati thi,
+   asli channel/newsletter count kabhi nahi. Fix: f-prefix.
+   Repo-wide scan: koi aur missing-f-prefix nahi. Inline test
+   PASS (42 members / 7 subscribers render). master3 N4/N5 known
+   no-key pollution.
