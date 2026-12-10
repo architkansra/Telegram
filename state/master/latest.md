@@ -1,33 +1,31 @@
-📊 MASTER REPORT — 11 Dec 2026, 00:59 IST (har 30 min) | build be81dde
+📊 MASTER REPORT — 11 Dec 2026, 01:32 IST (har 30 min) | build 19de054
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (4 min pehle run)
+🤖 Bot: ALIVE (5 min pehle run)
 ⚙️ Last Actions: in_progress, 5 min pehle
-🔁 Runs 24h: 10 ok / 0 fail / 19 cancel (24h) - 🔴 cancels zyada (concurrency/skip issue)
+🔁 Runs 24h: 16 ok / 0 fail / 13 cancel (24h) - 🔴 cancels zyada (concurrency/skip issue)
 ⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 13 / failed 4 / draft 1 (planned ~62.5)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 21 fail - 🔴 content ruk sakta hai
+🧠 Brain 24h: 🔴 27 fail - 🔴 content ruk sakta hai
 🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | GitHub ✅ (🧊 cooldown: Gemini, GitHub)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
+🧯 Error budget (24h): 378 errors (audit_process x176, brain x27, no_draft x19) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🕵️ AUDITOR: 17🟢 5⚠️ 0🔴 managers
-   ⚠️ manager devto: report me 5 errors, ledger me 6 - sab note nahi kiye
-   ⚠️ manager pinterest: report me 3 errors, ledger me 4 - sab note nahi kiye
-   ⚠️ manager bluesky: report me 6 errors, ledger me 7 - sab note nahi kiye
-   ⚠️ manager stars_paid_media: report me 7 errors, ledger me 8 - sab note nahi kiye
-   ⚠️ manager star_subscriptions: report me 6 errors, ledger me 7 - sab note nahi kiye
-   +3 more (/auditor)
+🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
+   ⚠️ pending manual kaam: 55 (/reminders se list)
+   ⚠️ escalations pending (manual/Mistral): ? x199
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -43,7 +41,7 @@
 ━━━━━━━━━━━━━━━━━━━━
 
 💣 BOMBS 24h: 60 total - audit_process x29, brain x5, bluesky x3
-   events: manager_escalate x197, manual_reminder x3
+   events: manager_escalate x199, manual_reminder x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -64,11 +62,11 @@ Works: 9 total (round-robin, har work ~2 ghante me peek hota hai)
 Orders: 5 fix/delete (bombs + reminders me bhi gaye)
 
 🔴 Theek-karo/hatao orders:
-- [bluesky]: FIX (other): Bluesky post content not provided in the input for evaluation
-- [devto]: FIX (broken): Post cuts off mid-sentence at 'Agentic models evolve after deploymen' — incomplete content.
-- [social]: FIX (other): No social post content provided for evaluation — the 'LIVE published post' section is empty
-- [star_subscriptions]: FIX (broken): Post displays raw Telegram embed JavaScript code instead of human-readable content
-- [stars_paid_media]: FIX (broken): Raw Telegram embed script tag displayed as plain text instead of rendered widget — viewer sees code, not
+- [bluesky]: FIX (broken): Bluesky post content is missing/empty — nothing to judge.
+- [devto]: FIX (broken): Post ends abruptly mid-sentence at 'Agentic models evolve after deploymen' — missing the rest of section 2.2 and an
+- [social]: FIX (broken): No social post content provided for review — the live post appears empty or missing.
+- [star_subscriptions]: FIX (broken): Post contains only raw Telegram embed script tag with no rendered content or human-readable text.
+- [stars_paid_media]: FIX (broken): Raw Telegram widget embed code (script tag) displayed as post content instead of rendered preview or nat
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -79,37 +77,37 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (4-brain council, har 30 min naya focus):
-Updated: 00:59 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Brains bole: 2/4 | Round: 7
+Updated: 01:32 IST | Focus: BUG HUNT | Brains bole: 2/4 | Round: 13
 
-**AGREEMENTS:**  
-1. `audit_process` collapse (118 bombs, 44%) is the #1 systemic blocker.  
-2. Content pipeline starvation (`brain` 19 + `no_draft` 19) is #2 — ideas never reach audit.  
-3. Stale `BANI` manager reports are #3 — heartbeat ticker blocked by audit flood.  
-4. All fixes must be zero-approval, hands-free, LLM-driven.  
-**DISAGREEMENTS/NUANCES:**  
-- nim: new `audit_triage` work with LLM classification + sharding + quarantine.  
-- groq: modify `audit_manager` to batch-audit (20 drafts/job) + pre-audit filter + self-tuning rules.  
+**AGREEMENT:** `audit_process` (176) is the root cascade blocker — fixing it unblocks `brain` (25), `auditor` (18), `no_draft` (19), and manager "BANI" reports. Both brains concur: idempotent audit with lock/heartbeat, graceful fallback on missing data, explicit completion marking, and downstream guards are the lever.
+**DISAGREEMENT:** Nim favors architectural replacement (single `audit_gate` work, rule-based + async LLM, dead-letter). Groq favors incremental hardening (lock timeout, placeholder audit, retry/circuit-breaker on existing auditor). Nim adds draft-guarantee + brain caching; Groq adds pre-check decorators with fallback suggestions. Nim includes social circuit-breaker; Groq omits.
+**ACTION LIST (priority order):**
+1. Make `audit_process` idempotent: lock with 5-min heartbeat, placeholder audit on missing data, explicit `completed_at` marker — stops 176-bomb loop.
+2. Wrap `auditor` external calls in retry-with-backoff (max 3) + circuit-breaker (10-min) — kills 18 bombs, prevents rate-limit bans.
+3. Deploy `audit_gate` replacement: fast rule-check (<50ms) → async LLM quality (30s timeout, default pass) → no internal retries, dead-letter topic `audit_failed` — eliminates dual audit/auditor flakiness.
+4. Implement draft guarantee + brain idempotency via Redis cache (TTL 4h, content-hash key) — zeros `no_draft` (19) and `brain` (25) bombs.
+5. Add pre-check guards on all downstream workers: skip/fallback on `audit_status != success`, auto-create minimal draft from placeholder — keeps pipeline hands-free during audit hiccups.
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 50 items (0 remind hone wale)
+🔔 PENDING MANUAL: 55 items (7 remind hone wale)
    • [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo
-   • [other] [wordpress] last post ka link dead/mismatch (HTTP 429) - post delete ya fix + repost karo
-   • [fix_order] [live:telegram_channel] Replace with rendered content from t.me/saanchitagents/8 (text, me
-   • [fix_order] [live:telegraph] Republish the full completed article; ensure EY Trend Radar table and all
-   • [fix_order] [live:wordpress] Delete this placeholder page entirely; publish a real post with original,
-   • [fix_order] [live:bluesky] Provide the actual Bluesky post text/URL so I can peek and judge against si
-   +44 more (/reminders)
+   • [fix_order] [live:telegram_channel] Replace with the actual text/media from t.me/saanchitagents/8 (the
+   • [fix_order] [live:telegraph] Complete the truncated table row ('Why it matters'), finish section 3.1 a
+   • [fix_order] [live:wordpress] Replace with an actual written post — specific topic, human voice, comple
+   • [fix_order] [live:bluesky] Provide the actual published Bluesky post content (text, link, media) so it
+   • [fix_order] [live:devto] Complete the post content (finish the cut-off section and any remaining secti
+   +49 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👉 TERA KAAM (ye bot fix nahi kar sakta — tumhe karna hai):
    ☝️ [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo
-   ☝️ [wordpress] last post ka link dead/mismatch (HTTP 429) - post delete ya fix + repost karo
    ☝️ x: setup/secret fail - X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se
    ☝️ PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo
    ☝️ Printify payout connect karo (PayPal/Payoneer)
    ☝️ itch.io payout connect karo (PayPal/Payoneer)
    ☝️ Apify payout connect karo (PayPal)
    ☝️ Telegram channel ki DP banao/set karo
-   +7 more (/reminders)
+   ☝️ Channel subscriber-unlock monetization setup
+   +15 more (/reminders)
