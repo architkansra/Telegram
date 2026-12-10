@@ -44,3 +44,5 @@
 {"type": "draft_retry", "id": "apify", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:04Z"}
 {"type": "draft_retry", "id": "rapidapi", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:09Z"}
 {"type": "draft_retry", "id": "rapidapi", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:09Z"}
+{"type": "draft_retry", "id": "github_sponsors", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:14Z"}
+{"type": "draft_retry", "id": "github_sponsors", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:14Z"}
