@@ -352,7 +352,55 @@
       "since": "2026-12-10T19:23:09Z",
       "last_reminded": 1796930599.616035,
       "status": "open"
+    },
+    {
+      "id": "user:1796930763",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T19:26:03Z",
+      "last_reminded": 1796930964.4520633,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930780",
+      "title": "[live:bluesky] Provide the actual Bluesky post text/URL to evaluate against sibling posts",
+      "category": "fix_order",
+      "since": "2026-12-10T19:26:20Z",
+      "last_reminded": 1796930964.4520633,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930796",
+      "title": "[live:devto] Complete the truncated section 2.2 and any following sections; ensure full article renders on dev.to before republishing.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:26:36Z",
+      "last_reminded": 1796930964.4520633,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930808",
+      "title": "[live:social] Provide the actual social media post content (text, link, or screenshot) so I can judge it against the other works",
+      "category": "fix_order",
+      "since": "2026-12-10T19:26:48Z",
+      "last_reminded": 1796930964.4520633,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930828",
+      "title": "[live:star_subscriptions] Replace embed code with a proper article summary of Telegram post saanchitagents/10, or delete the widget and publish origin",
+      "category": "fix_order",
+      "since": "2026-12-10T19:27:08Z",
+      "last_reminded": 1796930964.4520633,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930872",
+      "title": "[live:stars_paid_media] Fix embed implementation so the Telegram widget renders properly; ensure the actual post content from saanchitagents/9 display",
+      "category": "fix_order",
+      "since": "2026-12-10T19:27:52Z",
+      "last_reminded": 1796930964.4520633,
+      "status": "open"
     }
   ],
-  "updated": "2026-12-10T19:23:19Z"
+  "updated": "2026-12-10T19:29:24Z"
 }
