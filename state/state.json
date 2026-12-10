@@ -18,7 +18,7 @@
     "article": 1796942475.2316291,
     "social": 1796938874.1205473,
     "report": 1796941887.9221041,
-    "devto": 1796927996.5045595,
+    "devto": 1796942475.2316291,
     "hashnode": 1796927996.5045595,
     "pinterest": 1796927996.5045595,
     "telegraph": 1796927996.5045595,
@@ -74,7 +74,7 @@
       "article": 3,
       "social": 3,
       "report": 5,
-      "devto": 2,
+      "devto": 3,
       "hashnode": 2,
       "pinterest": 2,
       "telegraph": 2,
@@ -100,7 +100,7 @@
     "posted": {
       "article": 3,
       "social": 2,
-      "devto": 2,
+      "devto": 3,
       "telegraph": 1,
       "wordpress": 1,
       "bluesky": 1,
@@ -120,7 +120,7 @@
     },
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4djskfbkp2j",
-      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator-ey-200f",
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator-ey-4khc",
       "pinterest": "https://api.pinterest.com/v5/boards'",
       "telegraph": "https://telegra.ph/The-agentic-AI-paradox-Control-isnt-a-brake-its-an-accelerator---EY-12-10",
       "wordpress": "https://saanchitagents.wordpress.com/2026/12/10/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator-ey/",
@@ -132,7 +132,8 @@
     },
     "last_result_ts": {
       "x": "2026-12-10T22:33:35Z",
-      "article": "2026-12-10T22:46:20Z"
+      "article": "2026-12-10T22:46:20Z",
+      "devto": "2026-12-10T22:46:33Z"
     }
   },
   "pace_mark": "2026-12-10",
