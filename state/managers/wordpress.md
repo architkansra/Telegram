@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 04:07 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 19 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:16 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T20:06] live manager: garbled - This is default WordPress.com placeholder landing page text, not an actual published post — shows 'coming soon' and generic marketing copy instead of real content
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Delete this non-post placeholder; publish only when actual article content exists
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T20:21] live manager: broken - Content is default WordPress.com marketing boilerplate, not a completed post.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 19 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:18] live manager: broken - Post shows generic WordPress.com landing page placeholder text ('A bright idea, coming soon... Log in Start a website') instead of actual published article content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace this placeholder content with a real, complete article or delete the post if not ready to publish
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:38] live manager: robotic - This is the default WordPress.com landing page placeholder text, not an actual published post — generic marketing copy with zero specific content.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Delete this placeholder post entirely; replace with a real, human-written article for the wordpress work.
   - manager action: escalated: Mistral deep-check pending
 
