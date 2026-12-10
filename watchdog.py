@@ -282,8 +282,8 @@ def probe_problems() -> int:
                 heal="fail run ka log dekho - workflow error fix karo",
             )
             recorded += 1
-    except Exception:
-        pass
+    except Exception as exc:
+        record_error(f"runs probe fail: {type(exc).__name__}: {str(exc)[:100]}")
     try:
         pages = pages_line()
         if not pages.startswith("live"):
@@ -292,8 +292,8 @@ def probe_problems() -> int:
                 heal="Pages deployment check karo - Settings > Pages",
             )
             recorded += 1
-    except Exception:
-        pass
+    except Exception as exc:
+        record_error(f"pages probe fail: {type(exc).__name__}: {str(exc)[:100]}")
     try:
         queued = queued_count()
         if queued >= 3:
@@ -302,8 +302,8 @@ def probe_problems() -> int:
                 heal="runner backlog - agle run me clear ho jayega",
             )
             recorded += 1
-    except Exception:
-        pass
+    except Exception as exc:
+        record_error(f"queued probe fail: {type(exc).__name__}: {str(exc)[:100]}")
     return recorded
 
 
@@ -349,14 +349,31 @@ def commit_files() -> None:
     )
     if staged.returncode == 0:
         return
-    subprocess.run(
+    commit = subprocess.run(
         ["git", "commit", "-m", "watchdog: 15-min report + bomb tracker update"],
         capture_output=True,
+        text=True,
     )
-    subprocess.run(
-        ["git", "pull", "--rebase", "origin", BRANCH], capture_output=True, timeout=120
+    if commit.returncode != 0:
+        record_error(f"watchdog commit fail: {(commit.stderr or commit.stdout or '')[:120]}")
+        return
+    rebase = subprocess.run(
+        ["git", "pull", "--rebase", "origin", BRANCH],
+        capture_output=True,
+        text=True,
+        timeout=120,
     )
-    subprocess.run(["git", "push", "origin", BRANCH], capture_output=True, timeout=120)
+    if rebase.returncode != 0:
+        record_error(f"watchdog rebase fail: {(rebase.stderr or '')[:120]} - report file commit nahi hua")
+        return
+    push = subprocess.run(
+        ["git", "push", "origin", BRANCH],
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    if push.returncode != 0:
+        record_error(f"watchdog push fail: {(push.stderr or '')[:120]} - 15-min report repo me nahi pahunchi")
 
 
 def resurrect() -> bool:
