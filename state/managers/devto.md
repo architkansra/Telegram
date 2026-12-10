@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 03:56 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:03 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T20:07] live manager: broken - Post cuts off mid-sentence ('Agentic models evolve after deploymen') and includes DEV Community UI chrome (skip to content, reactions, share buttons).
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish the complete article with full sections, stripping all navigation/UI elements.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T20:17] live manager: duplicate|broken - The post is incomplete and duplicates content available in other live posts (Telegram, Telegraph, WordPress).
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:23] live manager: duplicate - Identical article 'The Agentic AI Paradox: Control Isn't a Brake, It's an Accelerator - EY' by Saanchit Kannsra published Dec 10 already live on telegraph, wordpress, telegra
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Delete this devto post — duplicate content already published across 4 other platforms same day
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:28] live manager: broken - Post ends mid-sentence: 'Agentic models evolve after deploymen' — clearly cut off before completion.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Restore the full article text; complete the truncated sentence and any missing sections.
   - manager action: escalated: Mistral deep-check pending
 
