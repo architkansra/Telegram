@@ -9,3 +9,6 @@
 {"type": "reject", "id": "hashnode", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T00:41:02Z"}
 {"type": "firedrill", "id": "hashnode", "detail": "draft ready: Hashnode article: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T00:41:02Z"}
 {"type": "firedrill_result", "id": "hashnode", "detail": "failed: execution failed: Redirect response '301 Moved Permanently' for url 'https://gql.hashnode.com'\nRedirect location: 'https://hashnode.com/anno", "ts": "2026-12-10T00:41:02Z"}
+{"type": "firedrill", "id": "wordpress", "detail": "draft ready: WordPress post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T00:55:57Z"}
+{"type": "firedrill_result", "id": "wordpress", "detail": "posted: WordPress pe publish ho gaya: https://saanchitagents.wordpress.com/2026/12/10/how-much-water-and-electricity-does-ai-use-openai-3/\nArchive: ", "ts": "2026-12-10T00:56:04Z"}
+{"type": "link_content_ok", "id": "publish", "detail": "https://saanchitagents.wordpress.com/2026/12/10/how-much-water-and-electricity-does-ai-use-openai-3/ (2/8 keywords, 217 chars)", "ts": "2026-12-10T00:56:04Z"}
