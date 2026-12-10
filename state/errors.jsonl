@@ -1,6 +1,14 @@
-{"type": "error", "work": "dead_link", "detail": "https://x.com/s/status/1: HTTP 404", "heal": "", "ts": "2026-12-10T08:48:05Z"}
-{"type": "error", "work": "pages", "detail": "commit fail state/errors.jsonl: HTTP 401", "heal": "", "ts": "2026-12-10T08:48:05Z"}
-{"type": "error", "work": "pages", "detail": "commit fail state/messages.jsonl: HTTP 401", "heal": "", "ts": "2026-12-10T08:48:05Z"}
-{"type": "error", "work": "pages", "detail": "commit fail state/state.json: HTTP 401", "heal": "", "ts": "2026-12-10T08:48:06Z"}
-{"type": "error", "work": "w", "detail": "firedrill: draft nahi bana (propose khali)", "heal": "brain quota / keys check karo", "ts": "2026-12-10T08:48:07Z"}
-{"type": "error", "work": "v", "detail": "firedrill propose crash: RuntimeError: brain down", "heal": "", "ts": "2026-12-10T08:48:07Z"}
+{"type": "error", "work": "dupe_content", "detail": "x: same content dobara bana (topic: Topic B) - jab tak naya na aaye regen", "heal": "topics rotate + regen till fresh, round skip nahi", "ts": "2026-12-10T08:03:03Z"}
+{"type": "error", "work": "dupe_content", "detail": "x: same content dobara bana (topic: Topic A) - jab tak naya na aaye regen", "heal": "topics rotate + regen till fresh, round skip nahi", "ts": "2026-12-10T08:03:03Z"}
+{"type": "error", "work": "dupe_content", "detail": "x: 5 regen ke baad bhi similar - forced fresh post (round skip nahi hoga)", "heal": "", "ts": "2026-12-10T08:03:03Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-10T08:04:31Z"}
+{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-10T08:06:01Z"}
+{"type": "error", "work": "article", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T08:08:30Z"}
+{"type": "error", "work": "dead_link", "detail": "https://api.pinterest.com/v5/boards': HTTP 401", "heal": "", "ts": "2026-12-10T08:16:45Z"}
+{"type": "error", "work": "link_no_content", "detail": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401: page live hai par hamara content nahi mila (11391 chars)", "heal": "", "ts": "2026-12-10T08:16:46Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-10T08:17:51Z"}
+{"type": "error", "work": "telegraph", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T08:21:51Z"}
+{"type": "error", "work": "bluesky", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T08:28:48Z"}
+{"type": "error", "work": "tumblr", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T08:39:00Z"}
+{"type": "error", "work": "buttondown", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T08:44:06Z"}
+{"type": "error", "work": "telegram_channel", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T08:49:11Z"}
