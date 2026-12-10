@@ -143,12 +143,7 @@ class BaseAgent:
             fixes = errorbox.diagnose(result)
             if fixes:
                 body += "\n\n\U0001fa7a AUTO-DIAGNOSIS\n" + "\n".join(f"- {fix}" for fix in fixes)
-            heal = ""
-            if proposal.job == "x" and ("refresh fail (400" in result or "invalid_grant" in result):
-                heal = errorbox.clear_x_token_cache()
-            if heal:
-                body += f"\n\n\U0001f527 AUTO-HEAL: {heal}"
-            errorbox.record_error(proposal.job, result, heal)
+            errorbox.record_error(proposal.job, result, "")
         prefix = {
             "posted": "\u2705 Manager approved + auto-posted: ",
             "draft": "\U0001f4dd Draft ready (review karo): ",

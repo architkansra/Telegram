@@ -20,6 +20,7 @@
 | Telegraph access_token | Secret hai, public repo me leak hoga | `state/telegraph_token.json` gitignored hai; kho jaye to file delete karo — bot agli approval pe naya account bana lega |
 | Bluesky/WordPress/Printify... app passwords | User se paste hote hain | User regenerate karke de, `gh secret set` |
 | Mistral/GitHub PAT values | Secrets | PAT regenerate |
+| X (Twitter) access | X API free tier band (Feb 2026, pay-per-use: $0.20/post with link) | Agar user credits khareede: `git show <sha>:state/x_oauth.json.enc` se token file wapas, works.py me X entry add, 6h interval — CHECKPOINT Round 106 |
 
 ## Restore drill (naya session / crash ke baad)
 1. `git pull` → latest code + state

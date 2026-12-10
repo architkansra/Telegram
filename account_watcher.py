@@ -69,7 +69,7 @@ async def _watch_one(work: str, hashes: dict, last_links: dict, dupe_errors: lis
         notes.append("⚠️ dupe-regen chala (same content rok kar naya banaya gaya)")
     link = last_links.get(work, "")
     publish_domains = (
-        "x.com", "twitter.com", "medium.com", "dev.to", "wordpress",
+        "medium.com", "dev.to", "wordpress",
         "hashnode", "substack", "blogspot", "github.io", "buttondown",
         "itch.io", "gumroad", "printify", "pinterest.com", "bsky.app",
         "linkedin.com", "facebook.com", "instagram.com",

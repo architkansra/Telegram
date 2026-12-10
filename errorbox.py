@@ -56,8 +56,6 @@ async def check_links(links) -> None:
 
 
 _AUTH_WALL_PREFIXES = (
-    "https://x.com",
-    "https://twitter.com",
     "https://t.me",
     "https://telegram.me",
     "https://www.instagram.com",
@@ -75,7 +73,6 @@ def _strip_html(html: str) -> str:
 
 
 _PLATFORM_DOMAINS = {
-    "x": ("x.com", "twitter.com"),
     "devto": ("dev.to",),
     "wordpress": ("wordpress.com",),
     "bluesky": ("bsky.app",),
@@ -294,17 +291,6 @@ def missed_works(state: dict, agents: list) -> list:
 def diagnose(result: str) -> list:
     text = (result or "").lower()
     return [fix for needle, fix in DIAGNOSES if needle in text]
-
-
-def clear_x_token_cache() -> str:
-    path = os.path.join(STATE_DIR, "x_oauth.json.enc")
-    try:
-        if os.path.exists(path):
-            os.remove(path)
-            return "stale X token cache cleared - fresh refresh next run"
-    except Exception as exc:
-        logging.warning("errorbox x-cache clear fail: %s", exc)
-    return ""
 
 
 def proactive_scan(state: dict, agents: list) -> None:

@@ -48,8 +48,6 @@ def _missing(keys: list[str]) -> list[str]:
         "AMAZON_PARTNER_TAG": config.AMAZON_PARTNER_TAG,
         "RAPIDAPI_KEY": config.RAPIDAPI_KEY,
         "RAPIDAPI_OWNER_ID": config.RAPIDAPI_OWNER_ID,
-        "X_CLIENT_ID": config.X_CLIENT_ID,
-        "X_CLIENT_SECRET": config.X_CLIENT_SECRET,
     }
     return [key for key in keys if not values.get(key)]
 
@@ -1231,141 +1229,6 @@ def _split_tweets(content: str, limit: int = 5) -> list:
     return tweets
 
 
-X_TOKEN_FILE = "state/x_oauth.json.enc"
-
-
-def _x_box() -> any:
-    import hashlib
-    from nacl.secret import SecretBox
-
-    return SecretBox(hashlib.sha256(config.X_CLIENT_SECRET.encode()).digest())
-
-
-def _x_decrypt(blob: str):
-    import json
-
-    return json.loads(_x_box().decrypt(base64.b64decode(blob)).decode())
-
-
-def _x_encrypt(data: dict) -> str:
-    import json
-    from nacl.utils import random as random_bytes
-
-    box = _x_box()
-    encrypted = box.encrypt(json.dumps(data).encode(), random_bytes(box.NONCE_SIZE))
-    return base64.b64encode(encrypted).decode()
-
-
-async def _x_commit_token(token_data: dict) -> None:
-    if not await commit_site_file(X_TOKEN_FILE, _x_encrypt(token_data)):
-        logging.warning("X token file commit fail; refresh token rotate risk")
-
-
-async def _x_access_token(client: httpx.AsyncClient):
-    import os
-    import time
-
-    token_data = None
-    if os.path.exists(os.path.join(config.STATE_DIR, "x_oauth.json.enc")):
-        try:
-            with open(os.path.join(config.STATE_DIR, "x_oauth.json.enc"), encoding="utf-8") as handle:
-                token_data = _x_decrypt(handle.read().strip())
-        except Exception:
-            token_data = None
-    if token_data and token_data.get("expires_at", 0) > time.time() + 120:
-        return token_data, None
-    refresh_token = (token_data or {}).get("refresh_token") or config.X_REFRESH_TOKEN
-    if not refresh_token:
-        return None, "no refresh token"
-    try:
-        response = await client.post(
-            "https://api.twitter.com/2/oauth2/token",
-            auth=(config.X_CLIENT_ID, config.X_CLIENT_SECRET),
-            data={
-                "grant_type": "refresh_token",
-                "refresh_token": refresh_token,
-                "client_id": config.X_CLIENT_ID,
-            },
-        )
-    except Exception as exc:
-        return None, f"refresh request error: {type(exc).__name__}: {exc}"
-    if response.status_code != 200:
-        return None, f"refresh fail ({response.status_code}): {response.text[:200]}"
-    payload = response.json()
-    token_data = {
-        "access_token": payload["access_token"],
-        "refresh_token": payload["refresh_token"],
-        "expires_at": int(time.time()) + int(payload.get("expires_in", 7200)),
-    }
-    await _x_commit_token(token_data)
-    return token_data, None
-
-
-async def exec_x(proposal: Proposal) -> str:
-    keys = _missing(["X_CLIENT_ID", "X_CLIENT_SECRET"])
-    if keys:
-        await _archive(proposal)
-        return _key_missing("X (Twitter)", keys)
-    tweets = _split_tweets(_plain_text(proposal.payload.get("content", proposal.body)))
-    if not tweets:
-        path = await _archive(proposal)
-        return _archived("X: khali draft, kuch post nahi hua.", path)
-    url = "https://api.twitter.com/2/tweets"
-    posted_ids = proposal.payload.setdefault("_x_posted_ids", [])
-    remaining = tweets[len(posted_ids):]
-    reply_to = posted_ids[-1] if posted_ids else None
-    last_id = None
-    async with httpx.AsyncClient(timeout=60) as client:
-        token_data, error = await _x_access_token(client)
-        if error or not token_data:
-            path = await _archive(proposal)
-            return _archived(f"X token nahi mila: {error}. X_REFRESH_TOKEN secret check karo. Draft safe: {path}", path)
-        for tweet in remaining:
-            body = {"text": tweet}
-            if reply_to:
-                body["reply"] = {"in_reply_to_tweet_id": reply_to}
-            response = await client.post(
-                url,
-                headers={
-                    "Authorization": f"Bearer {token_data['access_token']}",
-                    "Content-Type": "application/json",
-                },
-                json=body,
-            )
-            if response.status_code == 401:
-                token_data, error = await _x_access_token(client)
-                if error or not token_data:
-                    path = await _archive(proposal)
-                    return _archived(f"X token refresh fail: {error}. Draft safe: {path}", path)
-                response = await client.post(
-                    url,
-                    headers={
-                        "Authorization": f"Bearer {token_data['access_token']}",
-                        "Content-Type": "application/json",
-                    },
-                    json=body,
-                )
-            if response.status_code not in (200, 201):
-                path = await _archive(proposal)
-                detail = response.text[:200]
-                import re as _re
-
-                detail = _re.sub(r'"billing_url":\s*"[^"]*"\s*,?', "", detail)
-                partial = ""
-                if posted_ids:
-                    partial = (
-                        f" PARTIAL thread LIVE ({len(posted_ids)}/{len(tweets)} tweets): "
-                        f"https://x.com/i/web/status/{posted_ids[-1]} - retry me aage ke tweets resume honge, purane dobara post NAHI honge."
-                    )
-                return _archived(f"X API fail ({response.status_code}): {detail}.{partial} Draft safe: {path}", path)
-            last_id = response.json().get("data", {}).get("id")
-            posted_ids.append(last_id)
-            reply_to = last_id
-    link = f"https://x.com/i/web/status/{last_id}" if last_id else "https://x.com"
-    path = await _archive(proposal)
-    return _archived(f"X pe {len(tweets)}-tweet thread LIVE ho gaya: {link}", path)
-
-
 EXECUTORS = {
     "telegraph": exec_telegraph,
     "printify": exec_printify,
@@ -1374,7 +1237,6 @@ EXECUTORS = {
     "hashnode": exec_hashnode,
     "pinterest": exec_pin,
     "bluesky": exec_bluesky,
-    "x": exec_x,
     "wordpress": exec_wordpress,
     "buttondown": exec_buttondown,
     "telegram_channel": exec_telegram_channel,

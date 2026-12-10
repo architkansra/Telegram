@@ -2264,6 +2264,39 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 106 — X FULLY REMOVED (user decision after research: X API free tier hai hi nahi)
+   Research (Dec 2026, multiple sources incl. docs.x.com): X ne Feb 6, 2026
+   ko free tier band kar diya — pay-per-use credits only. Post with URL =
+   $0.20/post ($0.15 without), reads $0.005. Humare posts links ke saath
+   jaate hain -> $0.20/post, zero-cost rule ke against. User ne removal
+   approve kiya (Tumblr ke jaisa full surgery, no other code break).
+   Removed:
+   - works.py: Work("x") entry (CATALOG 21 -> 20) + X-thread prompt branch
+   - executors.py: exec_x, _x_box/_x_encrypt/_x_decrypt/_x_commit_token/
+      _x_access_token, X_TOKEN_FILE, EXECUTORS["x"], _missing X keys
+   - config.py: X_CLIENT_ID/X_CLIENT_SECRET/X_REFRESH_TOKEN
+   - errorbox.py: clear_x_token_cache(), _AUTH_WALL x/twitter entries,
+      _PLATFORM_DOMAINS["x"]
+   - agents/base.py: X auto-heal token-cache block
+   - account_watcher.py: x.com/twitter.com publish domains
+   - bot.yml: 3 X_* secret passthrough lines
+   Durable/untouched (zero-loss): state/history, drafts, state/
+   x_oauth.json.enc (git history me — agar user kabhi credits khareede to
+   token file recover karke 6h interval wapas set karke X live ho sakta hai).
+   User-side pending: GitHub secrets X_CLIENT_ID/X_CLIENT_SECRET/
+   X_REFRESH_TOKEN delete kar sakta hai (optional, ab unused).
+   Side-fixes is round me (X removal se pehle):
+   - bot.yml BUTTONDOWN_API_KEY duplicate line (workflow parse 422, bot
+      DOWN tha ~45 min) — hotfix, bot 21:29 UTC se live
+   - agents/base.py: quota/credit failures (402/429/rate limit) pe
+      retry OFF — credit burn nahi hoga
+   - executors.py: X error text se billing_url strip
+   - account_watcher.py: non-publish domains (console.x.com etc.) link
+      check se skip
+   - x_token_exchange.yml: one-shot OAuth2 PKCE exchange workflow (push-
+      triggered bhi) — token exchange kiya tha X removal se pehle; ab
+      unused but harmless, future me X wapas lene kaam aayega
+
 ### Round 105 — TUMBLR FULLY REMOVED (user decision: account terminated, ban-risk)
    Tumblr ne account terminate kar diya (401 ka asli root) - user ka
       faisla: naya account ban ka risk hai, appeal bekaar lag sakti

@@ -44,6 +44,3 @@ RAPIDAPI_PLATFORM_URL = os.getenv(
     "RAPIDAPI_PLATFORM_URL", "https://platformv.p.rapidapi.com/v1/apis/rapidapi-file/admin"
 )
 MINI_APP_URL = os.getenv("MINI_APP_URL", "")
-X_CLIENT_ID = os.getenv("X_CLIENT_ID", "")
-X_CLIENT_SECRET = os.getenv("X_CLIENT_SECRET", "")
-X_REFRESH_TOKEN = os.getenv("X_REFRESH_TOKEN", "")
