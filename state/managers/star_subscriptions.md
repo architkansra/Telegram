@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: star_subscriptions
 
-Updated: 04:43 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:49 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T21:33] live manager: broken - Post shows raw Telegram widget embed code instead of rendered content — viewers see script tags, not the actual post.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with the actual Telegram post content (text, media, link) or render the embed properly; do not publish raw widget code.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T21:46] live manager: broken - Published raw Telegram embed widget JavaScript code instead of actual rendered content or proper post
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:10] live manager: garbled - Post shows raw Telegram embed script code instead of rendered content — viewers see '<script async src=...>' not the actual post
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace with properly rendered Telegram embed or the actual text/content from saanchitagents/10
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:15] live manager: broken - Post is only a raw Telegram embed script tag — no human-readable content, title, or excerpt visible to readers.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace with the actual post text, key points, and a link to t.me/saanchitagents/10; keep the embed only as a supplement.
   - manager action: escalated: Mistral deep-check pending
 
