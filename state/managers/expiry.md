@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: expiry
 
-Updated: 01:27 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
+Updated: 01:33 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (7 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-10T10:40] PINTEREST_TOKEN 7h me expire hoga (2026-12-10T18:34:00Z)
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -36,6 +36,11 @@ Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
   - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:47] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: naya token banao
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T20:03] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: naya token banao
   - manager action: escalated: Mistral deep-check pending
