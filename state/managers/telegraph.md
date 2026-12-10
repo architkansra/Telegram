@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 04:52 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 04:56 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T21:47] live manager: duplicate - Exact duplicate of dev.to post 'the-agentic-ai-paradox-control-isnt-a-brake-its-a' with identical title and content structure
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Delete this telegraph post to avoid duplicate content across platforms
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T21:58] live manager: broken - Post cuts off mid-sentence at 'Why it matte' in section 3.1, leaving the article incomplete.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:20] live manager: broken - Post cuts off mid-sentence at 'Why it matte' in section 3.1 — the EY Trend Radar table and all subsequent sections are missing.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Restore the complete EY Trend Radar table (all four findings), add sections 3.2–4 (regulatory evidence, case studies, conclusion), and ensure the byli
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:24] live manager: broken - Post ends abruptly mid-table at 'Why it matte' with incomplete EY Trend Radar findings section
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the truncated table row and add remaining findings/conclusion sections to finish the article properly
   - manager action: escalated: Mistral deep-check pending
 
