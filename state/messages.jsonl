@@ -28,23 +28,6 @@
 {"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-10T09:00:26Z"}
 {"type": "firedrill_result", "id": "star_subscriptions", "detail": "posted: Channel pe post LIVE: https://t.me/saanchitagents/4\nArchive: drafts/star_subscriptions/2026-12-10-090027-the-agentic-ai-paradox-control-isn-", "ts": "2026-12-10T09:00:28Z"}
 {"type": "link_content_ok", "id": "publish", "detail": "https://t.me/saanchitagents/4 (auth-wall, status-only ok)", "ts": "2026-12-10T09:00:29Z"}
-{"type": "firedrill", "id": "suggested_posts", "detail": "draft ready: Suggested posts checklist: The agentic AI paradox: Control isn't a brake, it's an accelera", "ts": "2026-12-10T09:04:23Z"}
-{"type": "firedrill_result", "id": "suggested_posts", "detail": "posted: Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.\nArchive: drafts/suggested_posts/2026-12-10-090423-the-age", "ts": "2026-12-10T09:04:25Z"}
-{"type": "firedrill", "id": "ads_revenue", "detail": "draft ready: Ads revenue checkpoint: The agentic AI paradox: Control isn't a brake, it's an accelerator", "ts": "2026-12-10T09:04:38Z"}
-{"type": "firedrill_result", "id": "ads_revenue", "detail": "posted: Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.\nArchive: drafts/ads_revenue/2026-12-10-090438-the-agentic", "ts": "2026-12-10T09:04:40Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:04:45Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:04:45Z"}
-{"type": "draft_retry", "id": "printify", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:04:50Z"}
-{"type": "draft_retry", "id": "printify", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:04:50Z"}
-{"type": "draft_retry", "id": "itchio", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:04:55Z"}
-{"type": "draft_retry", "id": "itchio", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:04:55Z"}
-{"type": "draft_retry", "id": "gumroad", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:00Z"}
-{"type": "draft_retry", "id": "gumroad", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:00Z"}
-{"type": "draft_retry", "id": "apify", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:04Z"}
-{"type": "draft_retry", "id": "apify", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:04Z"}
-{"type": "draft_retry", "id": "rapidapi", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:09Z"}
-{"type": "draft_retry", "id": "rapidapi", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:09Z"}
-{"type": "draft_retry", "id": "github_sponsors", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:14Z"}
-{"type": "draft_retry", "id": "github_sponsors", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:14Z"}
-{"type": "draft_retry", "id": "mini_app", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:19Z"}
-{"type": "draft_retry", "id": "mini_app", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T09:05:19Z"}
+{"type": "reject", "id": "suggested_posts", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T09:07:38Z"}
+{"type": "firedrill", "id": "suggested_posts", "detail": "draft ready: Suggested posts checklist: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T09:07:38Z"}
+{"type": "firedrill_result", "id": "suggested_posts", "detail": "posted: Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.\nArchive: drafts/suggested_posts/2026-12-10-090738-how-muc", "ts": "2026-12-10T09:07:39Z"}
