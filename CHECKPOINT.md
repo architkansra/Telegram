@@ -1534,3 +1534,13 @@ Round 21 (ArticleAgent + DailyReportAgent):
    Fix: interval 3600 (jobs.yaml + main.py default) + propose me
    last_daily_report date-dedupe (IST date) + execute me marker
    set. test_dailyreport 13/13.
+Round 22 (state_store race + notifier/_card_text edges):
+   state_store: CLEAN - bot.yml concurrency group single bot run
+   ensure karta hai, watchdog sirf state.json READ karta hai
+   (writes sirf watchdog/bombs/errors files, apna commit+rebase
+   retry flow). CRITICAL card bug: PUBLISHED LINKS section aur
+   title kabhi truncate nahi hote => X thread (15 tweet links) +
+   3500-char body => Telegram 4096 limit cross => card send fail
+   + plain fallback fail + resend loop. Fix: links cap 700,
+   title cap 200, final joined budget 4000 with escape-aware
+   truncation (partial HTML entity strip). test_cardtext 8/8.

@@ -99,6 +99,8 @@ def _card_text(proposal) -> tuple[str, str]:
         result_line = result_line[:500] + " ..."
     if len(body) > 3500:
         body = body[:3500] + "\n\n... (truncated)"
+    if len(links_line) > 700:
+        links_line = links_line[:700] + "\n... (baaki links truncate)"
     if proposal.requires_approval:
         if proposal.payload.get("last_resort"):
             status = (
@@ -119,16 +121,23 @@ def _card_text(proposal) -> tuple[str, str]:
             status = "\U0001f4dd <b>DRAFT READY</b> \u2014 publish nahi hua, review ke liye queue me hai"
         else:
             status = "\u2705 <b>AUTO-POSTED</b> \u2014 manager chain ne approve kiya, niche LIVE link hai"
+    title = proposal.title if len(proposal.title) <= 200 else proposal.title[:200] + " ..."
     joined = "\n\n".join(part for part in (body, result_line, links_line) if part)
-    text = (
+    prefix = (
         f"{CARD_LINE}\n\n"
         f"<b>\U0001f539 Task #{task_counter['n']} \u00b7 {html.escape(proposal.job.upper())}</b>\n"
         f"\U0001f194 {tracker}\n\n"
-        f"{html.escape(proposal.title)}\n\n"
-        f"{html.escape(joined)}\n\n"
-        f"{status}\n\n"
-        f"{CARD_LINE}"
+        f"{html.escape(title)}\n\n"
     )
+    suffix = f"\n\n{status}\n\n{CARD_LINE}"
+    budget = 4000 - len(prefix) - len(suffix)
+    escaped = html.escape(joined)
+    if len(escaped) > budget:
+        escaped = escaped[: max(0, budget - 20)] + "\n... (truncated)"
+        amp = escaped.rfind("&")
+        if amp != -1 and ";" not in escaped[amp:]:
+            escaped = escaped[:amp]
+    text = prefix + escaped + suffix
     return text, status
 
 
