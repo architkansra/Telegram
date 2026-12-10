@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 03:41 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 18 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:46 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 19 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T19:51] live manager: broken - The article cuts off mid-word ('deploymen') at section 2.2.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Update the dev.to post with the complete article text and fix broken markdown formatting.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:59] live manager: broken - Post ends abruptly mid-sentence at 'Agentic models evolve after deploymen' — missing the rest of section 2.2 and any subsequent sections/conclusion.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 18 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T21:51] live manager: duplicate|broken - Post is truncated and duplicates content on telegram, telegraph, and wordpress.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Remove the post entirely from the live site.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:13] live manager: duplicate - Post duplicates telegraph article 'The agentic AI paradox: Control isn't a brake, it's an accelerator - EY' and cuts off mid-sentence at 'Agentic models evolve after deployme
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Strip DEV UI chrome (Algolia, reactions, share buttons), complete the truncated paragraph, and add a distinct devto-only perspective (e.g., code snipp
   - manager action: escalated: Mistral deep-check pending
 
