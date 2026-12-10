@@ -31,7 +31,12 @@ def _load_state() -> dict:
     try:
         with open(STATE_PATH, encoding="utf-8") as handle:
             return json.load(handle)
-    except (OSError, ValueError):
+    except (OSError, ValueError) as exc:
+        errorbox.record_error(
+            "auditor",
+            f"state.json unreadable - overdue check skip: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="state_store.save next run pe repair karega",
+        )
         return {}
 
 
@@ -69,8 +74,12 @@ def _pending_escalations() -> dict:
         for m in errorbox.load_messages(200):
             if m.get("type") in ("manager_escalate",) and m.get("ts", "") >= cutoff:
                 pending[m.get("work", "?")] = pending.get(m.get("work", "?"), 0) + 1
-    except Exception:
-        pass
+    except Exception as exc:
+        errorbox.record_error(
+            "auditor",
+            f"escalation scan fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="state/messages.jsonl check karo",
+        )
     return pending
 
 
@@ -91,7 +100,12 @@ def _overdue_works(state: dict) -> list:
             elif now - last > interval * 1.5:
                 out.append(f"{w.name} ({int((now - last) / 3600)}h)")
         return out
-    except Exception:
+    except Exception as exc:
+        errorbox.record_error(
+            "auditor",
+            f"overdue check fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="works.py import error dekho",
+        )
         return []
 
 
@@ -108,8 +122,14 @@ def audit() -> dict:
         import works
 
         catalog_works = [w.name for w in works.CATALOG]
-    except Exception:
-        pass
+    except Exception as exc:
+        errorbox.record_error(
+            "auditor",
+            f"works catalog unavailable - audit blind: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="works.py import error dekho",
+        )
+    if not catalog_works:
+        findings.append(("🔴", "works catalog khali - kisi manager ko audit nahi kar paya"))
 
     for work in catalog_works:
         path = os.path.join(managers.MANAGERS_DIR, f"{work}.md")
@@ -124,6 +144,16 @@ def audit() -> dict:
         age = _age(path)
         reported = _parse_report_count(path)
         actual = ledger_counts.get(work, 0)
+        if reported < 0:
+            manager_scores[work] = "🔴 corrupt"
+            findings.append(
+                ("🔴", f"manager {work}: report file corrupt/unparseable - padhi hi nahi ja rahi")
+            )
+            errorbox.record_error(
+                "auditor", f"manager {work} report corrupt - 'Errors (ledger):' line missing",
+                heal="agle bot run pe managers.run_all() file rewrite karega",
+            )
+            continue
         if age > MANAGER_FRESH_SECONDS:
             manager_scores[work] = "🔴 stale"
             findings.append(
@@ -200,8 +230,16 @@ def audit() -> dict:
     for work in sorted(manager_scores):
         lines.append(f"- {manager_scores[work]} {work}")
     lines.append("")
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write("\n".join(lines))
+    try:
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(lines))
+    except OSError as exc:
+        errorbox.record_error(
+            "auditor",
+            f"audit report write fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="state/ writable hai? disk full check karo",
+        )
+        raise
 
     return {
         "path": path,

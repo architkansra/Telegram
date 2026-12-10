@@ -1197,3 +1197,16 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 4. Naya Telegram command: /auditor - live audit + findings + scores.
 5. Tests A0-A5 PASS (live: 22 ok, stale manager detect hua, watchdog
    stale detect hua sandbox me). Compile OK.
+
+## Round: Managers + Auditor pe bombs (har micro curl)
+1. managers.py me 6 naye bombs: state.json unreadable, works catalog load
+   fail, pace fix fail, messages ledger fail, works catalog unavailable,
+   run_all zero-works guard - sab record_error("managers") + heal ke sath.
+2. auditor.py me 6 naye bombs: state.json unreadable, escalation scan fail,
+   overdue check fail, manager report CORRUPT (parse fail => RED finding),
+   works catalog khali => RED, audit report write fail.
+3. main.py: /manager aur /auditor commands pe bhi bomb - fail hua to
+   ledger me likha + user ko turant error message.
+4. Fire-drill tests: har bomb ASLI fail karke verify kiya (state.json
+   rename, Settings toda, report corrupt ki) - sab ledger me gire.
+   F1-F6 + F4b PASS. Compile OK.

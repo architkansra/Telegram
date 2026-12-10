@@ -331,19 +331,35 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def auditor_cmd(update, context) -> None:
-    import auditor as auditor_mod
+    try:
+        import auditor as auditor_mod
 
-    await update.message.reply_text(auditor_mod.telegram_text()[:4000])
+        await update.message.reply_text(auditor_mod.telegram_text()[:4000])
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "auditor", f"/auditor fail: {type(exc).__name__}: {str(exc)[:120]}"
+        )
+        await update.message.reply_text(f"❌ Auditor fail hua: {type(exc).__name__} - bomb ledger me likh diya")
 
 
 async def manager_cmd(update, context) -> None:
-    import managers as managers_mod
+    try:
+        import managers as managers_mod
 
-    work = " ".join(context.args).strip().lower().replace(".md", "")
-    if not work:
-        await update.message.reply_text(managers_mod.summary_text(managers_mod.run_all())[:4000])
-        return
-    await update.message.reply_text(f"🧑‍💼 MANAGER: {work}\n\n" + managers_mod.report_text(work)[:3800])
+        work = " ".join(context.args).strip().lower().replace(".md", "")
+        if not work:
+            await update.message.reply_text(managers_mod.summary_text(managers_mod.run_all())[:4000])
+            return
+        await update.message.reply_text(f"🧑‍💼 MANAGER: {work}\n\n" + managers_mod.report_text(work)[:3800])
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "managers", f"/manager fail: {type(exc).__name__}: {str(exc)[:120]}"
+        )
+        await update.message.reply_text(f"❌ Manager fail hua: {type(exc).__name__} - bomb ledger me likh diya")
 
 
 async def _dispatch_command(update: Update, bot, text: str) -> None:

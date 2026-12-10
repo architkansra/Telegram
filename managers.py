@@ -45,7 +45,12 @@ def _load_state() -> dict:
     try:
         with open(STATE_PATH, encoding="utf-8") as handle:
             return json.load(handle)
-    except (OSError, ValueError):
+    except (OSError, ValueError) as exc:
+        errorbox.record_error(
+            "managers",
+            f"state.json unreadable - managers blind run: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="state_store.save next run pe repair karega",
+        )
         return {}
 
 
@@ -67,8 +72,12 @@ def _current_interval(work: str) -> int:
         for w in works.CATALOG:
             if w.name == work:
                 return w.interval_seconds
-    except Exception:
-        pass
+    except Exception as exc:
+        errorbox.record_error(
+            "managers",
+            f"works catalog load fail ({work}): {type(exc).__name__}: {str(exc)[:100]}",
+            heal="works.py check karo - pace fix iske bina skip hoga",
+        )
     return 0
 
 
@@ -89,6 +98,11 @@ def _apply_pace_fix(work: str, detail: str) -> str:
         )
         return f"interval {current}s -> {new}s (agla run slow chalga)"
     except Exception as exc:
+        errorbox.record_error(
+            "managers",
+            f"pace fix fail ({work}): {type(exc).__name__}: {str(exc)[:100]}",
+            heal="overrides.json writable hai? settings module check karo",
+        )
         return f"pace fix fail: {type(exc).__name__}: {str(exc)[:80]}"
 
 
@@ -105,7 +119,12 @@ def collect_errors(work: str) -> list:
 def collect_events(work: str) -> list:
     try:
         msgs = errorbox.load_messages(200)
-    except Exception:
+    except Exception as exc:
+        errorbox.record_error(
+            "managers",
+            f"messages ledger load fail ({work}): {type(exc).__name__}: {str(exc)[:100]}",
+            heal="state/messages.jsonl check karo",
+        )
         return []
     out = []
     for m in msgs:
@@ -197,8 +216,12 @@ def _all_works() -> list:
         import works
 
         names = [w.name for w in works.CATALOG]
-    except Exception:
-        pass
+    except Exception as exc:
+        errorbox.record_error(
+            "managers",
+            f"works catalog unavailable - dynamic managers only: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="works.py import error dekho",
+        )
     for e in errorbox.load_errors(400):
         w = e.get("work", "")
         if w and w not in names:
@@ -209,7 +232,14 @@ def _all_works() -> list:
 def run_all() -> list:
     state = _load_state()
     reports = []
-    for work in _all_works():
+    all_works = _all_works()
+    if not all_works:
+        errorbox.record_error(
+            "managers",
+            "run_all: ek bhi work nahi mila - catalog + ledger dono khali",
+            heal="works.py aur state/errors.jsonl dono check karo",
+        )
+    for work in all_works:
         try:
             reports.append(run_manager(work, state))
         except Exception as exc:
