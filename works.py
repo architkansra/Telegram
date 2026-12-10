@@ -51,8 +51,6 @@ CATALOG = [
     Work("x", "X thread post", 21600, "post",
          ["X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"],
          ["AI earning automation", "AI agents side hustle", "Free AI tools for creators"]),
-    Work("tumblr", "Tumblr post", 17280, "post", ["TUMBLR_CONSUMER_KEY"],
-         ["Side hustles", "AI tools", "Digital products"]),
     Work("buttondown", "Newsletter issue", 216000, "digest", ["BUTTONDOWN_API_KEY"],
          ["Weekly AI earning digest", "Automation roundup", "Creator tools update"]),
     Work("telegram_channel", "Telegram channel post", 17280, "post", ["TELEGRAM_CHANNEL_ID"],

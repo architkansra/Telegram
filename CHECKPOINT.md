@@ -2264,6 +2264,25 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 105 — TUMBLR FULLY REMOVED (user decision: account terminated, ban-risk)
+   Tumblr ne account terminate kar diya (401 ka asli root) - user ka
+      faisla: naya account ban ka risk hai, appeal bekaar lag sakti
+      hai, to tumblr poora hata diya. Zero-loss: state/history files
+      touch nahi ki (purani reports me tumblr history dikhta rahega).
+   Removal chain (sab verified clean):
+   - works.py: CATALOG se Work("tumblr") entry (22 -> 21 works)
+   - executors.py: exec_tumblr + _tumblr_auth_header + EXECUTORS map
+      + key-list entries + ab unused hmac/urllib.quote imports
+   - config.py: TUMBLR_* env vars
+   - errorbox.py: tumblr domain map entry
+   - bot.yml: 4x TUMBLR_* secret passthrough
+   Verify: py_compile+pyflakes clean (sirf 2 purane works.py shadow),
+      4/4 regression suites PASS (test_round28 fixture tumblr ->
+      wordpress), bomb_scan 17, import-level assert: CATALOG +
+      EXECUTORS me tumblr zero.
+   Pending (WAIT list): Pinterest OAuth - Pinterest team review me
+      hai (2 din se, approval email aane pe 5-min flow karenge).
+
 ## STANDING PLAN — PERFECTIONIST ROUND (Round 1 of the cycle, user-approved)
 Naam: PERFECTIONIST ROUND - har 30-min master report se system ko
 PERFECTION tak le jaana hai. Jab bhi user report dega (paste ya /master

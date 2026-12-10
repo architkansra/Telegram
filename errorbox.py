@@ -79,7 +79,6 @@ _PLATFORM_DOMAINS = {
     "devto": ("dev.to",),
     "wordpress": ("wordpress.com",),
     "bluesky": ("bsky.app",),
-    "tumblr": ("tumblr.com",),
     "pinterest": ("pinterest.com", "pin.it"),
     "medium": ("medium.com",),
     "reddit": ("reddit.com",),

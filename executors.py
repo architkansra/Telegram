@@ -1,14 +1,12 @@
 import asyncio
 import base64
 import hashlib
-import hmac
 import json
 import logging
 import re
 import os
 import time
 from datetime import datetime, timezone
-from urllib.parse import quote
 
 import httpx
 
@@ -48,10 +46,6 @@ def _missing(keys: list[str]) -> list[str]:
         "WORDPRESS_ACCESS_TOKEN": config.WORDPRESS_ACCESS_TOKEN,
         "BUTTONDOWN_API_KEY": config.BUTTONDOWN_API_KEY,
         "AMAZON_PARTNER_TAG": config.AMAZON_PARTNER_TAG,
-        "TUMBLR_CONSUMER_KEY": config.TUMBLR_CONSUMER_KEY,
-        "TUMBLR_CONSUMER_SECRET": config.TUMBLR_CONSUMER_SECRET,
-        "TUMBLR_OAUTH_TOKEN": config.TUMBLR_OAUTH_TOKEN,
-        "TUMBLR_OAUTH_SECRET": config.TUMBLR_OAUTH_SECRET,
         "RAPIDAPI_KEY": config.RAPIDAPI_KEY,
         "RAPIDAPI_OWNER_ID": config.RAPIDAPI_OWNER_ID,
         "X_CLIENT_ID": config.X_CLIENT_ID,
@@ -553,56 +547,6 @@ async def exec_affiliate(proposal: Proposal) -> str:
     link_note = f" {len(deal_links)} Amazon links tracked." if deal_links else " Content me koi Amazon link nahi mila."
     path = await _archive(proposal)
     return _archived(f"Deal channel pe post hui (tag: {config.AMAZON_PARTNER_TAG}).{link_note} {result}", path)
-
-
-def _tumblr_auth_header(method: str, url: str, body_params: dict) -> str:
-    oauth = {
-        "oauth_consumer_key": config.TUMBLR_CONSUMER_KEY,
-        "oauth_nonce": os.urandom(16).hex(),
-        "oauth_signature_method": "HMAC-SHA1",
-        "oauth_timestamp": str(int(time.time())),
-        "oauth_token": config.TUMBLR_OAUTH_TOKEN,
-        "oauth_version": "1.0",
-    }
-    all_params = {**oauth, **body_params}
-    base_items = sorted((quote(k, safe=""), quote(v, safe="")) for k, v in all_params.items())
-    base_str = "&".join(f"{k}={v}" for k, v in base_items)
-    base = "&".join([method.upper(), quote(url, safe=""), quote(base_str, safe="")])
-    key = f"{quote(config.TUMBLR_CONSUMER_SECRET, safe='')}&{quote(config.TUMBLR_OAUTH_SECRET, safe='')}"
-    digest = hmac.new(key.encode(), base.encode(), hashlib.sha1).digest()
-    oauth["oauth_signature"] = base64.b64encode(digest).decode()
-    return "OAuth " + ", ".join(f'{quote(k, safe="")}="{quote(v, safe="")}"' for k, v in sorted(oauth.items()))
-
-
-async def exec_tumblr(proposal: Proposal) -> str:
-    keys = _missing(
-        ["TUMBLR_CONSUMER_KEY", "TUMBLR_CONSUMER_SECRET", "TUMBLR_OAUTH_TOKEN", "TUMBLR_OAUTH_SECRET"]
-    )
-    if keys:
-        await _archive(proposal)
-        return _key_missing("Tumblr", keys)
-    blog = getattr(config, "TUMBLR_BLOG", "saanchitagents")
-    url = f"https://api.tumblr.com/v2/blog/{blog}/post"
-    body = {
-        "type": "text",
-        "title": _title(proposal)[:120],
-        "body": proposal.payload.get("content", proposal.body),
-    }
-    headers = {
-        "Authorization": _tumblr_auth_header("POST", url, body),
-        "Content-Type": "application/x-www-form-urlencoded",
-    }
-    encoded = "&".join(f"{quote(k, safe='')}={quote(v, safe='')}" for k, v in body.items())
-    path = await _archive(proposal)
-    async with httpx.AsyncClient(timeout=30) as client:
-        resp = await client.post(url, content=encoded, headers=headers)
-    if resp.status_code in (200, 201):
-        post_id = resp.json().get("response", {}).get("id")
-        post_url = f"https://{blog}.tumblr.com/post/{post_id}" if post_id else ""
-        if post_url:
-            return f"Tumblr pe LIVE publish ho gaya: {post_url} Draft backup: {path}"
-        return f"Tumblr pe LIVE publish ho gaya (blog: {blog}, post id: {post_id}). Draft backup: {path}"
-    return f"Tumblr post fail hua ({resp.status_code}): {resp.text[:200]} Draft safe: {path}"
 
 
 PUBLISH_GUIDES = {
@@ -1434,7 +1378,6 @@ EXECUTORS = {
     "stars_paid_media": exec_stars_channel,
     "star_subscriptions": exec_stars_channel,
     "affiliate_deals": exec_affiliate,
-    "tumblr": exec_tumblr,
     "mini_app": exec_mini_app,
     "apify": exec_apify,
     "rapidapi": exec_rapidapi,
