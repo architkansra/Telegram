@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 04:07 IST | Aaj: 2 posted / 0 failed / 0 draft
+Updated: 04:16 IST | Aaj: 3 posted / 0 failed / 0 draft
 Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T20:17] live manager: duplicate|broken - The post is incomplete and duplicates content available in other live posts (Telegram, Telegraph, WordPress).
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Delete the post entirely and do not repost until a complete, unique version is created.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T20:22] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' — incomplete article.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:28] live manager: broken - Post ends mid-sentence: 'Agentic models evolve after deploymen' — clearly cut off before completion.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Restore the full article text; complete the truncated sentence and any missing sections.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:39] live manager: broken - Post includes dev.to UI chrome (navigation, login buttons, Algolia banner) and cuts off mid-sentence at 'Agentic models evolve after deploymen'
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Strip all dev.to UI wrapper text; republish only the clean article starting from 'The Agentic AI Paradox' title through complete Section 2.2 and any f
   - manager action: escalated: Mistral deep-check pending
 
