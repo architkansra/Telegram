@@ -1,2 +1,5 @@
 {"type": "error", "work": "article", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T00:37:13Z"}
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-10T00:37:21Z"}
+{"type": "error", "work": "dead_link", "detail": "https://gql.hashnode.com': ConnectError", "heal": "", "ts": "2026-12-10T00:41:02Z"}
+{"type": "error", "work": "dead_link", "detail": "https://hashnode.com/announcements/graphql-api': HTTP 404", "heal": "", "ts": "2026-12-10T00:41:03Z"}
+{"type": "error", "work": "link_no_content", "detail": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301: page live hai par hamara content nahi mila (11795 chars)", "heal": "", "ts": "2026-12-10T00:41:03Z"}
