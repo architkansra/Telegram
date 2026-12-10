@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-10
 
-Updated: 03:09 IST | Pending manual: 60 | Naye scan me: 9
+Updated: 03:18 IST | Pending manual: 66 | Naye scan me: 9
 
 - [setup] x: setup/secret fail - X token nahi mila: refresh fail (400): {"error":"invalid_request","error_description":"Value passed  (since 2026-12-10, id: setup:x:x token nahi mila: refresh fail (400): {"error":"invalid_req)
 - [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' (since 2026-12-10, id: setup:pinterest:account watcher: published link dead/nahi khul raha (http 40)
@@ -9,5 +9,5 @@ Updated: 03:09 IST | Pending manual: 60 | Naye scan me: 9
 - [payment] itch.io payout connect karo (PayPal/Payoneer) (since 2026-12-10, id: itchio_payout)
 - [payment] Apify payout connect karo (PayPal) (since 2026-12-10, id: apify_payout)
 - [monetization] Channel subscriber-unlock monetization setup (since 2026-12-10, id: subscriber_unlock)
-- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796938622)
+- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796939145)
 - [other] Telegram channel ki DP banao/set karo (since 2026-12-10, id: channel_dp)
