@@ -1,18 +1,18 @@
-📊 MASTER REPORT — 11 Dec 2026, 00:20 IST (har 30 min) | build bee063d
+📊 MASTER REPORT — 11 Dec 2026, 00:24 IST (har 30 min) | build c79e38b
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (4 min pehle run)
-⚙️ Last Actions: in_progress, 4 min pehle
+🤖 Bot: ALIVE (2 min pehle run)
+⚙️ Last Actions: in_progress, 3 min pehle
 🔁 Runs 24h: 4 ok / 0 fail / 25 cancel (24h) - 🔴 cancels zyada (concurrency/skip issue)
-⏳ Queued: 2
+⏳ Queued: 0
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 13 / failed 4 / draft 1 (planned ~62.5)
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 10 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | GitHub ✅ (🧊 cooldown: Gemini, GitHub)
+🧠 Brain 24h: 🔴 12 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, GitHub)
 ⚖️ Pace overrides: 0 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
@@ -21,13 +21,13 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🕵️ AUDITOR: 18🟢 4⚠️ 0🔴 managers
-   ⚠️ manager devto: report me 0 errors, ledger me 1 - sab note nahi kiye
-   ⚠️ manager bluesky: report me 1 errors, ledger me 2 - sab note nahi kiye
-   ⚠️ manager stars_paid_media: report me 1 errors, ledger me 2 - sab note nahi kiye
-   ⚠️ manager star_subscriptions: report me 0 errors, ledger me 1 - sab note nahi kiye
-   🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
-   +3 more (/auditor)
+🕵️ AUDITOR: 17🟢 5⚠️ 0🔴 managers
+   ⚠️ manager devto: report me 1 errors, ledger me 2 - sab note nahi kiye
+   ⚠️ manager wordpress: report me 0 errors, ledger me 1 - sab note nahi kiye
+   ⚠️ manager bluesky: report me 2 errors, ledger me 3 - sab note nahi kiye
+   ⚠️ manager stars_paid_media: report me 2 errors, ledger me 3 - sab note nahi kiye
+   ⚠️ manager star_subscriptions: report me 1 errors, ledger me 2 - sab note nahi kiye
+   +4 more (/auditor)
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -42,8 +42,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - audit_process x30, auditor x8, no_draft x6
-   events: manager_escalate x72, draft_retry x56, reject x10, drafted x10, message x10
+💣 BOMBS 24h: 60 total - audit_process x30, auditor x6, brain x5
+   events: manager_escalate x119, draft_retry x56, manual_reminder x4, master_report x3, radar_source x3
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -55,7 +55,7 @@ Violations: 30 aaj
 
 👁️ ACCOUNT WATCHER (har account ka error/duplicate nazar):
 Accounts: 10 checked
-Issues: 1 aaj (delete/fix-repost reminders pending_manual me add)
+Issues: 2 aaj (delete/fix-repost reminders pending_manual me add)
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -64,11 +64,11 @@ Works: 9 total (round-robin, har work ~2 ghante me peek hota hai)
 Orders: 5 fix/delete (bombs + reminders me bhi gaye)
 
 🔴 Theek-karo/hatao orders:
-- [bluesky]: FIX (other): No Bluesky post content provided for evaluation — cannot judge what isn't there.
-- [devto]: FIX (cut-off): Post ends abruptly mid-sentence: 'Agentic models evolve after deploymen'
-- [social]: FIX (other): Social post content is missing — cannot evaluate without the actual published text
-- [star_subscriptions]: FIX (broken): Post shows raw Telegram widget embed code instead of rendered content or original subscription materia
-- [stars_paid_media]: FIX (broken): Live post displays raw Telegram widget embed script instead of human-readable content
+- [bluesky]: FIX (other): No Bluesky post content provided for evaluation — cannot judge without the actual published post text.
+- [devto]: FIX (broken): Post includes DEV Community UI chrome (navigation, reactions, share buttons, author byline) and cuts off mid-senten
+- [social]: DELETE (duplicate): The post is essentially the same content as the telegram, telegraph, and wordpress versions, making it a dup
+- [star_subscriptions]: DELETE (garbled): The post contains only a broken script tag and no readable content.
+- [stars_paid_media]: DELETE (broken): The post contains only an incomplete script embed with no article content.
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -79,27 +79,27 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (4-brain council, har 30 min naya focus):
-Updated: 00:20 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Brains bole: 2/4 | Round: 1
+Updated: 00:24 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Brains bole: 1/4 | Round: 1
 
-**AGREEMENT:** Audit cascade (40 bombs), draft starvation (19 no_draft), stale manager loop — teenon system ko haath-pair bandh rahe hain. **DISAGREEMENT:** Nim brain (8 bombs) ko #3 maanta hai, Groq manager latency ko — asli root dono hain: brain bombs audit retry se bante hain, manager latency unhe catch nahi kar paata.
-**ACTION LIST (priority order):**
-1. Deploy audit circuit-breaker (max 3 bombs/cycle → 2-cycle cooldown + auto-alert to master brain)  
-2. Consolidate 30 audit rules → 3 master rules + gate-once flag (audit_passed TTL 24h) + sub-rule retry only  
-3. Create draft_ready Redis stream — generators push only after checksum, publishers subscribe (zero polling)  
-4. Add backpressure: draft_ready queue >30 → brain auto-sleep 60s  
-5. Push manager heartbeats every 10s to Pub/Sub → health-aggregator flags >30s stale → auto-restart via Docker API  
-6. Master brain consumes all alerts (audit_circuit_open, draft_stall, manager_restart) → auto-adjusts cadence/throttle without human
+**Consensus**  
+All brains agree that the three biggest pain points are the audit‑process bottleneck, the “no_draft” failures, and the unstable auditor worker. They also concur that a hands‑free, self‑healing architecture is the only way to hit the 0 %‑mistake target.
+**Disagreements**  
+- **Groq** prefers a *parallel queue* split, while **Brain‑Alpha** argues for a *single, weighted priority queue* that dynamically shifts resources.  
+- **Audit‑Guru** wants the auditor in a serverless environment; **Dev‑Ops** feels that a container‑based micro‑service with graceful shutdowns would be safer for rapid iteration.
+**Clear Action List (Priority Order)**  
+1. **Deploy the “Self‑Healing Audit Queue”**: split into text, media, and link sub‑queues with rate‑limiters and auto‑restart watchdogs.  
+2. **Implement the “Draft‑Guarantee Middleware”**: auto‑generate minimal drafts, atomic writes, reference‑counted purge, and pre‑post‑check script.  
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 14 items (0 remind hone wale)
+🔔 PENDING MANUAL: 20 items (0 remind hone wale)
    • [setup] x: setup/secret fail - X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_S
    • [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo
    • [payment] Printify payout connect karo (PayPal/Payoneer)
    • [payment] itch.io payout connect karo (PayPal/Payoneer)
    • [payment] Apify payout connect karo (PayPal)
    • [other] Telegram channel ki DP banao/set karo
-   +8 more (/reminders)
+   +14 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -112,4 +112,4 @@ Updated: 00:20 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Brains bole: 2/4 | Round: 
    ☝️ Telegram channel ki DP banao/set karo
    ☝️ Channel subscriber-unlock monetization setup
    ☝️ [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo
-   +1 more (/reminders)
+   +3 more (/reminders)
