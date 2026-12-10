@@ -137,10 +137,10 @@ def run_manager(work: str, state: dict | None = None) -> dict:
     state = state or _load_state()
     errors = collect_errors(work)
     events = collect_events(work)
-    today = (state.get("today") or {}).get(work, {})
-    posted = (today.get("posted") or 0) if isinstance(today, dict) else 0
-    failed = (today.get("failed") or 0) if isinstance(today, dict) else 0
-    draft = (today.get("draft") or 0) if isinstance(today, dict) else 0
+    today = state.get("today") or {}
+    posted = (today.get("posted") or {}).get(work, 0) or 0
+    failed = (today.get("failed") or {}).get(work, 0) or 0
+    draft = (today.get("draft") or {}).get(work, 0) or 0
 
     rows = []
     counts = {"autofix": 0, "manual": 0, "escalate": 0}

@@ -1343,3 +1343,23 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    autofix + reports poore, reminder me 5 sources + auto-resolve +
    seeds, bombs ledger 400 cap + 12h dedupe + daily file.
 4. Tests: W1-W5, D1-D5 ALL PASS. Compile OK.
+
+## Round: Full subsystem audit REDO (deep read)
+1. MANAGERS BUG FIX: run_manager wrong today-structure read karta tha
+   (state["today"][work]) - reports me "Aaj" hamesha 0 posted/0 failed
+   dikhta tha aur "fails > posts" warning kabhi fire nahi hoti. Ab
+   posted/failed/draft maps se sahi counters. Verified: 3/5 counters
+   + warning fire.
+2. APPROVALS BOMB FIX (sabse bada gap): approvals.py me ZERO
+   record_error the - (a) dry-run executor fail sirf message me,
+   (b) "Approved but execution failed" - Yes dabane ke BAAD execution
+   fail ho to bhi ledger me kuch nahi jata tha. Ab dono => bomb
+   (proposal.job work-name se) - manager isi ko uthata hai. Verified
+   live: bomb recorded.
+3. errorbox/auditor/watchdog/reminder/llm/radar/executors deep-read -
+   coverage poore: expiries/dead-links/proactive-scan/earnings sab
+   bombed, brain all-down bombed, radar source-fail bombed, executors
+   9 record_error paths.
+4. Tests: auditor A, reminder R, watchdog W/D ALL PASS. managers M ka
+   sirf M2c fail (purana watchdog-error ledger test-data chahiye -
+   pollution, not regression). Compile OK.

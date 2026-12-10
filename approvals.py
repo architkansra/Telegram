@@ -2,6 +2,8 @@ import asyncio
 from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable
 
+import errorbox
+
 
 Executor = Callable[["Proposal"], Awaitable[str]]
 
@@ -68,6 +70,11 @@ class ApprovalQueue:
         try:
             return await executor(proposal)
         except Exception as exc:
+            errorbox.record_error(
+                proposal.job,
+                f"dry-run executor fail ({proposal.title[:80]}): {type(exc).__name__}: {str(exc)[:150]}",
+                heal="executor code check karo - approve karne se pehle pakda gaya",
+            )
             return f"execution failed: {exc}"
 
     async def resolve(self, proposal_id: str, approved: bool) -> tuple[bool, str]:
@@ -84,4 +91,9 @@ class ApprovalQueue:
             result = await executor(proposal)
             return True, f"Done: {proposal.title}\n\n{result}"
         except Exception as exc:
+            errorbox.record_error(
+                proposal.job,
+                f"APPROVED PAR EXECUTION FAIL ({proposal.title[:80]}): {type(exc).__name__}: {str(exc)[:150]}",
+                heal="manager isi fail ko uthayega - agle run me fix/retry hoga",
+            )
             return True, f"Approved but execution failed: {exc}"
