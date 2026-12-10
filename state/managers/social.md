@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 01:12 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
+Updated: 01:17 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 10 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
-## Fails & wajah (9 recent)
+## Fails & wajah (10 recent)
 
 - [2026-12-10T18:39] overdue: 8h se nahi chala (interval 10800s)
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -48,5 +48,10 @@ Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 - [2026-12-10T19:39] live manager: other - No live post content provided for social work — cannot judge missing text
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Provide the actual published social post content (text, link, or screenshot) for evaluation
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:44] live manager: other - No social post content or URL provided for review — cannot judge without the live post to peek at.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Provide the social work's live post URL or full text so I can evaluate it against siblings for duplication, quality, and relevance.
   - manager action: escalated: Mistral deep-check pending
 
