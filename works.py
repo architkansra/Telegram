@@ -4,7 +4,6 @@ import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
-import config
 from agents.base import BaseAgent
 from approvals import Proposal
 

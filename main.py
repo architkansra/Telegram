@@ -314,7 +314,6 @@ async def track_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     missed = errorbox.missed_works(state, agents)
     errs = errorbox.load_errors(10)
     msgs = errorbox.load_messages(25)
-    fails = [m for m in msgs if m.get("ok") is False or m.get("type") in ("drafted", "button")]
     lines = ["\U0001f4ca TRACK REPORT", ""]
     lines.append(f"\U0001f4a5 MISSED ({len(missed)}):")
     lines += [f"- {m}" for m in missed] or ["- koi nahi, sab on-time"]

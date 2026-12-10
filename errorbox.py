@@ -102,14 +102,15 @@ _PLATFORM_DOMAINS = {
 def verify_platform_links(work: str, links) -> None:
     from urllib.parse import urlparse
 
-    domains = _PLATFORM_DOMAINS.get(work, ())
-    if not domains:
-        return
     if work == "hashnode":
         import config
 
         host = (getattr(config, "HASHNODE_HOST", "") or "").lower()
-        domains = ("hashnode.dev", "hashnode.node", host) if host else ("hashnode",)
+        domains = ("hashnode.dev", "hashnode.com", host) if host else ("hashnode",)
+    else:
+        domains = _PLATFORM_DOMAINS.get(work, ())
+    if not domains:
+        return
     for url in list(links)[:3]:
         parsed = urlparse(url)
         page = f"{parsed.netloc.lower()}{parsed.path.lower()}"

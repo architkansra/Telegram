@@ -1221,33 +1221,6 @@ async def exec_gumroad(proposal: Proposal) -> str:
     )
 
 
-def _oauth1_header(url: str, method: str, consumer_key: str, consumer_secret: str,
-                   token: str, token_secret: str) -> str:
-    import hashlib
-    import hmac
-    import time
-    import uuid as uuid_mod
-    from urllib.parse import quote
-
-    def enc(value: str) -> str:
-        return quote(str(value), safe="")
-
-    oauth_params = {
-        "oauth_consumer_key": consumer_key,
-        "oauth_nonce": uuid_mod.uuid4().hex,
-        "oauth_signature_method": "HMAC-SHA1",
-        "oauth_timestamp": str(int(time.time())),
-        "oauth_token": token,
-        "oauth_version": "1.0",
-    }
-    base_params = "&".join(f"{enc(k)}={enc(v)}" for k, v in sorted(oauth_params.items()))
-    base_string = "&".join([method.upper(), enc(url), enc(base_params)])
-    signing_key = f"{enc(consumer_secret)}&{enc(token_secret)}"
-    digest = hmac.new(signing_key.encode(), base_string.encode(), hashlib.sha1).digest()
-    oauth_params["oauth_signature"] = base64.b64encode(digest).decode()
-    return "OAuth " + ", ".join(f'{enc(k)}="{enc(v)}"' for k, v in sorted(oauth_params.items()))
-
-
 def _split_tweets(content: str, limit: int = 5) -> list:
     import re as re_mod
 
@@ -1308,7 +1281,6 @@ async def _x_commit_token(token_data: dict) -> None:
 
 
 async def _x_access_token(client: httpx.AsyncClient):
-    import json as json_mod
     import os
     import time
 

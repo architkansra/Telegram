@@ -160,7 +160,6 @@ def _bot_section() -> list:
                 pace_count = sum(1 for v in json.load(handle).values() if isinstance(v, dict) and "interval_seconds" in v)
         except (OSError, ValueError):
             pass
-        sha = os.getenv("GITHUB_SHA", "")[:7]
         return [
             f"🤖 Bot: {alive}",
             f"⚙️ Last Actions: {watchdog.last_action_run()}",
