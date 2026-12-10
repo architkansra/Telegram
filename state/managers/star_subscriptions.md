@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: star_subscriptions
 
-Updated: 01:22 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
+Updated: 01:27 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 10 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
-## Fails & wajah (9 recent)
+## Fails & wajah (10 recent)
 
 - [2026-12-10T18:48] live manager: broken - Post shows raw Telegram widget embed code instead of rendered content or original subscription material
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -48,5 +48,10 @@ Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 - [2026-12-10T19:45] live manager: broken - Post shows raw Telegram embed script tag instead of rendered content or human-readable text.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace with actual post content or properly rendered embed view.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:54] live manager: broken - Post shows raw Telegram embed script instead of rendered content — viewer sees code, not the actual post
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace with actual post text/content from saanchitagents/10 or delete this broken embed
   - manager action: escalated: Mistral deep-check pending
 
