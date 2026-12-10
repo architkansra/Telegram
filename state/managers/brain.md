@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 00:16 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 0 | autofix 5 / manual 0 / escalate 3
+Updated: 00:21 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 10 | Events: 0 | autofix 6 / manual 0 / escalate 4
 
-## Fails & wajah (8 recent)
+## Fails & wajah (10 recent)
 
 - [2026-12-10T08:04] nim: ReadTimeout
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -38,4 +38,12 @@ Errors (ledger): 8 | Events: 0 | autofix 5 / manual 0 / escalate 3
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: quota/key check karo - circuit breaker 5 min me auto-retry karega
   - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T18:49] github_models: ConnectError
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T18:49] gemini: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
 
