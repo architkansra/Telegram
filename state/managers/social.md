@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 01:39 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 12 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 01:44 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T18:54] live manager: duplicate - The post is essentially the same content as the telegram, telegraph, and wordpress versions, making it a duplicate.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Remove the live post from the social work
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:03] live manager: other - Missing post content for 'social' work — cannot judge without the actual published text/URL.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 12 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T20:00] live manager: broken - No social post content provided for review — the live post appears empty or missing.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Provide the actual social post content (text, image caption, link) so it can be evaluated against sibling posts for duplication, completeness, and hum
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T20:11] live manager: other - No live post content provided for the 'social' work to evaluate.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Provide the actual published post content (text, link, or screenshot) for the social account so I can peek and judge.
   - manager action: escalated: Mistral deep-check pending
 
