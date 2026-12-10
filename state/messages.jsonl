@@ -30,3 +30,6 @@
 {"type": "firedrill", "id": "devto", "detail": "draft ready: dev.to article: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:29:33Z"}
 {"type": "firedrill_result", "id": "devto", "detail": "posted: dev.to pe publish ho gaya: https://dev.to/saanchit_kannsra_bbc5b7df/how-much-water-and-electricity-does-ai-use-openai-16p6\nArchive: drafts/d", "ts": "2026-12-10T01:29:35Z"}
 {"type": "link_content_ok", "id": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/how-much-water-and-electricity-does-ai-use-openai-16p6 (8/8 keywords, 5768 chars)", "ts": "2026-12-10T01:29:35Z"}
+{"type": "reject", "id": "pinterest", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:39:07Z"}
+{"type": "firedrill", "id": "pinterest", "detail": "draft ready: Pinterest design pin: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:39:07Z"}
+{"type": "firedrill_result", "id": "pinterest", "detail": "failed: execution failed: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'\nFor more information check: https://develope", "ts": "2026-12-10T01:39:08Z"}
