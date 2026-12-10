@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-10
 
-Updated: 03:35 IST | Pending manual: 82 | Naye scan me: 9
+Updated: 03:44 IST | Pending manual: 86 | Naye scan me: 9
 
 - [setup] x: setup/secret fail - X token nahi mila: refresh fail (400): {"error":"invalid_request","error_description":"Value passed  (since 2026-12-10, id: setup:x:x token nahi mila: refresh fail (400): {"error":"invalid_req)
 - [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' (since 2026-12-10, id: setup:pinterest:account watcher: published link dead/nahi khul raha (http 40)
@@ -9,6 +9,6 @@ Updated: 03:35 IST | Pending manual: 82 | Naye scan me: 9
 - [payment] itch.io payout connect karo (PayPal/Payoneer) (since 2026-12-10, id: itchio_payout)
 - [payment] Apify payout connect karo (PayPal) (since 2026-12-10, id: apify_payout)
 - [monetization] Channel subscriber-unlock monetization setup (since 2026-12-10, id: subscriber_unlock)
-- [other] [x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796940170)
-- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796940167)
+- [other] [x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796940721)
+- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796940718)
 - [other] Telegram channel ki DP banao/set karo (since 2026-12-10, id: channel_dp)
