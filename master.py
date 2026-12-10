@@ -51,6 +51,20 @@ def _bot_section() -> list:
             else "abhi tak koi sale nahi (poll live hai)"
         )
         approvals = state.get("pending", []) or []
+        brain_fails = 0
+        cutoff = time.strftime(
+            "%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 24 * 3600)
+        )
+        for e in errorbox.load_errors(400):
+            if e.get("work") == "brain" and e.get("ts", "") >= cutoff:
+                brain_fails += 1
+        pace_count = 0
+        try:
+            with open(os.path.join(config.STATE_DIR, "overrides.json"), encoding="utf-8") as handle:
+                pace_count = sum(1 for v in json.load(handle).values() if isinstance(v, dict) and "interval" in v)
+        except (OSError, ValueError):
+            pass
+        sha = os.getenv("GITHUB_SHA", "")[:7]
         return [
             f"🤖 Bot: {alive}",
             f"⚙️ Last Actions: {watchdog.last_action_run()}",
@@ -61,6 +75,8 @@ def _bot_section() -> list:
             f"📊 Aaj: {watchdog.today_line(state)}",
             f"💰 Earnings: {earnings_str}",
             f"✅ Approvals pending: {len(approvals)}" + (" (Yes/No ka intezaar - /pending)" if approvals else ""),
+            f"🧠 Brain 24h: {'🔴 ' + str(brain_fails) + ' fail - 🔴 content ruk sakta hai' if brain_fails else 'sab theek ✅'}",
+            f"⚖️ Pace overrides: {pace_count} works slowed (manager autofix)",
         ]
     except Exception as exc:
         return [f"🤖 Bot section fail: {type(exc).__name__}: {str(exc)[:100]}"]
@@ -104,10 +120,9 @@ def _managers_section(state: dict) -> list:
             failed = failed_map.get(w.name, 0) or 0
             last = last_run.get(w.name, 0)
             overdue = (not last) or (now - last > w.interval_seconds * 1.5)
-            if failed or overdue or posted == 0:
-                flag = "🔴" if (failed or overdue) else "🟡"
+            if failed or overdue:
                 age = f", {int((now - last) / 3600)}h se run nahi" if last else ", kabhi nahi chala"
-                bad.append((flag, f"{w.name}: {posted}✓/{failed}✗{age if overdue else ''}"))
+                bad.append(("🔴", f"{w.name}: {posted}✓/{failed}✗{age if overdue else ''}"))
             elif posted:
                 link = links.get(w.name, "")
                 good.append(f"{w.name}: {posted}✓" + (f" - {link[:70]}" if link else ""))
@@ -174,7 +189,11 @@ def _reminder_section() -> tuple[list, list]:
 def build_report() -> str:
     state = _load_state()
     manual_items = []
-    lines = [f"📊 MASTER REPORT — {_ist_now()} IST (har 2 ghante)", SEP]
+    sha = os.getenv("GITHUB_SHA", "")[:7]
+    header = f"📊 MASTER REPORT — {_ist_now()} IST (har 2 ghante)"
+    if sha:
+        header += f" | build {sha}"
+    lines = [header, SEP]
 
     lines.extend(_bot_section())
     lines.append(SEP)

@@ -1259,3 +1259,17 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 3. Managers section upgrade: posted works ke last links bhi dikhte hain
    (state today.last_link), dikkat wale + "Theek" list dono.
 4. Tests: T1-T5 PASS + earnings disk-inject test PASS. Compile OK.
+
+## Round: Master report deep audit 2 - 3 additions + 1 noise fix
+1. NAYA: 🧠 Brain 24h line - brain fails count (nim/gemini/groq/github
+   models). Fail > 0 => "content ruk sakta hai" warning. Pehle brains
+   down hone par master me kuch nahi dikhta tha.
+2. NAYA: ⚖️ Pace overrides line - kitne works manager ne slow kiye
+   (overrides.json count). Manager autofix ki visibility.
+3. NAYA: build SHA header me - kaunsa deploy chal raha hai.
+4. NOISE FIX: on-schedule works (60h/7d interval) jo aaj post nahi hue
+   unhe ab 🟡 flag nahi hota - sirf failed ya overdue par flag. False
+   alarms khatam (live test: ads_revenue 1h pehle chala, posted==0,
+   ab flagged nahi).
+5. Tests N1-N6 PASS (brain count live 5, pace count live 1, no-false-flag).
+   Compile OK.
