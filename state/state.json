@@ -29,7 +29,8 @@
     "buttondown": 1796901140.601085,
     "telegram_channel": 1796901140.601085,
     "stars_paid_media": 1796901140.601085,
-    "star_subscriptions": 1796901140.601085
+    "star_subscriptions": 1796901140.601085,
+    "suggested_posts": 1796901140.601085
   },
   "firedrill_done": [
     "ads_revenue",
@@ -75,7 +76,8 @@
       "buttondown": 1,
       "telegram_channel": 1,
       "stars_paid_media": 1,
-      "star_subscriptions": 1
+      "star_subscriptions": 1,
+      "suggested_posts": 1
     },
     "posted": {
       "article": 1,
@@ -86,7 +88,8 @@
       "bluesky": 1,
       "telegram_channel": 1,
       "stars_paid_media": 1,
-      "star_subscriptions": 1
+      "star_subscriptions": 1,
+      "suggested_posts": 1
     },
     "failed": {
       "hashnode": 1,
