@@ -30,7 +30,8 @@
     "telegram_channel": 1796899256.0640728,
     "stars_paid_media": 1796899256.0640728,
     "star_subscriptions": 1796899256.0640728,
-    "suggested_posts": 1796899256.0640728
+    "suggested_posts": 1796899256.0640728,
+    "ads_revenue": 1796899256.0640728
   },
   "firedrill_done": [
     "ads_revenue",
@@ -77,7 +78,8 @@
       "telegram_channel": 1,
       "stars_paid_media": 1,
       "star_subscriptions": 1,
-      "suggested_posts": 1
+      "suggested_posts": 1,
+      "ads_revenue": 1
     },
     "posted": {
       "article": 1,
