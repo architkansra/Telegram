@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-10
 
-Updated: 01:49 IST | Pending manual: 26 | Naye scan me: 11
+Updated: 01:53 IST | Pending manual: 31 | Naye scan me: 11
 
 - [setup] dead_link: setup/secret fail - https://api.pinterest.com/v5/boards': HTTP 401 (since 2026-12-10, id: setup:dead_link:https://api.pinterest.com/v5/boards': http 401)
 - [setup] link_no_content: setup/secret fail - https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401: page live hai par hamara content nahi  (since 2026-12-10, id: setup:link_no_content:https://developer.mozilla.org/en-us/docs/web/http/status/401)
@@ -12,5 +12,5 @@ Updated: 01:49 IST | Pending manual: 26 | Naye scan me: 11
 - [payment] itch.io payout connect karo (PayPal/Payoneer) (since 2026-12-10, id: itchio_payout)
 - [payment] Apify payout connect karo (PayPal) (since 2026-12-10, id: apify_payout)
 - [monetization] Channel subscriber-unlock monetization setup (since 2026-12-10, id: subscriber_unlock)
-- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796933763)
+- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796934061)
 - [other] Telegram channel ki DP banao/set karo (since 2026-12-10, id: channel_dp)
