@@ -1,6 +1,62 @@
 {
   "items": [
     {
+      "id": "user:1796947080",
+      "title": "[live:wordpress] Delete this placeholder post entirely; it is not a real article.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:58:00Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947072",
+      "title": "[live:telegraph] Complete the missing content in the EY Trend Radar table or truncate cleanly with a 'Read more' link.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:57:52Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947052",
+      "title": "[live:telegram_channel] Replace with the full text content of the Telegram post (saanchitagents/8) including message, media, and context",
+      "category": "fix_order",
+      "since": "2026-12-10T23:57:32Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947041",
+      "title": "[live:stars_paid_media] Replace with actual Telegram post content or proper rendered embed; remove raw widget code",
+      "category": "fix_order",
+      "since": "2026-12-10T23:57:21Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947032",
+      "title": "[live:star_subscriptions] Replace with a short human intro (1-2 lines) explaining what the Telegram post covers, then keep the embed.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:57:12Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947020",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:57:00Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947019",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:56:59Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796946874",
       "title": "[live:social] Provide the actual published post text/URL for the 'social' work so I can peek and judge against siblings.",
       "category": "fix_order",
@@ -21,22 +77,6 @@
       "title": "[live:wordpress] Replace with actual human-written content specific to this work, or delete this placeholder post.",
       "category": "fix_order",
       "since": "2026-12-10T23:54:09Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796946833",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:53:53Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796946832",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:53:52Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -1299,6 +1339,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T23:55:19Z",
+  "updated": "2026-12-10T23:59:29Z",
   "last_digest": 1796944362.0771444
 }
