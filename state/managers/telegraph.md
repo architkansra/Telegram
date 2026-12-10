@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 01:01 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 0 | autofix 1 / manual 0 / escalate 5
+Updated: 01:07 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 0 | autofix 1 / manual 0 / escalate 6
 
-## Fails & wajah (6 recent)
+## Fails & wajah (7 recent)
 
 - [2026-12-10T08:21] firedrill: propose 300s timeout - draft hi nahi bana
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -33,5 +33,10 @@ Errors (ledger): 6 | Events: 0 | autofix 1 / manual 0 / escalate 5
 - [2026-12-10T19:23] live manager: broken - The article abruptly ends mid-sentence and is incomplete
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Remove this post from the live site
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:33] live manager: broken - Post cuts off mid-sentence at 'Why it matte' inside the evidence table, leaving the article incomplete and unreadable.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the truncated table row ('Why it matters'), finish section 3.1 and any following sections, then republish the full article.
   - manager action: escalated: Mistral deep-check pending
 
