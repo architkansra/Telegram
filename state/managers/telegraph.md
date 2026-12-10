@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 00:51 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 0 | autofix 1 / manual 0 / escalate 4
+Updated: 00:54 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 1 / manual 0 / escalate 5
 
-## Fails & wajah (5 recent)
+## Fails & wajah (6 recent)
 
 - [2026-12-10T08:21] firedrill: propose 300s timeout - draft hi nahi bana
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -28,5 +28,10 @@ Errors (ledger): 5 | Events: 0 | autofix 1 / manual 0 / escalate 4
 - [2026-12-10T19:18] live manager: broken - Post cuts off mid-sentence at "Why it matte" in the EY findings table and bears a future publication date of 10 December 2026.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Republish the complete article with a corrected publication date (2024 or 2025) and the full EY Trend Radar findings table including all four findings
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:23] live manager: broken - The article abruptly ends mid-sentence and is incomplete
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Remove this post from the live site
   - manager action: escalated: Mistral deep-check pending
 
