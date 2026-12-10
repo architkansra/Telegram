@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 05:07 IST | Aaj: 3 posted / 0 failed / 0 draft
-Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 05:11 IST | Aaj: 3 posted / 0 failed / 0 draft
+Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T21:38] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' — incomplete publication.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the truncated section 2.2 and any following sections, then republish; if the full article cannot be recovered, delete this draft.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T21:51] live manager: duplicate|broken - Post is truncated and duplicates content on telegram, telegraph, and wordpress.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:28] live manager: broken - Post cuts off mid-sentence at the source citation: 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It"'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the truncated source line (e.g., 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It's an Accelerator" (2026)') and republish.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:39] live manager: broken - Post ends abruptly mid-sentence at 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It'' — citation and likely final paragraph are cut off.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Republish the complete article with full source citation and any missing closing content; ensure the devto editor shows the entire piece before hittin
   - manager action: escalated: Mistral deep-check pending
 
