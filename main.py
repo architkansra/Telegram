@@ -445,10 +445,6 @@ async def run_once() -> None:
             del reminders[pid]
 
     last_run = state.get("last_run", {})
-    today = time.strftime("%Y-%m-%d", time.gmtime())
-    today_state = state.get("today", {})
-    if today_state.get("date") != today:
-        today_state = {"date": today, "counts": {}}
     now = time.time()
     for agent in agents:
         if now - last_run.get(agent.name, 0) < agent.interval_seconds:
@@ -456,12 +452,12 @@ async def run_once() -> None:
         try:
             await agent.tick()
             last_run[agent.name] = now
-            counts = today_state.setdefault("counts", {})
-            counts[agent.name] = counts.get(agent.name, 0) + 1
+            state_store.record_tick(agent.name)
         except Exception:
             logging.exception("agent %s tick failed", agent.name)
-        state["today"] = today_state
         state["last_run"] = last_run
+        fresh = state_store.load()
+        state["today"] = fresh.get("today", {})
         state_store.save(state)
         try:
             import json as json_mod

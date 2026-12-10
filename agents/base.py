@@ -74,6 +74,10 @@ class BaseAgent:
                 status = result_status(result)
                 attempts += 1
             logging.info("work %s result=%s: %s", proposal.job, status, (result or "")[:300])
+            import state_store
+
+            first_link = next(iter(dict.fromkeys(re.findall(r"https?://\S+", result or ""))), "")
+            state_store.record_result(proposal.job, status, first_link)
             body = f"{proposal.summary()}\n\nResult: {result}"
             links = re.findall(r"https?://\S+", result or "")
             if links:

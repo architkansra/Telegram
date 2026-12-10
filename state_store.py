@@ -43,3 +43,37 @@ def save(state: dict) -> None:
     os.makedirs(config.STATE_DIR, exist_ok=True)
     with open(path(), "w", encoding="utf-8") as handle:
         json.dump(state, handle, indent=2)
+
+
+def today_date() -> str:
+    import time
+
+    return time.strftime("%Y-%m-%d", time.gmtime())
+
+
+def _fresh_today() -> dict:
+    return {"date": today_date(), "counts": {}, "posted": {}, "failed": {}, "draft": {}, "last_link": {}}
+
+
+def record_tick(work: str) -> None:
+    state = load()
+    today = state.get("today", {})
+    if today.get("date") != today_date():
+        today = _fresh_today()
+    counts = today.setdefault("counts", {})
+    counts[work] = counts.get(work, 0) + 1
+    state["today"] = today
+    save(state)
+
+
+def record_result(work: str, status: str, link: str = "") -> None:
+    state = load()
+    today = state.get("today", {})
+    if today.get("date") != today_date():
+        today = _fresh_today()
+    bucket = today.setdefault(status if status in ("posted", "failed", "draft") else "posted", {})
+    bucket[work] = bucket.get(work, 0) + 1
+    if link:
+        today.setdefault("last_link", {})[work] = link
+    state["today"] = today
+    save(state)

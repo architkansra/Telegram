@@ -972,3 +972,16 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 3. main me sirf "Initialize repository" commit tha, ancestor nikla - pehli
    hi run me main fully catch-up, PR #1 auto-merged dikhega.
 4. Manual merge ki kabhi zaroorat nahi - user zero-click.
+
+## Round: Cadence updates + clean end-of-day report (user demand)
+1. Intervals: printify 8h->4h (din me 6), stars_paid_media 8h->6h (din me 4),
+   telegraph 8h->6h (din me 4). Report job 24h->6h (4 chances/din).
+2. Success tracking: base.tick ab har result ko state_store.record_result se
+   state.today.{posted,failed,draft}[work] + last_link[work] me record karta
+   hai. run_once ticks state_store.record_tick se (load-modify-save, stale
+   overwrite race khatam - main ab save se pehle fresh "today" pull karta hai).
+3. DailyReportAgent REWRITTEN: sirf 10 PM IST ke baad banta hai (din ka cycle
+   pura hone pe), per-website "planned vs posted/failed/draft" numbering +
+   last link, AAJ KA SCORE (bhejne the/successful/failed/draft/success rate).
+   AI tip hata diya (clean + brain quota bachao).
+4. Test: gate (din me report nahi), format, freq display (7 din/2.5 din) - pass.
