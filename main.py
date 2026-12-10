@@ -476,6 +476,10 @@ async def run_once() -> None:
     ]
     state_store.save(state)
     try:
+        errorbox.rebuild_daily_bomb_file()
+    except Exception:
+        logging.exception("daily bomb tracker rebuild fail")
+    try:
         sale_events = await errorbox.check_earnings(state)
         target = load_chat_id()
         if sale_events and target is not None:
@@ -617,6 +621,10 @@ async def fire_drill() -> None:
         lines.append("")
         for name, status, detail in results:
             lines.append(f"{marks.get(status, '\u274c')} {name.upper()} \u2014 {status}: {detail[:110]}")
+        try:
+            errorbox.rebuild_daily_bomb_file()
+        except Exception:
+            logging.exception("daily bomb tracker rebuild fail (drill)")
         target = load_chat_id()
         if target is not None:
             try:

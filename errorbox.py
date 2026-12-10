@@ -412,3 +412,90 @@ def load_errors(limit: int = 30) -> list:
         return [json.loads(line) for line in lines[-limit:] if line.strip()]
     except Exception:
         return []
+
+
+def rebuild_daily_bomb_file() -> str:
+    import config
+
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    bombs_dir = os.path.join(config.STATE_DIR, "bombs")
+    os.makedirs(bombs_dir, exist_ok=True)
+    path = os.path.join(bombs_dir, f"{today}.md")
+
+    def _read_today(path_ledger: str) -> list:
+        try:
+            with open(path_ledger, encoding="utf-8") as handle:
+                return [
+                    json.loads(line)
+                    for line in handle
+                    if line.strip() and today in line
+                ]
+        except OSError:
+            return []
+
+    errors = _read_today(ERRORS_PATH)
+    events = _read_today(MESSAGES_PATH)
+
+    def _ist(ts: str) -> str:
+        try:
+            utc = datetime.datetime.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S")
+            return (utc + datetime.timedelta(hours=5, minutes=30)).strftime("%I:%M %p")
+        except ValueError:
+            return "?"
+
+    by_work = {}
+    for entry in errors:
+        by_work.setdefault(entry.get("work", "?"), []).append(entry)
+
+    by_kind = {}
+    for entry in events:
+        by_kind.setdefault(entry.get("type", "?"), []).append(entry)
+
+    lines = [f"# \U0001f4a3 BOMB TRACKER \u2014 {today}", ""]
+    lines.append(f"Updated: {time.strftime('%I:%M %p', time.gmtime())} UTC | Errors: {len(errors)} | Events: {len(events)}")
+    lines.append("")
+
+    lines.append(f"## \U0001f534 ERRORS ({len(errors)})")
+    lines.append("")
+    if by_work:
+        for work in sorted(by_work, key=lambda w: -len(by_work[w])):
+            items = by_work[work]
+            lines.append(f"### {work} ({len(items)})")
+            for item in items:
+                lines.append(f"- [{_ist(item.get('ts', ''))}] {item.get('detail', '')[:200]}")
+                if item.get("heal"):
+                    lines.append(f"  - \U0001f527 heal: {item['heal'][:150]}")
+            lines.append("")
+    else:
+        lines.append("Aaj koi error nahi mila \u2705")
+        lines.append("")
+
+    lines.append(f"## \U0001f4e1 BOMBS/EVENTS ({len(events)})")
+    lines.append("")
+    for kind in sorted(by_kind, key=lambda k: -len(by_kind[k])):
+        items = by_kind[kind]
+        sample = items[-1].get("detail", "")[:120]
+        lines.append(f"- **{kind}**: {len(items)}x (last: {sample})")
+    lines.append("")
+
+    lines.append("## \U0001f3af FIX LIST (aaj ke open issues)")
+    lines.append("")
+    seen = set()
+    fix_count = 0
+    for entry in reversed(errors):
+        key = (entry.get("work"), entry.get("detail", "")[:60])
+        if key in seen:
+            continue
+        seen.add(key)
+        fix_count += 1
+        lines.append(f"- [ ] {entry.get('work')}: {entry.get('detail', '')[:150]}")
+    if not fix_count:
+        lines.append("- Kuch fix karna nahi hai \u2705")
+    lines.append("")
+
+    try:
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(lines))
+    except OSError:
+        logging.exception("bomb tracker file write fail")
+    return path

@@ -998,3 +998,13 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    state flag se dedupe).
 3. Saare purane suites (dupe/retry/postretry/linkcontent/platform/braincb/
    firedrill) PASS. Compile OK.
+
+## Round: Daily Bomb Tracker file (user demand)
+1. errorbox.rebuild_daily_bomb_file(): state/bombs/YYYY-MM-DD.md - roz ki
+   file, har run pe rebuild hoti hai. Sections: ERRORS (work-wise, IST time,
+   heal notes), BOMBS/EVENTS (kind-wise counts), FIX LIST (open issues,
+   dedupe ke saath).
+2. Hooks: run_once end + fire_drill end. state/ commit step file ko repo me
+   auto-commit karta hai - purani dino ki files bhi git history me safe.
+3. Test: asli ledger se render - pages 401 commit-fail bhi pakda (wo purane
+   failed runs ka asli issue tha). Compile OK.
