@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: star_subscriptions
 
-Updated: 04:28 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:35 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T20:32] live manager: broken - Post displays raw Telegram embed script instead of rendered, human-readable content
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace the raw embed script with the actual Telegram post content (text, images, media) from https://t.me/saanchitagents/10, or delete this post if e
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T20:40] live manager: broken - Post displays raw Telegram widget embed code instead of actual content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:51] live manager: broken - Post shows raw Telegram widget embed script instead of rendered content or human-readable summary
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace with actual text content from Telegram post saanchitagents/10, or delete if it duplicates the agentic AI paradox topic already covered in tele
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:00] live manager: broken - Post contains only a Telegram embed script tag with no visible content, title, or summary — just raw widget code.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace with the actual Telegram post content (text, media, link) or delete if the embed failed to render.
   - manager action: escalated: Mistral deep-check pending
 
