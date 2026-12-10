@@ -219,7 +219,7 @@ def scan() -> dict:
             if any(m in detail for m in managers.SETUP_MARKERS):
                 _ensure(
                     items,
-                    f"setup:{e.get('work', '?')}:{e.get('ts', '')}",
+                    f"setup:{e.get('work', '?')}:{e.get('detail', '')[:60].strip().lower()}",
                     f"{e.get('work', '?')}: setup/secret fail - {e.get('detail', '')[:100]}",
                     "setup",
                 )
@@ -291,6 +291,16 @@ def scan() -> dict:
         if existing is None:
             _ensure(items, seed["id"], seed["title"], seed["category"])
             found += 1
+
+    seen_titles = set()
+    deduped = []
+    for i in sorted(items, key=lambda x: x.get("since", ""), reverse=True):
+        key = (i.get("category"), i.get("title", "")[:80])
+        if key in seen_titles:
+            continue
+        seen_titles.add(key)
+        deduped.append(i)
+    items = deduped
 
     open_count = sum(1 for i in items if i.get("status") != "done")
     data["items"] = items

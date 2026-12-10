@@ -2201,6 +2201,22 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       escalation id-key test PASS, py_compile+pyflakes 4 files clean,
       4 regression suites PASS, bomb_scan 18.
 
+### Round 102 — A-to-z sub-report scan + reminder duplicate fix
+   Saari sub-reports gin'een (auditor, audit_manager, account_watcher,
+      live_manager, main_audit, bombs, reminders): auditor 22/22 green
+      (Round 99 live verify), tumblr ab reminders me visible (Round 99
+      markers live), x dupe-regen kaam kar raha, live-peek orders auto-
+      repost queue me ja rahe, main_audit 4/4.
+   1 NAYA bug mila + fix: reminder setup items DUPLICATE - id me ts
+      tha (setup:{work}:{ts}) to same fail ka har cycle naya item
+      (pinterest x4). Fixes (reminder.py): (a) stable id
+      setup:{work}:{detail[:60]} - same fail = same item; (b) scan()
+      me dedup sweep - (category, title) key par newest since rakhkar
+      purane duplicates collapse (data me persist hota hai).
+   Verify: dedup sweep test PASS (3 items -> 2, newest kept), setup
+      markers intact, py_compile+pyflakes clean, 4 regression suites
+      PASS, bomb_scan 18.
+
 ## STANDING PLAN — PERFECTIONIST ROUND (Round 1 of the cycle, user-approved)
 Naam: PERFECTIONIST ROUND - har 30-min master report se system ko
 PERFECTION tak le jaana hai. Jab bhi user report dega (paste ya /master
