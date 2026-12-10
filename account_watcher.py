@@ -70,7 +70,9 @@ async def _watch_one(work: str, hashes: dict, last_links: dict, dupe_errors: lis
     link = last_links.get(work, "")
     if link:
         alive, note = await _link_alive(link)
-        if alive:
+        if note == "HTTP 429":
+            notes.append(f"⏳ rate-limit ({note}) - link check skip, agli cycle me dobara")
+        elif alive:
             notes.append(f"✅ last post LIVE ({note})")
         else:
             detail = f"last post ka link dead/mismatch ({note}) - post delete ya fix + repost karo"

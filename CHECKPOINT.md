@@ -2139,6 +2139,31 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
    Pending user-action (bot fix nahi kar sakta): Pinterest re-auth,
       X_CLIENT_ID/SECRET, Printify/itch/Apify payout, channel DP.
 
+### Round 99 — 00:59 report element-by-element deep audit (3 naye root-cause fixes)
+   Har report element check kiya: Bot ALIVE ok, Pages ok, cancels
+      root-caused (purane push-era runs, poke-guard ke baad zero -
+      age-out honge), brain fails external quota (cooldown self-heal).
+   Naye bot-fixable gaps mile + fix:
+   1. AUDITOR "lazy" false alarms (auditor.py): reported<actual sirf
+      timing artifact tha - manager report T pe likhi, auditor baad me
+      chala, beech me naye errors aa gaye. Ab _ledger_error_counts_until
+      (report mtime) - sirf report se pehle ke ledger errors gine.
+      Unit test PASS (mid-time filter 2->1, None->2).
+   2. AUTH FAILURES invisible the (managers.py): SETUP_MARKERS me
+      unauthorized/401 nahi tha - tumblr 401 kabhi reminder/TERA-KAAM
+      me nahi gaya. Ab "unauthorized", "unable to authenticate",
+      "invalid oauth", "401", "http 403" markers - classify manual =>
+      escalate + reminder auto-banta hai. Test: tumblr 401 -> manual
+      PASS, wordpress 429 -> autofix PASS.
+   3. RATE-LIMIT false dead-post (account_watcher.py): HTTP 429 link
+      check ab "transient" - koi issue/reminder/repost nahi, agli
+      cycle dobara check. (wordpress 429 TERA KAAM se hatega.)
+   Tumblr 401 root: OAuth creds invalid - USER ko naye
+      TUMBLR_OAUTH_TOKEN/SECRET (ab reminder me dikhega). Hashnode/x
+      fail = brains down (self-heal) + X secrets (user).
+   Verify: py_compile+pyflakes 3 files clean, 3 fix unit tests PASS,
+      4 regression suites PASS, bomb_scan 18 (no regression).
+
 ## STANDING PLAN — PERFECTIONIST ROUND (Round 1 of the cycle, user-approved)
 Naam: PERFECTIONIST ROUND - har 30-min master report se system ko
 PERFECTION tak le jaana hai. Jab bhi user report dega (paste ya /master

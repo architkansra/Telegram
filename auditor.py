@@ -54,6 +54,19 @@ def _ledger_error_counts() -> dict:
     return counts
 
 
+def _ledger_error_counts_until(until_epoch: float | None) -> dict:
+    counts = {}
+    for e in errorbox.load_errors(400):
+        if until_epoch is not None:
+            try:
+                if errorbox._parse_utc(e.get("ts", "")) > until_epoch:
+                    continue
+            except Exception:
+                pass
+        counts[e.get("work", "?")] = counts.get(e.get("work", "?"), 0) + 1
+    return counts
+
+
 def _parse_report_count(path: str) -> int:
     try:
         with open(path, encoding="utf-8") as handle:
@@ -114,7 +127,6 @@ def audit() -> dict:
     findings = []
     manager_scores = {}
 
-    ledger_counts = _ledger_error_counts()
     pending_esc = _pending_escalations()
 
     catalog_works = []
@@ -149,7 +161,11 @@ def audit() -> dict:
             )
             continue
         reported = _parse_report_count(path)
-        actual = ledger_counts.get(work, 0)
+        try:
+            report_mtime = os.path.getmtime(path)
+        except OSError:
+            report_mtime = None
+        actual = _ledger_error_counts_until(report_mtime).get(work, 0)
         if reported < 0:
             manager_scores[work] = "🔴 corrupt"
             findings.append(

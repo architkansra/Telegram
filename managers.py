@@ -37,6 +37,11 @@ SETUP_MARKERS = (
     "not configured",
     "add secret",
     "no_",
+    "unauthorized",
+    "unable to authenticate",
+    "invalid oauth",
+    "401",
+    "http 403",
 )
 MAX_INTERVAL = 86400
 
