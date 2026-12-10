@@ -276,8 +276,23 @@ async def regenerate_after_reject(old) -> None:
         return
     for proposal in proposals:
         proposal.id = f"{old.job}-re-{uuid.uuid4().hex[:8]}"
-        await approval_queue.submit(proposal)
-        await notify(proposal)
+        if proposal.requires_approval:
+            await approval_queue.submit(proposal)
+            await notify(proposal)
+            continue
+        result = await approval_queue.auto_execute(proposal)
+        from agents.base import result_status
+
+        status = result_status(result)
+        report = Proposal(
+            id=f"{proposal.id}-auto",
+            job=proposal.job,
+            title=proposal.title,
+            body=f"{proposal.summary()}\n\nResult: {result}",
+            requires_approval=False,
+            payload={"post_status": status},
+        )
+        await notify(report)
 
 
 async def track_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
