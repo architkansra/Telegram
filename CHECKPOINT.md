@@ -1845,3 +1845,26 @@ Seekha: loop isolation rule - jahan bhi for-loop me async kaam ho jisme
 items ek-dusre par depend nahi karte, wahan per-item try/bomb zaruri hai.
 Aur PTB handlers: har handler ka apna try YA global error handler - humne
 per-handler try chuna (bomb ke saath, sirf log se behtar).
+
+## Round 41 — BOMB SCAN ROUND 4: saare Telegram command handlers
+Handler-by-handler scan kiya (20 handlers). 7 BINA bomb ke mile the: start,
+pending, status, jobs_cmd, addtopic, track_cmd, setinterval (tail). Ye
+handlers crash par sirf process_update ka generic bomb lagta (kaam chalau),
+lekin user ko kuch nahi dikhta tha aur kaaran ledger me fuzzy hota.
+
+Naye bombs (har ek me: bomb + user ko ❌ reply jahan possible):
+1. /start - chat_id save + reply fail => bomb "telegram".
+2. /pending - queue read/format fail => bomb "telegram".
+3. /status, /jobs - reply fail => bomb "telegram".
+4. /addtopic - settings.set (overrides.json write) fail => bomb "article" +
+   user reply.
+5. /track - missed_works/build_agents fail => bomb "telegram" + user reply.
+6. /setinterval tail - settings write fail => bomb "settings" + user reply.
+
+Ab 20/20 handlers protected (automated check: har async def (update) ke
+body me except present). process_update per-update wrap + _dispatch_command
+per-command wrap already tha.
+
+Seekha: scan automation banani chahiye - ek chhota shell loop (handler list
+nikalo, except count karo) ne kaam 10x tez kar diya. Agli baar pehle loop,
+phir haath.

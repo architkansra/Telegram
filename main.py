@@ -193,64 +193,95 @@ async def notify(proposal) -> None:
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    save_chat_id(update.effective_chat.id)
-    await update.message.reply_text(
-        "Bot live. Agents are running 24/7.\n"
-        "You will get proposals here with Yes/No buttons.\n"
-        "Commands:\n"
-        "/jobs - active jobs and schedules\n"
-        "/addtopic <text> - add article topic\n"
-        "/setinterval <job> <seconds> - change schedule\n"
-        "/pending - list queued proposals\n"
-        "/status - agent status\n"
-        "/processaudit - research->posting process audit report\n"
-        "/accountwatch - har account ka error/duplicate report\n"
-        "/livemanager - live web se har post ka brain-verdict peek\n"
-        "/suggestions - 4-brain council ka improvement/market/money suggestion report"
-    )
+    try:
+        save_chat_id(update.effective_chat.id)
+        await update.message.reply_text(
+            "Bot live. Agents are running 24/7.\n"
+            "You will get proposals here with Yes/No buttons.\n"
+            "Commands:\n"
+            "/jobs - active jobs and schedules\n"
+            "/addtopic <text> - add article topic\n"
+            "/setinterval <job> <seconds> - change schedule\n"
+            "/pending - list queued proposals\n"
+            "/status - agent status\n"
+            "/processaudit - research->posting process audit report\n"
+            "/accountwatch - har account ka error/duplicate report\n"
+            "/livemanager - live web se har post ka brain-verdict peek\n"
+            "/suggestions - 4-brain council ka improvement/market/money suggestion report"
+        )
+    except Exception as exc:
+        logging.exception("/start fail")
+        import errorbox
+
+        errorbox.record_error("telegram", f"/start fail: {type(exc).__name__}: {str(exc)[:120]}", heal="chat_id save / reply fail - dobara /start bhejo")
 
 
 async def pending(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    ids = approval_queue.pending_ids()
-    if not ids:
-        await update.message.reply_text("No pending proposals.")
-        return
-    lines = []
-    for number, proposal_id in enumerate(ids, 1):
-        proposal = approval_queue.get(proposal_id)
-        if proposal is not None:
-            lines.append(f"{number}. [{proposal.job.upper()}] {proposal.title}")
-    await update.message.reply_text("\U0001f4dd Pending approvals:\n\n" + "\n\n".join(lines))
+    try:
+        ids = approval_queue.pending_ids()
+        if not ids:
+            await update.message.reply_text("No pending proposals.")
+            return
+        lines = []
+        for number, proposal_id in enumerate(ids, 1):
+            proposal = approval_queue.get(proposal_id)
+            if proposal is not None:
+                lines.append(f"{number}. [{proposal.job.upper()}] {proposal.title}")
+        await update.message.reply_text("\U0001f4dd Pending approvals:\n\n" + "\n\n".join(lines))
+    except Exception as exc:
+        logging.exception("/pending fail")
+        import errorbox
+
+        errorbox.record_error("telegram", f"/pending fail: {type(exc).__name__}: {str(exc)[:120]}", heal="queue check karo - dobara /pending bhejo")
 
 
 async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    registered = ", ".join(sorted(approval_queue.pending_ids())) or "none"
-    await update.message.reply_text(
-        f"Queue running. Pending: {registered}\n"
-        f"Repo: {config.GITHUB_REPO}\n"
-        f"Branch: {config.GITHUB_BRANCH}"
-    )
+    try:
+        registered = ", ".join(sorted(approval_queue.pending_ids())) or "none"
+        await update.message.reply_text(
+            f"Queue running. Pending: {registered}\n"
+            f"Repo: {config.GITHUB_REPO}\n"
+            f"Branch: {config.GITHUB_BRANCH}"
+        )
+    except Exception as exc:
+        logging.exception("/status fail")
+        import errorbox
+
+        errorbox.record_error("telegram", f"/status fail: {type(exc).__name__}: {str(exc)[:120]}")
 
 
 async def jobs_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    lines = [f"{name}: every {agent.interval_seconds}s" for name, agent in agents_by_name.items()]
-    await update.message.reply_text(
-        "Active jobs:\n"
-        + ("\n".join(lines) if lines else "none")
-        + "\n\n/addtopic <text> - article topic add karo\n"
-        "/setinterval <job> <seconds> - job ka schedule badlo"
-    )
+    try:
+        lines = [f"{name}: every {agent.interval_seconds}s" for name, agent in agents_by_name.items()]
+        await update.message.reply_text(
+            "Active jobs:\n"
+            + ("\n".join(lines) if lines else "none")
+            + "\n\n/addtopic <text> - article topic add karo\n"
+            "/setinterval <job> <seconds> - job ka schedule badlo"
+        )
+    except Exception as exc:
+        logging.exception("/jobs fail")
+        import errorbox
+
+        errorbox.record_error("telegram", f"/jobs fail: {type(exc).__name__}: {str(exc)[:120]}")
 
 
 async def addtopic(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    text = " ".join(context.args).strip()
-    agent = agents_by_name.get("article")
-    if not text or agent is None:
-        await update.message.reply_text("Usage: /addtopic <article topic>")
-        return
-    agent.topics.append(text)
-    settings.set("article", "topics", agent.topics)
-    await update.message.reply_text(f"Topic added: {text}")
+    try:
+        text = " ".join(context.args).strip()
+        agent = agents_by_name.get("article")
+        if not text or agent is None:
+            await update.message.reply_text("Usage: /addtopic <article topic>")
+            return
+        agent.topics.append(text)
+        settings.set("article", "topics", agent.topics)
+        await update.message.reply_text(f"Topic added: {text}")
+    except Exception as exc:
+        logging.exception("/addtopic fail")
+        import errorbox
+
+        errorbox.record_error("article", f"/addtopic fail: {type(exc).__name__}: {str(exc)[:120]}", heal="overrides.json write fail ho sakta hai - dobara /addtopic bhejo")
+        await update.message.reply_text("❌ Topic add fail hua - bomb ledger me likh diya, dobara try karo")
 
 
 async def setinterval(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -267,9 +298,16 @@ async def setinterval(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     if agent is None or seconds < 60:
         await update.message.reply_text("Unknown job ya interval 60s se kam nahi ho sakta.")
         return
-    agent.interval_seconds = seconds
-    settings.set(name, "interval_seconds", seconds)
-    await update.message.reply_text(f"{name} interval set to {seconds}s")
+    try:
+        agent.interval_seconds = seconds
+        settings.set(name, "interval_seconds", seconds)
+        await update.message.reply_text(f"{name} interval set to {seconds}s")
+    except Exception as exc:
+        logging.exception("/setinterval fail")
+        import errorbox
+
+        errorbox.record_error("settings", f"/setinterval fail ({name}): {type(exc).__name__}: {str(exc)[:120]}", heal="overrides.json write fail - dobara /setinterval bhejo")
+        await update.message.reply_text("❌ Interval set fail hua - dobara try karo")
 
 
 async def regenerate_after_reject(old) -> None:
@@ -311,25 +349,30 @@ async def regenerate_after_reject(old) -> None:
 async def track_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     import errorbox
 
-    state = state_store.load()
-    agents = build_agents(load_jobs(config.JOBS_FILE)) + works.build_work_agents(
-        approval_queue, notify
-    )
-    missed = errorbox.missed_works(state, agents)
-    errs = errorbox.load_errors(10)
-    msgs = errorbox.load_messages(25)
-    lines = ["\U0001f4ca TRACK REPORT", ""]
-    lines.append(f"\U0001f4a5 MISSED ({len(missed)}):")
-    lines += [f"- {m}" for m in missed] or ["- koi nahi, sab on-time"]
-    lines.append("")
-    lines.append(f"\U0001f9a9 RECENT MESSAGES ({len(msgs)}):")
-    for m in msgs[-15:]:
-        mark = "\u2705" if m.get("ok") else ("\U0001f4dd" if m.get("type") in ("drafted", "button") else "\u274c")
-        lines.append(f"{mark} [{m.get('id', '-')}] {m.get('title') or m.get('type')}: {m.get('detail', '')[:80]}")
-    lines.append("")
-    lines.append(f"\U0001f9a7 RECENT ERRORS ({len(errs)}):")
-    lines += [f"- [{e['work']}] {e['detail'][:100]}" for e in errs[-8:]] or ["- koi error nahi"]
-    await update.message.reply_text("\n".join(lines)[:4000])
+    try:
+        state = state_store.load()
+        agents = build_agents(load_jobs(config.JOBS_FILE)) + works.build_work_agents(
+            approval_queue, notify
+        )
+        missed = errorbox.missed_works(state, agents)
+        errs = errorbox.load_errors(10)
+        msgs = errorbox.load_messages(25)
+        lines = ["\U0001f4ca TRACK REPORT", ""]
+        lines.append(f"\U0001f4a5 MISSED ({len(missed)}):")
+        lines += [f"- {m}" for m in missed] or ["- koi nahi, sab on-time"]
+        lines.append("")
+        lines.append(f"\U0001f9a9 RECENT MESSAGES ({len(msgs)}):")
+        for m in msgs[-15:]:
+            mark = "\u2705" if m.get("ok") else ("\U0001f4dd" if m.get("type") in ("drafted", "button") else "\u274c")
+            lines.append(f"{mark} [{m.get('id', '-')}] {m.get('title') or m.get('type')}: {m.get('detail', '')[:80]}")
+        lines.append("")
+        lines.append(f"\U0001f9a7 RECENT ERRORS ({len(errs)}):")
+        lines += [f"- [{e['work']}] {e['detail'][:100]}" for e in errs[-8:]] or ["- koi error nahi"]
+        await update.message.reply_text("\n".join(lines)[:4000])
+    except Exception as exc:
+        logging.exception("/track fail")
+        errorbox.record_error("telegram", f"/track fail: {type(exc).__name__}: {str(exc)[:120]}")
+        await update.message.reply_text("❌ Track report fail hua - bomb ledger me likh diya")
 
 
 async def resolve_and_reply(query, action: str, proposal_id: str, bot) -> None:
