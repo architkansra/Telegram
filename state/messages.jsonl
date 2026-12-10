@@ -72,3 +72,6 @@
 {"type": "reject", "id": "github_sponsors", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:31:22Z"}
 {"type": "firedrill", "id": "github_sponsors", "detail": "draft ready: Sponsors project update: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:31:22Z"}
 {"type": "firedrill_result", "id": "github_sponsors", "detail": "posted: Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.\nArchive: drafts/github_sponsors/2026-12-10-033122-how-muc", "ts": "2026-12-10T03:31:23Z"}
+{"type": "reject", "id": "mini_app", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:33:33Z"}
+{"type": "firedrill", "id": "mini_app", "detail": "draft ready: Mini App milestone: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:33:33Z"}
+{"type": "firedrill_result", "id": "mini_app", "detail": "failed: Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). Repo Settings -> Pages -> branch select ", "ts": "2026-12-10T03:33:36Z"}
