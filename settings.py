@@ -37,5 +37,7 @@ class Settings:
 
     def _save(self) -> None:
         os.makedirs(config.STATE_DIR, exist_ok=True)
-        with open(self.path, "w", encoding="utf-8") as handle:
+        tmp = self.path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as handle:
             json.dump(self.overrides, handle, indent=2)
+        os.replace(tmp, self.path)
