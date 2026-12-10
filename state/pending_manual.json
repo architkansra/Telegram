@@ -1,1 +1,61 @@
-{"items": []}
+{
+  "items": [
+    {
+      "id": "setup:x:2026-12-10T10:47:42Z",
+      "title": "x: setup/secret fail - X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se",
+      "category": "setup",
+      "since": "2026-12-10T11:11:42Z",
+      "last_reminded": 1796901102.5575407,
+      "status": "open"
+    },
+    {
+      "id": "expiry:PINTEREST_TOKEN",
+      "title": "PINTEREST_TOKEN 7h me expire (2026-12-10T18:34:00Z) - re-auth karo",
+      "category": "expiry",
+      "since": "2026-12-10T11:11:42Z",
+      "last_reminded": 1796901102.5575407,
+      "status": "open"
+    },
+    {
+      "id": "printify_payout",
+      "title": "Printify payout connect karo (PayPal/Payoneer)",
+      "category": "payment",
+      "since": "2026-12-10T11:11:42Z",
+      "last_reminded": 1796901102.5575407,
+      "status": "open"
+    },
+    {
+      "id": "itchio_payout",
+      "title": "itch.io payout connect karo (PayPal/Payoneer)",
+      "category": "payment",
+      "since": "2026-12-10T11:11:42Z",
+      "last_reminded": 1796901102.5575407,
+      "status": "open"
+    },
+    {
+      "id": "apify_payout",
+      "title": "Apify payout connect karo (PayPal)",
+      "category": "payment",
+      "since": "2026-12-10T11:11:42Z",
+      "last_reminded": 1796901102.5575407,
+      "status": "open"
+    },
+    {
+      "id": "channel_dp",
+      "title": "Telegram channel ki DP banao/set karo",
+      "category": "other",
+      "since": "2026-12-10T11:11:42Z",
+      "last_reminded": 1796901102.5575407,
+      "status": "open"
+    },
+    {
+      "id": "subscriber_unlock",
+      "title": "Channel subscriber-unlock monetization setup",
+      "category": "monetization",
+      "since": "2026-12-10T11:11:42Z",
+      "last_reminded": 1796901102.5575407,
+      "status": "open"
+    }
+  ],
+  "updated": "2026-12-10T11:11:42Z"
+}
