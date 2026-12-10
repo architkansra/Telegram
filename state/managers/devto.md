@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 01:01 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
+Updated: 01:07 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (6 recent)
+## Fails & wajah (7 recent)
 
 - [2026-12-10T18:48] live manager: cut-off - Post ends abruptly mid-sentence: 'Agentic models evolve after deploymen'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -33,5 +33,10 @@ Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
 - [2026-12-10T19:26] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' — incomplete content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the truncated section 2.2 and any following sections; ensure full article renders on dev.to before republishing.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:34] live manager: broken - Post ends mid-sentence at 'Agentic models evolve after deploymen' — clearly truncated/incomplete
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the post content (finish the cut-off section and any remaining sections) or delete and republish the full article
   - manager action: escalated: Mistral deep-check pending
 
