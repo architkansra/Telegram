@@ -94,9 +94,22 @@ def run_process_audit(state: dict) -> dict:
     violations = []
     per_work = {}
 
+    _seen_violations: set = set()
+    try:
+        _cutoff = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 12 * 3600))
+        for e in _read_jsonl(os.path.join("state", "errors.jsonl")):
+            if e.get("work") == "audit_process" and e.get("ts", "") >= _cutoff:
+                _seen_violations.add(e.get("detail", "")[:140])
+    except Exception:
+        _seen_violations = set()
+
     def _violate(work: str, step: str, detail: str, heal: str = "") -> None:
         violations.append((work, step, detail))
         per_work.setdefault(work, []).append(f"{step}: {detail}")
+        key = f"{work} — process violation [{step}]: {detail[:160]}"[:140]
+        if key in _seen_violations:
+            return
+        _seen_violations.add(key)
         errorbox.record_error(
             "audit_process",
             f"{work} — process violation [{step}]: {detail[:160]}",

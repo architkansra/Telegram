@@ -86,7 +86,8 @@ def _pending_escalations() -> dict:
     try:
         for m in errorbox.load_messages(200):
             if m.get("type") in ("manager_escalate",) and m.get("ts", "") >= cutoff:
-                pending[m.get("work", "?")] = pending.get(m.get("work", "?"), 0) + 1
+                work_key = m.get("work") or m.get("id") or "?"
+                pending[work_key] = pending.get(work_key, 0) + 1
     except Exception as exc:
         errorbox.record_error(
             "auditor",

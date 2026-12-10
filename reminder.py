@@ -55,14 +55,42 @@ def _load_pending() -> dict:
         if isinstance(data, dict) and "items" in data:
             return data
     except ValueError as exc:
+        salvaged = _salvage_pending()
         errorbox.record_error(
             "reminder",
-            f"pending_manual.json CORRUPT - reminder list reset: {str(exc)[:100]}",
-            heal="file corrupt thi - seeds agle scan me wapas aa jayenge",
+            f"pending_manual.json CORRUPT - {'salvage ok' if salvaged else 'reminder list reset'}: {str(exc)[:100]}",
+            heal="corrupt file .corrupt- backup me safe hai - seeds agle scan me wapas aa jayenge",
         )
+        if salvaged:
+            return salvaged
     except OSError:
         pass
     return {"items": []}
+
+
+def _salvage_pending() -> dict:
+    import re as _re
+
+    try:
+        with open(PENDING_PATH, encoding="utf-8") as handle:
+            raw = handle.read()
+        try:
+            os.replace(PENDING_PATH, PENDING_PATH + ".corrupt-" + time.strftime("%Y%m%d-%H%M%S"))
+        except OSError:
+            pass
+        cleaned = _re.sub(
+            r"<<<<<<<[^\n]*\n(.*?)\n=======\n(.*?)\n>>>>>>>[^\n]*\n",
+            lambda m: m.group(2) + "\n",
+            raw,
+            flags=_re.S,
+        )
+        data = json.loads(cleaned)
+        if isinstance(data, dict) and "items" in data:
+            _save_pending(data)
+            return data
+    except Exception:
+        pass
+    return {}
 
 
 def _save_pending(data: dict) -> None:

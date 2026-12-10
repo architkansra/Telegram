@@ -47,17 +47,61 @@ def dispatch_bot() -> bool:
     return True
 
 
+def watchdog_needs_poke() -> bool:
+    try:
+        proc = _gh([
+            "api",
+            f"repos/{REPO}/actions/workflows/watchdog.yml/runs?per_page=1",
+        ])
+        if proc.returncode != 0:
+            print("watchdog run-list fail, safe-side skip:", proc.stderr[:120])
+            return False
+        runs = json.loads(proc.stdout).get("workflow_runs", [])
+        if not runs:
+            return True
+        run = runs[0]
+        if run.get("status") in ACTIVE_STATES:
+            return False
+        import datetime as dt
+
+        created = dt.datetime.fromisoformat(
+            run.get("created_at", "").replace("Z", "+00:00")
+        )
+        age = dt.datetime.now(dt.timezone.utc) - created
+        return age.total_seconds() > 25 * 60
+    except Exception as exc:
+        print(f"watchdog check fail: {type(exc).__name__}: {str(exc)[:120]} - skip")
+        return False
+
+
+def dispatch_watchdog() -> bool:
+    proc = _gh(["workflow", "run", "watchdog.yml", "--repo", REPO, "--ref", REF])
+    if proc.returncode != 0:
+        print("watchdog dispatch fail:", (proc.stderr or proc.stdout).strip()[:200])
+        return False
+    return True
+
+
 def main() -> int:
+    code = 0
     try:
         if bot_active():
             print("bot chal raha hai - poke skip")
-            return 0
+        else:
+            ok = dispatch_bot()
+            print("bot DISPATCHED - poke done" if ok else "poke fail")
+            code = 0 if ok else 1
     except Exception as exc:
         print(f"check fail: {type(exc).__name__}: {str(exc)[:150]} - skip (bomb-safe: galat poke se double-run)")
-        return 1
-    ok = dispatch_bot()
-    print("bot DISPATCHED - poke done" if ok else "poke fail")
-    return 0 if ok else 1
+        code = 1
+    if watchdog_needs_poke():
+        ok = dispatch_watchdog()
+        print("watchdog DISPATCHED - poke done" if ok else "watchdog poke fail")
+        if not ok:
+            code = 1
+    else:
+        print("watchdog fresh hai - poke skip")
+    return code
 
 
 if __name__ == "__main__":

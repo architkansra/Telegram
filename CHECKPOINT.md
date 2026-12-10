@@ -2176,6 +2176,31 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
    Verify: throttle unit test FULL PASS (pehla send, <3h block, 4h+
       baad send, dobara block), 4 regression suites PASS, bomb_scan 18.
 
+### Round 101 — 01:32 report: corruption ROOT + 3 fixes
+   Auditor 22 green 0 warn (Round 99 fix verified live). Naye ghadhe:
+   1. pending_manual.json CORRUPT (ROOT MILA): bot.yml "Commit state"
+      ka `git pull --rebase --autostash` stash-pop CONFLICT markers
+      JSON me likh deta hai (API-commit site file vs git-commit same
+      file = dono writers). Fixes: (a) bot.yml - unmerged files
+      --theirs (fresh local state) + conflict-marker guard before add;
+      (b) reminder._salvage_pending() - corrupt file .corrupt-<ts>
+      backup + marker-strip salvage (stash side) + auto-reload - 55
+      items + last_digest salvaged; (c) repo ka corrupt file repaired
+      (state/pending_manual.json commit).
+   2. audit_process flood (58/30min): _violate me 12h dedup -
+      same (work, step, detail) errors.jsonl 12h window me ho to
+      record skip (violations report me aate rahenge, sirf bomb
+      ledger flood rukta hai).
+   3. "? x199" bug: manager_escalate events work "id" key me rakhte
+      hain - auditor._pending_escalations ab `work or id` padhta hai.
+   4. WATCHDOG missing (🔴): watchdog.yml GitHub cron (2,17,32,47)
+      pe tha = scheduler outage me mara hua. poke.py ab watchdog bhi
+      dekhta hai: watchdog.yml run >25 min purana/none => dispatch
+      (bot poke logic ke saath, safe-side skip on parse fail).
+   Verify: salvage unit test PASS (marker-strip + stash side + backup),
+      escalation id-key test PASS, py_compile+pyflakes 4 files clean,
+      4 regression suites PASS, bomb_scan 18.
+
 ## STANDING PLAN — PERFECTIONIST ROUND (Round 1 of the cycle, user-approved)
 Naam: PERFECTIONIST ROUND - har 30-min master report se system ko
 PERFECTION tak le jaana hai. Jab bhi user report dega (paste ya /master
