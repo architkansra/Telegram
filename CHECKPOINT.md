@@ -1586,3 +1586,19 @@ Round 27 (works.py + PROMO_FOOTER/PUBLISH_GUIDES + radar):
    strong) tumblr me. Article platforms (devto/hashnode/wordpress/
    telegraph/buttondown) markdown native - untouched. Test 3/3 +
    xresume/socialqa regression pass. radar/publish-guides CLEAN.
+
+## Round: Interval overrides 22 works pe bhi (Round 28 - pichle session ka adhura kaam)
+1. GAP (audit loop me mila tha): /setinterval + managers pace-autofix overrides
+   sirf article/social/report agents pe lagte the (main.py build_agents).
+   GenericWorkAgent work.interval_seconds seedha use karta tha - overrides.json
+   me likha hua interval 22 works ke liye KABHI apply nahi hota tha.
+2. FIX (works.py GenericWorkAgent.__init__): construct pe settings override padhta
+   hai - interval_seconds int + >=60 ho to CATALOG interval replace. Corrupt/
+   unreadable overrides.json pe CATALOG fallback + settings bomb (silent reset nahi).
+3. Coverage: /setinterval <work> <seconds>, manager pace-autofix (rate-limit 1.5x
+   slow), fire-drill builds - sab paths jahan GenericWorkAgent banta hai ab covered.
+4. Tests /tmp/test_round28.py 6/6 PASS: no-override catalog, setinterval apply,
+   <60 guard, corrupt-overrides fallback, managers._apply_pace_fix end-to-end
+   (17280 -> 25920), sab 22 works valid intervals. py_compile OK.
+5. Commit cbe6888 push hua default branch pe. LESSON: override system ek jagah
+   (build_agents) lagana kaafi nahi - do builder paths the, dono ko cover karo.
