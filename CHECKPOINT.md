@@ -1576,3 +1576,13 @@ Round 26 (watchdog 93-237 + auditor helpers):
    nahi). Corrupt abhi bhi check-fail. Auditor helpers: CLEAN -
    parse/lazy/escalation/reminder/master/bomb sab bomb-wrapped.
    Test 4/4 (tmp CWD).
+Round 27 (works.py + PROMO_FOOTER/PUBLISH_GUIDES + radar):
+   PROMO_FOOTER markdown hai par telegram_channel/bluesky/x
+   plain-text bhejte hain => har post me raw "[@saanchitagents]
+   (https://...)" aur "*bold*" dikh raha tha. Tumblr type:text me
+   bhi raw markdown. Fix: _plain_text (links -> "label: url",
+   *bold* -> plain) telegram/bluesky/x me (bluesky me truncate se
+   PEHLE convert - adha link nahi katenga), _html_text (anchor +
+   strong) tumblr me. Article platforms (devto/hashnode/wordpress/
+   telegraph/buttondown) markdown native - untouched. Test 3/3 +
+   xresume/socialqa regression pass. radar/publish-guides CLEAN.

@@ -111,6 +111,20 @@ def _archived(message: str, path: str) -> str:
     return message
 
 
+_MD_LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+_MD_BOLD_RE = re.compile(r"(?<!\w)\*([^*\n]+)\*(?!\w)")
+
+
+def _plain_text(text: str) -> str:
+    text = _MD_LINK_RE.sub(r"\1: \2", text)
+    return _MD_BOLD_RE.sub(r"\1", text)
+
+
+def _html_text(text: str) -> str:
+    text = _MD_LINK_RE.sub(r'<a href="\2">\1</a>', text)
+    return _MD_BOLD_RE.sub(r"<strong>\1</strong>", text)
+
+
 def _key_missing(job: str, keys: list[str]) -> str:
     listing = ", ".join(keys)
     return (
@@ -335,7 +349,7 @@ async def exec_bluesky(proposal: Proposal) -> str:
     if keys:
         await _archive(proposal)
         return _key_missing("Bluesky", keys)
-    text = proposal.payload.get("content", proposal.body)[:300]
+    text = _plain_text(proposal.payload.get("content", proposal.body))[:300]
     base = "https://bsky.social/xrpc"
     async with httpx.AsyncClient(timeout=60) as client:
         session = await client.post(
@@ -398,7 +412,7 @@ async def exec_buttondown(proposal: Proposal) -> str:
         return _key_missing("Buttondown", keys)
     payload = {
         "subject": _title(proposal),
-        "body": proposal.payload.get("content", proposal.body),
+        "body": _html_text(proposal.payload.get("content", proposal.body)),
     }
     async with httpx.AsyncClient(timeout=60) as client:
         response = await client.post(
@@ -429,6 +443,7 @@ async def _send_channel(text: str) -> str:
     elif channel.lstrip("-").isdigit() and not channel.startswith("-100"):
         variants.append(f"-100{channel.lstrip('-')}")
     diag = ""
+    text = _plain_text(text)
     for attempt, chat in enumerate(variants):
         try:
             sent = await bot.send_message(chat_id=chat, text=text[:4000])
@@ -1338,7 +1353,7 @@ async def exec_x(proposal: Proposal) -> str:
     if keys:
         await _archive(proposal)
         return _key_missing("X (Twitter)", keys)
-    tweets = _split_tweets(proposal.payload.get("content", proposal.body))
+    tweets = _split_tweets(_plain_text(proposal.payload.get("content", proposal.body)))
     if not tweets:
         path = await _archive(proposal)
         return _archived("X: khali draft, kuch post nahi hua.", path)
