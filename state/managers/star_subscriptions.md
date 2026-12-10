@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: star_subscriptions
 
-Updated: 03:46 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:52 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T20:00] live manager: broken - Post contains only raw Telegram embed script tag with no rendered content or human-readable text.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with the actual article content from the Telegram post (saanchitagents/10) or a proper embedded preview that displays title, body, and media f
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T20:11] live manager: broken - Post shows raw Telegram widget embed code instead of rendered content — publishing error exposed HTML/script tags to viewers
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:03] live manager: broken - The post shows raw Telegram embed script and UI chrome ('Download Context Embed View In Channel', 'Copy') instead of the actual published content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace this widget code with the full rendered text/content from Telegram post saanchitagents/10 so readers see the actual post, not the embed markup
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:17] live manager: broken - Post shows raw Telegram embed script code instead of rendered content — completely unreadable for viewers
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Delete this broken embed-only post; replace with actual written content or proper Telegram cross-post
   - manager action: escalated: Mistral deep-check pending
 
