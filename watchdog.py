@@ -107,6 +107,90 @@ def errors_line(limit_hours: int = 24) -> str:
         return "?"
 
 
+def _gh_api(path: str):
+    proc = subprocess.run(
+        ["gh", "api", path], capture_output=True, text=True, timeout=30,
+        env={**os.environ, "GH_TOKEN": os.environ.get("GITHUB_TOKEN", "")},
+    )
+    if proc.returncode != 0:
+        raise RuntimeError((proc.stderr or proc.stdout).strip()[:120])
+    return json.loads(proc.stdout)
+
+
+def queued_count() -> int:
+    try:
+        data = _gh_api("repos/{owner}/{repo}/actions/runs?per_page=20")
+        return sum(1 for r in data.get("workflow_runs", []) if r.get("status") == "queued")
+    except Exception:
+        return 0
+
+
+def runs_24h_line() -> str:
+    try:
+        data = _gh_api("repos/{owner}/{repo}/actions/workflows/bot.yml/runs?per_page=30")
+        cutoff = time.time() - 24 * 3600
+        ok = fail = cancel = queued = 0
+        for run in data.get("workflow_runs", []):
+            created = run.get("created_at", "")
+            try:
+                from datetime import datetime
+
+                ts = datetime.fromisoformat(created.replace("Z", "+00:00")).timestamp()
+            except ValueError:
+                continue
+            if ts < cutoff:
+                continue
+            status = run.get("status")
+            if status == "queued":
+                queued += 1
+            elif run.get("conclusion") == "success":
+                ok += 1
+            elif run.get("conclusion") == "failure":
+                fail += 1
+            elif run.get("conclusion") == "cancelled":
+                cancel += 1
+        line = f"{ok} ok / {fail} fail / {cancel} cancel (24h)"
+        if queued:
+            line += f" - ⚠️ {queued} QUEUED (stuck?)"
+        if fail:
+            line += " - 🔴 failures dekho"
+        return line
+    except Exception as exc:
+        return f"check fail ({type(exc).__name__})"
+
+
+def pages_line() -> str:
+    try:
+        import httpx
+
+        owner_repo = os.environ.get("GITHUB_REPOSITORY", "")
+        if not owner_repo:
+            try:
+                owner_repo = _gh_api("repos/{owner}/{repo}")["full_name"]
+            except Exception:
+                return "?"
+        owner, name = owner_repo.split("/", 1)
+        url = f"https://{owner}.github.io/{name}/"
+        response = httpx.get(url, timeout=15, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0"})
+        if response.status_code == 200:
+            return f"live (HTTP 200) {url}"
+        return f"⚠️ HTTP {response.status_code} - {url}"
+    except Exception as exc:
+        return f"check fail ({type(exc).__name__})"
+
+
+def last_commit_line() -> str:
+    try:
+        data = _gh_api("repos/{owner}/{repo}")
+        pushed = data.get("pushed_at", "")
+        from datetime import datetime
+
+        ts = datetime.fromisoformat(pushed.replace("Z", "+00:00")).timestamp()
+        return f"{int((time.time() - ts) / 60)} min pehle"
+    except Exception as exc:
+        return f"check fail ({type(exc).__name__})"
+
+
 def build_report(resurrected: bool = False) -> str:
     state = load_state()
     age = heartbeat_age(state)
@@ -120,6 +204,10 @@ def build_report(resurrected: bool = False) -> str:
         "",
         f"🤖 Bot: {alive}",
         f"⚙️ Last Actions run: {last_action_run()}",
+        f"🔁 Runs 24h: {runs_24h_line()}",
+        f"⏳ Queued: {queued_count()}",
+        f"📄 Pages: {pages_line()}",
+        f"📦 Last commit: {last_commit_line()}",
         f"📊 Aaj: {today_line(state)}",
         f"⏰ Missed: {missed_line(state)}",
         f"❌ Errors 24h: {errors_line()}",

@@ -1134,3 +1134,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    log-only (crash nahi). Report commits nahi karti (error path hi commit
    karta hai) - commit spam nahi.
 4. Tests: R1-R5 + R4b PASS. Compile OK.
+
+## Round: Pipeline-wide bombs + 15-min GitHub-pipeline watchdog report (final)
+1. Part A: main.py ke 9 swallow-points (regenerate, command, update-process,
+   agent tick, mid-run state commit, overrides commit, bomb rebuild,
+   earnings, ledger commit) ab record_error karte hain - log-only gaps khatam.
+2. Part B: watchdog report me 4 naye GitHub-pipeline lines: Runs 24h
+   (ok/fail/cancel + queued-stuck warning), Queued count, Pages live HTTP
+   check, Last commit age. Ab report 9 lines: bot/actions/runs24h/queued/
+   pages/commit/today/missed/errors.
+3. Live verified: runs24h "2 ok / 2 fail / 24 cancel", pages "live (HTTP 200)",
+   last commit age - sab real data pe kaam kar raha hai.
+4. Tests G1-G7 PASS. Compile OK.

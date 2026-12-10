@@ -265,8 +265,14 @@ async def regenerate_after_reject(old) -> None:
         return
     try:
         proposals = await agent.propose()
-    except Exception:
+    except Exception as exc:
         logging.exception("regenerate failed for %s", old.job)
+        import errorbox
+
+        errorbox.record_error(
+            old.job, f"regenerate after reject fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle run me dobara draft banega",
+        )
         return
     for proposal in proposals:
         proposal.id = f"{old.job}-re-{uuid.uuid4().hex[:8]}"
@@ -345,8 +351,11 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         return
     try:
         await handler(update, SimpleNamespace(args=parts[1:]))
-    except Exception:
+    except Exception as exc:
         logging.exception("command %s fail (run-once)", cmd)
+        import errorbox
+
+        errorbox.record_error("telegram_cmd", f"/{cmd} fail (run-once): {type(exc).__name__}: {str(exc)[:120]}")
 
 
 async def process_update(update: Update, bot) -> None:
@@ -454,8 +463,9 @@ async def run_once() -> None:
     for update in updates:
         try:
             await process_update(update, bot)
-        except Exception:
+        except Exception as exc:
             logging.exception("failed to process update %s", update.update_id)
+            errorbox.record_error("telegram", f"update {update.update_id} process fail: {type(exc).__name__}: {str(exc)[:120]}")
         offset = max(offset or 0, update.update_id + 1)
 
     resend_ids = state.pop("resend_cards", [])
@@ -511,8 +521,12 @@ async def run_once() -> None:
             await agent.tick()
             last_run[agent.name] = now
             state_store.record_tick(agent.name)
-        except Exception:
+        except Exception as exc:
             logging.exception("agent %s tick failed", agent.name)
+            errorbox.record_error(
+                agent.name, f"tick crashed: {type(exc).__name__}: {str(exc)[:150]}",
+                heal="agle run me auto-retry hoga",
+            )
         state["last_run"] = last_run
         fresh = state_store.load()
         state["today"] = fresh.get("today", {})
@@ -522,8 +536,9 @@ async def run_once() -> None:
             await executors.commit_site_file(
                 "state/state.json", json_mod.dumps(state, indent=2)
             )
-        except Exception:
+        except Exception as exc:
             logging.exception("mid-run state commit fail for %s", agent.name)
+            errorbox.record_error("pages", f"mid-run state commit fail: {type(exc).__name__}: {str(exc)[:120]}")
     state["last_commit"] = os.getenv("GITHUB_SHA", state.get("last_commit"))
 
     state["update_offset"] = offset
@@ -537,12 +552,14 @@ async def run_once() -> None:
         try:
             with open(settings.path, encoding="utf-8") as handle:
                 await executors.commit_site_file("state/overrides.json", handle.read())
-        except Exception:
+        except Exception as exc:
             logging.exception("overrides commit fail")
+            errorbox.record_error("pages", f"overrides commit fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
         errorbox.rebuild_daily_bomb_file()
-    except Exception:
+    except Exception as exc:
         logging.exception("daily bomb tracker rebuild fail")
+        errorbox.record_error("bombs", f"daily bomb file rebuild fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
         sale_events = await errorbox.check_earnings(state)
         target = load_chat_id()
@@ -552,15 +569,17 @@ async def run_once() -> None:
                 text=("\U0001f389 SALE ALERT\n"
                       + "\n".join(f"- {w}: {d}" for w, d in sale_events)),
             )
-    except Exception:
+    except Exception as exc:
         logging.exception("earnings check fail")
+        errorbox.record_error("earnings", f"check fail: {type(exc).__name__}: {str(exc)[:120]}")
     for ledger_path in (errorbox.ERRORS_PATH, errorbox.MESSAGES_PATH):
         if os.path.exists(ledger_path):
             try:
                 with open(ledger_path, encoding="utf-8") as handle:
                     await executors.commit_site_file(ledger_path, handle.read())
-            except Exception:
+            except Exception as exc:
                 logging.exception("ledger commit fail: %s", ledger_path)
+                errorbox.record_error("pages", f"ledger commit fail {ledger_path}: {type(exc).__name__}: {str(exc)[:120]}")
     await application.shutdown()
 
 
