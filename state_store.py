@@ -77,3 +77,12 @@ def record_result(work: str, status: str, link: str = "") -> None:
         today.setdefault("last_link", {})[work] = link
     state["today"] = today
     save(state)
+
+
+def queue_resend(proposal_id: str) -> None:
+    state = load()
+    resend = state.setdefault("resend_cards", [])
+    if proposal_id not in resend:
+        resend.append(proposal_id)
+        del resend[:-20]
+    save(state)

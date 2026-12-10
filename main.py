@@ -166,6 +166,7 @@ async def notify(proposal) -> None:
         errorbox.record_message(tracker, target, proposal.title, ok, detail)
         if not ok:
             errorbox.record_error("telegram_card", f"card send fail: {detail}")
+            state_store.queue_resend(proposal.id)
         return
     keyboard = InlineKeyboardMarkup(
         [
@@ -179,6 +180,7 @@ async def notify(proposal) -> None:
     errorbox.record_message(tracker, target, proposal.title, ok, detail)
     if not ok:
         errorbox.record_error("telegram_card", f"approval card fail: {detail}")
+        state_store.queue_resend(proposal.id)
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -449,6 +451,15 @@ async def run_once() -> None:
             logging.exception("failed to process update %s", update.update_id)
         offset = max(offset or 0, update.update_id + 1)
 
+    resend_ids = state.pop("resend_cards", [])
+    if resend_ids and load_chat_id() is not None:
+        for pid in resend_ids:
+            prop = approval_queue.get(pid)
+            if prop is None:
+                continue
+            await notify(prop)
+            errorbox.record_event("card_resend", prop.job, f"{prop.title[:80]} - pichla card fail tha, dobara bheja")
+
     reminders = state.setdefault("pending_reminders", {})
     now_ts = time.time()
     active_ids = set(approval_queue.pending_ids())
@@ -460,6 +471,13 @@ async def run_once() -> None:
         if not info:
             reminders[pid] = {"first_seen": now_ts, "reminded": False}
             continue
+        if not info.get("stale_marked") and now_ts - info.get("first_seen", now_ts) > 48 * 3600:
+            info["stale_marked"] = True
+            errorbox.record_error(
+                prop.job,
+                f"proposal 48h+ se pending hai (stale): {prop.title[:80]}",
+                heal="/pending se dekho - Yes/No dabao warna ye draft queue me hi rahega",
+            )
         if not info.get("reminded") and now_ts - info.get("first_seen", now_ts) > 6 * 3600:
             info["reminded"] = True
             errorbox.record_event("reminder", prop.job, f"{prop.title[:80]} - 6h+ se Yes/No ka intezaar")

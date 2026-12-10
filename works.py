@@ -240,6 +240,15 @@ class GenericWorkAgent(BaseAgent):
                 )
         slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
         history = state.setdefault("posted_slugs", {}).setdefault(self.work.name, [])
+        if slug in history:
+            import errorbox
+
+            errorbox.record_event(
+                "dupe_slug",
+                self.work.name,
+                f"slug pehle use ho chuka tha: {slug[:60]} - unique suffix lagaya (overwrite nahi hoga)",
+            )
+            slug = f"{slug}-{uuid.uuid4().hex[:4]}"
         if slug not in history:
             history.append(slug)
             del history[:-50]

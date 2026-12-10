@@ -1063,3 +1063,20 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    publish karega - posted status ab jhootha nahi.
 4. Tests: S1/S2/S2b/S3 PASS (sandbox me bluesky keys nahi - wahan GitHub
    secrets me hain, wahi target env hai). Full battery PASS. Compile OK.
+
+## Round: Micro-of-micro bombs round 2 (user: "har ek website posting pe micro bombs")
+1. M1: Telegraph domain ("telegra.ph") _PLATFORM_DOMAINS me missing tha -
+   telegraph posts ke links kabhi platform-verify nahi hote the. Added.
+2. M2: stars_paid_media + star_subscriptions jobs bhi t.me verify me map kiye.
+3. M3: STALE PENDING bomb - proposal 48h+ se Yes/No ka intezaar kare to
+   error + heal ("/pending dekho") record hota hai (stale_marked flag se
+   dedupe). Pehle sirf 6h reminder tha, stale track nahi hota tha.
+4. M4: DUPE SLUG bomb - same topic regen pe same slug draft file overwrite
+   kar deta tha; ab unique suffix + "dupe_slug" event (overwrite impossible).
+5. M5: CARD RESEND system - card send fail hone pe proposal id
+   state["resend_cards"] me queue hota hai; agle run pe (jab chat available)
+   card khud dobara bheja jata hai + "card_resend" event. Pehle card fail
+   hota to proposal pending rehta par card kabhi dobara nahi jata tha.
+6. Tests: /tmp/test_micro2.py 7/7 PASS. Full battery (microbombs,
+   hiddenmicros, newfeatures, status, track, errorbox, card, dupework,
+   bombs3, workbombs) PASS. Compile OK.
