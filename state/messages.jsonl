@@ -21,3 +21,5 @@
 {"type": "firedrill", "id": "wordpress", "detail": "draft ready: WordPress post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:23:36Z"}
 {"type": "firedrill_result", "id": "wordpress", "detail": "posted: WordPress pe publish ho gaya: https://saanchitagents.wordpress.com/2026/12/10/how-much-water-and-electricity-does-ai-use-openai-5/\nArchive: ", "ts": "2026-12-10T08:23:42Z"}
 {"type": "link_content_ok", "id": "publish", "detail": "https://saanchitagents.wordpress.com/2026/12/10/how-much-water-and-electricity-does-ai-use-openai-5/ (2/8 keywords, 217 chars)", "ts": "2026-12-10T08:23:42Z"}
+{"type": "firedrill", "id": "x", "detail": "draft ready: X thread post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:33:52Z"}
+{"type": "firedrill_result", "id": "x", "detail": "failed: X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Settings > Secrets > Actions me add karo, ", "ts": "2026-12-10T08:33:53Z"}
