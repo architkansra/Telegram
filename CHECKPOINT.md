@@ -1782,3 +1782,28 @@ py_compile + pyflakes clean, round-28 regression PASS, state zero pollution.
 Seekha: monitoring loop guard zaruri hai - jab monitor khud bhi monitored
 list me ho, apne bombs ko apni hi report me violation na banaye (self-bomb
 exclude filter).
+
+## Round 38 — BOMB COVERAGE: jahan-jahan bomb reh gaya tha, wahan thok diya
+Head-to-toe scan kiya kaunse code-path ab bhi bina try/except+bomb ke the.
+Pehle se protected the: agent ticks, all manager runs, process_update,
+ledgers, reminders, master, earnings, errorbox._append (khud safe),
+state_store.load (khud repair+bomb).
+
+Naye bombs lagaye (main.py):
+1. Telegram init (Application.builder/initialize) fail => bomb "runs" +
+   state save + re-raise (pehle poora run bina bomb ke mar jata tha - SABSE
+   BADA GAP ye tha).
+2. agents build (jobs.json corrupt / works.py fail) => bomb "runs", agents=[]
+   se run phir bhi aage (managers/reports zinda rehte hain).
+3. proactive_scan fail => bomb "errorbox".
+4. resend card (notify) per-proposal try => bomb "approvals", baaki cards
+   jaate rahenge.
+5. mid-run state save (agents loop ke andar) => bomb "state" - pehle fail
+   hone par BAAKEE AGENTS KA LOOP MAR jata tha.
+6. final state save => bomb "state".
+7. application.shutdown => bomb "telegram".
+
+Seekha: sabse khatarnak unprotected path wo hota hai jo run ke SHURUAT me
+hai - wahan marne par bomb ledger tak nahi pahunchta (kyunki bomb likhne
+wala code khud baad me aata hai). Isliye init-fail path me state_store.load
+pehle bulaya taaki bomb persist ho.

@@ -641,17 +641,35 @@ def register_agents(agents: list) -> None:
 
 async def run_once() -> None:
     global application
-    application = Application.builder().token(config.TELEGRAM_BOT_TOKEN).build()
-    await application.initialize()
-    executors.set_bot(lambda: application.bot)
-    task_counter["n"] = 0
+    import errorbox
+
+    try:
+        application = Application.builder().token(config.TELEGRAM_BOT_TOKEN).build()
+        await application.initialize()
+        executors.set_bot(lambda: application.bot)
+        task_counter["n"] = 0
+    except Exception as exc:
+        logging.exception("telegram init fail")
+        errorbox.record_error("runs", f"telegram init fail: {type(exc).__name__}: {str(exc)[:120]}", heal="token/network check karo - agli run auto-retry")
+        state_store.load()
+        raise
 
     state = state_store.load()
-    agents = build_agents(load_jobs(config.JOBS_FILE)) + works.build_work_agents(
-        approval_queue, notify
-    )
-    register_agents(agents)
-    import errorbox
+    try:
+        agents = build_agents(load_jobs(config.JOBS_FILE)) + works.build_work_agents(
+            approval_queue, notify
+        )
+        register_agents(agents)
+    except Exception as exc:
+        logging.exception("agents build fail")
+        errorbox.record_error("runs", f"agents build fail: {type(exc).__name__}: {str(exc)[:120]}", heal="jobs.json / works.py check karo - agli run auto-retry")
+        agents = []
+
+    try:
+        errorbox.proactive_scan(state, agents)
+    except Exception as exc:
+        logging.exception("proactive scan fail")
+        errorbox.record_error("errorbox", f"proactive_scan fail: {type(exc).__name__}: {str(exc)[:120]}")
 
     now_hb = time.time()
     last_hb = state.get("heartbeat", 0)
@@ -695,8 +713,12 @@ async def run_once() -> None:
             prop = approval_queue.get(pid)
             if prop is None:
                 continue
-            await notify(prop)
-            errorbox.record_event("card_resend", prop.job, f"{prop.title[:80]} - pichla card fail tha, dobara bheja")
+            try:
+                await notify(prop)
+                errorbox.record_event("card_resend", prop.job, f"{prop.title[:80]} - pichla card fail tha, dobara bheja")
+            except Exception as exc:
+                logging.exception("resend card fail: %s", pid)
+                errorbox.record_error("approvals", f"resend card fail ({prop.job}): {type(exc).__name__}: {str(exc)[:100]}", heal="agli cycle dobara bhejegi")
 
     reminders = state.setdefault("pending_reminders", {})
     now_ts = time.time()
@@ -755,7 +777,11 @@ async def run_once() -> None:
         state["last_run"] = last_run
         fresh = state_store.load()
         state["today"] = fresh.get("today", {})
-        state_store.save(state)
+        try:
+            state_store.save(state)
+        except Exception as exc:
+            logging.exception("mid-run state save fail")
+            errorbox.record_error("state", f"mid-run state save fail: {type(exc).__name__}: {str(exc)[:120]}")
         try:
             import json as json_mod
             await executors.commit_site_file(
@@ -772,7 +798,11 @@ async def run_once() -> None:
         for proposal in (approval_queue.get(pid) for pid in approval_queue.pending_ids())
         if proposal is not None
     ]
-    state_store.save(state)
+    try:
+        state_store.save(state)
+    except Exception as exc:
+        logging.exception("state save fail")
+        errorbox.record_error("state", f"state save fail: {type(exc).__name__}: {str(exc)[:120]}", heal="state.json corrupt/corrupt lock - agli run pe load repair karega")
     if os.path.exists(settings.path):
         try:
             with open(settings.path, encoding="utf-8") as handle:
@@ -869,7 +899,11 @@ async def run_once() -> None:
             except Exception as exc:
                 logging.exception("ledger commit fail: %s", ledger_path)
                 errorbox.record_error("pages", f"ledger commit fail {ledger_path}: {type(exc).__name__}: {str(exc)[:120]}")
-    await application.shutdown()
+    try:
+        await application.shutdown()
+    except Exception as exc:
+        logging.exception("telegram shutdown fail")
+        errorbox.record_error("telegram", f"shutdown fail: {type(exc).__name__}: {str(exc)[:100]}")
 
 
 async def _fire_drill_loop(agents: list, execute, summarize) -> list:
