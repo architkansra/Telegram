@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 00:42 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 2 | Events: 0 | autofix 0 / manual 0 / escalate 2
+Updated: 00:46 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 3 | Events: 0 | autofix 0 / manual 0 / escalate 3
 
-## Fails & wajah (2 recent)
+## Fails & wajah (3 recent)
 
 - [2026-12-10T18:44] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -11,6 +11,11 @@ Errors (ledger): 2 | Events: 0 | autofix 0 / manual 0 / escalate 2
   - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T18:57] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: post delete/fix karo - agli cycle repost karegi
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:14] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: post delete/fix karo - agli cycle repost karegi
   - manager action: escalated: Mistral deep-check pending
