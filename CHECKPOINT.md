@@ -1095,3 +1095,14 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    same slot me deterministic.
 4. Tests: A1/A1b/A2/A3 PASS (time-slot simulate karke). Full battery 11
    suites PASS. Compile OK.
+
+## Round: INFRA bug pakda - schedule runs skip ho rahe the (user: "any left")
+1. DISCOVERY: repo history me schedule-triggered bot runs sirf 2 (ek fail,
+   ek cancelled) - aakhri schedule 11h+ pehle. Bot sirf push-trigger se
+   chal raha tha. Workflow active hai, repo fork nahi, default branch sahi
+   (vibe branch hi default hai) - GitHub free-tier scheduler */30 crons
+   heavily drop karta hai.
+2. FIX: cron "*/30 * * * *" -> "17,47 * * * *" (off-minute, kam contested).
+3. Ek bomb already isko pakadta hai: heartbeat-gap error + missed_works
+   tracker - agar schedule phir bhi skip kare to bomb file me dikhega.
+   Push-trigger har code update pe run start karta hai (backup trigger).
