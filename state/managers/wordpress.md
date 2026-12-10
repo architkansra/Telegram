@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 03:14 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 15 | Events: 0 | autofix 1 / manual 0 / escalate 9
+Updated: 03:19 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 16 | Events: 0 | autofix 1 / manual 0 / escalate 9
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T19:40] live manager: broken - Page shows default WordPress.com placeholder template text ('A bright idea, coming soon... Log in Start a website') instead of an actual published article
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Delete this placeholder post; publish the intended real content for this work
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:44] account watcher: published link dead/nahi khul raha (HTTP 429): https://saanchitagents.wordpress.com/2026/12/10/the-agentic-ai-paradox-control-isnt-a-brake-its-an-a
   - wajah (autofix): pace slow karunga (interval badha)
@@ -53,5 +48,10 @@ Errors (ledger): 15 | Events: 0 | autofix 1 / manual 0 / escalate 9
 - [2026-12-10T21:37] live manager: robotic - Content is generic WordPress.com landing page boilerplate — 'A bright idea, coming soon Build a website. Sell something. Blog.' — not an actual published post.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Delete this placeholder post; publish real content instead.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T21:47] live manager: robotic - Post is a generic WordPress.com placeholder with no original content
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Delete this placeholder post immediately and replace with actual authored content.
   - manager action: escalated: Mistral deep-check pending
 
