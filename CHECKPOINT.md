@@ -1106,3 +1106,16 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 3. Ek bomb already isko pakadta hai: heartbeat-gap error + missed_works
    tracker - agar schedule phir bhi skip kare to bomb file me dikhega.
    Push-trigger har code update pe run start karta hai (backup trigger).
+
+## Round: WATCHDOG bomb - bot mara to khud zinda karega (user: "bomb lagao")
+1. PROBLEM: bot ke andar ke bombs tabhi chalte hain jab bot chale - agar
+   GitHub schedule hi skip kare to koi bomb fire nahi hota. Bahar ka
+   nazar chahiye tha.
+2. NEW: watchdog.py + .github/workflows/watchdog.yml (hourly cron "9 * * * *",
+   off-minute). Logic: state.json heartbeat check - 2h+ stale ya corrupt ->
+   (a) "watchdog" error record (bomb file me dikhega), (b) errors.jsonl
+   commit, (c) gh workflow run bot.yml se bot run KHUD dispatch (resurrect).
+3. Permissions: actions: write + contents: write. Watchdog hourly alag
+   schedule pe hai - bot ke cron se independent.
+4. Tests: W1 (fresh -> no action), W2 (stale -> detect), W3 (corrupt ->
+   dead), W4 (gh dispatch available) - SAB PASS. Compile OK.
