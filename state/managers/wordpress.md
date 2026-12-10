@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 02:04 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 12 | Events: 0 | autofix 1 / manual 0 / escalate 9
+Updated: 02:08 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 13 | Events: 0 | autofix 1 / manual 0 / escalate 9
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T19:04] live manager: robotic - This is generic WordPress.com placeholder/default 'coming soon' page content — not a real published post. It reads like robotic marketing copy with zero specific, human, viewer
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace this default placeholder with an actual authored post (article, case study, tutorial, or opinion piece) that has a clear headline, specific in
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:18] live manager: broken - Live URL shows generic WordPress.com landing page placeholder text, not an actual published post
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 12 | Events: 0 | autofix 1 / manual 0 / escalate 9
 - [2026-12-10T20:27] live manager: broken - Live post shows generic WordPress.com signup/landing page placeholder text instead of an actual published article
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Delete this placeholder post and publish the actual article content for this work
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T20:36] live manager: broken - Post shows default WordPress.com 'coming soon' placeholder text instead of actual published content
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace with real article content or remove from publishing queue
   - manager action: escalated: Mistral deep-check pending
 
