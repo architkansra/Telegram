@@ -33,3 +33,69 @@
 {"type": "firedrill_result", "id": "suggested_posts", "detail": "posted: Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.\nArchive: drafts/suggested_posts/2026-12-10-090738-how-muc", "ts": "2026-12-10T09:07:39Z"}
 {"type": "firedrill", "id": "itchio", "detail": "draft ready: itch.io product: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T09:24:40Z"}
 {"type": "firedrill_result", "id": "itchio", "detail": "posted: Approved draft repo me save ho gaya.\n\n[1-CLICK MANUAL] Bot ne sab kuch bana diya hai. Tumhe sirf ye final click karna hai:\n1) itch.io/dashbo", "ts": "2026-12-10T09:24:42Z"}
+{"type": "reject", "id": "bluesky", "detail": "topic: The agentic AI paradox: Control isn't a brake, it's an accel", "ts": "2026-12-10T10:46:20Z"}
+{"type": "drafted", "id": "bluesky", "detail": "Bluesky post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T10:46:20Z"}
+{"type": "link_content_ok", "id": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4cp6ntztt2c (8/8 keywords, 527 chars)", "ts": "2026-12-10T10:46:23Z"}
+{"type": "platform_ok", "id": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4cp6ntztt2c", "ts": "2026-12-10T10:46:23Z"}
+{"type": "message", "id": "261210-104623", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ok": false, "detail": "BadRequest: Message is too long", "ts": "2026-12-10T10:46:24Z"}
+{"type": "reject", "id": "x", "detail": "topic: The agentic AI paradox: Control isn't a brake, it's an accel", "ts": "2026-12-10T10:47:23Z"}
+{"type": "drafted", "id": "x", "detail": "X thread post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T10:47:23Z"}
+{"type": "post_retry", "id": "x", "detail": "attempt 1/3: X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se", "ts": "2026-12-10T10:47:24Z"}
+{"type": "post_retry", "id": "x", "detail": "attempt 2/3: X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se", "ts": "2026-12-10T10:47:31Z"}
+{"type": "message", "id": "261210-104742", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): X thread post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ok": true, "detail": "", "ts": "2026-12-10T10:47:43Z"}
+{"type": "drafted", "id": "tumblr", "detail": "Tumblr post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T10:53:27Z"}
+{"type": "post_retry", "id": "tumblr", "detail": "attempt 1/3: Tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthor", "ts": "2026-12-10T10:53:29Z"}
+{"type": "post_retry", "id": "tumblr", "detail": "attempt 2/3: Tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthor", "ts": "2026-12-10T10:53:36Z"}
+{"type": "message", "id": "261210-105347", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Tumblr post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ok": false, "detail": "BadRequest: Message is too long", "ts": "2026-12-10T10:53:48Z"}
+{"type": "drafted", "id": "buttondown", "detail": "Newsletter issue: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T11:03:24Z"}
+{"type": "message", "id": "261210-110325", "target": "6168543054", "title": "📝 Draft ready (review karo): Newsletter issue: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ok": true, "detail": "", "ts": "2026-12-10T11:03:26Z"}
+{"type": "reject", "id": "telegram_channel", "detail": "topic: The agentic AI paradox: Control isn't a brake, it's an accel", "ts": "2026-12-10T11:05:13Z"}
+{"type": "drafted", "id": "telegram_channel", "detail": "Telegram channel post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T11:05:13Z"}
+{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-10T11:05:16Z"}
+{"type": "link_content_ok", "id": "publish", "detail": "https://t.me/saanchitagents/5 (auth-wall, status-only ok)", "ts": "2026-12-10T11:05:20Z"}
+{"type": "platform_ok", "id": "telegram_channel", "detail": "https://t.me/saanchitagents/5", "ts": "2026-12-10T11:05:20Z"}
+{"type": "message", "id": "261210-110520", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: The agentic AI paradox: Control isn't a brake, it's an accelera", "ok": true, "detail": "", "ts": "2026-12-10T11:05:20Z"}
+{"type": "drafted", "id": "stars_paid_media", "detail": "Stars paid content: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T11:10:16Z"}
+{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-10T11:10:16Z"}
+{"type": "link_content_ok", "id": "publish", "detail": "https://t.me/saanchitagents/6 (auth-wall, status-only ok)", "ts": "2026-12-10T11:10:19Z"}
+{"type": "platform_ok", "id": "stars_paid_media", "detail": "https://t.me/saanchitagents/6", "ts": "2026-12-10T11:10:19Z"}
+{"type": "message", "id": "261210-111019", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Stars paid content: The agentic AI paradox: Control isn't a brake, it's an accelerator", "ok": true, "detail": "", "ts": "2026-12-10T11:10:20Z"}
+{"type": "reject", "id": "star_subscriptions", "detail": "topic: The agentic AI paradox: Control isn't a brake, it's an accel", "ts": "2026-12-10T11:10:30Z"}
+{"type": "drafted", "id": "star_subscriptions", "detail": "Subscriber-only post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T11:10:30Z"}
+{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-10T11:10:30Z"}
+{"type": "link_content_ok", "id": "publish", "detail": "https://t.me/saanchitagents/7 (auth-wall, status-only ok)", "ts": "2026-12-10T11:10:33Z"}
+{"type": "platform_ok", "id": "star_subscriptions", "detail": "https://t.me/saanchitagents/7", "ts": "2026-12-10T11:10:33Z"}
+{"type": "message", "id": "261210-111033", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Subscriber-only post: The agentic AI paradox: Control isn't a brake, it's an accelerat", "ok": true, "detail": "", "ts": "2026-12-10T11:10:34Z"}
+{"type": "draft_retry", "id": "suggested_posts", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:36Z"}
+{"type": "draft_retry", "id": "suggested_posts", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:36Z"}
+{"type": "draft_retry", "id": "ads_revenue", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:38Z"}
+{"type": "draft_retry", "id": "ads_revenue", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:38Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:40Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:40Z"}
+{"type": "draft_retry", "id": "printify", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:42Z"}
+{"type": "draft_retry", "id": "printify", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:42Z"}
+{"type": "draft_retry", "id": "itchio", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:43Z"}
+{"type": "draft_retry", "id": "itchio", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:43Z"}
+{"type": "draft_retry", "id": "gumroad", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:45Z"}
+{"type": "draft_retry", "id": "gumroad", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:45Z"}
+{"type": "draft_retry", "id": "apify", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:47Z"}
+{"type": "draft_retry", "id": "apify", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:47Z"}
+{"type": "draft_retry", "id": "rapidapi", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:49Z"}
+{"type": "draft_retry", "id": "rapidapi", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:49Z"}
+{"type": "draft_retry", "id": "github_sponsors", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:51Z"}
+{"type": "draft_retry", "id": "github_sponsors", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:51Z"}
+{"type": "draft_retry", "id": "mini_app", "detail": "attempt 2/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:53Z"}
+{"type": "draft_retry", "id": "mini_app", "detail": "attempt 3/3: The agentic AI paradox: Control isn't a brake, it'", "ts": "2026-12-10T11:10:53Z"}
+{"type": "manager_escalate", "id": "x", "detail": "X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Settings > Secrets > A -> manual/Mistral", "ts": "2026-12-10T11:10:57Z"}
+{"type": "manager_escalate", "id": "tumblr", "detail": "unknown fail: Tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthorized\",\"code\":1009,\"d", "ts": "2026-12-10T11:10:57Z"}
+{"type": "manager_escalate", "id": "dupe_content", "detail": "unknown fail: x: same content dobara bana (topic: Topic B) - jab tak naya na aaye regen", "ts": "2026-12-10T11:10:57Z"}
+{"type": "manager_escalate", "id": "dupe_content", "detail": "unknown fail: x: same content dobara bana (topic: Topic A) - jab tak naya na aaye regen", "ts": "2026-12-10T11:10:57Z"}
+{"type": "manager_escalate", "id": "dupe_content", "detail": "unknown fail: x: 5 regen ke baad bhi similar - forced fresh post (round skip nahi hoga)", "ts": "2026-12-10T11:10:57Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: github_models: ConnectError", "ts": "2026-12-10T11:10:57Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: SAAARE BRAINS DOWN (nim+gemini+groq+github_models sab empty) - content generation ruk gaya", "ts": "2026-12-10T11:10:57Z"}
+{"type": "manager_escalate", "id": "dead_link", "detail": "unknown fail: https://api.pinterest.com/v5/boards': HTTP 401", "ts": "2026-12-10T11:10:57Z"}
+{"type": "manager_escalate", "id": "link_no_content", "detail": "unknown fail: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401: page live hai par hamara content nahi mila (11391 chars)", "ts": "2026-12-10T11:10:57Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN 7h me expire hoga (2026-12-10T18:34:00Z)", "ts": "2026-12-10T11:10:57Z"}
+{"type": "manager_escalate", "id": "telegram_card", "detail": "unknown fail: card send fail: BadRequest: Message is too long", "ts": "2026-12-10T11:10:57Z"}
+{"type": "manual_reminder", "id": "reminder", "detail": "7 pending items remind kiye", "ts": "2026-12-10T11:11:42Z"}
+{"type": "master_report", "id": "master", "detail": "2h master report ready (2831 chars)", "ts": "2026-12-10T11:11:51Z"}
