@@ -1489,3 +1489,27 @@ Round 11 (watchdog):
 Suite: regen 7/7, errorbox/track/round_final/status/platform/dupework/
 workbombs/postretry/retrytillpass/watchdogfile/dual15 ALL PASS.
 Campaign total: 30 fixes. Round 12+ agle batch me continue.
+
+## Rounds: Audit loop batch 2 (Round 12-16) - 10-round phase COMPLETE
+Round 12 (reminder deep):
+1. STALE-APPROVAL SCAN REVIVE: scan #4 prop["created"] padhta tha par
+   Proposal.to_dict me "created" hota hi nahi => 24h+ pending approval
+   reminders KABHI fire nahi hote the. Ab pending_reminders first_seen
+   (main.py maintain karta hai) se age. S1-S3 PASS.
+2. pending_manual.json atomic write + CORRUPT pe bomb (missing file
+   normal - first run pe noise nahi). test_reminder OK.
+Round 13 (auditor deep): CLEAN - findings/scores/write-fail paths
+   sab bomb-wrapped. Koi real bug nahi (honest close).
+Round 14 (earnings + master cadence):
+3. CRITICAL: state["last_master"] + state["earnings"] disk pe KABHI
+   save nahi hote the (aakhri save unse pehle) => master report har
+   30-min spam (2h timer disk pe kabhi set nahi hota) + pehli sale ke
+   baad DUPLICATE SALE ALERT har run. Fix: run_once ke end me
+   state_store.save(state). master 1/2/3 + round_final OK.
+Round 15 (llm mid + works promo + CATALOG): CLEAN - post_manager
+   fail-closed bad-json => ceo, ceo 200-char guard, with_promo dedupe,
+   cadences (printify 6/day, telegraph 4/day, stars_paid 4/day) sab
+   spec match. Honest close.
+Round 16 (apify/rapidapi/mini_app executors): CLEAN - failure paths
+   sab recorded + draft-safe. Honest close.
+Campaign total: 35 fixes (10 loop rounds me 9 naye).
