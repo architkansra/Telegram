@@ -21,3 +21,5 @@
 {"type": "reject", "id": "buttondown", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:11:38Z"}
 {"type": "firedrill", "id": "buttondown", "detail": "draft ready: Newsletter issue: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:11:38Z"}
 {"type": "firedrill_result", "id": "buttondown", "detail": "draft: Newsletter draft Buttondown pe queue ho gaya (drafts me review karo).\nArchive: drafts/buttondown/2026-12-10-011138-how-much-water-and-electr", "ts": "2026-12-10T01:11:39Z"}
+{"type": "firedrill", "id": "article", "detail": "draft ready: Publish article: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:24:51Z"}
+{"type": "firedrill_result", "id": "article", "detail": "posted: Published to architkansra/Telegram:articles/2026-12-10-how-much-water-and-electricity-does-ai-use-openai.md", "ts": "2026-12-10T01:24:53Z"}
