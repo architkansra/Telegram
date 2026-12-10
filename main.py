@@ -704,6 +704,7 @@ async def run_once() -> None:
             target = load_chat_id()
             if target is not None:
                 await bot.send_message(chat_id=target, text=master_text[:4000])
+            state["last_master"] = time.time()
             for path in master_mod.daily_paths():
                 with open(path, encoding="utf-8") as handle:
                     await executors.commit_site_file(path, handle.read())

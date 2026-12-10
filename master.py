@@ -363,8 +363,7 @@ def run(state: dict | None = None) -> str:
     try:
         report = build_report()
         daily, latest = _save_files(report)
-        state["last_master"] = now
-        errorbox.record_event("master_report", "master", f"2h master report bheji ({len(report)} chars)")
+        errorbox.record_event("master_report", "master", f"2h master report ready ({len(report)} chars)")
         return report
     except Exception as exc:
         errorbox.record_error(

@@ -1311,3 +1311,14 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    se). Fail => bomb. Keys missing => clean line, koi bomb nahi.
 3. Tests: N1-N6 PASS (N4 pehle jaisa hi ledger pollution - logic
    untouched). Compile OK.
+
+## Round: Master report deep audit 5 (delivery retry fix)
+1. REAL BUG fix: master.run() report bhejne se PEHLE last_master set
+   kar deta tha - send fail hone par report 2h ke liye kho jata tha.
+   Ab timer sirf successful send ke baad set hota hai (main.py),
+   fail => agle 15-min cycle me retry, 2h ka wait nahi.
+2. Wiring audit: managers -> auditor -> reminder -> master -> bomb
+   rebuild order sahi hai, har block bomb-wrapped hai, /master command
+   aur files commit dono chal rahe hain.
+3. Tests: N1-N6 PASS (N4 purana ledger pollution - logic untouched).
+   Retry behavior manually verified (2nd call still builds). Compile OK.
