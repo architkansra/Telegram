@@ -58,3 +58,6 @@
 {"type": "reject", "id": "ads_revenue", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:05:32Z"}
 {"type": "firedrill", "id": "ads_revenue", "detail": "draft ready: Ads revenue checkpoint: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:05:32Z"}
 {"type": "firedrill_result", "id": "ads_revenue", "detail": "posted: Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.\nArchive: drafts/ads_revenue/2026-12-10-030532-how-much-wa", "ts": "2026-12-10T03:05:34Z"}
+{"type": "reject", "id": "affiliate_deals", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:06:42Z"}
+{"type": "firedrill", "id": "affiliate_deals", "detail": "draft ready: Affiliate deal post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:06:42Z"}
+{"type": "firedrill_result", "id": "affiliate_deals", "detail": "failed: Deal channel pe post hui (tag: saanchitagent-21). Content me koi Amazon link nahi mila. channel send fail: BadRequest: Chat not found - chan", "ts": "2026-12-10T03:06:44Z"}
