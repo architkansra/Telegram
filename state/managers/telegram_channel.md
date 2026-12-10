@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 01:22 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 0 | autofix 1 / manual 0 / escalate 8
+Updated: 01:27 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 10 | Events: 0 | autofix 1 / manual 0 / escalate 9
 
-## Fails & wajah (9 recent)
+## Fails & wajah (10 recent)
 
 - [2026-12-10T08:49] firedrill: propose 300s timeout - draft hi nahi bana
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -48,5 +48,10 @@ Errors (ledger): 9 | Events: 0 | autofix 1 / manual 0 / escalate 8
 - [2026-12-10T19:49] live manager: broken - Live post shows raw Telegram embed script instead of rendered post content — viewer sees code, not the actual message
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Republish with actual Telegram post content visible (text/media from t.me/saanchitagents/8), not the embed widget code
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:54] live manager: broken - Only Telegram widget embed script is visible, not actual post content
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Fetch and display the actual Telegram post content (text/media) from saanchitagents/8 instead of embed code
   - manager action: escalated: Mistral deep-check pending
 
