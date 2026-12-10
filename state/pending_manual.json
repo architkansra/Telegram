@@ -64,7 +64,55 @@
       "since": "2026-12-10T18:44:37Z",
       "last_reminded": 1796928284.4662454,
       "status": "open"
+    },
+    {
+      "id": "user:1796928438",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T18:47:18Z",
+      "last_reminded": 1796928638.053834,
+      "status": "open"
+    },
+    {
+      "id": "user:1796928449",
+      "title": "[live:bluesky] Provide the actual Bluesky post text/URL so I can peek and judge it against the three sibling posts.",
+      "category": "fix_order",
+      "since": "2026-12-10T18:47:29Z",
+      "last_reminded": 1796928638.053834,
+      "status": "open"
+    },
+    {
+      "id": "user:1796928489",
+      "title": "[live:devto] Republish the complete article with full content from the EY report, ensuring no truncation.",
+      "category": "fix_order",
+      "since": "2026-12-10T18:48:09Z",
+      "last_reminded": 1796928638.053834,
+      "status": "open"
+    },
+    {
+      "id": "user:1796928503",
+      "title": "[live:social] Provide the live social post content (LinkedIn/Twitter/X/Instagram) for this work so I can judge it against sibling posts",
+      "category": "fix_order",
+      "since": "2026-12-10T18:48:23Z",
+      "last_reminded": 1796928638.053834,
+      "status": "open"
+    },
+    {
+      "id": "user:1796928519",
+      "title": "[live:star_subscriptions] Replace with proper star_subscriptions content (newsletter insight, subscriber update, or exclusive analysis) \u2014 not a bare e",
+      "category": "fix_order",
+      "since": "2026-12-10T18:48:39Z",
+      "last_reminded": 1796928638.053834,
+      "status": "open"
+    },
+    {
+      "id": "user:1796928538",
+      "title": "[live:stars_paid_media] Replace embed code with actual post text/content or ensure widget renders properly on live page",
+      "category": "fix_order",
+      "since": "2026-12-10T18:48:58Z",
+      "last_reminded": 1796928638.053834,
+      "status": "open"
     }
   ],
-  "updated": "2026-12-10T18:44:44Z"
+  "updated": "2026-12-10T18:50:38Z"
 }
