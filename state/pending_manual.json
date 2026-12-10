@@ -1,6 +1,54 @@
 {
   "items": [
     {
+      "id": "user:1796944021",
+      "title": "[live:social] Provide the live social post content (text + link) so I can peek and judge against sibling posts.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:07:01Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944008",
+      "title": "[live:devto] Republish the complete article with the full source citation and any missing concluding sections.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:06:48Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943994",
+      "title": "[live:bluesky] Provide the actual Bluesky post URL or full text content to evaluate",
+      "category": "fix_order",
+      "since": "2026-12-10T23:06:34Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943988",
+      "title": "[live:wordpress] Replace with real editorial content specific to this work; remove generic platform boilerplate.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:06:28Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943977",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:06:17Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943975",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:06:15Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796943693",
       "title": "[live:telegraph] Complete the truncated sentence ('Why it matters') and republish the full article.",
       "category": "fix_order",
@@ -37,22 +85,6 @@
       "title": "[live:social] Provide the actual social post content (text, link, or screenshot) so it can be judged against sibling posts.",
       "category": "fix_order",
       "since": "2026-12-10T22:59:54Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796943583",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T22:59:43Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796943578",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T22:59:38Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -397,14 +429,6 @@
       "title": "[live:devto] Complete the truncated section 2.2 and any following sections; republish full article.",
       "category": "fix_order",
       "since": "2026-12-10T21:59:25Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796939954",
-      "title": "[live:bluesky] Provide the actual Bluesky post URL or full text content to evaluate.",
-      "category": "fix_order",
-      "since": "2026-12-10T21:59:14Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -979,6 +1003,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T23:02:33Z",
+  "updated": "2026-12-10T23:08:03Z",
   "last_digest": 1796933339.3267767
 }
