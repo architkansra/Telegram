@@ -13,3 +13,5 @@
 {"type": "error", "work": "buttondown", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T08:44:06Z"}
 {"type": "error", "work": "telegram_channel", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T08:49:11Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T08:58:59Z"}
+{"type": "error", "work": "setup", "detail": "social: POSTING_WEBHOOK_URL bhi nahi, BLUESKY keys bhi nahi - koi target nahi (skip)", "heal": "BLUESKY_HANDLE + BLUESKY_APP_PASSWORD secrets me add karo (webhook optional hai)", "ts": "2026-12-10T09:09:08Z"}
+{"type": "error", "work": "telegram_card", "detail": "chat id registered nahi hai - proposal t4-x queue me held, card kahin nahi gaya", "heal": "bot ko /start bhejo, agli run pe card aa jayega (/pending se list dekho)", "ts": "2026-12-10T09:09:09Z"}

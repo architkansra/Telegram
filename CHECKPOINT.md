@@ -1051,3 +1051,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 6. Tests: /tmp/test_hiddenmicros.py (H1-H5) PASS (H2 forced-fallback branch
    verified). Full battery (microbombs, newfeatures, status, track, errorbox,
    card, dupework, retrytillpass, bombs3, workbombs) PASS. Compile OK.
+
+## Round: Social job LIVE - webhook ki zaroorat khatam (user: "karwao step by step")
+1. SocialPostAgent ab 3-tier: POSTING_WEBHOOK_URL ho to webhook -> warna
+   exec_bluesky direct (BLUESKY_HANDLE + BLUESKY_APP_PASSWORD secrets me
+   already hain - ZERO naya account, Zapier/Make ki zaroorat nahi) -> dono
+   missing to skip + setup error.
+2. propose() ab payload me "content" bhi bharta hai (bluesky executor usi se
+   padhta hai), text 300-char limit bluesky executor me already handled.
+3. Result: social job (din me 8 short posts) ab Actions pe REAL Bluesky
+   publish karega - posted status ab jhootha nahi.
+4. Tests: S1/S2/S2b/S3 PASS (sandbox me bluesky keys nahi - wahan GitHub
+   secrets me hain, wahi target env hai). Full battery PASS. Compile OK.
