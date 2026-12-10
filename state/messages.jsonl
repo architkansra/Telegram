@@ -64,3 +64,6 @@
 {"type": "reject", "id": "itchio", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:14:11Z"}
 {"type": "firedrill", "id": "itchio", "detail": "draft ready: itch.io product: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:14:11Z"}
 {"type": "firedrill_result", "id": "itchio", "detail": "posted: Approved draft repo me save ho gaya.\n\n[1-CLICK MANUAL] Bot ne sab kuch bana diya hai. Tumhe sirf ye final click karna hai:\n1) itch.io/dashbo", "ts": "2026-12-10T03:14:13Z"}
+{"type": "reject", "id": "gumroad", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:18:48Z"}
+{"type": "firedrill", "id": "gumroad", "detail": "draft ready: Gumroad launch plan: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:18:48Z"}
+{"type": "firedrill_result", "id": "gumroad", "detail": "posted: Gumroad product ban gaya (draft me hai) Warning: Saved as a draft: This product can’t be saved because it looks like it contains content tha", "ts": "2026-12-10T03:18:58Z"}
