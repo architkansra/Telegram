@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 03:05 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 14 | Events: 0 | autofix 1 / manual 0 / escalate 9
+Updated: 03:14 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 15 | Events: 0 | autofix 1 / manual 0 / escalate 9
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T19:34] live manager: robotic - Content is WordPress.com's generic marketing boilerplate ('A bright idea, coming soon...'), not a human-authored post.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with an actual written post — specific topic, human voice, complete thoughts.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:40] live manager: broken - Page shows default WordPress.com placeholder template text ('A bright idea, coming soon... Log in Start a website') instead of an actual published article
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 14 | Events: 0 | autofix 1 / manual 0 / escalate 9
 - [2026-12-10T20:41] live manager: broken - Content is default WordPress 'coming soon' placeholder page, not an actual published post
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Delete this placeholder post; publish only when real content exists
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T21:37] live manager: robotic - Content is generic WordPress.com landing page boilerplate — 'A bright idea, coming soon Build a website. Sell something. Blog.' — not an actual published post.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Delete this placeholder post; publish real content instead.
   - manager action: escalated: Mistral deep-check pending
 
