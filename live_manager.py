@@ -138,7 +138,15 @@ async def run_live_peek(state: dict) -> dict:
     problems = 0
     for work in picked:
         url = links[work]
-        url, note, verdict = await _peek_one(work, url, sibling_links)
+        try:
+            url, note, verdict = await _peek_one(work, url, sibling_links)
+        except Exception as exc:
+            errorbox.record_error(
+                work,
+                f"live manager peek fail: {type(exc).__name__}: {str(exc)[:120]}",
+                heal="agle round me is work ka peek dobara hoga",
+            )
+            url, note, verdict = links[work], f"⚠️ peek fail ({type(exc).__name__}) - agli round dobara", {}
         if verdict:
             v = str(verdict.get("verdict", "ok")).lower()
             problem = str(verdict.get("problem", "none"))

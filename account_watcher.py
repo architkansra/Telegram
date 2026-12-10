@@ -40,6 +40,43 @@ async def _link_alive(url: str) -> tuple[bool, str]:
         return False, type(exc).__name__
 
 
+async def _watch_one(work: str, hashes: dict, last_links: dict, dupe_errors: list, issues: list) -> list:
+    import errorbox
+
+    notes = []
+    fp_list = hashes.get(work, [])
+    if len(fp_list) >= 2 and fp_list[-1] == fp_list[-2]:
+        detail = "SAME content 2 baar post hua - purana post delete karo, naya angle se repost karenge"
+        notes.append(f"❌ {detail}")
+        issues.append((work, "duplicate", detail))
+        errorbox.record_error(
+            work,
+            "account watcher: same content fingerprint dobara post hua - duplicate live hai",
+            heal="purana post platform se delete karo - errors fix karke repost hoga",
+        )
+        _remind_delete(work, "duplicate post delete karo - same content 2 baar live hai")
+    if any(work in str(e.get("detail", "")) for e in dupe_errors):
+        notes.append("⚠️ dupe-regen chala (same content rok kar naya banaya gaya)")
+    link = last_links.get(work, "")
+    if link:
+        alive, note = await _link_alive(link)
+        if alive:
+            notes.append(f"✅ last post LIVE ({note})")
+        else:
+            detail = f"last post ka link dead/mismatch ({note}) - post delete ya fix + repost karo"
+            notes.append(f"❌ {detail}")
+            issues.append((work, "dead_post", detail))
+            errorbox.record_error(
+                work,
+                f"account watcher: published link dead/nahi khul raha ({note}): {link[:100]}",
+                heal="post delete/fix karo - agli cycle repost karegi",
+            )
+            _remind_delete(work, detail)
+    if not notes:
+        notes.append("✅ koi issue nahi")
+    return notes
+
+
 async def run_account_watch(state: dict) -> dict:
     import errorbox
 
@@ -60,37 +97,15 @@ async def run_account_watch(state: dict) -> dict:
 
         works_names = sorted(set(hashes.keys()) | set(last_links.keys()))
         for work in works_names:
-            notes = []
-            fp_list = hashes.get(work, [])
-            if len(fp_list) >= 2 and fp_list[-1] == fp_list[-2]:
-                detail = "SAME content 2 baar post hua - purana post delete karo, naya angle se repost karenge"
-                notes.append(f"❌ {detail}")
-                issues.append((work, "duplicate", detail))
+            try:
+                notes = await _watch_one(work, hashes, last_links, dupe_errors, issues)
+            except Exception as exc:
                 errorbox.record_error(
                     work,
-                    "account watcher: same content fingerprint dobara post hua - duplicate live hai",
-                    heal="purana post platform se delete karo - errors fix karke repost hoga",
+                    f"account watcher check fail: {type(exc).__name__}: {str(exc)[:120]}",
+                    heal="agle round me is account ka check dobara hoga",
                 )
-                _remind_delete(work, "duplicate post delete karo - same content 2 baar live hai")
-            if any(work in str(e.get("detail", "")) for e in dupe_errors):
-                notes.append("⚠️ dupe-regen chala (same content rok kar naya banaya gaya)")
-            link = last_links.get(work, "")
-            if link:
-                alive, note = await _link_alive(link)
-                if alive:
-                    notes.append(f"✅ last post LIVE ({note})")
-                else:
-                    detail = f"last post ka link dead/mismatch ({note}) - post delete ya fix + repost karo"
-                    notes.append(f"❌ {detail}")
-                    issues.append((work, "dead_post", detail))
-                    errorbox.record_error(
-                        work,
-                        f"account watcher: published link dead/nahi khul raha ({note}): {link[:100]}",
-                        heal="post delete/fix karo - agli cycle repost karegi",
-                    )
-                    _remind_delete(work, detail)
-            if not notes:
-                notes.append("✅ koi issue nahi")
+                notes = [f"⚠️ check fail ({type(exc).__name__}) - agli round dobara"]
             accounts[work] = notes
 
         checked = len(accounts)

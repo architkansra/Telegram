@@ -1868,3 +1868,22 @@ per-command wrap already tha.
 Seekha: scan automation banani chahiye - ek chhota shell loop (handler list
 nikalo, except count karo) ne kaam 10x tez kar diya. Agli baar pehle loop,
 phir haath.
+
+## Round 42 — BOMB SCAN ROUND 5: per-work isolation in live-peek + account-watcher
+Is round managers.run_all internals already protected mile (per-work try +
+_load_state/_all_works khud bomb-handled). Bache gaps: watcher loops.
+
+Naye bombs:
+1. live_manager run_live_peek: pehle EK work ka peek fail (brain/httpx
+   unexpected error) => pure round ke bache hue peeks lost. Ab per-work
+   try => bomb us work pe + "agli round dobara" note, baaki peeks chalte
+   rahenge.
+2. account_watcher: purana inline loop body => naya _watch_one() function,
+   har account apne try/bomb me - ek account ka check fail hone par baaki
+   accounts ka hisaab banta rahega. (Ek refactor-mistake git checkout se
+   recover karke edit-tool se saaf kiya - scripted regex-refactor risky
+   hai indentation-sensitive Python me.)
+
+Loop isolation rule ab poore stack pe: agent tick (proposals), live-peek
+(works), account-watcher (accounts), managers.run_all (works), run_once
+(updates) - SAB per-item isolated.
