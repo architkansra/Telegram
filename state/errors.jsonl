@@ -23,3 +23,5 @@
 {"type": "error", "work": "itchio", "detail": "firedrill: draft nahi bana (propose khali)", "heal": "brain quota / keys check karo", "ts": "2026-12-10T09:04:55Z"}
 {"type": "error", "work": "no_draft", "detail": "gumroad: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T09:05:00Z"}
 {"type": "error", "work": "gumroad", "detail": "firedrill: draft nahi bana (propose khali)", "heal": "brain quota / keys check karo", "ts": "2026-12-10T09:05:00Z"}
+{"type": "error", "work": "no_draft", "detail": "apify: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T09:05:04Z"}
+{"type": "error", "work": "apify", "detail": "firedrill: draft nahi bana (propose khali)", "heal": "brain quota / keys check karo", "ts": "2026-12-10T09:05:04Z"}
