@@ -55,3 +55,6 @@
 {"type": "reject", "id": "suggested_posts", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T02:11:51Z"}
 {"type": "firedrill", "id": "suggested_posts", "detail": "draft ready: Suggested posts checklist: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T02:11:51Z"}
 {"type": "firedrill_result", "id": "suggested_posts", "detail": "posted: Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.\nArchive: drafts/suggested_posts/2026-12-10-021151-how-muc", "ts": "2026-12-10T02:11:52Z"}
+{"type": "reject", "id": "ads_revenue", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:05:32Z"}
+{"type": "firedrill", "id": "ads_revenue", "detail": "draft ready: Ads revenue checkpoint: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:05:32Z"}
+{"type": "firedrill_result", "id": "ads_revenue", "detail": "posted: Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.\nArchive: drafts/ads_revenue/2026-12-10-030532-how-much-wa", "ts": "2026-12-10T03:05:34Z"}
