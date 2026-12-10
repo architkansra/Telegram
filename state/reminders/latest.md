@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-10
 
-Updated: 02:03 IST | Pending manual: 40 | Naye scan me: 9
+Updated: 02:07 IST | Pending manual: 45 | Naye scan me: 9
 
 - [setup] x: setup/secret fail - X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se (since 2026-12-10, id: setup:x:x (twitter) approved, par publish nahi hua: x_client_id, x_c)
 - [setup] tumblr: setup/secret fail - Tumblr post fail hua (401): {"meta":{"status":401,"msg":"Unauthorized"},"errors":[{"title":"Unauthor (since 2026-12-10, id: setup:tumblr:tumblr post fail hua (401): {"meta":{"status":401,"msg":"una)
@@ -10,5 +10,5 @@ Updated: 02:03 IST | Pending manual: 40 | Naye scan me: 9
 - [payment] itch.io payout connect karo (PayPal/Payoneer) (since 2026-12-10, id: itchio_payout)
 - [payment] Apify payout connect karo (PayPal) (since 2026-12-10, id: apify_payout)
 - [monetization] Channel subscriber-unlock monetization setup (since 2026-12-10, id: subscriber_unlock)
-- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796934652)
+- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796934947)
 - [other] Telegram channel ki DP banao/set karo (since 2026-12-10, id: channel_dp)
