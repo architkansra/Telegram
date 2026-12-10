@@ -86,13 +86,13 @@ def _apply_pace_fix(work: str, detail: str) -> str:
         import settings as settings_mod
 
         store = settings_mod.Settings()
-        current = store.get(work, "interval") or _current_interval(work)
+        current = store.get(work, "interval_seconds") or _current_interval(work)
         if current <= 0:
             return "pace fix skip (interval unknown)"
         new = min(int(current * 1.5), MAX_INTERVAL)
         if new <= current:
             return f"pace already max ({current}s)"
-        store.set(work, "interval", new)
+        store.set(work, "interval_seconds", new)
         errorbox.record_event(
             "manager_fix", work, f"rate-limit fix: interval {current}s -> {new}s ({detail[:100]})"
         )
