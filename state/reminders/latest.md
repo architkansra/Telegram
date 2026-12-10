@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-10
 
-Updated: 01:26 IST | Pending manual: 48 | Naye scan me: 10
+Updated: 01:32 IST | Pending manual: 55 | Naye scan me: 11
 
 - [setup] x: setup/secret fail - X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se (since 2026-12-10, id: setup:x:2026-12-10T10:47:42Z)
 - [setup] dead_link: setup/secret fail - https://api.pinterest.com/v5/boards': HTTP 401 (since 2026-12-10, id: setup:dead_link:2026-12-10T08:16:45Z)
@@ -11,6 +11,7 @@ Updated: 01:26 IST | Pending manual: 48 | Naye scan me: 10
 - [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' (since 2026-12-10, id: setup:pinterest:2026-12-10T19:14:09Z)
 - [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' (since 2026-12-10, id: setup:pinterest:2026-12-10T19:26:03Z)
 - [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' (since 2026-12-10, id: setup:pinterest:2026-12-10T19:44:12Z)
+- [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' (since 2026-12-10, id: setup:pinterest:2026-12-10T19:59:03Z)
 - [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo (since 2026-12-10, id: expiry:PINTEREST_TOKEN)
 - [payment] Printify payout connect karo (PayPal/Payoneer) (since 2026-12-10, id: printify_payout)
 - [payment] itch.io payout connect karo (PayPal/Payoneer) (since 2026-12-10, id: itchio_payout)
@@ -23,3 +24,4 @@ Updated: 01:26 IST | Pending manual: 48 | Naye scan me: 10
 - [other] [wordpress] last post ka link dead/mismatch (HTTP 429) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796931853)
 - [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796932146)
 - [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796932442)
+- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796932743)
