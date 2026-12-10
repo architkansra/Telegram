@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 01:49 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 12 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 01:54 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T18:58] live manager: broken - Post includes dev.to UI chrome (navigation, buttons, Algolia, reaction buttons) mixed with article content — clear scrape artifact; also cuts off mid-sentence at 'deploymen'.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish as clean article only: strip all UI chrome, complete the cut-off section, verify EY 2026 citations (future-dated = suspicious), add clear at
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:14] live manager: duplicate|broken|garbled - Post is a duplicate cross-post of same EY content on 3 other platforms AND the dev.to version is a raw HTML scrape polluted with UI chrome (login buttons, reac
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 12 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T20:17] live manager: duplicate|broken - The post is incomplete and duplicates content available in other live posts (Telegram, Telegraph, WordPress).
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Delete the post entirely and do not repost until a complete, unique version is created.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T20:22] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' — incomplete article.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the missing sections (2.2 onward) and republish, or delete the truncated version if the full content cannot be restored.
   - manager action: escalated: Mistral deep-check pending
 
