@@ -1463,3 +1463,29 @@ AST scan se poore codebase ke silent except handlers nikale
    style UA add kiya. 403 test: news/hn/reddit events recorded.
 4. Regression: status/platform/dupework/workbombs/postretry/
    round_final/retrytillpass/track ALL PASS.
+
+## Rounds: Audit loop batch 1 (Round 7-11)
+Round 7 (main.py deep):
+1. REJECT-REGENERATE DEAD FIX: No dabane par regenerated auto-post
+   draft sirf QUEUE me jata tha - kabhi execute nahi hota, aur card
+   jhootha "AUTO-POSTED" dikhata tha. Ab auto_execute + real result
+   card (post_status sahi). test_regen 7/7 PASS.
+Round 8 (errorbox deep):
+2. new_tracker() same-second collision => unique uuid suffix.
+3. missed_works cadence display honest (2.5h "2h" nahi dikhayega).
+4. pace message typo fix.
+Round 9 (state_store + settings):
+5. settings._save atomic (tmp + os.replace) - overrides crash-safe.
+   /setinterval + pace overrides apply-path verified (main.py:516).
+Round 10 (managers + master):
+6. CRITICAL: _apply_pace_fix "interval" key me likhta tha, build_agents
+   "interval_seconds" padhta hai => pace autofix KABHI apply nahi hota
+   tha. Key fix + master pace_count bhi. Managers ka main autofix ab
+   sach me chalta hai. P1/P2 PASS.
+Round 11 (watchdog):
+7. commit/rebase/push failures silent the => ab bomb ledger me.
+8. probe crashes (runs/pages/queued) silently skip => ab record hote
+   hain. test_watchdogfile + dual15 OK.
+Suite: regen 7/7, errorbox/track/round_final/status/platform/dupework/
+workbombs/postretry/retrytillpass/watchdogfile/dual15 ALL PASS.
+Campaign total: 30 fixes. Round 12+ agle batch me continue.
