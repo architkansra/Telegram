@@ -1,18 +1,58 @@
 {
   "items": [
     {
-      "id": "user:1796945815",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:36:55Z",
+      "id": "user:1796945971",
+      "title": "[live:stars_paid_media] Delete this broken embed post; republish with proper formatted content or native Telegram link preview.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:39:31Z",
       "last_reminded": 0,
       "status": "open"
     },
     {
-      "id": "user:1796945813",
+      "id": "user:1796945956",
+      "title": "[live:star_subscriptions] Replace with the actual Telegram post content (text, media, link) from t.me/saanchitagents/10, not the embed widget code",
+      "category": "fix_order",
+      "since": "2026-12-10T23:39:16Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796945947",
+      "title": "[live:social] Supply the live post content (text or URL) for the social work so a proper review can be performed.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:39:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796945940",
+      "title": "[live:devto] Republish the complete article with full source citation and any missing closing content; ensure the devto editor shows the entire piece ",
+      "category": "fix_order",
+      "since": "2026-12-10T23:39:00Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796945925",
+      "title": "[live:bluesky] Provide the actual Bluesky post URL or full text so I can peek and judge it against siblings.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:38:45Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796945920",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:38:40Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796945918",
       "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
       "category": "other",
-      "since": "2026-12-10T23:36:53Z",
+      "since": "2026-12-10T23:38:38Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -245,14 +285,6 @@
       "title": "[live:stars_paid_media] Delete this published item entirely; it contains no editorial content, only widget code.",
       "category": "fix_order",
       "since": "2026-12-10T23:00:40Z",
-      "last_reminded": 1796944362.078475,
-      "status": "open"
-    },
-    {
-      "id": "user:1796943624",
-      "title": "[live:star_subscriptions] Replace with the actual Telegram post content (text, media, link) or delete if the embed failed to render.",
-      "category": "fix_order",
-      "since": "2026-12-10T23:00:24Z",
       "last_reminded": 1796944362.078475,
       "status": "open"
     },
@@ -1171,6 +1203,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T23:37:01Z",
+  "updated": "2026-12-10T23:40:16Z",
   "last_digest": 1796944362.0771444
 }
