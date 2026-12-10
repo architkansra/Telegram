@@ -4,3 +4,4 @@
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-10T08:04:31Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-10T08:06:01Z"}
 {"type": "error", "work": "article", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T08:08:30Z"}
+{"type": "pending_blocker", "work": "pinterest", "detail": "Trial access pending (App ID 1652394) - app secret locked, OAuth/refresh setup is pe atka. Approval email aane pe 10-min setup: 4 secrets + authorize URL + code exchange.", "heal": "Pinterest approval auto hai (1 business day) - email aate hi user ko steps dobara bhejo", "ts": "2026-12-10T08:20:00Z"}
