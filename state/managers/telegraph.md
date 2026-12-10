@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 04:49 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:52 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T21:37] live manager: broken - Post cuts off mid-table at 'Why it matte' leaving the EY Trend Radar findings incomplete and the article unfinished.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish the complete article with full table rows, all four findings, and any subsequent sections.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T21:47] live manager: duplicate - Exact duplicate of dev.to post 'the-agentic-ai-paradox-control-isnt-a-brake-its-a' with identical title and content structure
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:11] live manager: broken - Post cuts off mid-sentence at 'Why it matte' in section 3.1 EY's Trend Radar table, leaving the article incomplete.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the cut-off table row and any remaining sections; ensure full article renders on telegraph.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:20] live manager: broken - Post cuts off mid-sentence at 'Why it matte' in section 3.1 — the EY Trend Radar table and all subsequent sections are missing.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Restore the complete EY Trend Radar table (all four findings), add sections 3.2–4 (regulatory evidence, case studies, conclusion), and ensure the byli
   - manager action: escalated: Mistral deep-check pending
 
