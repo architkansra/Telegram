@@ -6,7 +6,8 @@
       "category": "setup",
       "since": "2026-12-10T21:34:54Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "user:1796938416",
@@ -273,24 +274,6 @@
       "status": "open"
     },
     {
-      "id": "setup:x:x (twitter) approved, par publish nahi hua: x_client_id, x_c",
-      "title": "x: setup/secret fail - X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se",
-      "category": "setup",
-      "since": "2026-12-10T20:19:05Z",
-      "last_reminded": 0,
-      "status": "done",
-      "resolved": "auto: setup error ledger me nahi raha"
-    },
-    {
-      "id": "setup:tumblr:tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"una",
-      "title": "tumblr: setup/secret fail - Tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthor",
-      "category": "setup",
-      "since": "2026-12-10T20:19:05Z",
-      "last_reminded": 0,
-      "status": "done",
-      "resolved": "auto: setup error ledger me nahi raha"
-    },
-    {
       "id": "setup:pinterest:account watcher: published link dead/nahi khul raha (http 40",
       "title": "pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'",
       "category": "setup",
@@ -460,6 +443,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T21:34:54Z",
+  "updated": "2026-12-10T21:35:04Z",
   "last_digest": 1796933339.3267767
 }
