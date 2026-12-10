@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 01:33 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 0 | autofix 2 / manual 0 / escalate 7
+Updated: 01:39 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 10 | Events: 0 | autofix 2 / manual 0 / escalate 8
 
-## Fails & wajah (9 recent)
+## Fails & wajah (10 recent)
 
 - [2026-12-10T18:53] account watcher: published link dead/nahi khul raha (HTTP 429): https://saanchitagents.wordpress.com/2026/12/10/the-agentic-ai-paradox-control-isnt-a-brake-its-an-a
   - wajah (autofix): pace slow karunga (interval badha)
@@ -48,5 +48,10 @@ Errors (ledger): 9 | Events: 0 | autofix 2 / manual 0 / escalate 7
 - [2026-12-10T19:55] live manager: robotic - This is a default WordPress.com placeholder page ('A bright idea, coming soon...'), not an actual published post with original content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace with a real, specific post written for this work — remove the generic coming-soon template.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T20:06] live manager: garbled - This is default WordPress.com placeholder landing page text, not an actual published post — shows 'coming soon' and generic marketing copy instead of real content
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Delete this non-post placeholder; publish only when actual article content exists
   - manager action: escalated: Mistral deep-check pending
 
