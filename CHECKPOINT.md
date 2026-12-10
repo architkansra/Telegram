@@ -1248,3 +1248,14 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 5. Master ke apne bombs: build/save fail => record_error("master").
 6. Tests M1-M9 PASS (sab sections, 2h timer, files, auditor stale catch,
    bomb ledger). Compile OK.
+
+## Round: Master report audit - 1 bug fix + 4 missing additions
+1. BUG FIX: _managers_section galat structure padh raha tha (today[work]
+   vs asli today["posted"][work]) - sab hamesha 0✓/0✗ dikhta. Ab sahi
+   counters + live verify (devto 6✓, printify 5✗ real data se).
+2. Naye lines bot section me: 📦 Last commit age, 📊 Aaj total
+   (watchdog.today_line), 💰 Earnings (state.earnings - gumroad sales,
+   printify orders...), ✅ Approvals pending count (/pending hint).
+3. Managers section upgrade: posted works ke last links bhi dikhte hain
+   (state today.last_link), dikkat wale + "Theek" list dono.
+4. Tests: T1-T5 PASS + earnings disk-inject test PASS. Compile OK.

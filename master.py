@@ -44,12 +44,23 @@ def _bot_section() -> list:
             if age > watchdog.STALE_SECONDS
             else f"ALIVE ({int(age / 60)} min pehle run)"
         )
+        earnings = state.get("earnings", {}) or {}
+        earnings_str = (
+            ", ".join(f"{k}: {v}" for k, v in earnings.items())
+            if earnings
+            else "abhi tak koi sale nahi (poll live hai)"
+        )
+        approvals = state.get("pending", []) or []
         return [
             f"🤖 Bot: {alive}",
             f"⚙️ Last Actions: {watchdog.last_action_run()}",
             f"🔁 Runs 24h: {watchdog.runs_24h_line()}",
             f"⏳ Queued: {watchdog.queued_count()}",
             f"📄 Pages: {watchdog.pages_line()}",
+            f"📦 Last commit: {watchdog.last_commit_line()}",
+            f"📊 Aaj: {watchdog.today_line(state)}",
+            f"💰 Earnings: {earnings_str}",
+            f"✅ Approvals pending: {len(approvals)}" + (" (Yes/No ka intezaar - /pending)" if approvals else ""),
         ]
     except Exception as exc:
         return [f"🤖 Bot section fail: {type(exc).__name__}: {str(exc)[:100]}"]
@@ -83,27 +94,38 @@ def _managers_section(state: dict) -> list:
         except Exception as exc:
             return [f"🧑‍💼 Managers section fail: {type(exc).__name__}"]
 
-        rows = []
+        posted_map = today.get("posted", {}) or {}
+        failed_map = today.get("failed", {}) or {}
+        links = today.get("last_link", {}) or {}
+        bad, good = [], []
         now = time.time()
         for w in catalog:
-            t = today.get(w.name, {})
-            posted = sum((t.get("posted") or {}).values()) if isinstance(t.get("posted"), dict) else (t.get("posted") or 0)
-            failed = sum((t.get("failed") or {}).values()) if isinstance(t.get("failed"), dict) else (t.get("failed") or 0)
+            posted = posted_map.get(w.name, 0) or 0
+            failed = failed_map.get(w.name, 0) or 0
             last = last_run.get(w.name, 0)
             overdue = (not last) or (now - last > w.interval_seconds * 1.5)
             if failed or overdue or posted == 0:
                 flag = "🔴" if (failed or overdue) else "🟡"
                 age = f", {int((now - last) / 3600)}h se run nahi" if last else ", kabhi nahi chala"
-                rows.append((flag, f"{w.name}: {posted}✓/{failed}✗{age if overdue else ''}"))
+                bad.append((flag, f"{w.name}: {posted}✓/{failed}✗{age if overdue else ''}"))
+            elif posted:
+                link = links.get(w.name, "")
+                good.append(f"{w.name}: {posted}✓" + (f" - {link[:70]}" if link else ""))
         lines = []
-        if rows:
-            lines.append(f"🧑‍💼 MANAGERS ({len(rows)} works me dikkat, {len(catalog) - len(rows)} theek):")
-            for flag, text in rows[:6]:
+        if bad:
+            lines.append(f"🧑‍💼 MANAGERS ({len(bad)} works me dikkat, {len(good)} theek):")
+            for flag, text in bad[:6]:
                 lines.append(f"   {flag} {text}")
-            if len(rows) > 6:
-                lines.append(f"   +{len(rows) - 6} more")
+            if len(bad) > 6:
+                lines.append(f"   +{len(bad) - 6} more")
+            if good:
+                lines.append(f"   🟢 Theek: {', '.join(g.split(':')[0] for g in good[:8])}" + ("..." if len(good) > 8 else ""))
         else:
             lines.append(f"🧑‍💼 MANAGERS: sab {len(catalog)} works theek ✅")
+            for text in good[:3]:
+                lines.append(f"   🟢 {text}")
+            if len(good) > 3:
+                lines.append(f"   +{len(good) - 3} more posts")
         return lines
     except Exception as exc:
         return [f"🧑‍💼 Managers section fail: {type(exc).__name__}: {str(exc)[:100]}"]
