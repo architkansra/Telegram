@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: star_subscriptions
 
-Updated: 04:52 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:56 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T21:46] live manager: broken - Published raw Telegram embed widget JavaScript code instead of actual rendered content or proper post
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with the actual Telegram post content or a properly functioning embed that displays the message, not the raw script tag
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T21:53] live manager: garbled - The post contains only a script tag with no readable content, making it unusable for readers.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:15] live manager: broken - Post is only a raw Telegram embed script tag — no human-readable content, title, or excerpt visible to readers.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace with the actual post text, key points, and a link to t.me/saanchitagents/10; keep the embed only as a supplement.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:24] live manager: broken - Post is raw Telegram embed script (`<script async src=...>`) instead of rendered, human-readable content.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace with a concise, human-written summary of the 'Agentic AI Paradox' article (matching the depth and tone of the Bluesky, Dev.to, WordPress, and 
   - manager action: escalated: Mistral deep-check pending
 
