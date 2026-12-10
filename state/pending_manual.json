@@ -256,7 +256,55 @@
       "since": "2026-12-10T19:14:54Z",
       "last_reminded": 1796930105.0476985,
       "status": "open"
+    },
+    {
+      "id": "user:1796930253",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T19:17:33Z",
+      "last_reminded": 1796930433.53279,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930281",
+      "title": "[live:telegram_channel] Replace with the actual post text, media, and link from the live Telegram post at https://t.me/saanchitagents/8",
+      "category": "fix_order",
+      "since": "2026-12-10T19:18:01Z",
+      "last_reminded": 1796930433.53279,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930310",
+      "title": "[live:telegraph] Republish the complete article with a corrected publication date (2024 or 2025) and the full EY Trend Radar findings table including ",
+      "category": "fix_order",
+      "since": "2026-12-10T19:18:30Z",
+      "last_reminded": 1796930433.53279,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930318",
+      "title": "[live:wordpress] Replace with real post content or remove default 'coming soon' page",
+      "category": "fix_order",
+      "since": "2026-12-10T19:18:38Z",
+      "last_reminded": 1796930433.53279,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930329",
+      "title": "[live:bluesky] Provide the Bluesky post content (text, link, or screenshot) for evaluation.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:18:49Z",
+      "last_reminded": 1796930433.53279,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930346",
+      "title": "[live:devto] Complete the truncated section 2.2 and any following sections, or remove the incomplete fragment entirely.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:19:06Z",
+      "last_reminded": 1796930433.53279,
+      "status": "open"
     }
   ],
-  "updated": "2026-12-10T19:15:05Z"
+  "updated": "2026-12-10T19:20:33Z"
 }
