@@ -43,3 +43,6 @@
 {"type": "reject", "id": "x", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:50:55Z"}
 {"type": "firedrill", "id": "x", "detail": "draft ready: X thread post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:50:55Z"}
 {"type": "firedrill_result", "id": "x", "detail": "failed: X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Settings > Secrets > Actions me add karo, ", "ts": "2026-12-10T01:50:56Z"}
+{"type": "reject", "id": "tumblr", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:55:10Z"}
+{"type": "firedrill", "id": "tumblr", "detail": "draft ready: Tumblr post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:55:10Z"}
+{"type": "firedrill_result", "id": "tumblr", "detail": "failed: Tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthorized\",\"code\":1009,\"detail\":\"Unable to au", "ts": "2026-12-10T01:55:12Z"}
