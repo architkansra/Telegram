@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796945815",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:36:55Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796945813",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:36:53Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796945308",
       "title": "[live:social] Provide the actual published post content (text, link, or screenshot) for the social work so it can be evaluated against siblings.",
       "category": "fix_order",
@@ -29,22 +45,6 @@
       "title": "[live:wordpress] Replace with a complete, human-written article specific to this work's topic.",
       "category": "fix_order",
       "since": "2026-12-10T23:27:57Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796945264",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:27:44Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796945262",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:27:42Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -1171,6 +1171,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T23:29:35Z",
+  "updated": "2026-12-10T23:37:01Z",
   "last_digest": 1796944362.0771444
 }
