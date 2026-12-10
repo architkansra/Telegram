@@ -747,6 +747,7 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("earnings check fail")
         errorbox.record_error("earnings", f"check fail: {type(exc).__name__}: {str(exc)[:120]}")
+    state_store.save(state)
     for ledger_path in (errorbox.ERRORS_PATH, errorbox.MESSAGES_PATH):
         if os.path.exists(ledger_path):
             try:
