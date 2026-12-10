@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: star_subscriptions
 
-Updated: 01:27 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 01:33 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T18:48] live manager: broken - Post shows raw Telegram widget embed code instead of rendered content or original subscription material
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with proper star_subscriptions content (newsletter insight, subscriber update, or exclusive analysis) — not a bare embed script
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T18:54] live manager: garbled - The post contains only a broken script tag and no readable content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 10 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T19:54] live manager: broken - Post shows raw Telegram embed script instead of rendered content — viewer sees code, not the actual post
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace with actual post text/content from saanchitagents/10 or delete this broken embed
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T20:00] live manager: broken - Post contains only raw Telegram embed script tag with no rendered content or human-readable text.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace with the actual article content from the Telegram post (saanchitagents/10) or a proper embedded preview that displays title, body, and media f
   - manager action: escalated: Mistral deep-check pending
 
