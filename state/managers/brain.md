@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 03:52 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 24 | Events: 0 | autofix 7 / manual 0 / escalate 3
+Updated: 03:56 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 25 | Events: 0 | autofix 6 / manual 0 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T19:36] gemini: ReadTimeout
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
 - [2026-12-10T19:45] github_models: ConnectError
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -44,4 +40,8 @@ Errors (ledger): 24 | Events: 0 | autofix 7 / manual 0 / escalate 3
 - [2026-12-10T21:53] nim: ReadTimeout
   - wajah (autofix): transient - agle run me auto-retry hoga
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-10T22:24] github_models: ConnectError
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - manager action: escalated: Mistral deep-check pending
 
