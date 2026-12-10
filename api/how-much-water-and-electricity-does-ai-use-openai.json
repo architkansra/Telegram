@@ -1,0 +1,18 @@
+{
+  "topic": "How much water and electricity does AI use? - OpenAI",
+  "provider": "Saanchit Agents",
+  "generated_at": "2026-12-10T03:28:58.154727+00:00",
+  "count": 10,
+  "items": [
+    "How Much Water and Electricity Does AI Use?",
+    "A Comprehensive Engineering and Environmental Assessment of Frontier AI Infrastructure*",
+    "Artificial intelligence has entered a phase of exponential infrastructure scaling. As frontier models expand from tens of billions to trillions of parameters, their physical resource requirements—specifically **electrical power** and **freshwater cooling**—have become critical constraints on grid capacity and municipal water systems.",
+    "Evaluating the environmental footprint of AI requires distinguishing between two distinct phases of computation and two distinct mechanisms of water usage:",
+    "1. **Lifecycle Computation Phases:**",
+    "Training (Upfront Capital Energy):** Highly concentrated, hyper-intensive computation conducted over weeks or months on tens of thousands of synchronized accelerators.",
+    "Inference (Operational Lifecycle Energy):** Distributed, continuous computation driven by hundreds of millions of user queries. While each query consumes negligible power in isolation, aggregate inference accounts for **70% to 90%** of an enterprise model's lifetime energy consumption within 12 to 18 months of deployment.",
+    "2. **Water Consumption Vectors:**",
+    "On-Site (Direct) Consumption:** Evaporative cooling towers deployed at data centers to dissipate heat rejected by server racks.",
+    "Off-Site (Indirect / Scope 2) Consumption:** Freshwater consumed by thermoelectric power plants (nuclear, natural gas, coal) to generate the electricity supplied to the data center."
+  ]
+}
