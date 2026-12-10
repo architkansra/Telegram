@@ -2056,6 +2056,23 @@ Round 95 (poke guard - scheduler outage ka PERMANENT fix, user-approved):
    Accept: application/vnd.github+json, body: {"event_type":"poke"}.
    PAT kabhi repo me commit nahi hoga - sirf cron-job.org ke header me.
 
+Round 96 (poke guard LIVE - user ne setup complete kiya, verified):
+   User ne PAT banaya (fine-grained, No expiration, sirf Telegram repo,
+   Actions: Read+write + Metadata:read-only - least privilege) aur
+   cron-job.org pe "bot-poke" job set ki (har 1 min, POST).
+   EK FIX hua: pehla URL /dispatches (repository_dispatch) 403 deta
+   hai kyunki uske liye fine-grained PAT me Contents:write chahiye -
+   humne jaan-boojh ke nahi di. Fix: URL badla workflow_dispatch ka
+   (actions/workflows/poke.yml/dispatches, Actions:write se chalta
+   hai) + body {"ref":"vibe/telegram-earning-bot-3c4ce3"}. TEST RUN
+   => 204 No Content. VERIFY (live): poke 18:39:34Z success 12s =>
+   bot.yml 18:39:43Z in_progress (poke ne uthaya) => bot SUCCESS
+   5m21s => master report 00:14 IST "Bot: ALIVE", posted 13 aaj.
+   Poke guard proof: agla poke 18:43:22Z pe bola "bot chal raha hai
+   - poke skip" - double-start protection kaam kar rahi hai. Har-min
+   poke loop LIVE (18:43, 18:44, ...). SCHEDULER OUTAGE ka permanent
+   workaround complete - ab bot GitHub cron pe depend nahi karta.
+
 ## STANDING PLAN — PERFECTIONIST ROUND (Round 1 of the cycle, user-approved)
 Naam: PERFECTIONIST ROUND - har 30-min master report se system ko
 PERFECTION tak le jaana hai. Jab bhi user report dega (paste ya /master
