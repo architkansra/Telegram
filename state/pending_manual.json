@@ -1,6 +1,54 @@
 {
   "items": [
     {
+      "id": "user:1796944862",
+      "title": "[live:bluesky] Provide the actual live Bluesky post URL or content for evaluation",
+      "category": "fix_order",
+      "since": "2026-12-10T23:21:02Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944851",
+      "title": "[live:wordpress] Replace with real article content specific to the work's topic or delete if unintended",
+      "category": "fix_order",
+      "since": "2026-12-10T23:20:51Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944838",
+      "title": "[live:telegraph] Restore the complete EY Trend Radar table (all four findings), add sections 3.2\u20134 (regulatory evidence, case studies, conclusion), an",
+      "category": "fix_order",
+      "since": "2026-12-10T23:20:38Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944822",
+      "title": "[live:telegram_channel] Replace with actual post content (text/media) from t.me/saanchitagents/8, not the embed script",
+      "category": "fix_order",
+      "since": "2026-12-10T23:20:22Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944807",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:20:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944805",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:20:05Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796944534",
       "title": "[live:stars_paid_media] Fix embed rendering to show actual Telegram post content, or replace with human-readable summary",
       "category": "fix_order",
@@ -29,22 +77,6 @@
       "title": "[live:bluesky] Provide the actual Bluesky post URL or content for review",
       "category": "fix_order",
       "since": "2026-12-10T23:14:53Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796944487",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:14:47Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796944486",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:14:46Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -1075,6 +1107,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T23:16:33Z",
+  "updated": "2026-12-10T23:22:03Z",
   "last_digest": 1796944362.0771444
 }
