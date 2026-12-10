@@ -113,29 +113,39 @@ def run_process_audit(state: dict) -> dict:
         recent_errs = [e for e in errors if e.get("ts", "") >= time.strftime("%Y-%m-%dT00:00:00Z", time.gmtime())]
 
         stale_by_work = {}
-        dupe_by_work = {}
-        no_draft_works = set()
+        dupe_details = []
+        no_draft_ts = {}
+        drafted_ts = {}
+        last_result_ts = ((state.get("today") or {}).get("last_result_ts") or {})
         for e in recent:
             if e.get("type") == "stale_source":
-                stale_by_work[e.get("id", "?")] = e.get("detail", "")[:80]
+                stale_by_work[e.get("id", "?")] = (e.get("detail", "")[:80], e.get("ts", ""))
+            if e.get("type") == "drafted":
+                drafted_ts[e.get("id", "?")] = e.get("ts", "")
         for e in recent_errs:
             if e.get("work") == "dupe_content":
-                dupe_by_work[e.get("work")] = dupe_by_work.get("dupe_content", 0)
-                dupe_by_work["detail"] = e.get("detail", "")[:80]
+                dupe_details.append(e.get("detail", "")[:80])
             if e.get("work") == "no_draft":
-                no_draft_works.add(e.get("detail", "").split(":")[0])
+                no_draft_ts[e.get("detail", "").split(":")[0]] = e.get("ts", "")
 
-        works_names = set(hashes.keys()) | set(last_links.keys()) | set(stale_by_work.keys()) | no_draft_works
+        works_names = set(hashes.keys()) | set(last_links.keys()) | set(stale_by_work.keys()) | set(no_draft_ts.keys())
         for work in sorted(works_names):
             steps = []
+            last_draft = max(drafted_ts.get(work, ""), last_result_ts.get(work, ""))
             if work in stale_by_work:
-                _violate(work, "RESEARCH", f"trending radar khali tha - fallback topics use hue ({stale_by_work[work]})")
-                steps.append("research ❌ (fallback)")
+                detail, stale_ts = stale_by_work[work]
+                if stale_ts > last_draft:
+                    _violate(work, "RESEARCH", f"trending radar khali tha - fallback topics use hue ({detail})")
+                    steps.append("research ❌ (fallback)")
+                else:
+                    steps.append("research ✅ (stale hua tha, baad me recover)")
             else:
                 steps.append("research ✅")
-            if work in no_draft_works:
+            if work in no_draft_ts and no_draft_ts[work] > last_draft:
                 _violate(work, "DRAFT", "draft khali aaya - saare brains down/quota")
                 steps.append("draft ❌")
+            elif work in no_draft_ts:
+                steps.append("draft ✅ (fail hua tha, baad me ban gaya)")
             else:
                 steps.append("draft ✅")
             if last_links.get(work) and not hashes.get(work):
@@ -147,7 +157,7 @@ def run_process_audit(state: dict) -> dict:
                 steps.append("dupe-check ❌")
             else:
                 steps.append("dupe-check ✅")
-            if work in dupe_by_work or any(work in str(e.get("detail", "")) for e in recent_errs if e.get("work") == "dupe_content"):
+            if any(work in d for d in dupe_details):
                 _violate(work, "DUPE", "same content dobara banne laga - regen loop se nikla")
                 steps.append("dupe ❌")
             else:

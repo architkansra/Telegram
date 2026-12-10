@@ -34,6 +34,17 @@ class ArticleAgent(BaseAgent):
         content, approved = await self._write(topic)
         if not content:
             return []
+        from works import record_fingerprint
+
+        if not record_fingerprint(self.name, content):
+            import errorbox
+
+            errorbox.record_error(
+                "dupe_content",
+                f"{self.name}: same article content dobara bana - is cycle skip",
+                heal="agle cycle naya topic slot aayega",
+            )
+            return []
         from works import with_promo
 
         content = with_promo("article", content)

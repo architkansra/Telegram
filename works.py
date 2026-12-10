@@ -285,6 +285,20 @@ class GenericWorkAgent(BaseAgent):
         ]
 
 
+def record_fingerprint(work: str, content: str) -> bool:
+    import state_store
+
+    state = state_store.load()
+    hashes = state.setdefault("content_hashes", {}).setdefault(work, [])
+    fp = _content_fp(content)
+    if fp in hashes:
+        return False
+    hashes.append(fp)
+    del hashes[:-20]
+    state_store.save(state)
+    return True
+
+
 def build_work_agents(queue, notifier) -> list:
     import executors
 

@@ -2107,6 +2107,38 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       bomb_scan 19 targets (baseline 20 se 1 KAM), build_report smoke
       me Error budget line + 7 topics dikhe.
 
+### Round 98 — 00:59 IST report ke #1 blocker (audit_process flood) + dupe-gates
+   Master report 00:59 IST (13 posted/4 failed, audit 2/12 clean)
+   ke findings par ROUND 1 (PERFECTIONIST) fixes:
+   1. AUDIT MANAGER recovery-aware (audit_manager.py): process audit
+      me ab 3 timestamps compare hote hain - no_draft_ts[work] (error
+      ts), drafted_ts[work] (messages.jsonl ka latest "drafted" event),
+      state["today"]["last_result_ts"][work] (NEW durable signal).
+      DRAFT/RESEARCH violation tabhi jab error ts > sabse recent
+      success ts (brains down hone par purana error galat "down"
+      claim nahi karega). Dead-code dupe_by_work -> dupe_details
+      list fix. Simulation fresh origin-state par: violations 29->10
+      (bache 10 GENUINE - dupe x1, real draft gaps jab tak brains
+      down the), clean 0->12.
+   2. ESCALATION FLOOD fix (managers.py): _escalate_once() - same
+      work ka manager_escalate event 12h me ek hi baar (messages.jsonl
+      me 391/400 lines escalate thi, "drafted" events doob rahe the).
+      run_manager ke manual/unknown branches me wired.
+   3. DURABLE RESULT SIGNAL (state_store.py): record_result() ab
+      today["last_result_ts"][work] bhi likhta hai (ISO-Z, trim-proof).
+   4. FINGERPRINT DUPE-GATE SAB AGENTS PAR (works.py + agents):
+      works.record_fingerprint(work, content) - naya content same
+      work me pehle se hai to False (dupe). article.py + social.py
+      ke propose() me wired: dup par cycle SKIP + dupe_content error
+      (pehle sirf GenericWorkAgent me tha - report ka DUPE-CHECK gap
+      yahi tha). pyflakes ne works.py me missing state_store import
+      pakda - local import add kiya.
+   Verify: py_compile+pyflakes clean (sirf 2 PURANE shadow warnings
+      works.py:190,230 - mere nahi), fingerprint unit test PASS,
+      4 regression suites PASS, bomb_scan 18 (no regression).
+   Pending user-action (bot fix nahi kar sakta): Pinterest re-auth,
+      X_CLIENT_ID/SECRET, Printify/itch/Apify payout, channel DP.
+
 ## STANDING PLAN — PERFECTIONIST ROUND (Round 1 of the cycle, user-approved)
 Naam: PERFECTIONIST ROUND - har 30-min master report se system ko
 PERFECTION tak le jaana hai. Jab bhi user report dega (paste ya /master

@@ -113,6 +113,17 @@ class SocialPostAgent(BaseAgent):
             import errorbox
 
             errorbox.record_event("post_gate_pass", self.name, "final gate approve")
+        from works import record_fingerprint
+
+        if not record_fingerprint(self.name, text):
+            import errorbox
+
+            errorbox.record_error(
+                "dupe_content",
+                f"{self.name}: same social post dobara bana - is cycle skip",
+                heal="agli cycle naya topic auto-aayega",
+            )
+            return []
         return [
             Proposal(
                 id="pending",

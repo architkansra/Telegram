@@ -77,6 +77,7 @@ def record_result(work: str, status: str, link: str = "") -> None:
         today = _fresh_today()
     bucket = today.setdefault(status if status in ("posted", "failed", "draft") else "posted", {})
     bucket[work] = bucket.get(work, 0) + 1
+    today.setdefault("last_result_ts", {})[work] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     if link:
         today.setdefault("last_link", {})[work] = link
     state["today"] = today

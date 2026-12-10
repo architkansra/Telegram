@@ -133,6 +133,21 @@ def collect_events(work: str) -> list:
     return out
 
 
+def _escalate_once(work: str, detail: str) -> None:
+    try:
+        cutoff = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 12 * 3600))
+        for ev in collect_events(work):
+            if (
+                ev.get("type") == "manager_escalate"
+                and ev.get("detail", "")[:120] == detail[:120]
+                and ev.get("ts", "") >= cutoff
+            ):
+                return
+    except Exception:
+        pass
+    errorbox.record_event("manager_escalate", work, detail)
+
+
 def run_manager(work: str, state: dict | None = None) -> dict:
     state = state or _load_state()
     errors = collect_errors(work)
@@ -152,14 +167,10 @@ def run_manager(work: str, state: dict | None = None) -> dict:
             action = _apply_fix(work, kind, e.get("detail", ""))
         elif kind == "manual":
             action = "escalated: human/Mistral ko over (report me likha hai)"
-            errorbox.record_event(
-                "manager_escalate", work, f"{e.get('detail', '')[:120]} -> manual/Mistral"
-            )
+            _escalate_once(work, f"{e.get('detail', '')[:120]} -> manual/Mistral")
         else:
             action = "escalated: Mistral deep-check pending"
-            errorbox.record_event(
-                "manager_escalate", work, f"unknown fail: {e.get('detail', '')[:120]}"
-            )
+            _escalate_once(work, f"unknown fail: {e.get('detail', '')[:120]}")
         rows.append(
             {
                 "ts": e.get("ts", "?"),
