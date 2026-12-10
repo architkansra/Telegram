@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 04:56 IST | Aaj: 3 posted / 0 failed / 0 draft
-Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 05:05 IST | Aaj: 3 posted / 0 failed / 0 draft
+Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T21:32] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' without completing the thought or article.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Update the dev.to post with the full, complete article content (all sections, conclusion, and citations) from the source document.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T21:38] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' — incomplete publication.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:06] live manager: broken - Post cuts off mid-sentence at the end: 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It''
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Republish the complete article with the full source citation and any missing concluding sections.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:28] live manager: broken - Post cuts off mid-sentence at the source citation: 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It"'
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the truncated source line (e.g., 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It's an Accelerator" (2026)') and republish.
   - manager action: escalated: Mistral deep-check pending
 
