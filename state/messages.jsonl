@@ -40,3 +40,6 @@
 {"type": "firedrill", "id": "bluesky", "detail": "draft ready: Bluesky post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:49:52Z"}
 {"type": "firedrill_result", "id": "bluesky", "detail": "posted: Bluesky pe post LIVE: https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4br7egnos25\nArchive: drafts/bluesky/2026-12-10-014952-how-", "ts": "2026-12-10T01:49:54Z"}
 {"type": "link_content_ok", "id": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4br7egnos25 (8/8 keywords, 533 chars)", "ts": "2026-12-10T01:49:54Z"}
+{"type": "reject", "id": "x", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:50:55Z"}
+{"type": "firedrill", "id": "x", "detail": "draft ready: X thread post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:50:55Z"}
+{"type": "firedrill_result", "id": "x", "detail": "failed: X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Settings > Secrets > Actions me add karo, ", "ts": "2026-12-10T01:50:56Z"}
