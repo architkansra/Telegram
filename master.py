@@ -33,6 +33,53 @@ def _ist_now() -> str:
     return time.strftime("%H:%M", time.gmtime(time.time() + 5 * 3600 + 30 * 60))
 
 
+def _brains_line() -> str:
+    try:
+        import llm
+
+        parts = []
+        for label, key in (
+            ("NVIDIA", config.NVIDIA_API_KEY),
+            ("Gemini", config.GEMINI_API_KEY),
+            ("Groq", config.GROQ_API_KEY),
+            ("GitHub", config.GITHUB_TOKEN),
+        ):
+            parts.append(f"{label} {'✅' if key else '❌'}")
+        cold = [n for n, ok in (("NVIDIA", llm._cooldown_ok("nim")), ("Gemini", llm._cooldown_ok("gemini")), ("Groq", llm._cooldown_ok("groq")), ("GitHub", llm._cooldown_ok("github_models"))) if not ok]
+        line = "🧠 Brains: " + " | ".join(parts)
+        if cold:
+            line += " (🧊 cooldown: " + ", ".join(cold) + ")"
+        return line
+    except Exception as exc:
+        return f"🧠 Brains line fail: {type(exc).__name__}"
+
+
+def _tokens_line(state: dict) -> str:
+    try:
+        expiries = dict(errorbox.KNOWN_EXPIRIES)
+        expiries.update(state.get("key_expiry", {}) or {})
+        if not expiries:
+            return "🔑 Tokens: koi expiry track nahi ho rahi"
+        now_ts = time.time()
+        soon = []
+        for key, ts in expiries.items():
+            try:
+                left = errorbox._parse_utc(ts) - now_ts
+            except Exception:
+                continue
+            if left < 0:
+                soon.append(f"🔴 {key} EXPIRED")
+            elif left < 48 * 3600:
+                soon.append(f"🔴 {key} {int(left / 3600)}h me expire")
+            elif left < 7 * 86400:
+                soon.append(f"⚠️ {key} {int(left / 86400)}d me expire")
+        if not soon:
+            return "🔑 Tokens: sab theek ✅"
+        return "🔑 Tokens: " + ", ".join(soon)
+    except Exception as exc:
+        return f"🔑 Tokens line fail: {type(exc).__name__}"
+
+
 def _bot_section() -> list:
     try:
         import watchdog
@@ -76,7 +123,10 @@ def _bot_section() -> list:
             f"💰 Earnings: {earnings_str}",
             f"✅ Approvals pending: {len(approvals)}" + (" (Yes/No ka intezaar - /pending)" if approvals else ""),
             f"🧠 Brain 24h: {'🔴 ' + str(brain_fails) + ' fail - 🔴 content ruk sakta hai' if brain_fails else 'sab theek ✅'}",
+            _brains_line(),
             f"⚖️ Pace overrides: {pace_count} works slowed (manager autofix)",
+            f"\u23F0 Missed: {watchdog.missed_line(state)}",
+            _tokens_line(state),
         ]
     except Exception as exc:
         return [f"🤖 Bot section fail: {type(exc).__name__}: {str(exc)[:100]}"]
@@ -142,6 +192,8 @@ def _managers_section(state: dict) -> list:
                 lines.append(f"   +{len(bad) - 6} more")
             if good:
                 lines.append(f"   🟢 Theek: {', '.join(g.split(':')[0] for g in good[:8])}" + ("..." if len(good) > 8 else ""))
+                for g in good[:2]:
+                    lines.append(f"   🔗 {g}")
         else:
             lines.append(f"🧑‍💼 MANAGERS: sab {len(catalog)} works theek ✅")
             for text in good[:3]:

@@ -1289,3 +1289,16 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 5. Tests: R1-R12 PASS (R10 ka assertion string fix kiya - auditor
    finding text se match; R5 ka digest-empty 24h spam-guard hai, sahi
    behaviour). Compile OK.
+
+## Round: Master report deep audit 3
+1. 3 nayi lines bot section me:
+   - 🧠 Brains: NVIDIA/Gemini/Groq/GitHub key availability + 🧊 cooldown
+     (kaunsa brain abhi fail hua hai dikhta hai).
+   - ⏰ Missed: watchdog ka missed line ab master me bhi (kaunsa work
+     kitne der se nahi chala / kabhi nahi).
+   - 🔑 Tokens: KNOWN_EXPIRIES + state key_expiry ka countdown -
+     <48h => 🔴, <7d => ⚠️. Pehle hi PINTEREST_TOKEN 8h warning pakdi.
+2. Managers section: jab bad works hon tab bhi 2 posted links dikhte
+   hain (pehle sirf sab-theek case me dikhte the).
+3. Tests: master3 N1-N6 me sirf N4 ledger-pollution se fail (aaj ke
+   pehle runs ke brain errors; counting logic untouched). Baaki PASS.
