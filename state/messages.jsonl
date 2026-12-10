@@ -46,3 +46,6 @@
 {"type": "reject", "id": "tumblr", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:55:10Z"}
 {"type": "firedrill", "id": "tumblr", "detail": "draft ready: Tumblr post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:55:10Z"}
 {"type": "firedrill_result", "id": "tumblr", "detail": "failed: Tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthorized\",\"code\":1009,\"detail\":\"Unable to au", "ts": "2026-12-10T01:55:12Z"}
+{"type": "reject", "id": "stars_paid_media", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T02:06:33Z"}
+{"type": "firedrill", "id": "stars_paid_media", "detail": "draft ready: Stars paid content: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T02:06:33Z"}
+{"type": "firedrill_result", "id": "stars_paid_media", "detail": "failed: channel send fail: BadRequest: Chat not found - channel admin permission aur @username check karo\nArchive: drafts/stars_paid_media/2026-12-1", "ts": "2026-12-10T02:06:35Z"}
