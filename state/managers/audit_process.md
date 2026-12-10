@@ -1,56 +1,56 @@
 # 🧑‍💼 MANAGER: audit_process
 
-Updated: 01:27 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 147 | Events: 0 | autofix 6 / manual 0 / escalate 4
+Updated: 01:33 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 176 | Events: 0 | autofix 6 / manual 0 / escalate 4
 
 ## Fails & wajah (10 recent)
 
-- [2026-12-10T19:44] suggested_posts — process violation [DRAFT]: draft khali aaya - saare brains down/quota
+- [2026-12-10T19:59] suggested_posts — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
   - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
   - manager action: pace fix skip (interval unknown)
 
-- [2026-12-10T19:44] telegram_channel — process violation [DRAFT]: draft khali aaya - saare brains down/quota
+- [2026-12-10T19:59] telegram_channel — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
   - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
   - manager action: pace fix skip (interval unknown)
 
-- [2026-12-10T19:44] telegram_channel — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
+- [2026-12-10T19:59] telegram_channel — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: works.propose dupe-check hamesha chalna chahiye - code check karo
   - manager action: escalated: Mistral deep-check pending
 
-- [2026-12-10T19:44] telegraph — process violation [DRAFT]: draft khali aaya - saare brains down/quota
+- [2026-12-10T19:59] telegraph — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
   - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
   - manager action: pace fix skip (interval unknown)
 
-- [2026-12-10T19:44] telegraph — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
+- [2026-12-10T19:59] telegraph — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: works.propose dupe-check hamesha chalna chahiye - code check karo
   - manager action: escalated: Mistral deep-check pending
 
-- [2026-12-10T19:44] tumblr — process violation [DRAFT]: draft khali aaya - saare brains down/quota
+- [2026-12-10T19:59] tumblr — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
   - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
   - manager action: pace fix skip (interval unknown)
 
-- [2026-12-10T19:44] wordpress — process violation [DRAFT]: draft khali aaya - saare brains down/quota
+- [2026-12-10T19:59] wordpress — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
   - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
   - manager action: pace fix skip (interval unknown)
 
-- [2026-12-10T19:44] wordpress — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
+- [2026-12-10T19:59] wordpress — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: works.propose dupe-check hamesha chalna chahiye - code check karo
   - manager action: escalated: Mistral deep-check pending
 
-- [2026-12-10T19:44] x — process violation [DRAFT]: draft khali aaya - saare brains down/quota
+- [2026-12-10T19:59] x — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
   - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
   - manager action: pace fix skip (interval unknown)
 
-- [2026-12-10T19:44] x — process violation [DUPE]: same content dobara banne laga - regen loop se nikla
+- [2026-12-10T19:59] x — process violation [DUPE]: same content dobara banne laga - regen loop se nikla
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
   - manager action: escalated: Mistral deep-check pending
