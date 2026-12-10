@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-10
 
-Updated: 01:22 IST | Pending manual: 41 | Naye scan me: 10
+Updated: 01:26 IST | Pending manual: 48 | Naye scan me: 10
 
 - [setup] x: setup/secret fail - X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se (since 2026-12-10, id: setup:x:2026-12-10T10:47:42Z)
 - [setup] dead_link: setup/secret fail - https://api.pinterest.com/v5/boards': HTTP 401 (since 2026-12-10, id: setup:dead_link:2026-12-10T08:16:45Z)
@@ -22,3 +22,4 @@ Updated: 01:22 IST | Pending manual: 41 | Naye scan me: 10
 - [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796931852)
 - [other] [wordpress] last post ka link dead/mismatch (HTTP 429) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796931853)
 - [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796932146)
+- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796932442)
