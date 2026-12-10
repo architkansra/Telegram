@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 03:00 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:05 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T18:50] watchdog report missing: file bani hi nahi
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T18:54] bomb file missing: file bani hi nahi
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T20:05] pending_manual.json unreadable: JSONDecodeError: Expecting property name enclosed in double quotes: line 450 column 1 (char 17563)
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: reminder scan next run pe rewrite karega
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T21:35] watchdog report missing: file bani hi nahi
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo
   - manager action: escalated: Mistral deep-check pending
 
