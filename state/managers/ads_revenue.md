@@ -1,12 +1,6 @@
 # 🧑‍💼 MANAGER: ads_revenue
 
-Updated: 02:04 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 1 | Events: 0 | autofix 1 / manual 0 / escalate 0
+Updated: 02:08 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 0 | Events: 0 | autofix 0 / manual 0 / escalate 0
 
-## Fails & wajah (1 recent)
-
-- [2026-12-10T09:12] firedrill: propose 300s timeout - draft hi nahi bana
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - heal: brain slow/down - agli cycle auto-retry
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
-
+## Koi fail nahi ✅
