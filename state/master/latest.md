@@ -1,31 +1,31 @@
-📊 MASTER REPORT — 11 Dec 2026, 01:32 IST (har 30 min) | build 19de054
+📊 MASTER REPORT — 11 Dec 2026, 02:03 IST (har 30 min) | build 754a92b
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (5 min pehle run)
-⚙️ Last Actions: in_progress, 5 min pehle
-🔁 Runs 24h: 16 ok / 0 fail / 13 cancel (24h) - 🔴 cancels zyada (concurrency/skip issue)
-⏳ Queued: 2
+🤖 Bot: ALIVE (3 min pehle run)
+⚙️ Last Actions: in_progress, 4 min pehle
+🔁 Runs 24h: 22 ok / 0 fail / 7 cancel (24h)
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 13 / failed 4 / draft 1 (planned ~62.5)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 27 fail - 🔴 content ruk sakta hai
+🧠 Brain 24h: 🔴 25 fail - 🔴 content ruk sakta hai
 🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | GitHub ✅ (🧊 cooldown: Gemini, GitHub)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 378 errors (audit_process x176, brain x27, no_draft x19) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (audit_process x176, brain x25, auditor x20) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
    🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
-   ⚠️ pending manual kaam: 55 (/reminders se list)
-   ⚠️ escalations pending (manual/Mistral): ? x199
+   ⚠️ pending manual kaam: 40 (/reminders se list)
+   ⚠️ escalations pending (manual/Mistral): auditor x20, social x20, expiry x16, gumroad x14, watchdog x12, star_subscriptions x11
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -40,14 +40,14 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - audit_process x29, brain x5, bluesky x3
-   events: manager_escalate x199, manual_reminder x1
+💣 BOMBS 24h: 60 total - audit_process x15, bluesky x5, devto x5
+   events: manager_escalate x200
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
 Score: 0/22 works full process follow kar rahe hain
-Violations: 29 aaj
+Violations: 28 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -62,11 +62,11 @@ Works: 9 total (round-robin, har work ~2 ghante me peek hota hai)
 Orders: 5 fix/delete (bombs + reminders me bhi gaye)
 
 🔴 Theek-karo/hatao orders:
-- [bluesky]: FIX (broken): Bluesky post content is missing/empty — nothing to judge.
-- [devto]: FIX (broken): Post ends abruptly mid-sentence at 'Agentic models evolve after deploymen' — missing the rest of section 2.2 and an
-- [social]: FIX (broken): No social post content provided for review — the live post appears empty or missing.
-- [star_subscriptions]: FIX (broken): Post contains only raw Telegram embed script tag with no rendered content or human-readable text.
-- [stars_paid_media]: FIX (broken): Raw Telegram widget embed code (script tag) displayed as post content instead of rendered preview or nat
+- [bluesky]: FIX (broken): Bluesky post content is missing from the input — nothing to evaluate
+- [devto]: FIX (garbled): Post includes dev.to UI chrome (Skip to content, Log in, Create account, reaction buttons, share menu) and cuts of
+- [social]: FIX (broken): Social post content/URL not provided in prompt for auditing.
+- [star_subscriptions]: FIX (broken): Post displays raw Telegram embed script instead of rendered, human-readable content
+- [stars_paid_media]: FIX (broken): Live post displays raw <script> embed code instead of rendered Telegram post content
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -77,37 +77,37 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (4-brain council, har 30 min naya focus):
-Updated: 01:32 IST | Focus: BUG HUNT | Brains bole: 2/4 | Round: 13
+Updated: 02:03 IST | Focus: HANDS-FREE MONEY MAKING | Brains bole: 2/4 | Round: 19
 
-**AGREEMENT:** `audit_process` (176) is the root cascade blocker — fixing it unblocks `brain` (25), `auditor` (18), `no_draft` (19), and manager "BANI" reports. Both brains concur: idempotent audit with lock/heartbeat, graceful fallback on missing data, explicit completion marking, and downstream guards are the lever.
-**DISAGREEMENT:** Nim favors architectural replacement (single `audit_gate` work, rule-based + async LLM, dead-letter). Groq favors incremental hardening (lock timeout, placeholder audit, retry/circuit-breaker on existing auditor). Nim adds draft-guarantee + brain caching; Groq adds pre-check decorators with fallback suggestions. Nim includes social circuit-breaker; Groq omits.
-**ACTION LIST (priority order):**
-1. Make `audit_process` idempotent: lock with 5-min heartbeat, placeholder audit on missing data, explicit `completed_at` marker — stops 176-bomb loop.
-2. Wrap `auditor` external calls in retry-with-backoff (max 3) + circuit-breaker (10-min) — kills 18 bombs, prevents rate-limit bans.
-3. Deploy `audit_gate` replacement: fast rule-check (<50ms) → async LLM quality (30s timeout, default pass) → no internal retries, dead-letter topic `audit_failed` — eliminates dual audit/auditor flakiness.
-4. Implement draft guarantee + brain idempotency via Redis cache (TTL 4h, content-hash key) — zeros `no_draft` (19) and `brain` (25) bombs.
-5. Add pre-check guards on all downstream workers: skip/fallback on `audit_status != success`, auto-create minimal draft from placeholder — keeps pipeline hands-free during audit hiccups.
+**AGREEMENTS:**  
+- Sab zero-cost, GitHub Actions, ToS-safe, hands-free hain  
+- Existing works (audit_process, blog_article, devto, telegram_channel, gumroad, affiliate_deals, suggestion_manager) ka reuse karte hain  
+- Content-to-product pipeline dono ka core theme hai  
+**DISAGREEMENTS:**  
+- Nim: External marketplace APIs (Paved/Swapstack) + SEO clusters → revenue via sponsorships + organic traffic  
+- Groq: LLM-generated micro-products + serverless SaaS alerts → revenue via affiliate commissions + pay-what-you-want subscriptions  
+- Nim priority: content_product_mapper (2-3 cycles me sale); Groq priority: micro-ebook nightly (immediate output)  
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 55 items (7 remind hone wale)
+🔔 PENDING MANUAL: 40 items (30 remind hone wale)
+   • [fix_order] [live:stars_paid_media] Republish with proper Telegram widget rendering or replace with ac
+   • [fix_order] [live:star_subscriptions] Replace the raw embed script with the actual Telegram post conte
+   • [fix_order] [live:social] Provide the live social post URL or full text to proceed with audit.
+   • [fix_order] [live:devto] Strip all navigation/UI markup; restore the full article text through the end
+   • [fix_order] [live:bluesky] Provide the actual Bluesky post URL or text content for live review
    • [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo
-   • [fix_order] [live:telegram_channel] Replace with the actual text/media from t.me/saanchitagents/8 (the
-   • [fix_order] [live:telegraph] Complete the truncated table row ('Why it matters'), finish section 3.1 a
-   • [fix_order] [live:wordpress] Replace with an actual written post — specific topic, human voice, comple
-   • [fix_order] [live:bluesky] Provide the actual published Bluesky post content (text, link, media) so it
-   • [fix_order] [live:devto] Complete the post content (finish the cut-off section and any remaining secti
-   +49 more (/reminders)
+   +34 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👉 TERA KAAM (ye bot fix nahi kar sakta — tumhe karna hai):
    ☝️ [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo
    ☝️ x: setup/secret fail - X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se
+   ☝️ tumblr: setup/secret fail - Tumblr post fail hua (401): {"meta":{"status":401,"msg":"Unauthorized"},"errors":[{"title":"Unauthor
+   ☝️ pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
    ☝️ PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo
    ☝️ Printify payout connect karo (PayPal/Payoneer)
    ☝️ itch.io payout connect karo (PayPal/Payoneer)
    ☝️ Apify payout connect karo (PayPal)
-   ☝️ Telegram channel ki DP banao/set karo
-   ☝️ Channel subscriber-unlock monetization setup
-   +15 more (/reminders)
+   +2 more (/reminders)
