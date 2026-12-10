@@ -1273,3 +1273,19 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    ab flagged nahi).
 5. Tests N1-N6 PASS (brain count live 5, pace count live 1, no-false-flag).
    Compile OK.
+
+## Round: Reminder auto-resolve + master cadence labels
+1. Naya _auto_resolve(): pending items khud close hote hain - key item
+   (env me key aa gayi), approval item (proposal clear), setup item
+   (errors ledger me nahi raha), expiry item (token renew). Auto-resolve
+   fail => bomb.
+2. SEED_ITEMS fix: pehle sirf found>0 par add hote the - ab hamesha
+   ensure (jab tak /reminddone na ho). Actions me seeds kabhi miss
+   nahi honge.
+3. state/pending_manual.json reset (20 fake sandbox key items hataye -
+   Actions me keys hain, wahan auto-resolve pehle scan me saaf kar dega).
+4. Master report: har work ke saath cadence label (6/day, every 2.5d,
+   every 7d) - "kitne me se kitne" ek nazar me dikhta hai.
+5. Tests: R1-R12 PASS (R10 ka assertion string fix kiya - auditor
+   finding text se match; R5 ka digest-empty 24h spam-guard hai, sahi
+   behaviour). Compile OK.

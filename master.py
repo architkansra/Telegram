@@ -113,6 +113,13 @@ def _managers_section(state: dict) -> list:
         posted_map = today.get("posted", {}) or {}
         failed_map = today.get("failed", {}) or {}
         links = today.get("last_link", {}) or {}
+
+        def cadence(interval: int) -> str:
+            if interval < 86400:
+                return f"{86400 // interval}/day"
+            days = interval / 86400
+            return f"every {int(days)}d" if days == int(days) else f"every {days}d"
+
         bad, good = [], []
         now = time.time()
         for w in catalog:
@@ -122,10 +129,10 @@ def _managers_section(state: dict) -> list:
             overdue = (not last) or (now - last > w.interval_seconds * 1.5)
             if failed or overdue:
                 age = f", {int((now - last) / 3600)}h se run nahi" if last else ", kabhi nahi chala"
-                bad.append(("🔴", f"{w.name}: {posted}✓/{failed}✗{age if overdue else ''}"))
+                bad.append(("🔴", f"{w.name} ({cadence(w.interval_seconds)}): {posted}✓/{failed}✗{age if overdue else ''}"))
             elif posted:
                 link = links.get(w.name, "")
-                good.append(f"{w.name}: {posted}✓" + (f" - {link[:70]}" if link else ""))
+                good.append(f"{w.name} ({cadence(w.interval_seconds)}): {posted}✓" + (f" - {link[:70]}" if link else ""))
         lines = []
         if bad:
             lines.append(f"🧑‍💼 MANAGERS ({len(bad)} works me dikkat, {len(good)} theek):")

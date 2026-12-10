@@ -94,12 +94,65 @@ def _ensure(items: list, item_id: str, title: str, category: str) -> dict:
     return item
 
 
+def _auto_resolve(items: list, state: dict) -> int:
+    resolved = 0
+    now = _now()
+    for item in items:
+        if item.get("status") == "done":
+            continue
+        item_id = item.get("id", "")
+        try:
+            if item_id.startswith("key:"):
+                _, work, key = item_id.split(":", 2)
+                if os.environ.get(key):
+                    item["status"] = "done"
+                    item["done_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                    item["resolved"] = "auto: key ab available hai"
+                    resolved += 1
+            elif item_id.startswith("approval:"):
+                pid = item_id.split(":", 1)[1]
+                pending_ids = {p.get("id") for p in (state.get("pending", []) or [])}
+                if pid not in pending_ids:
+                    item["status"] = "done"
+                    item["resolved"] = "auto: approval clear ho gaya"
+                    resolved += 1
+            elif item_id.startswith("setup:"):
+                work = item_id.split(":", 1)[1].rsplit(":", 1)[0]
+                still = any(
+                    any(m in e.get("detail", "").lower() for m in managers.SETUP_MARKERS)
+                    for e in errorbox.load_errors(400)
+                    if e.get("work") == work
+                )
+                if not still:
+                    item["status"] = "done"
+                    item["resolved"] = "auto: setup error ledger me nahi raha"
+                    resolved += 1
+            elif item_id.startswith("expiry:"):
+                key = item_id.split(":", 1)[1]
+                ts = errorbox.KNOWN_EXPIRIES.get(key) or (state.get("key_expiry", {}) or {}).get(key)
+                if ts:
+                    try:
+                        if errorbox._parse_utc(ts) - now > 48 * 3600:
+                            item["status"] = "done"
+                            item["resolved"] = "auto: token renew ho gaya"
+                            resolved += 1
+                    except Exception:
+                        pass
+        except Exception as exc:
+            errorbox.record_error(
+                "reminder",
+                f"auto-resolve fail ({item_id}): {type(exc).__name__}: {str(exc)[:100]}",
+            )
+    return resolved
+
+
 def scan() -> dict:
     data = _load_pending()
     items = [i for i in data.get("items", []) if i.get("status") != "done"]
     found = 0
 
     state = _load_state()
+    _auto_resolve(items, state)
 
     # 1. Missing required keys (works.CATALOG.requires vs env)
     try:
@@ -187,13 +240,15 @@ def scan() -> dict:
             heal="state['pending'] structure check karo",
         )
 
-    # 5. Seed items (pehli baar) + user items already in list
-    if found or not data.get("items"):
-        for seed in SEED_ITEMS:
-            existing = _item(items, seed["id"])
-            if existing is None:
-                _ensure(items, seed["id"], seed["title"], seed["category"])
-                found += 1
+    # 5. Seed items - hamesha ensure (jab tak done na mark ho)
+    done_ids = {i["id"] for i in data.get("items", []) if i.get("status") == "done"}
+    for seed in SEED_ITEMS:
+        if seed["id"] in done_ids:
+            continue
+        existing = _item(items, seed["id"])
+        if existing is None:
+            _ensure(items, seed["id"], seed["title"], seed["category"])
+            found += 1
 
     open_count = sum(1 for i in items if i.get("status") != "done")
     data["items"] = items
