@@ -1,6 +1,54 @@
 {
   "items": [
     {
+      "id": "user:1796942364",
+      "title": "[live:social] Republish with actual content",
+      "category": "fix_order",
+      "since": "2026-12-10T22:39:24Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796942356",
+      "title": "[live:devto] Strip all dev.to UI wrapper text; republish only the clean article starting from 'The Agentic AI Paradox' title through complete Section ",
+      "category": "fix_order",
+      "since": "2026-12-10T22:39:16Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796942341",
+      "title": "[live:bluesky] Provide the live Bluesky post URL or full text to evaluate.",
+      "category": "fix_order",
+      "since": "2026-12-10T22:39:01Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796942335",
+      "title": "[live:wordpress] Delete this placeholder post entirely; replace with a real, human-written article for the wordpress work.",
+      "category": "fix_order",
+      "since": "2026-12-10T22:38:55Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796942320",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T22:38:40Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796942318",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T22:38:38Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796942159",
       "title": "[live:telegraph] Complete the table with all four findings and finish the article; republish full version.",
       "category": "fix_order",
@@ -37,22 +85,6 @@
       "title": "[live:social] Provide the actual social post URL or full text so I can peek and judge properly.",
       "category": "fix_order",
       "since": "2026-12-10T22:34:51Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796942075",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T22:34:35Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796942073",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T22:34:33Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -373,14 +405,6 @@
       "title": "[live:devto] Complete the truncated section 2.2 and any following sections, then republish; if the full article cannot be recovered, delete this draft",
       "category": "fix_order",
       "since": "2026-12-10T21:38:24Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796938687",
-      "title": "[live:bluesky] Provide the live Bluesky post URL or full text to evaluate.",
-      "category": "fix_order",
-      "since": "2026-12-10T21:38:07Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -843,6 +867,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T22:37:02Z",
+  "updated": "2026-12-10T22:40:35Z",
   "last_digest": 1796933339.3267767
 }
