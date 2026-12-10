@@ -1,18 +1,58 @@
 {
   "items": [
     {
-      "id": "user:1796942860",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T22:47:40Z",
+      "id": "user:1796943143",
+      "title": "[live:stars_paid_media] Re-publish post /9 with proper Telegram embed rendering (widget should auto-render), or delete this broken code-only version",
+      "category": "fix_order",
+      "since": "2026-12-10T22:52:23Z",
       "last_reminded": 0,
       "status": "open"
     },
     {
-      "id": "user:1796942858",
+      "id": "user:1796943117",
+      "title": "[live:star_subscriptions] Replace with actual text content from Telegram post saanchitagents/10, or delete if it duplicates the agentic AI paradox top",
+      "category": "fix_order",
+      "since": "2026-12-10T22:51:57Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943106",
+      "title": "[live:social] Supply the live social post URL or full rendered text immediately for re-evaluation.",
+      "category": "fix_order",
+      "since": "2026-12-10T22:51:46Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943093",
+      "title": "[live:devto] Restore the full citation line (e.g., 'Source: EY, \"The Agentic AI Paradox: Control Isn't a Brake, It's an Accelerator\" (2026).') and rep",
+      "category": "fix_order",
+      "since": "2026-12-10T22:51:33Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943074",
+      "title": "[live:bluesky] Provide the actual Bluesky post URL or full text content so it can be judged against sibling posts.",
+      "category": "fix_order",
+      "since": "2026-12-10T22:51:14Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943061",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T22:51:01Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943060",
       "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
       "category": "other",
-      "since": "2026-12-10T22:47:38Z",
+      "since": "2026-12-10T22:51:00Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -867,6 +907,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T22:47:47Z",
+  "updated": "2026-12-10T22:53:27Z",
   "last_digest": 1796933339.3267767
 }
