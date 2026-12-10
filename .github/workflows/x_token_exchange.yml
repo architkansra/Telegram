@@ -6,6 +6,9 @@ on:
       code:
         description: "OAuth2 authorization code from redirect URL"
         required: true
+      code_verifier:
+        description: "PKCE code verifier used for this authorization"
+        required: true
 
 permissions:
   contents: write
@@ -22,6 +25,7 @@ jobs:
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           CODE: ${{ inputs.code }}
+          VERIFIER: ${{ inputs.code_verifier }}
           REPO: ${{ github.repository }}
           BRANCH: vibe/telegram-earning-bot-3c4ce3
         run: |
@@ -50,6 +54,7 @@ jobs:
               "grant_type": "authorization_code",
               "code": code,
               "redirect_uri": "https://github.com/architkansra/Telegram",
+              "code_verifier": os.environ["VERIFIER"].strip(),
           }).encode()
           auth = base64.b64encode(f"{cid}:{csec}".encode()).decode()
           req = urllib.request.Request("https://api.twitter.com/2/oauth2/token", data=body, headers={
