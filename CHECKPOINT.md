@@ -2035,6 +2035,27 @@ BADA FINDING (code bug nahi, platform bug): aaj (10 Dec) GitHub par
    auditor.audit() real run - output me 10+ digit fake number ZERO,
    4 regression suites PASS, bomb_scan exit 0.
 
+Round 95 (poke guard - scheduler outage ka PERMANENT fix, user-approved):
+   Design: GitHub ke BAHAR wala watchdog - "button daba ke rakhna jab
+   bot off ho" (user ka idea, smart version). Chain:
+   cron-job.org (free, har 1 min) --PAT header--> poke.yml dispatch
+   --> poke.py check --> bot active? => skip | bot off? => bot.yml
+   dispatch (GITHUB_TOKEN se - workflow_dispatch GITHUB_TOKEN ke
+   saath allowed, recursion-safe). poke.yml me GitHub ka apna cron
+   (* * * * *) bhi backup hai - scheduler theek hua to external cron
+   ki zaroorat hi nahi. Policy-safe: public repo = free unlimited
+   minutes, dispatch jab tak bot off hai tabhi, har-second NAHI
+   (rate-limit risk) - 1 min = practically zero-gap switch-on.
+   Files: poke.py (check+dispatch, bomb-safe - check fail par skip),
+   .github/workflows/poke.yml (repository_dispatch type=poke +
+   workflow_dispatch + schedule, concurrency telegram-poke cancel).
+   USER KE 2 KAAM BACHE: (1) fine-grained PAT bana ke cron-job.org
+   header me dalna (Actions: Read+Write, sirf ye repo), (2) cron-job.org
+   pe har-1-min POST job - URL: https://api.github.com/repos/
+   architkansra/Telegram/dispatches, header Authorization: Bearer <PAT>,
+   Accept: application/vnd.github+json, body: {"event_type":"poke"}.
+   PAT kabhi repo me commit nahi hoga - sirf cron-job.org ke header me.
+
 ## STANDING PLAN — PERFECTIONIST ROUND (Round 1 of the cycle, user-approved)
 Naam: PERFECTIONIST ROUND - har 30-min master report se system ko
 PERFECTION tak le jaana hai. Jab bhi user report dega (paste ya /master

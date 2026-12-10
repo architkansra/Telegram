@@ -1,0 +1,32 @@
+name: poke
+
+on:
+  schedule:
+    - cron: "* * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [poke]
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: telegram-poke
+  cancel-in-progress: true
+
+jobs:
+  poke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bot off hai to turant start karo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: python poke.py
