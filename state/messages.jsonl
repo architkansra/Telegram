@@ -28,3 +28,5 @@
 {"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-10T09:00:26Z"}
 {"type": "firedrill_result", "id": "star_subscriptions", "detail": "posted: Channel pe post LIVE: https://t.me/saanchitagents/4\nArchive: drafts/star_subscriptions/2026-12-10-090027-the-agentic-ai-paradox-control-isn-", "ts": "2026-12-10T09:00:28Z"}
 {"type": "link_content_ok", "id": "publish", "detail": "https://t.me/saanchitagents/4 (auth-wall, status-only ok)", "ts": "2026-12-10T09:00:29Z"}
+{"type": "firedrill", "id": "suggested_posts", "detail": "draft ready: Suggested posts checklist: The agentic AI paradox: Control isn't a brake, it's an accelera", "ts": "2026-12-10T09:04:23Z"}
+{"type": "firedrill_result", "id": "suggested_posts", "detail": "posted: Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.\nArchive: drafts/suggested_posts/2026-12-10-090423-the-age", "ts": "2026-12-10T09:04:25Z"}
