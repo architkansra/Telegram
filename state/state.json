@@ -34,7 +34,8 @@
     "ads_revenue": 1796927996.5045595,
     "affiliate_deals": 1796927996.5045595,
     "printify": 1796927996.5045595,
-    "itchio": 1796927996.5045595
+    "itchio": 1796927996.5045595,
+    "gumroad": 1796927996.5045595
   },
   "firedrill_done": [
     "ads_revenue",
@@ -85,7 +86,8 @@
       "ads_revenue": 1,
       "affiliate_deals": 1,
       "printify": 1,
-      "itchio": 1
+      "itchio": 1,
+      "gumroad": 1
     },
     "posted": {
       "article": 2,
