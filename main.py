@@ -1011,7 +1011,10 @@ async def _fire_drill_loop(agents: list, execute, summarize) -> list:
     def _mark_done(work: str) -> None:
         done.add(work)
         state["firedrill_done"] = sorted(done)
-        state_store.save(state)
+        try:
+            state_store.save(state)
+        except Exception as exc:
+            errorbox.record_error("state", f"firedrill mark_done save fail: {type(exc).__name__}: {str(exc)[:100]}")
 
     for agent in agents:
         name = agent.name

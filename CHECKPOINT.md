@@ -1887,3 +1887,32 @@ Naye bombs:
 Loop isolation rule ab poore stack pe: agent tick (proposals), live-peek
 (works), account-watcher (accounts), managers.run_all (works), run_once
 (updates) - SAB per-item isolated.
+
+## Round 43-52 — BOMB SCAN X10 (systematic area-by-area sweep)
+Har area ka scan verdict:
+- R43 executors.py: SAFE - exec_* raise karte hain par har caller ab
+  bomb-wrapped (per-proposal, manager blocks, ledger commits).
+- R44 llm.py: SAFE - charo providers (_nim/_gemini/_groq/_github_models)
+  internally try'd, brain/gate/review fail-open, polish paths caller-bombs.
+- R45 works.py: SAFE - propose paths tick-try + per-proposal bombs me.
+- R46 errorbox internals: SAFE - check_expiries/links/earnings/rebuild sab
+  caller-wrapped (rounds 38-41).
+- R47 reminder+radar: SAFE - run_scan caller-bomb, trending_topics try +
+  fallback topics.
+- R48 watchdog probes: SAFE - 3 probes ke apne try (rounds 39 me main() bhi
+  wrapped). save_report_file caller-try.
+- R49 load_jobs: SAFE - teeno entry points (run_once/fire_drill/post_init)
+  ke build-bombs + /track ka bomb.
+- R50 fire-drill: GAP mila - _mark_done ka state_store.save unprotected tha
+  => BOMB laga (drill loop ab kabhi nahi marega save fail se).
+- R51 approvals.resolve: SAFE - executor call internal try, on_button +
+  process_update double wrap.
+- R52 config/state_store: SAFE - token check main() me, load() repair+bomb,
+  save callers sab wrapped.
+
+Naya bomb: 1 (fire-drill _mark_done). Baaki 9 rounds ne CONFIRM kiya ki
+pichle rounds ka coverage poora hai - ye bhi zaruri kaam tha: ab YEHI
+documented hai ki kaunsa area kis layer pe protected hai.
+
+Bomb coverage total: 40+ naye bombs (R38-42) + 1 (R50) + 20 handlers +
+full per-item isolation. Saare 10 areas documented-safe.
