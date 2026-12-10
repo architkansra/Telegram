@@ -20,6 +20,8 @@ class DailyReportAgent(BaseAgent):
             return []
         pending = self.queue.pending_ids()
         state = state_store.load()
+        if state.get("last_daily_report") == now_ist.strftime("%Y-%m-%d"):
+            return []
         today_state = state.get("today", {})
         if today_state.get("date") != state_store.today_date():
             today_state = {}
@@ -99,4 +101,9 @@ class DailyReportAgent(BaseAgent):
         ]
 
     async def execute(self, proposal: Proposal) -> str:
+        import datetime as _dt
+
+        state = state_store.load()
+        state["last_daily_report"] = _dt.datetime.now(_IST).strftime("%Y-%m-%d")
+        state_store.save(state)
         return "report sent"

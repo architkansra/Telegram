@@ -509,7 +509,7 @@ def build_agents(jobs: dict) -> list:
             DailyReportAgent(
                 approval_queue,
                 notify,
-                report_cfg.get("interval_seconds", 86400),
+                report_cfg.get("interval_seconds", 3600),
             )
         )
     for agent in agents:

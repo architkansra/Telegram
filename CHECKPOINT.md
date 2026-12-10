@@ -1513,3 +1513,24 @@ Round 15 (llm mid + works promo + CATALOG): CLEAN - post_manager
 Round 16 (apify/rapidapi/mini_app executors): CLEAN - failure paths
    sab recorded + draft-safe. Honest close.
 Campaign total: 35 fixes (10 loop rounds me 9 naye).
+
+AUDIT LOOP PHASE 2 (15 rounds, 17-31)
+Round 17 (devto/hashnode/wordpress/tumblr/telegraph):
+   CRITICAL tumblr OAuth1 signature bug - httpx form-encoding
+   spaces as "+" par signature RFC3986 "%20" use karta tha =>
+   har tumblr post 401. Fix: body pre-encode quote(k, safe='')
+   + explicit Content-Type. Test T1-T4 PASS. Commit ef6be91.
+Round 18 (telegraph/printify/gumroad detail): CLEAN.
+Round 19 (bot.yml vs config cross-check): CLEAN - 46 config
+   keys, 0 missing from bot.yml.
+Round 20 (firedrill): firedrill_done kabhi reset nahi hota tha
+   => 2nd drill sab works skip. Fix: _fire_drill_loop start me
+   reset + event. Commit d0104e9.
+Round 21 (ArticleAgent + DailyReportAgent):
+   CRITICAL report skip bug - 22:00 IST hour-gate + fixed
+   interval (jobs.yaml 21600) => tick phase 03:00 pe baitha to
+   ticks 03/09/15/21 pe, kabhi 22+ nahi => daily report SILENTLY
+   KABHI nahi bhejta (last_run phir bhi update hota tha).
+   Fix: interval 3600 (jobs.yaml + main.py default) + propose me
+   last_daily_report date-dedupe (IST date) + execute me marker
+   set. test_dailyreport 13/13.

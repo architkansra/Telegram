@@ -7,7 +7,7 @@ article:
   - How to make money with a newsletter
 report:
   enabled: true
-  interval_seconds: 21600
+  interval_seconds: 3600
 social:
   enabled: true
   interval_seconds: 10800
