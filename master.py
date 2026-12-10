@@ -339,6 +339,45 @@ def _live_peek_section() -> list:
         return [f"🔭 Live peek section fail: {type(exc).__name__}: {str(exc)[:80]}"]
 
 
+def _main_audit_section() -> list:
+    try:
+        path = os.path.join(config.STATE_DIR, "main_audit", f"{time.strftime('%Y-%m-%d')}.md")
+        if not os.path.exists(path):
+            return ["🛡️ MAIN AUDIT: abhi report nahi bani (agla run banayega)"]
+        with open(path, encoding="utf-8") as handle:
+            content = handle.read()
+        summary = [ln for ln in content.splitlines() if ln.startswith(("Managers:", "Status:"))]
+        return ["🛡️ MAIN AUDIT (saare managers ek chhat ke neeche):"] + summary[:2]
+    except Exception as exc:
+        return [f"🛡️ Main audit section fail: {type(exc).__name__}: {str(exc)[:80]}"]
+
+
+def _suggestion_section() -> list:
+    try:
+        path = os.path.join(config.STATE_DIR, "suggestion_manager", f"{time.strftime('%Y-%m-%d')}.md")
+        if not os.path.exists(path):
+            return ["💡 SUGGESTIONS: abhi report nahi bani (agla run banayega)"]
+        with open(path, encoding="utf-8") as handle:
+            content = handle.read()
+        head = [ln for ln in content.splitlines() if ln.startswith("Updated:")]
+        body = []
+        in_conclusion = False
+        for ln in content.splitlines():
+            if ln.startswith("## 🧠"):
+                in_conclusion = True
+                continue
+            if in_conclusion:
+                if ln.startswith(SEP) or ln.startswith("## "):
+                    break
+                if ln.strip():
+                    body.append(ln)
+            if len(body) >= 8:
+                break
+        return ["💡 SUGGESTION MANAGER (4-brain council, har 30 min naya focus):"] + head[:1] + [""] + body
+    except Exception as exc:
+        return [f"💡 Suggestion section fail: {type(exc).__name__}: {str(exc)[:80]}"]
+
+
 def build_report() -> str:
     state = _load_state()
     manual_items = []
@@ -362,6 +401,10 @@ def build_report() -> str:
     lines.extend(_account_watcher_section())
     lines.extend(["", SEP, ""])
     lines.extend(_live_peek_section())
+    lines.extend(["", SEP, ""])
+    lines.extend(_main_audit_section())
+    lines.extend(["", SEP, ""])
+    lines.extend(_suggestion_section())
     lines.extend(["", SEP, ""])
     reminder_lines, manual_items = _reminder_section()
     lines.extend(reminder_lines)

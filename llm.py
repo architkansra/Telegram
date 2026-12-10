@@ -1,3 +1,4 @@
+import asyncio
 import json
 import logging
 import re
@@ -525,6 +526,45 @@ async def final_post_gate(content: str, work_label: str, brief: str = "") -> tup
 
 def _gate_work_key(work_label: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", (work_label or "work").lower()).strip("_")[:40] or "work"
+
+
+async def council(question: str, system: str = "", big: bool = True) -> dict:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    system_line = system or (
+        "You are one of 4 equal brains in the council of Saanchit Agents, an "
+        f"automated earning system with 21 works. Today is {today}. Think hard, "
+        "be specific and practical, answer in Hinglish-friendly plain English."
+    )
+    messages = [
+        {"role": "system", "content": system_line},
+        {"role": "user", "content": question},
+    ]
+    results = await asyncio.gather(
+        _gemini(question, system_line, 0.6, 1400),
+        _nim(NIM_MODEL, messages, 0.6, 1400),
+        _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.6, 1400),
+        _github_models(messages, 0.6, 1400),
+        return_exceptions=True,
+    )
+    answers = {}
+    for name, res in zip(("gemini", "nim", "groq", "github_models"), results):
+        if isinstance(res, BaseException) or not res:
+            continue
+        text = final_text(res)
+        if text:
+            answers[name] = text
+    if not answers:
+        return {"answers": {}, "conclusion": ""}
+    voices = "\n\n".join(f"### {name} ki salah:\n{text}" for name, text in answers.items())
+    conclusion = await brain(
+        f"Question tha:\n{question}\n\n"
+        f"{len(answers)} brains ne aapas me baat karke apni-apni salah di:\n\n{voices}\n\n"
+        "Tu council ka speaker hai: sab ko mila kar EK final conclusion bana — "
+        "kahan sab agree hain, kahan disagreement hai (agar hai), aur CLEAR ACTION "
+        "LIST priority order me (max 6 items, har item 1 line). Sirf conclusion, "
+        "koi intro nahi."
+    )
+    return {"answers": answers, "conclusion": conclusion}
 
 
 async def _gate_or_remake(content: str, work_label: str, brief: str, topic: str, big: bool) -> str:

@@ -1705,3 +1705,51 @@ Seekha: live-peek aur account-watcher ki duty alag rakhi - watcher link
 zinda hai ya nahi (infra), live manager post ka CONTENT theek hai ya nahi
 (brain judgment). Dono milke poora coverage dete hain, koi double-bombing
 nahi.
+
+## Round 36 — MAIN AUDIT umbrella + 4-brain COUNCIL + SUGGESTION MANAGER
+User ne maanga: (1) saare managers MAIN AUDIT ke andar, har kona bomb se,
+(2) 4 brains aapas me baat karein, (3) Suggestion Manager jo 24/7 circle se
+bahar khada head-to-toe dekhta rahe aur har 30 min suggestions de - system
+improve, market updated, customer growth, hands-free money making, bugs, 0%
+mistakes. HANDS-FREE = core rule, har suggestion manual-kaam-reject.
+
+Kya bana:
+1. llm.council(): 4 brains (gemini+nim+groq+github) PARALLEL bolete hain
+   (asyncio.gather return_exceptions) -> jin ke paas awaaz hai unki salah
+   jama -> speaker (llm.brain) sab mila kar EK conclusion banata hai: agree/
+   disagree + max-6 action list. Council empty => {}.
+2. suggestion_manager.py: har 30-min run par ROTATING focus (6 topics:
+   system_scan, market_update, customer_growth, money_making, bug_hunt,
+   mistake_proof - cursor .cursor.json). Har topic ka question me LIVE
+   system snapshot jata hai (aaj ke bombs by work, events by type,
+   posted/failed counts, manager-report freshness) + hands-free CORE RULE
+   prompt me baked ("jo suggestion manual kaam maange wo reject").
+   market_update radar.research_brief se LIVE news leta hai.
+   Report: aaj ki file me naye rounds UPAR append (purane round niche),
+   council conclusion + har brain ki salah + snapshot. Council down =>
+   bomb "suggestion_manager: brain council down".
+3. main_audit.py (umbrella): run_all() ab auditor + process-audit +
+   account-watcher + live-peek + suggestion-manager - SAB EK CHHAT KE
+   NEECHE, har ek apne try/except+bomb me (pehle main.py me 4 alag blocks
+   the - ab ek jagah). Combined report state/main_audit/YYYY-MM-DD.md:
+   "Managers theek: 5/5" + har manager ka ✅/❌ status line. Report Pages
+   pe commit. Umbrella khud bhi bomb-wrapped (main_audit).
+4. main.py run_once: 4 blocks replaced by main_audit.run_all(state).
+   Naya command /suggestions (aaj ki report + on-demand council run).
+5. master.py: MAIN AUDIT section (5/5 status) + SUGGESTION section (latest
+   council conclusion ki pehli lines). Auditor staleness: suggestion_
+   manager + main_audit bhi watcher list me.
+6. REAL BUG pakda (test warning se): market_brief asyncio.run() running
+   loop ke andar fail hota => radar market brief production me KABHI nahi
+   lagta. Fix: _market_brief async, await radar.research_brief() direct.
+
+Tests: T1 council 4/4 voices + conclusion, T2 rotating focus (system_scan
+-> market_update), T3 council down -> bomb no-false-report, T4 umbrella
+5 managers + combined report commit, T5 manager-fail -> bomb + umbrella
+me ❌ + baaki managers chalte rahen. py_compile + pyflakes clean. Round-28
+regression PASS. State pollution zero (har test ke baad git restore).
+
+Seekha: test warnings sirf noise nahi - "coroutine never awaited" ne
+production bug pakda jo tests pass hone ke baad bhi chhupa hota. Umbrella
+pattern: managers ko ek jagah lana se status-line reporting trivial ho
+gayi aur naya manager add karna = ek try-block.

@@ -205,7 +205,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         "/status - agent status\n"
         "/processaudit - research->posting process audit report\n"
         "/accountwatch - har account ka error/duplicate report\n"
-        "/livemanager - live web se har post ka brain-verdict peek"
+        "/livemanager - live web se har post ka brain-verdict peek\n"
+        "/suggestions - 4-brain council ka improvement/market/money suggestion report"
     )
 
 
@@ -498,6 +499,29 @@ async def livemanager_cmd(update, context) -> None:
         await update.message.reply_text(f"❌ Live peek manager fail hua: {type(exc).__name__}")
 
 
+async def suggestions_cmd(update, context) -> None:
+    try:
+        import suggestion_manager as suggestion_manager_mod
+
+        path = os.path.join(config.STATE_DIR, "suggestion_manager", f"{time.strftime('%Y-%m-%d')}.md")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as handle:
+                await update.message.reply_text(handle.read()[:4000])
+        else:
+            state = state_store.load()
+            result = await suggestion_manager_mod.run_suggestions(state)
+            if result.get("path"):
+                with open(result["path"], encoding="utf-8") as handle:
+                    await update.message.reply_text(handle.read()[:4000])
+            else:
+                await update.message.reply_text("Suggestion council abhi down hai - bomb ledger dekho.")
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("suggestion_manager", f"/suggestions fail: {type(exc).__name__}: {str(exc)[:120]}")
+        await update.message.reply_text(f"❌ Suggestion manager fail hua: {type(exc).__name__}")
+
+
 async def manager_cmd(update, context) -> None:
     try:
         import managers as managers_mod
@@ -537,6 +561,7 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         "/processaudit": processaudit_cmd,
         "/accountwatch": accountwatch_cmd,
         "/livemanager": livemanager_cmd,
+        "/suggestions": suggestions_cmd,
         "/master": master_cmd,
         "/reminders": reminders_cmd,
         "/remind": remind_add_cmd,
@@ -775,44 +800,12 @@ async def run_once() -> None:
         logging.exception("managers run fail")
         errorbox.record_error("managers", f"run_all fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
-        import auditor as auditor_mod
+        import main_audit as main_audit_mod
 
-        result = auditor_mod.audit()
-        with open(result["path"], encoding="utf-8") as handle:
-            await executors.commit_site_file(result["path"], handle.read())
+        await main_audit_mod.run_all(state)
     except Exception as exc:
-        logging.exception("auditor run fail")
-        errorbox.record_error("auditor", f"audit fail: {type(exc).__name__}: {str(exc)[:120]}")
-    try:
-        import audit_manager as audit_manager_mod
-
-        audit_result = audit_manager_mod.run_process_audit(state)
-        if audit_result.get("path"):
-            with open(audit_result["path"], encoding="utf-8") as handle:
-                await executors.commit_site_file(audit_result["path"], handle.read())
-    except Exception as exc:
-        logging.exception("process audit fail")
-        errorbox.record_error("audit_manager", f"run fail: {type(exc).__name__}: {str(exc)[:120]}")
-    try:
-        import account_watcher as account_watcher_mod
-
-        watch_result = await account_watcher_mod.run_account_watch(state)
-        if watch_result.get("path"):
-            with open(watch_result["path"], encoding="utf-8") as handle:
-                await executors.commit_site_file(watch_result["path"], handle.read())
-    except Exception as exc:
-        logging.exception("account watcher fail")
-        errorbox.record_error("account_watcher", f"run fail: {type(exc).__name__}: {str(exc)[:120]}")
-    try:
-        import live_manager as live_manager_mod
-
-        peek_result = await live_manager_mod.run_live_peek(state)
-        if peek_result.get("path"):
-            with open(peek_result["path"], encoding="utf-8") as handle:
-                await executors.commit_site_file(peek_result["path"], handle.read())
-    except Exception as exc:
-        logging.exception("live peek manager fail")
-        errorbox.record_error("live_manager", f"run fail: {type(exc).__name__}: {str(exc)[:120]}")
+        logging.exception("main audit umbrella fail")
+        errorbox.record_error("main_audit", f"umbrella fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
         import reminder as reminder_mod
 
