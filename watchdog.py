@@ -193,6 +193,19 @@ def last_commit_line() -> str:
         return f"check fail ({type(exc).__name__})"
 
 
+def pending_line() -> str:
+    try:
+        path = os.path.join("state", "pending_manual.json")
+        with open(path, encoding="utf-8") as handle:
+            pend = json.load(handle)
+        items = [i for i in pend.get("items", []) if i.get("status") != "done"]
+        if not items:
+            return "kuch pending nahi ✅"
+        return f"{len(items)} pending (/reminders se list)"
+    except Exception as exc:
+        return f"check fail ({type(exc).__name__})"
+
+
 def build_report(resurrected: bool = False) -> str:
     state = load_state()
     age = heartbeat_age(state)
@@ -213,6 +226,7 @@ def build_report(resurrected: bool = False) -> str:
         f"📊 Aaj: {today_line(state)}",
         f"⏰ Missed: {missed_line(state)}",
         f"❌ Errors 24h: {errors_line()}",
+        f"🔔 Pending manual: {pending_line()}",
     ]
     if resurrected:
         lines.append("⚡ RESURRECTED - mara hua bot khud zinda kar diya is run me")

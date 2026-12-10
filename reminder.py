@@ -1,0 +1,322 @@
+"""Reminder Manager - sab 21 works ka COMMON manager.
+
+Pending manual kaam yaad dilata rehta hai:
+1. Missing keys/secrets (works.CATALOG requires vs env)
+2. Manual escalations (managers ke "key missing / setup" errors)
+3. Token expiries (errorbox.KNOWN_EXPIRIES + state key_expiry)
+4. Stale approvals (Yes/No cards 24h+ se pending)
+5. User-added manual tasks (/remind se)
+
+Har item 24h baad dubara remind hota hai - ek batch message me.
+Har scan state/reminders/latest.md + state/pending_manual.json update karta hai.
+Auditor is manager ko bhi audit karta hai (file stale = RED).
+"""
+
+import json
+import os
+import time
+
+import config
+import errorbox
+import managers
+
+STATE_PATH = os.path.join(config.STATE_DIR, "state.json")
+PENDING_PATH = os.path.join(config.STATE_DIR, "pending_manual.json")
+REMIND_DIR = os.path.join(config.STATE_DIR, "reminders")
+REMIND_INTERVAL = 24 * 3600
+
+SEED_ITEMS = [
+    {"id": "printify_payout", "title": "Printify payout connect karo (PayPal/Payoneer)", "category": "payment"},
+    {"id": "itchio_payout", "title": "itch.io payout connect karo (PayPal/Payoneer)", "category": "payment"},
+    {"id": "apify_payout", "title": "Apify payout connect karo (PayPal)", "category": "payment"},
+    {"id": "channel_dp", "title": "Telegram channel ki DP banao/set karo", "category": "other"},
+    {"id": "subscriber_unlock", "title": "Channel subscriber-unlock monetization setup", "category": "monetization"},
+]
+
+
+def _load_state() -> dict:
+    try:
+        with open(STATE_PATH, encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError) as exc:
+        errorbox.record_error(
+            "reminder",
+            f"state.json unreadable - reminder blind: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="state_store.save next run pe repair karega",
+        )
+        return {}
+
+
+def _load_pending() -> dict:
+    try:
+        with open(PENDING_PATH, encoding="utf-8") as handle:
+            data = json.load(handle)
+        if isinstance(data, dict) and "items" in data:
+            return data
+    except (OSError, ValueError):
+        pass
+    return {"items": []}
+
+
+def _save_pending(data: dict) -> None:
+    os.makedirs(config.STATE_DIR, exist_ok=True)
+    with open(PENDING_PATH, "w", encoding="utf-8") as handle:
+        json.dump(data, handle, indent=2)
+
+
+def _now() -> float:
+    return time.time()
+
+
+def _item(items: list, item_id: str) -> dict | None:
+    for item in items:
+        if item.get("id") == item_id:
+            return item
+    return None
+
+
+def _ensure(items: list, item_id: str, title: str, category: str) -> dict:
+    item = _item(items, item_id)
+    if item is None:
+        item = {
+            "id": item_id,
+            "title": title[:150],
+            "category": category,
+            "since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "last_reminded": 0,
+            "status": "open",
+        }
+        items.append(item)
+    else:
+        item["status"] = "open"
+        if title:
+            item["title"] = title[:150]
+    return item
+
+
+def scan() -> dict:
+    data = _load_pending()
+    items = [i for i in data.get("items", []) if i.get("status") != "done"]
+    found = 0
+
+    state = _load_state()
+
+    # 1. Missing required keys (works.CATALOG.requires vs env)
+    try:
+        import works
+
+        for w in works.CATALOG:
+            for key in getattr(w, "requires", []) or []:
+                if not os.environ.get(key):
+                    _ensure(
+                        items,
+                        f"key:{w.name}:{key}",
+                        f"{w.name}: secret {key} missing - add karo",
+                        "key",
+                    )
+                    found += 1
+    except Exception as exc:
+        errorbox.record_error(
+            "reminder",
+            f"works catalog scan fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="works.py import error dekho",
+        )
+
+    # 2. Manual escalations (managers classification)
+    try:
+        for e in errorbox.load_errors(400):
+            detail = e.get("detail", "").lower()
+            if any(m in detail for m in managers.SETUP_MARKERS):
+                _ensure(
+                    items,
+                    f"setup:{e.get('work', '?')}:{e.get('ts', '')}",
+                    f"{e.get('work', '?')}: setup/secret fail - {e.get('detail', '')[:100]}",
+                    "setup",
+                )
+                found += 1
+    except Exception as exc:
+        errorbox.record_error(
+            "reminder",
+            f"escalation scan fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="state/errors.jsonl check karo",
+        )
+
+    # 3. Token expiries (expired ya 48h me expire hone wale)
+    try:
+        expiries = dict(errorbox.KNOWN_EXPIRIES)
+        expiries.update(state.get("key_expiry", {}))
+        now = _now()
+        for key, ts in expiries.items():
+            try:
+                left = errorbox._parse_utc(ts) - now
+            except Exception:
+                continue
+            if left < 48 * 3600:
+                label = "EXPIRED" if left < 0 else f"{int(left // 3600)}h me expire"
+                _ensure(
+                    items,
+                    f"expiry:{key}",
+                    f"{key} {label} ({ts}) - re-auth karo",
+                    "expiry",
+                )
+                found += 1
+    except Exception as exc:
+        errorbox.record_error(
+            "reminder",
+            f"expiry scan fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="errorbox.KNOWN_EXPIRIES check karo",
+        )
+
+    # 4. Stale approvals (24h+ se Yes/No pending)
+    try:
+        now = _now()
+        for prop in state.get("pending", []) or []:
+            created = prop.get("created", 0)
+            if created and now - created > 24 * 3600:
+                _ensure(
+                    items,
+                    f"approval:{prop.get('id', '?')}",
+                    f"Approval pending 24h+: {prop.get('title', prop.get('id', '?'))[:100]}",
+                    "approval",
+                )
+                found += 1
+    except Exception as exc:
+        errorbox.record_error(
+            "reminder",
+            f"approval scan fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="state['pending'] structure check karo",
+        )
+
+    # 5. Seed items (pehli baar) + user items already in list
+    if found or not data.get("items"):
+        for seed in SEED_ITEMS:
+            existing = _item(items, seed["id"])
+            if existing is None:
+                _ensure(items, seed["id"], seed["title"], seed["category"])
+                found += 1
+
+    open_count = sum(1 for i in items if i.get("status") != "done")
+    data["items"] = items
+    data["updated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    _save_pending(data)
+
+    os.makedirs(REMIND_DIR, exist_ok=True)
+    ist = time.strftime("%H:%M", time.gmtime(_now() + 5 * 3600 + 30 * 60))
+    lines = [
+        f"# 🔔 REMINDER MANAGER — {time.strftime('%Y-%m-%d')}",
+        "",
+        f"Updated: {ist} IST | Pending manual: {open_count} | Naye scan me: {found}",
+        "",
+    ]
+    by_cat = {}
+    for item in items:
+        if item.get("status") == "done":
+            continue
+        by_cat.setdefault(item.get("category", "other"), []).append(item)
+    for cat in ("key", "setup", "expiry", "approval", "payment", "monetization", "other"):
+        for item in by_cat.get(cat, []):
+            since = item.get("since", "?")[:10]
+            lines.append(f"- [{cat}] {item['title']} (since {since}, id: {item['id']})")
+    if not open_count:
+        lines.append("- Kuch pending nahi ✅")
+    lines.append("")
+    try:
+        with open(os.path.join(REMIND_DIR, "latest.md"), "w", encoding="utf-8") as handle:
+            handle.write("\n".join(lines))
+    except OSError as exc:
+        errorbox.record_error(
+            "reminder",
+            f"reminder file write fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="state/ writable hai?",
+        )
+
+    return {"path": os.path.join(REMIND_DIR, "latest.md"), "items": items, "open": open_count, "found": found}
+
+
+def due_items(items: list) -> list:
+    now = _now()
+    due = []
+    for item in items:
+        if item.get("status") == "done":
+            continue
+        last = item.get("last_reminded", 0) or 0
+        if now - last >= REMIND_INTERVAL:
+            due.append(item)
+    return due
+
+
+def run_scan() -> str:
+    result = scan()
+    due = due_items(result["items"])
+    if not due:
+        return ""
+    lines = ["🔔 REMINDER — pending manual kaam (24h+ ya naya):", ""]
+    by_cat = {}
+    for item in due:
+        by_cat.setdefault(item.get("category", "other"), []).append(item)
+    for cat in ("key", "setup", "expiry", "approval", "payment", "monetization", "other"):
+        for item in by_cat.get(cat, []):
+            lines.append(f"• [{cat}] {item['title']}")
+    lines.append("")
+    lines.append("Done hone pe: /reminddone <id>  |  List: /reminders")
+    now = time.time()
+    try:
+        data = _load_pending()
+        for item in data.get("items", []):
+            if item.get("status") != "done" and any(d["id"] == item["id"] for d in due):
+                item["last_reminded"] = now
+        _save_pending(data)
+    except Exception as exc:
+        errorbox.record_error(
+            "reminder",
+            f"last_reminded update fail: {type(exc).__name__}: {str(exc)[:100]}",
+        )
+    try:
+        errorbox.record_event("manual_reminder", "reminder", f"{len(due)} pending items remind kiye")
+    except Exception:
+        pass
+    return "\n".join(lines)
+
+
+def add_item(title: str, category: str = "other") -> str:
+    data = _load_pending()
+    item_id = f"user:{int(_now())}"
+    _ensure(data.setdefault("items", []), item_id, title, category)
+    _save_pending(data)
+    return item_id
+
+
+def done_item(query: str) -> str:
+    data = _load_pending()
+    items = data.get("items", [])
+    target = None
+    for item in items:
+        if item.get("id") == query:
+            target = item
+            break
+    if target is None:
+        low = query.lower()
+        for item in items:
+            if low in item.get("title", "").lower():
+                target = item
+                break
+    if target is None:
+        return ""
+    target["status"] = "done"
+    target["done_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    _save_pending(data)
+    errorbox.record_event("manual_done", "reminder", f"done: {target['title'][:100]}")
+    return target["title"]
+
+
+def result_path() -> str:
+    return os.path.join(REMIND_DIR, "latest.md")
+
+
+def list_text() -> str:
+    result = scan()
+    try:
+        with open(result["path"], encoding="utf-8") as handle:
+            return handle.read()[:3900]
+    except OSError:
+        return "Reminder list nahi ban payi - bomb ledger dekho"

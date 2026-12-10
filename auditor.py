@@ -183,6 +183,39 @@ def audit() -> dict:
             heal="watchdog cron (2,17,32,47) check karo",
         )
 
+    try:
+        import reminder as reminder_mod
+
+        rem_age = _age(reminder_mod.result_path())
+        if rem_age > MANAGER_FRESH_SECONDS:
+            findings.append(
+                ("🔴", f"reminder manager: scan {int(rem_age / 60)} min purana - kaam nahi kar raha")
+            )
+            errorbox.record_error(
+                "auditor", f"reminder manager stale: {int(rem_age / 60)} min",
+                heal="bot run me reminder_mod.run_scan() chalna chahiye",
+            )
+        pend_path = reminder_mod.PENDING_PATH
+        if os.path.exists(pend_path):
+            try:
+                with open(pend_path, encoding="utf-8") as handle:
+                    pend = json.load(handle)
+                open_items = sum(1 for i in pend.get("items", []) if i.get("status") != "done")
+                if open_items:
+                    findings.append(("⚠️", f"pending manual kaam: {open_items} (/reminders se list)"))
+            except (OSError, ValueError) as exc:
+                errorbox.record_error(
+                    "auditor",
+                    f"pending_manual.json unreadable: {type(exc).__name__}: {str(exc)[:100]}",
+                    heal="reminder scan next run pe rewrite karega",
+                )
+    except Exception as exc:
+        errorbox.record_error(
+            "auditor",
+            f"reminder audit fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="reminder.py import error dekho",
+        )
+
     bomb_path = os.path.join(config.STATE_DIR, "bombs", time.strftime("%Y-%m-%d") + ".md")
     bomb_age = _age(bomb_path)
     if bomb_age > BOMB_FRESH_SECONDS:

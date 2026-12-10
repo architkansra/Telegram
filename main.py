@@ -330,6 +330,53 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await resolve_and_reply(query, action, proposal_id, context.bot)
 
 
+async def reminders_cmd(update, context) -> None:
+    try:
+        import reminder as reminder_mod
+
+        await update.message.reply_text(reminder_mod.list_text()[:3900])
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("reminder", f"/reminders fail: {type(exc).__name__}: {str(exc)[:120]}")
+        await update.message.reply_text("❌ Reminder fail hua - bomb ledger me likh diya")
+
+
+async def remind_add_cmd(update, context) -> None:
+    try:
+        import reminder as reminder_mod
+
+        title = " ".join(context.args).strip()
+        if not title:
+            await update.message.reply_text("Usage: /remind <kaam>  (jaise /remind Printify payout connect)")
+            return
+        item_id = reminder_mod.add_item(title)
+        await update.message.reply_text(f"🔔 Reminder add hua (id: {item_id})\n24h baad se remind hota rahega. Done: /reminddone {item_id}")
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("reminder", f"/remind fail: {type(exc).__name__}: {str(exc)[:120]}")
+
+
+async def remind_done_cmd(update, context) -> None:
+    try:
+        import reminder as reminder_mod
+
+        query = " ".join(context.args).strip()
+        if not query:
+            await update.message.reply_text("Usage: /reminddone <id ya title ka kuch hissa>")
+            return
+        title = reminder_mod.done_item(query)
+        if title:
+            await update.message.reply_text(f"✅ Done: {title}")
+        else:
+            await update.message.reply_text("Item nahi mila - /reminders se list dekho")
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("reminder", f"/reminddone fail: {type(exc).__name__}: {str(exc)[:120]}")
+
+
 async def auditor_cmd(update, context) -> None:
     try:
         import auditor as auditor_mod
@@ -380,6 +427,9 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         "/manager": manager_cmd,
         "/managers": manager_cmd,
         "/auditor": auditor_cmd,
+        "/reminders": reminders_cmd,
+        "/remind": remind_add_cmd,
+        "/reminddone": remind_done_cmd,
     }
     handler = handlers.get(cmd)
     if handler is None:
@@ -618,6 +668,21 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("auditor run fail")
         errorbox.record_error("auditor", f"audit fail: {type(exc).__name__}: {str(exc)[:120]}")
+    try:
+        import reminder as reminder_mod
+
+        digest = reminder_mod.run_scan()
+        if digest:
+            target = load_chat_id()
+            if target is not None:
+                await bot.send_message(chat_id=target, text=digest[:4000])
+        with open(reminder_mod.PENDING_PATH, encoding="utf-8") as handle:
+            await executors.commit_site_file("state/pending_manual.json", handle.read())
+        with open(reminder_mod.result_path(), encoding="utf-8") as handle:
+            await executors.commit_site_file("state/reminders/latest.md", handle.read())
+    except Exception as exc:
+        logging.exception("reminder run fail")
+        errorbox.record_error("reminder", f"run_scan fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
         errorbox.rebuild_daily_bomb_file()
     except Exception as exc:

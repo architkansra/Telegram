@@ -1210,3 +1210,25 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 4. Fire-drill tests: har bomb ASLI fail karke verify kiya (state.json
    rename, Settings toda, report corrupt ki) - sab ledger me gire.
    F1-F6 + F4b PASS. Compile OK.
+
+## Round: Reminder Manager (sab 21 ka common) + auditor isko bhi dekhta hai
+1. Naya reminder.py: pending manual kaam ka common manager -
+   (a) missing secrets (works.requires vs env), (b) manual escalations
+   (setup/key errors), (c) token expiries (KNOWN_EXPIRIES, 48h window),
+   (d) stale approvals (24h+ Yes/No), (e) payment/monetization seeds
+   (Printify/itch.io/Apify payout, channel DP, subscriber unlock).
+2. 24h interval pe per-item remind (batch Telegram message), spam-safe
+   (last_reminded tracking). File: state/reminders/latest.md +
+   state/pending_manual.json (dono Pages pe commit).
+3. Naye commands: /reminders (list), /remind <kaam> (add),
+   /reminddone <id|title> (done). Teeno pe bomb (fail => ledger).
+4. Reminder ke apne bombs: state unreadable, works scan fail, escalation
+   scan fail, expiry scan fail, approval scan fail, file write fail,
+   last_reminded update fail.
+5. Auditor ab reminder manager ko bhi audit karta hai: scan stale (90+ min)
+   => RED + bomb; pending_manual.json unreadable => bomb; open items =>
+   "pending manual kaam: N" warning.
+6. Watchdog 15-min report me nayi line: "🔔 Pending manual: N".
+7. Tests R1-R12 PASS (26 items detect hue sandbox me, digest/spam-safe/
+   add/done/auditor-catch/state-bomb/watchdog-line). R10 test-string
+   mismatch tha, live debug se finding confirm hui. Compile OK.
