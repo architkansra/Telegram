@@ -1302,3 +1302,12 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    hain (pehle sirf sab-theek case me dikhte the).
 3. Tests: master3 N1-N6 me sirf N4 ledger-pollution se fail (aaj ke
    pehle runs ke brain errors; counting logic untouched). Baaki PASS.
+
+## Round: Master report deep audit 4 (growth metrics)
+1. 📢 Channel line: getChatMemberCount se Telegram channel ke live
+   members - subscriber-unlock monetization ka base metric ab har 2h
+   dikhta hai. Count fail => bomb (record_error("master")).
+2. 📧 Newsletter line: Buttondown subscribers count (BUTTONDOWN_API_KEY
+   se). Fail => bomb. Keys missing => clean line, koi bomb nahi.
+3. Tests: N1-N6 PASS (N4 pehle jaisa hi ledger pollution - logic
+   untouched). Compile OK.

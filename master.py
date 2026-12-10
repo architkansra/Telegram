@@ -80,6 +80,55 @@ def _tokens_line(state: dict) -> str:
         return f"🔑 Tokens line fail: {type(exc).__name__}"
 
 
+def _channel_line() -> str:
+    try:
+        import httpx
+
+        if not (config.TELEGRAM_BOT_TOKEN and config.TELEGRAM_CHANNEL_ID):
+            return "📣 Channel: keys missing (TELEGRAM_BOT_TOKEN/TELEGRAM_CHANNEL_ID)"
+        response = httpx.get(
+            f"https://api.telegram.org/bot{config.TELEGRAM_BOT_TOKEN}/getChatMemberCount",
+            params={"chat_id": config.TELEGRAM_CHANNEL_ID},
+            timeout=15,
+        )
+        members = response.json().get("result")
+        if not isinstance(members, int):
+            raise ValueError(str(response.json().get("description", "bad response"))[:80])
+        return "📣 Channel: {members} members"
+    except Exception as exc:
+        errorbox.record_error(
+            "master",
+            f"channel members count fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="bot token / channel id check karo",
+        )
+        return "📣 Channel: count fail (bomb laga)"
+
+
+def _newsletter_line() -> str:
+    try:
+        import httpx
+
+        if not config.BUTTONDOWN_API_KEY:
+            return "📧 Newsletter: key missing (BUTTONDOWN_API_KEY)"
+        response = httpx.get(
+            "https://api.buttondown.email/v1/subscribers",
+            params={"page_size": 1},
+            headers={"Authorization": f"Token {config.BUTTONDOWN_API_KEY}"},
+            timeout=15,
+        )
+        count = response.json().get("count")
+        if count is None:
+            raise ValueError(str(response.json())[:80])
+        return "📧 Newsletter: {count} subscribers"
+    except Exception as exc:
+        errorbox.record_error(
+            "master",
+            f"newsletter count fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="BUTTONDOWN_API_KEY check karo",
+        )
+        return "📧 Newsletter: count fail (bomb laga)"
+
+
 def _bot_section() -> list:
     try:
         import watchdog
@@ -127,6 +176,8 @@ def _bot_section() -> list:
             f"⚖️ Pace overrides: {pace_count} works slowed (manager autofix)",
             f"\u23F0 Missed: {watchdog.missed_line(state)}",
             _tokens_line(state),
+            _channel_line(),
+            _newsletter_line(),
         ]
     except Exception as exc:
         return [f"🤖 Bot section fail: {type(exc).__name__}: {str(exc)[:100]}"]
