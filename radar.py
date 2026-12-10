@@ -24,11 +24,18 @@ def _clean(text: str) -> str:
     return re.sub(r"<[^>]+>", "", text).replace("&amp;", "&").replace("&#39;", "'").replace("&quot;", '"').strip()
 
 
+def _source_blocked(name: str, status: int) -> None:
+    import errorbox
+
+    errorbox.record_event("radar_source", name, f"non-200 ({status}) - ye source is run me khali rahega")
+
+
 async def _google_news(client) -> list[str]:
     response = await client.get(
         "https://news.google.com/rss/search?q=AI+OR+%22make+money+online%22+OR+automation+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
     )
     if response.status_code != 200:
+        _source_blocked("news", response.status_code)
         return []
     titles = re.findall(r"<title>(.*?)</title>", response.text, re.S)
     return [_clean(t) for t in titles[1:8] if len(_clean(t)) > 25]
@@ -39,6 +46,7 @@ async def _hacker_news(client) -> list[str]:
         "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=8"
     )
     if response.status_code != 200:
+        _source_blocked("hn", response.status_code)
         return []
     hits = response.json().get("hits", [])
     return [_clean(h.get("title", "")) for h in hits if len(h.get("title", "")) > 25][:6]
@@ -47,6 +55,7 @@ async def _hacker_news(client) -> list[str]:
 async def _google_trends(client) -> list[str]:
     response = await client.get("https://trends.google.com/trending/rss?geo=IN")
     if response.status_code != 200:
+        _source_blocked("trends", response.status_code)
         return []
     titles = re.findall(r"<title>(.*?)</title>", response.text, re.S)
     return [_clean(t) for t in titles[1:8] if len(_clean(t)) > 20][:6]
@@ -58,6 +67,7 @@ async def _reddit(client) -> list[str]:
         try:
             response = await client.get(f"https://www.reddit.com/r/{sub}/top/.rss?t=day")
             if response.status_code != 200:
+                _source_blocked(f"reddit/{sub}", response.status_code)
                 continue
             titles = re.findall(r"<title[^>]*>(.*?)</title>", response.text, re.S)
             topics.extend(_clean(t) for t in titles[1:4] if len(_clean(t)) > 25)
@@ -69,6 +79,7 @@ async def _reddit(client) -> list[str]:
 async def _devto(client) -> list[str]:
     response = await client.get("https://dev.to/api/articles?top=1&per_page=8")
     if response.status_code != 200:
+        _source_blocked("devto", response.status_code)
         return []
     articles = response.json()
     return [
@@ -88,6 +99,7 @@ async def _github_trending(client) -> list[str]:
         headers=headers,
     )
     if response.status_code != 200:
+        _source_blocked("github", response.status_code)
         return []
     repos = response.json().get("items", [])
     return [
@@ -136,7 +148,11 @@ async def trending_topics(limit: int = 15) -> list[str]:
         return _RADAR_CACHE["topics"][:limit]
     buckets: dict[str, list[str]] = {}
     try:
-        async with httpx.AsyncClient(timeout=SOURCE_TIMEOUT, follow_redirects=True) as client:
+        async with httpx.AsyncClient(
+            timeout=SOURCE_TIMEOUT,
+            follow_redirects=True,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; SaanchitAgents/1.0; +https://t.me/saanchitagents)"},
+        ) as client:
             import asyncio
 
             async def run(name, fn):

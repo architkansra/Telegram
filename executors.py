@@ -54,6 +54,8 @@ def _missing(keys: list[str]) -> list[str]:
         "TUMBLR_OAUTH_SECRET": config.TUMBLR_OAUTH_SECRET,
         "RAPIDAPI_KEY": config.RAPIDAPI_KEY,
         "RAPIDAPI_OWNER_ID": config.RAPIDAPI_OWNER_ID,
+        "X_CLIENT_ID": config.X_CLIENT_ID,
+        "X_CLIENT_SECRET": config.X_CLIENT_SECRET,
     }
     return [key for key in keys if not values.get(key)]
 
@@ -1320,14 +1322,16 @@ async def exec_x(proposal: Proposal) -> str:
         path = await _archive(proposal)
         return _archived("X: khali draft, kuch post nahi hua.", path)
     url = "https://api.twitter.com/2/tweets"
-    reply_to = None
+    posted_ids = proposal.payload.setdefault("_x_posted_ids", [])
+    remaining = tweets[len(posted_ids):]
+    reply_to = posted_ids[-1] if posted_ids else None
     last_id = None
     async with httpx.AsyncClient(timeout=60) as client:
         token_data, error = await _x_access_token(client)
         if error or not token_data:
             path = await _archive(proposal)
             return _archived(f"X token nahi mila: {error}. X_REFRESH_TOKEN secret check karo. Draft safe: {path}", path)
-        for tweet in tweets:
+        for tweet in remaining:
             body = {"text": tweet}
             if reply_to:
                 body["reply"] = {"in_reply_to_tweet_id": reply_to}
@@ -1355,8 +1359,15 @@ async def exec_x(proposal: Proposal) -> str:
             if response.status_code not in (200, 201):
                 path = await _archive(proposal)
                 detail = response.text[:200]
-                return _archived(f"X API fail ({response.status_code}): {detail}. Draft safe: {path}", path)
+                partial = ""
+                if posted_ids:
+                    partial = (
+                        f" PARTIAL thread LIVE ({len(posted_ids)}/{len(tweets)} tweets): "
+                        f"https://x.com/i/web/status/{posted_ids[-1]} - retry me aage ke tweets resume honge, purane dobara post NAHI honge."
+                    )
+                return _archived(f"X API fail ({response.status_code}): {detail}.{partial} Draft safe: {path}", path)
             last_id = response.json().get("data", {}).get("id")
+            posted_ids.append(last_id)
             reply_to = last_id
     link = f"https://x.com/i/web/status/{last_id}" if last_id else "https://x.com"
     path = await _archive(proposal)

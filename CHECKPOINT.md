@@ -1444,3 +1444,22 @@ AST scan se poore codebase ke silent except handlers nikale
 4. jobs.py trivial loader. test suite: retrytillpass/workbombs/
    round_final ALL PASS; socialfix S2/S2b wahi known sandbox-only
    (no LLM keys in sandbox).
+
+## Round: Full audit REDO 6 (executors deep + radar)
+1. CRITICAL FIX (executors.py _missing): X_CLIENT_ID/X_CLIENT_SECRET
+   values dict me the hi nahi => exec_x HAMESHA "key(s) missing"
+   return karta tha, chahe secrets Actions me set hon. X kabhi post
+   hi nahi hua tha - fake-fail, user ka shak sahi tha. Ab dono keys
+   dict me => X pehli baar sach me post karega.
+2. PARTIAL THREAD FIX (exec_x): 5-tweet thread me tweet 3 fail hue
+   to pehle 2 LIVE ho chuke the, retry poora thread DOBARA post
+   karta (duplicate threads). Ab payload me _x_posted_ids track =>
+   retry me aage ke tweets RESUME hote hain, purane repeat nahi.
+   Partial link bhi result me dikhta hai. test_xresume 8/8 PASS.
+3. RADAR FIXES (radar.py): (a) non-200 sources pehle SILENTLY empty
+   return karte the (Reddit 403 = research quality down, koi record
+   nahi) - ab har blocked source radar_source event karta hai;
+   (b) default python-httpx UA kai sites block karti hain - browser-
+   style UA add kiya. 403 test: news/hn/reddit events recorded.
+4. Regression: status/platform/dupework/workbombs/postretry/
+   round_final/retrytillpass/track ALL PASS.
