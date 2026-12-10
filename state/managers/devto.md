@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 04:20 IST | Aaj: 3 posted / 0 failed / 0 draft
-Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:24 IST | Aaj: 3 posted / 0 failed / 0 draft
+Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T20:22] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' — incomplete article.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the missing sections (2.2 onward) and republish, or delete the truncated version if the full content cannot be restored.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T20:31] live manager: garbled - Post includes dev.to UI chrome (Skip to content, Log in, Create account, reaction buttons, share menu) and cuts off mid-sentence at 'Agentic models evolve after deploymen'.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:39] live manager: broken - Post includes dev.to UI chrome (navigation, login buttons, Algolia banner) and cuts off mid-sentence at 'Agentic models evolve after deploymen'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Strip all dev.to UI wrapper text; republish only the clean article starting from 'The Agentic AI Paradox' title through complete Section 2.2 and any f
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:51] live manager: broken - Post ends abruptly mid-sentence at 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It'" — cut-off citation.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Restore the full citation line (e.g., 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It's an Accelerator" (2026).') and republish.
   - manager action: escalated: Mistral deep-check pending
 
