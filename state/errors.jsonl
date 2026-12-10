@@ -1,10 +1,3 @@
-{"type": "error", "work": "no_draft", "detail": "apify: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:47Z"}
-{"type": "error", "work": "no_draft", "detail": "rapidapi: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:49Z"}
-{"type": "error", "work": "no_draft", "detail": "github_sponsors: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:51Z"}
-{"type": "error", "work": "no_draft", "detail": "mini_app: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:53Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 16666666666 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-10T11:11:41Z"}
-{"type": "error", "work": "auditor", "detail": "reminder manager stale: 16666666666 min", "heal": "bot run me reminder_mod.run_scan() chalna chahiye", "ts": "2026-12-10T11:11:41Z"}
-{"type": "error", "work": "auditor", "detail": "master report stale: 16666666666 min", "heal": "bot run me master_mod.run() chalna chahiye (2h timer)", "ts": "2026-12-10T11:11:41Z"}
 {"type": "error", "work": "gumroad", "detail": "1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "heal": "payout method connect + email confirm hona chahiye - next run auto-enable try karega", "ts": "2026-12-10T11:11:54Z"}
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-10T18:39:56Z"}
 {"type": "error", "work": "social", "detail": "overdue: 8h se nahi chala (interval 10800s)", "heal": "timer reset", "ts": "2026-12-10T18:39:56Z"}
@@ -398,3 +391,10 @@
 {"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-10T21:33:40Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog report missing: file bani hi nahi", "heal": "watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo", "ts": "2026-12-10T21:35:04Z"}
 {"type": "error", "work": "gumroad", "detail": "1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "heal": "payout method connect + email confirm hona chahiye - next run auto-enable try karega", "ts": "2026-12-10T21:35:08Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-10T21:35:50Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: broken - Live post shows raw Telegram widget embed code instead of actual post content", "heal": "Replace embed code with the actual Telegram post text/media from saanchitagents/8", "ts": "2026-12-10T21:37:17Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: broken - Post cuts off mid-table at 'Why it matte' leaving the EY Trend Radar findings incomplete and the article unfinished.", "heal": "Republish the complete article with full table rows, all four findings, and any subsequent sections.", "ts": "2026-12-10T21:37:43Z"}
+{"type": "error", "work": "wordpress", "detail": "live manager: robotic - Content is generic WordPress.com landing page boilerplate — 'A bright idea, coming soon Build a website. Sell something. Blog.' — not an actual published post.", "heal": "Delete this placeholder post; publish real content instead.", "ts": "2026-12-10T21:37:57Z"}
+{"type": "error", "work": "bluesky", "detail": "live manager: broken - No Bluesky post content provided for review — cannot judge empty submission.", "heal": "Provide the live Bluesky post URL or full text to evaluate.", "ts": "2026-12-10T21:38:07Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' — incomplete publication.", "heal": "Complete the truncated section 2.2 and any following sections, then republish; if the full article cannot be recovered, delete this draft.", "ts": "2026-12-10T21:38:24Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-10T21:38:29Z"}
