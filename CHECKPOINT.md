@@ -2006,9 +2006,10 @@ Seekha: jab manual process repetitive ho jaye, tool banana hi asli "1000
 rounds" hai - bomb_scan.py ab har naye code change ke baad chala sakte ho:
 `python bomb_scan.py` - exit 0 = sab protected, exit 1 = naye gaps ke naam.
 
-## STANDING PLAN — Perfection Loop (user-approved protocol)
-Har 30-min master report se system ko PERFECTION tak le jaana hai. Jab bhi
-user report dega (paste ya /master output), ye steps chalenge:
+## STANDING PLAN — PERFECTIONIST ROUND (Round 1 of the cycle, user-approved)
+Naam: PERFECTIONIST ROUND - har 30-min master report se system ko
+PERFECTION tak le jaana hai. Jab bhi user report dega (paste ya /master
+output), ye steps chalenge:
 
 1. SCAN: report ke har section padho - bombs, failed works, watchdog RED,
    auditor findings, manual items, glitch/duplicate/rukawat kuch bhi jo
@@ -2023,14 +2024,14 @@ user report dega (paste ya /master output), ye steps chalenge:
 5. LOOP: repeat jab tak report CLEAN aaye - 0 errors, 0 failed, sab
    works green, koi manual item nahi (jo bot fix nahi kar sakta).
 
-Definition of PERFECTION: master report ke har section green, 0 bombs aaj,
+Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har section green, 0 bombs aaj,
 0 failed works, koi stale/missed nahi, sab posts live + verified.
 
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
 Cycle har master report ke saath:
-- ROUND 1 = PERFECTION LOOP (errors/rukawat fix - pehla protocol)
+- ROUND 1 = PERFECTIONIST ROUND (errors/rukawat fix - pehla protocol)
 - ROUND 2 = EVOLVE ROUND (suggestion manager ki council conclusion par
   discussion - kya better ho sakta hai, kya naya add karein, market/
   customer/money suggestions)
