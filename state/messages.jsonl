@@ -1,0 +1,2 @@
+{"type": "firedrill", "id": "social", "detail": "draft ready: Post to social: Every broken build, late‑night debug, and side‑pro", "ts": "2026-12-10T00:37:18Z"}
+{"type": "firedrill_result", "id": "social", "detail": "posted: POSTING_WEBHOOK_URL not set; post was approved but only simulated.", "ts": "2026-12-10T00:37:18Z"}
