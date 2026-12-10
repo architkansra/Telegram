@@ -1,14 +1,14 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 00:46 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 3 | Events: 0 | autofix 1 / manual 0 / escalate 2
+Updated: 00:51 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 0 | autofix 1 / manual 0 / escalate 3
 
-## Fails & wajah (3 recent)
+## Fails & wajah (4 recent)
 
 - [2026-12-10T18:53] account watcher: published link dead/nahi khul raha (HTTP 429): https://saanchitagents.wordpress.com/2026/12/10/the-agentic-ai-paradox-control-isnt-a-brake-its-an-a
   - wajah (autofix): pace slow karunga (interval badha)
   - heal: post delete/fix karo - agli cycle repost karegi
-  - manager action: interval 58320s -> 86400s (agla run slow chalga)
+  - manager action: pace already max (86400s)
 
 - [2026-12-10T18:57] live manager: robotic - This is default WordPress.com marketing placeholder text ('A bright idea, coming soon...'), not an actual published post.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -18,5 +18,10 @@ Errors (ledger): 3 | Events: 0 | autofix 1 / manual 0 / escalate 2
 - [2026-12-10T19:04] live manager: robotic - This is generic WordPress.com placeholder/default 'coming soon' page content — not a real published post. It reads like robotic marketing copy with zero specific, human, viewer
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace this default placeholder with an actual authored post (article, case study, tutorial, or opinion piece) that has a clear headline, specific in
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:18] live manager: broken - Live URL shows generic WordPress.com landing page placeholder text, not an actual published post
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace with real post content or remove default 'coming soon' page
   - manager action: escalated: Mistral deep-check pending
 
