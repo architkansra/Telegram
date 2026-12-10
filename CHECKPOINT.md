@@ -1119,3 +1119,18 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    schedule pe hai - bot ke cron se independent.
 4. Tests: W1 (fresh -> no action), W2 (stale -> detect), W3 (corrupt ->
    dead), W4 (gh dispatch available) - SAB PASS. Compile OK.
+
+## Round: 15-min WATCHDOG REPORT + a-to-z bomb audit (user demand)
+1. AUDIT RESULT: AST-scan se 4 executors (telegram_channel, stars_channel,
+   draft, telegraph) me seedha errorbox call nahi - par CENTRAL bomb se
+   covered (base.py tick failed status pe record_error karta hai). Koi
+   uncovered failure-path nahi mila.
+2. WATCHDOG UPGRADE: ab har 15 min (cron "2,17,32,47") Telegram pe compact
+   report bhejta hai: Bot ALIVE/DEAD + heartbeat age, Last Actions run
+   (status/conclusion/age gh api se), Aaj posted/failed/draft vs planned,
+   Missed works (cap 5), Errors 24h (top 3 works by count), RESURRECTED
+   flag jab bot dead ho aur dispatch ho.
+3. Report Telegram CHAT_ID pe jati hai (fallback channel), creds na ho to
+   log-only (crash nahi). Report commits nahi karti (error path hi commit
+   karta hai) - commit spam nahi.
+4. Tests: R1-R5 + R4b PASS. Compile OK.
