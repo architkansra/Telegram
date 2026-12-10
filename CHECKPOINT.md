@@ -1807,3 +1807,22 @@ Seekha: sabse khatarnak unprotected path wo hota hai jo run ke SHURUAT me
 hai - wahan marne par bomb ledger tak nahi pahunchta (kyunki bomb likhne
 wala code khud baad me aata hai). Isliye init-fail path me state_store.load
 pehle bulaya taaki bomb persist ho.
+
+## Round 39 — BOMB SCAN ROUND 2: watchdog + fire_drill + post_init + resubmit
+Round 38 me run_once cover hua tha; is round me BAAKE entry points scan kiye.
+
+Naye bombs:
+1. watchdog.py main(): probe_problems, rebuild_bomb_file, build_report,
+   resurrect - charo pehle unprotected the; watchdog ka apna cron hai
+   (watchdog.yml) isliye crash par bomb bhi nahi lagta tha. Ab har step ka
+   apna try/bomb, report partial bhi jati hai.
+2. main.py run_once pending-resubmit loop: approval_queue.submit per-item
+   try => bomb "approvals", baaki proposals resubmit hote rahenge.
+3. fire_drill(): telegram init pehle unprotected tha (round-38 wala hi bug
+   dusre entry point me) => bomb "runs" + re-raise.
+4. post_init(): agents build unprotected => bomb "runs" + return (polling
+   mode me bot phir bhi uthega, works band par bomb dikhenga).
+
+Seekha: ek hi bug pattern (init/build unprotected) 3 entry points me tha -
+run_once, fire_drill, post_init. Jab pattern ek jagah mila, SIBLINGS check
+karna zaruri hai.

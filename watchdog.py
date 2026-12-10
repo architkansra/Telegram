@@ -401,13 +401,28 @@ def main() -> int:
             f"bot {hours}h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua",
             heal="bot run khud dispatch kar diya - resurrect ho gaya",
         )
-    probe_problems()
-    bomb_path = rebuild_bomb_file()
-    report = build_report(resurrected=False)
+    try:
+        probe_problems()
+    except Exception as exc:
+        record_error(f"probe_problems fail: {type(exc).__name__}: {str(exc)[:120]}")
+    try:
+        bomb_path = rebuild_bomb_file()
+    except Exception as exc:
+        record_error(f"rebuild_bomb_file fail: {type(exc).__name__}: {str(exc)[:120]}")
+        bomb_path = ""
+    try:
+        report = build_report(resurrected=False)
+    except Exception as exc:
+        record_error(f"watchdog build_report fail: {type(exc).__name__}: {str(exc)[:120]}")
+        report = f"🐕 WATCHDOG REPORT (partial - build_report fail: {type(exc).__name__})"
     if bomb_path:
         report += f"\n\U0001f4a3 Bomb tracker: {bomb_path} (abhi update hua)"
     if dead:
-        ok = resurrect()
+        try:
+            ok = resurrect()
+        except Exception as exc:
+            record_error(f"resurrect fail: {type(exc).__name__}: {str(exc)[:120]}", heal="gh workflow dispatch manually check karo")
+            ok = False
         report += "\n\u26a1 RESURRECTED - bot run dispatch ho gaya" if ok else "\n\u274c RESURRECT FAIL - manual dekho"
         print("WATCHDOG: bot resurrect", "OK" if ok else "FAIL")
     try:

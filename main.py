@@ -687,7 +687,11 @@ async def run_once() -> None:
         except (KeyError, TypeError):
             continue
         if approval_queue.get(proposal.id) is None:
-            await approval_queue.submit(proposal)
+            try:
+                await approval_queue.submit(proposal)
+            except Exception as exc:
+                logging.exception("pending proposal resubmit fail")
+                errorbox.record_error("approvals", f"pending resubmit fail ({data.get('job', '?') if isinstance(data, dict) else '?'}): {type(exc).__name__}: {str(exc)[:100]}")
 
     bot = application.bot
     offset = state.get("update_offset")
@@ -1012,10 +1016,16 @@ async def _fire_drill_loop(agents: list, execute, summarize) -> list:
 
 async def fire_drill() -> None:
     global application
-    application = Application.builder().token(config.TELEGRAM_BOT_TOKEN).build()
-    await application.initialize()
-    executors.set_bot(lambda: application.bot)
     import errorbox
+
+    try:
+        application = Application.builder().token(config.TELEGRAM_BOT_TOKEN).build()
+        await application.initialize()
+        executors.set_bot(lambda: application.bot)
+    except Exception as exc:
+        logging.exception("firedrill telegram init fail")
+        errorbox.record_error("runs", f"firedrill telegram init fail: {type(exc).__name__}: {str(exc)[:120]}", heal="token/network check karo - firedrill flag agli run pe dobara try karega")
+        raise
 
     agents = build_agents(load_jobs(config.JOBS_FILE)) + works.build_work_agents(
         approval_queue, notify
@@ -1067,10 +1077,17 @@ async def fire_drill() -> None:
 
 
 async def post_init(application: Application) -> None:
+    import errorbox
+
     executors.set_bot(lambda: application.bot)
-    jobs = load_jobs(config.JOBS_FILE)
-    agents = build_agents(jobs) + works.build_work_agents(approval_queue, notify)
-    register_agents(agents)
+    try:
+        jobs = load_jobs(config.JOBS_FILE)
+        agents = build_agents(jobs) + works.build_work_agents(approval_queue, notify)
+        register_agents(agents)
+    except Exception as exc:
+        logging.exception("post_init agents build fail")
+        errorbox.record_error("runs", f"post_init agents build fail: {type(exc).__name__}: {str(exc)[:120]}", heal="jobs.json / works.py check karo")
+        return
     for agent in agents:
         application.create_task(agent.start())
 
