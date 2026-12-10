@@ -98,7 +98,12 @@ def queue_repost(work: str) -> None:
     if work not in repost:
         repost.append(work)
     del repost[:-10]
-    save(state)
+    try:
+        save(state)
+    except OSError as exc:
+        import errorbox
+
+        errorbox.record_error("state", f"repost queue save fail: {type(exc).__name__}: {str(exc)[:100]}")
 
 
 def consume_repost(work: str) -> bool:
@@ -106,8 +111,11 @@ def consume_repost(work: str) -> bool:
     repost = state.get("repost_queue", [])
     if work not in repost:
         return False
-    repost.remove(work)
-    save(state)
+    try:
+        repost.remove(work)
+        save(state)
+    except OSError:
+        return False
     return True
 
 
@@ -115,4 +123,9 @@ def set_key_expiry(key: str, exp_ts: float) -> None:
     state = load()
     expiry = state.setdefault("key_expiry", {})
     expiry[key] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(exp_ts))
-    save(state)
+    try:
+        save(state)
+    except OSError as exc:
+        import errorbox
+
+        errorbox.record_error("state", f"key expiry save fail: {type(exc).__name__}: {str(exc)[:100]}")

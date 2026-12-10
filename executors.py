@@ -278,8 +278,17 @@ def _pin_save_cache(cache: dict) -> None:
         )
         return
     blob = base64.b64encode(_pin_crypt(json.dumps(cache).encode(), config.PINTEREST_CRYPT_KEY)).decode()
-    with open(enc_path, "w") as handle:
-        handle.write(blob)
+    try:
+        with open(enc_path, "w") as handle:
+            handle.write(blob)
+    except OSError as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "pinterest",
+            f"token cache write fail: {type(exc).__name__}: {str(exc)[:100]} - "
+            "is run me token memory me hai, agli run me refresh dobara hoga",
+        )
 
 
 async def _pin_access_token() -> tuple[str, str]:
