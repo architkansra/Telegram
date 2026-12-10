@@ -2,3 +2,7 @@
 {"type": "firedrill_result", "id": "social", "detail": "posted: POSTING_WEBHOOK_URL not set; post was approved but only simulated.", "ts": "2026-12-10T00:37:18Z"}
 {"type": "firedrill", "id": "report", "detail": "draft ready: Daily Report", "ts": "2026-12-10T00:37:26Z"}
 {"type": "firedrill_result", "id": "report", "detail": "posted: report sent", "ts": "2026-12-10T00:37:26Z"}
+{"type": "reject", "id": "devto", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T00:39:56Z"}
+{"type": "firedrill", "id": "devto", "detail": "draft ready: dev.to article: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T00:39:56Z"}
+{"type": "firedrill_result", "id": "devto", "detail": "posted: dev.to pe publish ho gaya: https://dev.to/saanchit_kannsra_bbc5b7df/how-much-water-and-electricity-does-ai-use-openai-5a3b\nArchive: drafts/d", "ts": "2026-12-10T00:39:58Z"}
+{"type": "link_content_ok", "id": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/how-much-water-and-electricity-does-ai-use-openai-5a3b (8/8 keywords, 4426 chars)", "ts": "2026-12-10T00:39:58Z"}
