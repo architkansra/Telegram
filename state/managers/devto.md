@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 01:12 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
+Updated: 01:17 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (7 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-10T18:48] live manager: cut-off - Post ends abruptly mid-sentence: 'Agentic models evolve after deploymen'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -38,5 +38,10 @@ Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 - [2026-12-10T19:34] live manager: broken - Post ends mid-sentence at 'Agentic models evolve after deploymen' — clearly truncated/incomplete
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the post content (finish the cut-off section and any remaining sections) or delete and republish the full article
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:44] live manager: garbled - Post contains devto page chrome (Skip to content, Powered by Algolia, Log in, Create account, reaction buttons) and truncates mid-sentence at 'after deploymen'
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Strip all devto UI/navigation elements; restore full article body matching the canonical version on telegraph/wordpress with complete Section 2.2 and 
   - manager action: escalated: Mistral deep-check pending
 
