@@ -1,6 +1,62 @@
 {
   "items": [
     {
+      "id": "user:1796943410",
+      "title": "[live:devto] Republish the complete post with full white-paper review content and proper conclusion.",
+      "category": "fix_order",
+      "since": "2026-12-10T22:56:50Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943395",
+      "title": "[live:bluesky] Provide the actual Bluesky post text or live URL to evaluate.",
+      "category": "fix_order",
+      "since": "2026-12-10T22:56:35Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943385",
+      "title": "[live:wordpress] Delete this placeholder post \u2014 it's the default WordPress installation page, not a real published article",
+      "category": "fix_order",
+      "since": "2026-12-10T22:56:25Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943377",
+      "title": "[live:telegraph] Append the missing EY Trend Radar findings rows and complete the article with analysis and conclusion.",
+      "category": "fix_order",
+      "since": "2026-12-10T22:56:17Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943364",
+      "title": "[live:telegram_channel] Replace with actual post text/media content from t.me/saanchitagents/8",
+      "category": "fix_order",
+      "since": "2026-12-10T22:56:04Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943350",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T22:55:50Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796943348",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T22:55:48Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796943143",
       "title": "[live:stars_paid_media] Re-publish post /9 with proper Telegram embed rendering (widget should auto-render), or delete this broken code-only version",
       "category": "fix_order",
@@ -37,22 +93,6 @@
       "title": "[live:bluesky] Provide the actual Bluesky post URL or full text content so it can be judged against sibling posts.",
       "category": "fix_order",
       "since": "2026-12-10T22:51:14Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796943061",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T22:51:01Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796943060",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T22:51:00Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -907,6 +947,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T22:53:27Z",
+  "updated": "2026-12-10T22:57:44Z",
   "last_digest": 1796933339.3267767
 }
