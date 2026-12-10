@@ -1826,3 +1826,22 @@ Naye bombs:
 Seekha: ek hi bug pattern (init/build unprotected) 3 entry points me tha -
 run_once, fire_drill, post_init. Jab pattern ek jagah mila, SIBLINGS check
 karna zaruri hai.
+
+## Round 40 — BOMB SCAN ROUND 3: button taps + per-proposal isolation
+Gehra scan: Telegram handlers + agents ke andar ki loops.
+
+Naye bombs:
+1. on_button (Yes/No button) - BILA try/except tha! PTB me add_error_handler
+   bhi registered nahi hai, to button crash sirf log me jata, bomb kabhi
+   nahi lagta. Ab: bomb "approvals" + user ko turant "dobara try karo"
+   answer.
+2. base.py tick(): pehle EK proposal ka crash poore tick ko maar deta tha -
+   us agent ke BAAKE proposals us round me lost. Ab per-proposal isolation:
+   naya _process_proposal(), har proposal apne try/bomb me - ek ka fail
+   hone par bomb "proposal process fail" + baaki proposals chalte rahenge.
+   (55 lines reindent kiye, py_compile se verify.)
+
+Seekha: loop isolation rule - jahan bhi for-loop me async kaam ho jisme
+items ek-dusre par depend nahi karte, wahan per-item try/bomb zaruri hai.
+Aur PTB handlers: har handler ka apna try YA global error handler - humne
+per-handler try chuna (bomb ke saath, sirf log se behtar).

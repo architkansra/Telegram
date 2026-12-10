@@ -58,66 +58,81 @@ class BaseAgent:
         import errorbox
 
         for proposal in await self.propose():
-            proposal.id = f"{self.name}-{uuid.uuid4().hex[:8]}"
-            errorbox.record_event("drafted", proposal.job, proposal.title[:120])
-            if proposal.requires_approval:
-                await self.queue.submit(proposal)
-                await self.notifier(proposal)
-                continue
+            try:
+                await self._process_proposal(proposal)
+            except Exception as exc:
+                import logging
+
+                logging.exception("proposal %s process fail", proposal.job)
+                errorbox.record_error(
+                    proposal.job,
+                    f"proposal process fail: {type(exc).__name__}: {str(exc)[:150]}",
+                    heal="baaki proposals chalte rahenge - agli run me ye dobara banega",
+                )
+
+    async def _process_proposal(self, proposal) -> None:
+        import errorbox
+
+        proposal.id = f"{self.name}-{uuid.uuid4().hex[:8]}"
+        errorbox.record_event("drafted", proposal.job, proposal.title[:120])
+        if proposal.requires_approval:
+            await self.queue.submit(proposal)
+            await self.notifier(proposal)
+            return
+        result = await self.queue.auto_execute(proposal)
+        status = result_status(result)
+        attempts = 1
+        while status == "failed" and attempts < 3:
+            import errorbox
+
+            errorbox.record_event(
+                "post_retry", proposal.job, f"attempt {attempts}/3: {(result or '')[:100]}"
+            )
+            await asyncio.sleep(5 * attempts)
             result = await self.queue.auto_execute(proposal)
             status = result_status(result)
-            attempts = 1
-            while status == "failed" and attempts < 3:
-                import errorbox
+            attempts += 1
+        logging.info("work %s result=%s: %s", proposal.job, status, (result or "")[:300])
+        import state_store
 
-                errorbox.record_event(
-                    "post_retry", proposal.job, f"attempt {attempts}/3: {(result or '')[:100]}"
-                )
-                await asyncio.sleep(5 * attempts)
-                result = await self.queue.auto_execute(proposal)
-                status = result_status(result)
-                attempts += 1
-            logging.info("work %s result=%s: %s", proposal.job, status, (result or "")[:300])
-            import state_store
+        first_link = next(iter(dict.fromkeys(re.findall(r"https?://\S+", result or ""))), "")
+        state_store.record_result(proposal.job, status, first_link)
+        body = f"{proposal.summary()}\n\nResult: {result}"
+        links = re.findall(r"https?://\S+", result or "")
+        if links:
+            body += "\n\n\U0001f517 PUBLISHED LINKS\n" + "\n".join(dict.fromkeys(links))
+        if status == "posted" and links:
+            import errorbox
 
-            first_link = next(iter(dict.fromkeys(re.findall(r"https?://\S+", result or ""))), "")
-            state_store.record_result(proposal.job, status, first_link)
-            body = f"{proposal.summary()}\n\nResult: {result}"
-            links = re.findall(r"https?://\S+", result or "")
-            if links:
-                body += "\n\n\U0001f517 PUBLISHED LINKS\n" + "\n".join(dict.fromkeys(links))
-            if status == "posted" and links:
-                import errorbox
+            await errorbox.check_links(list(dict.fromkeys(links)))
+            await errorbox.verify_link_content(list(dict.fromkeys(links)), proposal.body)
+            errorbox.verify_platform_links(proposal.job, links)
+        if status == "failed":
+            import errorbox
 
-                await errorbox.check_links(list(dict.fromkeys(links)))
-                await errorbox.verify_link_content(list(dict.fromkeys(links)), proposal.body)
-                errorbox.verify_platform_links(proposal.job, links)
-            if status == "failed":
-                import errorbox
-
-                fixes = errorbox.diagnose(result)
-                if fixes:
-                    body += "\n\n\U0001fa7a AUTO-DIAGNOSIS\n" + "\n".join(f"- {fix}" for fix in fixes)
-                heal = ""
-                if proposal.job == "x" and ("refresh fail (400" in result or "invalid_grant" in result):
-                    heal = errorbox.clear_x_token_cache()
-                if heal:
-                    body += f"\n\n\U0001f527 AUTO-HEAL: {heal}"
-                errorbox.record_error(proposal.job, result, heal)
-            prefix = {
-                "posted": "\u2705 Manager approved + auto-posted: ",
-                "draft": "\U0001f4dd Draft ready (review karo): ",
-                "failed": "\u26a0\ufe0f Post FAIL (agle run me retry): ",
-            }[status]
-            report = Proposal(
-                id=f"{proposal.id}-auto",
-                job=proposal.job,
-                title=f"{prefix}{proposal.title}",
-                body=body,
-                requires_approval=False,
-                payload={"post_status": status},
-            )
-            await self.notifier(report)
+            fixes = errorbox.diagnose(result)
+            if fixes:
+                body += "\n\n\U0001fa7a AUTO-DIAGNOSIS\n" + "\n".join(f"- {fix}" for fix in fixes)
+            heal = ""
+            if proposal.job == "x" and ("refresh fail (400" in result or "invalid_grant" in result):
+                heal = errorbox.clear_x_token_cache()
+            if heal:
+                body += f"\n\n\U0001f527 AUTO-HEAL: {heal}"
+            errorbox.record_error(proposal.job, result, heal)
+        prefix = {
+            "posted": "\u2705 Manager approved + auto-posted: ",
+            "draft": "\U0001f4dd Draft ready (review karo): ",
+            "failed": "\u26a0\ufe0f Post FAIL (agle run me retry): ",
+        }[status]
+        report = Proposal(
+            id=f"{proposal.id}-auto",
+            job=proposal.job,
+            title=f"{prefix}{proposal.title}",
+            body=body,
+            requires_approval=False,
+            payload={"post_status": status},
+        )
+        await self.notifier(report)
 
     async def propose(self) -> list[Proposal]:
         raise NotImplementedError

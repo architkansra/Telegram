@@ -353,8 +353,22 @@ async def resolve_and_reply(query, action: str, proposal_id: str, bot) -> None:
 
 async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     query = update.callback_query
-    action, proposal_id = query.data.split(":", 1)
-    await resolve_and_reply(query, action, proposal_id, context.bot)
+    try:
+        action, proposal_id = query.data.split(":", 1)
+        await resolve_and_reply(query, action, proposal_id, context.bot)
+    except Exception as exc:
+        logging.exception("button press fail")
+        import errorbox
+
+        errorbox.record_error(
+            "approvals",
+            f"button press fail ({query.data[:60]}): {type(exc).__name__}: {str(exc)[:120]}",
+            heal="button dobara dabao - agli koshish me theek ho jayega",
+        )
+        try:
+            await query.answer("❌ Fail hua - dobara try karo", show_alert=False)
+        except Exception:
+            pass
 
 
 async def master_cmd(update, context) -> None:
