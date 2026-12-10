@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 00:21 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 00:26 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 12 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T11:11] reminder manager stale: 16666666666 min
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: bot run me reminder_mod.run_scan() chalna chahiye
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T11:11] master report stale: 16666666666 min
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T18:50] watchdog report missing: file bani hi nahi
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T18:54] bomb file missing: file bani hi nahi
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: bot/watchdog dono rebuild karte hain - dono check karo
   - manager action: escalated: Mistral deep-check pending
 
