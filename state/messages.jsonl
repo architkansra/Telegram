@@ -6,3 +6,6 @@
 {"type": "firedrill", "id": "devto", "detail": "draft ready: dev.to article: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T00:39:56Z"}
 {"type": "firedrill_result", "id": "devto", "detail": "posted: dev.to pe publish ho gaya: https://dev.to/saanchit_kannsra_bbc5b7df/how-much-water-and-electricity-does-ai-use-openai-5a3b\nArchive: drafts/d", "ts": "2026-12-10T00:39:58Z"}
 {"type": "link_content_ok", "id": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/how-much-water-and-electricity-does-ai-use-openai-5a3b (8/8 keywords, 4426 chars)", "ts": "2026-12-10T00:39:58Z"}
+{"type": "reject", "id": "hashnode", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T00:41:02Z"}
+{"type": "firedrill", "id": "hashnode", "detail": "draft ready: Hashnode article: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T00:41:02Z"}
+{"type": "firedrill_result", "id": "hashnode", "detail": "failed: execution failed: Redirect response '301 Moved Permanently' for url 'https://gql.hashnode.com'\nRedirect location: 'https://hashnode.com/anno", "ts": "2026-12-10T00:41:02Z"}
