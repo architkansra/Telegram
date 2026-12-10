@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-10
 
-Updated: 00:29 IST | Pending manual: 14 | Naye scan me: 7
+Updated: 00:36 IST | Pending manual: 21 | Naye scan me: 2
 
 - [setup] x: setup/secret fail - X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se (since 2026-12-10, id: setup:x:2026-12-10T10:47:42Z)
 - [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo (since 2026-12-10, id: expiry:PINTEREST_TOKEN)
@@ -11,3 +11,4 @@ Updated: 00:29 IST | Pending manual: 14 | Naye scan me: 7
 - [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796929032)
 - [other] [wordpress] last post ka link dead/mismatch (HTTP 429) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796929033)
 - [other] Telegram channel ki DP banao/set karo (since 2026-12-10, id: channel_dp)
+- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796929384)
