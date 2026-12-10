@@ -62,7 +62,8 @@
       "category": "setup",
       "since": "2026-12-10T18:59:46Z",
       "last_reminded": 1796929186.929832,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "expiry:PINTEREST_TOKEN",
@@ -111,7 +112,63 @@
       "since": "2026-12-10T18:59:46Z",
       "last_reminded": 1796929186.929832,
       "status": "open"
+    },
+    {
+      "id": "user:1796929384",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T19:03:04Z",
+      "last_reminded": 1796929573.2632315,
+      "status": "open"
+    },
+    {
+      "id": "user:1796929399",
+      "title": "[live:social] Provide the live post content or URL for the social work to proceed with review.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:03:19Z",
+      "last_reminded": 1796929573.2632315,
+      "status": "open"
+    },
+    {
+      "id": "user:1796929423",
+      "title": "[live:star_subscriptions] Replace with actual Telegram post content from saanchitagents/10 or proper embedded viewer output",
+      "category": "fix_order",
+      "since": "2026-12-10T19:03:43Z",
+      "last_reminded": 1796929573.2632315,
+      "status": "open"
+    },
+    {
+      "id": "user:1796929435",
+      "title": "[live:stars_paid_media] Replace with the actual Telegram post content from saanchitagents/9, not the embed script",
+      "category": "fix_order",
+      "since": "2026-12-10T19:03:55Z",
+      "last_reminded": 1796929573.2632315,
+      "status": "open"
+    },
+    {
+      "id": "user:1796929448",
+      "title": "[live:telegram_channel] Delete this broken embed-only post; republish the actual Telegram channel message content (text/media) properly.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:04:08Z",
+      "last_reminded": 1796929573.2632315,
+      "status": "open"
+    },
+    {
+      "id": "user:1796929474",
+      "title": "[live:telegraph] Complete the truncated EY Trend Radar table (finish the 'Why it matters' column) and publish the full article with all sections.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:04:34Z",
+      "last_reminded": 1796929573.2632315,
+      "status": "open"
+    },
+    {
+      "id": "user:1796929489",
+      "title": "[live:wordpress] Replace this default placeholder with an actual authored post (article, case study, tutorial, or opinion piece) that has a clear head",
+      "category": "fix_order",
+      "since": "2026-12-10T19:04:49Z",
+      "last_reminded": 1796929573.2632315,
+      "status": "open"
     }
   ],
-  "updated": "2026-12-10T18:59:46Z"
+  "updated": "2026-12-10T19:06:13Z"
 }
