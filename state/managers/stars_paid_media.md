@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 04:03 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:07 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T20:17] live manager: broken - Post displays raw Telegram embed script instead of rendered content — viewer sees code, not the actual post
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace embed code with full text/content from t.me/saanchitagents/9 (the referenced Telegram post) so readers see the actual message, not widget mark
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T20:26] live manager: broken - Post shows raw Telegram embed script and UI chrome ('Download Context Embed View In Channel', 'Copy') instead of actual post content from saanchitagents/9
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:24] live manager: garbled - The live post shows only a raw Telegram widget embed script (<script async src=... data-telegram-post="saanchitagents/9"...>) instead of human-readable content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace the embed code with the actual text, media, and formatting of Telegram post saanchitagents/9, or delete if this work requires original content
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:35] live manager: garbled - Live post displays raw Telegram embed script tags as plain text instead of rendered widget or readable content
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Republish with properly rendered Telegram widget or replace with actual post text from saanchitagents/9
   - manager action: escalated: Mistral deep-check pending
 
