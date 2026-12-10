@@ -40,11 +40,11 @@ def _load_state() -> dict:
         return {}
 
 
-def _age(path: str) -> float:
+def _age(path: str) -> float | None:
     try:
         return time.time() - os.path.getmtime(path)
     except OSError:
-        return 1e12
+        return None
 
 
 def _ledger_error_counts() -> dict:
@@ -142,6 +142,12 @@ def audit() -> dict:
             )
             continue
         age = _age(path)
+        if age is None:
+            manager_scores[work] = "🔴 missing"
+            findings.append(
+                ("🔴", f"manager {work}: report file missing (race) - agle cycle me dobara check hoga")
+            )
+            continue
         reported = _parse_report_count(path)
         actual = ledger_counts.get(work, 0)
         if reported < 0:
@@ -174,7 +180,15 @@ def audit() -> dict:
     watchdog_file = os.path.join(config.STATE_DIR, "watchdog", time.strftime("%Y-%m-%d"))
     watchdog_path = watchdog_file + ".md"
     wd_age = _age(watchdog_path)
-    if wd_age > WATCHDOG_FRESH_SECONDS:
+    if wd_age is None:
+        findings.append(
+            ("🔴", "watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)")
+        )
+        errorbox.record_error(
+            "auditor", "watchdog report missing: file bani hi nahi",
+            heal="watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo",
+        )
+    elif wd_age > WATCHDOG_FRESH_SECONDS:
         findings.append(
             ("🔴", f"watchdog report {int(wd_age / 60)} min purani - 15-min cycle miss ho raha hai")
         )
@@ -187,7 +201,15 @@ def audit() -> dict:
         import reminder as reminder_mod
 
         rem_age = _age(reminder_mod.result_path())
-        if rem_age > MANAGER_FRESH_SECONDS:
+        if rem_age is None:
+            findings.append(
+                ("🔴", "reminder manager: scan file missing - scan kabhi chala hi nahi")
+            )
+            errorbox.record_error(
+                "auditor", "reminder manager stale: result file missing",
+                heal="bot run me reminder_mod.run_scan() chalna chahiye",
+            )
+        elif rem_age > MANAGER_FRESH_SECONDS:
             findings.append(
                 ("🔴", f"reminder manager: scan {int(rem_age / 60)} min purana - kaam nahi kar raha")
             )
@@ -220,7 +242,15 @@ def audit() -> dict:
         import master as master_mod
 
         m_age = master_mod.last_master_age()
-        if m_age > 75 * 60:
+        if m_age is None:
+            findings.append(
+                ("🔴", "master report file missing - master cycle chala hi nahi (scheduler outage?)")
+            )
+            errorbox.record_error(
+                "auditor", "master report missing: file bani hi nahi",
+                heal="bot run me master_mod.run() chalna chahiye (30-min timer)",
+            )
+        elif m_age > 75 * 60:
             findings.append(
                 ("🔴", f"master report {int(m_age / 60)} min purani - 30-min cycle miss ho raha hai")
             )
@@ -245,7 +275,15 @@ def audit() -> dict:
         try:
             watch_path = os.path.join(config.STATE_DIR, report_dir, time.strftime("%Y-%m-%d") + ".md")
             w_age = _age(watch_path)
-            if w_age > MANAGER_FRESH_SECONDS:
+            if w_age is None:
+                findings.append(
+                    ("🔴", f"{watcher_name}: report file missing - run ho hi nahi raha")
+                )
+                errorbox.record_error(
+                    "auditor", f"{report_dir} stale: file bani hi nahi",
+                    heal=f"bot run me {report_dir} run ho nahi raha - main.py wiring check karo",
+                )
+            elif w_age > MANAGER_FRESH_SECONDS:
                 findings.append(
                     ("🔴", f"{watcher_name}: report {int(w_age / 60)} min purani - har bot run pe banni chahiye")
                 )
@@ -262,7 +300,15 @@ def audit() -> dict:
 
     bomb_path = os.path.join(config.STATE_DIR, "bombs", time.strftime("%Y-%m-%d") + ".md")
     bomb_age = _age(bomb_path)
-    if bomb_age > BOMB_FRESH_SECONDS:
+    if bomb_age is None:
+        findings.append(
+            ("🔴", "bomb tracker file missing - rebuild nahi ho raha")
+        )
+        errorbox.record_error(
+            "auditor", "bomb file missing: file bani hi nahi",
+            heal="bot/watchdog dono rebuild karte hain - dono check karo",
+        )
+    elif bomb_age > BOMB_FRESH_SECONDS:
         findings.append(
             ("🔴", f"bomb tracker {int(bomb_age / 60)} min purani - rebuild nahi ho raha")
         )

@@ -19,10 +19,10 @@ def load_state() -> dict:
         return {}
 
 
-def heartbeat_age(state: dict) -> float:
+def heartbeat_age(state: dict) -> float | None:
     hb = state.get("heartbeat", 0)
     if not hb:
-        return 1e12
+        return None
     return max(0.0, time.time() - float(hb))
 
 
@@ -213,7 +213,9 @@ def pending_line() -> str:
 def build_report(resurrected: bool = False) -> str:
     state = load_state()
     age = heartbeat_age(state)
-    if age > STALE_SECONDS:
+    if age is None:
+        alive = "🚨 DEAD (koi heartbeat nahi - state file fresh/broken)"
+    elif age > STALE_SECONDS:
         alive = f"🚨 DEAD ({int(age // 3600)}h+ se koi run nahi)"
     else:
         alive = f"ALIVE (last run {int(age / 60)} min pehle)"
@@ -394,13 +396,19 @@ def resurrect() -> bool:
 def main() -> int:
     state = load_state()
     age = heartbeat_age(state)
-    dead = age > STALE_SECONDS
+    dead = age is None or age > STALE_SECONDS
     if dead:
-        hours = int(age // 3600)
-        record_error(
-            f"bot {hours}h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua",
-            heal="bot run khud dispatch kar diya - resurrect ho gaya",
-        )
+        if age is None:
+            record_error(
+                "bot DEAD (koi heartbeat nahi - state file missing/broken)",
+                heal="bot run khud dispatch kar diya - resurrect ho gaya",
+            )
+        else:
+            hours = int(age // 3600)
+            record_error(
+                f"bot {hours}h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua",
+                heal="bot run khud dispatch kar diya - resurrect ho gaya",
+            )
     try:
         probe_problems()
     except Exception as exc:

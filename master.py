@@ -472,9 +472,9 @@ def daily_paths() -> list:
     return [os.path.join(MASTER_DIR, f"{today}.md"), os.path.join(MASTER_DIR, "latest.md")]
 
 
-def last_master_age() -> float:
+def last_master_age() -> float | None:
     latest = os.path.join(MASTER_DIR, "latest.md")
     try:
         return time.time() - os.path.getmtime(latest)
     except OSError:
-        return 1e12
+        return None
