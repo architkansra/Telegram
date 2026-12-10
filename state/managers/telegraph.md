@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 03:26 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 17 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:31 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 18 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T19:49] live manager: broken - Post ends abruptly at "Why it matte" mid-table in section 3.1, clearly truncated/cut-off
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the cut-off EY Trend Radar table rows and any following sections; republish full article
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:55] live manager: broken - Post cuts off mid-table at 'Why it matte' — incomplete content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 17 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T21:47] live manager: duplicate - Exact duplicate of dev.to post 'the-agentic-ai-paradox-control-isnt-a-brake-its-a' with identical title and content structure
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Delete this telegraph post to avoid duplicate content across platforms
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T21:58] live manager: broken - Post cuts off mid-sentence at 'Why it matte' in section 3.1, leaving the article incomplete.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the missing text for the 'Why it matters' column and ensure the article has a proper conclusion before republishing.
   - manager action: escalated: Mistral deep-check pending
 
