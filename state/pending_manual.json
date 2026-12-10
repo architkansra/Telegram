@@ -1,6 +1,54 @@
 {
   "items": [
     {
+      "id": "user:1796944534",
+      "title": "[live:stars_paid_media] Fix embed rendering to show actual Telegram post content, or replace with human-readable summary",
+      "category": "fix_order",
+      "since": "2026-12-10T23:15:34Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944518",
+      "title": "[live:star_subscriptions] Replace with the actual post text, key points, and a link to t.me/saanchitagents/10; keep the embed only as a supplement.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:15:18Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944507",
+      "title": "[live:social] Provide the actual published social post content (text, link, or screenshot) so it can be judged against sibling posts.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:15:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944493",
+      "title": "[live:bluesky] Provide the actual Bluesky post URL or content for review",
+      "category": "fix_order",
+      "since": "2026-12-10T23:14:53Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944487",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:14:47Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944486",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:14:46Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796944315",
       "title": "[live:wordpress] Replace with the actual latest published article from this WordPress site, not the homepage placeholder text.",
       "category": "fix_order",
@@ -37,22 +85,6 @@
       "title": "[live:star_subscriptions] Replace with properly rendered Telegram embed or the actual text/content from saanchitagents/10",
       "category": "fix_order",
       "since": "2026-12-10T23:10:56Z",
-      "last_reminded": 1796944362.078475,
-      "status": "open"
-    },
-    {
-      "id": "user:1796944246",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:10:46Z",
-      "last_reminded": 1796944362.078475,
-      "status": "open"
-    },
-    {
-      "id": "user:1796944245",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:10:45Z",
       "last_reminded": 1796944362.078475,
       "status": "open"
     },
@@ -1043,6 +1075,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T23:12:42Z",
+  "updated": "2026-12-10T23:16:33Z",
   "last_digest": 1796944362.0771444
 }
