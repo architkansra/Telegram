@@ -3,6 +3,9 @@ name: sync-main
 on:
   schedule:
     - cron: "0 3 * * *"
+  push:
+    branches:
+      - "vibe/telegram-earning-bot-3c4ce3"
   workflow_dispatch:
 
 permissions:
