@@ -160,7 +160,63 @@
       "since": "2026-12-10T19:40:27Z",
       "last_reminded": 1796931687.3322809,
       "status": "open"
+    },
+    {
+      "id": "user:1796931852",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T19:44:12Z",
+      "last_reminded": 1796932005.4506238,
+      "status": "open"
+    },
+    {
+      "id": "user:1796931853",
+      "title": "[wordpress] last post ka link dead/mismatch (HTTP 429) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T19:44:13Z",
+      "last_reminded": 1796932005.4506238,
+      "status": "open"
+    },
+    {
+      "id": "user:1796931866",
+      "title": "[live:bluesky] Provide the actual Bluesky post content for review",
+      "category": "fix_order",
+      "since": "2026-12-10T19:44:26Z",
+      "last_reminded": 1796932005.4506238,
+      "status": "open"
+    },
+    {
+      "id": "user:1796931880",
+      "title": "[live:devto] Strip all devto UI/navigation elements; restore full article body matching the canonical version on telegraph/wordpress with complete Sec",
+      "category": "fix_order",
+      "since": "2026-12-10T19:44:40Z",
+      "last_reminded": 1796932005.4506238,
+      "status": "open"
+    },
+    {
+      "id": "user:1796931894",
+      "title": "[live:social] Provide the social work's live post URL or full text so I can evaluate it against siblings for duplication, quality, and relevance.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:44:54Z",
+      "last_reminded": 1796932005.4506238,
+      "status": "open"
+    },
+    {
+      "id": "user:1796931911",
+      "title": "[live:star_subscriptions] Replace with actual post content or properly rendered embed view.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:45:11Z",
+      "last_reminded": 1796932005.4506238,
+      "status": "open"
+    },
+    {
+      "id": "user:1796931920",
+      "title": "[live:stars_paid_media] Replace with actual post content from t.me/saanchitagents/9 \u2014 extract text, media, and context; publish as proper article with",
+      "category": "fix_order",
+      "since": "2026-12-10T19:45:20Z",
+      "last_reminded": 1796932005.4506238,
+      "status": "open"
     }
   ],
-  "updated": "2026-12-10T19:41:27Z"
+  "updated": "2026-12-10T19:46:45Z"
 }
