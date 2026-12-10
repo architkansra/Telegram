@@ -1,6 +1,62 @@
 {
   "items": [
     {
+      "id": "user:1796939276",
+      "title": "[live:wordpress] Delete this placeholder post immediately and replace with actual authored content.",
+      "category": "fix_order",
+      "since": "2026-12-10T21:47:56Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796939262",
+      "title": "[live:telegraph] Delete this telegraph post to avoid duplicate content across platforms",
+      "category": "fix_order",
+      "since": "2026-12-10T21:47:42Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796939206",
+      "title": "[live:telegram_channel] Replace with the actual Telegram post text/media from saanchitagents/8; remove all widget script markup.",
+      "category": "fix_order",
+      "since": "2026-12-10T21:46:46Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796939200",
+      "title": "[live:stars_paid_media] Replace with proper Telegram embed render or actual post text/media; ensure widget JS loads and displays the saanchitagents/9 ",
+      "category": "fix_order",
+      "since": "2026-12-10T21:46:40Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796939172",
+      "title": "[live:star_subscriptions] Replace with the actual Telegram post content or a properly functioning embed that displays the message, not the raw script ",
+      "category": "fix_order",
+      "since": "2026-12-10T21:46:12Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796939162",
+      "title": "[live:social] Provide the actual published social post content for review",
+      "category": "fix_order",
+      "since": "2026-12-10T21:46:02Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796939145",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T21:45:45Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796938704",
       "title": "[live:devto] Complete the truncated section 2.2 and any following sections, then republish; if the full article cannot be recovered, delete this draft",
       "category": "fix_order",
@@ -37,14 +93,6 @@
       "title": "[live:telegram_channel] Replace embed code with the actual Telegram post text/media from saanchitagents/8",
       "category": "fix_order",
       "since": "2026-12-10T21:37:17Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796938622",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T21:37:02Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -483,6 +531,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T21:39:52Z",
+  "updated": "2026-12-10T21:48:59Z",
   "last_digest": 1796933339.3267767
 }
