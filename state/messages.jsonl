@@ -23,3 +23,5 @@
 {"type": "firedrill_result", "id": "buttondown", "detail": "draft: Newsletter draft Buttondown pe queue ho gaya (drafts me review karo).\nArchive: drafts/buttondown/2026-12-10-011138-how-much-water-and-electr", "ts": "2026-12-10T01:11:39Z"}
 {"type": "firedrill", "id": "article", "detail": "draft ready: Publish article: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:24:51Z"}
 {"type": "firedrill_result", "id": "article", "detail": "posted: Published to architkansra/Telegram:articles/2026-12-10-how-much-water-and-electricity-does-ai-use-openai.md", "ts": "2026-12-10T01:24:53Z"}
+{"type": "firedrill", "id": "social", "detail": "draft ready: Post to social: Dario Amodei greenlit torrenting 5M LibGen books —", "ts": "2026-12-10T01:25:10Z"}
+{"type": "firedrill_result", "id": "social", "detail": "posted: POSTING_WEBHOOK_URL not set; post was approved but only simulated.", "ts": "2026-12-10T01:25:10Z"}
