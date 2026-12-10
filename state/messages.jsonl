@@ -15,3 +15,5 @@
 {"type": "reject", "id": "hashnode", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:15:10Z"}
 {"type": "firedrill", "id": "hashnode", "detail": "draft ready: Hashnode article: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:15:10Z"}
 {"type": "firedrill_result", "id": "hashnode", "detail": "failed: execution failed: Expecting value: line 1 column 1 (char 0)", "ts": "2026-12-10T08:15:10Z"}
+{"type": "firedrill", "id": "pinterest", "detail": "draft ready: Pinterest design pin: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:16:45Z"}
+{"type": "firedrill_result", "id": "pinterest", "detail": "failed: execution failed: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'\nFor more information check: https://develope", "ts": "2026-12-10T08:16:45Z"}
