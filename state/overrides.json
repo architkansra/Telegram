@@ -1,8 +1,5 @@
 {
   "wordpress": {
     "interval_seconds": 86400
-  },
-  "x": {
-    "interval_seconds": 600
   }
 }
