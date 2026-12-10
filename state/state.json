@@ -17,14 +17,14 @@
   "last_run": {
     "article": 1796927996.5045595,
     "social": 1796927996.5045595,
-    "report": 1796931767.947111,
+    "report": 1796938127.90512,
     "devto": 1796927996.5045595,
     "hashnode": 1796927996.5045595,
     "pinterest": 1796927996.5045595,
     "telegraph": 1796927996.5045595,
     "wordpress": 1796927996.5045595,
     "bluesky": 1796927996.5045595,
-    "x": 1796927996.5045595,
+    "x": 0,
     "tumblr": 1796927996.5045595,
     "buttondown": 1796901140.601085,
     "telegram_channel": 1796927996.5045595,
@@ -66,14 +66,14 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1796935128.3600168,
+  "heartbeat": 1796938122.6361783,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-10",
     "counts": {
       "article": 2,
       "social": 2,
-      "report": 3,
+      "report": 4,
       "devto": 2,
       "hashnode": 2,
       "pinterest": 2,
