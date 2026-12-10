@@ -23,7 +23,8 @@
     "pinterest": 1796896235.4921007,
     "telegraph": 1796896235.4921007,
     "wordpress": 1796896235.4921007,
-    "bluesky": 1796899256.0640728
+    "bluesky": 1796899256.0640728,
+    "x": 1796899256.0640728
   },
   "firedrill_done": [
     "ads_revenue",
@@ -63,7 +64,8 @@
       "pinterest": 1,
       "telegraph": 1,
       "wordpress": 1,
-      "bluesky": 1
+      "bluesky": 1,
+      "x": 1
     },
     "posted": {
       "article": 1,
@@ -75,7 +77,8 @@
     },
     "failed": {
       "hashnode": 1,
-      "pinterest": 1
+      "pinterest": 1,
+      "x": 1
     },
     "draft": {},
     "last_link": {
