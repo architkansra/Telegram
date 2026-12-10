@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 04:35 IST | Aaj: 3 posted / 0 failed / 0 draft
-Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:39 IST | Aaj: 3 posted / 0 failed / 0 draft
+Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T20:36] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' — incomplete section 2.2 and likely missing rest of article.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the missing content (section 2.2 onward) and republish, or delete this truncated version.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T21:32] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' without completing the thought or article.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:56] live manager: broken - Post ends abruptly mid-sentence at 'Source: EY, “The Agentic AI Paradox: Control Isn’t a Brake, It’'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Republish the complete post with full white-paper review content and proper conclusion.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:06] live manager: broken - Post cuts off mid-sentence at the end: 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It''
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Republish the complete article with the full source citation and any missing concluding sections.
   - manager action: escalated: Mistral deep-check pending
 
