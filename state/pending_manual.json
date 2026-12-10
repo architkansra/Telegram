@@ -1,6 +1,54 @@
 {
   "items": [
     {
+      "id": "user:1796939590",
+      "title": "[live:stars_paid_media] Remove this post entirely.",
+      "category": "fix_order",
+      "since": "2026-12-10T21:53:10Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796939589",
+      "title": "[live:star_subscriptions] Remove the post entirely from the live site.",
+      "category": "fix_order",
+      "since": "2026-12-10T21:53:09Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796939528",
+      "title": "[live:social] Provide the social post content (text or URL) for evaluation against sibling posts.",
+      "category": "fix_order",
+      "since": "2026-12-10T21:52:08Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796939501",
+      "title": "[live:devto] Remove the post entirely from the live site.",
+      "category": "fix_order",
+      "since": "2026-12-10T21:51:41Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796939460",
+      "title": "[live:bluesky] Provide the live Bluesky post text/URL to judge",
+      "category": "fix_order",
+      "since": "2026-12-10T21:51:00Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796939446",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T21:50:46Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796939276",
       "title": "[live:wordpress] Delete this placeholder post immediately and replace with actual authored content.",
       "category": "fix_order",
@@ -45,14 +93,6 @@
       "title": "[live:social] Provide the actual published social post content for review",
       "category": "fix_order",
       "since": "2026-12-10T21:46:02Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796939145",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T21:45:45Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -531,6 +571,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T21:48:59Z",
+  "updated": "2026-12-10T21:53:19Z",
   "last_digest": 1796933339.3267767
 }
