@@ -12,9 +12,6 @@ on:
         options:
           - run
           - firedrill
-  push:
-    branches:
-      - "vibe/telegram-earning-bot-3c4ce3"
 
 permissions:
   contents: write

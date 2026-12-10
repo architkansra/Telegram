@@ -112,7 +112,7 @@ def errors_line(limit_hours: int = 24) -> str:
 def _gh_api(path: str):
     proc = subprocess.run(
         ["gh", "api", path], capture_output=True, text=True, timeout=30,
-        env={**os.environ, "GH_TOKEN": os.environ.get("GITHUB_TOKEN", "")},
+        env={**os.environ, "GH_TOKEN": os.environ.get("GITHUB_TOKEN", "") or os.environ.get("GH_TOKEN", "")},
     )
     if proc.returncode != 0:
         raise RuntimeError((proc.stderr or proc.stdout).strip()[:120])
@@ -360,7 +360,7 @@ def commit_files() -> None:
 
 
 def resurrect() -> bool:
-    env = {**os.environ, "GH_TOKEN": os.environ.get("GITHUB_TOKEN", "")}
+    env = {**os.environ, "GH_TOKEN": os.environ.get("GITHUB_TOKEN", "") or os.environ.get("GH_TOKEN", "")}
     proc = subprocess.run(
         ["gh", "workflow", "run", "bot.yml", "--ref", BRANCH],
         capture_output=True,

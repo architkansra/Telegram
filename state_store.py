@@ -41,8 +41,11 @@ def load() -> dict:
 
 def save(state: dict) -> None:
     os.makedirs(config.STATE_DIR, exist_ok=True)
-    with open(path(), "w", encoding="utf-8") as handle:
+    target = path()
+    tmp = target + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as handle:
         json.dump(state, handle, indent=2)
+    os.replace(tmp, target)
 
 
 def today_date() -> str:

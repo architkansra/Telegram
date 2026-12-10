@@ -1383,3 +1383,23 @@ AST scan se poore codebase ke silent except handlers nikale
    record_event ho rahe hain), user-command typos (reply jaata hai).
 3. Compile OK, imports verified. Tests previous round jaise
    (pollution-only fails).
+
+## Round: Full audit REDO 3 (workflows/state/agents)
+1. bot.yml PUSH TRIGGER LOOP FIX: bot apna state commit karta tha ->
+   push -> naya bot run -> wahi fir -> run-amplification loop.
+   Yahi 26 cancels/24h ki jad. push trigger hataya - ab sirf schedule
+   (17,47) + manual dispatch.
+2. WATCHDOG AUTH BUG FIX: _gh_api aur resurrect GH_TOKEN ko
+   GITHUB_TOKEN se OVERRIDE karte the - Actions me GITHUB_TOKEN env
+   nahi hai => GH_TOKEN="" => gh api unauthenticated, resurrect
+   shayad kabhi kaam nahi kiya! Ab GITHUB_TOKEN ya GH_TOKEN fallback.
+3. STATE ATOMIC SAVE FIX: state_store.save() direct write tha -
+   crash/timeout mid-write par state.json corrupt hota, next run me
+   sab counters/chat_id reset => duplicate posts. Ab tmp + os.replace
+   atomic write.
+4. works.py requires vs bot.yml env cross-check: poora coverage
+   (JOBS_FILE/STATE_DIR local paths hain, TUMBLR_BLOG ka default
+   sahi hai - secret daalne se empty override hota).
+5. Agents: tick failures main.py me agent.name ke saath record ho
+   rahe hain. jobs.py pure data. Tests: auditor/reminder/watchdog/
+   dual15 ALL PASS (managers M2c + master3 N4/N5 purani pollution).
