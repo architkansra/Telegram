@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 01:33 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 01:39 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T18:48] live manager: cut-off - Post ends abruptly mid-sentence: 'Agentic models evolve after deploymen'
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish the complete article with full content from the EY report, ensuring no truncation.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T18:54] live manager: broken - Post includes DEV Community UI chrome (navigation, reactions, share buttons, author byline) and cuts off mid-sentence at 'Agentic models evolve after deploymen'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 10 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T19:59] live manager: broken - Post ends abruptly mid-sentence at 'Agentic models evolve after deploymen' — missing the rest of section 2.2 and any subsequent sections/conclusion.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Restore the full article content (complete section 2.2 Dynamic Risk Profiles, add remaining sections, conclusion, and references) and republish; if th
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T20:07] live manager: broken - Post cuts off mid-sentence ('Agentic models evolve after deploymen') and includes DEV Community UI chrome (skip to content, reactions, share buttons).
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Republish the complete article with full sections, stripping all navigation/UI elements.
   - manager action: escalated: Mistral deep-check pending
 
