@@ -149,6 +149,20 @@ class GenericWorkAgent(BaseAgent):
         self.name = work.name
         self.work = work
         self._index = 0
+        try:
+            import settings as settings_mod
+
+            override = settings_mod.Settings().get(work.name, "interval_seconds")
+            if isinstance(override, int) and override >= 60:
+                self.interval_seconds = override
+        except Exception as exc:
+            import errorbox
+
+            errorbox.record_error(
+                work.name,
+                f"interval override read fail: {type(exc).__name__}: {str(exc)[:100]}",
+                heal="overrides.json check karo - pace fix/settings dobara likh denge",
+            )
 
     async def propose(self) -> list[Proposal]:
         import state_store
