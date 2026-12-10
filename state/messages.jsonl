@@ -69,3 +69,6 @@
 {"type": "firedrill_result", "id": "gumroad", "detail": "posted: Gumroad product ban gaya (draft me hai) Warning: Saved as a draft: This product can’t be saved because it looks like it contains content tha", "ts": "2026-12-10T03:18:58Z"}
 {"type": "firedrill", "id": "rapidapi", "detail": "draft ready: RapidAPI listing: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:28:56Z"}
 {"type": "firedrill_result", "id": "rapidapi", "detail": "failed: RapidAPI listing upload fail (404): {\"message\":\"API doesn't exists\"} Data live hai: https://architkansra.github.io/Telegram/api/how-much-wat", "ts": "2026-12-10T03:29:00Z"}
+{"type": "reject", "id": "github_sponsors", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:31:22Z"}
+{"type": "firedrill", "id": "github_sponsors", "detail": "draft ready: Sponsors project update: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:31:22Z"}
+{"type": "firedrill_result", "id": "github_sponsors", "detail": "posted: Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.\nArchive: drafts/github_sponsors/2026-12-10-033122-how-muc", "ts": "2026-12-10T03:31:23Z"}
