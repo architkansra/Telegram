@@ -53,15 +53,23 @@ def _load_pending() -> dict:
             data = json.load(handle)
         if isinstance(data, dict) and "items" in data:
             return data
-    except (OSError, ValueError):
+    except ValueError as exc:
+        errorbox.record_error(
+            "reminder",
+            f"pending_manual.json CORRUPT - reminder list reset: {str(exc)[:100]}",
+            heal="file corrupt thi - seeds agle scan me wapas aa jayenge",
+        )
+    except OSError:
         pass
     return {"items": []}
 
 
 def _save_pending(data: dict) -> None:
     os.makedirs(config.STATE_DIR, exist_ok=True)
-    with open(PENDING_PATH, "w", encoding="utf-8") as handle:
+    tmp = PENDING_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as handle:
         json.dump(data, handle, indent=2)
+    os.replace(tmp, PENDING_PATH)
 
 
 def _now() -> float:
@@ -220,19 +228,24 @@ def scan() -> dict:
             heal="errorbox.KNOWN_EXPIRIES check karo",
         )
 
-    # 4. Stale approvals (24h+ se Yes/No pending)
+    # 4. Stale approvals (24h+ se Yes/No pending) - age pending_reminders first_seen se
     try:
         now = _now()
-        for prop in state.get("pending", []) or []:
-            created = prop.get("created", 0)
-            if created and now - created > 24 * 3600:
-                _ensure(
-                    items,
-                    f"approval:{prop.get('id', '?')}",
-                    f"Approval pending 24h+: {prop.get('title', prop.get('id', '?'))[:100]}",
-                    "approval",
-                )
-                found += 1
+        pending_props = {p.get("id"): p for p in (state.get("pending", []) or [])}
+        for pid, info in (state.get("pending_reminders") or {}).items():
+            first = info.get("first_seen", 0) or 0
+            if not first or now - first <= 24 * 3600:
+                continue
+            if pid not in pending_props:
+                continue
+            prop = pending_props[pid]
+            _ensure(
+                items,
+                f"approval:{pid}",
+                f"Approval pending 24h+: {prop.get('title', pid)[:100]}",
+                "approval",
+            )
+            found += 1
     except Exception as exc:
         errorbox.record_error(
             "reminder",
