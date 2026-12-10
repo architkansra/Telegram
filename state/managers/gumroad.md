@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: gumroad
 
-Updated: 00:54 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 0 | autofix 1 / manual 0 / escalate 4
+Updated: 01:01 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 1 / manual 0 / escalate 5
 
-## Fails & wajah (5 recent)
+## Fails & wajah (6 recent)
 
 - [2026-12-10T09:29] firedrill: propose 300s timeout - draft hi nahi bana
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -26,6 +26,11 @@ Errors (ledger): 5 | Events: 0 | autofix 1 / manual 0 / escalate 4
   - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:15] 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: payout method connect + email confirm hona chahiye - next run auto-enable try karega
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:29] 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: payout method connect + email confirm hona chahiye - next run auto-enable try karega
   - manager action: escalated: Mistral deep-check pending
