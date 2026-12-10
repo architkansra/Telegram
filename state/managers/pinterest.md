@@ -1,29 +1,34 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 01:12 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
+Updated: 01:17 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 5 | Events: 0 | autofix 0 / manual 5 / escalate 0
 
-## Fails & wajah (4 recent)
+## Fails & wajah (5 recent)
 
 - [2026-12-10T18:44] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to Mistral/manual
   - heal: post delete/fix karo - agli cycle repost karegi
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human/Mistral ko over (report me likha hai)
 
 - [2026-12-10T18:57] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to Mistral/manual
   - heal: post delete/fix karo - agli cycle repost karegi
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human/Mistral ko over (report me likha hai)
 
 - [2026-12-10T19:14] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to Mistral/manual
   - heal: post delete/fix karo - agli cycle repost karegi
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human/Mistral ko over (report me likha hai)
 
 - [2026-12-10T19:26] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to Mistral/manual
   - heal: post delete/fix karo - agli cycle repost karegi
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human/Mistral ko over (report me likha hai)
+
+- [2026-12-10T19:44] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
+  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to Mistral/manual
+  - heal: post delete/fix karo - agli cycle repost karegi
+  - manager action: escalated: human/Mistral ko over (report me likha hai)
 
 
 ⚠️ Aaj fails > posts - upar wale fails ki wajah yahi hai, pehla fix karo.
