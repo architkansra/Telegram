@@ -1,11 +1,67 @@
 {
   "items": [
     {
+      "id": "user:1796944315",
+      "title": "[live:wordpress] Replace with the actual latest published article from this WordPress site, not the homepage placeholder text.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:11:55Z",
+      "last_reminded": 1796944362.078475,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944302",
+      "title": "[live:telegraph] Complete the cut-off table row and any remaining sections; ensure full article renders on telegraph.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:11:42Z",
+      "last_reminded": 1796944362.078475,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944282",
+      "title": "[live:telegram_channel] Replace this embed snippet with the actual Telegram post content (text, images, links) from saanchitagents/8 so it renders as ",
+      "category": "fix_order",
+      "since": "2026-12-10T23:11:22Z",
+      "last_reminded": 1796944362.078475,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944268",
+      "title": "[live:stars_paid_media] Replace with the actual Telegram post content (text, media, link) or remove the broken embed and publish proper content for th",
+      "category": "fix_order",
+      "since": "2026-12-10T23:11:08Z",
+      "last_reminded": 1796944362.078475,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944256",
+      "title": "[live:star_subscriptions] Replace with properly rendered Telegram embed or the actual text/content from saanchitagents/10",
+      "category": "fix_order",
+      "since": "2026-12-10T23:10:56Z",
+      "last_reminded": 1796944362.078475,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944246",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:10:46Z",
+      "last_reminded": 1796944362.078475,
+      "status": "open"
+    },
+    {
+      "id": "user:1796944245",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:10:45Z",
+      "last_reminded": 1796944362.078475,
+      "status": "open"
+    },
+    {
       "id": "user:1796944021",
       "title": "[live:social] Provide the live social post content (text + link) so I can peek and judge against sibling posts.",
       "category": "fix_order",
       "since": "2026-12-10T23:07:01Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -13,7 +69,7 @@
       "title": "[live:devto] Republish the complete article with the full source citation and any missing concluding sections.",
       "category": "fix_order",
       "since": "2026-12-10T23:06:48Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -21,7 +77,7 @@
       "title": "[live:bluesky] Provide the actual Bluesky post URL or full text content to evaluate",
       "category": "fix_order",
       "since": "2026-12-10T23:06:34Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -29,23 +85,7 @@
       "title": "[live:wordpress] Replace with real editorial content specific to this work; remove generic platform boilerplate.",
       "category": "fix_order",
       "since": "2026-12-10T23:06:28Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796943977",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:06:17Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796943975",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:06:15Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -53,7 +93,7 @@
       "title": "[live:telegraph] Complete the truncated sentence ('Why it matters') and republish the full article.",
       "category": "fix_order",
       "since": "2026-12-10T23:01:33Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -61,7 +101,7 @@
       "title": "[live:telegram_channel] Replace with actual Telegram post content or proper embed render",
       "category": "fix_order",
       "since": "2026-12-10T23:00:57Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -69,7 +109,7 @@
       "title": "[live:stars_paid_media] Delete this published item entirely; it contains no editorial content, only widget code.",
       "category": "fix_order",
       "since": "2026-12-10T23:00:40Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -77,7 +117,7 @@
       "title": "[live:star_subscriptions] Replace with the actual Telegram post content (text, media, link) or delete if the embed failed to render.",
       "category": "fix_order",
       "since": "2026-12-10T23:00:24Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -85,7 +125,7 @@
       "title": "[live:social] Provide the actual social post content (text, link, or screenshot) so it can be judged against sibling posts.",
       "category": "fix_order",
       "since": "2026-12-10T22:59:54Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -93,7 +133,7 @@
       "title": "[live:devto] Republish the complete post with full white-paper review content and proper conclusion.",
       "category": "fix_order",
       "since": "2026-12-10T22:56:50Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -101,7 +141,7 @@
       "title": "[live:bluesky] Provide the actual Bluesky post text or live URL to evaluate.",
       "category": "fix_order",
       "since": "2026-12-10T22:56:35Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -109,7 +149,7 @@
       "title": "[live:wordpress] Delete this placeholder post \u2014 it's the default WordPress installation page, not a real published article",
       "category": "fix_order",
       "since": "2026-12-10T22:56:25Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -117,7 +157,7 @@
       "title": "[live:telegraph] Append the missing EY Trend Radar findings rows and complete the article with analysis and conclusion.",
       "category": "fix_order",
       "since": "2026-12-10T22:56:17Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -125,7 +165,7 @@
       "title": "[live:telegram_channel] Replace with actual post text/media content from t.me/saanchitagents/8",
       "category": "fix_order",
       "since": "2026-12-10T22:56:04Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -133,7 +173,7 @@
       "title": "[live:stars_paid_media] Re-publish post /9 with proper Telegram embed rendering (widget should auto-render), or delete this broken code-only version",
       "category": "fix_order",
       "since": "2026-12-10T22:52:23Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -141,7 +181,7 @@
       "title": "[live:star_subscriptions] Replace with actual text content from Telegram post saanchitagents/10, or delete if it duplicates the agentic AI paradox top",
       "category": "fix_order",
       "since": "2026-12-10T22:51:57Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -149,7 +189,7 @@
       "title": "[live:social] Supply the live social post URL or full rendered text immediately for re-evaluation.",
       "category": "fix_order",
       "since": "2026-12-10T22:51:46Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -157,7 +197,7 @@
       "title": "[live:devto] Restore the full citation line (e.g., 'Source: EY, \"The Agentic AI Paradox: Control Isn't a Brake, It's an Accelerator\" (2026).') and rep",
       "category": "fix_order",
       "since": "2026-12-10T22:51:33Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -165,7 +205,7 @@
       "title": "[live:bluesky] Provide the actual Bluesky post URL or full text content so it can be judged against sibling posts.",
       "category": "fix_order",
       "since": "2026-12-10T22:51:14Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -173,7 +213,7 @@
       "title": "[live:social] Republish with actual content",
       "category": "fix_order",
       "since": "2026-12-10T22:39:24Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -181,7 +221,7 @@
       "title": "[live:devto] Strip all dev.to UI wrapper text; republish only the clean article starting from 'The Agentic AI Paradox' title through complete Section ",
       "category": "fix_order",
       "since": "2026-12-10T22:39:16Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -189,7 +229,7 @@
       "title": "[live:bluesky] Provide the live Bluesky post URL or full text to evaluate.",
       "category": "fix_order",
       "since": "2026-12-10T22:39:01Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -197,7 +237,7 @@
       "title": "[live:wordpress] Delete this placeholder post entirely; replace with a real, human-written article for the wordpress work.",
       "category": "fix_order",
       "since": "2026-12-10T22:38:55Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -205,7 +245,7 @@
       "title": "[live:telegraph] Complete the table with all four findings and finish the article; republish full version.",
       "category": "fix_order",
       "since": "2026-12-10T22:35:59Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -213,7 +253,7 @@
       "title": "[live:telegram_channel] Fetch and display the actual Telegram post text/content from channel @saanchitagents post #8, not just the embed widget code",
       "category": "fix_order",
       "since": "2026-12-10T22:35:38Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -221,7 +261,7 @@
       "title": "[live:stars_paid_media] Republish with properly rendered Telegram widget or replace with actual post text from saanchitagents/9",
       "category": "fix_order",
       "since": "2026-12-10T22:35:22Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -229,7 +269,7 @@
       "title": "[live:star_subscriptions] Replace with actual post content or remove broken embed code",
       "category": "fix_order",
       "since": "2026-12-10T22:34:55Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -237,7 +277,7 @@
       "title": "[live:social] Provide the actual social post URL or full text so I can peek and judge properly.",
       "category": "fix_order",
       "since": "2026-12-10T22:34:51Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -245,7 +285,7 @@
       "title": "[live:devto] Restore the full article text; complete the truncated sentence and any missing sections.",
       "category": "fix_order",
       "since": "2026-12-10T22:28:50Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -253,7 +293,7 @@
       "title": "[live:bluesky] Provide the actual live Bluesky post URL or content for review",
       "category": "fix_order",
       "since": "2026-12-10T22:28:35Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -261,7 +301,7 @@
       "title": "[live:telegraph] Complete the table with all four findings (fill 'Why it matters' column) and add a concluding section summarizing implications",
       "category": "fix_order",
       "since": "2026-12-10T22:28:15Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -269,7 +309,7 @@
       "title": "[live:telegram_channel] Replace with actual post content from https://t.me/saanchitagents/8 or ensure embed renders properly for viewers",
       "category": "fix_order",
       "since": "2026-12-10T22:27:53Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -277,7 +317,7 @@
       "title": "[live:stars_paid_media] Replace the embed code with the actual text, media, and formatting of Telegram post saanchitagents/9, or delete if this work r",
       "category": "fix_order",
       "since": "2026-12-10T22:24:29Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -285,7 +325,7 @@
       "title": "[live:star_subscriptions] Replace with actual post content from t.me/saanchitagents/10 or properly rendered embed",
       "category": "fix_order",
       "since": "2026-12-10T22:24:09Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -293,7 +333,7 @@
       "title": "[live:social] Paste the actual published social post content (text, link, or screenshot) so it can be checked against siblings for duplicates, breaks,",
       "category": "fix_order",
       "since": "2026-12-10T22:24:00Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -301,7 +341,7 @@
       "title": "[live:devto] Delete this devto post \u2014 duplicate content already published across 4 other platforms same day",
       "category": "fix_order",
       "since": "2026-12-10T22:23:44Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -309,7 +349,7 @@
       "title": "[live:bluesky] Provide the Bluesky post URL or full text to evaluate against sibling posts for duplication, completeness, and tone",
       "category": "fix_order",
       "since": "2026-12-10T22:23:28Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -317,7 +357,7 @@
       "title": "[live:wordpress] Replace this placeholder content with a real, complete article or delete the post if not ready to publish",
       "category": "fix_order",
       "since": "2026-12-10T22:18:07Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -325,7 +365,7 @@
       "title": "[live:telegraph] Remove this live post from publication",
       "category": "fix_order",
       "since": "2026-12-10T22:17:58Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -333,7 +373,7 @@
       "title": "[live:telegram_channel] Replace with actual Telegram post text/content from t.me/saanchitagents/8, or ensure widget renders properly in publication",
       "category": "fix_order",
       "since": "2026-12-10T22:17:37Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -341,7 +381,7 @@
       "title": "[live:stars_paid_media] Replace with actual post content or properly rendered Telegram embed",
       "category": "fix_order",
       "since": "2026-12-10T22:17:27Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -349,7 +389,7 @@
       "title": "[live:star_subscriptions] Delete this broken embed-only post; replace with actual written content or proper Telegram cross-post",
       "category": "fix_order",
       "since": "2026-12-10T22:17:18Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -357,7 +397,7 @@
       "title": "[live:social] Provide the actual published post content or republish the social post with full content.",
       "category": "fix_order",
       "since": "2026-12-10T22:13:15Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -365,7 +405,7 @@
       "title": "[live:devto] Strip DEV UI chrome (Algolia, reactions, share buttons), complete the truncated paragraph, and add a distinct devto-only perspective (e.g",
       "category": "fix_order",
       "since": "2026-12-10T22:13:08Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -373,7 +413,7 @@
       "title": "[live:bluesky] Provide the live Bluesky post content (text + link) for evaluation",
       "category": "fix_order",
       "since": "2026-12-10T22:12:24Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -381,7 +421,7 @@
       "title": "[live:wordpress] Replace with actual human-written post specific to this work's topic; remove default landing page copy.",
       "category": "fix_order",
       "since": "2026-12-10T22:12:17Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -389,7 +429,7 @@
       "title": "[live:telegraph] Complete the EY Trend Radar table with all four findings and add concluding sections.",
       "category": "fix_order",
       "since": "2026-12-10T22:04:28Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -397,7 +437,7 @@
       "title": "[live:telegram_channel] Fetch and publish the actual text/content of Telegram message saanchitagents/8, not the embed code.",
       "category": "fix_order",
       "since": "2026-12-10T22:04:08Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -405,7 +445,7 @@
       "title": "[live:stars_paid_media] Replace embed script with native post content (text, images, links) or remove widget and publish proper Telegram message",
       "category": "fix_order",
       "since": "2026-12-10T22:03:49Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -413,7 +453,7 @@
       "title": "[live:star_subscriptions] Replace this widget code with the full rendered text/content from Telegram post saanchitagents/10 so readers see the actual ",
       "category": "fix_order",
       "since": "2026-12-10T22:03:08Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -421,7 +461,7 @@
       "title": "[live:social] Provide the live social post text/content to evaluate.",
       "category": "fix_order",
       "since": "2026-12-10T22:02:59Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -429,7 +469,7 @@
       "title": "[live:devto] Complete the truncated section 2.2 and any following sections; republish full article.",
       "category": "fix_order",
       "since": "2026-12-10T21:59:25Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -437,7 +477,7 @@
       "title": "[live:wordpress] Replace with a real, specific post written for this WordPress site \u2014 remove all default template copy.",
       "category": "fix_order",
       "since": "2026-12-10T21:58:38Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -445,7 +485,7 @@
       "title": "[live:telegraph] Complete the missing text for the 'Why it matters' column and ensure the article has a proper conclusion before republishing.",
       "category": "fix_order",
       "since": "2026-12-10T21:58:05Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -453,7 +493,7 @@
       "title": "[live:telegram_channel] Replace embed code with actual post content or ensure widget renders properly on live page",
       "category": "fix_order",
       "since": "2026-12-10T21:57:50Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -461,7 +501,7 @@
       "title": "[live:stars_paid_media] Remove this post entirely.",
       "category": "fix_order",
       "since": "2026-12-10T21:53:10Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -469,7 +509,7 @@
       "title": "[live:star_subscriptions] Remove the post entirely from the live site.",
       "category": "fix_order",
       "since": "2026-12-10T21:53:09Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -477,7 +517,7 @@
       "title": "[live:social] Provide the social post content (text or URL) for evaluation against sibling posts.",
       "category": "fix_order",
       "since": "2026-12-10T21:52:08Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -485,7 +525,7 @@
       "title": "[live:devto] Remove the post entirely from the live site.",
       "category": "fix_order",
       "since": "2026-12-10T21:51:41Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -493,7 +533,7 @@
       "title": "[live:bluesky] Provide the live Bluesky post text/URL to judge",
       "category": "fix_order",
       "since": "2026-12-10T21:51:00Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -501,7 +541,7 @@
       "title": "[live:wordpress] Delete this placeholder post immediately and replace with actual authored content.",
       "category": "fix_order",
       "since": "2026-12-10T21:47:56Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -509,7 +549,7 @@
       "title": "[live:telegraph] Delete this telegraph post to avoid duplicate content across platforms",
       "category": "fix_order",
       "since": "2026-12-10T21:47:42Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -517,7 +557,7 @@
       "title": "[live:telegram_channel] Replace with the actual Telegram post text/media from saanchitagents/8; remove all widget script markup.",
       "category": "fix_order",
       "since": "2026-12-10T21:46:46Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -525,7 +565,7 @@
       "title": "[live:stars_paid_media] Replace with proper Telegram embed render or actual post text/media; ensure widget JS loads and displays the saanchitagents/9 ",
       "category": "fix_order",
       "since": "2026-12-10T21:46:40Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -533,7 +573,7 @@
       "title": "[live:star_subscriptions] Replace with the actual Telegram post content or a properly functioning embed that displays the message, not the raw script ",
       "category": "fix_order",
       "since": "2026-12-10T21:46:12Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -541,7 +581,7 @@
       "title": "[live:social] Provide the actual published social post content for review",
       "category": "fix_order",
       "since": "2026-12-10T21:46:02Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -549,7 +589,7 @@
       "title": "[live:devto] Complete the truncated section 2.2 and any following sections, then republish; if the full article cannot be recovered, delete this draft",
       "category": "fix_order",
       "since": "2026-12-10T21:38:24Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -557,7 +597,7 @@
       "title": "[live:wordpress] Delete this placeholder post; publish real content instead.",
       "category": "fix_order",
       "since": "2026-12-10T21:37:57Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -565,7 +605,7 @@
       "title": "[live:telegraph] Republish the complete article with full table rows, all four findings, and any subsequent sections.",
       "category": "fix_order",
       "since": "2026-12-10T21:37:43Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -573,7 +613,7 @@
       "title": "[live:telegram_channel] Replace embed code with the actual Telegram post text/media from saanchitagents/8",
       "category": "fix_order",
       "since": "2026-12-10T21:37:17Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -581,7 +621,7 @@
       "title": "x: setup/secret fail - X token nahi mila: refresh fail (400): {\"error\":\"invalid_request\",\"error_description\":\"Value passed ",
       "category": "setup",
       "since": "2026-12-10T21:34:54Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open",
       "resolved": "auto: setup error ledger me nahi raha"
     },
@@ -590,7 +630,7 @@
       "title": "[live:stars_paid_media] Replace embed code with actual post text/media or fix embedding so content displays properly for viewers.",
       "category": "fix_order",
       "since": "2026-12-10T21:33:36Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -598,7 +638,7 @@
       "title": "[live:social] Provide the live social post content (text, image caption, link) for evaluation.",
       "category": "fix_order",
       "since": "2026-12-10T21:33:00Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -606,7 +646,7 @@
       "title": "[live:devto] Update the dev.to post with the full, complete article content (all sections, conclusion, and citations) from the source document.",
       "category": "fix_order",
       "since": "2026-12-10T21:32:49Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -614,7 +654,7 @@
       "title": "[live:bluesky] Provide the Bluesky post content or URL to evaluate.",
       "category": "fix_order",
       "since": "2026-12-10T21:32:04Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -622,7 +662,7 @@
       "title": "[live:wordpress] Delete this placeholder post; publish only when real content exists",
       "category": "fix_order",
       "since": "2026-12-10T20:41:29Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -630,7 +670,7 @@
       "title": "[live:telegraph] Complete the truncated table with all four EY findings, their explanations, and why they matter; ensure the post ends cleanly.",
       "category": "fix_order",
       "since": "2026-12-10T20:41:22Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -638,7 +678,7 @@
       "title": "[live:telegram_channel] Replace embed code with the actual Telegram post text/content from @saanchitagents post #8",
       "category": "fix_order",
       "since": "2026-12-10T20:41:05Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -646,7 +686,7 @@
       "title": "[live:stars_paid_media] Replace with the actual Telegram post content (text/media from saanchitagents/9) or delete this broken embed code",
       "category": "fix_order",
       "since": "2026-12-10T20:40:52Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -654,7 +694,7 @@
       "title": "[live:star_subscriptions] Replace with the actual Telegram post content (text/media from saanchitagents/10), not the embed script",
       "category": "fix_order",
       "since": "2026-12-10T20:40:44Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -662,7 +702,7 @@
       "title": "[live:social] Provide the actual social post URL or full content so I can peek and judge it against the bluesky, devto, and pinterest posts",
       "category": "fix_order",
       "since": "2026-12-10T20:40:29Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -670,7 +710,7 @@
       "title": "[live:devto] Complete the missing content (section 2.2 onward) and republish, or delete this truncated version.",
       "category": "fix_order",
       "since": "2026-12-10T20:36:51Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -678,7 +718,7 @@
       "title": "[live:bluesky] Provide the actual bluesky post text/URL so it can be evaluated against sibling posts for duplicates, completeness, and tone.",
       "category": "fix_order",
       "since": "2026-12-10T20:36:38Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -686,7 +726,7 @@
       "title": "[live:wordpress] Replace with real article content or remove from publishing queue",
       "category": "fix_order",
       "since": "2026-12-10T20:36:31Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -694,7 +734,7 @@
       "title": "[live:telegraph] Append missing EY Trend Radar findings rows, complete the table, add sections 3.2+, 4, and conclusion with proper formatting",
       "category": "fix_order",
       "since": "2026-12-10T20:36:18Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -702,7 +742,7 @@
       "title": "[live:telegram_channel] Re-publish with actual post content rendered, not raw embed code",
       "category": "fix_order",
       "since": "2026-12-10T20:36:03Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -710,7 +750,7 @@
       "title": "[live:stars_paid_media] Republish with proper Telegram widget rendering or replace with actual post text and media from saanchitagents/9",
       "category": "fix_order",
       "since": "2026-12-10T20:32:21Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -718,7 +758,7 @@
       "title": "[live:star_subscriptions] Replace the raw embed script with the actual Telegram post content (text, images, media) from https://t.me/saanchitagents/10",
       "category": "fix_order",
       "since": "2026-12-10T20:32:02Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -726,7 +766,7 @@
       "title": "[live:social] Provide the live social post URL or full text to proceed with audit.",
       "category": "fix_order",
       "since": "2026-12-10T20:31:44Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -734,7 +774,7 @@
       "title": "[live:devto] Strip all navigation/UI markup; restore the full article text through the end of section 2.2 and any following sections.",
       "category": "fix_order",
       "since": "2026-12-10T20:31:27Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -742,7 +782,7 @@
       "title": "[live:bluesky] Provide the actual Bluesky post URL or text content for live review",
       "category": "fix_order",
       "since": "2026-12-10T20:31:09Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -750,7 +790,7 @@
       "title": "[live:wordpress] Delete this placeholder post and publish the actual article content for this work",
       "category": "fix_order",
       "since": "2026-12-10T20:27:48Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -758,7 +798,7 @@
       "title": "[live:telegraph] Restore the missing content: complete the table with all four findings, add sections 3.2\u20133.4 and conclusion, ensure proper formatting",
       "category": "fix_order",
       "since": "2026-12-10T20:27:34Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -766,7 +806,7 @@
       "title": "[live:telegram_channel] Replace with actual post text/media from telegram_channel or delete this embed code",
       "category": "fix_order",
       "since": "2026-12-10T20:26:57Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -774,7 +814,7 @@
       "title": "[live:stars_paid_media] Replace embed code with the actual rendered Telegram post content (text, media, caption) from saanchitagents/9",
       "category": "fix_order",
       "since": "2026-12-10T20:26:42Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -782,7 +822,7 @@
       "title": "[live:star_subscriptions] Replace with actual post content from saanchitagents/10 or delete this broken embed code",
       "category": "fix_order",
       "since": "2026-12-10T20:26:18Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -790,7 +830,7 @@
       "title": "[live:social] Republish the intended post content immediately; if the live URL exists but returned blank, investigate fetch failure and re-push.",
       "category": "fix_order",
       "since": "2026-12-10T20:26:07Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -798,7 +838,7 @@
       "title": "[live:devto] Complete the missing sections (2.2 onward) and republish, or delete the truncated version if the full content cannot be restored.",
       "category": "fix_order",
       "since": "2026-12-10T20:22:27Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -806,7 +846,7 @@
       "title": "[live:bluesky] Provide the actual published Bluesky post URL or content to review.",
       "category": "fix_order",
       "since": "2026-12-10T20:22:04Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -814,7 +854,7 @@
       "title": "[live:wordpress] Delete this placeholder post and replace with actual article content.",
       "category": "fix_order",
       "since": "2026-12-10T20:21:45Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -822,7 +862,7 @@
       "title": "[live:telegraph] Republish the full article with the complete table row and all subsequent sections; ensure no truncation occurs.",
       "category": "fix_order",
       "since": "2026-12-10T20:21:35Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -830,7 +870,7 @@
       "title": "[live:telegram_channel] Replace with actual post text/media from https://t.me/saanchitagents/8 or re-publish using correct Telegram widget rendering",
       "category": "fix_order",
       "since": "2026-12-10T20:21:17Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -838,7 +878,7 @@
       "title": "pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'",
       "category": "setup",
       "since": "2026-12-10T20:19:05Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open",
       "resolved": "auto: setup error ledger me nahi raha"
     },
@@ -847,7 +887,7 @@
       "title": "[live:stars_paid_media] Replace embed code with full text/content from t.me/saanchitagents/9 (the referenced Telegram post) so readers see the actual ",
       "category": "fix_order",
       "since": "2026-12-10T20:17:46Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -855,7 +895,7 @@
       "title": "[live:star_subscriptions] Replace with actual post text/content from t.me/saanchitagents/10 or delete this broken embed",
       "category": "fix_order",
       "since": "2026-12-10T20:17:27Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -863,7 +903,7 @@
       "title": "[live:social] Provide the live social post URL or content to evaluate",
       "category": "fix_order",
       "since": "2026-12-10T20:17:14Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -871,7 +911,7 @@
       "title": "[live:devto] Delete the post entirely and do not repost until a complete, unique version is created.",
       "category": "fix_order",
       "since": "2026-12-10T20:17:04Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -879,7 +919,7 @@
       "title": "[live:bluesky] Provide the live Bluesky post content (text, link, or embed) so I can peek and judge properly.",
       "category": "fix_order",
       "since": "2026-12-10T20:16:11Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -887,7 +927,7 @@
       "title": "[live:telegraph] Complete the truncated table row, add remaining evidence sections (3.2+), and finish with a proper conclusion.",
       "category": "fix_order",
       "since": "2026-12-10T20:12:44Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -895,7 +935,7 @@
       "title": "[live:telegram_channel] Fetch and provide the rendered Telegram post content (message text, media, caption) for proper review",
       "category": "fix_order",
       "since": "2026-12-10T20:12:28Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -903,7 +943,7 @@
       "title": "[live:stars_paid_media] Re-publish with proper Telegram widget rendering or replace with actual post content",
       "category": "fix_order",
       "since": "2026-12-10T20:11:50Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -911,7 +951,7 @@
       "title": "[live:star_subscriptions] Delete this broken post immediately; republish with actual Telegram post content or proper embed rendering",
       "category": "fix_order",
       "since": "2026-12-10T20:11:33Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -919,7 +959,7 @@
       "title": "[live:social] Provide the actual published post content (text, link, or screenshot) for the social account so I can peek and judge.",
       "category": "fix_order",
       "since": "2026-12-10T20:11:18Z",
-      "last_reminded": 0,
+      "last_reminded": 1796944362.078475,
       "status": "open"
     },
     {
@@ -1003,6 +1043,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T23:08:11Z",
-  "last_digest": 1796933339.3267767
+  "updated": "2026-12-10T23:12:42Z",
+  "last_digest": 1796944362.0771444
 }
