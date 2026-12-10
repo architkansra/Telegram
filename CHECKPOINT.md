@@ -1670,3 +1670,38 @@ Seekha: test files state/*.jsonl pollute kartin hain - har test ke BAAD
 `git restore -- state/` ZARURI hai commit se pehle (is round me 2 baar
 pakda). f-string bina placeholder + unused local = pyflakes ne pakde,
 commit se pehle hi saaf.
+
+## Round 35 — LIVE PEEK MANAGER (21 ke andar jhaankne wala live nazar)
+User ne maanga: ek manager jo 21/21 works ke andar jhaankta rahe, WEB pe jaake
+ASLI published post dekhe, aur master-brain (think harder) se poochhe - "ye
+duplicate ho gaya / ye theek nahi hai / ulta-seedha hai - isko hatao / theek
+karo".
+
+Kya bana (live_manager.py):
+1. Round-robin peek: har bot run (30 min) par MAX 6 works peek hote hain
+   (cursor state/live_manager/.cursor.json me) - har work ~2 ghante me ek
+   baar pakka peek. Sab 21 works ki last_link se live page fetch hota hai.
+2. Live fetch: httpx, HTML strip (script/style/head nikaal) -> asli text.
+3. Master brain verdict (llm.brain, think-harder system): duplicate vs
+   sibling posts, broken/garbled, off-topic, robotic tone. Verdict JSON:
+   ok | fix | delete + problem + reason + order.
+4. fix/delete verdict => BOMB (record_error work pe, "live manager: ...") +
+   reminder order ("[live:work] post delete karo / theek karo") - Telegram
+   reminders me user ko dikhta hai.
+5. Report state/live_manager/YYYY-MM-DD.md (peeked/works/problems/orders +
+   har work ka verdict + theek-karo list). main.py run_once me bomb-wrapped,
+   report Pages pe commit hoti hai.
+6. Fail-open: brain busy/empty => "check skip, agli round dobara" - FALSE
+   alarm kabhi nahi. Fetch fail (HTTP 4xx/5xx) => note, dead-link judgment
+   account_watcher ki (overlap nahi).
+7. Naya command /livemanager; master report me LIVE PEEK section (score +
+   theek-karo orders); auditor staleness bhi lag gayi.
+
+Tests: T1 round-robin cursor 6->12 PASS, T2 delete-verdict -> bomb + reminder
+PASS, T3 report sections PASS, T4 HTTP-500 false-bomb-nahi PASS, T5 brain
+empty fail-open PASS. py_compile + pyflakes clean. Regression round28 PASS.
+
+Seekha: live-peek aur account-watcher ki duty alag rakhi - watcher link
+zinda hai ya nahi (infra), live manager post ka CONTENT theek hai ya nahi
+(brain judgment). Dono milke poora coverage dete hain, koi double-bombing
+nahi.

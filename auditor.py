@@ -238,6 +238,7 @@ def audit() -> dict:
     for watcher_name, report_dir in (
         ("process audit manager", "audit_manager"),
         ("account error watcher", "account_watcher"),
+        ("live peek manager", "live_manager"),
     ):
         try:
             watch_path = os.path.join(config.STATE_DIR, report_dir, time.strftime("%Y-%m-%d") + ".md")

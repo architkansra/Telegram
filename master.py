@@ -322,6 +322,23 @@ def _account_watcher_section() -> list:
         return [f"👁️ Account watcher section fail: {type(exc).__name__}: {str(exc)[:80]}"]
 
 
+def _live_peek_section() -> list:
+    try:
+        path = os.path.join(config.STATE_DIR, "live_manager", f"{time.strftime('%Y-%m-%d')}.md")
+        if not os.path.exists(path):
+            return ["🔭 LIVE PEEK: abhi report nahi bani (agla run banayega)"]
+        with open(path, encoding="utf-8") as handle:
+            content = handle.read()
+        summary = [ln for ln in content.splitlines() if ln.startswith(("Works:", "Orders:"))]
+        problems = [ln.strip() for ln in content.splitlines() if ln.strip().startswith("- [") and ("❌" in ln or ln.strip().startswith("- ["))]
+        head = ["🔭 LIVE PEEK (web se live post ka brain-verdict):"] + summary[:2]
+        if problems:
+            head += ["", "🔴 Theek-karo/hatao orders:"] + [p[:140] for p in problems[:6]]
+        return head
+    except Exception as exc:
+        return [f"🔭 Live peek section fail: {type(exc).__name__}: {str(exc)[:80]}"]
+
+
 def build_report() -> str:
     state = _load_state()
     manual_items = []
@@ -343,6 +360,8 @@ def build_report() -> str:
     lines.extend(_process_audit_section())
     lines.extend(["", SEP, ""])
     lines.extend(_account_watcher_section())
+    lines.extend(["", SEP, ""])
+    lines.extend(_live_peek_section())
     lines.extend(["", SEP, ""])
     reminder_lines, manual_items = _reminder_section()
     lines.extend(reminder_lines)

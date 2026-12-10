@@ -204,7 +204,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         "/pending - list queued proposals\n"
         "/status - agent status\n"
         "/processaudit - research->posting process audit report\n"
-        "/accountwatch - har account ka error/duplicate report"
+        "/accountwatch - har account ka error/duplicate report\n"
+        "/livemanager - live web se har post ka brain-verdict peek"
     )
 
 
@@ -474,6 +475,29 @@ async def accountwatch_cmd(update, context) -> None:
         await update.message.reply_text(f"❌ Account watcher fail hua: {type(exc).__name__}")
 
 
+async def livemanager_cmd(update, context) -> None:
+    try:
+        import live_manager as live_manager_mod
+
+        path = os.path.join(config.STATE_DIR, "live_manager", f"{time.strftime('%Y-%m-%d')}.md")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as handle:
+                await update.message.reply_text(handle.read()[:4000])
+        else:
+            state = state_store.load()
+            result = await live_manager_mod.run_live_peek(state)
+            if result.get("path"):
+                with open(result["path"], encoding="utf-8") as handle:
+                    await update.message.reply_text(handle.read()[:4000])
+            else:
+                await update.message.reply_text("Live peek manager abhi fail hua - bomb ledger dekho.")
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("live_manager", f"/livemanager fail: {type(exc).__name__}: {str(exc)[:120]}")
+        await update.message.reply_text(f"❌ Live peek manager fail hua: {type(exc).__name__}")
+
+
 async def manager_cmd(update, context) -> None:
     try:
         import managers as managers_mod
@@ -512,6 +536,7 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         "/auditor": auditor_cmd,
         "/processaudit": processaudit_cmd,
         "/accountwatch": accountwatch_cmd,
+        "/livemanager": livemanager_cmd,
         "/master": master_cmd,
         "/reminders": reminders_cmd,
         "/remind": remind_add_cmd,
@@ -778,6 +803,16 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("account watcher fail")
         errorbox.record_error("account_watcher", f"run fail: {type(exc).__name__}: {str(exc)[:120]}")
+    try:
+        import live_manager as live_manager_mod
+
+        peek_result = await live_manager_mod.run_live_peek(state)
+        if peek_result.get("path"):
+            with open(peek_result["path"], encoding="utf-8") as handle:
+                await executors.commit_site_file(peek_result["path"], handle.read())
+    except Exception as exc:
+        logging.exception("live peek manager fail")
+        errorbox.record_error("live_manager", f"run fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
         import reminder as reminder_mod
 

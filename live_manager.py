@@ -1,0 +1,193 @@
+import html as html_mod
+import json
+import os
+import re
+import time
+
+import httpx
+
+SEP = "━━━━━━━━━━━━━━━━━━━━"
+MAX_PER_RUN = 6
+CURSOR_PATH = os.path.join("state", "live_manager", ".cursor.json")
+
+SYSTEM = (
+    "You are the LIVE PEEK MANAGER of a 21-work publishing system — you peek "
+    "inside every published post on the live web and judge it like a strict "
+    "human editor. Think harder: compare against sibling posts, catch anything "
+    "ulta-seedha. A post is BAD if it is: duplicate of another live post, "
+    "broken/garbled/cut-off, off-topic for its work, or robotic AI-sounding. "
+    "Good = specific, human, viewer-friendly, complete. "
+    'Respond with ONLY a JSON object: {"verdict": "ok" or "fix" or "delete", '
+    '"problem": "duplicate|broken|garbled|off_topic|robotic|other|none", '
+    '"reason": "one specific line", "order": "exact fix or delete instruction"}'
+)
+
+
+def _report_dir() -> str:
+    import config
+
+    return os.path.join(config.STATE_DIR, "live_manager")
+
+
+def _extract_text(page: str) -> str:
+    page = re.sub(r"(?is)<(script|style|noscript|svg|head).*?</\1>", " ", page)
+    page = re.sub(r"(?s)<[^>]+>", " ", page)
+    page = html_mod.unescape(page)
+    return re.sub(r"\s+", " ", page).strip()
+
+
+def _parse_verdict(raw: str) -> dict:
+    text = re.sub(r"```(?:json)?", "", raw or "")
+    match = re.search(r"\{.*\}", text, re.S)
+    if not match:
+        return {}
+    try:
+        data = json.loads(match.group(0))
+    except ValueError:
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return data
+
+
+def _load_cursor() -> int:
+    try:
+        with open(CURSOR_PATH, encoding="utf-8") as handle:
+            return int(json.load(handle).get("cursor", 0))
+    except Exception:
+        return 0
+
+
+def _save_cursor(cursor: int) -> None:
+    try:
+        os.makedirs(os.path.dirname(CURSOR_PATH), exist_ok=True)
+        with open(CURSOR_PATH, "w", encoding="utf-8") as handle:
+            json.dump({"cursor": cursor}, handle)
+    except Exception:
+        pass
+
+
+def _remind_order(work: str, order: str) -> None:
+    try:
+        import reminder
+
+        reminder.add_item(f"[live:{work}] {order[:140]}", category="fix_order")
+    except Exception:
+        pass
+
+
+async def _peek_one(work: str, url: str, sibling_links: list) -> tuple[str, str, dict]:
+    try:
+        async with httpx.AsyncClient(
+            timeout=15, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0"}
+        ) as client:
+            response = await client.get(url)
+        if response.status_code >= 400:
+            return url, f"⚠️ fetch HTTP {response.status_code} (dead-link watcher dekhega)", {}
+        live_text = _extract_text(response.text)[:2200]
+    except Exception as exc:
+        return url, f"⚠️ fetch fail ({type(exc).__name__}) - agli round dobara", {}
+
+    from llm import brain
+
+    siblings = "\n".join(f"- {w}: {u[:90]}" for w, u in sibling_links[:8]) or "(none)"
+    raw = await brain(
+        f"Work/account: {work}\n"
+        f"This work's LIVE published post (from the web):\n{live_text}\n\n"
+        f"Other works' live posts today (check duplicate/overlap against these):\n{siblings}\n\n"
+        f"Peek inside and judge. Think harder before deciding.",
+        system=SYSTEM,
+    )
+    verdict = _parse_verdict(raw)
+    if not verdict:
+        return url, "⚠️ brain busy - is round check skip, agli round dobara", {}
+    return url, "", verdict
+
+
+async def run_live_peek(state: dict) -> dict:
+    import errorbox
+
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    out_dir = _report_dir()
+    path = os.path.join(out_dir, f"{today}.md")
+    links = ((state.get("today") or {}).get("last_link") or {})
+    works = sorted(links.keys())
+    if not works:
+        lines = [
+            "# 🔭 LIVE PEEK MANAGER",
+            "",
+            f"Updated: {time.strftime('%H:%M', time.gmtime(time.time() + 19800))} IST",
+            "",
+            SEP,
+            "",
+            "Aaj koi published post nahi - peek karne ko kuch nahi.",
+            "",
+        ]
+        os.makedirs(out_dir, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(lines))
+        return {"path": path, "checked": 0, "problems": 0, "orders": 0}
+
+    cursor = _load_cursor() % len(works)
+    picked = [works[(cursor + i) % len(works)] for i in range(min(MAX_PER_RUN, len(works)))]
+    _save_cursor(cursor + len(picked))
+    sibling_links = [(w, links[w]) for w in works if w not in picked]
+
+    entries = []
+    orders = 0
+    problems = 0
+    for work in picked:
+        url = links[work]
+        url, note, verdict = await _peek_one(work, url, sibling_links)
+        if verdict:
+            v = str(verdict.get("verdict", "ok")).lower()
+            problem = str(verdict.get("problem", "none"))
+            reason = str(verdict.get("reason", ""))[:220]
+            order = str(verdict.get("order", ""))[:220]
+            if v in ("fix", "delete"):
+                problems += 1
+                orders += 1
+                errorbox.record_error(
+                    work,
+                    f"live manager: {problem} - {reason}",
+                    heal=order or ("post theek karo / delete karke fresh angle se repost karo"),
+                )
+                _remind_order(work, order or reason)
+                note = f"❌ {v.upper()} ({problem}): {reason}\n  👉 Order: {order}"
+            else:
+                note = f"✅ OK: {reason or 'post clean hai'}"
+        entries.append((work, url, note))
+
+    os.makedirs(out_dir, exist_ok=True)
+    lines = [
+        "# 🔭 LIVE PEEK MANAGER",
+        "",
+        f"Updated: {time.strftime('%H:%M', time.gmtime(time.time() + 19800))} IST | "
+        f"Works: {len(works)} | Peeked: {len(picked)} | Problems: {problems} | Orders: {orders}",
+        "",
+        f"Works: {len(works)} total (round-robin, har work ~2 ghante me peek hota hai)",
+        f"Orders: {orders} fix/delete (bombs + reminders me bhi gaye)",
+        "",
+        SEP,
+        "",
+        "## Is round ke peeks (brain verdict)",
+        "",
+    ]
+    for work, url, note in entries:
+        lines.append(f"### {work}")
+        lines.append("")
+        lines.append(f"- Link: {url[:120]}")
+        for sub in note.split("\n"):
+            lines.append(f"- {sub}")
+        lines.append("")
+    if problems:
+        lines.extend([SEP, "", "## 🔴 Theek-karo / hatao list", ""])
+        for work, url, note in entries:
+            if "❌" in note:
+                lines.append(f"- [{work}]: {note[2:]}")
+        lines.append("")
+    else:
+        lines.extend([SEP, "", "Is round sab peeked posts clean ✅", ""])
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("\n".join(lines))
+    return {"path": path, "checked": len(picked), "problems": problems, "orders": orders}
