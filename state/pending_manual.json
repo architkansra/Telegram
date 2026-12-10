@@ -1,6 +1,54 @@
 {
   "items": [
     {
+      "id": "user:1796934741",
+      "title": "[live:stars_paid_media] Republish with proper Telegram widget rendering or replace with actual post text and media from saanchitagents/9",
+      "category": "fix_order",
+      "since": "2026-12-10T20:32:21Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934722",
+      "title": "[live:star_subscriptions] Replace the raw embed script with the actual Telegram post content (text, images, media) from https://t.me/saanchitagents/10",
+      "category": "fix_order",
+      "since": "2026-12-10T20:32:02Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934704",
+      "title": "[live:social] Provide the live social post URL or full text to proceed with audit.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:31:44Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934687",
+      "title": "[live:devto] Strip all navigation/UI markup; restore the full article text through the end of section 2.2 and any following sections.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:31:27Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934669",
+      "title": "[live:bluesky] Provide the actual Bluesky post URL or text content for live review",
+      "category": "fix_order",
+      "since": "2026-12-10T20:31:09Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934652",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T20:30:52Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796934468",
       "title": "[live:wordpress] Delete this placeholder post and publish the actual article content for this work",
       "category": "fix_order",
@@ -49,14 +97,6 @@
       "status": "open"
     },
     {
-      "id": "user:1796934351",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T20:25:51Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
       "id": "user:1796934147",
       "title": "[live:devto] Complete the missing sections (2.2 onward) and republish, or delete the truncated version if the full content cannot be restored.",
       "category": "fix_order",
@@ -95,24 +135,6 @@
       "since": "2026-12-10T20:21:17Z",
       "last_reminded": 0,
       "status": "open"
-    },
-    {
-      "id": "setup:dead_link:https://api.pinterest.com/v5/boards': http 401",
-      "title": "dead_link: setup/secret fail - https://api.pinterest.com/v5/boards': HTTP 401",
-      "category": "setup",
-      "since": "2026-12-10T20:19:05Z",
-      "last_reminded": 0,
-      "status": "done",
-      "resolved": "auto: setup error ledger me nahi raha"
-    },
-    {
-      "id": "setup:link_no_content:https://developer.mozilla.org/en-us/docs/web/http/status/401",
-      "title": "link_no_content: setup/secret fail - https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401: page live hai par hamara content nahi ",
-      "category": "setup",
-      "since": "2026-12-10T20:19:05Z",
-      "last_reminded": 0,
-      "status": "done",
-      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:x:x (twitter) approved, par publish nahi hua: x_client_id, x_c",
@@ -302,6 +324,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T20:29:14Z",
+  "updated": "2026-12-10T20:33:29Z",
   "last_digest": 1796933339.3267767
 }
