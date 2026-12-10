@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-10
 
-Updated: 01:38 IST | Pending manual: 21 | Naye scan me: 16
+Updated: 01:44 IST | Pending manual: 27 | Naye scan me: 11
 
 - [setup] dead_link: setup/secret fail - https://api.pinterest.com/v5/boards': HTTP 401 (since 2026-12-10, id: setup:dead_link:2026-12-10T08:16:45Z)
 - [setup] link_no_content: setup/secret fail - https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401: page live hai par hamara content nahi  (since 2026-12-10, id: setup:link_no_content:2026-12-10T08:16:46Z)
@@ -19,3 +19,4 @@ Updated: 01:38 IST | Pending manual: 21 | Naye scan me: 16
 - [monetization] Channel subscriber-unlock monetization setup (since 2026-12-10, id: subscriber_unlock)
 - [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796933113)
 - [other] Telegram channel ki DP banao/set karo (since 2026-12-10, id: channel_dp)
+- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796933467)
