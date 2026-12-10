@@ -1,32 +1,33 @@
 {
   "posted_slugs": {
     "x": [
-      "topic-a"
+      "topic-a",
+      "topic-b",
+      "topic-c",
+      "topic-d",
+      "topic-a-dec-10-update"
     ]
   },
   "content_hashes": {
     "x": [
-      "1f3d5de72ad470ed"
+      "d9970060b9817aca",
+      "433dc4162d52b3b8"
     ]
   },
   "last_run": {},
-  "today": {
-    "date": "2026-12-10",
-    "counts": {},
-    "posted": {
-      "x": 1
-    },
-    "failed": {},
-    "draft": {},
-    "last_link": {
-      "x": "https://x.com/saanchitagents/status/123"
-    }
-  },
   "firedrill_done": [
-    "v",
-    "w",
-    "x",
-    "y",
-    "z"
+    "article",
+    "bluesky",
+    "buttondown",
+    "devto",
+    "hashnode",
+    "pinterest",
+    "report",
+    "social",
+    "telegram_channel",
+    "telegraph",
+    "tumblr",
+    "wordpress",
+    "x"
   ]
 }
