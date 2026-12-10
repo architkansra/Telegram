@@ -61,3 +61,6 @@
 {"type": "reject", "id": "affiliate_deals", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:06:42Z"}
 {"type": "firedrill", "id": "affiliate_deals", "detail": "draft ready: Affiliate deal post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:06:42Z"}
 {"type": "firedrill_result", "id": "affiliate_deals", "detail": "failed: Deal channel pe post hui (tag: saanchitagent-21). Content me koi Amazon link nahi mila. channel send fail: BadRequest: Chat not found - chan", "ts": "2026-12-10T03:06:44Z"}
+{"type": "reject", "id": "itchio", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:14:11Z"}
+{"type": "firedrill", "id": "itchio", "detail": "draft ready: itch.io product: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T03:14:11Z"}
+{"type": "firedrill_result", "id": "itchio", "detail": "posted: Approved draft repo me save ho gaya.\n\n[1-CLICK MANUAL] Bot ne sab kuch bana diya hai. Tumhe sirf ye final click karna hai:\n1) itch.io/dashbo", "ts": "2026-12-10T03:14:13Z"}
