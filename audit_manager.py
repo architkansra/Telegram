@@ -3,12 +3,77 @@ import os
 import time
 
 SEP = "━━━━━━━━━━━━━━━━━━━━"
+FRESH_SECONDS = 75 * 60
 
 
 def _report_dir() -> str:
     import config
 
     return os.path.join(config.STATE_DIR, "audit_manager")
+
+
+def _monitor_managers(recent_errs: list) -> list:
+    import config
+    import errorbox
+
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    checks = (
+        ("auditor", os.path.join(config.STATE_DIR, "auditor", f"{today}.md")),
+        ("master", os.path.join(config.STATE_DIR, "master", f"{today}.md")),
+        ("watchdog", os.path.join(config.STATE_DIR, "watchdog", f"{today}.md")),
+        ("account_watcher", os.path.join(config.STATE_DIR, "account_watcher", f"{today}.md")),
+        ("live_manager", os.path.join(config.STATE_DIR, "live_manager", f"{today}.md")),
+        ("managers", os.path.join(config.STATE_DIR, "managers")),
+        ("reminder", os.path.join(config.STATE_DIR, "pending_manual.json")),
+    )
+    status = []
+    for name, target in checks:
+        notes = []
+        if name == "managers":
+            fresh = False
+            try:
+                if os.path.isdir(target):
+                    for entry in os.listdir(target):
+                        fpath = os.path.join(target, entry)
+                        if time.time() - os.path.getmtime(fpath) < FRESH_SECONDS:
+                            fresh = True
+                            break
+            except Exception:
+                pass
+            if fresh:
+                notes.append("✅ reports fresh hain")
+            else:
+                notes.append("❌ koi bhi work report 75 min me nahi bani")
+                errorbox.record_error(
+                    "managers",
+                    "audit manager: kisi bhi work ki report fresh nahi - managers kaam nahi kar rahe",
+                    heal="managers.run_all() agle cycle pe report banayegi",
+                )
+        elif name == "reminder":
+            try:
+                age = time.time() - os.path.getmtime(target)
+                notes.append(f"✅ pending ledger {int(age / 60)} min purani (fresh)" if age < FRESH_SECONDS else "❌ pending ledger purani - reminder scan nahi chal raha")
+                if age >= FRESH_SECONDS:
+                    errorbox.record_error("reminder", "audit manager: pending ledger stale - reminder scan nahi chal raha", heal="reminder.run_scan() agle cycle pe chalega")
+            except Exception:
+                notes.append("❌ pending ledger missing")
+                errorbox.record_error("reminder", "audit manager: pending_manual.json missing", heal="reminder agle cycle pe banayega")
+        else:
+            try:
+                age = time.time() - os.path.getmtime(target)
+                if age < FRESH_SECONDS:
+                    notes.append(f"✅ report {int(age / 60)} min purani (fresh)")
+                else:
+                    notes.append(f"❌ report {int(age / 60)} min purani - 75 min limit cross")
+                    errorbox.record_error(name, f"audit manager: report stale ({int(age / 60)} min) - manager kaam slow/nahi kar raha", heal="agle cycle pe report khud ban jayegi")
+            except Exception:
+                notes.append("❌ report hi nahi bani aaj")
+                errorbox.record_error(name, "audit manager: aaj ki report missing - manager nahi chal raha", heal="agle cycle pe report khud ban jayegi")
+        self_bombs = [e for e in recent_errs if e.get("work") == name and "audit manager:" not in str(e.get("detail", ""))]
+        if self_bombs:
+            notes.append(f"⚠️ aaj {len(self_bombs)} apne bombs - {self_bombs[-1].get('detail', '')[:100]}")
+        status.append((name, notes))
+    return status
 
 
 def _read_jsonl(path: str, limit: int = 400) -> list:
@@ -121,6 +186,20 @@ def run_process_audit(state: dict) -> dict:
             lines.append("")
         else:
             lines.extend([SEP, "", "Sab works ka pura process (research → draft → dupe-check → QA) follow ho raha hai ✅", ""])
+
+        manager_status = _monitor_managers(recent_errs)
+        bad_managers = [m for m, notes in manager_status if any("❌" in n for n in notes)]
+        lines.extend([SEP, "", "## Managers ka hisaab (audit manager bhi managers ko dekhta hai)", ""])
+        for name, notes in manager_status:
+            lines.append(f"### {name}")
+            lines.append("")
+            for note in notes:
+                lines.append(f"- {note}")
+            lines.append("")
+        if bad_managers:
+            lines.extend([f"🔴 {len(bad_managers)} manager theek nahi chal rahe: {', '.join(bad_managers)}", ""])
+        else:
+            lines.extend(["Saare managers apni reports time pe bana rahe hain ✅", ""])
         with open(path, "w", encoding="utf-8") as handle:
             handle.write("\n".join(lines))
         return {"path": path, "checked": checked, "clean": clean, "violations": len(violations)}

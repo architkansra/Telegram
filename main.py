@@ -807,6 +807,13 @@ async def run_once() -> None:
         logging.exception("main audit umbrella fail")
         errorbox.record_error("main_audit", f"umbrella fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
+        import main_audit as main_audit_mod
+
+        await main_audit_mod.run_suggestions_standalone(state)
+    except Exception as exc:
+        logging.exception("suggestion manager fail")
+        errorbox.record_error("suggestion_manager", f"standalone run fail: {type(exc).__name__}: {str(exc)[:120]}")
+    try:
         import reminder as reminder_mod
 
         digest = reminder_mod.run_scan()

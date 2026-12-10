@@ -1753,3 +1753,32 @@ Seekha: test warnings sirf noise nahi - "coroutine never awaited" ne
 production bug pakda jo tests pass hone ke baad bhi chhupa hota. Umbrella
 pattern: managers ko ek jagah lana se status-line reporting trivial ho
 gayi aur naya manager add karna = ek try-block.
+
+## Round 37 — Audit Manager ab MANAGERS ko bhi monitor karta hai + suggestion ALAG
+User ne maanga: suggestion manager ke ilawa baki saare managers audit manager
+se monitor hon; suggestion manager alag (advisor circle ke bahar khada hai).
+
+Kya badla:
+1. audit_manager.py me _monitor_managers(): ab audit manager har manager ki
+   report dekhta hai - auditor, master, watchdog, account_watcher,
+   live_manager (state/<name>/YYYY-MM-DD.md fresh? <75 min), managers
+   (kisi bhi work report fresh?), reminder (pending ledger fresh?).
+   Stale/missing => BOMB us manager pe ("audit manager: report stale...")
+   + report me "Managers ka hisaab" section (har manager ✅/❌ + self-bomb
+   count). Suggestion manager monitor nahi hota - wo khud sabko dekhta hai.
+   Audit-manager ke apne monitoring bombs self-bomb count se exclude hote
+   hain (loop na lage).
+2. main_audit.py: suggestion_manager UMBRELLA se NIKAL gaya - ab
+   run_suggestions_standalone() alag (advisor alag khada, umbrellas ke
+   4 managers: auditor, process-audit, account-watcher, live-peek).
+   main.py run_once me dono calls - run_all() + standalone.
+3. Ek edit-mistake pakdi gayi compile se: duplicate empty run_process_audit
+   def (IndentationError) - turant saaf kiya.
+
+Tests: manager-watch T1 watchdog stale -> bomb + ❌, T2 fresh managers pe
+zero false bomb. Suggestions T1-T6 SAB PASS (T6: suggestion alag standalone).
+py_compile + pyflakes clean, round-28 regression PASS, state zero pollution.
+
+Seekha: monitoring loop guard zaruri hai - jab monitor khud bhi monitored
+list me ho, apne bombs ko apni hi report me violation na banaye (self-bomb
+exclude filter).

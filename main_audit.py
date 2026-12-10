@@ -65,6 +65,14 @@ async def run_all(state: dict) -> dict:
         results["live_manager"] = {"ok": False, "error": type(exc).__name__}
         status_lines.append(f"❌ Live Peek Manager FAIL — {type(exc).__name__} (bomb laga)")
 
+    await _commit_umbrella_report(status_lines, results)
+    return results
+
+
+async def run_suggestions_standalone(state: dict) -> dict:
+    import errorbox
+    import executors
+
     try:
         import suggestion_manager as suggestion_manager_mod
 
@@ -72,21 +80,17 @@ async def run_all(state: dict) -> dict:
         if result.get("path"):
             with open(result["path"], encoding="utf-8") as handle:
                 await executors.commit_site_file(result["path"], handle.read())
-        if result.get("conclusion"):
-            results["suggestion_manager"] = {"ok": True, "topic": result.get("topic", ""), "voices": result.get("voices", 0)}
-            status_lines.append(
-                f"✅ Suggestion Manager chala — focus: {result.get('topic', '?')}, brains: {result.get('voices', 0)}/4"
+        if not result.get("conclusion"):
+            errorbox.record_error(
+                "suggestion_manager",
+                "council down (sab brains empty) - is round suggestion nahi bana",
+                heal="circuit breaker 5 min me auto-retry karega",
             )
-        else:
-            results["suggestion_manager"] = {"ok": False, "error": "council empty"}
-            status_lines.append("⚠️ Suggestion Manager — council down (bomb laga)")
+            return {"ok": False}
+        return {"ok": True, "topic": result.get("topic", ""), "voices": result.get("voices", 0)}
     except Exception as exc:
         logging_fail("suggestion_manager", exc)
-        results["suggestion_manager"] = {"ok": False, "error": type(exc).__name__}
-        status_lines.append(f"❌ Suggestion Manager FAIL — {type(exc).__name__} (bomb laga)")
-
-    await _commit_umbrella_report(status_lines, results)
-    return results
+        return {"ok": False, "error": type(exc).__name__}
 
 
 def logging_fail(name: str, exc: Exception) -> None:
@@ -118,7 +122,7 @@ async def _commit_umbrella_report(status_lines: list, results: dict) -> None:
             f"Updated: {time.strftime('%H:%M', time.gmtime(time.time() + 19800))} IST | "
             f"Managers theek: {ok_count}/{total} | Har kona bomb-wrapped",
             "",
-            f"Managers: {total} is chhat ke neeche (auditor, process-audit, account-watcher, live-peek, suggestion)",
+            f"Managers: {total} is chhat ke neeche (auditor, process-audit, account-watcher, live-peek) — suggestion manager alag khada hai",
             f"Status: {ok_count}/{total} theek" + ("" if ok_count == total else " — fail wale pe bombs lage"),
             "",
             SEP,
