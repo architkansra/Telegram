@@ -1146,3 +1146,13 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 3. Live verified: runs24h "2 ok / 2 fail / 24 cancel", pages "live (HTTP 200)",
    last commit age - sab real data pe kaam kar raha hai.
 4. Tests G1-G7 PASS. Compile OK.
+
+## Round: Watchdog ki daily report file (bomb-file jaisi)
+1. Naya file: state/watchdog/YYYY-MM-DD.md - har 15-min watchdog run apni
+   puri 9-line report is file me save karta hai (IST timestamp ke sath),
+   max 40 sections/day (purane auto-remove).
+2. Naya probe_problems(): GitHub-level errors ab bomb ledger me bhi jate hain -
+   failed runs 24h, Pages down, 3+ queued stuck - sab record_error("watchdog").
+3. commit_files(): report file + errors.jsonl dono auto-commit + push
+   (rebase-safe, bot ke cron commits ke sath conflict nahi).
+4. Tests W1-W5 PASS (file create/append/cap-40/probe-record/heal). Compile OK.

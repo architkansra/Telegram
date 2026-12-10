@@ -7,6 +7,8 @@ import time
 BRANCH = sys.argv[1] if len(sys.argv) > 1 else "main"
 STALE_SECONDS = 7200
 STATE_PATH = "state/state.json"
+WATCHDOG_DIR = os.path.join("state", "watchdog")
+MAX_SECTIONS = 40
 
 
 def load_state() -> dict:
@@ -245,15 +247,89 @@ def send_telegram(text: str) -> bool:
         return False
 
 
-def record_error(detail: str) -> None:
+def record_error(detail: str, heal: str = "agle watchdog run me dobara check hoga") -> None:
     try:
         import errorbox
 
-        errorbox.record_error(
-            "watchdog", detail, heal="bot run khud dispatch kar diya - resurrect ho gaya"
-        )
+        errorbox.record_error("watchdog", detail, heal=heal)
     except Exception:
         pass
+
+
+def probe_problems() -> int:
+    recorded = 0
+    try:
+        runs_line = runs_24h_line()
+        if "\U0001f534" in runs_line:
+            record_error(
+                f"GitHub Actions 24h me failed runs: {runs_line}",
+                heal="fail run ka log dekho - workflow error fix karo",
+            )
+            recorded += 1
+    except Exception:
+        pass
+    try:
+        pages = pages_line()
+        if not pages.startswith("live"):
+            record_error(
+                f"GitHub Pages down ya error: {pages}",
+                heal="Pages deployment check karo - Settings > Pages",
+            )
+            recorded += 1
+    except Exception:
+        pass
+    try:
+        queued = queued_count()
+        if queued >= 3:
+            record_error(
+                f"{queued} workflow runs QUEUED stuck",
+                heal="runner backlog - agle run me clear ho jayega",
+            )
+            recorded += 1
+    except Exception:
+        pass
+    return recorded
+
+
+def save_report_file(report: str) -> str:
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    ist = time.strftime("%H:%M", time.gmtime(time.time() + 5 * 3600 + 30 * 60))
+    os.makedirs(WATCHDOG_DIR, exist_ok=True)
+    path = os.path.join(WATCHDOG_DIR, f"{today}.md")
+    try:
+        with open(path, encoding="utf-8") as handle:
+            content = handle.read()
+        first_nl = content.find("\n")
+        header = content[:first_nl] if content.startswith("# ") else f"# \U0001f415 WATCHDOG TRACKER \u2014 {today}"
+        rest = content[first_nl:] if content.startswith("# ") else ""
+        sections = [s.rstrip() for s in rest.split("\n## ") if s.strip()]
+    except OSError:
+        header = f"# \U0001f415 WATCHDOG TRACKER \u2014 {today}"
+        sections = []
+    new_section = f"{ist} IST\n```\n{report}\n```"
+    sections = sections[-(MAX_SECTIONS - 1):] + [new_section]
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("\n\n".join([header] + [f"## {s}" for s in sections]) + "\n")
+    return path
+
+
+def commit_files() -> None:
+    subprocess.run(
+        ["git", "add", WATCHDOG_DIR, "state/errors.jsonl"], capture_output=True
+    )
+    staged = subprocess.run(
+        ["git", "diff", "--cached", "--quiet"], capture_output=True
+    )
+    if staged.returncode == 0:
+        return
+    subprocess.run(
+        ["git", "commit", "-m", "watchdog: 15-min report file + pipeline probe errors"],
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "pull", "--rebase", "origin", BRANCH], capture_output=True, timeout=120
+    )
+    subprocess.run(["git", "push", "origin", BRANCH], capture_output=True, timeout=120)
 
 
 def resurrect() -> bool:
@@ -269,28 +345,29 @@ def resurrect() -> bool:
     return proc.returncode == 0
 
 
-def commit_error() -> None:
-    subprocess.run(["git", "add", "state/errors.jsonl"], capture_output=True)
-    subprocess.run(
-        ["git", "commit", "-m", "watchdog: bot dead - resurrect dispatched"],
-        capture_output=True,
-    )
-    subprocess.run(["git", "push"], capture_output=True, timeout=120)
-
-
 def main() -> int:
     state = load_state()
     age = heartbeat_age(state)
     dead = age > STALE_SECONDS
     if dead:
         hours = int(age // 3600)
-        record_error(f"bot {hours}h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua")
-        commit_error()
+        record_error(
+            f"bot {hours}h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua",
+            heal="bot run khud dispatch kar diya - resurrect ho gaya",
+        )
+    probe_problems()
     report = build_report(resurrected=False)
     if dead:
         ok = resurrect()
-        report += "\n⚡ RESURRECTED - bot run dispatch ho gaya" if ok else "\n❌ RESURRECT FAIL - manual dekho"
+        report += "\n\u26a1 RESURRECTED - bot run dispatch ho gaya" if ok else "\n\u274c RESURRECT FAIL - manual dekho"
         print("WATCHDOG: bot resurrect", "OK" if ok else "FAIL")
+    try:
+        path = save_report_file(report)
+        print("report file:", path)
+        commit_files()
+    except Exception as exc:
+        print(f"report file/commit fail: {type(exc).__name__}: {exc}")
+        record_error(f"watchdog file/commit fail: {type(exc).__name__}: {str(exc)[:120]}")
     send_telegram(report)
     return 0
 
