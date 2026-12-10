@@ -304,7 +304,55 @@
       "since": "2026-12-10T19:19:06Z",
       "last_reminded": 1796930433.53279,
       "status": "open"
+    },
+    {
+      "id": "user:1796930546",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T19:22:26Z",
+      "last_reminded": 1796930599.616035,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930562",
+      "title": "[live:social] Provide the actual published post text/content from the social account so I can peek and judge properly.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:22:42Z",
+      "last_reminded": 1796930599.616035,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930573",
+      "title": "[live:star_subscriptions] Replace with actual text/content from the Telegram post saanchitagents/10 or delete this broken embed",
+      "category": "fix_order",
+      "since": "2026-12-10T19:22:53Z",
+      "last_reminded": 1796930599.616035,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930587",
+      "title": "[live:stars_paid_media] Replace with actual text content from Telegram post saanchitagents/9 or write a native post for this platform",
+      "category": "fix_order",
+      "since": "2026-12-10T19:23:07Z",
+      "last_reminded": 1796930599.616035,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930588",
+      "title": "[live:telegram_channel] Remove the post entirely and replace it with a proper, complete, human-written message.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:23:08Z",
+      "last_reminded": 1796930599.616035,
+      "status": "open"
+    },
+    {
+      "id": "user:1796930589",
+      "title": "[live:telegraph] Remove this post from the live site",
+      "category": "fix_order",
+      "since": "2026-12-10T19:23:09Z",
+      "last_reminded": 1796930599.616035,
+      "status": "open"
     }
   ],
-  "updated": "2026-12-10T19:20:33Z"
+  "updated": "2026-12-10T19:23:19Z"
 }
