@@ -1363,3 +1363,23 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 4. Tests: auditor A, reminder R, watchdog W/D ALL PASS. managers M ka
    sirf M2c fail (purana watchdog-error ledger test-data chahiye -
    pollution, not regression). Compile OK.
+
+## Round: Subsystem audit REDO 2 (AST sweep - silent excepts)
+AST scan se poore codebase ke silent except handlers nikale
+(14 main.py + 7 executors + 1 settings). Verdict:
+1. 6 REAL gaps => bombs lagaye:
+   - main.py approval reminder nag send fail => record_error("approvals")
+   - main.py agent ledger Pages commit fail => record_error("pages")
+   - main.py state.json Pages commit fail => bomb (data-stale risk)
+   - main.py firedrill ledger commit fail => record_error("pages")
+   - settings.py overrides.json corrupt => record_error("settings")
+     (pace fixes silently lost ho rahe the)
+   - executors.py gumroad file attach fail => record_error("gumroad")
+     (bina design file ke product live ho sakta tha - customer-facing!)
+2. Baaki silent excepts jaan-boojh kar rehne diye (valid fallbacks):
+   CHAT_ID parse fallthrough, card send fail (already bombed upstream
+   + resend queue), cosmetic reply_markup edit, font/PIL fallbacks,
+   X token decrypt fallback, firedrill drill-results (already
+   record_event ho rahe hain), user-command typos (reply jaata hai).
+3. Compile OK, imports verified. Tests previous round jaise
+   (pollution-only fails).

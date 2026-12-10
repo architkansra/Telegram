@@ -15,8 +15,18 @@ class Settings:
             try:
                 with open(self.path, "r", encoding="utf-8") as handle:
                     self.overrides = json.load(handle)
-            except (json.JSONDecodeError, OSError):
+            except (json.JSONDecodeError, OSError) as exc:
                 self.overrides = {}
+                try:
+                    import errorbox
+
+                    errorbox.record_error(
+                        "settings",
+                        f"overrides.json unreadable - pace fixes lost: {type(exc).__name__}: {str(exc)[:100]}",
+                        heal="file corrupt hai - managers pace fix dobara likh denge",
+                    )
+                except Exception:
+                    pass
 
     def get(self, job: str, key: str):
         return self.overrides.get(job, {}).get(key)

@@ -1155,6 +1155,16 @@ async def exec_gumroad(proposal: Proposal) -> str:
                         )
             except Exception as exc:
                 logging.warning("gumroad file attach skipped: %s", exc)
+                try:
+                    import errorbox
+
+                    errorbox.record_error(
+                        "gumroad",
+                        f"product FILE ATTACH fail - bina design file ke product live ho sakta hai: {type(exc).__name__}: {str(exc)[:120]}",
+                        heal="gumroad dashboard me file manually attach karo",
+                    )
+                except Exception:
+                    pass
     published = product.get("published")
     warning = data.get("warning") or product.get("warning")
     url = product.get("short_url") or product.get("preview_url") or ""

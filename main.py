@@ -604,8 +604,12 @@ async def run_once() -> None:
                         text=("\u23f3 Yaad dilao: \"" + prop.title[:100] + "\" 6 ghante se "
                               "tumhare Yes/No ka intezaar kar raha hai. /pending se dekho."),
                     )
-                except Exception:
-                    pass
+                except Exception as exc:
+                    errorbox.record_error(
+                        "approvals",
+                        f"approval reminder nag send fail ({prop.title[:60]}): {type(exc).__name__}: {str(exc)[:100]}",
+                        heal="Telegram API / chat_id check karo",
+                    )
     for pid in list(reminders):
         if pid not in active_ids:
             del reminders[pid]
@@ -760,14 +764,20 @@ async def _fire_drill_loop(agents: list, execute, summarize) -> list:
                     with open(ledger_path, encoding="utf-8") as handle:
                         content = handle.read()
                     await executors.commit_site_file(ledger_path, content)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    errorbox.record_error(
+                        "pages",
+                        f"agent ledger commit fail ({ledger_path}): {type(exc).__name__}: {str(exc)[:100]}",
+                    )
         try:
             await executors.commit_site_file(
                 "state/state.json", json_mod.dumps(state, indent=2)
             )
-        except Exception:
-            pass
+        except Exception as exc:
+            errorbox.record_error(
+                "pages",
+                f"state.json Pages commit fail: {type(exc).__name__}: {str(exc)[:100]} - data stale ho sakta hai",
+            )
 
     def _mark_done(work: str) -> None:
         done.add(work)
@@ -879,8 +889,12 @@ async def fire_drill() -> None:
             try:
                 with open(ledger_path, encoding="utf-8") as handle:
                     await executors.commit_site_file(ledger_path, handle.read())
-            except Exception:
+            except Exception as exc:
                 logging.exception("firedrill ledger commit fail: %s", ledger_path)
+                errorbox.record_error(
+                    "pages",
+                    f"firedrill ledger commit fail ({ledger_path}): {type(exc).__name__}: {str(exc)[:100]}",
+                )
     await application.shutdown()
 
 
