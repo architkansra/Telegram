@@ -1,1 +1,5 @@
-{}
+{
+  "wordpress": {
+    "interval_seconds": 25920
+  }
+}
