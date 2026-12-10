@@ -14,7 +14,9 @@
       "433dc4162d52b3b8"
     ]
   },
-  "last_run": {},
+  "last_run": {
+    "article": 1796896235.4921007
+  },
   "firedrill_done": [
     "ads_revenue",
     "affiliate_deals",
@@ -23,11 +25,9 @@
     "bluesky",
     "buttondown",
     "devto",
-    "github_sponsors",
     "gumroad",
     "hashnode",
     "itchio",
-    "mini_app",
     "pinterest",
     "printify",
     "rapidapi",
@@ -41,5 +41,19 @@
     "tumblr",
     "wordpress",
     "x"
-  ]
+  ],
+  "heartbeat": 1796896235.2211127,
+  "pending_reminders": {},
+  "today": {
+    "date": "2026-12-10",
+    "counts": {
+      "article": 1
+    },
+    "posted": {
+      "article": 1
+    },
+    "failed": {},
+    "draft": {},
+    "last_link": {}
+  }
 }
