@@ -52,3 +52,6 @@
 {"type": "reject", "id": "star_subscriptions", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T02:09:05Z"}
 {"type": "firedrill", "id": "star_subscriptions", "detail": "draft ready: Subscriber-only post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T02:09:05Z"}
 {"type": "firedrill_result", "id": "star_subscriptions", "detail": "failed: channel send fail: BadRequest: Chat not found - channel admin permission aur @username check karo\nArchive: drafts/star_subscriptions/2026-12", "ts": "2026-12-10T02:09:07Z"}
+{"type": "reject", "id": "suggested_posts", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T02:11:51Z"}
+{"type": "firedrill", "id": "suggested_posts", "detail": "draft ready: Suggested posts checklist: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T02:11:51Z"}
+{"type": "firedrill_result", "id": "suggested_posts", "detail": "posted: Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.\nArchive: drafts/suggested_posts/2026-12-10-021151-how-muc", "ts": "2026-12-10T02:11:52Z"}
