@@ -164,7 +164,7 @@ async def exec_hashnode(proposal: Proposal) -> str:
     endpoint = "https://gql.hashnode.com"
     headers = {"Authorization": config.HASHNODE_API_KEY, "Content-Type": "application/json"}
     tags = _devto_tags(proposal.payload.get("topic", ""))
-    async with httpx.AsyncClient(timeout=60) as client:
+    async with httpx.AsyncClient(timeout=60, follow_redirects=True) as client:
         pub_res = await client.post(
             endpoint,
             headers=headers,

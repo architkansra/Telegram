@@ -887,3 +887,14 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    hota hai. Flag abhi bhi armed - agli cycle baaki works (x, telegram_channel,
    pinterest, printify, itchio, gumroad, apify, rapidapi, article, stars...)
    fire karegi.
+
+## Round: Drill phase-1 results (14/21) + hashnode fix
+1. 3 drill runs (50-min timeout each) ne 14 works fire kiye - saare results
+   ledger me safe. Posted: devto, wordpress, bluesky, article, report,
+   social(simulated), buttondown/suggested_posts draft. Failed: hashnode 301,
+   tumblr 401, pinterest 401 (24h token expire), x keys missing,
+   telegram_channel/stars "Chat not found", 6 propose-timeouts (brain 429).
+2. Hashnode fix: httpx follow_redirects=True (gql.hashnode.com 301 follow).
+3. Baaki faults user-action chahiye: X secrets verify (exact naam), Pinterest
+   naya token ya pending, channel me bot admin, Tumblr re-auth.
+4. Drill resumable - flag armed, agli cycles baaki works fire karengi.
