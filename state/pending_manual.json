@@ -1,6 +1,46 @@
 {
   "items": [
     {
+      "id": "user:1796946874",
+      "title": "[live:social] Provide the actual published post text/URL for the 'social' work so I can peek and judge against siblings.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:54:34Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796946857",
+      "title": "[live:bluesky] Provide the actual Bluesky post text/URL to evaluate against sibling posts for duplication, completeness, and human tone",
+      "category": "fix_order",
+      "since": "2026-12-10T23:54:17Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796946849",
+      "title": "[live:wordpress] Replace with actual human-written content specific to this work, or delete this placeholder post.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:54:09Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796946833",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:53:53Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796946832",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:53:52Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796946635",
       "title": "[live:telegraph] Delete this post immediately; it duplicates content from devto and wordpress and is incomplete.",
       "category": "fix_order",
@@ -37,22 +77,6 @@
       "title": "[live:social] Provide the actual published post content (text/link) for the 'social' work to proceed with review.",
       "category": "fix_order",
       "since": "2026-12-10T23:49:10Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796946541",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:49:01Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796946538",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:48:58Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -1275,6 +1299,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T23:51:36Z",
+  "updated": "2026-12-10T23:55:19Z",
   "last_digest": 1796944362.0771444
 }
