@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 03:05 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 18 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:14 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 19 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T19:39] live manager: other - No live post content provided for social work — cannot judge missing text
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Provide the actual published social post content (text, link, or screenshot) for evaluation
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:44] live manager: other - No social post content or URL provided for review — cannot judge without the live post to peek at.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 18 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T21:33] live manager: broken - Social post content missing from live peek — cannot judge without actual published text.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Provide the live social post content (text, image caption, link) for evaluation.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T21:43] 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: You don't have to want to be a developer to build something 
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: agle cycle me fresh topic + fresh draft auto-try hoga
   - manager action: escalated: Mistral deep-check pending
 
