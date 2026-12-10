@@ -54,7 +54,8 @@
       "category": "setup",
       "since": "2026-12-10T19:36:31Z",
       "last_reminded": 1796931391.4291813,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "expiry:PINTEREST_TOKEN",
@@ -103,7 +104,63 @@
       "since": "2026-12-10T19:36:31Z",
       "last_reminded": 1796931391.4291813,
       "status": "open"
+    },
+    {
+      "id": "user:1796931544",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T19:39:04Z",
+      "last_reminded": 1796931687.3322809,
+      "status": "open"
+    },
+    {
+      "id": "user:1796931562",
+      "title": "[live:social] Provide the actual published social post content (text, link, or screenshot) for evaluation",
+      "category": "fix_order",
+      "since": "2026-12-10T19:39:22Z",
+      "last_reminded": 1796931687.3322809,
+      "status": "open"
+    },
+    {
+      "id": "user:1796931577",
+      "title": "[live:star_subscriptions] Replace embed with actual post text/content from saanchitagents/10 or publish native version",
+      "category": "fix_order",
+      "since": "2026-12-10T19:39:37Z",
+      "last_reminded": 1796931687.3322809,
+      "status": "open"
+    },
+    {
+      "id": "user:1796931596",
+      "title": "[live:stars_paid_media] Replace with the actual Telegram post content (text/media from saanchitagents/9) or delete this broken embed.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:39:56Z",
+      "last_reminded": 1796931687.3322809,
+      "status": "open"
+    },
+    {
+      "id": "user:1796931602",
+      "title": "[live:telegram_channel] Replace with actual Telegram post text/content from @saanchitagents/8, not the embed code",
+      "category": "fix_order",
+      "since": "2026-12-10T19:40:02Z",
+      "last_reminded": 1796931687.3322809,
+      "status": "open"
+    },
+    {
+      "id": "user:1796931616",
+      "title": "[live:telegraph] Complete the EY Trend Radar table with all four findings and finish the article sections; republish full piece.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:40:16Z",
+      "last_reminded": 1796931687.3322809,
+      "status": "open"
+    },
+    {
+      "id": "user:1796931627",
+      "title": "[live:wordpress] Delete this placeholder post; publish the intended real content for this work",
+      "category": "fix_order",
+      "since": "2026-12-10T19:40:27Z",
+      "last_reminded": 1796931687.3322809,
+      "status": "open"
     }
   ],
-  "updated": "2026-12-10T19:36:31Z"
+  "updated": "2026-12-10T19:41:27Z"
 }
