@@ -15,3 +15,6 @@
 {"type": "firedrill", "id": "bluesky", "detail": "draft ready: Bluesky post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T00:59:27Z"}
 {"type": "firedrill_result", "id": "bluesky", "detail": "posted: Bluesky pe post LIVE: https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4bofa3whc22\nArchive: drafts/bluesky/2026-12-10-005928-how-", "ts": "2026-12-10T00:59:30Z"}
 {"type": "link_content_ok", "id": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4bofa3whc22 (8/8 keywords, 526 chars)", "ts": "2026-12-10T00:59:30Z"}
+{"type": "reject", "id": "tumblr", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:07:23Z"}
+{"type": "firedrill", "id": "tumblr", "detail": "draft ready: Tumblr post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:07:23Z"}
+{"type": "firedrill_result", "id": "tumblr", "detail": "failed: Tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthorized\",\"code\":1009,\"detail\":\"Unable to au", "ts": "2026-12-10T01:07:25Z"}
