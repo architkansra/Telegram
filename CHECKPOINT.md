@@ -1008,3 +1008,26 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    auto-commit karta hai - purani dino ki files bhi git history me safe.
 3. Test: asli ledger se render - pages 401 commit-fail bhi pakda (wo purane
    failed runs ka asli issue tha). Compile OK.
+
+## Round: Head-to-toe micro-corner audit - 6 missing bombs + 1 real bug fix
+1. REAL BUG FIX: errorbox proactive_scan setup-probe `work.keys_required` ->
+   `work.requires` (Work dataclass me field ka naam `requires` hai - purana
+   probe har run AttributeError se mar raha tha, missing-key bomb kabhi fire
+   nahi hota tha).
+2. BOMB B1 (llm.brain): saare 4 brains (nim/gemini/groq/github_models) empty ->
+   "SAAARE BRAINS DOWN" error + heal note. council no-brains fallback bhi
+   record karta hai.
+3. BOMB B2 (errorbox._pace_probe, proactive_scan se): 18:00 UTC ke baad din me
+   1 baar - har active work ka expected pace (86400/interval) vs posted; 50%
+   se piche -> "pace_behind" event. pace_mark day-flag se dedupe.
+4. BOMB B3 (executors._verify_pages_url): rapidapi data file + mini_app site
+   commit ke baad live Pages URL GET - 404/empty -> "pages_url_404" event +
+   error (Pages build pending note ke saath); live -> "pages_url_ok" event.
+5. BOMB B4 (exec_affiliate): content me koi Amazon link nahi -> "no_amazon_link"
+   event + error (tag missing prompt-fix heal ke saath).
+6. BOMB B5 (check_earnings): buttondown subscriber poll - count badhe to
+   "naya subscriber" sale-event; poll fail -> error.
+7. BOMB B6 (check_earnings): gumroad /v2/products poll - unpublished drafts
+   mile to "DRAFT me atke" error (payout/email-confirm heal note).
+8. Test: /tmp/test_microbombs.py (9 checks) SAB PASS. Purane 10 suites PASS.
+   Compile OK.

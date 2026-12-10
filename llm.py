@@ -218,7 +218,17 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         text = final_text(await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600))
         if text:
             return text
-    return final_text(await _github_models(messages, 0.8, 1600))
+    text = final_text(await _github_models(messages, 0.8, 1600))
+    if text:
+        return text
+    import errorbox
+
+    errorbox.record_error(
+        "brain",
+        "SAAARE BRAINS DOWN (nim+gemini+groq+github_models sab empty) - content generation ruk gaya",
+        heal="quota/key check karo - circuit breaker 5 min me auto-retry karega",
+    )
+    return ""
 
 
 async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
@@ -366,6 +376,13 @@ async def council_fix(content: str, work_label: str, brief: str, topic: str, big
         return content, True
     if not healthy_approvals:
         logging.warning("council: koi brain available nahi tha — human last-resort")
+        import errorbox
+
+        errorbox.record_error(
+            "brain",
+            "council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback",
+            heal="kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo",
+        )
         return content, False
     feedbacks = []
     if healthy1 and not ok1 and iss1:

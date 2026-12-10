@@ -345,10 +345,48 @@ def proactive_scan(state: dict, agents: list) -> None:
                 )
             state["daily_circle_mark"] = today_date
 
+    _pace_probe(state)
+
     for work in works.CATALOG:
-        for key in work.keys_required:
+        for key in work.requires:
             if not getattr(config, key, ""):
                 record_error("setup", f"missing key {key} for work {work.name}", heal="GitHub secrets me add karo")
+
+
+def _pace_probe(state: dict) -> None:
+    import config
+    import works
+
+    now = time.time()
+    if time.gmtime(now).tm_hour < 18:
+        return
+    today_date = time.strftime("%Y-%m-%d", time.gmtime())
+    today_state = state.get("today", {})
+    if today_state.get("date") != today_date:
+        return
+    if state.get("pace_mark") == today_date:
+        return
+    posted = today_state.get("posted", {})
+    behind = []
+    for work in works.CATALOG:
+        if any(not getattr(config, key, "") for key in work.requires):
+            continue
+        interval = work.interval_seconds or 0
+        if interval <= 0:
+            continue
+        expected = int((now % 86400) // interval)
+        if expected < 2:
+            continue
+        done = posted.get(work.name, 0)
+        if done < int(expected * 0.5):
+            behind.append(f"{work.name} {done}/{expected}")
+    if behind:
+        record_event(
+            "pace_behind",
+            today_date,
+            f"din ke ant me pace se piche: {', '.join(behind)} - agli run meexecutor errors dekho",
+        )
+    state["pace_mark"] = today_date
 
 
 async def check_earnings(state: dict) -> list:
@@ -376,6 +414,45 @@ async def check_earnings(state: dict) -> list:
                 record_error("earnings", f"gumroad poll fail HTTP {res.status_code}")
         except Exception as exc:
             record_error("earnings", f"gumroad poll error {type(exc).__name__}")
+
+        try:
+            async with httpx.AsyncClient(timeout=20) as client:
+                prods = await client.get(
+                    "https://api.gumroad.com/v2/products",
+                    params={"access_token": config.GUMROAD_ACCESS_TOKEN, "limit": 50},
+                )
+            if prods.status_code == 200:
+                products = prods.json().get("products", [])
+                drafts = [p for p in products if not p.get("published", True)]
+                if drafts:
+                    names = ", ".join((p.get("name") or "?")[:40] for p in drafts[:3])
+                    record_error(
+                        "gumroad",
+                        f"{len(drafts)} product abhi bhi DRAFT me atke hain ({names})",
+                        heal="payout method connect + email confirm hona chahiye - next run auto-enable try karega",
+                    )
+            else:
+                record_error("earnings", f"gumroad products poll fail HTTP {prods.status_code}")
+        except Exception as exc:
+            record_error("earnings", f"gumroad products poll error {type(exc).__name__}")
+
+    if config.BUTTONDOWN_API_KEY:
+        try:
+            async with httpx.AsyncClient(timeout=20) as client:
+                subs = await client.get(
+                    "https://api.buttondown.email/v1/subscribers",
+                    headers={"Authorization": f"Token {config.BUTTONDOWN_API_KEY}"},
+                )
+            if subs.status_code == 200:
+                count = int(subs.json().get("count", 0))
+                prev = earnings.get("buttondown_subs", 0)
+                if count > prev and prev:
+                    events.append(("buttondown", f"{count - prev} naya subscriber! total {count}"))
+                earnings["buttondown_subs"] = count
+            else:
+                record_error("earnings", f"buttondown poll fail HTTP {subs.status_code}")
+        except Exception as exc:
+            record_error("earnings", f"buttondown poll error {type(exc).__name__}")
 
     if config.PRINTIFY_TOKEN:
         try:

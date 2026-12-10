@@ -466,8 +466,18 @@ async def exec_affiliate(proposal: Proposal) -> str:
         return _key_missing("Amazon Associates", keys)
     content = proposal.payload.get("content", proposal.body)
     deal_links = re.findall(r"https?://(?:www\.)?amazon\.\S+", content)
-    for link in deal_links[:5]:
-        errorbox.record_event("affiliate", "amazon", link[:150])
+    if deal_links:
+        for link in deal_links[:5]:
+            errorbox.record_event("affiliate", "amazon", link[:150])
+    else:
+        errorbox.record_event(
+            "no_amazon_link", "affiliate_deals", "deal post me koi Amazon link nahi - earning zero rahegi"
+        )
+        errorbox.record_error(
+            "affiliate_deals",
+            "approved deal content me koi Amazon affiliate link nahi mila (tag missing?)",
+            heal="draft generator prompt check karo - link me ?tag=AMAZON_PARTNER_TAG hona chahiye",
+        )
     result = await _send_channel(content)
     link_note = f" {len(deal_links)} Amazon links tracked." if deal_links else " Content me koi Amazon link nahi mila."
     path = await _archive(proposal)
@@ -716,6 +726,7 @@ async def exec_rapidapi(proposal: Proposal) -> str:
             f"Data live hai: {_pages_url()}api/{slug}.json Draft safe: {path}",
             path,
         )
+    await _verify_pages_url(f"{_pages_url()}api/{slug}.json", "rapidapi")
     data = response.json() if response.headers.get("content-type", "").startswith("application/json") else {}
     api_id = data.get("id") or data.get("api_id") or ""
     hub_link = f"https://rapidapi.com/{api_id}" if api_id else "https://rapidapi.com/developer/dashboard"
@@ -755,6 +766,7 @@ async def exec_mini_app(proposal: Proposal) -> str:
             "Draft safe: " + path,
             path,
         )
+    await _verify_pages_url(pages_url, "mini_app")
     bot = _bot()
     if bot is None:
         return _archived(f"Mini App site live: {pages_url} (menu button agli run pe attach hoga). Draft safe: {path}", path)
@@ -918,6 +930,29 @@ async def commit_site_file(path: str, content: str) -> bool:
 def _pages_url() -> str:
     owner, name = config.GITHUB_REPO.split("/", 1)
     return f"https://{owner}.github.io/{name}/"
+
+
+async def _verify_pages_url(url: str, work: str) -> None:
+    import errorbox
+
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=True) as client:
+            response = await client.get(url, headers={"User-Agent": "Mozilla/5.0"})
+        if response.status_code >= 400:
+            errorbox.record_event(
+                "pages_url_404",
+                work,
+                f"{url} HTTP {response.status_code} - Pages build abhi chal raha hoga, agli run me re-check",
+            )
+            errorbox.record_error(
+                work,
+                f"Pages URL abhi live nahi ({url} HTTP {response.status_code})",
+                heal="2-3 min baad khud build ho jata hai - agle run pe kaam theek ho to ignore",
+            )
+        else:
+            errorbox.record_event("pages_url_ok", work, f"{url} live (HTTP {response.status_code})")
+    except Exception as exc:
+        errorbox.record_event("pages_url_404", work, f"{url} check fail: {type(exc).__name__}")
 
 
 def _storefront_html() -> str:
