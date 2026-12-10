@@ -216,6 +216,25 @@ def audit() -> dict:
             heal="reminder.py import error dekho",
         )
 
+    try:
+        import master as master_mod
+
+        m_age = master_mod.last_master_age()
+        if m_age > 2.5 * 3600:
+            findings.append(
+                ("🔴", f"master report {int(m_age / 3600)}h+ purani - 2h cycle miss ho raha hai")
+            )
+            errorbox.record_error(
+                "auditor", f"master report stale: {int(m_age / 60)} min",
+                heal="bot run me master_mod.run() chalna chahiye (2h timer)",
+            )
+    except Exception as exc:
+        errorbox.record_error(
+            "auditor",
+            f"master audit fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="master.py import error dekho",
+        )
+
     bomb_path = os.path.join(config.STATE_DIR, "bombs", time.strftime("%Y-%m-%d") + ".md")
     bomb_age = _age(bomb_path)
     if bomb_age > BOMB_FRESH_SECONDS:

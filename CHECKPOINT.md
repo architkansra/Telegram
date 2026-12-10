@@ -1232,3 +1232,19 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 7. Tests R1-R12 PASS (26 items detect hue sandbox me, digest/spam-safe/
    add/done/auditor-catch/state-bomb/watchdog-line). R10 test-string
    mismatch tha, live debug se finding confirm hui. Compile OK.
+
+## Round: Master Report (har 2 ghante, ek message me poora picture)
+1. Naya master.py: 2h timer pe ek consolidated Telegram report -
+   Bot/Actions (watchdog probes) -> Auditor findings -> Managers
+   (kon theek, kon dikkat me) -> Bombs 24h (errors + events) -> Pending
+   manual (reminder) -> "TERA KAAM" (jo bot fix nahi kar sakta).
+2. Timer spam-safe: state['last_master'], 2h me ek hi report (live test).
+   Files: state/master/YYYY-MM-DD.md (12 sections/day cap) + latest.md,
+   dono Pages pe commit.
+3. Naya command /master (on-demand fresh report, timer reset nahi hota).
+   Command pe bomb.
+4. Auditor master report ko bhi audit karta hai: 2.5h+ stale => RED +
+   bomb (live catch verified).
+5. Master ke apne bombs: build/save fail => record_error("master").
+6. Tests M1-M9 PASS (sab sections, 2h timer, files, auditor stale catch,
+   bomb ledger). Compile OK.

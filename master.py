@@ -1,0 +1,237 @@
+"""Master Report - har 2 ghante, EK message me poora picture.
+
+Sections: Bot/Actions (watchdog) -> Auditor -> Managers -> Bombs -> Reminders
+-> Overdue -> "Tera kaam" (jo bot fix nahi kar sakta, manual list).
+File: state/master/YYYY-MM-DD.md (cap 12 sections/day) + latest.md.
+Auditor master report ko bhi audit karta hai (stale => RED + bomb).
+"""
+
+import json
+import os
+import time
+
+import config
+import errorbox
+
+MASTER_EVERY = 2 * 3600
+MASTER_DIR = os.path.join(config.STATE_DIR, "master")
+STATE_PATH = os.path.join(config.STATE_DIR, "state.json")
+MAX_SECTIONS = 12
+
+SEP = "━━━━━━━━━━━━━━━━━━━━"
+
+
+def _load_state() -> dict:
+    try:
+        with open(STATE_PATH, encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return {}
+
+
+def _ist_now() -> str:
+    return time.strftime("%H:%M", time.gmtime(time.time() + 5 * 3600 + 30 * 60))
+
+
+def _bot_section() -> list:
+    try:
+        import watchdog
+
+        state = watchdog.load_state()
+        age = watchdog.heartbeat_age(state)
+        alive = (
+            f"🚨 DEAD ({int(age // 3600)}h+)"
+            if age > watchdog.STALE_SECONDS
+            else f"ALIVE ({int(age / 60)} min pehle run)"
+        )
+        return [
+            f"🤖 Bot: {alive}",
+            f"⚙️ Last Actions: {watchdog.last_action_run()}",
+            f"🔁 Runs 24h: {watchdog.runs_24h_line()}",
+            f"⏳ Queued: {watchdog.queued_count()}",
+            f"📄 Pages: {watchdog.pages_line()}",
+        ]
+    except Exception as exc:
+        return [f"🤖 Bot section fail: {type(exc).__name__}: {str(exc)[:100]}"]
+
+
+def _auditor_section() -> list:
+    try:
+        import auditor
+
+        result = auditor.audit()
+        lines = [
+            f"🕵️ AUDITOR: {result['ok']}🟢 {result['yellow']}⚠️ {result['red']}🔴 managers",
+        ]
+        for level, text in result["findings"][:5]:
+            lines.append(f"   {level} {text}")
+        if len(result["findings"]) > 5:
+            lines.append(f"   +{len(result['findings']) - 5} more (/auditor)")
+        return lines
+    except Exception as exc:
+        return [f"🕵️ Auditor section fail: {type(exc).__name__}: {str(exc)[:100]}"]
+
+
+def _managers_section(state: dict) -> list:
+    try:
+        today = state.get("today", {})
+        last_run = state.get("last_run", {})
+        try:
+            import works
+
+            catalog = works.CATALOG
+        except Exception as exc:
+            return [f"🧑‍💼 Managers section fail: {type(exc).__name__}"]
+
+        rows = []
+        now = time.time()
+        for w in catalog:
+            t = today.get(w.name, {})
+            posted = sum((t.get("posted") or {}).values()) if isinstance(t.get("posted"), dict) else (t.get("posted") or 0)
+            failed = sum((t.get("failed") or {}).values()) if isinstance(t.get("failed"), dict) else (t.get("failed") or 0)
+            last = last_run.get(w.name, 0)
+            overdue = (not last) or (now - last > w.interval_seconds * 1.5)
+            if failed or overdue or posted == 0:
+                flag = "🔴" if (failed or overdue) else "🟡"
+                age = f", {int((now - last) / 3600)}h se run nahi" if last else ", kabhi nahi chala"
+                rows.append((flag, f"{w.name}: {posted}✓/{failed}✗{age if overdue else ''}"))
+        lines = []
+        if rows:
+            lines.append(f"🧑‍💼 MANAGERS ({len(rows)} works me dikkat, {len(catalog) - len(rows)} theek):")
+            for flag, text in rows[:6]:
+                lines.append(f"   {flag} {text}")
+            if len(rows) > 6:
+                lines.append(f"   +{len(rows) - 6} more")
+        else:
+            lines.append(f"🧑‍💼 MANAGERS: sab {len(catalog)} works theek ✅")
+        return lines
+    except Exception as exc:
+        return [f"🧑‍💼 Managers section fail: {type(exc).__name__}: {str(exc)[:100]}"]
+
+
+def _bombs_section() -> list:
+    try:
+        import watchdog
+
+        errs = watchdog.errors_line()
+        events_24h = {}
+        cutoff = time.strftime(
+            "%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 24 * 3600)
+        )
+        for m in errorbox.load_messages(200):
+            if m.get("ts", "") >= cutoff:
+                kind = m.get("type", "?")
+                events_24h[kind] = events_24h.get(kind, 0) + 1
+        lines = [f"💣 BOMBS 24h: {errs}"]
+        if events_24h:
+            top = sorted(events_24h.items(), key=lambda kv: -kv[1])[:5]
+            lines.append("   events: " + ", ".join(f"{k} x{v}" for k, v in top))
+        return lines
+    except Exception as exc:
+        return [f"💣 Bombs section fail: {type(exc).__name__}: {str(exc)[:100]}"]
+
+
+def _reminder_section() -> tuple[list, list]:
+    try:
+        import reminder
+
+        result = reminder.scan()
+        open_items = [i for i in result["items"] if i.get("status") != "done"]
+        due = reminder.due_items(result["items"])
+        lines = [f"🔔 PENDING MANUAL: {len(open_items)} items ({len(due)} remind hone wale)"]
+        for item in open_items[:6]:
+            lines.append(f"   • [{item.get('category', 'other')}] {item['title'][:90]}")
+        if len(open_items) > 6:
+            lines.append(f"   +{len(open_items) - 6} more (/reminders)")
+        manual = [i for i in open_items if i.get("category") in ("key", "setup", "payment", "monetization", "expiry", "approval", "other")]
+        return lines, manual
+    except Exception as exc:
+        return [f"🔔 Reminder section fail: {type(exc).__name__}: {str(exc)[:100]}"], []
+
+
+def build_report() -> str:
+    state = _load_state()
+    manual_items = []
+    lines = [f"📊 MASTER REPORT — {_ist_now()} IST (har 2 ghante)", SEP]
+
+    lines.extend(_bot_section())
+    lines.append(SEP)
+    lines.extend(_auditor_section())
+    lines.append(SEP)
+    lines.extend(_managers_section(state))
+    lines.append(SEP)
+    lines.extend(_bombs_section())
+    lines.append(SEP)
+    reminder_lines, manual_items = _reminder_section()
+    lines.extend(reminder_lines)
+    lines.append(SEP)
+
+    if manual_items:
+        lines.append("👉 TERA KAAM (ye bot fix nahi kar sakta — tumhe karna hai):")
+        for item in manual_items[:8]:
+            lines.append(f"   ☝️ {item['title']}")
+        if len(manual_items) > 8:
+            lines.append(f"   +{len(manual_items) - 8} more (/reminders)")
+    else:
+        lines.append("👉 Tera koi manual kaam pending nahi — sab bots sambhal rahe hain ✅")
+
+    return "\n".join(lines)
+
+
+def _save_files(report: str) -> tuple[str, str]:
+    os.makedirs(MASTER_DIR, exist_ok=True)
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    daily = os.path.join(MASTER_DIR, f"{today}.md")
+    ist = _ist_now()
+    section = f"## {ist} IST\n\n```\n{report}\n```"
+    try:
+        with open(daily, encoding="utf-8") as handle:
+            content = handle.read()
+        first_nl = content.find("\n")
+        header = content[:first_nl] if content.startswith("# ") else f"# 📊 MASTER REPORTS — {today}"
+        rest = content[first_nl:] if content.startswith("# ") else ""
+        sections = [s.rstrip() for s in rest.split("\n## ") if s.strip()]
+    except OSError:
+        header = f"# 📊 MASTER REPORTS — {today}"
+        sections = []
+    sections = sections[-(MAX_SECTIONS - 1):] + [section]
+    with open(daily, "w", encoding="utf-8") as handle:
+        handle.write("\n\n".join([header] + [f"## {s}" for s in sections]) + "\n")
+    latest = os.path.join(MASTER_DIR, "latest.md")
+    with open(latest, "w", encoding="utf-8") as handle:
+        handle.write(report + "\n")
+    return daily, latest
+
+
+def run(state: dict | None = None) -> str:
+    state = state if state is not None else _load_state()
+    last = state.get("last_master", 0) or 0
+    now = time.time()
+    if now - last < MASTER_EVERY:
+        return ""
+    try:
+        report = build_report()
+        daily, latest = _save_files(report)
+        state["last_master"] = now
+        errorbox.record_event("master_report", "master", f"2h master report bheji ({len(report)} chars)")
+        return report
+    except Exception as exc:
+        errorbox.record_error(
+            "master",
+            f"master report build/save fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle run pe dobara try hoga",
+        )
+        return ""
+
+
+def daily_paths() -> list:
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    return [os.path.join(MASTER_DIR, f"{today}.md"), os.path.join(MASTER_DIR, "latest.md")]
+
+
+def last_master_age() -> float:
+    latest = os.path.join(MASTER_DIR, "latest.md")
+    try:
+        return time.time() - os.path.getmtime(latest)
+    except OSError:
+        return 1e12

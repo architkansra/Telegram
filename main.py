@@ -330,6 +330,18 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await resolve_and_reply(query, action, proposal_id, context.bot)
 
 
+async def master_cmd(update, context) -> None:
+    try:
+        import master as master_mod
+
+        await update.message.reply_text(master_mod.build_report()[:4000])
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("master", f"/master fail: {type(exc).__name__}: {str(exc)[:120]}")
+        await update.message.reply_text("❌ Master report fail hua - bomb ledger me likh diya")
+
+
 async def reminders_cmd(update, context) -> None:
     try:
         import reminder as reminder_mod
@@ -427,6 +439,7 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         "/manager": manager_cmd,
         "/managers": manager_cmd,
         "/auditor": auditor_cmd,
+        "/master": master_cmd,
         "/reminders": reminders_cmd,
         "/remind": remind_add_cmd,
         "/reminddone": remind_done_cmd,
@@ -683,6 +696,20 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("reminder run fail")
         errorbox.record_error("reminder", f"run_scan fail: {type(exc).__name__}: {str(exc)[:120]}")
+    try:
+        import master as master_mod
+
+        master_text = master_mod.run(state)
+        if master_text:
+            target = load_chat_id()
+            if target is not None:
+                await bot.send_message(chat_id=target, text=master_text[:4000])
+            for path in master_mod.daily_paths():
+                with open(path, encoding="utf-8") as handle:
+                    await executors.commit_site_file(path, handle.read())
+    except Exception as exc:
+        logging.exception("master report fail")
+        errorbox.record_error("master", f"master fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
         errorbox.rebuild_daily_bomb_file()
     except Exception as exc:
