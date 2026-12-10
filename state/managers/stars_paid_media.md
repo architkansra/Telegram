@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 04:20 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 04:24 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T20:26] live manager: broken - Post shows raw Telegram embed script and UI chrome ('Download Context Embed View In Channel', 'Copy') instead of actual post content from saanchitagents/9
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace embed code with the actual rendered Telegram post content (text, media, caption) from saanchitagents/9
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T20:32] live manager: broken - Live post displays raw <script> embed code instead of rendered Telegram post content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:35] live manager: garbled - Live post displays raw Telegram embed script tags as plain text instead of rendered widget or readable content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Republish with properly rendered Telegram widget or replace with actual post text from saanchitagents/9
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:52] live manager: broken - Raw Telegram embed script code published instead of rendered post content — viewers see `<script async src=...>` not the actual message
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Re-publish post /9 with proper Telegram embed rendering (widget should auto-render), or delete this broken code-only version
   - manager action: escalated: Mistral deep-check pending
 
