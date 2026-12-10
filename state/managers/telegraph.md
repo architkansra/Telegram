@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 01:39 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 01:44 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 12 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T18:57] live manager: broken - Post cuts off mid-table at 'Why it matte' — incomplete publication.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish the full completed article; ensure EY Trend Radar table and all sections render completely.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:04] live manager: broken - Post cuts off mid-sentence at 'Why it matte' in the EY Trend Radar table, leaving the article incomplete.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T20:05] live manager: broken - Post ends abruptly mid-table at 'Why it matte' with incomplete content and missing rows.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the EY Trend Radar table (all four findings), finish the article sections, and republish the full version.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T20:12] live manager: broken - Post cuts off mid-table at 'Why it matte' — incomplete EY Trend Radar findings table and missing sections 3.2+, conclusion, etc.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the truncated table row, add remaining evidence sections (3.2+), and finish with a proper conclusion.
   - manager action: escalated: Mistral deep-check pending
 
