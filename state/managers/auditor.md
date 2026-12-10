@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 00:13 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 3 | Events: 0 | autofix 0 / manual 0 / escalate 3
+Updated: 00:16 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 10 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
-## Fails & wajah (3 recent)
+## Fails & wajah (10 recent)
 
 - [2026-12-10T11:11] watchdog stale: 16666666666 min
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -18,5 +18,40 @@ Errors (ledger): 3 | Events: 0 | autofix 0 / manual 0 / escalate 3
 - [2026-12-10T11:11] master report stale: 16666666666 min
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: bot run me master_mod.run() chalna chahiye (2h timer)
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T18:44] watchdog report missing: file bani hi nahi
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T18:44] audit_manager stale: file bani hi nahi
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: bot run me audit_manager run ho nahi raha - main.py wiring check karo
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T18:44] account_watcher stale: file bani hi nahi
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: bot run me account_watcher run ho nahi raha - main.py wiring check karo
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T18:44] live_manager stale: file bani hi nahi
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: bot run me live_manager run ho nahi raha - main.py wiring check karo
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T18:44] suggestion_manager stale: file bani hi nahi
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: bot run me suggestion_manager run ho nahi raha - main.py wiring check karo
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T18:44] main_audit stale: file bani hi nahi
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: bot run me main_audit run ho nahi raha - main.py wiring check karo
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T18:44] bomb file missing: file bani hi nahi
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: bot/watchdog dono rebuild karte hain - dono check karo
   - manager action: escalated: Mistral deep-check pending
 
