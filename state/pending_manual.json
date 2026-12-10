@@ -1,6 +1,62 @@
 {
   "items": [
     {
+      "id": "user:1796942159",
+      "title": "[live:telegraph] Complete the table with all four findings and finish the article; republish full version.",
+      "category": "fix_order",
+      "since": "2026-12-10T22:35:59Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796942138",
+      "title": "[live:telegram_channel] Fetch and display the actual Telegram post text/content from channel @saanchitagents post #8, not just the embed widget code",
+      "category": "fix_order",
+      "since": "2026-12-10T22:35:38Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796942122",
+      "title": "[live:stars_paid_media] Republish with properly rendered Telegram widget or replace with actual post text from saanchitagents/9",
+      "category": "fix_order",
+      "since": "2026-12-10T22:35:22Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796942095",
+      "title": "[live:star_subscriptions] Replace with actual post content or remove broken embed code",
+      "category": "fix_order",
+      "since": "2026-12-10T22:34:55Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796942091",
+      "title": "[live:social] Provide the actual social post URL or full text so I can peek and judge properly.",
+      "category": "fix_order",
+      "since": "2026-12-10T22:34:51Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796942075",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T22:34:35Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796942073",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T22:34:33Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796941730",
       "title": "[live:devto] Restore the full article text; complete the truncated sentence and any missing sections.",
       "category": "fix_order",
@@ -29,22 +85,6 @@
       "title": "[live:telegram_channel] Replace with actual post content from https://t.me/saanchitagents/8 or ensure embed renders properly for viewers",
       "category": "fix_order",
       "since": "2026-12-10T22:27:53Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796941664",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T22:27:44Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796941662",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T22:27:42Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -803,6 +843,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T22:29:54Z",
+  "updated": "2026-12-10T22:36:54Z",
   "last_digest": 1796933339.3267767
 }
