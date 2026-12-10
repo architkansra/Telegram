@@ -112,7 +112,55 @@
       "since": "2026-12-10T18:48:58Z",
       "last_reminded": 1796928638.053834,
       "status": "open"
+    },
+    {
+      "id": "user:1796928782",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T18:53:02Z",
+      "last_reminded": 1796928858.851643,
+      "status": "open"
+    },
+    {
+      "id": "user:1796928784",
+      "title": "[wordpress] last post ka link dead/mismatch (HTTP 429) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T18:53:04Z",
+      "last_reminded": 1796928858.851643,
+      "status": "open"
+    },
+    {
+      "id": "user:1796928796",
+      "title": "[live:bluesky] Provide the live Bluesky post content (text, link, or screenshot) so I can evaluate it against siblings for duplication, quality, and c",
+      "category": "fix_order",
+      "since": "2026-12-10T18:53:16Z",
+      "last_reminded": 1796928858.851643,
+      "status": "open"
+    },
+    {
+      "id": "user:1796928843",
+      "title": "[live:devto] Re-scrape the devto article using the canonical article selector (e.g., .crayons-article__body) to capture only the full article content ",
+      "category": "fix_order",
+      "since": "2026-12-10T18:54:03Z",
+      "last_reminded": 1796928858.851643,
+      "status": "open"
+    },
+    {
+      "id": "user:1796928848",
+      "title": "[live:star_subscriptions] Remove the post entirely and replace with a proper, human-written summary of the content.",
+      "category": "fix_order",
+      "since": "2026-12-10T18:54:08Z",
+      "last_reminded": 1796928858.851643,
+      "status": "open"
+    },
+    {
+      "id": "user:1796928849",
+      "title": "[live:stars_paid_media] Remove the post entirely and replace it with a complete, properly formatted article that follows the style guidelines.",
+      "category": "fix_order",
+      "since": "2026-12-10T18:54:09Z",
+      "last_reminded": 1796928858.851643,
+      "status": "open"
     }
   ],
-  "updated": "2026-12-10T18:50:38Z"
+  "updated": "2026-12-10T18:54:18Z"
 }
