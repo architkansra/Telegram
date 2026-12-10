@@ -871,3 +871,9 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    "Commit state" step deletion bhi commit kar deta hai - loop safe).
 2. Note: firedrill REAL posts karta hai (jiske keys valid hain wo sach me
    publish honge) - yahi fault expose karne ka maqsad hai.
+
+## Round: Drill timeout fix + re-arm
+1. Pehla drill run 50-min timeout se cancel hua (21 sequential works, ledgers
+   sirf end me commit the). Fix: har work ke baad ledgers commit (ab results
+   timeout me bhi survive), propose 300s + execute 240s wait_for guards.
+2. Flag re-arm kiya - agla run phir drill karega.

@@ -508,13 +508,34 @@ async def _fire_drill_loop(agents: list, execute, summarize) -> list:
     import errorbox
 
     results = []
+
+    async def _commit_ledgers() -> None:
+        for ledger_path in (errorbox.ERRORS_PATH, errorbox.MESSAGES_PATH):
+            if os.path.exists(ledger_path):
+                try:
+                    with open(ledger_path, encoding="utf-8") as handle:
+                        content = handle.read()
+                    await executors.commit_site_file(ledger_path, content)
+                except Exception:
+                    pass
+
     for agent in agents:
         name = agent.name
         try:
-            proposals = await agent.propose()
+            proposals = await asyncio.wait_for(agent.propose(), timeout=300)
+        except asyncio.TimeoutError:
+            errorbox.record_error(
+                name,
+                "firedrill: propose 300s timeout - draft hi nahi bana",
+                heal="brain slow/down - agli cycle auto-retry",
+            )
+            results.append((name, "no_draft", "propose timeout (300s)"))
+            await _commit_ledgers()
+            continue
         except Exception as exc:
             errorbox.record_error(name, f"firedrill propose crash: {type(exc).__name__}: {exc}")
             results.append((name, "crash", f"{type(exc).__name__}: {str(exc)[:120]}"))
+            await _commit_ledgers()
             continue
         if not proposals:
             errorbox.record_error(
@@ -526,7 +547,9 @@ async def _fire_drill_loop(agents: list, execute, summarize) -> list:
             proposal.id = f"{name}-fd-{uuid.uuid4().hex[:6]}"
             errorbox.record_event("firedrill", name, f"draft ready: {proposal.title[:90]}")
             try:
-                result = await execute(proposal)
+                result = await asyncio.wait_for(execute(proposal), timeout=240)
+            except asyncio.TimeoutError:
+                result = "execution failed: timeout 240s"
             except Exception as exc:
                 result = f"execution failed: {type(exc).__name__}: {exc}"
             status = result_status(result)
@@ -539,6 +562,7 @@ async def _fire_drill_loop(agents: list, execute, summarize) -> list:
                     await errorbox.verify_link_content(links, proposal.body)
                 except Exception:
                     logging.exception("firedrill link check fail for %s", name)
+        await _commit_ledgers()
     try:
         await summarize(results)
     except Exception:
