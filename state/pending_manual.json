@@ -1,410 +1,109 @@
 {
   "items": [
     {
-      "id": "user:1796929032",
+      "id": "user:1796931167",
       "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
       "category": "other",
-      "since": "2026-12-10T18:57:12Z",
-      "last_reminded": 1796929186.929832,
+      "since": "2026-12-10T19:32:47Z",
+      "last_reminded": 1796931391.4291813,
       "status": "open"
     },
     {
-      "id": "user:1796929033",
-      "title": "[wordpress] last post ka link dead/mismatch (HTTP 429) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T18:57:13Z",
-      "last_reminded": 1796929186.929832,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929053",
-      "title": "[live:telegram_channel] Replace with rendered content from t.me/saanchitagents/8 (text, media, caption) or delete if this work only aggregates other w",
+      "id": "user:1796931192",
+      "title": "[live:telegram_channel] Replace with the actual text/media from t.me/saanchitagents/8 (the post this widget embeds).",
       "category": "fix_order",
-      "since": "2026-12-10T18:57:33Z",
-      "last_reminded": 1796929186.929832,
+      "since": "2026-12-10T19:33:12Z",
+      "last_reminded": 1796931391.4291813,
       "status": "open"
     },
     {
-      "id": "user:1796929069",
-      "title": "[live:telegraph] Republish the full completed article; ensure EY Trend Radar table and all sections render completely.",
+      "id": "user:1796931222",
+      "title": "[live:telegraph] Complete the truncated table row ('Why it matters'), finish section 3.1 and any following sections, then republish the full article.",
       "category": "fix_order",
-      "since": "2026-12-10T18:57:49Z",
-      "last_reminded": 1796929186.929832,
+      "since": "2026-12-10T19:33:42Z",
+      "last_reminded": 1796931391.4291813,
       "status": "open"
     },
     {
-      "id": "user:1796929077",
-      "title": "[live:wordpress] Delete this placeholder page entirely; publish a real post with original, human-written content.",
+      "id": "user:1796931248",
+      "title": "[live:wordpress] Replace with an actual written post \u2014 specific topic, human voice, complete thoughts.",
       "category": "fix_order",
-      "since": "2026-12-10T18:57:57Z",
-      "last_reminded": 1796929186.929832,
+      "since": "2026-12-10T19:34:08Z",
+      "last_reminded": 1796931391.4291813,
       "status": "open"
     },
     {
-      "id": "user:1796929087",
-      "title": "[live:bluesky] Provide the actual Bluesky post text/URL so I can peek and judge against sibling posts.",
+      "id": "user:1796931255",
+      "title": "[live:bluesky] Provide the actual published Bluesky post content (text, link, media) so it can be judged for duplicates, quality, and completeness.",
       "category": "fix_order",
-      "since": "2026-12-10T18:58:07Z",
-      "last_reminded": 1796929186.929832,
+      "since": "2026-12-10T19:34:15Z",
+      "last_reminded": 1796931391.4291813,
       "status": "open"
     },
     {
-      "id": "user:1796929112",
-      "title": "[live:devto] Republish as clean article only: strip all UI chrome, complete the cut-off section, verify EY 2026 citations (future-dated = suspicious),",
+      "id": "user:1796931273",
+      "title": "[live:devto] Complete the post content (finish the cut-off section and any remaining sections) or delete and republish the full article",
       "category": "fix_order",
-      "since": "2026-12-10T18:58:32Z",
-      "last_reminded": 1796929186.929832,
+      "since": "2026-12-10T19:34:33Z",
+      "last_reminded": 1796931391.4291813,
       "status": "open"
     },
     {
       "id": "setup:x:2026-12-10T10:47:42Z",
       "title": "x: setup/secret fail - X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se",
       "category": "setup",
-      "since": "2026-12-10T18:59:46Z",
-      "last_reminded": 1796929186.929832,
-      "status": "open",
-      "resolved": "auto: setup error ledger me nahi raha"
+      "since": "2026-12-10T19:36:31Z",
+      "last_reminded": 1796931391.4291813,
+      "status": "open"
     },
     {
       "id": "expiry:PINTEREST_TOKEN",
       "title": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo",
       "category": "expiry",
-      "since": "2026-12-10T18:59:46Z",
-      "last_reminded": 1796929186.929832,
+      "since": "2026-12-10T19:36:31Z",
+      "last_reminded": 1796931391.4291813,
       "status": "open"
     },
     {
       "id": "printify_payout",
       "title": "Printify payout connect karo (PayPal/Payoneer)",
       "category": "payment",
-      "since": "2026-12-10T18:59:46Z",
-      "last_reminded": 1796929186.929832,
+      "since": "2026-12-10T19:36:31Z",
+      "last_reminded": 1796931391.4291813,
       "status": "open"
     },
     {
       "id": "itchio_payout",
       "title": "itch.io payout connect karo (PayPal/Payoneer)",
       "category": "payment",
-      "since": "2026-12-10T18:59:46Z",
-      "last_reminded": 1796929186.929832,
+      "since": "2026-12-10T19:36:31Z",
+      "last_reminded": 1796931391.4291813,
       "status": "open"
     },
     {
       "id": "apify_payout",
       "title": "Apify payout connect karo (PayPal)",
       "category": "payment",
-      "since": "2026-12-10T18:59:46Z",
-      "last_reminded": 1796929186.929832,
+      "since": "2026-12-10T19:36:31Z",
+      "last_reminded": 1796931391.4291813,
       "status": "open"
     },
     {
       "id": "channel_dp",
       "title": "Telegram channel ki DP banao/set karo",
       "category": "other",
-      "since": "2026-12-10T18:59:46Z",
-      "last_reminded": 1796929186.929832,
+      "since": "2026-12-10T19:36:31Z",
+      "last_reminded": 1796931391.4291813,
       "status": "open"
     },
     {
       "id": "subscriber_unlock",
       "title": "Channel subscriber-unlock monetization setup",
       "category": "monetization",
-      "since": "2026-12-10T18:59:46Z",
-      "last_reminded": 1796929186.929832,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929384",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T19:03:04Z",
-      "last_reminded": 1796929573.2632315,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929399",
-      "title": "[live:social] Provide the live post content or URL for the social work to proceed with review.",
-      "category": "fix_order",
-      "since": "2026-12-10T19:03:19Z",
-      "last_reminded": 1796929573.2632315,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929423",
-      "title": "[live:star_subscriptions] Replace with actual Telegram post content from saanchitagents/10 or proper embedded viewer output",
-      "category": "fix_order",
-      "since": "2026-12-10T19:03:43Z",
-      "last_reminded": 1796929573.2632315,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929435",
-      "title": "[live:stars_paid_media] Replace with the actual Telegram post content from saanchitagents/9, not the embed script",
-      "category": "fix_order",
-      "since": "2026-12-10T19:03:55Z",
-      "last_reminded": 1796929573.2632315,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929448",
-      "title": "[live:telegram_channel] Delete this broken embed-only post; republish the actual Telegram channel message content (text/media) properly.",
-      "category": "fix_order",
-      "since": "2026-12-10T19:04:08Z",
-      "last_reminded": 1796929573.2632315,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929474",
-      "title": "[live:telegraph] Complete the truncated EY Trend Radar table (finish the 'Why it matters' column) and publish the full article with all sections.",
-      "category": "fix_order",
-      "since": "2026-12-10T19:04:34Z",
-      "last_reminded": 1796929573.2632315,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929489",
-      "title": "[live:wordpress] Replace this default placeholder with an actual authored post (article, case study, tutorial, or opinion piece) that has a clear head",
-      "category": "fix_order",
-      "since": "2026-12-10T19:04:49Z",
-      "last_reminded": 1796929573.2632315,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929695",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T19:08:15Z",
-      "last_reminded": 1796929869.1191816,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929711",
-      "title": "[live:social] Provide the live social post URL or full content for review",
-      "category": "fix_order",
-      "since": "2026-12-10T19:08:31Z",
-      "last_reminded": 1796929869.1191816,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929731",
-      "title": "[live:star_subscriptions] Replace with properly rendered Telegram embed or remove broken widget code and publish correct star_subscriptions content.",
-      "category": "fix_order",
-      "since": "2026-12-10T19:08:51Z",
-      "last_reminded": 1796929869.1191816,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929738",
-      "title": "[live:stars_paid_media] Republish with proper Telegram embed rendering \u2014 the widget JS should execute and display the actual post from saanchitagents/",
-      "category": "fix_order",
-      "since": "2026-12-10T19:08:58Z",
-      "last_reminded": 1796929869.1191816,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929751",
-      "title": "[live:telegram_channel] Replace with the actual Telegram post text/media from t.me/saanchitagents/8 \u2014 fetch the real message content and publish that ",
-      "category": "fix_order",
-      "since": "2026-12-10T19:09:11Z",
-      "last_reminded": 1796929869.1191816,
-      "status": "open"
-    },
-    {
-      "id": "user:1796929768",
-      "title": "[live:telegraph] Complete the EY Trend Radar table (all 4 findings), finish the 'Why it matters' column, and add remaining sections (3.2, 4, conclusio",
-      "category": "fix_order",
-      "since": "2026-12-10T19:09:28Z",
-      "last_reminded": 1796929869.1191816,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930049",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T19:14:09Z",
-      "last_reminded": 1796930105.0476985,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930060",
-      "title": "[live:bluesky] Provide the live Bluesky post content (text, link, or screenshot) so I can evaluate it against siblings for duplication, completeness, ",
-      "category": "fix_order",
-      "since": "2026-12-10T19:14:20Z",
-      "last_reminded": 1796930105.0476985,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930082",
-      "title": "[live:devto] Delete this dev.to post entirely; keep only one canonical version on the primary platform.",
-      "category": "fix_order",
-      "since": "2026-12-10T19:14:42Z",
-      "last_reminded": 1796930105.0476985,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930092",
-      "title": "[live:social] Provide the actual social post content for review.",
-      "category": "fix_order",
-      "since": "2026-12-10T19:14:52Z",
-      "last_reminded": 1796930105.0476985,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930094",
-      "title": "[live:stars_paid_media] Remove this post entirely and replace it with the complete article from the original source.",
-      "category": "fix_order",
-      "since": "2026-12-10T19:14:54Z",
-      "last_reminded": 1796930105.0476985,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930253",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T19:17:33Z",
-      "last_reminded": 1796930433.53279,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930281",
-      "title": "[live:telegram_channel] Replace with the actual post text, media, and link from the live Telegram post at https://t.me/saanchitagents/8",
-      "category": "fix_order",
-      "since": "2026-12-10T19:18:01Z",
-      "last_reminded": 1796930433.53279,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930310",
-      "title": "[live:telegraph] Republish the complete article with a corrected publication date (2024 or 2025) and the full EY Trend Radar findings table including ",
-      "category": "fix_order",
-      "since": "2026-12-10T19:18:30Z",
-      "last_reminded": 1796930433.53279,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930318",
-      "title": "[live:wordpress] Replace with real post content or remove default 'coming soon' page",
-      "category": "fix_order",
-      "since": "2026-12-10T19:18:38Z",
-      "last_reminded": 1796930433.53279,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930329",
-      "title": "[live:bluesky] Provide the Bluesky post content (text, link, or screenshot) for evaluation.",
-      "category": "fix_order",
-      "since": "2026-12-10T19:18:49Z",
-      "last_reminded": 1796930433.53279,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930346",
-      "title": "[live:devto] Complete the truncated section 2.2 and any following sections, or remove the incomplete fragment entirely.",
-      "category": "fix_order",
-      "since": "2026-12-10T19:19:06Z",
-      "last_reminded": 1796930433.53279,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930546",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T19:22:26Z",
-      "last_reminded": 1796930599.616035,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930562",
-      "title": "[live:social] Provide the actual published post text/content from the social account so I can peek and judge properly.",
-      "category": "fix_order",
-      "since": "2026-12-10T19:22:42Z",
-      "last_reminded": 1796930599.616035,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930573",
-      "title": "[live:star_subscriptions] Replace with actual text/content from the Telegram post saanchitagents/10 or delete this broken embed",
-      "category": "fix_order",
-      "since": "2026-12-10T19:22:53Z",
-      "last_reminded": 1796930599.616035,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930587",
-      "title": "[live:stars_paid_media] Replace with actual text content from Telegram post saanchitagents/9 or write a native post for this platform",
-      "category": "fix_order",
-      "since": "2026-12-10T19:23:07Z",
-      "last_reminded": 1796930599.616035,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930588",
-      "title": "[live:telegram_channel] Remove the post entirely and replace it with a proper, complete, human-written message.",
-      "category": "fix_order",
-      "since": "2026-12-10T19:23:08Z",
-      "last_reminded": 1796930599.616035,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930589",
-      "title": "[live:telegraph] Remove this post from the live site",
-      "category": "fix_order",
-      "since": "2026-12-10T19:23:09Z",
-      "last_reminded": 1796930599.616035,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930763",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T19:26:03Z",
-      "last_reminded": 1796930964.4520633,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930780",
-      "title": "[live:bluesky] Provide the actual Bluesky post text/URL to evaluate against sibling posts",
-      "category": "fix_order",
-      "since": "2026-12-10T19:26:20Z",
-      "last_reminded": 1796930964.4520633,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930796",
-      "title": "[live:devto] Complete the truncated section 2.2 and any following sections; ensure full article renders on dev.to before republishing.",
-      "category": "fix_order",
-      "since": "2026-12-10T19:26:36Z",
-      "last_reminded": 1796930964.4520633,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930808",
-      "title": "[live:social] Provide the actual social media post content (text, link, or screenshot) so I can judge it against the other works",
-      "category": "fix_order",
-      "since": "2026-12-10T19:26:48Z",
-      "last_reminded": 1796930964.4520633,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930828",
-      "title": "[live:star_subscriptions] Replace embed code with a proper article summary of Telegram post saanchitagents/10, or delete the widget and publish origin",
-      "category": "fix_order",
-      "since": "2026-12-10T19:27:08Z",
-      "last_reminded": 1796930964.4520633,
-      "status": "open"
-    },
-    {
-      "id": "user:1796930872",
-      "title": "[live:stars_paid_media] Fix embed implementation so the Telegram widget renders properly; ensure the actual post content from saanchitagents/9 display",
-      "category": "fix_order",
-      "since": "2026-12-10T19:27:52Z",
-      "last_reminded": 1796930964.4520633,
+      "since": "2026-12-10T19:36:31Z",
+      "last_reminded": 1796931391.4291813,
       "status": "open"
     }
   ],
-<<<<<<< Updated upstream
-  "updated": "2026-12-10T19:29:24Z"
-=======
-  "updated": "2026-12-10T19:29:32Z"
->>>>>>> Stashed changes
+  "updated": "2026-12-10T19:36:31Z"
 }
