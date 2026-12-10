@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 00:46 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
+Updated: 00:51 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (4 recent)
+## Fails & wajah (5 recent)
 
 - [2026-12-10T18:48] live manager: cut-off - Post ends abruptly mid-sentence: 'Agentic models evolve after deploymen'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -23,5 +23,10 @@ Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
 - [2026-12-10T19:14] live manager: duplicate|broken|garbled - Post is a duplicate cross-post of same EY content on 3 other platforms AND the dev.to version is a raw HTML scrape polluted with UI chrome (login buttons, reac
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Delete this dev.to post entirely; keep only one canonical version on the primary platform.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:19] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' with no conclusion or continuation.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the truncated section 2.2 and any following sections, or remove the incomplete fragment entirely.
   - manager action: escalated: Mistral deep-check pending
 
