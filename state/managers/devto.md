@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 04:24 IST | Aaj: 3 posted / 0 failed / 0 draft
-Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:28 IST | Aaj: 3 posted / 0 failed / 0 draft
+Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T20:31] live manager: garbled - Post includes dev.to UI chrome (Skip to content, Log in, Create account, reaction buttons, share menu) and cuts off mid-sentence at 'Agentic models evolve after deploymen'.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Strip all navigation/UI markup; restore the full article text through the end of section 2.2 and any following sections.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T20:36] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' — incomplete section 2.2 and likely missing rest of article.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:51] live manager: broken - Post ends abruptly mid-sentence at 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It'" — cut-off citation.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Restore the full citation line (e.g., 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It's an Accelerator" (2026).') and republish.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:56] live manager: broken - Post ends abruptly mid-sentence at 'Source: EY, “The Agentic AI Paradox: Control Isn’t a Brake, It’'
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Republish the complete post with full white-paper review content and proper conclusion.
   - manager action: escalated: Mistral deep-check pending
 
