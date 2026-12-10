@@ -1183,3 +1183,17 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    /manager <work> (us website ka full report).
 6. Tests M1-M6 PASS (classify, 27 managers bane, summary, pace override
    compounding, report text). Compile OK.
+
+## Round: Chief Auditor (managers ka manager)
+1. Naya auditor.py: sab 22+ per-work managers ko audit karta hai -
+   (a) manager report missing => RED, (b) report 90+ min stale => RED,
+   (c) report vs errors ledger mismatch => lazy YELLOW, (d) watchdog file
+   20+ min stale => RED (15-min cycle miss), (e) bomb file 35+ min stale
+   => RED, (f) overdue works list, (g) pending escalations (manual/Mistral).
+2. Har RED finding bomb ledger me record_error("auditor") - auditor khud
+   chup nahi baith sakta.
+3. Report state/auditor/YYYY-MM-DD.md (manager scores sab works ke, day
+   history repo me commit). Har bot run pe audit + Pages commit.
+4. Naya Telegram command: /auditor - live audit + findings + scores.
+5. Tests A0-A5 PASS (live: 22 ok, stale manager detect hua, watchdog
+   stale detect hua sandbox me). Compile OK.

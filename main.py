@@ -330,6 +330,12 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await resolve_and_reply(query, action, proposal_id, context.bot)
 
 
+async def auditor_cmd(update, context) -> None:
+    import auditor as auditor_mod
+
+    await update.message.reply_text(auditor_mod.telegram_text()[:4000])
+
+
 async def manager_cmd(update, context) -> None:
     import managers as managers_mod
 
@@ -357,6 +363,7 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         "/setinterval": setinterval,
         "/manager": manager_cmd,
         "/managers": manager_cmd,
+        "/auditor": auditor_cmd,
     }
     handler = handlers.get(cmd)
     if handler is None:
@@ -586,6 +593,15 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("managers run fail")
         errorbox.record_error("managers", f"run_all fail: {type(exc).__name__}: {str(exc)[:120]}")
+    try:
+        import auditor as auditor_mod
+
+        result = auditor_mod.audit()
+        with open(result["path"], encoding="utf-8") as handle:
+            await executors.commit_site_file(result["path"], handle.read())
+    except Exception as exc:
+        logging.exception("auditor run fail")
+        errorbox.record_error("auditor", f"audit fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
         errorbox.rebuild_daily_bomb_file()
     except Exception as exc:
