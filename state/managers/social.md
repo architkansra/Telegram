@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 04:20 IST | Aaj: 2 posted / 0 failed / 0 draft
+Updated: 04:24 IST | Aaj: 2 posted / 0 failed / 0 draft
 Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T20:40] live manager: broken - No social post URL or content provided to evaluate — the 'LIVE published post' field is empty
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Provide the actual social post URL or full content so I can peek and judge it against the bluesky, devto, and pinterest posts
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T21:33] live manager: broken - Social post content missing from live peek — cannot judge without actual published text.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:39] live manager: broken - Post content is missing/empty on live URL
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Republish with actual content
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:51] live manager: broken - No live post content or URL provided for 'social' work — cannot peek empty input.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Supply the live social post URL or full rendered text immediately for re-evaluation.
   - manager action: escalated: Mistral deep-check pending
 
