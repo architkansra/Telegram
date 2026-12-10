@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 04:52 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:56 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T21:46] live manager: garbled - Post shows raw Telegram widget embed code (<script> tag) instead of actual message content — viewer sees technical garbage, not the post.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with the actual Telegram post text/media from saanchitagents/8; remove all widget script markup.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T21:57] live manager: broken - Published content is raw Telegram embed script code instead of rendered post or actual content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:20] live manager: garbled - Live post shows raw embed widget code (<script> tag) instead of actual Telegram post content from t.me/saanchitagents/8
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace with actual post content (text/media) from t.me/saanchitagents/8, not the embed script
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:24] live manager: garbled - The live post record contains only a Telegram widget embed script (<script async src=... data-telegram-post="saanchitagents/8"></script>) instead of the actual message content 
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Re-scrape the actual message content from t.me/saanchitagents/8 (or via Bot API) and replace this embed code with the real post text/media.
   - manager action: escalated: Mistral deep-check pending
 
