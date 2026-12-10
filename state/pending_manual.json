@@ -1,6 +1,62 @@
 {
   "items": [
     {
+      "id": "user:1796935289",
+      "title": "[live:wordpress] Delete this placeholder post; publish only when real content exists",
+      "category": "fix_order",
+      "since": "2026-12-10T20:41:29Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796935282",
+      "title": "[live:telegraph] Complete the truncated table with all four EY findings, their explanations, and why they matter; ensure the post ends cleanly.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:41:22Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796935265",
+      "title": "[live:telegram_channel] Replace embed code with the actual Telegram post text/content from @saanchitagents post #8",
+      "category": "fix_order",
+      "since": "2026-12-10T20:41:05Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796935252",
+      "title": "[live:stars_paid_media] Replace with the actual Telegram post content (text/media from saanchitagents/9) or delete this broken embed code",
+      "category": "fix_order",
+      "since": "2026-12-10T20:40:52Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796935244",
+      "title": "[live:star_subscriptions] Replace with the actual Telegram post content (text/media from saanchitagents/10), not the embed script",
+      "category": "fix_order",
+      "since": "2026-12-10T20:40:44Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796935229",
+      "title": "[live:social] Provide the actual social post URL or full content so I can peek and judge it against the bluesky, devto, and pinterest posts",
+      "category": "fix_order",
+      "since": "2026-12-10T20:40:29Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796935214",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T20:40:14Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796935011",
       "title": "[live:devto] Complete the missing content (section 2.2 onward) and republish, or delete this truncated version.",
       "category": "fix_order",
@@ -37,14 +93,6 @@
       "title": "[live:telegram_channel] Re-publish with actual post content rendered, not raw embed code",
       "category": "fix_order",
       "since": "2026-12-10T20:36:03Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796934947",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T20:35:47Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -364,6 +412,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T20:37:56Z",
+  "updated": "2026-12-10T20:42:35Z",
   "last_digest": 1796933339.3267767
 }
