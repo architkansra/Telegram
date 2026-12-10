@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: watchdog
 
-Updated: 03:00 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
+Updated: 03:05 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (6 recent)
+## Fails & wajah (7 recent)
 
 - [2026-12-10T18:44] audit manager: aaj ki report missing - manager nahi chal raha
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -31,6 +31,11 @@ Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
   - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:59] audit manager: aaj ki report missing - manager nahi chal raha
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: agle cycle pe report khud ban jayegi
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T21:31] audit manager: aaj ki report missing - manager nahi chal raha
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: agle cycle pe report khud ban jayegi
   - manager action: escalated: Mistral deep-check pending
