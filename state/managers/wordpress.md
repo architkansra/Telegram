@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 01:12 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 0 | autofix 1 / manual 0 / escalate 5
+Updated: 01:17 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 0 | autofix 2 / manual 0 / escalate 5
 
-## Fails & wajah (6 recent)
+## Fails & wajah (7 recent)
 
 - [2026-12-10T18:53] account watcher: published link dead/nahi khul raha (HTTP 429): https://saanchitagents.wordpress.com/2026/12/10/the-agentic-ai-paradox-control-isnt-a-brake-its-an-a
   - wajah (autofix): pace slow karunga (interval badha)
@@ -34,4 +34,9 @@ Errors (ledger): 6 | Events: 0 | autofix 1 / manual 0 / escalate 5
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Delete this placeholder post; publish the intended real content for this work
   - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:44] account watcher: published link dead/nahi khul raha (HTTP 429): https://saanchitagents.wordpress.com/2026/12/10/the-agentic-ai-paradox-control-isnt-a-brake-its-an-a
+  - wajah (autofix): pace slow karunga (interval badha)
+  - heal: post delete/fix karo - agli cycle repost karegi
+  - manager action: pace already max (86400s)
 
