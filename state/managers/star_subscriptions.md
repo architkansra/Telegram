@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: star_subscriptions
 
-Updated: 05:07 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 05:11 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T21:53] live manager: garbled - The post contains only a script tag with no readable content, making it unusable for readers.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Remove the post entirely from the live site.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T22:03] live manager: broken - The post shows raw Telegram embed script and UI chrome ('Download Context Embed View In Channel', 'Copy') instead of the actual published content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:24] live manager: broken - Post is raw Telegram embed script (`<script async src=...>`) instead of rendered, human-readable content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace with a concise, human-written summary of the 'Agentic AI Paradox' article (matching the depth and tone of the Bluesky, Dev.to, WordPress, and 
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:39] live manager: broken - Post is raw Telegram embed script code, not rendered content — viewers see code not the actual post
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace with the actual Telegram post content (text, media, link) from t.me/saanchitagents/10, not the embed widget code
   - manager action: escalated: Mistral deep-check pending
 
