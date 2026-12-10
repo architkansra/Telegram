@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: x
 
-Updated: 03:46 IST | Aaj: 0 posted / 5 failed / 0 draft
-Errors (ledger): 6 | Events: 0 | autofix 0 / manual 1 / escalate 5
+Updated: 03:52 IST | Aaj: 0 posted / 6 failed / 0 draft
+Errors (ledger): 7 | Events: 0 | autofix 0 / manual 1 / escalate 6
 
-## Fails & wajah (6 recent)
+## Fails & wajah (7 recent)
 
 - [2026-12-10T21:28] overdue: 2h se nahi chala (interval 600s)
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -28,6 +28,10 @@ Errors (ledger): 6 | Events: 0 | autofix 0 / manual 1 / escalate 5
   - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T22:11] X API fail (402): {"billing_url":"https://console.x.com","detail":"credits depleted","status":402,"title":"Payment Required","type":"https://api.x.com/2/problems/credits-depleted"}. Draft safe: drafts
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:22] X API fail (403): <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - manager action: escalated: Mistral deep-check pending
 
