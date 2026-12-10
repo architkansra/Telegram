@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 05:22 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 05:26 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T21:47] live manager: robotic - Post is a generic WordPress.com placeholder with no original content
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Delete this placeholder post immediately and replace with actual authored content.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T21:58] live manager: robotic - Post is generic WordPress.com placeholder landing page text ('A bright idea, coming soon... Log in Start a website'), not an actual published article.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:27] live manager: broken - Content is default WordPress landing page placeholder text, not a real published article.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace with a complete, human-written article specific to this work's topic.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:54] live manager: broken - Post is a generic WordPress.com placeholder ('A bright idea, coming soon... Log in Start a website') not a real published article.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace with actual human-written content specific to this work, or delete this placeholder post.
   - manager action: escalated: Mistral deep-check pending
 
