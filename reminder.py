@@ -24,6 +24,7 @@ STATE_PATH = os.path.join(config.STATE_DIR, "state.json")
 PENDING_PATH = os.path.join(config.STATE_DIR, "pending_manual.json")
 REMIND_DIR = os.path.join(config.STATE_DIR, "reminders")
 REMIND_INTERVAL = 24 * 3600
+DIGEST_INTERVAL = 3 * 3600
 
 SEED_ITEMS = [
     {"id": "printify_payout", "title": "Printify payout connect karo (PayPal/Payoneer)", "category": "payment"},
@@ -318,7 +319,19 @@ def run_scan() -> str:
     due = due_items(result["items"])
     if not due:
         return ""
-    lines = ["🔔 REMINDER — pending manual kaam (24h+ ya naya):", ""]
+    now_ts = time.time()
+    data = _load_pending()
+    if now_ts - float(data.get("last_digest", 0) or 0) < DIGEST_INTERVAL:
+        return ""
+    data["last_digest"] = now_ts
+    try:
+        _save_pending(data)
+    except Exception as exc:
+        errorbox.record_error(
+            "reminder",
+            f"last_digest save fail: {type(exc).__name__}: {str(exc)[:100]}",
+        )
+    lines = ["🔔 REMINDER — pending manual kaam (har 3 ghante digest):", ""]
     by_cat = {}
     for item in due:
         by_cat.setdefault(item.get("category", "other"), []).append(item)

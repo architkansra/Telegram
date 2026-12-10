@@ -2164,6 +2164,18 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
    Verify: py_compile+pyflakes 3 files clean, 3 fix unit tests PASS,
       4 regression suites PASS, bomb_scan 18 (no regression).
 
+### Round 100 — Reminder digest throttle (user request: messages kam)
+   Problem: run_scan har bot cycle (~5-6 min) chalta hai, naya item
+      bante hi turant reminder message jaata tha - flood.
+   Fix (reminder.py): DIGEST_INTERVAL = 3 * 3600. run_scan ab digest
+      send tabhi karta hai jab pichhle digest se >= 3h ho (pending
+      file me "last_digest" key, bomb-safe save). Bich me bane naye
+      items agle digest window me jaate hain - per-item repeat 24h
+      waise hi hai. /reminders command on-demand list ke liye abhi bhi
+      turant deta hai.
+   Verify: throttle unit test FULL PASS (pehla send, <3h block, 4h+
+      baad send, dobara block), 4 regression suites PASS, bomb_scan 18.
+
 ## STANDING PLAN — PERFECTIONIST ROUND (Round 1 of the cycle, user-approved)
 Naam: PERFECTIONIST ROUND - har 30-min master report se system ko
 PERFECTION tak le jaana hai. Jab bhi user report dega (paste ya /master
