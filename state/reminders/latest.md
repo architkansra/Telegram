@@ -1,14 +1,13 @@
 # 🔔 REMINDER MANAGER — 2026-12-10
 
-Updated: 02:12 IST | Pending manual: 51 | Naye scan me: 9
+Updated: 03:04 IST | Pending manual: 55 | Naye scan me: 9
 
-- [setup] x: setup/secret fail - X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se (since 2026-12-10, id: setup:x:x (twitter) approved, par publish nahi hua: x_client_id, x_c)
-- [setup] tumblr: setup/secret fail - Tumblr post fail hua (401): {"meta":{"status":401,"msg":"Unauthorized"},"errors":[{"title":"Unauthor (since 2026-12-10, id: setup:tumblr:tumblr post fail hua (401): {"meta":{"status":401,"msg":"una)
+- [setup] x: setup/secret fail - X token nahi mila: refresh fail (400): {"error":"invalid_request","error_description":"Value passed  (since 2026-12-10, id: setup:x:x token nahi mila: refresh fail (400): {"error":"invalid_req)
 - [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' (since 2026-12-10, id: setup:pinterest:account watcher: published link dead/nahi khul raha (http 40)
 - [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo (since 2026-12-10, id: expiry:PINTEREST_TOKEN)
 - [payment] Printify payout connect karo (PayPal/Payoneer) (since 2026-12-10, id: printify_payout)
 - [payment] itch.io payout connect karo (PayPal/Payoneer) (since 2026-12-10, id: itchio_payout)
 - [payment] Apify payout connect karo (PayPal) (since 2026-12-10, id: apify_payout)
 - [monetization] Channel subscriber-unlock monetization setup (since 2026-12-10, id: subscriber_unlock)
-- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796935214)
+- [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796938307)
 - [other] Telegram channel ki DP banao/set karo (since 2026-12-10, id: channel_dp)
