@@ -15,3 +15,6 @@
 {"type": "error", "work": "link_no_content", "detail": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401: page live hai par hamara content nahi mila (11391 chars)", "heal": "", "ts": "2026-12-10T01:39:08Z"}
 {"type": "error", "work": "buttondown", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T02:00:17Z"}
 {"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-10T02:09:13Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-10T03:08:17Z"}
+{"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-10T03:11:15Z"}
+{"type": "error", "work": "printify", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T03:11:49Z"}
