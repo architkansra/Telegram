@@ -2005,3 +2005,23 @@ Results (pehla full run):
 Seekha: jab manual process repetitive ho jaye, tool banana hi asli "1000
 rounds" hai - bomb_scan.py ab har naye code change ke baad chala sakte ho:
 `python bomb_scan.py` - exit 0 = sab protected, exit 1 = naye gaps ke naam.
+
+## STANDING PLAN — Perfection Loop (user-approved protocol)
+Har 30-min master report se system ko PERFECTION tak le jaana hai. Jab bhi
+user report dega (paste ya /master output), ye steps chalenge:
+
+1. SCAN: report ke har section padho - bombs, failed works, watchdog RED,
+   auditor findings, manual items, glitch/duplicate/rukawat kuch bhi jo
+   kaam rok raha hai ya kaam hone nahi de raha.
+2. PRIORITY: (a) jo kaam ROK raha hai (dead links, failed works, brain
+   down) > (b) galat chal raha (duplicates, glitches, wrong output) >
+   (c) warnings/warnings-level noise.
+3. FIX: root cause pehle (AGENTS.md rule), phir fix, phir py_compile +
+   bomb_scan.py + relevant tests, commit + push (mid-round backup rule).
+4. VERIFY: agli report me wo error GAYA hona chahiye - gaya to next, nahi
+   gaya to fix dobara deep.
+5. LOOP: repeat jab tak report CLEAN aaye - 0 errors, 0 failed, sab
+   works green, koi manual item nahi (jo bot fix nahi kar sakta).
+
+Definition of PERFECTION: master report ke har section green, 0 bombs aaj,
+0 failed works, koi stale/missed nahi, sab posts live + verified.
