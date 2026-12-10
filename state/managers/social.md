@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 04:28 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:35 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T21:33] live manager: broken - Social post content missing from live peek — cannot judge without actual published text.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Provide the live social post content (text, image caption, link) for evaluation.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T21:43] 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: You don't have to want to be a developer to build something 
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:51] live manager: broken - No live post content or URL provided for 'social' work — cannot peek empty input.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Supply the live social post URL or full rendered text immediately for re-evaluation.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:59] live manager: broken - No live post content provided for social work — the 'LIVE published post' section is empty.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Provide the actual social post content (text, link, or screenshot) so it can be judged against sibling posts.
   - manager action: escalated: Mistral deep-check pending
 
