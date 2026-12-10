@@ -985,3 +985,16 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    last link, AAJ KA SCORE (bhejne the/successful/failed/draft/success rate).
    AI tip hata diya (clean + brain quota bachao).
 4. Test: gate (din me report nahi), format, freq display (7 din/2.5 din) - pass.
+
+## Round: Naye-features bombs + new-day-circle bomb (user demand)
+1. BOMB A (8 tests, /tmp/test_newfeatures.py): naye cadences assert,
+   success-tracking (counts/posted/failed/last_link), NAYA DIN ROLLOVER
+   (purani date ke counters reset, kal ka data mix nahi hota), report gate
+   (10 PM IST), report format, stale-date safety, wiring (base+main),
+   sync-main loop-safety. SAB PASS.
+2. BOMB B (live probe in proactive_scan): bot alive + today.date purani ->
+   age<=1 din: "new_day" event (naya circle shuru - kal ka score);
+   2+ din stuck: "daily_circle" error. Din me 1 baar (daily_circle_mark
+   state flag se dedupe).
+3. Saare purane suites (dupe/retry/postretry/linkcontent/platform/braincb/
+   firedrill) PASS. Compile OK.

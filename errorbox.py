@@ -1,4 +1,5 @@
 import calendar
+import datetime
 import json
 import logging
 import os
@@ -315,6 +316,34 @@ def proactive_scan(state: dict, agents: list) -> None:
 
     import config
     import works
+
+    today_date = time.strftime("%Y-%m-%d", time.gmtime())
+    today_state = state.get("today", {})
+    hb = state.get("heartbeat", 0)
+    bot_alive = hb and now - hb < 7200
+    if bot_alive and today_state.get("date") and today_state.get("date") != today_date:
+        if state.get("daily_circle_mark") != today_date:
+            try:
+                old = datetime.date.fromisoformat(today_state["date"])
+                cur = datetime.date.fromisoformat(today_date)
+                age = (cur - old).days
+            except ValueError:
+                age = 99
+            if age <= 1:
+                posted = sum(today_state.get("posted", {}).values())
+                failed = sum(today_state.get("failed", {}).values())
+                record_event(
+                    "new_day",
+                    today_date,
+                    f"naya posting circle shuru - kal ka score: {posted} posted, {failed} failed",
+                )
+            else:
+                record_error(
+                    "daily_circle",
+                    f"{age} din se circle stuck (counters date {today_state['date']} ke hain)",
+                    heal="date rollover code check karo - naya din counters reset nahi ho raha",
+                )
+            state["daily_circle_mark"] = today_date
 
     for work in works.CATALOG:
         for key in work.keys_required:
