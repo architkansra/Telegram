@@ -15,7 +15,8 @@
     ]
   },
   "last_run": {
-    "article": 1796896235.4921007
+    "article": 1796896235.4921007,
+    "social": 1796896235.4921007
   },
   "firedrill_done": [
     "ads_revenue",
@@ -47,13 +48,17 @@
   "today": {
     "date": "2026-12-10",
     "counts": {
-      "article": 1
+      "article": 1,
+      "social": 1
     },
     "posted": {
-      "article": 1
+      "article": 1,
+      "social": 1
     },
     "failed": {},
     "draft": {},
-    "last_link": {}
+    "last_link": {
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4cmghghuv2g"
+    }
   }
 }
