@@ -21,3 +21,25 @@
 {"type": "error", "work": "rapidapi", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T09:40:00Z"}
 {"type": "error", "work": "github_sponsors", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T09:45:06Z"}
 {"type": "error", "work": "mini_app", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T09:50:12Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN 7h me expire hoga (2026-12-10T18:34:00Z)", "heal": "naya token banao", "ts": "2026-12-10T10:40:54Z"}
+{"type": "error", "work": "telegram_card", "detail": "card send fail: BadRequest: Message is too long", "heal": "", "ts": "2026-12-10T10:46:24Z"}
+{"type": "error", "work": "x", "detail": "X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Settings > Secrets > Actions me add karo, agli approval pe live chalega.", "heal": "", "ts": "2026-12-10T10:47:42Z"}
+{"type": "error", "work": "tumblr", "detail": "Tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthorized\",\"code\":1009,\"detail\":\"Unable to authorize\"}],\"response\":[]} Draft safe: drafts/tumblr/2026-12-10-105346-the-agentic-ai-paradox-control-isn-t-a-brake-it-s-an-acceler.md", "heal": "", "ts": "2026-12-10T10:53:47Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-10T10:58:22Z"}
+{"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-10T11:00:28Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-10T11:10:30Z"}
+{"type": "error", "work": "brain", "detail": "SAAARE BRAINS DOWN (nim+gemini+groq+github_models sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-10T11:10:30Z"}
+{"type": "error", "work": "no_draft", "detail": "suggested_posts: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:36Z"}
+{"type": "error", "work": "no_draft", "detail": "ads_revenue: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:38Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:40Z"}
+{"type": "error", "work": "no_draft", "detail": "printify: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:42Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:44Z"}
+{"type": "error", "work": "no_draft", "detail": "gumroad: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:45Z"}
+{"type": "error", "work": "no_draft", "detail": "apify: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:47Z"}
+{"type": "error", "work": "no_draft", "detail": "rapidapi: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:49Z"}
+{"type": "error", "work": "no_draft", "detail": "github_sponsors: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:51Z"}
+{"type": "error", "work": "no_draft", "detail": "mini_app: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T11:10:53Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 16666666666 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-10T11:11:41Z"}
+{"type": "error", "work": "auditor", "detail": "reminder manager stale: 16666666666 min", "heal": "bot run me reminder_mod.run_scan() chalna chahiye", "ts": "2026-12-10T11:11:41Z"}
+{"type": "error", "work": "auditor", "detail": "master report stale: 16666666666 min", "heal": "bot run me master_mod.run() chalna chahiye (2h timer)", "ts": "2026-12-10T11:11:41Z"}
+{"type": "error", "work": "gumroad", "detail": "1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "heal": "payout method connect + email confirm hona chahiye - next run auto-enable try karega", "ts": "2026-12-10T11:11:54Z"}
