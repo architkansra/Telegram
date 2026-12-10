@@ -1348,6 +1348,9 @@ async def exec_x(proposal: Proposal) -> str:
             if response.status_code not in (200, 201):
                 path = await _archive(proposal)
                 detail = response.text[:200]
+                import re as _re
+
+                detail = _re.sub(r'"billing_url":\s*"[^"]*"\s*,?', "", detail)
                 partial = ""
                 if posted_ids:
                     partial = (

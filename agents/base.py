@@ -94,7 +94,18 @@ class BaseAgent:
         result = await self.queue.auto_execute(proposal)
         status = result_status(result)
         attempts = 1
-        while status == "failed" and attempts < 3:
+        quota_markers = (
+            "credits depleted",
+            "payment required",
+            "rate limit",
+            "too many requests",
+            "quota",
+        )
+        while (
+            status == "failed"
+            and attempts < 3
+            and not any(m in (result or "").lower() for m in quota_markers)
+        ):
             import errorbox
 
             errorbox.record_event(

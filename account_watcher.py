@@ -68,6 +68,15 @@ async def _watch_one(work: str, hashes: dict, last_links: dict, dupe_errors: lis
     if any(work in str(e.get("detail", "")) for e in dupe_errors):
         notes.append("⚠️ dupe-regen chala (same content rok kar naya banaya gaya)")
     link = last_links.get(work, "")
+    publish_domains = (
+        "x.com", "twitter.com", "medium.com", "dev.to", "wordpress",
+        "hashnode", "substack", "blogspot", "github.io", "buttondown",
+        "itch.io", "gumroad", "printify", "pinterest.com", "bsky.app",
+        "linkedin.com", "facebook.com", "instagram.com",
+    )
+    if link and not any(d in link for d in publish_domains):
+        notes.append(f"ℹ️ non-publish link ({link[:60]}) - check skip")
+        link = ""
     if link:
         alive, note = await _link_alive(link)
         if note == "HTTP 429":
