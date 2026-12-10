@@ -1,0 +1,245 @@
+"""Per-work independent managers.
+
+Har work ka apna manager:
+1. Apni website ke errors/fails (bomb report + errors ledger) ghoorta hai.
+2. Har fail ki wajah note karta hai - report ready rakhta hai state/managers/<work>.md.
+3. Jo fix khud ho sakta hai (rate-limit pace, transient retry) wo khud karta hai.
+4. Jo fix nahi ho sakta (key missing, setup) wo escalate karta hai - Mistral/manual.
+"""
+
+import json
+import os
+import time
+
+import config
+import errorbox
+
+MANAGERS_DIR = os.path.join(config.STATE_DIR, "managers")
+STATE_PATH = os.path.join(config.STATE_DIR, "state.json")
+
+RATE_MARKERS = ("rate limit", "429", "quota", "too many", "cooldown")
+TRANSIENT_MARKERS = (
+    "timeout",
+    "timed out",
+    "connection",
+    "network",
+    "502",
+    "503",
+    "504",
+    "ssl",
+    "temporarily",
+)
+SETUP_MARKERS = (
+    "key missing",
+    "setup",
+    "secret",
+    "token missing",
+    "not configured",
+    "add secret",
+    "no_",
+)
+MAX_INTERVAL = 86400
+
+
+def _load_state() -> dict:
+    try:
+        with open(STATE_PATH, encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return {}
+
+
+def classify(detail: str) -> tuple[str, str]:
+    low = detail.lower()
+    if any(m in low for m in SETUP_MARKERS):
+        return "manual", "key/secret ya setup chahiye - manager fix nahi kar sakta, over to Mistral/manual"
+    if any(m in low for m in RATE_MARKERS):
+        return "autofix", "pace slow karunga (interval badha)"
+    if any(m in low for m in TRANSIENT_MARKERS):
+        return "autofix", "transient - agle run me auto-retry hoga"
+    return "escalate", "unknown reason - over to Mistral/manual deep-check"
+
+
+def _current_interval(work: str) -> int:
+    try:
+        import works
+
+        for w in works.CATALOG:
+            if w.name == work:
+                return w.interval_seconds
+    except Exception:
+        pass
+    return 0
+
+
+def _apply_pace_fix(work: str, detail: str) -> str:
+    try:
+        import settings as settings_mod
+
+        store = settings_mod.Settings()
+        current = store.get(work, "interval") or _current_interval(work)
+        if current <= 0:
+            return "pace fix skip (interval unknown)"
+        new = min(int(current * 1.5), MAX_INTERVAL)
+        if new <= current:
+            return f"pace already max ({current}s)"
+        store.set(work, "interval", new)
+        errorbox.record_event(
+            "manager_fix", work, f"rate-limit fix: interval {current}s -> {new}s ({detail[:100]})"
+        )
+        return f"interval {current}s -> {new}s (agla run slow chalga)"
+    except Exception as exc:
+        return f"pace fix fail: {type(exc).__name__}: {str(exc)[:80]}"
+
+
+def _apply_fix(work: str, kind: str, detail: str) -> str:
+    if "rate" in detail.lower() or "429" in detail.lower() or "quota" in detail.lower():
+        return _apply_pace_fix(work, detail)
+    return "retry built-in hai (3x) - agle run me khud try hoga"
+
+
+def collect_errors(work: str) -> list:
+    return [e for e in errorbox.load_errors(400) if e.get("work") == work]
+
+
+def collect_events(work: str) -> list:
+    try:
+        msgs = errorbox.load_messages(200)
+    except Exception:
+        return []
+    out = []
+    for m in msgs:
+        if m.get("work") == work or m.get("target") == work:
+            out.append(m)
+    return out
+
+
+def run_manager(work: str, state: dict | None = None) -> dict:
+    state = state or _load_state()
+    errors = collect_errors(work)
+    events = collect_events(work)
+    today = (state.get("today") or {}).get(work, {})
+    posted = (today.get("posted") or 0) if isinstance(today, dict) else 0
+    failed = (today.get("failed") or 0) if isinstance(today, dict) else 0
+    draft = (today.get("draft") or 0) if isinstance(today, dict) else 0
+
+    rows = []
+    counts = {"autofix": 0, "manual": 0, "escalate": 0}
+    for e in errors[-10:]:
+        kind, duty = classify(e.get("detail", ""))
+        counts[kind] += 1
+        action = ""
+        if kind == "autofix":
+            action = _apply_fix(work, kind, e.get("detail", ""))
+        elif kind == "manual":
+            action = "escalated: human/Mistral ko over (report me likha hai)"
+            errorbox.record_event(
+                "manager_escalate", work, f"{e.get('detail', '')[:120]} -> manual/Mistral"
+            )
+        else:
+            action = "escalated: Mistral deep-check pending"
+            errorbox.record_event(
+                "manager_escalate", work, f"unknown fail: {e.get('detail', '')[:120]}"
+            )
+        rows.append(
+            {
+                "ts": e.get("ts", "?"),
+                "detail": e.get("detail", "")[:200],
+                "heal": e.get("heal", ""),
+                "kind": kind,
+                "duty": duty,
+                "action": action,
+            }
+        )
+
+    os.makedirs(MANAGERS_DIR, exist_ok=True)
+    path = os.path.join(MANAGERS_DIR, f"{work}.md")
+    ist = time.strftime("%H:%M", time.gmtime(time.time() + 5 * 3600 + 30 * 60))
+    lines = [
+        f"# 🧑‍💼 MANAGER: {work}",
+        "",
+        f"Updated: {ist} IST | Aaj: {posted} posted / {failed} failed / {draft} draft",
+        f"Errors (ledger): {len(errors)} | Events: {len(events)} | autofix {counts['autofix']} / manual {counts['manual']} / escalate {counts['escalate']}",
+        "",
+    ]
+    if rows:
+        lines.append(f"## Fails & wajah ({len(rows)} recent)")
+        lines.append("")
+        for r in rows:
+            lines.append(f"- [{r['ts'][:16]}] {r['detail']}")
+            lines.append(f"  - wajah ({r['kind']}): {r['duty']}")
+            if r["heal"]:
+                lines.append(f"  - heal: {r['heal'][:150]}")
+            lines.append(f"  - manager action: {r['action']}")
+        lines.append("")
+    else:
+        lines.append("## Koi fail nahi ✅")
+        lines.append("")
+    if failed > posted and failed > 0:
+        lines.append("⚠️ Aaj fails > posts - upar wale fails ki wajah yahi hai, pehla fix karo.")
+        lines.append("")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("\n".join(lines))
+
+    return {
+        "work": work,
+        "path": path,
+        "errors": len(errors),
+        "posted": posted,
+        "failed": failed,
+        **counts,
+    }
+
+
+def _all_works() -> list:
+    names = []
+    try:
+        import works
+
+        names = [w.name for w in works.CATALOG]
+    except Exception:
+        pass
+    for e in errorbox.load_errors(400):
+        w = e.get("work", "")
+        if w and w not in names:
+            names.append(w)
+    return names
+
+
+def run_all() -> list:
+    state = _load_state()
+    reports = []
+    for work in _all_works():
+        try:
+            reports.append(run_manager(work, state))
+        except Exception as exc:
+            errorbox.record_error(
+                "managers", f"manager {work} run fail: {type(exc).__name__}: {str(exc)[:120]}"
+            )
+    return reports
+
+
+def summary_text(reports: list) -> str:
+    if not reports:
+        return "Managers: koi report nahi (sab shant ✅)"
+    worst = sorted(reports, key=lambda r: -(r["failed"] + r["errors"]))
+    lines = ["🧑‍💼 MANAGERS REPORT (har website ka apna manager)", ""]
+    for i, r in enumerate(worst, 1):
+        status = "🔴" if (r["failed"] > r["posted"] and r["failed"] > 0) else ("🟡" if r["errors"] else "🟢")
+        lines.append(
+            f"{i:2}. {status} {r['work']}: aaj {r['posted']}✓/{r['failed']}✗ | "
+            f"errors {r['errors']} | fix {r['autofix']} | manual {r['manual']} | escalate {r['escalate']}"
+        )
+    lines.append("")
+    lines.append("Detail: /manager <work-name>  (jaise /manager devto)")
+    return "\n".join(lines)
+
+
+def report_text(work: str) -> str:
+    path = os.path.join(MANAGERS_DIR, f"{work}.md")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as handle:
+            return handle.read()[:3900]
+    report = run_manager(work)
+    with open(report["path"], encoding="utf-8") as handle:
+        return handle.read()[:3900]

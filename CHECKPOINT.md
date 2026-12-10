@@ -1167,3 +1167,19 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    update hua)" - confirm hota hai ki bomb file us run me rebuild hui.
 4. Tests D1-D5 PASS (bomb rebuild, content, report line, dono files,
    report save). Compile OK.
+
+## Round: Per-work independent managers (22+)
+1. Naya managers.py: har work ka apna manager - apni website ke errors/fails
+   (errors ledger + messages events) ghoorta hai, report state/managers/<work>.md
+   me ready rakhta hai (fail ki wajah + heal + manager action ke sath).
+2. Classification: rate-limit/429 -> AUTOFIX (settings override se interval 1.5x
+   slow, cap 24h); timeout/connection -> AUTOFIX (3x retry built-in); key/setup
+   -> MANUAL escalate; unknown -> ESCALATE (Mistral/manual deep-check).
+3. Escalations bomb ledger me jati hain (manager_escalate/manager_fix events) -
+   daily bomb file me dikhti hain.
+4. Har bot run pe managers.run_all() + har report Pages pe commit hoti hai.
+   Dynamic: errors me naya work-name dikha to uska manager bhi ban jata hai.
+5. Naye Telegram commands: /managers (sabki summary, worst-first) +
+   /manager <work> (us website ka full report).
+6. Tests M1-M6 PASS (classify, 27 managers bane, summary, pace override
+   compounding, report text). Compile OK.

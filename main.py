@@ -330,6 +330,16 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await resolve_and_reply(query, action, proposal_id, context.bot)
 
 
+async def manager_cmd(update, context) -> None:
+    import managers as managers_mod
+
+    work = " ".join(context.args).strip().lower().replace(".md", "")
+    if not work:
+        await update.message.reply_text(managers_mod.summary_text(managers_mod.run_all())[:4000])
+        return
+    await update.message.reply_text(f"🧑‍💼 MANAGER: {work}\n\n" + managers_mod.report_text(work)[:3800])
+
+
 async def _dispatch_command(update: Update, bot, text: str) -> None:
     from types import SimpleNamespace
 
@@ -345,6 +355,8 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         "/jobs": jobs_cmd,
         "/addtopic": addtopic,
         "/setinterval": setinterval,
+        "/manager": manager_cmd,
+        "/managers": manager_cmd,
     }
     handler = handlers.get(cmd)
     if handler is None:
@@ -555,6 +567,25 @@ async def run_once() -> None:
         except Exception as exc:
             logging.exception("overrides commit fail")
             errorbox.record_error("pages", f"overrides commit fail: {type(exc).__name__}: {str(exc)[:120]}")
+    try:
+        import managers as managers_mod
+
+        reports = managers_mod.run_all()
+        for rep in reports:
+            try:
+                with open(rep["path"], encoding="utf-8") as handle:
+                    await executors.commit_site_file(
+                        rep["path"], handle.read()
+                    )
+            except Exception as exc:
+                logging.exception("manager report commit fail: %s", rep["work"])
+                errorbox.record_error(
+                    "managers",
+                    f"report commit fail {rep['work']}: {type(exc).__name__}: {str(exc)[:100]}",
+                )
+    except Exception as exc:
+        logging.exception("managers run fail")
+        errorbox.record_error("managers", f"run_all fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
         errorbox.rebuild_daily_bomb_file()
     except Exception as exc:
