@@ -161,6 +161,12 @@ async def run_live_peek(state: dict) -> dict:
                     heal=order or ("post theek karo / delete karke fresh angle se repost karo"),
                 )
                 _remind_order(work, order or reason)
+                try:
+                    import state_store
+
+                    state_store.queue_repost(work)
+                except Exception:
+                    pass
                 note = f"❌ {v.upper()} ({problem}): {reason}\n  👉 Order: {order}"
             else:
                 note = f"✅ OK: {reason or 'post clean hai'}"

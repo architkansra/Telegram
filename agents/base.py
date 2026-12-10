@@ -52,6 +52,18 @@ class BaseAgent:
 
                 errorbox.record_error(self.name, f"tick crashed: {type(exc).__name__}: {exc}")
                 logging.exception("agent %s tick failed", self.name)
+            repost_now = False
+            try:
+                import state_store
+
+                repost_now = state_store.consume_repost(self.name)
+            except Exception:
+                repost_now = False
+            if repost_now:
+                import errorbox
+
+                errorbox.record_event("repost_now", self.name, "repost queue se turant dobara chala")
+                continue
             await asyncio.sleep(self.interval_seconds)
 
     async def tick(self) -> None:

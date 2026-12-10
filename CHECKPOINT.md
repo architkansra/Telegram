@@ -2073,6 +2073,40 @@ Round 96 (poke guard LIVE - user ne setup complete kiya, verified):
    poke loop LIVE (18:43, 18:44, ...). SCHEDULER OUTAGE ka permanent
    workaround complete - ab bot GitHub cron pe depend nahi karta.
 
+Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
+   1. TOKEN AUTO-REFRESH (executors.py): pinterest_token.enc ab JSON
+      blob hai {rt, at, exp} - crypt key se encrypted (pehle sirf rt).
+      _pin_access_token: cached access token 1h+ valid => NO network
+      call; warna refresh; success par cache + state["key_expiry"] update
+      (state_store.set_key_expiry naya) - expiry manager/master tokens
+      line ab ASLI expiry dikhati hai, stale hardcoded date nahi.
+      errorbox.KNOWN_EXPIRIES se stale "2026-12-10T18:34:00Z" hataya.
+      Back-compat: purana plain-rt enc file bhi padhta hai. USER KO EK
+      BAAR fresh PINTEREST_REFRESH_TOKEN dena hoga - uske baad kabhi
+      expire nahi hoga (rotation auto-save hota hai).
+   2. HARD GATE (llm.py): final_post_gate me LLM se PEHLE deterministic
+      checks - khali/chhota content (pehle khali PASS hota tha - BUG),
+      raw embed markers (tgwidget/telegram-widget/widget.js/<iframe/
+      <script/{{count}}), cut-off (Hinglish+English stopword tails).
+      Hard fail => turant reject, LLM call bachti hai. Empty content
+      ab reject hai.
+   3. AUTO-REPOST QUEUE (state_store + live_manager + account_watcher +
+      agents/base.py): live manager fix/delete verdict ya account
+      watcher duplicate/dead-post par state["repost_queue"] me work
+      jata hai; BaseAgent.start() tick ke baad consume_repost() =>
+      sleep SKIP => turant fresh remake+post (dupe-slug protection
+      propose() me pehle se hai). Sab call sites bomb-wrapped.
+   4. DAILY TECH UPDATE (suggestion_manager.py): FOCUS_TOPICS me 7va
+      topic "tech_update" - roz nayi AI/tech/tools scan.
+   5. ERROR BUDGET (master.py): _error_budget_line - 24h errors count
+      (errorbox._parse_utc se) + top 3 works; build_report me bot
+      section ke baad. "0 errors - zero-mistake din" ya "N errors
+      (top x) - auto-heal/repost cycle me".
+   Verify: py_compile+pyflakes 8 files clean, hard-gate/cache/repost
+      unit tests PASS (back-compat incl.), 4 regression suites PASS,
+      bomb_scan 19 targets (baseline 20 se 1 KAM), build_report smoke
+      me Error budget line + 7 topics dikhe.
+
 ## STANDING PLAN — PERFECTIONIST ROUND (Round 1 of the cycle, user-approved)
 Naam: PERFECTIONIST ROUND - har 30-min master report se system ko
 PERFECTION tak le jaana hai. Jab bhi user report dega (paste ya /master

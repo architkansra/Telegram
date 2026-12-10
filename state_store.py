@@ -1,5 +1,6 @@
 import json
 import os
+import time
 
 import config
 
@@ -88,4 +89,30 @@ def queue_resend(proposal_id: str) -> None:
     if proposal_id not in resend:
         resend.append(proposal_id)
         del resend[:-20]
+    save(state)
+
+
+def queue_repost(work: str) -> None:
+    state = load()
+    repost = state.setdefault("repost_queue", [])
+    if work not in repost:
+        repost.append(work)
+    del repost[:-10]
+    save(state)
+
+
+def consume_repost(work: str) -> bool:
+    state = load()
+    repost = state.get("repost_queue", [])
+    if work not in repost:
+        return False
+    repost.remove(work)
+    save(state)
+    return True
+
+
+def set_key_expiry(key: str, exp_ts: float) -> None:
+    state = load()
+    expiry = state.setdefault("key_expiry", {})
+    expiry[key] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(exp_ts))
     save(state)

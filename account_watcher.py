@@ -31,6 +31,15 @@ def _remind_delete(work: str, detail: str) -> None:
         pass
 
 
+def _queue_repost(work: str) -> None:
+    try:
+        import state_store
+
+        state_store.queue_repost(work)
+    except Exception:
+        pass
+
+
 async def _link_alive(url: str) -> tuple[bool, str]:
     try:
         async with httpx.AsyncClient(timeout=12, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0"}) as client:
@@ -55,6 +64,7 @@ async def _watch_one(work: str, hashes: dict, last_links: dict, dupe_errors: lis
             heal="purana post platform se delete karo - errors fix karke repost hoga",
         )
         _remind_delete(work, "duplicate post delete karo - same content 2 baar live hai")
+        _queue_repost(work)
     if any(work in str(e.get("detail", "")) for e in dupe_errors):
         notes.append("⚠️ dupe-regen chala (same content rok kar naya banaya gaya)")
     link = last_links.get(work, "")
@@ -72,6 +82,7 @@ async def _watch_one(work: str, hashes: dict, last_links: dict, dupe_errors: lis
                 heal="post delete/fix karo - agli cycle repost karegi",
             )
             _remind_delete(work, detail)
+            _queue_repost(work)
     if not notes:
         notes.append("✅ koi issue nahi")
     return notes

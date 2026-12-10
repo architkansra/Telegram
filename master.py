@@ -129,6 +129,39 @@ def _newsletter_line() -> str:
         return "📧 Newsletter: count fail (bomb laga)"
 
 
+def _error_budget_line() -> str:
+    try:
+        cutoff = time.time() - 24 * 3600
+        counts = {}
+        with open(errorbox.ERRORS_PATH, encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    entry = json.loads(line)
+                except ValueError:
+                    continue
+                ts = str(entry.get("ts", ""))
+                if not ts:
+                    continue
+                try:
+                    entry_time = errorbox._parse_utc(ts)
+                except Exception:
+                    continue
+                if entry_time < cutoff:
+                    continue
+                work = entry.get("work", "?")
+                counts[work] = counts.get(work, 0) + 1
+        total = sum(counts.values())
+        if not total:
+            return "🧯 Error budget (24h): 0 errors — zero-mistake din ✅"
+        top = ", ".join(f"{w} x{n}" for w, n in sorted(counts.items(), key=lambda kv: -kv[1])[:3])
+        return f"🧯 Error budget (24h): {total} errors ({top}) - auto-heal/repost cycle me"
+    except Exception as exc:
+        return f"🧯 Error budget fail: {type(exc).__name__}"
+
+
 def _bot_section() -> list:
     try:
         import watchdog
@@ -389,6 +422,7 @@ def build_report() -> str:
     lines = [header, "", SEP, ""]
 
     lines.extend(_bot_section())
+    lines.append(_error_budget_line())
     lines.extend(["", SEP, ""])
     lines.extend(_auditor_section())
     lines.extend(["", SEP, ""])

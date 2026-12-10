@@ -8,6 +8,7 @@ CURSOR_PATH = os.path.join("state", "suggestion_manager", ".cursor.json")
 FOCUS_TOPICS = (
     ("system_scan", "HEAD-TO-TOE SYSTEM SCAN"),
     ("market_update", "WORLD/MARKET RADAR"),
+    ("tech_update", "DAILY TECH UPDATE - duniya ki nayi AI/tech/tools jo system ko better kar sakti hain"),
     ("customer_growth", "CUSTOMER GROWTH"),
     ("money_making", "HANDS-FREE MONEY MAKING"),
     ("bug_hunt", "BUG HUNT"),

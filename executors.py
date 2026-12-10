@@ -248,36 +248,56 @@ def _pin_crypt(data: bytes, key: str) -> bytes:
     return bytes(a ^ b for a, b in zip(data, stream))
 
 
-def _pin_load_refresh_token() -> str:
+def _pin_token_cache() -> dict:
     enc_path = os.path.join(config.STATE_DIR, "pinterest_token.enc")
     if os.path.exists(enc_path) and config.PINTEREST_CRYPT_KEY:
         try:
             blob = base64.b64decode(open(enc_path).read())
-            return _pin_crypt(blob, config.PINTEREST_CRYPT_KEY).decode()
+            raw = _pin_crypt(blob, config.PINTEREST_CRYPT_KEY).decode()
+            try:
+                data = json.loads(raw)
+            except ValueError:
+                return {"rt": raw}
+            if isinstance(data, dict):
+                return data
+            return {"rt": raw}
         except Exception:
             pass
-    return config.PINTEREST_REFRESH_TOKEN
+    return {"rt": config.PINTEREST_REFRESH_TOKEN}
 
 
-def _pin_save_refresh_token(rt: str) -> None:
+def _pin_save_cache(cache: dict) -> None:
+    enc_path = os.path.join(config.STATE_DIR, "pinterest_token.enc")
     if not config.PINTEREST_CRYPT_KEY:
         import errorbox
 
         errorbox.record_error(
             "pinterest",
-            "naya refresh token mila par PINTEREST_CRYPT_KEY secret nahi hai - "
-            "PINTEREST_REFRESH_TOKEN secret ko is naye value se update karo, warna agli run fail hogi",
+            "token cache save nahi hua - PINTEREST_CRYPT_KEY secret nahi hai - "
+            "har run me refresh dobara hoga (kaam chalega, par limit jaldi aayegi)",
         )
         return
-    enc_path = os.path.join(config.STATE_DIR, "pinterest_token.enc")
-    blob = base64.b64encode(_pin_crypt(rt.encode(), config.PINTEREST_CRYPT_KEY)).decode()
-    open(enc_path, "w").write(blob)
+    blob = base64.b64encode(_pin_crypt(json.dumps(cache).encode(), config.PINTEREST_CRYPT_KEY)).decode()
+    with open(enc_path, "w") as handle:
+        handle.write(blob)
 
 
 async def _pin_access_token() -> tuple[str, str]:
-    rt = _pin_load_refresh_token()
+    cache = _pin_token_cache()
+    at = cache.get("at") or ""
+    exp = float(cache.get("exp") or 0)
+    if at and exp - time.time() > 3600:
+        return at, "cached-token"
+    rt = cache.get("rt") or config.PINTEREST_REFRESH_TOKEN
     if not rt:
-        return config.PINTEREST_TOKEN, "static-token"
+        import errorbox
+
+        errorbox.record_error(
+            "pinterest",
+            "refresh token missing - Pinterest auto-refresh nahi ho sakta",
+            heal="PINTEREST_REFRESH_TOKEN secret ek baar update karo - uske baad token kabhi expire nahi hoga",
+        )
+        return config.PINTEREST_TOKEN, "no-refresh-token"
     basic = base64.b64encode(
         f"{config.PINTEREST_CLIENT_ID}:{config.PINTEREST_CLIENT_SECRET}".encode()
     ).decode()
@@ -302,9 +322,17 @@ async def _pin_access_token() -> tuple[str, str]:
         return config.PINTEREST_TOKEN, "refresh-fail-static"
     data = res.json()
     new_rt = data.get("refresh_token", "")
-    if new_rt and new_rt != rt:
-        _pin_save_refresh_token(new_rt)
-    return data.get("access_token", config.PINTEREST_TOKEN), "refreshed"
+    new_at = data.get("access_token", "")
+    expires_in = int(data.get("expires_in") or 0) or 25 * 86400
+    cache.update({"rt": new_rt or rt, "at": new_at, "exp": time.time() + expires_in})
+    _pin_save_cache(cache)
+    try:
+        import state_store
+
+        state_store.set_key_expiry("PINTEREST_TOKEN", time.time() + expires_in)
+    except Exception:
+        pass
+    return new_at or config.PINTEREST_TOKEN, "refreshed"
 
 
 async def exec_pin(proposal: Proposal) -> str:

@@ -478,11 +478,36 @@ async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, 
     return False, "", False
 
 
+_RAW_EMBED_MARKERS = ("tgwidget", "telegram-widget", "widget.js", "<iframe", "<script", "{{count}}")
+_CUTOFF_TAILS = (
+    ",", ";", "(", "[", "{", " -",
+    " and", " the", " with", " for", " of", " in", " to", " a", " an", " is", " was", " or", " but",
+    " aur", " phir", " hum", " hai", " ka", " ki", " ke", " me", " par", " bhi", " jo", " ye", " vo",
+)
+
+
+def _hard_gate(content: str) -> str:
+    text = (content or "").strip()
+    if len(text) < 40:
+        return "content khali/bahut chhota hai - post karne layak nahi"
+    low = text.lower()
+    for marker in _RAW_EMBED_MARKERS:
+        if marker in low:
+            return f"raw embed/widget code content me dikh raha hai ({marker}) - reader-friendly nahi"
+    cut = text.lower()
+    if any(cut.endswith(tail) for tail in _CUTOFF_TAILS):
+        return "cut-off lagta hai - sentence adhura khatam hua, poora content remake karo"
+    return ""
+
+
 async def final_post_gate(content: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
     if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.GITHUB_TOKEN:
         return True, "", False
     if not content:
-        return True, "", False
+        return False, "content khali hai - gate ne rok diya", True
+    hard = _hard_gate(content)
+    if hard:
+        return False, hard, True
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system = (
         "You are the FINAL POST GATE of the publishing system — nothing goes "
