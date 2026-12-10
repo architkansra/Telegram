@@ -1,6 +1,62 @@
 {
   "items": [
     {
+      "id": "user:1796945094",
+      "title": "[live:telegraph] Complete the truncated table row and add remaining findings/conclusion sections to finish the article properly",
+      "category": "fix_order",
+      "since": "2026-12-10T23:24:54Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796945085",
+      "title": "[live:telegram_channel] Re-scrape the actual message content from t.me/saanchitagents/8 (or via Bot API) and replace this embed code with the real pos",
+      "category": "fix_order",
+      "since": "2026-12-10T23:24:45Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796945064",
+      "title": "[live:stars_paid_media] Re-publish with proper Telegram widget rendering or paste actual post text/media directly.",
+      "category": "fix_order",
+      "since": "2026-12-10T23:24:24Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796945050",
+      "title": "[live:star_subscriptions] Replace with a concise, human-written summary of the 'Agentic AI Paradox' article (matching the depth and tone of the Bluesk",
+      "category": "fix_order",
+      "since": "2026-12-10T23:24:10Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796945034",
+      "title": "[live:social] Republish with full intended content for social account",
+      "category": "fix_order",
+      "since": "2026-12-10T23:23:54Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796945024",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:23:44Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796945022",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T23:23:42Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796944862",
       "title": "[live:bluesky] Provide the actual live Bluesky post URL or content for evaluation",
       "category": "fix_order",
@@ -29,22 +85,6 @@
       "title": "[live:telegram_channel] Replace with actual post content (text/media) from t.me/saanchitagents/8, not the embed script",
       "category": "fix_order",
       "since": "2026-12-10T23:20:22Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796944807",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:20:07Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796944805",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:20:05Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -1107,6 +1147,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T23:22:03Z",
+  "updated": "2026-12-10T23:25:39Z",
   "last_digest": 1796944362.0771444
 }
