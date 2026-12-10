@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 00:54 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
+Updated: 01:01 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (7 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-10T18:39] overdue: 8h se nahi chala (interval 10800s)
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -38,5 +38,10 @@ Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 - [2026-12-10T19:22] live manager: broken - The live post content for 'social' work is missing/empty in the submission — cannot judge an invisible post.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Provide the actual published post text/content from the social account so I can peek and judge properly.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:26] live manager: other - No social post content provided for evaluation — the 'LIVE published post' section is empty
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Provide the actual social media post content (text, link, or screenshot) so I can judge it against the other works
   - manager action: escalated: Mistral deep-check pending
 
