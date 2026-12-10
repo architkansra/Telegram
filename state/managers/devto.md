@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 03:52 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 19 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:56 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T19:59] live manager: broken - Post ends abruptly mid-sentence at 'Agentic models evolve after deploymen' — missing the rest of section 2.2 and any subsequent sections/conclusion.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Restore the full article content (complete section 2.2 Dynamic Risk Profiles, add remaining sections, conclusion, and references) and republish; if th
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T20:07] live manager: broken - Post cuts off mid-sentence ('Agentic models evolve after deploymen') and includes DEV Community UI chrome (skip to content, reactions, share buttons).
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 19 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:13] live manager: duplicate - Post duplicates telegraph article 'The agentic AI paradox: Control isn't a brake, it's an accelerator - EY' and cuts off mid-sentence at 'Agentic models evolve after deployme
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Strip DEV UI chrome (Algolia, reactions, share buttons), complete the truncated paragraph, and add a distinct devto-only perspective (e.g., code snipp
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:23] live manager: duplicate - Identical article 'The Agentic AI Paradox: Control Isn't a Brake, It's an Accelerator - EY' by Saanchit Kannsra published Dec 10 already live on telegraph, wordpress, telegra
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Delete this devto post — duplicate content already published across 4 other platforms same day
   - manager action: escalated: Mistral deep-check pending
 
