@@ -1,134 +1,132 @@
 {
   "items": [
     {
-      "id": "user:1796933113",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T20:05:13Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open"
-    },
-    {
-      "id": "user:1796933158",
-      "title": "[live:telegraph] Complete the EY Trend Radar table (all four findings), finish the article sections, and republish the full version.",
-      "category": "fix_order",
-      "since": "2026-12-10T20:05:58Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open"
-    },
-    {
-      "id": "user:1796933173",
-      "title": "[live:wordpress] Delete this non-post placeholder; publish only when actual article content exists",
-      "category": "fix_order",
-      "since": "2026-12-10T20:06:13Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open"
-    },
-    {
-      "id": "user:1796933179",
-      "title": "[live:bluesky] Provide the actual Bluesky post URL or content for review.",
-      "category": "fix_order",
-      "since": "2026-12-10T20:06:19Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open"
-    },
-    {
-      "id": "user:1796933239",
-      "title": "[live:devto] Republish the complete article with full sections, stripping all navigation/UI elements.",
-      "category": "fix_order",
-      "since": "2026-12-10T20:07:19Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open"
-    },
-    {
-      "id": "setup:dead_link:2026-12-10T08:16:45Z",
+      "id": "setup:dead_link:https://api.pinterest.com/v5/boards': http 401",
       "title": "dead_link: setup/secret fail - https://api.pinterest.com/v5/boards': HTTP 401",
       "category": "setup",
-      "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open",
-      "resolved": "auto: setup error ledger me nahi raha"
+      "since": "2026-12-10T20:19:05Z",
+      "last_reminded": 0,
+      "status": "open"
     },
     {
-      "id": "setup:link_no_content:2026-12-10T08:16:46Z",
+      "id": "setup:link_no_content:https://developer.mozilla.org/en-us/docs/web/http/status/401",
       "title": "link_no_content: setup/secret fail - https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401: page live hai par hamara content nahi ",
       "category": "setup",
-      "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open",
-      "resolved": "auto: setup error ledger me nahi raha"
+      "since": "2026-12-10T20:19:05Z",
+      "last_reminded": 0,
+      "status": "open"
     },
     {
-      "id": "setup:x:2026-12-10T10:47:42Z",
+      "id": "setup:x:x (twitter) approved, par publish nahi hua: x_client_id, x_c",
       "title": "x: setup/secret fail - X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se",
       "category": "setup",
-      "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open",
-      "resolved": "auto: setup error ledger me nahi raha"
+      "since": "2026-12-10T20:19:05Z",
+      "last_reminded": 0,
+      "status": "open"
     },
     {
-      "id": "setup:tumblr:2026-12-10T10:53:47Z",
+      "id": "setup:tumblr:tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"una",
       "title": "tumblr: setup/secret fail - Tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthor",
       "category": "setup",
-      "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open",
-      "resolved": "auto: setup error ledger me nahi raha"
+      "since": "2026-12-10T20:19:05Z",
+      "last_reminded": 0,
+      "status": "open"
     },
     {
-      "id": "setup:pinterest:2026-12-10T18:44:37Z",
+      "id": "setup:pinterest:account watcher: published link dead/nahi khul raha (http 40",
       "title": "pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'",
       "category": "setup",
-      "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open",
-      "resolved": "auto: setup error ledger me nahi raha"
+      "since": "2026-12-10T20:19:05Z",
+      "last_reminded": 0,
+      "status": "open"
     },
     {
-      "id": "setup:pinterest:2026-12-10T18:57:12Z",
-      "title": "pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'",
-      "category": "setup",
-      "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open",
-      "resolved": "auto: setup error ledger me nahi raha"
+      "id": "user:1796933866",
+      "title": "[live:stars_paid_media] Replace embed code with full text/content from t.me/saanchitagents/9 (the referenced Telegram post) so readers see the actual ",
+      "category": "fix_order",
+      "since": "2026-12-10T20:17:46Z",
+      "last_reminded": 0,
+      "status": "open"
     },
     {
-      "id": "setup:pinterest:2026-12-10T19:14:09Z",
-      "title": "pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'",
-      "category": "setup",
-      "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open",
-      "resolved": "auto: setup error ledger me nahi raha"
+      "id": "user:1796933847",
+      "title": "[live:star_subscriptions] Replace with actual post text/content from t.me/saanchitagents/10 or delete this broken embed",
+      "category": "fix_order",
+      "since": "2026-12-10T20:17:27Z",
+      "last_reminded": 0,
+      "status": "open"
     },
     {
-      "id": "setup:pinterest:2026-12-10T19:26:03Z",
-      "title": "pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'",
-      "category": "setup",
-      "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open",
-      "resolved": "auto: setup error ledger me nahi raha"
+      "id": "user:1796933834",
+      "title": "[live:social] Provide the live social post URL or content to evaluate",
+      "category": "fix_order",
+      "since": "2026-12-10T20:17:14Z",
+      "last_reminded": 0,
+      "status": "open"
     },
     {
-      "id": "setup:pinterest:2026-12-10T19:44:12Z",
-      "title": "pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'",
-      "category": "setup",
-      "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open",
-      "resolved": "auto: setup error ledger me nahi raha"
+      "id": "user:1796933824",
+      "title": "[live:devto] Delete the post entirely and do not repost until a complete, unique version is created.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:17:04Z",
+      "last_reminded": 0,
+      "status": "open"
     },
     {
-      "id": "setup:pinterest:2026-12-10T19:59:03Z",
-      "title": "pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'",
-      "category": "setup",
-      "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
-      "status": "open",
-      "resolved": "auto: setup error ledger me nahi raha"
+      "id": "user:1796933771",
+      "title": "[live:bluesky] Provide the live Bluesky post content (text, link, or embed) so I can peek and judge properly.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:16:11Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796933763",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T20:16:03Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796933564",
+      "title": "[live:telegraph] Complete the truncated table row, add remaining evidence sections (3.2+), and finish with a proper conclusion.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:12:44Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796933548",
+      "title": "[live:telegram_channel] Fetch and provide the rendered Telegram post content (message text, media, caption) for proper review",
+      "category": "fix_order",
+      "since": "2026-12-10T20:12:28Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796933510",
+      "title": "[live:stars_paid_media] Re-publish with proper Telegram widget rendering or replace with actual post content",
+      "category": "fix_order",
+      "since": "2026-12-10T20:11:50Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796933493",
+      "title": "[live:star_subscriptions] Delete this broken post immediately; republish with actual Telegram post content or proper embed rendering",
+      "category": "fix_order",
+      "since": "2026-12-10T20:11:33Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796933478",
+      "title": "[live:social] Provide the actual published post content (text, link, or screenshot) for the social account so I can peek and judge.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:11:18Z",
+      "last_reminded": 0,
+      "status": "open"
     },
     {
       "id": "expiry:PINTEREST_TOKEN",
@@ -179,54 +177,38 @@
       "status": "open"
     },
     {
-      "id": "user:1796933467",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T20:11:07Z",
-      "last_reminded": 0,
+      "id": "user:1796933239",
+      "title": "[live:devto] Republish the complete article with full sections, stripping all navigation/UI elements.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:07:19Z",
+      "last_reminded": 1796933339.3271265,
       "status": "open"
     },
     {
-      "id": "user:1796933478",
-      "title": "[live:social] Provide the actual published post content (text, link, or screenshot) for the social account so I can peek and judge.",
+      "id": "user:1796933179",
+      "title": "[live:bluesky] Provide the actual Bluesky post URL or content for review.",
       "category": "fix_order",
-      "since": "2026-12-10T20:11:18Z",
-      "last_reminded": 0,
+      "since": "2026-12-10T20:06:19Z",
+      "last_reminded": 1796933339.3271265,
       "status": "open"
     },
     {
-      "id": "user:1796933493",
-      "title": "[live:star_subscriptions] Delete this broken post immediately; republish with actual Telegram post content or proper embed rendering",
+      "id": "user:1796933173",
+      "title": "[live:wordpress] Delete this non-post placeholder; publish only when actual article content exists",
       "category": "fix_order",
-      "since": "2026-12-10T20:11:33Z",
-      "last_reminded": 0,
+      "since": "2026-12-10T20:06:13Z",
+      "last_reminded": 1796933339.3271265,
       "status": "open"
     },
     {
-      "id": "user:1796933510",
-      "title": "[live:stars_paid_media] Re-publish with proper Telegram widget rendering or replace with actual post content",
+      "id": "user:1796933158",
+      "title": "[live:telegraph] Complete the EY Trend Radar table (all four findings), finish the article sections, and republish the full version.",
       "category": "fix_order",
-      "since": "2026-12-10T20:11:50Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796933548",
-      "title": "[live:telegram_channel] Fetch and provide the rendered Telegram post content (message text, media, caption) for proper review",
-      "category": "fix_order",
-      "since": "2026-12-10T20:12:28Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796933564",
-      "title": "[live:telegraph] Complete the truncated table row, add remaining evidence sections (3.2+), and finish with a proper conclusion.",
-      "category": "fix_order",
-      "since": "2026-12-10T20:12:44Z",
-      "last_reminded": 0,
+      "since": "2026-12-10T20:05:58Z",
+      "last_reminded": 1796933339.3271265,
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T20:14:04Z",
+  "updated": "2026-12-10T20:19:05Z",
   "last_digest": 1796933339.3267767
 }
