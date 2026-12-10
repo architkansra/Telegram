@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 00:42 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 3 | Events: 0 | autofix 0 / manual 0 / escalate 3
+Updated: 00:46 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
 
-## Fails & wajah (3 recent)
+## Fails & wajah (4 recent)
 
 - [2026-12-10T18:48] live manager: cut-off - Post ends abruptly mid-sentence: 'Agentic models evolve after deploymen'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -18,5 +18,10 @@ Errors (ledger): 3 | Events: 0 | autofix 0 / manual 0 / escalate 3
 - [2026-12-10T18:58] live manager: broken - Post includes dev.to UI chrome (navigation, buttons, Algolia, reaction buttons) mixed with article content — clear scrape artifact; also cuts off mid-sentence at 'deploymen'.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Republish as clean article only: strip all UI chrome, complete the cut-off section, verify EY 2026 citations (future-dated = suspicious), add clear at
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:14] live manager: duplicate|broken|garbled - Post is a duplicate cross-post of same EY content on 3 other platforms AND the dev.to version is a raw HTML scrape polluted with UI chrome (login buttons, reac
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Delete this dev.to post entirely; keep only one canonical version on the primary platform.
   - manager action: escalated: Mistral deep-check pending
 
