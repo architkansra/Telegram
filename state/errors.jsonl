@@ -17,3 +17,5 @@
 {"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-10T09:04:38Z"}
 {"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T09:04:45Z"}
 {"type": "error", "work": "affiliate_deals", "detail": "firedrill: draft nahi bana (propose khali)", "heal": "brain quota / keys check karo", "ts": "2026-12-10T09:04:45Z"}
+{"type": "error", "work": "no_draft", "detail": "printify: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T09:04:50Z"}
+{"type": "error", "work": "printify", "detail": "firedrill: draft nahi bana (propose khali)", "heal": "brain quota / keys check karo", "ts": "2026-12-10T09:04:50Z"}
