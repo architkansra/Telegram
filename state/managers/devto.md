@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 03:00 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:05 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 16 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T19:26] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' — incomplete content.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the truncated section 2.2 and any following sections; ensure full article renders on dev.to before republishing.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:34] live manager: broken - Post ends mid-sentence at 'Agentic models evolve after deploymen' — clearly truncated/incomplete
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T20:36] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' — incomplete section 2.2 and likely missing rest of article.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the missing content (section 2.2 onward) and republish, or delete this truncated version.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T21:32] live manager: broken - Post cuts off mid-sentence at 'Agentic models evolve after deploymen' without completing the thought or article.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Update the dev.to post with the full, complete article content (all sections, conclusion, and citations) from the source document.
   - manager action: escalated: Mistral deep-check pending
 
