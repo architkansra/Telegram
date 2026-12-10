@@ -24,7 +24,8 @@
     "telegraph": 1796896235.4921007,
     "wordpress": 1796896235.4921007,
     "bluesky": 1796899256.0640728,
-    "x": 1796899256.0640728
+    "x": 1796899256.0640728,
+    "tumblr": 1796899256.0640728
   },
   "firedrill_done": [
     "ads_revenue",
@@ -65,7 +66,8 @@
       "telegraph": 1,
       "wordpress": 1,
       "bluesky": 1,
-      "x": 1
+      "x": 1,
+      "tumblr": 1
     },
     "posted": {
       "article": 1,
@@ -78,7 +80,8 @@
     "failed": {
       "hashnode": 1,
       "pinterest": 1,
-      "x": 1
+      "x": 1,
+      "tumblr": 1
     },
     "draft": {},
     "last_link": {
