@@ -49,3 +49,6 @@
 {"type": "reject", "id": "stars_paid_media", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T02:06:33Z"}
 {"type": "firedrill", "id": "stars_paid_media", "detail": "draft ready: Stars paid content: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T02:06:33Z"}
 {"type": "firedrill_result", "id": "stars_paid_media", "detail": "failed: channel send fail: BadRequest: Chat not found - channel admin permission aur @username check karo\nArchive: drafts/stars_paid_media/2026-12-1", "ts": "2026-12-10T02:06:35Z"}
+{"type": "reject", "id": "star_subscriptions", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T02:09:05Z"}
+{"type": "firedrill", "id": "star_subscriptions", "detail": "draft ready: Subscriber-only post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T02:09:05Z"}
+{"type": "firedrill_result", "id": "star_subscriptions", "detail": "failed: channel send fail: BadRequest: Chat not found - channel admin permission aur @username check karo\nArchive: drafts/star_subscriptions/2026-12", "ts": "2026-12-10T02:09:07Z"}
