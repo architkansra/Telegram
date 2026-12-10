@@ -1156,3 +1156,14 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 3. commit_files(): report file + errors.jsonl dono auto-commit + push
    (rebase-safe, bot ke cron commits ke sath conflict nahi).
 4. Tests W1-W5 PASS (file create/append/cap-40/probe-record/heal). Compile OK.
+
+## Round: 15-min pe dono files - bomb + watchdog
+1. Watchdog ab har 15-min run pe bomb file bhi rebuild karta hai
+   (rebuild_bomb_file() -> errorbox.rebuild_daily_bomb_file), sirf bot ke
+   30-min run pe nahi. Bot dead ho tab bhi bomb tracker live rahega.
+2. commit_files() ab state/bombs bhi commit karta hai - dono files
+   (watchdog report + bomb tracker) har 15 min pe repo me save.
+3. Telegram report me nayi line: "💣 Bomb tracker: state/bombs/... (abhi
+   update hua)" - confirm hota hai ki bomb file us run me rebuild hui.
+4. Tests D1-D5 PASS (bomb rebuild, content, report line, dono files,
+   report save). Compile OK.

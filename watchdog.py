@@ -313,9 +313,20 @@ def save_report_file(report: str) -> str:
     return path
 
 
+def rebuild_bomb_file() -> str:
+    try:
+        import errorbox
+
+        return errorbox.rebuild_daily_bomb_file()
+    except Exception as exc:
+        record_error(f"bomb file rebuild fail: {type(exc).__name__}: {str(exc)[:120]}")
+        return ""
+
+
 def commit_files() -> None:
     subprocess.run(
-        ["git", "add", WATCHDOG_DIR, "state/errors.jsonl"], capture_output=True
+        ["git", "add", WATCHDOG_DIR, "state/bombs", "state/errors.jsonl"],
+        capture_output=True,
     )
     staged = subprocess.run(
         ["git", "diff", "--cached", "--quiet"], capture_output=True
@@ -323,7 +334,7 @@ def commit_files() -> None:
     if staged.returncode == 0:
         return
     subprocess.run(
-        ["git", "commit", "-m", "watchdog: 15-min report file + pipeline probe errors"],
+        ["git", "commit", "-m", "watchdog: 15-min report + bomb tracker update"],
         capture_output=True,
     )
     subprocess.run(
@@ -356,7 +367,10 @@ def main() -> int:
             heal="bot run khud dispatch kar diya - resurrect ho gaya",
         )
     probe_problems()
+    bomb_path = rebuild_bomb_file()
     report = build_report(resurrected=False)
+    if bomb_path:
+        report += f"\n\U0001f4a3 Bomb tracker: {bomb_path} (abhi update hua)"
     if dead:
         ok = resurrect()
         report += "\n\u26a1 RESURRECTED - bot run dispatch ho gaya" if ok else "\n\u274c RESURRECT FAIL - manual dekho"
