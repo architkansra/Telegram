@@ -190,6 +190,7 @@ def run_manager(work: str, state: dict | None = None) -> dict:
             if r["heal"]:
                 lines.append(f"  - heal: {r['heal'][:150]}")
             lines.append(f"  - manager action: {r['action']}")
+            lines.append("")
         lines.append("")
     else:
         lines.append("## Koi fail nahi ✅")

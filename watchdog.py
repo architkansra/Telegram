@@ -234,7 +234,7 @@ def build_report(resurrected: bool = False) -> str:
     ]
     if resurrected:
         lines.append("⚡ RESURRECTED - mara hua bot khud zinda kar diya is run me")
-    return "\n".join(lines)
+    return "\n\n".join(lines)
 
 
 def send_telegram(text: str) -> bool:

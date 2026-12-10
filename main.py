@@ -202,7 +202,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         "/addtopic <text> - add article topic\n"
         "/setinterval <job> <seconds> - change schedule\n"
         "/pending - list queued proposals\n"
-        "/status - agent status"
+        "/status - agent status\n"
+        "/processaudit - research->posting process audit report\n"
+        "/accountwatch - har account ka error/duplicate report"
     )
 
 
@@ -426,6 +428,52 @@ async def auditor_cmd(update, context) -> None:
         await update.message.reply_text(f"❌ Auditor fail hua: {type(exc).__name__} - bomb ledger me likh diya")
 
 
+async def processaudit_cmd(update, context) -> None:
+    try:
+        import audit_manager as audit_manager_mod
+
+        path = os.path.join(config.STATE_DIR, "audit_manager", f"{time.strftime('%Y-%m-%d')}.md")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as handle:
+                await update.message.reply_text(handle.read()[:4000])
+        else:
+            state = state_store.load()
+            result = audit_manager_mod.run_process_audit(state)
+            if result.get("path"):
+                with open(result["path"], encoding="utf-8") as handle:
+                    await update.message.reply_text(handle.read()[:4000])
+            else:
+                await update.message.reply_text("Process audit abhi fail hua - bomb ledger dekho.")
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("audit_manager", f"/processaudit fail: {type(exc).__name__}: {str(exc)[:120]}")
+        await update.message.reply_text(f"❌ Process audit fail hua: {type(exc).__name__}")
+
+
+async def accountwatch_cmd(update, context) -> None:
+    try:
+        import account_watcher as account_watcher_mod
+
+        path = os.path.join(config.STATE_DIR, "account_watcher", f"{time.strftime('%Y-%m-%d')}.md")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as handle:
+                await update.message.reply_text(handle.read()[:4000])
+        else:
+            state = state_store.load()
+            result = await account_watcher_mod.run_account_watch(state)
+            if result.get("path"):
+                with open(result["path"], encoding="utf-8") as handle:
+                    await update.message.reply_text(handle.read()[:4000])
+            else:
+                await update.message.reply_text("Account watcher abhi fail hua - bomb ledger dekho.")
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("account_watcher", f"/accountwatch fail: {type(exc).__name__}: {str(exc)[:120]}")
+        await update.message.reply_text(f"❌ Account watcher fail hua: {type(exc).__name__}")
+
+
 async def manager_cmd(update, context) -> None:
     try:
         import managers as managers_mod
@@ -462,6 +510,8 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         "/manager": manager_cmd,
         "/managers": manager_cmd,
         "/auditor": auditor_cmd,
+        "/processaudit": processaudit_cmd,
+        "/accountwatch": accountwatch_cmd,
         "/master": master_cmd,
         "/reminders": reminders_cmd,
         "/remind": remind_add_cmd,
@@ -708,6 +758,26 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("auditor run fail")
         errorbox.record_error("auditor", f"audit fail: {type(exc).__name__}: {str(exc)[:120]}")
+    try:
+        import audit_manager as audit_manager_mod
+
+        audit_result = audit_manager_mod.run_process_audit(state)
+        if audit_result.get("path"):
+            with open(audit_result["path"], encoding="utf-8") as handle:
+                await executors.commit_site_file(audit_result["path"], handle.read())
+    except Exception as exc:
+        logging.exception("process audit fail")
+        errorbox.record_error("audit_manager", f"run fail: {type(exc).__name__}: {str(exc)[:120]}")
+    try:
+        import account_watcher as account_watcher_mod
+
+        watch_result = await account_watcher_mod.run_account_watch(state)
+        if watch_result.get("path"):
+            with open(watch_result["path"], encoding="utf-8") as handle:
+                await executors.commit_site_file(watch_result["path"], handle.read())
+    except Exception as exc:
+        logging.exception("account watcher fail")
+        errorbox.record_error("account_watcher", f"run fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
         import reminder as reminder_mod
 

@@ -325,6 +325,7 @@ def run_scan() -> str:
     for cat in ("key", "setup", "expiry", "approval", "payment", "monetization", "other"):
         for item in by_cat.get(cat, []):
             lines.append(f"• [{cat}] {item['title']}")
+            lines.append("")
     lines.append("")
     lines.append("Done hone pe: /reminddone <id>  |  List: /reminders")
     now = time.time()

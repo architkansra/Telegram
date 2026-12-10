@@ -88,7 +88,10 @@ class ArticleAgent(BaseAgent):
             "than competing articles on the same topic.",
             system=(
                 "You are a professional blog writer. Write a complete, "
-                "original, engaging article in markdown with headings."
+                "original, engaging article in markdown with headings. "
+                "Natural human tone — conversational rhythm, varied sentences, "
+                "no robotic AI phrasing, no clichés. Readers should feel a "
+                "human expert wrote it."
             ),
             big=True,
         )

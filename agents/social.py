@@ -72,6 +72,7 @@ class SocialPostAgent(BaseAgent):
         text = await brain(
             f"Write one short social media post (max 220 characters) about: {topic}. "
             "Make it feel current — as if you know today's trends. "
+            "Sound like a real human, not a bot — no robotic phrasing, no clichés. "
             "Include 2-3 relevant hashtags. No quotes around the text.",
             system="You write punchy, human-sounding viral-style posts.",
             big=False,
@@ -82,6 +83,36 @@ class SocialPostAgent(BaseAgent):
         text = await self._qa_review(text, topic)
         if not text:
             return []
+        from llm import final_post_gate, brain as _brain
+        from radar import research_brief
+
+        brief = await research_brief()
+        ok, issues, healthy = await final_post_gate(text, "Social Post", brief)
+        if healthy and not ok:
+            import errorbox
+
+            errorbox.record_event("post_gate_remake", self.name, f"final gate reject: {issues[:100]} - remake")
+            remake = await _brain(
+                f"Topic: {topic}\nThe final gate rejected this social post: {issues}\n"
+                f"Rewrite it: max 220 characters, human tone, 2-3 hashtags, plain text.\n\nOriginal:\n{text}",
+                system="You write punchy, human-sounding viral-style posts.",
+                big=False,
+            )
+            if remake:
+                text = remake.strip().strip('"')
+            ok2, issues2, healthy2 = await final_post_gate(text, "Social Post", brief)
+            if healthy2 and not ok2:
+                import errorbox
+
+                errorbox.record_error(
+                    self.name,
+                    f"social post gate dono baar reject: {issues2[:120]}",
+                    heal="agli cycle fresh topic auto-try karegi",
+                )
+        elif healthy:
+            import errorbox
+
+            errorbox.record_event("post_gate_pass", self.name, "final gate approve")
         return [
             Proposal(
                 id="pending",

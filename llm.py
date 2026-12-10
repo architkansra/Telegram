@@ -210,7 +210,10 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system_line = system or (
         "You are the AI brain of Saanchit Agents, an automated earning system. "
-        f"Today is {today}. Write fresh, specific, non-repetitive content."
+        f"Today is {today}. Write fresh, specific, non-repetitive content. "
+        "Write in a natural, human, viewer-friendly tone — conversational rhythm, "
+        "varied sentences, no robotic AI phrasing, no clichés, no emoji spam. "
+        "Readers should feel a human expert wrote it."
     )
     messages = [
         {"role": "system", "content": system_line},
@@ -249,6 +252,8 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
         "You are the strict QA manager of an automated publishing system. "
         f"Today is {today}. Review the draft for: factual currency, quality, "
         "clarity, completeness and audience fit. "
+        "Reject drafts that sound robotic, template-like or AI-generated — "
+        "readers should find them natural and engaging. "
         'Respond with ONLY a JSON object: {"verdict": "approve" or "reject", '
         '"issues": ["specific issue", "..."]}'
     )
@@ -472,6 +477,89 @@ async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, 
     return False, "", False
 
 
+async def final_post_gate(content: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.GITHUB_TOKEN:
+        return True, "", False
+    if not content:
+        return True, "", False
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    system = (
+        "You are the FINAL POST GATE of the publishing system — nothing goes "
+        f"public without your Yes. Today is {today}. Check this exact draft for: "
+        "(1) duplicate or recycled-feeling content, (2) process miss — generic "
+        "filler instead of research-based specifics, (3) robotic or AI-sounding "
+        "tone readers will bounce off, (4) incomplete or unusable output. "
+        "Human, viewer-friendly, specific and fresh = approve. "
+        'Respond with ONLY a JSON object: {"verdict": "approve" or "reject", '
+        '"issues": ["specific issue", "..."]}'
+    )
+    prompt = f"Work: {work_label}\n"
+    if brief:
+        prompt += f"Research that was used:\n{brief}\n"
+    prompt += f"\nFinal content about to post:\n{content[:2500]}"
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt},
+    ]
+    text = await _gemini(prompt, system, 0.2, 800)
+    if not text:
+        text = await _nim(NIM_MODEL, messages, 0.2, 800)
+    if not text and config.GROQ_API_KEY:
+        text = await _groq(BRAIN_FAST, messages, 0.2, 800)
+    if not text:
+        text = await _github_models(messages, 0.2, 800)
+    if not text:
+        return True, "", False
+    text = re.sub(r"```(?:json)?", "", text)
+    match = re.search(r"\{.*\}", text, re.S)
+    if match:
+        try:
+            data = json.loads(match.group(0))
+        except ValueError:
+            return True, "", False
+        verdict = str(data.get("verdict", "approve")).lower()
+        issues = data.get("issues", [])
+        return verdict != "reject", "; ".join(str(i) for i in issues)[:400], True
+    return True, "", False
+
+
+def _gate_work_key(work_label: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", (work_label or "work").lower()).strip("_")[:40] or "work"
+
+
+async def _gate_or_remake(content: str, work_label: str, brief: str, topic: str, big: bool) -> str:
+    import errorbox
+
+    ok, issues, healthy = await final_post_gate(content, work_label, brief)
+    if not healthy or ok:
+        if healthy and ok:
+            errorbox.record_event("post_gate_pass", _gate_work_key(work_label), "final gate approve - post jaa sakti hai")
+        return content
+    errorbox.record_event(
+        "post_gate_remake",
+        _gate_work_key(work_label),
+        f"final gate reject: {issues[:120]} - usi waqt remake",
+    )
+    remake = await brain(
+        f"Topic: {topic}\n"
+        f"The final post gate rejected this draft right before posting with these issues: {issues}\n"
+        f"Rewrite the complete draft fixing every issue. Keep it human, viewer-friendly, "
+        f"research-based and non-duplicate:\n\n{content[:2500]}",
+        system="You fix drafts based on final gate feedback. Return the full corrected content in markdown.",
+        big=big,
+    )
+    if remake:
+        content = remake
+    ok2, issues2, healthy2 = await final_post_gate(content, work_label, brief)
+    if healthy2 and not ok2:
+        errorbox.record_error(
+            _gate_work_key(work_label),
+            f"post gate dono baar reject (remake ke baad bhi): {issues2[:150]}",
+            heal="post cadence skip nahi hota - agli cycle fresh topic se regen hoga",
+        )
+    return content
+
+
 async def polish_until_approved(content: str, work_label: str, topic: str, big: bool) -> tuple[str, bool]:
     from radar import research_brief
 
@@ -485,7 +573,7 @@ async def polish_until_approved(content: str, work_label: str, topic: str, big: 
         if not healthy:
             return content, False
         if ok:
-            return content, True
+            return await _gate_or_remake(content, work_label, brief, topic, big), True
         remake = await brain(
             f"Topic: {topic}\n"
             f"The QA manager rejected this draft with these issues: {issues}\n"
@@ -502,13 +590,16 @@ async def polish_until_approved(content: str, work_label: str, topic: str, big: 
     ok2, _, healthy2 = await post_manager_review(content, work_label, brief)
     if healthy2 and ok2:
         logging.info("post-manager approved after %d rounds", MAX_REVIEW_ROUNDS)
-        return content, True
+        return await _gate_or_remake(content, work_label, brief, topic, big), True
     if not healthy2:
         logging.info("post-manager unavailable — manager already approved, passing")
-        return content, True
+        return await _gate_or_remake(content, work_label, brief, topic, big), True
     fixed = await ceo_fix(content, work_label, brief, topic, big)
     if fixed:
         logging.info("ceo fix applied after post-manager reject")
-        return fixed, True
+        return await _gate_or_remake(fixed, work_label, brief, topic, big), True
     logging.info("ceo fix empty - joint council takeover")
-    return await council_fix(content, work_label, brief, topic, big)
+    council_content, ok = await council_fix(content, work_label, brief, topic, big)
+    if ok:
+        council_content = await _gate_or_remake(council_content, work_label, brief, topic, big)
+    return council_content, ok

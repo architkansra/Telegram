@@ -1623,3 +1623,50 @@ Round 27 (works.py + PROMO_FOOTER/PUBLISH_GUIDES + radar):
    user-action. llm.py, approvals.py, config cross-check (42/42 env keys),
    crons (17,47 / 2,17,32,47 / 0 3), state JSONs - sab CLEAN.
 6. Commit fc7e7c1 push hua. Verdict: head-to-toe ZERO functional errors bache.
+
+## Round 34 — 30-min reports + 2 naye managers + final post gate + human-tone (5-part request)
+User ne maanga: (a) saare reports har 30 min + khul-khul spacing, (b) Audit
+Manager of Research & Posting + Account Error Watcher (dono me bombs),
+(c) final-posting gate manager, (d) "extra brain chahiye?" ka jawab, (e)
+viewer-friendly non-robotic tone rule.
+
+Kya bana:
+1. MASTER_EVERY 7200 -> 1800 (master report har 30 min), header me "(har 30
+   min)". Har section ke beech ["", SEP, ""] = 3x spacing, overlap zero.
+   Master me 2 naye sections: process-audit score + account-watcher status
+   (aaj ki dono manager report files se padhta hai).
+2. audit_manager.py (NEW) - har posted work ke 4 mandatory steps check:
+   research (stale_source?) -> draft (no_draft?) -> dupe-check (fingerprint?)
+   -> dupe pass. Violation = record_error("audit_process") BOMB. Report
+   state/audit_manager/YYYY-MM-DD.md (Score/Violations/SEP headers).
+3. account_watcher.py (NEW, async) - per-account: fingerprint repeat = same
+   content bomb + delete-reminder; last_link liveness check = dead-post bomb +
+   delete-reminder; report state/account_watcher/YYYY-MM-DD.md; khud bhi
+   self-bomb (account_watcher) fail hone par.
+4. Final post gate (llm.final_post_gate + _gate_or_remake): post publish se
+   PEHLE gate-manager check (duplicacy + rules + tone) -> reject par 1 remake
+   -> re-gate -> tab bhi fail to bomb LEKIN post phir bhi hota hai
+   (zero-approval cadence rule: kabhi round skip nahi). 4 polish paths +
+   social propose ke baad wired. post_gate_pass/post_gate_remake events.
+5. Human-tone rule: brain() default system, manager_review(), make_ai_draft,
+   article.py, social.py prompts me - "viewer reading friendly, robotic na
+   dikhe". Gate bhi tone check karta hai.
+6. Spacing passes: watchdog join "\n"->"\n\n", reminder digest blank line per
+   item, managers report blank line per fail row.
+7. Naye Telegram commands: /processaudit, /accountwatch (bomb-wrapped).
+8. Auditor staleness: dono naye managers + master 75-min threshold
+   (30-min cycle ke hisaab se, pehle 2.5h) - stale = RED + bomb.
+
+Verification: py_compile ALL OK; pyflakes changed-files CLEAN (3 bachi
+warnings pre-existing HEAD shadowed-import pattern); regression /tmp/
+test_round28.py SAB PASS; functional tests 14/14 (audit bombs, watcher
+bombs+reminders, master sections+3193/4000 chars, gate fail-open, spacing).
+(d) ka jawab: NO extra brain - 4 brains (Gemini/NIM/Groq-fast/GitHub) ~1000+
+calls/day capacity vs ~100-150/day need; circuit breaker + fail-closed
+already hai; sirf permanent brain-death par add karenge (watchdog bomb
+dikhayega).
+
+Seekha: test files state/*.jsonl pollute kartin hain - har test ke BAAD
+`git restore -- state/` ZARURI hai commit se pehle (is round me 2 baar
+pakda). f-string bina placeholder + unused local = pyflakes ne pakde,
+commit se pehle hi saaf.

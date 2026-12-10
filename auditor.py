@@ -220,13 +220,13 @@ def audit() -> dict:
         import master as master_mod
 
         m_age = master_mod.last_master_age()
-        if m_age > 2.5 * 3600:
+        if m_age > 75 * 60:
             findings.append(
-                ("🔴", f"master report {int(m_age / 3600)}h+ purani - 2h cycle miss ho raha hai")
+                ("🔴", f"master report {int(m_age / 60)} min purani - 30-min cycle miss ho raha hai")
             )
             errorbox.record_error(
                 "auditor", f"master report stale: {int(m_age / 60)} min",
-                heal="bot run me master_mod.run() chalna chahiye (2h timer)",
+                heal="bot run me master_mod.run() chalna chahiye (30-min timer)",
             )
     except Exception as exc:
         errorbox.record_error(
@@ -234,6 +234,28 @@ def audit() -> dict:
             f"master audit fail: {type(exc).__name__}: {str(exc)[:100]}",
             heal="master.py import error dekho",
         )
+
+    for watcher_name, report_dir in (
+        ("process audit manager", "audit_manager"),
+        ("account error watcher", "account_watcher"),
+    ):
+        try:
+            watch_path = os.path.join(config.STATE_DIR, report_dir, time.strftime("%Y-%m-%d") + ".md")
+            w_age = _age(watch_path)
+            if w_age > MANAGER_FRESH_SECONDS:
+                findings.append(
+                    ("🔴", f"{watcher_name}: report {int(w_age / 60)} min purani - har bot run pe banni chahiye")
+                )
+                errorbox.record_error(
+                    "auditor", f"{report_dir} stale: {int(w_age / 60)} min",
+                    heal=f"bot run me {report_dir} run ho nahi raha - main.py wiring check karo",
+                )
+        except Exception as exc:
+            errorbox.record_error(
+                "auditor",
+                f"{report_dir} audit fail: {type(exc).__name__}: {str(exc)[:100]}",
+                heal=f"{report_dir} module import check karo",
+            )
 
     bomb_path = os.path.join(config.STATE_DIR, "bombs", time.strftime("%Y-%m-%d") + ".md")
     bomb_age = _age(bomb_path)

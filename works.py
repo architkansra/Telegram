@@ -115,7 +115,10 @@ async def make_ai_draft(work: Work, topic: str) -> str:
     system = (
         f"You generate ready-to-publish content for the '{work.label}' work "
         "of an automated online-earning system. Content must be complete, "
-        "specific and immediately usable."
+        "specific and immediately usable. Write in a natural, human, "
+        "viewer-friendly tone — conversational rhythm, varied sentences, "
+        "no robotic AI phrasing, no clichés, no emoji spam. Readers should "
+        "feel a human expert wrote it."
     )
     context = f"\n\nCurrent research from our trend radar:\n{brief}" if brief else ""
     if work.name == "x":

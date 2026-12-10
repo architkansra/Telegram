@@ -13,7 +13,7 @@ import time
 import config
 import errorbox
 
-MASTER_EVERY = 2 * 3600
+MASTER_EVERY = 1800
 MASTER_DIR = os.path.join(config.STATE_DIR, "master")
 STATE_PATH = os.path.join(config.STATE_DIR, "state.json")
 MAX_SECTIONS = 12
@@ -296,27 +296,57 @@ def _reminder_section() -> tuple[list, list]:
         return [f"🔔 Reminder section fail: {type(exc).__name__}: {str(exc)[:100]}"], []
 
 
+def _process_audit_section() -> list:
+    try:
+        path = os.path.join(config.STATE_DIR, "audit_manager", f"{time.strftime('%Y-%m-%d')}.md")
+        if not os.path.exists(path):
+            return ["🔬 PROCESS AUDIT: abhi report nahi bani (agla run banayega)"]
+        with open(path, encoding="utf-8") as handle:
+            content = handle.read()
+        summary = [ln for ln in content.splitlines() if ln.startswith(("Score:", "Violations:"))]
+        return ["🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):"] + summary[:4] or ["🔬 PROCESS AUDIT: clean"]
+    except Exception as exc:
+        return [f"🔬 Process audit section fail: {type(exc).__name__}: {str(exc)[:80]}"]
+
+
+def _account_watcher_section() -> list:
+    try:
+        path = os.path.join(config.STATE_DIR, "account_watcher", f"{time.strftime('%Y-%m-%d')}.md")
+        if not os.path.exists(path):
+            return ["👁️ ACCOUNT WATCHER: abhi report nahi bani (agla run banayega)"]
+        with open(path, encoding="utf-8") as handle:
+            content = handle.read()
+        summary = [ln for ln in content.splitlines() if ln.startswith(("Accounts:", "Issues:"))]
+        return ["👁️ ACCOUNT WATCHER (har account ka error/duplicate nazar):"] + summary[:4] or ["👁️ ACCOUNT WATCHER: sab accounts theek"]
+    except Exception as exc:
+        return [f"👁️ Account watcher section fail: {type(exc).__name__}: {str(exc)[:80]}"]
+
+
 def build_report() -> str:
     state = _load_state()
     manual_items = []
     sha = os.getenv("GITHUB_SHA", "")[:7]
     ist_date = time.strftime("%d %b %Y", time.gmtime(time.time() + 5 * 3600 + 30 * 60))
-    header = f"📊 MASTER REPORT — {ist_date}, {_ist_now()} IST (har 2 ghante)"
+    header = f"📊 MASTER REPORT — {ist_date}, {_ist_now()} IST (har 30 min)"
     if sha:
         header += f" | build {sha}"
-    lines = [header, SEP]
+    lines = [header, "", SEP, ""]
 
     lines.extend(_bot_section())
-    lines.append(SEP)
+    lines.extend(["", SEP, ""])
     lines.extend(_auditor_section())
-    lines.append(SEP)
+    lines.extend(["", SEP, ""])
     lines.extend(_managers_section(state))
-    lines.append(SEP)
+    lines.extend(["", SEP, ""])
     lines.extend(_bombs_section())
-    lines.append(SEP)
+    lines.extend(["", SEP, ""])
+    lines.extend(_process_audit_section())
+    lines.extend(["", SEP, ""])
+    lines.extend(_account_watcher_section())
+    lines.extend(["", SEP, ""])
     reminder_lines, manual_items = _reminder_section()
     lines.extend(reminder_lines)
-    lines.append(SEP)
+    lines.extend(["", SEP, ""])
 
     if manual_items:
         lines.append("👉 TERA KAAM (ye bot fix nahi kar sakta — tumhe karna hai):")
@@ -364,7 +394,7 @@ def run(state: dict | None = None) -> str:
     try:
         report = build_report()
         daily, latest = _save_files(report)
-        errorbox.record_event("master_report", "master", f"2h master report ready ({len(report)} chars)")
+        errorbox.record_event("master_report", "master", f"30-min master report ready ({len(report)} chars)")
         return report
     except Exception as exc:
         errorbox.record_error(
