@@ -8,3 +8,4 @@
 {"type": "error", "work": "link_no_content", "detail": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401: page live hai par hamara content nahi mila (11391 chars)", "heal": "", "ts": "2026-12-10T08:16:46Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-10T08:17:51Z"}
 {"type": "error", "work": "telegraph", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T08:21:51Z"}
+{"type": "error", "work": "bluesky", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T08:28:48Z"}
