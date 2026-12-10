@@ -1,6 +1,25 @@
-{"type": "firedrill", "id": "x", "detail": "draft ready: ok draft", "ts": "2026-12-10T08:48:04Z"}
-{"type": "firedrill_result", "id": "x", "detail": "posted: X pe LIVE publish ho gaya: https://x.com/s/status/1", "ts": "2026-12-10T08:48:04Z"}
-{"type": "firedrill", "id": "y", "detail": "draft ready: ok draft", "ts": "2026-12-10T08:48:06Z"}
-{"type": "firedrill_result", "id": "y", "detail": "failed: execution failed: HTTP 502", "ts": "2026-12-10T08:48:06Z"}
-{"type": "firedrill", "id": "z", "detail": "draft ready: ok draft", "ts": "2026-12-10T08:48:06Z"}
-{"type": "firedrill_result", "id": "z", "detail": "draft: Draft ready Buttondown pe queue ho gaya (review karo)", "ts": "2026-12-10T08:48:06Z"}
+{"type": "stale_source", "id": "x", "detail": "trending radar khali - purane fallback topics use hue", "ts": "2026-12-10T08:03:03Z"}
+{"type": "dupe_skip", "id": "x", "detail": "repeat topic skip: Topic A", "ts": "2026-12-10T08:03:03Z"}
+{"type": "dupe_skip", "id": "x", "detail": "repeat topic skip: Topic B", "ts": "2026-12-10T08:03:03Z"}
+{"type": "dupe_skip", "id": "x", "detail": "repeat topic skip: Topic C", "ts": "2026-12-10T08:03:03Z"}
+{"type": "dupe_skip", "id": "x", "detail": "repeat topic skip: Topic D", "ts": "2026-12-10T08:03:03Z"}
+{"type": "dupe_regen", "id": "x", "detail": "attempt 1: Topic B", "ts": "2026-12-10T08:03:03Z"}
+{"type": "firedrill", "id": "social", "detail": "draft ready: Post to social: Theta: foundation model trained on neural weights,", "ts": "2026-12-10T08:09:13Z"}
+{"type": "firedrill_result", "id": "social", "detail": "posted: POSTING_WEBHOOK_URL not set; post was approved but only simulated.", "ts": "2026-12-10T08:09:13Z"}
+{"type": "firedrill", "id": "report", "detail": "draft ready: Daily Report", "ts": "2026-12-10T08:09:43Z"}
+{"type": "firedrill_result", "id": "report", "detail": "posted: report sent", "ts": "2026-12-10T08:09:43Z"}
+{"type": "reject", "id": "devto", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:11:31Z"}
+{"type": "firedrill", "id": "devto", "detail": "draft ready: dev.to article: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:11:31Z"}
+{"type": "firedrill_result", "id": "devto", "detail": "posted: dev.to pe publish ho gaya: https://dev.to/saanchit_kannsra_bbc5b7df/how-much-water-and-electricity-does-ai-use-openai-52hn\nArchive: drafts/d", "ts": "2026-12-10T08:11:32Z"}
+{"type": "link_content_ok", "id": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/how-much-water-and-electricity-does-ai-use-openai-52hn (8/8 keywords, 5767 chars)", "ts": "2026-12-10T08:11:32Z"}
+{"type": "reject", "id": "hashnode", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:15:10Z"}
+{"type": "firedrill", "id": "hashnode", "detail": "draft ready: Hashnode article: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:15:10Z"}
+{"type": "firedrill_result", "id": "hashnode", "detail": "failed: execution failed: Expecting value: line 1 column 1 (char 0)", "ts": "2026-12-10T08:15:10Z"}
+{"type": "firedrill", "id": "pinterest", "detail": "draft ready: Pinterest design pin: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:16:45Z"}
+{"type": "firedrill_result", "id": "pinterest", "detail": "failed: execution failed: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'\nFor more information check: https://develope", "ts": "2026-12-10T08:16:45Z"}
+{"type": "reject", "id": "wordpress", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:23:36Z"}
+{"type": "firedrill", "id": "wordpress", "detail": "draft ready: WordPress post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:23:36Z"}
+{"type": "firedrill_result", "id": "wordpress", "detail": "posted: WordPress pe publish ho gaya: https://saanchitagents.wordpress.com/2026/12/10/how-much-water-and-electricity-does-ai-use-openai-5/\nArchive: ", "ts": "2026-12-10T08:23:42Z"}
+{"type": "link_content_ok", "id": "publish", "detail": "https://saanchitagents.wordpress.com/2026/12/10/how-much-water-and-electricity-does-ai-use-openai-5/ (2/8 keywords, 217 chars)", "ts": "2026-12-10T08:23:42Z"}
+{"type": "firedrill", "id": "x", "detail": "draft ready: X thread post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:33:52Z"}
+{"type": "firedrill_result", "id": "x", "detail": "failed: X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Settings > Secrets > Actions me add karo, ", "ts": "2026-12-10T08:33:53Z"}
