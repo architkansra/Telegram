@@ -24,7 +24,7 @@
     "telegraph": 1796927996.5045595,
     "wordpress": 1796927996.5045595,
     "bluesky": 1796927996.5045595,
-    "x": 1796938874.1205473,
+    "x": 1796939702.3702672,
     "tumblr": 1796927996.5045595,
     "buttondown": 1796901140.601085,
     "telegram_channel": 1796927996.5045595,
@@ -66,7 +66,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1796939376.2720628,
+  "heartbeat": 1796939697.0255702,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-10",
@@ -80,7 +80,7 @@
       "telegraph": 2,
       "wordpress": 2,
       "bluesky": 2,
-      "x": 4,
+      "x": 5,
       "tumblr": 2,
       "buttondown": 1,
       "telegram_channel": 2,
@@ -112,7 +112,7 @@
     "failed": {
       "hashnode": 1,
       "pinterest": 1,
-      "x": 3,
+      "x": 4,
       "tumblr": 1
     },
     "draft": {
@@ -127,10 +127,11 @@
       "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4cos54yjv2l",
       "telegram_channel": "https://t.me/saanchitagents/8",
       "stars_paid_media": "https://t.me/saanchitagents/9",
-      "star_subscriptions": "https://t.me/saanchitagents/10"
+      "star_subscriptions": "https://t.me/saanchitagents/10",
+      "x": "https://console.x.com\",\"detail\":\"credits"
     },
     "last_result_ts": {
-      "x": "2026-12-10T21:44:33Z"
+      "x": "2026-12-10T21:56:21Z"
     }
   },
   "pace_mark": "2026-12-10",
