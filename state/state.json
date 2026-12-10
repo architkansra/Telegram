@@ -27,7 +27,8 @@
     "x": 1796899256.0640728,
     "tumblr": 1796899256.0640728,
     "buttondown": 1796899256.0640728,
-    "telegram_channel": 1796899256.0640728
+    "telegram_channel": 1796899256.0640728,
+    "stars_paid_media": 1796899256.0640728
   },
   "firedrill_done": [
     "ads_revenue",
@@ -71,7 +72,8 @@
       "x": 1,
       "tumblr": 1,
       "buttondown": 1,
-      "telegram_channel": 1
+      "telegram_channel": 1,
+      "stars_paid_media": 1
     },
     "posted": {
       "article": 1,
@@ -80,7 +82,8 @@
       "telegraph": 1,
       "wordpress": 1,
       "bluesky": 1,
-      "telegram_channel": 1
+      "telegram_channel": 1,
+      "stars_paid_media": 1
     },
     "failed": {
       "hashnode": 1,
@@ -98,7 +101,8 @@
       "telegraph": "https://telegra.ph/The-agentic-AI-paradox-Control-isnt-a-brake-its-an-accelerator---EY-12-10",
       "wordpress": "https://saanchitagents.wordpress.com/2026/12/10/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator-ey/",
       "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4cp6ntztt2c",
-      "telegram_channel": "https://t.me/saanchitagents/5"
+      "telegram_channel": "https://t.me/saanchitagents/5",
+      "stars_paid_media": "https://t.me/saanchitagents/6"
     }
   }
 }
