@@ -1,12 +1,61 @@
 {
   "items": [
     {
+      "id": "user:1796934147",
+      "title": "[live:devto] Complete the missing sections (2.2 onward) and republish, or delete the truncated version if the full content cannot be restored.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:22:27Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934124",
+      "title": "[live:bluesky] Provide the actual published Bluesky post URL or content to review.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:22:04Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934105",
+      "title": "[live:wordpress] Delete this placeholder post and replace with actual article content.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:21:45Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934095",
+      "title": "[live:telegraph] Republish the full article with the complete table row and all subsequent sections; ensure no truncation occurs.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:21:35Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934077",
+      "title": "[live:telegram_channel] Replace with actual post text/media from https://t.me/saanchitagents/8 or re-publish using correct Telegram widget rendering",
+      "category": "fix_order",
+      "since": "2026-12-10T20:21:17Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934061",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T20:21:01Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "setup:dead_link:https://api.pinterest.com/v5/boards': http 401",
       "title": "dead_link: setup/secret fail - https://api.pinterest.com/v5/boards': HTTP 401",
       "category": "setup",
       "since": "2026-12-10T20:19:05Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:link_no_content:https://developer.mozilla.org/en-us/docs/web/http/status/401",
@@ -14,7 +63,8 @@
       "category": "setup",
       "since": "2026-12-10T20:19:05Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:x:x (twitter) approved, par publish nahi hua: x_client_id, x_c",
@@ -22,7 +72,8 @@
       "category": "setup",
       "since": "2026-12-10T20:19:05Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:tumblr:tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"una",
@@ -30,7 +81,8 @@
       "category": "setup",
       "since": "2026-12-10T20:19:05Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:pinterest:account watcher: published link dead/nahi khul raha (http 40",
@@ -38,7 +90,8 @@
       "category": "setup",
       "since": "2026-12-10T20:19:05Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "user:1796933866",
@@ -77,14 +130,6 @@
       "title": "[live:bluesky] Provide the live Bluesky post content (text, link, or embed) so I can peek and judge properly.",
       "category": "fix_order",
       "since": "2026-12-10T20:16:11Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796933763",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T20:16:03Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -209,6 +254,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T20:19:05Z",
+  "updated": "2026-12-10T20:23:40Z",
   "last_digest": 1796933339.3267767
 }
