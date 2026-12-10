@@ -1,65 +1,3 @@
-{"type": "stale_source", "id": "x", "detail": "trending radar khali - purane fallback topics use hue", "ts": "2026-12-10T08:03:03Z"}
-{"type": "dupe_skip", "id": "x", "detail": "repeat topic skip: Topic A", "ts": "2026-12-10T08:03:03Z"}
-{"type": "dupe_skip", "id": "x", "detail": "repeat topic skip: Topic B", "ts": "2026-12-10T08:03:03Z"}
-{"type": "dupe_skip", "id": "x", "detail": "repeat topic skip: Topic C", "ts": "2026-12-10T08:03:03Z"}
-{"type": "dupe_skip", "id": "x", "detail": "repeat topic skip: Topic D", "ts": "2026-12-10T08:03:03Z"}
-{"type": "dupe_regen", "id": "x", "detail": "attempt 1: Topic B", "ts": "2026-12-10T08:03:03Z"}
-{"type": "firedrill", "id": "social", "detail": "draft ready: Post to social: Theta: foundation model trained on neural weights,", "ts": "2026-12-10T08:09:13Z"}
-{"type": "firedrill_result", "id": "social", "detail": "posted: POSTING_WEBHOOK_URL not set; post was approved but only simulated.", "ts": "2026-12-10T08:09:13Z"}
-{"type": "firedrill", "id": "report", "detail": "draft ready: Daily Report", "ts": "2026-12-10T08:09:43Z"}
-{"type": "firedrill_result", "id": "report", "detail": "posted: report sent", "ts": "2026-12-10T08:09:43Z"}
-{"type": "reject", "id": "devto", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:11:31Z"}
-{"type": "firedrill", "id": "devto", "detail": "draft ready: dev.to article: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:11:31Z"}
-{"type": "firedrill_result", "id": "devto", "detail": "posted: dev.to pe publish ho gaya: https://dev.to/saanchit_kannsra_bbc5b7df/how-much-water-and-electricity-does-ai-use-openai-52hn\nArchive: drafts/d", "ts": "2026-12-10T08:11:32Z"}
-{"type": "link_content_ok", "id": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/how-much-water-and-electricity-does-ai-use-openai-52hn (8/8 keywords, 5767 chars)", "ts": "2026-12-10T08:11:32Z"}
-{"type": "reject", "id": "hashnode", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:15:10Z"}
-{"type": "firedrill", "id": "hashnode", "detail": "draft ready: Hashnode article: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:15:10Z"}
-{"type": "firedrill_result", "id": "hashnode", "detail": "failed: execution failed: Expecting value: line 1 column 1 (char 0)", "ts": "2026-12-10T08:15:10Z"}
-{"type": "firedrill", "id": "pinterest", "detail": "draft ready: Pinterest design pin: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:16:45Z"}
-{"type": "firedrill_result", "id": "pinterest", "detail": "failed: execution failed: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'\nFor more information check: https://develope", "ts": "2026-12-10T08:16:45Z"}
-{"type": "reject", "id": "wordpress", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:23:36Z"}
-{"type": "firedrill", "id": "wordpress", "detail": "draft ready: WordPress post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:23:36Z"}
-{"type": "firedrill_result", "id": "wordpress", "detail": "posted: WordPress pe publish ho gaya: https://saanchitagents.wordpress.com/2026/12/10/how-much-water-and-electricity-does-ai-use-openai-5/\nArchive: ", "ts": "2026-12-10T08:23:42Z"}
-{"type": "link_content_ok", "id": "publish", "detail": "https://saanchitagents.wordpress.com/2026/12/10/how-much-water-and-electricity-does-ai-use-openai-5/ (2/8 keywords, 217 chars)", "ts": "2026-12-10T08:23:42Z"}
-{"type": "firedrill", "id": "x", "detail": "draft ready: X thread post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T08:33:52Z"}
-{"type": "firedrill_result", "id": "x", "detail": "failed: X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Settings > Secrets > Actions me add karo, ", "ts": "2026-12-10T08:33:53Z"}
-{"type": "reject", "id": "star_subscriptions", "detail": "topic: The agentic AI paradox: Control isn't a brake, it's an accel", "ts": "2026-12-10T09:00:25Z"}
-{"type": "firedrill", "id": "star_subscriptions", "detail": "draft ready: Subscriber-only post: The agentic AI paradox: Control isn't a brake, it's an accelerator -", "ts": "2026-12-10T09:00:25Z"}
-{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-10T09:00:26Z"}
-{"type": "firedrill_result", "id": "star_subscriptions", "detail": "posted: Channel pe post LIVE: https://t.me/saanchitagents/4\nArchive: drafts/star_subscriptions/2026-12-10-090027-the-agentic-ai-paradox-control-isn-", "ts": "2026-12-10T09:00:28Z"}
-{"type": "link_content_ok", "id": "publish", "detail": "https://t.me/saanchitagents/4 (auth-wall, status-only ok)", "ts": "2026-12-10T09:00:29Z"}
-{"type": "reject", "id": "suggested_posts", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T09:07:38Z"}
-{"type": "firedrill", "id": "suggested_posts", "detail": "draft ready: Suggested posts checklist: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T09:07:38Z"}
-{"type": "firedrill_result", "id": "suggested_posts", "detail": "posted: Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.\nArchive: drafts/suggested_posts/2026-12-10-090738-how-muc", "ts": "2026-12-10T09:07:39Z"}
-{"type": "firedrill", "id": "itchio", "detail": "draft ready: itch.io product: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T09:24:40Z"}
-{"type": "firedrill_result", "id": "itchio", "detail": "posted: Approved draft repo me save ho gaya.\n\n[1-CLICK MANUAL] Bot ne sab kuch bana diya hai. Tumhe sirf ye final click karna hai:\n1) itch.io/dashbo", "ts": "2026-12-10T09:24:42Z"}
-{"type": "reject", "id": "bluesky", "detail": "topic: The agentic AI paradox: Control isn't a brake, it's an accel", "ts": "2026-12-10T10:46:20Z"}
-{"type": "drafted", "id": "bluesky", "detail": "Bluesky post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T10:46:20Z"}
-{"type": "link_content_ok", "id": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4cp6ntztt2c (8/8 keywords, 527 chars)", "ts": "2026-12-10T10:46:23Z"}
-{"type": "platform_ok", "id": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4cp6ntztt2c", "ts": "2026-12-10T10:46:23Z"}
-{"type": "message", "id": "261210-104623", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ok": false, "detail": "BadRequest: Message is too long", "ts": "2026-12-10T10:46:24Z"}
-{"type": "reject", "id": "x", "detail": "topic: The agentic AI paradox: Control isn't a brake, it's an accel", "ts": "2026-12-10T10:47:23Z"}
-{"type": "drafted", "id": "x", "detail": "X thread post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T10:47:23Z"}
-{"type": "post_retry", "id": "x", "detail": "attempt 1/3: X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se", "ts": "2026-12-10T10:47:24Z"}
-{"type": "post_retry", "id": "x", "detail": "attempt 2/3: X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Se", "ts": "2026-12-10T10:47:31Z"}
-{"type": "message", "id": "261210-104742", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): X thread post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ok": true, "detail": "", "ts": "2026-12-10T10:47:43Z"}
-{"type": "drafted", "id": "tumblr", "detail": "Tumblr post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T10:53:27Z"}
-{"type": "post_retry", "id": "tumblr", "detail": "attempt 1/3: Tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthor", "ts": "2026-12-10T10:53:29Z"}
-{"type": "post_retry", "id": "tumblr", "detail": "attempt 2/3: Tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthor", "ts": "2026-12-10T10:53:36Z"}
-{"type": "message", "id": "261210-105347", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Tumblr post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ok": false, "detail": "BadRequest: Message is too long", "ts": "2026-12-10T10:53:48Z"}
-{"type": "drafted", "id": "buttondown", "detail": "Newsletter issue: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T11:03:24Z"}
-{"type": "message", "id": "261210-110325", "target": "6168543054", "title": "📝 Draft ready (review karo): Newsletter issue: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ok": true, "detail": "", "ts": "2026-12-10T11:03:26Z"}
-{"type": "reject", "id": "telegram_channel", "detail": "topic: The agentic AI paradox: Control isn't a brake, it's an accel", "ts": "2026-12-10T11:05:13Z"}
-{"type": "drafted", "id": "telegram_channel", "detail": "Telegram channel post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T11:05:13Z"}
-{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-10T11:05:16Z"}
-{"type": "link_content_ok", "id": "publish", "detail": "https://t.me/saanchitagents/5 (auth-wall, status-only ok)", "ts": "2026-12-10T11:05:20Z"}
-{"type": "platform_ok", "id": "telegram_channel", "detail": "https://t.me/saanchitagents/5", "ts": "2026-12-10T11:05:20Z"}
-{"type": "message", "id": "261210-110520", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: The agentic AI paradox: Control isn't a brake, it's an accelera", "ok": true, "detail": "", "ts": "2026-12-10T11:05:20Z"}
-{"type": "drafted", "id": "stars_paid_media", "detail": "Stars paid content: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T11:10:16Z"}
-{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-10T11:10:16Z"}
-{"type": "link_content_ok", "id": "publish", "detail": "https://t.me/saanchitagents/6 (auth-wall, status-only ok)", "ts": "2026-12-10T11:10:19Z"}
-{"type": "platform_ok", "id": "stars_paid_media", "detail": "https://t.me/saanchitagents/6", "ts": "2026-12-10T11:10:19Z"}
-{"type": "message", "id": "261210-111019", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Stars paid content: The agentic AI paradox: Control isn't a brake, it's an accelerator", "ok": true, "detail": "", "ts": "2026-12-10T11:10:20Z"}
 {"type": "reject", "id": "star_subscriptions", "detail": "topic: The agentic AI paradox: Control isn't a brake, it's an accel", "ts": "2026-12-10T11:10:30Z"}
 {"type": "drafted", "id": "star_subscriptions", "detail": "Subscriber-only post: The agentic AI paradox: Control isn't a brake, it's an accelerator - EY", "ts": "2026-12-10T11:10:30Z"}
 {"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-10T11:10:30Z"}
@@ -389,3 +327,74 @@
 {"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-10T19:01:49Z"}
 {"type": "manager_escalate", "id": "reminder", "detail": "unknown fail: pending_manual.json CORRUPT - reminder list reset: Expecting property name enclosed in double quotes: line 165 column 1 ", "ts": "2026-12-10T19:01:49Z"}
 {"type": "manual_reminder", "id": "reminder", "detail": "7 pending items remind kiye", "ts": "2026-12-10T19:06:13Z"}
+{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: cut-off - Post ends abruptly mid-sentence: 'Agentic models evolve after deploymen'", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - Post includes DEV Community UI chrome (navigation, reactions, share buttons, author byline) and c", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - Post includes dev.to UI chrome (navigation, buttons, Algolia, reaction buttons) mixed with articl", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "unknown fail: account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "unknown fail: account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post cuts off mid-table at 'Why it matte' — incomplete publication.", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at 'Why it matte' in the EY Trend Radar table, leaving the article inc", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_fix", "id": "wordpress", "detail": "rate-limit fix: interval 25920s -> 38880s (account watcher: published link dead/nahi khul raha (HTTP 429): https://saanchitagents.wordpress.com)", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "wordpress", "detail": "unknown fail: live manager: robotic - This is default WordPress.com marketing placeholder text ('A bright idea, coming soon...'), not ", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "wordpress", "detail": "unknown fail: live manager: robotic - This is generic WordPress.com placeholder/default 'coming soon' page content — not a real publis", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: live manager: other - No Bluesky post content provided for evaluation — cannot judge what isn't there.", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: live manager: other - No Bluesky post content provided for evaluation — cannot judge without the actual published post t", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: live manager: other - No Bluesky post content provided for evaluation — the 'LIVE published post' section is empty.", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "x", "detail": "X (Twitter) approved, par publish nahi hua: X_CLIENT_ID, X_CLIENT_SECRET key(s) missing hai. Repo Settings > Secrets > A -> manual/Mistral", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "tumblr", "detail": "unknown fail: Tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthorized\",\"code\":1009,\"d", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - Live post shows raw Telegram embed script instead of actual post content", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - Published content is raw Telegram widget embed code (<script> tag) instead of actual post conten", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - Live post displays raw Telegram widget embed script instead of human-readable content", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - The post contains only an incomplete script embed with no article content.", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - Published raw Telegram embed widget code instead of actual post content", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "star_subscriptions", "detail": "unknown fail: live manager: broken - Post shows raw Telegram widget embed code instead of rendered content or original subscription ma", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "star_subscriptions", "detail": "unknown fail: live manager: garbled - The post contains only a broken script tag and no readable content.", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "star_subscriptions", "detail": "unknown fail: live manager: garbled - Post displays raw Telegram embed widget script code instead of rendered post content", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "dupe_content", "detail": "unknown fail: x: same content dobara bana (topic: Topic B) - jab tak naya na aaye regen", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "dupe_content", "detail": "unknown fail: x: same content dobara bana (topic: Topic A) - jab tak naya na aaye regen", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "dupe_content", "detail": "unknown fail: x: 5 regen ke baad bhi similar - forced fresh post (round skip nahi hoga)", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: github_models: ConnectError", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: SAAARE BRAINS DOWN (nim+gemini+groq+github_models sab empty) - content generation ruk gaya", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: SAAARE BRAINS DOWN (nim+gemini+groq+github_models sab empty) - content generation ruk gaya", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: github_models: ConnectError", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: github_models: ConnectError", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "dead_link", "detail": "unknown fail: https://api.pinterest.com/v5/boards': HTTP 401", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "link_no_content", "detail": "unknown fail: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401: page live hai par hamara content nahi mila (11391 chars)", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN 7h me expire hoga (2026-12-10T18:34:00Z)", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "telegram_card", "detail": "unknown fail: card send fail: BadRequest: Message is too long", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: audit_manager stale: file bani hi nahi", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: account_watcher stale: file bani hi nahi", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: live_manager stale: file bani hi nahi", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: suggestion_manager stale: file bani hi nahi", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: main_audit stale: file bani hi nahi", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: bomb file missing: file bani hi nahi", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: bomb file missing: file bani hi nahi", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: pending_manual.json unreadable: JSONDecodeError: Expecting property name enclosed in double quotes: line 165 column 1 (c", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: overdue: 8h se nahi chala (interval 10800s)", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: other - Social post content is missing — cannot evaluate without the actual published text", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: duplicate - The post is essentially the same content as the telegram, telegraph, and wordpress versions, m", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: other - Missing post content for 'social' work — cannot judge without the actual published text/URL.", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "report", "detail": "unknown fail: overdue: 8h se nahi chala (interval 3600s)", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "runs", "detail": "unknown fail: heartbeat gap 7h - beech ke runs miss/cancel hue", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content appears to be incomplete and cuts off mid‑sentence, leaving rea", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: telegram_channel — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate che", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: telegraph — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypa", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: wordpress — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypa", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: x — process violation [RESEARCH]: trending radar khali tha - fallback topics use hue (trending radar khali - purane fall", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: x — process violation [DUPE]: same content dobara banne laga - regen loop se nikla", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "account_watcher", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "live_manager", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manager_escalate", "id": "reminder", "detail": "unknown fail: pending_manual.json CORRUPT - reminder list reset: Expecting property name enclosed in double quotes: line 165 column 1 ", "ts": "2026-12-10T19:07:00Z"}
+{"type": "manual_reminder", "id": "reminder", "detail": "6 pending items remind kiye", "ts": "2026-12-10T19:11:09Z"}
