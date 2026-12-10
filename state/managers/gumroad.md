@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: gumroad
 
-Updated: 01:07 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 01:12 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 6 | Events: 0 | autofix 1 / manual 0 / escalate 5
 
 ## Fails & wajah (6 recent)
