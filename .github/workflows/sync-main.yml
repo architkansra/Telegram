@@ -1,0 +1,35 @@
+name: sync-main
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-main
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fast-forward main to default branch
+        run: |
+          git config user.name "earning-bot"
+          git config user.email "action@github.com"
+          git fetch origin
+          DEFAULT_REF="origin/${GITHUB_DEFAULT_BRANCH}"
+          if git merge-base --is-ancestor origin/main "$DEFAULT_REF"; then
+            git push origin "$DEFAULT_REF:main"
+            echo "main synced to $GITHUB_DEFAULT_BRANCH"
+          else
+            echo "main diverged - skip (manual check needed)"
+          fi
+        env:
+          GITHUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}

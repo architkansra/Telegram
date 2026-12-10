@@ -962,3 +962,13 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    draft mila to PUT /v2/products/:id/enable (payout ab connected) -> LIVE,
    duplicate create NAHI. Enable fail -> errorbox diagnosis.
 5. Gumroad re-drill armed (flag lagaya) - agli run stuck draft enable hogi.
+
+## Round: Auto-sync main (Option 2 - zero manual merge)
+1. User merge blocked samajh raha tha - clarify: blocked cheez = PR merge button
+   (mistral app token), auto-sync = plain git push bot ke apne GITHUB_TOKEN se
+   (contents:write) - wahi permission jo state commits already use karte hain.
+2. sync-main.yml: roz 03:00 UTC + manual dispatch. main ko default branch
+   (vibe) pe FAST-FORWARD karta hai. Diverge hua to skip (safe).
+3. main me sirf "Initialize repository" commit tha, ancestor nikla - pehli
+   hi run me main fully catch-up, PR #1 auto-merged dikhega.
+4. Manual merge ki kabhi zaroorat nahi - user zero-click.
