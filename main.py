@@ -770,6 +770,11 @@ async def _fire_drill_loop(agents: list, execute, summarize) -> list:
     results = []
     state = state_store.load()
     done = set(state.get("firedrill_done", []))
+    if done:
+        state["firedrill_done"] = []
+        state_store.save(state)
+        done = set()
+        errorbox.record_event("firedrill", "firedrill", "naya drill - firedrill_done reset, saare works fire honge")
 
     async def _commit_ledgers() -> None:
         import json as json_mod
