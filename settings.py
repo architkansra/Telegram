@@ -36,8 +36,20 @@ class Settings:
         self._save()
 
     def _save(self) -> None:
-        os.makedirs(config.STATE_DIR, exist_ok=True)
-        tmp = self.path + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as handle:
-            json.dump(self.overrides, handle, indent=2)
-        os.replace(tmp, self.path)
+        try:
+            os.makedirs(config.STATE_DIR, exist_ok=True)
+            tmp = self.path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as handle:
+                json.dump(self.overrides, handle, indent=2)
+            os.replace(tmp, self.path)
+        except OSError as exc:
+            try:
+                import errorbox
+
+                errorbox.record_error(
+                    "settings",
+                    f"overrides.json save fail - pace fixes lost: {type(exc).__name__}: {str(exc)[:100]}",
+                    heal="agle cycle me pace fix dobara likhega",
+                )
+            except Exception:
+                pass

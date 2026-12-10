@@ -2217,6 +2217,31 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       markers intact, py_compile+pyflakes clean, 4 regression suites
       PASS, bomb_scan 18.
 
+### Round 103 — head-to-toe report research + missing-bomb deep audit
+   Saari reports padhi jo pehle nahi gin'een thi: 40+ manager reports
+      (ads_revenue...x.md), bombs, approvals area, radar, jobs, settings.
+   Findings: gumroad DRAFT-stuck escalations (Round 98 dedup se ab
+      rukega - purane entries age-out), telegram_card "Message is too
+      long" (10:46, purana build), blog_article gate double-reject
+      (self-heal: agli cycle fresh topic).
+   Missing bombs MILE + planted (3):
+   1. jobs.py load_jobs - corrupt/missing jobs.yml => POORA bot crash
+      har cycle, bina evidence. Ab: try/except + errorbox + last-good
+      cache fallback. Test: missing file / corrupt yaml / last-good
+      sab PASS. bomb_scan target bhi drop hua (18 -> 17).
+   2. settings.py _save - OSError par pace fixes silently lost.
+      Ab bomb-wrapped (errorbox record + heal note). save+reload PASS.
+   3. main.py _send_card - final hard clamp 4090 chars (card text
+      budget already tha, par defense-in-depth - "Message is too long"
+      BadRequest kabhi wapas nahi aayega).
+   Audit-verified wrapped (koi gap nahi): radar.py (per-source try +
+      cache), suggestion/live cursor writes (except: pass), watchdog
+      main (har step bombed), approvals.py (pure dataclass), reminder
+      _save_pending callers, state_store.save callers (Round 97b).
+   Verify: py_compile+pyflakes (sirf 1 purana double-import warning
+      main.py:159 - mera nahi), 3 new-bomb unit tests PASS, 4
+      regression suites PASS, bomb_scan 17 (settings target resolved).
+
 ## STANDING PLAN — PERFECTIONIST ROUND (Round 1 of the cycle, user-approved)
 Naam: PERFECTIONIST ROUND - har 30-min master report se system ko
 PERFECTION tak le jaana hai. Jab bhi user report dega (paste ya /master

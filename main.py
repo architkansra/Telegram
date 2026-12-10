@@ -142,6 +142,8 @@ def _card_text(proposal) -> tuple[str, str]:
 
 
 async def _send_card(bot, target: int, text: str, reply_markup=None) -> tuple[bool, str]:
+    if len(text) > 4090:
+        text = text[:4000] + "\n\n... (card truncate)"
     try:
         await bot.send_message(chat_id=target, text=text, parse_mode="HTML", reply_markup=reply_markup)
         return True, ""
