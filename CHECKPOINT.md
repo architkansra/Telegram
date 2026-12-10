@@ -1602,3 +1602,24 @@ Round 27 (works.py + PROMO_FOOTER/PUBLISH_GUIDES + radar):
    (17280 -> 25920), sab 22 works valid intervals. py_compile OK.
 5. Commit cbe6888 push hua default branch pe. LESSON: override system ek jagah
    (build_agents) lagana kaafi nahi - do builder paths the, dono ko cover karo.
+
+## Deep Audit Loop (Rounds 29-33) — head-to-toe sweep
+1. Static sweep: py_compile ALL OK, pyflakes 9 items, AST silent-except scan 15
+   items - 13 deliberate (REDO-2 documented fallbacks), 2 dead-code traces.
+2. REAL BUG (errorbox.py verify_platform_links): hashnode special-case EARLY
+   RETURN ke BAAD tha, aur hashnode _PLATFORM_DOMAINS me nahi hai => hashnode
+   links ki platform-verification KABHI nahi chali (har hashnode post silently
+   skip). Fix: special-case ko early-return se PEHLE move kiya + "hashnode.node"
+   typo -> "hashnode.com". Tests T1-T4 PASS (platform_ok, wrong_platform pakda,
+   devto regression, unknown-work silent-skip).
+3. Honesty fix (radar.py): research_brief hamesha "live from 6 sources" bolta tha
+   - ab asli live source count (cache se). Fallback pe "" unchanged.
+4. Dead code cleanup: main.py /track ka unused `fails` line, master.py duplicate
+   `sha` line, executors.py dead `_oauth1_header` (X ab OAuth2 hai) + unused
+   json_mod import, works.py/approvals.py unused imports.
+5. Executors full deep-read (1300+ lines): 0 functional bugs - X thread resume,
+   pinterest refresh-rotate, apify actor lifecycle, gumroad enable-not-create,
+   printify pipeline sab sahi. Tumblr 401 code-path sahi = token/secret
+   user-action. llm.py, approvals.py, config cross-check (42/42 env keys),
+   crons (17,47 / 2,17,32,47 / 0 3), state JSONs - sab CLEAN.
+6. Commit fc7e7c1 push hua. Verdict: head-to-toe ZERO functional errors bache.
