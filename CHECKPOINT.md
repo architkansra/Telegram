@@ -1544,3 +1544,11 @@ Round 22 (state_store race + notifier/_card_text edges):
    + plain fallback fail + resend loop. Fix: links cap 700,
    title cap 200, final joined budget 4000 with escape-aware
    truncation (partial HTML entity strip). test_cardtext 8/8.
+Round 23 (llm.py internals + circuit breaker):
+   json import verified present (manager_review json.loads safe).
+   Council quorum "koi ek bhi approve = PASS" user-spec match.
+   REAL EDGE: network exception path cooldown set nahi karta tha
+   => network-dead scenario me har brain() call ~330s timeouts
+   (4 brains x 90s) burn karti thi => Actions 50-min budget risk.
+   Fix: TimeoutException/ConnectError pe bhi _mark_brain_fail
+   (sab 4 providers). test_braincool 6/6.

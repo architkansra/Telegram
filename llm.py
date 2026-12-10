@@ -103,6 +103,8 @@ async def _gemini(prompt: str, system: str, temperature: float, max_tokens: int)
         import errorbox
 
         errorbox.record_brain_fail("gemini", type(exc).__name__)
+        if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
+            _mark_brain_fail("gemini")
         logging.warning("gemini brain error: %s", exc)
     return ""
 
@@ -134,6 +136,8 @@ async def _groq(model: str, messages: list, temperature: float, max_tokens: int,
         import errorbox
 
         errorbox.record_brain_fail("groq", type(exc).__name__)
+        if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
+            _mark_brain_fail("groq")
         logging.warning("groq brain error: %s", exc)
     return ""
 
@@ -164,6 +168,8 @@ async def _nim(model: str, messages: list, temperature: float, max_tokens: int) 
         import errorbox
 
         errorbox.record_brain_fail("nim", type(exc).__name__)
+        if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
+            _mark_brain_fail("nim")
         logging.warning("nim brain error: %s: %s", type(exc).__name__, exc)
     return ""
 
@@ -194,6 +200,8 @@ async def _github_models(messages: list, temperature: float, max_tokens: int) ->
         import errorbox
 
         errorbox.record_brain_fail("github_models", type(exc).__name__)
+        if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
+            _mark_brain_fail("github_models")
         logging.warning("github models brain error: %s", exc)
     return ""
 
