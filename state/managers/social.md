@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 04:03 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:07 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T20:26] live manager: broken - The live post content for 'social' is completely missing/empty in the provided data — nothing to judge.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish the intended post content immediately; if the live URL exists but returned blank, investigate fetch failure and re-push.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T20:31] live manager: broken - Social post content/URL not provided in prompt for auditing.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T22:24] live manager: other - No live post content provided for the 'social' work to evaluate — the input is empty.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Paste the actual published social post content (text, link, or screenshot) so it can be checked against siblings for duplicates, breaks, and tone.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:34] live manager: broken - Social post content is missing from the live web view — cannot evaluate.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Provide the actual social post URL or full text so I can peek and judge properly.
   - manager action: escalated: Mistral deep-check pending
 
