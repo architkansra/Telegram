@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: bluesky
 
-Updated: 00:21 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 2 | Events: 0 | autofix 1 / manual 0 / escalate 1
+Updated: 00:26 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 3 | Events: 0 | autofix 1 / manual 0 / escalate 2
 
-## Fails & wajah (2 recent)
+## Fails & wajah (3 recent)
 
 - [2026-12-10T08:28] firedrill: propose 300s timeout - draft hi nahi bana
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -13,5 +13,10 @@ Errors (ledger): 2 | Events: 0 | autofix 1 / manual 0 / escalate 1
 - [2026-12-10T18:47] live manager: other - No Bluesky post content provided for evaluation — cannot judge what isn't there.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Provide the actual Bluesky post text/URL so I can peek and judge it against the three sibling posts.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T18:53] live manager: other - No Bluesky post content provided for evaluation — cannot judge without the actual published post text.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Provide the live Bluesky post content (text, link, or screenshot) so I can evaluate it against siblings for duplication, quality, and completeness.
   - manager action: escalated: Mistral deep-check pending
 
