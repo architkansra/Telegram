@@ -271,7 +271,8 @@
       "category": "setup",
       "since": "2026-12-10T19:52:01Z",
       "last_reminded": 1796932321.4465132,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:link_no_content:2026-12-10T08:16:46Z",
@@ -279,7 +280,8 @@
       "category": "setup",
       "since": "2026-12-10T19:52:01Z",
       "last_reminded": 1796932321.4465132,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:tumblr:2026-12-10T10:53:47Z",
@@ -287,7 +289,8 @@
       "category": "setup",
       "since": "2026-12-10T19:52:01Z",
       "last_reminded": 1796932321.4465132,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:pinterest:2026-12-10T18:44:37Z",
@@ -295,7 +298,8 @@
       "category": "setup",
       "since": "2026-12-10T19:52:01Z",
       "last_reminded": 1796932321.4465132,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:pinterest:2026-12-10T18:57:12Z",
@@ -303,7 +307,8 @@
       "category": "setup",
       "since": "2026-12-10T19:52:01Z",
       "last_reminded": 1796932321.4465132,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:pinterest:2026-12-10T19:14:09Z",
@@ -311,7 +316,8 @@
       "category": "setup",
       "since": "2026-12-10T19:52:01Z",
       "last_reminded": 1796932321.4465132,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:pinterest:2026-12-10T19:26:03Z",
@@ -319,7 +325,8 @@
       "category": "setup",
       "since": "2026-12-10T19:52:01Z",
       "last_reminded": 1796932321.4465132,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:pinterest:2026-12-10T19:44:12Z",
@@ -327,8 +334,66 @@
       "category": "setup",
       "since": "2026-12-10T19:52:01Z",
       "last_reminded": 1796932321.4465132,
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
+    },
+    {
+      "id": "user:1796932442",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T19:54:02Z",
+      "last_reminded": 1796932603.4230046,
+      "status": "open"
+    },
+    {
+      "id": "user:1796932454",
+      "title": "[live:social] Provide the actual published social post content (text, link, or screenshot) so I can peek and judge properly.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:54:14Z",
+      "last_reminded": 1796932603.4230046,
+      "status": "open"
+    },
+    {
+      "id": "user:1796932463",
+      "title": "[live:star_subscriptions] Replace with actual post text/content from saanchitagents/10 or delete this broken embed",
+      "category": "fix_order",
+      "since": "2026-12-10T19:54:23Z",
+      "last_reminded": 1796932603.4230046,
+      "status": "open"
+    },
+    {
+      "id": "user:1796932477",
+      "title": "[live:stars_paid_media] Replace with actual post content from Telegram message saanchitagents/9 \u2014 extract text, media, and context; publish human-read",
+      "category": "fix_order",
+      "since": "2026-12-10T19:54:37Z",
+      "last_reminded": 1796932603.4230046,
+      "status": "open"
+    },
+    {
+      "id": "user:1796932485",
+      "title": "[live:telegram_channel] Fetch and display the actual Telegram post content (text/media) from saanchitagents/8 instead of embed code",
+      "category": "fix_order",
+      "since": "2026-12-10T19:54:45Z",
+      "last_reminded": 1796932603.4230046,
+      "status": "open"
+    },
+    {
+      "id": "user:1796932519",
+      "title": "[live:telegraph] Complete the EY Trend Radar table and finish the article sections",
+      "category": "fix_order",
+      "since": "2026-12-10T19:55:19Z",
+      "last_reminded": 1796932603.4230046,
+      "status": "open"
+    },
+    {
+      "id": "user:1796932527",
+      "title": "[live:wordpress] Replace with a real, specific post written for this work \u2014 remove the generic coming-soon template.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:55:27Z",
+      "last_reminded": 1796932603.4230046,
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T19:52:01Z"
+  "updated": "2026-12-10T19:56:43Z",
+  "last_digest": 1796932603.4222705
 }
