@@ -392,8 +392,64 @@
       "since": "2026-12-10T19:55:27Z",
       "last_reminded": 1796932603.4230046,
       "status": "open"
+    },
+    {
+      "id": "user:1796932743",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T19:59:03Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796932764",
+      "title": "[live:bluesky] Provide the actual Bluesky post text and link so it can be evaluated against sibling posts.",
+      "category": "fix_order",
+      "since": "2026-12-10T19:59:24Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796932796",
+      "title": "[live:devto] Restore the full article content (complete section 2.2 Dynamic Risk Profiles, add remaining sections, conclusion, and references) and rep",
+      "category": "fix_order",
+      "since": "2026-12-10T19:59:56Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796932816",
+      "title": "[live:social] Provide the actual social post content (text, image caption, link) so it can be evaluated against sibling posts for duplication, complet",
+      "category": "fix_order",
+      "since": "2026-12-10T20:00:16Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796932845",
+      "title": "[live:star_subscriptions] Replace with the actual article content from the Telegram post (saanchitagents/10) or a proper embedded preview that display",
+      "category": "fix_order",
+      "since": "2026-12-10T20:00:45Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796932877",
+      "title": "[live:stars_paid_media] Replace raw embed script with native post content (text/media from t.me/saanchitagents/9) or ensure widget renders properly on",
+      "category": "fix_order",
+      "since": "2026-12-10T20:01:17Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "setup:pinterest:2026-12-10T19:59:03Z",
+      "title": "pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'",
+      "category": "setup",
+      "since": "2026-12-10T20:02:42Z",
+      "last_reminded": 0,
+      "status": "open"
     }
   ],
-  "updated": "2026-12-10T19:56:43Z",
+  "updated": "2026-12-10T20:02:42Z",
   "last_digest": 1796932603.4222705
 }
