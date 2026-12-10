@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: article
 
-Updated: 01:12 IST | Aaj: 2 posted / 0 failed / 0 draft
+Updated: 01:17 IST | Aaj: 2 posted / 0 failed / 0 draft
 Errors (ledger): 1 | Events: 0 | autofix 1 / manual 0 / escalate 0
 
 ## Fails & wajah (1 recent)
