@@ -910,3 +910,18 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 4. X "keys missing" root cause: env wiring sahi hai (bot.yml line 88-90) -
    matlab repo secrets me X_CLIENT_ID/X_CLIENT_SECRET ya to missing hain ya
    naam galat. User ko secrets page pe exact naam verify karna hoga.
+
+## Round: Platform-match bomb (user: temp page nahi, asli platform pe ho)
+1. verify_platform_links(work, links): har posted link ka domain check hota hai
+   us work ke expected platform ke against (x->x.com, devto->dev.to,
+   wordpress->wordpress.com, bluesky->bsky.app, tumblr, pinterest, medium,
+   reddit, telegram, gumroad, itchio, printify, apify, rapidapi, buttondown,
+   article/github_sponsors->github.com, mini_app->github.io,
+   hashnode->HASHNODE_HOST/hashnode.dev).
+2. Match hua -> "platform_ok" event. Galat/temp domain -> "wrong_platform"
+   error ("link is platform ka nahi - temp/wrong page?").
+3. Unknown works pe silent skip - false alarm nahi.
+4. base.tick ab posted links pe 3 checks: check_links + verify_link_content +
+   verify_platform_links.
+5. Tests: /tmp/test_platform.py (4 ok + 2 temp pakde + no false alarm) + sab
+   purane suites pass. Compile OK.

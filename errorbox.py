@@ -73,6 +73,52 @@ def _strip_html(html: str) -> str:
     return re_mod.sub(r"\s+", " ", text).strip()
 
 
+_PLATFORM_DOMAINS = {
+    "x": ("x.com", "twitter.com"),
+    "devto": ("dev.to",),
+    "wordpress": ("wordpress.com",),
+    "bluesky": ("bsky.app",),
+    "tumblr": ("tumblr.com",),
+    "pinterest": ("pinterest.com", "pin.it"),
+    "medium": ("medium.com",),
+    "reddit": ("reddit.com",),
+    "telegram_channel": ("t.me", "telegram.me"),
+    "gumroad": ("gumroad.com",),
+    "itchio": ("itch.io",),
+    "printify": ("printify",),
+    "apify": ("apify.com",),
+    "rapidapi": ("rapidapi.com",),
+    "buttondown": ("buttondown.com", "buttondown.email"),
+    "article": ("github.com",),
+    "github_sponsors": ("github.com",),
+    "mini_app": ("github.io", "github.com"),
+}
+
+
+def verify_platform_links(work: str, links) -> None:
+    from urllib.parse import urlparse
+
+    domains = _PLATFORM_DOMAINS.get(work, ())
+    if not domains:
+        return
+    if work == "hashnode":
+        import config
+
+        host = (getattr(config, "HASHNODE_HOST", "") or "").lower()
+        domains = ("hashnode.dev", "hashnode.node", host) if host else ("hashnode",)
+    for url in list(links)[:3]:
+        parsed = urlparse(url)
+        page = f"{parsed.netloc.lower()}{parsed.path.lower()}"
+        if any(d and d in page for d in domains):
+            record_event("platform_ok", work, url[:100])
+        else:
+            record_error(
+                "wrong_platform",
+                f"{work}: link {url[:90]} is platform ({domains[0]}) ka nahi lag raha - temp/wrong page?",
+                heal="platform link verify karo",
+            )
+
+
 async def verify_link_content(links, expected_text: str) -> None:
     import asyncio
     import httpx

@@ -83,6 +83,7 @@ class BaseAgent:
 
                 await errorbox.check_links(list(dict.fromkeys(links)))
                 await errorbox.verify_link_content(list(dict.fromkeys(links)), proposal.body)
+                errorbox.verify_platform_links(proposal.job, links)
             if status == "failed":
                 import errorbox
 
