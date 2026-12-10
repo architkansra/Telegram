@@ -156,6 +156,8 @@ def runs_24h_line() -> str:
             line += f" - ⚠️ {queued} QUEUED (stuck?)"
         if fail:
             line += " - 🔴 failures dekho"
+        if cancel >= 10:
+            line += " - 🔴 cancels zyada (concurrency/skip issue)"
         return line
     except Exception as exc:
         return f"check fail ({type(exc).__name__})"
@@ -396,7 +398,11 @@ def main() -> int:
     except Exception as exc:
         print(f"report file/commit fail: {type(exc).__name__}: {exc}")
         record_error(f"watchdog file/commit fail: {type(exc).__name__}: {str(exc)[:120]}")
-    send_telegram(report)
+    if not send_telegram(report):
+        record_error(
+            "watchdog 15-min report TELEGRAM SEND FAIL - report file me hai par tumhare paas nahi pahunchi",
+            heal="TELEGRAM_BOT_TOKEN / CHAT_ID secrets aur Telegram API status check karo",
+        )
     return 0
 
 

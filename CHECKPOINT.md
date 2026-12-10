@@ -1329,3 +1329,17 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    dikhte hain (pehle sirf count tha - kya atka hai pata nahi chalta
    tha, /pending khana padta tha).
 3. Tests PASS (N4 purana ledger pollution). Compile OK.
+
+## Round: Full subsystem audit (watchdog/bombs/auditor/managers/reminder)
+1. WATCHDOG GAP FIX - heavy cancels: runs_24h me 10+ cancelled runs par
+   ab 🔴 flag + bomb (pehle sirf failures pe flag tha - 0 fail + 40
+   cancel = silent green, galat). Live data me 26 cancels turant pakde.
+2. WATCHDOG GAP FIX - send fail: 15-min report Telegram send fail =>
+   ab bomb (pehle file ban jati thi par delivery silent-fail, kuch
+   nahi hota tha).
+3. Auditor/managers/reminder/bombs rechecked - koi gap nahi: auditor
+   sab 5 layers dekhta hai (managers/watchdog/bomb/reminder/master
+   staleness + overdue + escalations), managers me classification +
+   autofix + reports poore, reminder me 5 sources + auto-resolve +
+   seeds, bombs ledger 400 cap + 12h dedupe + daily file.
+4. Tests: W1-W5, D1-D5 ALL PASS. Compile OK.
