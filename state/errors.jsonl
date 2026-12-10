@@ -20,3 +20,4 @@
 {"type": "error", "work": "printify", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T03:11:49Z"}
 {"type": "error", "work": "apify", "detail": "firedrill: propose 300s timeout - draft hi nahi bana", "heal": "brain slow/down - agli cycle auto-retry", "ts": "2026-12-10T03:24:03Z"}
 {"type": "error", "work": "dead_link", "detail": "https://architkansra.github.io/Telegram/api/how-much-water-and-electricity-does-ai-use-openai.json: HTTP 404", "heal": "", "ts": "2026-12-10T03:29:00Z"}
+{"type": "error", "work": "dead_link", "detail": "https://architkansra.github.io/Telegram/): HTTP 404", "heal": "", "ts": "2026-12-10T03:33:36Z"}
