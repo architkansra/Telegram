@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: star_subscriptions
 
-Updated: 01:17 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 01:22 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 
 ## Fails & wajah (9 recent)
