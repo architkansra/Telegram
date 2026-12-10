@@ -25,7 +25,8 @@
     "wordpress": 1796896235.4921007,
     "bluesky": 1796896235.4921007,
     "x": 1796901140.601085,
-    "tumblr": 1796901140.601085
+    "tumblr": 1796901140.601085,
+    "buttondown": 1796901140.601085
   },
   "firedrill_done": [
     "ads_revenue",
@@ -67,7 +68,8 @@
       "wordpress": 1,
       "bluesky": 1,
       "x": 1,
-      "tumblr": 1
+      "tumblr": 1,
+      "buttondown": 1
     },
     "posted": {
       "article": 1,
@@ -83,7 +85,9 @@
       "x": 1,
       "tumblr": 1
     },
-    "draft": {},
+    "draft": {
+      "buttondown": 1
+    },
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4cmghghuv2g",
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator-ey-4k7o",
