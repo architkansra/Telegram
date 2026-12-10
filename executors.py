@@ -519,10 +519,14 @@ async def exec_tumblr(proposal: Proposal) -> str:
         "title": _title(proposal)[:120],
         "body": proposal.payload.get("content", proposal.body),
     }
-    headers = {"Authorization": _tumblr_auth_header("POST", url, body)}
+    headers = {
+        "Authorization": _tumblr_auth_header("POST", url, body),
+        "Content-Type": "application/x-www-form-urlencoded",
+    }
+    encoded = "&".join(f"{quote(k, safe='')}={quote(v, safe='')}" for k, v in body.items())
     path = await _archive(proposal)
     async with httpx.AsyncClient(timeout=30) as client:
-        resp = await client.post(url, data=body, headers=headers)
+        resp = await client.post(url, content=encoded, headers=headers)
     if resp.status_code in (200, 201):
         post_id = resp.json().get("response", {}).get("id")
         post_url = f"https://{blog}.tumblr.com/post/{post_id}" if post_id else ""
