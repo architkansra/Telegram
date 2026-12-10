@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: x
 
-Updated: 05:07 IST | Aaj: 0 posted / 10 failed / 0 draft
+Updated: 05:11 IST | Aaj: 0 posted / 10 failed / 0 draft
 Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
