@@ -390,6 +390,13 @@ def build_agents(jobs: dict) -> list:
                 report_cfg.get("interval_seconds", 86400),
             )
         )
+    for agent in agents:
+        override_interval = settings.get(agent.name, "interval_seconds")
+        if isinstance(override_interval, int) and override_interval >= 60:
+            agent.interval_seconds = override_interval
+        override_topics = settings.get(agent.name, "topics")
+        if isinstance(override_topics, list) and override_topics and hasattr(agent, "topics"):
+            agent.topics = override_topics
     return agents
 
 
@@ -526,6 +533,12 @@ async def run_once() -> None:
         if proposal is not None
     ]
     state_store.save(state)
+    if os.path.exists(settings.path):
+        try:
+            with open(settings.path, encoding="utf-8") as handle:
+                await executors.commit_site_file("state/overrides.json", handle.read())
+        except Exception:
+            logging.exception("overrides commit fail")
     try:
         errorbox.rebuild_daily_bomb_file()
     except Exception:

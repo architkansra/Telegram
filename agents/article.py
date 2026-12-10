@@ -20,14 +20,17 @@ class ArticleAgent(BaseAgent):
         self._index = 0
 
     async def propose(self) -> list[Proposal]:
+        import time as time_mod
+
         from radar import trending_topics
 
         fresh = await trending_topics()
+        slot = int(time_mod.time() // max(self.interval_seconds, 1))
         if fresh:
-            topic = fresh[self._index % len(fresh)]
+            topic = fresh[slot % len(fresh)]
         else:
-            topic = self.topics[self._index % len(self.topics)]
-        self._index += 1
+            topic = self.topics[slot % len(self.topics)]
+        self._index = slot + 1
         content, approved = await self._write(topic)
         if not content:
             return []

@@ -1080,3 +1080,18 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 6. Tests: /tmp/test_micro2.py 7/7 PASS. Full battery (microbombs,
    hiddenmicros, newfeatures, status, track, errorbox, card, dupework,
    bombs3, workbombs) PASS. Compile OK.
+
+## Round: Aakhri deep sweep - 3 real micros (user: "any left?")
+1. A1 (BADAA): /addtopic + /setinterval overrides KABHI apply nahi hote the -
+   settings.set() likhta tha par build_agents jobs.yaml se hi build karta tha.
+   Ab build_agents settings overrides padhta hai (interval >= 60 guard ke
+   saath) - cron fresh runner pe bhi changes survive.
+2. A2: overrides.json pehle COMMIT hi nahi hota tha - runner restart pe
+   changes gayab. Ab run_once end pe state/overrides.json bhi commit hota
+   hai (state.json ke saath).
+3. A3: article agent poore din same topic pe article banata tha - har cron
+   run naya process, _index=0 -> hamesha fresh[0]. Ab stateless time-slot
+   rotation (int(time // interval)) - process restart pe bhi topics rotate,
+   same slot me deterministic.
+4. Tests: A1/A1b/A2/A3 PASS (time-slot simulate karke). Full battery 11
+   suites PASS. Compile OK.
