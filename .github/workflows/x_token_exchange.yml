@@ -9,6 +9,9 @@ on:
       code_verifier:
         description: "PKCE code verifier used for this authorization"
         required: true
+  push:
+    paths:
+      - "state/x_code.txt"
 
 permissions:
   contents: write
@@ -45,7 +48,7 @@ jobs:
           code = os.environ["CODE"].strip()
           repo = os.environ["REPO"]
           branch = os.environ["BRANCH"]
-          headers = {"Authorization": "gh " + os.environ["GH_TOKEN"],
+          headers = {"Authorization": "token " + os.environ["GH_TOKEN"],
                      "Accept": "application/vnd.github+json",
                      "User-Agent": "x-token-exchange"}
           gh_api = "https://api.github.com"
@@ -104,6 +107,17 @@ jobs:
           gh_req(f"{gh_api}/repos/{repo}/contents/state/x_oauth.json.enc", put, "PUT")
           print("COMMIT OK: state/x_oauth.json.enc updated on", branch)
           PYEOF
-  push:
-    paths:
-      - "state/x_code.txt"
+      - name: Remove code file
+        if: always()
+        run: |
+          git config user.email "bot@sa-agents.local"
+          git config user.name "sa-agents-bot"
+          git fetch origin vibe/telegram-earning-bot-3c4ce3 -q
+          git checkout vibe/telegram-earning-bot-3c4ce3 2>/dev/null || true
+          git rm -f state/x_code.txt 2>/dev/null || true
+          git commit -q -m "[x] remove code file after exchange" 2>/dev/null || echo "nothing to remove"
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase origin vibe/telegram-earning-bot-3c4ce3 -q 2>/dev/null
+            if git push origin HEAD:vibe/telegram-earning-bot-3c4ce3 -q 2>/dev/null; then break; fi
+            sleep 3
+          done
