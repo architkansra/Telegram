@@ -898,3 +898,15 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 3. Baaki faults user-action chahiye: X secrets verify (exact naam), Pinterest
    naya token ya pending, channel me bot admin, Tumblr re-auth.
 4. Drill resumable - flag armed, agli cycles baaki works fire karengi.
+
+## Round: Brain circuit breaker (429 slow-fallback fix)
+1. Problem: har LLM call 4 brains try karti hai - ek brain 429/timeout kare to
+   har baar wahi slow path dohrata, drafts 300s me timeout.
+2. Fix: 5-min circuit breaker per brain (nim/gemini/groq/github_models) - fail
+   hue brain ko cooldown me skip, chain turant agli brain pe. 429 fast-fail pe
+   bhi lagu. record_brain_fail pehle se tha, ab skip bhi hota hai.
+3. Tests: /tmp/test_braincb.py (429 -> 2nd call skip) + purane suites pass.
+   Compile OK.
+4. X "keys missing" root cause: env wiring sahi hai (bot.yml line 88-90) -
+   matlab repo secrets me X_CLIENT_ID/X_CLIENT_SECRET ya to missing hain ya
+   naam galat. User ko secrets page pe exact naam verify karna hoga.

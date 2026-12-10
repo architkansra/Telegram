@@ -1,6 +1,7 @@
 import json
 import logging
 import re
+import time
 from datetime import datetime, timezone
 
 import httpx
@@ -17,6 +18,17 @@ NIM_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
 GITHUB_MODELS_URL = "https://models.inference.ai.azure.com/chat/completions"
 GITHUB_MODEL = "gpt-4o-mini"
 MAX_REVIEW_ROUNDS = 3
+
+_BRAIN_COOLDOWN: dict = {}
+_BRAIN_COOLDOWN_S = 300
+
+
+def _cooldown_ok(name: str) -> bool:
+    return time.time() - _BRAIN_COOLDOWN.get(name, 0) > _BRAIN_COOLDOWN_S
+
+
+def _mark_brain_fail(name: str) -> None:
+    _BRAIN_COOLDOWN[name] = time.time()
 
 
 def _content(payload: dict) -> str:
@@ -65,7 +77,7 @@ def final_text(text: str) -> str:
 
 
 async def _gemini(prompt: str, system: str, temperature: float, max_tokens: int) -> str:
-    if not config.GEMINI_API_KEY:
+    if not config.GEMINI_API_KEY or not _cooldown_ok("gemini"):
         return ""
     try:
         async with httpx.AsyncClient(timeout=90) as client:
@@ -85,6 +97,7 @@ async def _gemini(prompt: str, system: str, temperature: float, max_tokens: int)
         import errorbox
 
         errorbox.record_brain_fail("gemini", f"HTTP {response.status_code}")
+        _mark_brain_fail("gemini")
         logging.warning("gemini brain fail (%s): %s", response.status_code, response.text[:120])
     except Exception as exc:
         import errorbox
@@ -95,6 +108,8 @@ async def _gemini(prompt: str, system: str, temperature: float, max_tokens: int)
 
 
 async def _groq(model: str, messages: list, temperature: float, max_tokens: int, reasoning_effort: str = "low") -> str:
+    if not config.GROQ_API_KEY or not _cooldown_ok("groq"):
+        return ""
     try:
         async with httpx.AsyncClient(timeout=90) as client:
             response = await client.post(
@@ -110,6 +125,10 @@ async def _groq(model: str, messages: list, temperature: float, max_tokens: int,
             )
         if response.status_code == 200:
             return _content(response.json())
+        import errorbox
+
+        errorbox.record_brain_fail("groq", f"HTTP {response.status_code}")
+        _mark_brain_fail("groq")
         logging.warning("groq brain %s fail (%s): %s", model, response.status_code, response.text[:120])
     except Exception as exc:
         import errorbox
@@ -120,7 +139,7 @@ async def _groq(model: str, messages: list, temperature: float, max_tokens: int,
 
 
 async def _nim(model: str, messages: list, temperature: float, max_tokens: int) -> str:
-    if not config.NVIDIA_API_KEY:
+    if not config.NVIDIA_API_KEY or not _cooldown_ok("nim"):
         return ""
     try:
         async with httpx.AsyncClient(timeout=60) as client:
@@ -139,6 +158,7 @@ async def _nim(model: str, messages: list, temperature: float, max_tokens: int) 
         import errorbox
 
         errorbox.record_brain_fail("nim", f"HTTP {response.status_code}")
+        _mark_brain_fail("nim")
         logging.warning("nim brain fail (%s): %s", response.status_code, response.text[:120])
     except Exception as exc:
         import errorbox
@@ -149,7 +169,7 @@ async def _nim(model: str, messages: list, temperature: float, max_tokens: int) 
 
 
 async def _github_models(messages: list, temperature: float, max_tokens: int) -> str:
-    if not config.GITHUB_TOKEN:
+    if not config.GITHUB_TOKEN or not _cooldown_ok("github_models"):
         return ""
     try:
         async with httpx.AsyncClient(timeout=90) as client:
@@ -168,6 +188,7 @@ async def _github_models(messages: list, temperature: float, max_tokens: int) ->
         import errorbox
 
         errorbox.record_brain_fail("github_models", f"HTTP {response.status_code}")
+        _mark_brain_fail("github_models")
         logging.warning("github models brain fail (%s): %s", response.status_code, response.text[:120])
     except Exception as exc:
         import errorbox
