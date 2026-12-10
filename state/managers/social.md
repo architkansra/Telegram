@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 00:42 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
+Updated: 00:46 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (5 recent)
+## Fails & wajah (6 recent)
 
 - [2026-12-10T18:39] overdue: 8h se nahi chala (interval 10800s)
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -28,5 +28,10 @@ Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
 - [2026-12-10T19:08] live manager: other - No social post URL or content provided to evaluate — cannot peek missing live post
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Provide the live social post URL or full content for review
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:14] live manager: broken - Social post content is missing/empty — nothing to evaluate.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Provide the actual social post content for review.
   - manager action: escalated: Mistral deep-check pending
 
