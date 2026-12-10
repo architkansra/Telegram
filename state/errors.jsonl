@@ -29,3 +29,5 @@
 {"type": "error", "work": "rapidapi", "detail": "firedrill: draft nahi bana (propose khali)", "heal": "brain quota / keys check karo", "ts": "2026-12-10T09:05:09Z"}
 {"type": "error", "work": "no_draft", "detail": "github_sponsors: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T09:05:14Z"}
 {"type": "error", "work": "github_sponsors", "detail": "firedrill: draft nahi bana (propose khali)", "heal": "brain quota / keys check karo", "ts": "2026-12-10T09:05:14Z"}
+{"type": "error", "work": "no_draft", "detail": "mini_app: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-10T09:05:19Z"}
+{"type": "error", "work": "mini_app", "detail": "firedrill: draft nahi bana (propose khali)", "heal": "brain quota / keys check karo", "ts": "2026-12-10T09:05:19Z"}
