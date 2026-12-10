@@ -130,7 +130,7 @@ class BaseAgent:
             "posted": "\u2705 Manager approved + auto-posted: ",
             "draft": "\U0001f4dd Draft ready (review karo): ",
             "failed": "\u26a0\ufe0f Post FAIL (agle run me retry): ",
-        }[status]
+        }.get(status, f"\u274c {status}: ")
         report = Proposal(
             id=f"{proposal.id}-auto",
             job=proposal.job,

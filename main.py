@@ -639,7 +639,17 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
 async def process_update(update: Update, bot) -> None:
     if update.callback_query:
         query = update.callback_query
-        action, proposal_id = query.data.split(":", 1)
+        try:
+            action, proposal_id = query.data.split(":", 1)
+        except (ValueError, AttributeError):
+            import errorbox
+
+            errorbox.record_error(
+                "approvals",
+                f"malformed callback data: {str(query.data)[:80]}",
+                heal="button dobara dabao ya naya card maango (/pending)",
+            )
+            return
         await resolve_and_reply(query, action, proposal_id, bot)
     elif update.effective_message is not None and update.effective_message.text:
         text = update.effective_message.text

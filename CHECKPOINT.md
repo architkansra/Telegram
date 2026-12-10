@@ -1950,3 +1950,32 @@ full per-item isolation. Saare 10 areas documented-safe.
 Naye bombs/guards: 2 (link-verification isolation, snapshot getmtime).
 18 areas documented-SAFE. Poora coverage ab 3 layers me: internal-try ->
 caller-bomb -> umbrella-bomb. Koi single point of failure nahi.
+
+## Round 73-92 — BOMB SCAN X20 (har round me disclose: kahan laga / SAFE)
+- R73 base.py: 💣 GAP - prefix dict [status] KeyError (status "crash" ho
+  sakta hai) => .get() default laga. Ye END me crash hota - post ho chuka
+  hota par summary lost.
+- R74 _send_channel: SAFE - 2 excepts internal.
+- R75 _pin_access_token: SAFE via caller (auto_execute internal-try).
+- R76 _trim/_recent_duplicate: SAFE - internal try + _append ka try.
+- R77 missed_works/diagnose: SAFE - /track + per-proposal wraps.
+- R78 check_expiries: SAFE - proactive_scan wrap (R38).
+- R79 heartbeat_age: SAFE - pure math on safe-loaded state.
+- R80 resurrect: SAFE - main() try (R39).
+- R81 radar: SAFE - per-source run() try/bomb + fallback topics (double).
+- R82 _gate_or_remake chain: SAFE - brain fail-open.
+- R83 main() modes: SAFE - token SystemExit, flag flow.
+- R84 process_update: 💣 GAP - query.data.split bina try (malformed callback
+  = ValueError, update fail) => try + bomb "malformed callback data" +
+  return (baaki updates chalte rahenge).
+- R85 auto_execute: SAFE - internal try + error-string return.
+- R86 resolve: SAFE (R51 double wrap).
+- R87 _monitor_managers: SAFE - branches me try (R37).
+- R88 _remind_delete/_remind_order: SAFE - internal try dono.
+- R89-92 AST SWEEP (naya tool!): poore repo ke async funcs jisme try nahi -
+  sirf 3 mile (_watch_one, run_suggestions, propose) - TEENO caller-bombed.
+  Ab prove hua: koi async function aisa nahi jise koi layer protect na kare.
+
+Naye bombs/guards: 2 (prefix .get, callback split try+guard).
+20 rounds me 18 SAFE-disclosures + 2 fixes. AST sweep script ban gaya -
+agli scanning ye automated hogi.
