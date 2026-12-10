@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 03:41 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 17 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:46 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 18 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T19:49] live manager: broken - This is the WordPress.com default 'coming soon' placeholder page, not an actual published post — generic marketing copy with no specific content.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Delete this placeholder post immediately; replace with a real, human-written article before republishing.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:55] live manager: robotic - This is a default WordPress.com placeholder page ('A bright idea, coming soon...'), not an actual published post with original content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 17 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T21:58] live manager: robotic - Post is generic WordPress.com placeholder landing page text ('A bright idea, coming soon... Log in Start a website'), not an actual published article.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace with a real, specific post written for this WordPress site — remove all default template copy.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T22:12] live manager: robotic - Content is generic WordPress.com placeholder marketing text ('A bright idea, coming soon... Log in Start a website') — not a real published article.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace with actual human-written post specific to this work's topic; remove default landing page copy.
   - manager action: escalated: Mistral deep-check pending
 
