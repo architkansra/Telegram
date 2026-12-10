@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 03:05 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 14 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:14 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T19:23] live manager: broken - The post contains only an incomplete script tag with no visible content or context.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Remove the post entirely and replace it with a proper, complete, human-written message.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T19:33] live manager: broken - Published raw Telegram widget embed code instead of actual post content — viewers see `<script>` tags, not the post.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 14 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T20:41] live manager: broken - Post shows only Telegram embed widget script instead of actual message content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace embed code with the actual Telegram post text/content from @saanchitagents post #8
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T21:37] live manager: broken - Live post shows raw Telegram widget embed code instead of actual post content
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace embed code with the actual Telegram post text/media from saanchitagents/8
   - manager action: escalated: Mistral deep-check pending
 
