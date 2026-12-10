@@ -236,7 +236,9 @@ def _trim(path: str) -> None:
 
 
 def new_tracker() -> str:
-    return time.strftime("%y%m%d-%H%M%S", time.gmtime())
+    import uuid
+
+    return time.strftime("%y%m%d-%H%M%S", time.gmtime()) + "-" + uuid.uuid4().hex[:4]
 
 
 def record_error(work: str, detail: str, heal: str = "") -> None:
@@ -281,7 +283,9 @@ def missed_works(state: dict, agents: list) -> list:
             continue
         last = last_run.get(agent.name, 0)
         if last and now - last > interval * 1.5:
-            missed.append(f"{agent.name}: {int((now - last) / 3600)}h se pending (har {interval // 3600}h hona chahiye)")
+            hours = interval / 3600
+            cadence = f"{hours:g}h" if hours < 48 else f"{hours / 24:g}d"
+            missed.append(f"{agent.name}: {int((now - last) / 3600)}h se pending (har {cadence} hona chahiye)")
         elif not last:
             missed.append(f"{agent.name}: kabhi chala hi nahi")
     return missed
@@ -387,7 +391,7 @@ def _pace_probe(state: dict) -> None:
         record_event(
             "pace_behind",
             today_date,
-            f"din ke ant me pace se piche: {', '.join(behind)} - agli run meexecutor errors dekho",
+            f"din ke ant me pace se piche: {', '.join(behind)} - agli run me executor errors dekho",
         )
     state["pace_mark"] = today_date
 
