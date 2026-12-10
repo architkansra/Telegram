@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 01:44 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 01:49 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 12 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T18:54] live manager: broken - Post includes DEV Community UI chrome (navigation, reactions, share buttons, author byline) and cuts off mid-sentence at 'Agentic models evolve after deploymen'
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Re-scrape the devto article using the canonical article selector (e.g., .crayons-article__body) to capture only the full article content without navig
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T18:58] live manager: broken - Post includes dev.to UI chrome (navigation, buttons, Algolia, reaction buttons) mixed with article content — clear scrape artifact; also cuts off mid-sentence at 'deploymen'.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T20:07] live manager: broken - Post cuts off mid-sentence ('Agentic models evolve after deploymen') and includes DEV Community UI chrome (skip to content, reactions, share buttons).
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Republish the complete article with full sections, stripping all navigation/UI elements.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T20:17] live manager: duplicate|broken - The post is incomplete and duplicates content available in other live posts (Telegram, Telegraph, WordPress).
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Delete the post entirely and do not repost until a complete, unique version is created.
   - manager action: escalated: Mistral deep-check pending
 
