@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 01:27 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
+Updated: 01:33 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 10 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
-## Fails & wajah (9 recent)
+## Fails & wajah (10 recent)
 
 - [2026-12-10T18:48] live manager: cut-off - Post ends abruptly mid-sentence: 'Agentic models evolve after deploymen'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -48,5 +48,10 @@ Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 - [2026-12-10T19:51] live manager: broken - The article cuts off mid-word ('deploymen') at section 2.2.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Update the dev.to post with the complete article text and fix broken markdown formatting.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:59] live manager: broken - Post ends abruptly mid-sentence at 'Agentic models evolve after deploymen' — missing the rest of section 2.2 and any subsequent sections/conclusion.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Restore the full article content (complete section 2.2 Dynamic Risk Profiles, add remaining sections, conclusion, and references) and republish; if th
   - manager action: escalated: Mistral deep-check pending
 
