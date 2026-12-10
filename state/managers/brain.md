@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 05:22 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 27 | Events: 0 | autofix 5 / manual 0 / escalate 5
+Updated: 05:26 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 28 | Events: 0 | autofix 5 / manual 0 / escalate 5
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T22:46] nim: ReadTimeout
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
 - [2026-12-10T22:46] groq: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -47,4 +43,8 @@ Errors (ledger): 27 | Events: 0 | autofix 5 / manual 0 / escalate 5
 - [2026-12-10T23:43] github_models: ConnectError
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:54] gemini: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
 
