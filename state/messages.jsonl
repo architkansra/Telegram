@@ -18,3 +18,6 @@
 {"type": "reject", "id": "tumblr", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:07:23Z"}
 {"type": "firedrill", "id": "tumblr", "detail": "draft ready: Tumblr post: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:07:23Z"}
 {"type": "firedrill_result", "id": "tumblr", "detail": "failed: Tumblr post fail hua (401): {\"meta\":{\"status\":401,\"msg\":\"Unauthorized\"},\"errors\":[{\"title\":\"Unauthorized\",\"code\":1009,\"detail\":\"Unable to au", "ts": "2026-12-10T01:07:25Z"}
+{"type": "reject", "id": "buttondown", "detail": "topic: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:11:38Z"}
+{"type": "firedrill", "id": "buttondown", "detail": "draft ready: Newsletter issue: How much water and electricity does AI use? - OpenAI", "ts": "2026-12-10T01:11:38Z"}
+{"type": "firedrill_result", "id": "buttondown", "detail": "draft: Newsletter draft Buttondown pe queue ho gaya (drafts me review karo).\nArchive: drafts/buttondown/2026-12-10-011138-how-much-water-and-electr", "ts": "2026-12-10T01:11:39Z"}
