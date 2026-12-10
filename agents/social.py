@@ -14,9 +14,18 @@ class SocialPostAgent(BaseAgent):
         super().__init__(queue, notifier, interval_seconds)
 
     async def propose(self) -> list[Proposal]:
+        import errorbox
+
         from llm import brain
         from radar import trending_topics
 
+        if not config.POSTING_WEBHOOK_URL:
+            errorbox.record_error(
+                "setup",
+                "social: POSTING_WEBHOOK_URL missing - post simulate hota, asli publish nahi hota (skip)",
+                heal="GitHub secrets me POSTING_WEBHOOK_URL add karo warna social job hamesha skip rahega",
+            )
+            return []
         fresh = await trending_topics()
         topic = random.choice(fresh) if fresh else random.choice(self.topics())
         text = await brain(
@@ -49,7 +58,7 @@ class SocialPostAgent(BaseAgent):
 
     async def execute(self, proposal: Proposal) -> str:
         if not config.POSTING_WEBHOOK_URL:
-            return "POSTING_WEBHOOK_URL not set; post was approved but only simulated."
+            return "key missing: POSTING_WEBHOOK_URL not set - post simulated only, asli publish nahi hua."
         async with httpx.AsyncClient(timeout=60) as client:
             response = await client.post(
                 config.POSTING_WEBHOOK_URL,

@@ -1031,3 +1031,23 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    mile to "DRAFT me atke" error (payout/email-confirm heal note).
 8. Test: /tmp/test_microbombs.py (9 checks) SAB PASS. Purane 10 suites PASS.
    Compile OK.
+
+## Round: Deep hidden-micro search (user: "koi hidden micro bacha ho?")
+1. SOCIAL FAKE-POSTED FIX: SocialPostAgent har 3h "AUTO-POSTED" bol raha tha
+   par POSTING_WEBHOOK_URL missing tha (simulate only). Ab propose() skip +
+   setup error with heal; execute() wording "key missing" -> failed status.
+2. ARTICLE FAKE-POSTED FIX: same class bug - GITHUB_TOKEN missing pe "posted"
+   status; wording ab "key missing" -> failed.
+3. RUN-ONCE COMMANDS FIX (bada): cron (--run-once) mode me /track /pending
+   /status /jobs /addtopic /setinterval silently ignore ho rahe the (sirf
+   long-polling me chalte the), /start ka reply bhi nahi jata tha. Naya
+   _dispatch_command() - run-once me ab saare 7 commands kaam karte hain.
+4. NOTIFY SILENT-HOLD FIX: chat id registered nahi to card chupchap held rehta
+   tha - ab telegram_card error + heal record hota hai (daily bomb file me
+   dikhega).
+5. RADAR BRIEF FIX: research_brief `is FALLBACK_TOPICS` kabhi False hota tha
+   (slice object) - fallback topics pe bhi "live from 6 sources" ka jhootha
+   claim manager review me jata tha. Ab == comparison - fallback pe brief "".
+6. Tests: /tmp/test_hiddenmicros.py (H1-H5) PASS (H2 forced-fallback branch
+   verified). Full battery (microbombs, newfeatures, status, track, errorbox,
+   card, dupework, retrytillpass, bombs3, workbombs) PASS. Compile OK.

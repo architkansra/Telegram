@@ -149,6 +149,13 @@ async def notify(proposal) -> None:
 
     target = load_chat_id()
     if target is None:
+        import errorbox
+
+        errorbox.record_error(
+            "telegram_card",
+            f"chat id registered nahi hai - proposal {proposal.id} queue me held, card kahin nahi gaya",
+            heal="bot ko /start bhejo, agli run pe card aa jayega (/pending se list dekho)",
+        )
         logging.warning("no chat registered yet; proposal %s held in queue", proposal.id)
         return
     bot = application.bot
@@ -315,14 +322,40 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await resolve_and_reply(query, action, proposal_id, context.bot)
 
 
+async def _dispatch_command(update: Update, bot, text: str) -> None:
+    from types import SimpleNamespace
+
+    parts = text.split()
+    if not parts:
+        return
+    cmd = parts[0].split("@", 1)[0].lower()
+    handlers = {
+        "/start": start,
+        "/track": track_cmd,
+        "/pending": pending,
+        "/status": status,
+        "/jobs": jobs_cmd,
+        "/addtopic": addtopic,
+        "/setinterval": setinterval,
+    }
+    handler = handlers.get(cmd)
+    if handler is None:
+        return
+    try:
+        await handler(update, SimpleNamespace(args=parts[1:]))
+    except Exception:
+        logging.exception("command %s fail (run-once)", cmd)
+
+
 async def process_update(update: Update, bot) -> None:
     if update.callback_query:
         query = update.callback_query
         action, proposal_id = query.data.split(":", 1)
         await resolve_and_reply(query, action, proposal_id, bot)
     elif update.effective_message is not None and update.effective_message.text:
-        if update.effective_message.text.startswith("/start"):
-            save_chat_id(update.effective_chat.id)
+        text = update.effective_message.text
+        if text.startswith("/"):
+            await _dispatch_command(update, bot, text)
 
 
 def build_agents(jobs: dict) -> list:

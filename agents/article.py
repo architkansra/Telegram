@@ -49,7 +49,7 @@ class ArticleAgent(BaseAgent):
     async def execute(self, proposal: Proposal) -> str:
         token = config.GITHUB_TOKEN
         if not token:
-            return "GITHUB_TOKEN not set; article was approved but not published."
+            return "key missing: GITHUB_TOKEN not set - article approved par publish nahi hua."
         date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         path = f"articles/{date}-{proposal.payload['slug']}.md"
         content = base64.b64encode(proposal.payload["content"].encode()).decode()
