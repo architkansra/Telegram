@@ -171,6 +171,7 @@ def _bot_section() -> list:
             f"📊 Aaj: {watchdog.today_line(state)}",
             f"💰 Earnings: {earnings_str}",
             f"✅ Approvals pending: {len(approvals)}" + (" (Yes/No ka intezaar - /pending)" if approvals else ""),
+            *[f"   ⏸ {a.get('title', a.get('id', '?'))[:70]}" for a in approvals[:2]],
             f"🧠 Brain 24h: {'🔴 ' + str(brain_fails) + ' fail - 🔴 content ruk sakta hai' if brain_fails else 'sab theek ✅'}",
             _brains_line(),
             f"⚖️ Pace overrides: {pace_count} works slowed (manager autofix)",
@@ -300,7 +301,8 @@ def build_report() -> str:
     state = _load_state()
     manual_items = []
     sha = os.getenv("GITHUB_SHA", "")[:7]
-    header = f"📊 MASTER REPORT — {_ist_now()} IST (har 2 ghante)"
+    ist_date = time.strftime("%d %b %Y", time.gmtime(time.time() + 5 * 3600 + 30 * 60))
+    header = f"📊 MASTER REPORT — {ist_date}, {_ist_now()} IST (har 2 ghante)"
     if sha:
         header += f" | build {sha}"
     lines = [header, SEP]
