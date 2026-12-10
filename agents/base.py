@@ -5,28 +5,32 @@ import uuid
 
 from approvals import ApprovalQueue, Proposal
 
-_FAILURE_MARKERS = (
+_HARD_FAILURE_MARKERS = (
     "execution failed",
     "key missing",
     "no executor",
-    "fail",
-    "error",
-    "not found",
     "nahi mila",
     "nahi hua",
     "chat not found",
     "draft safe",
     "available nahi tha",
+    "invalid_grant",
 )
+_SOFT_FAILURE_MARKERS = ("fail", "error", "not found")
 _DRAFT_MARKERS = ("review karo", "queue ho gaya")
+_SUCCESS_MARKERS = ("live:", "post live", "posted", "published", "done:")
 
 
 def result_status(result: str) -> str:
     text = (result or "").lower()
-    if any(m in text for m in _FAILURE_MARKERS):
-        return "failed"
     if any(m in text for m in _DRAFT_MARKERS):
         return "draft"
+    if any(m in text for m in _HARD_FAILURE_MARKERS):
+        return "failed"
+    if any(m in text for m in _SUCCESS_MARKERS) and re.search(r"https?://", text):
+        return "posted"
+    if any(m in text for m in _SOFT_FAILURE_MARKERS):
+        return "failed"
     return "posted"
 
 

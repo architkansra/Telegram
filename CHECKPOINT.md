@@ -1403,3 +1403,24 @@ AST scan se poore codebase ke silent except handlers nikale
 5. Agents: tick failures main.py me agent.name ke saath record ho
    rahe hain. jobs.py pure data. Tests: auditor/reminder/watchdog/
    dual15 ALL PASS (managers M2c + master3 N4/N5 purani pollution).
+
+## Round: Full audit REDO 4 (state loader / proactive / agents / classification)
+1. RESULT_STATUS BUG FIX (agents/base.py): "fail"/"error"/"not found"
+   substring markers successful post ko bhi FAILED bana dete the -
+   jaise article title "Why Most Hustles Fail" ho aur post LIVE ho
+   jaye => galat failed count + faltu retries. Ab 3-tier:
+   hard-failure markers pehle, phir success evidence (LIVE link /
+   posted / published / Done:) => posted, soft markers tab hi jab
+   success evidence nahi. 10 cases verified ALL PASS.
+2. state_store.load() recheck: corrupt state => backup (.corrupt-ts)
+   + bomb + fresh start - pehle se solid.
+3. proactive_scan recheck: expiries + overdue + naya-din circle bomb +
+   stuck-circle + pace probe + missing keys - sab wired.
+4. CATALOG cadences vs requested schedule verify: printify 6/day,
+   telegraph 4/day, stars_paid 4/day, hashnode 5/day, buttondown/
+   itchio/gumroad/star_subs/suggested 2.5d, apify/rapidapi/ads/
+   sponsors/mini_app 7d - sab match.
+5. test_socialfix S2/S2b: sandbox-only fail (no LLM keys => brain
+   empty => social propose skip). Code bug nahi. Actions me pass.
+6. Full suite: 24/31 test files ALL_PASS; baaki pollution-only
+   (M2c/N4/N5) ya sandbox-only (S2).
