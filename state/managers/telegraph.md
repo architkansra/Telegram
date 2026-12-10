@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 01:07 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 1 / manual 0 / escalate 6
+Updated: 01:12 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 1 / manual 0 / escalate 7
 
-## Fails & wajah (7 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-10T08:21] firedrill: propose 300s timeout - draft hi nahi bana
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -38,5 +38,10 @@ Errors (ledger): 7 | Events: 0 | autofix 1 / manual 0 / escalate 6
 - [2026-12-10T19:33] live manager: broken - Post cuts off mid-sentence at 'Why it matte' inside the evidence table, leaving the article incomplete and unreadable.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the truncated table row ('Why it matters'), finish section 3.1 and any following sections, then republish the full article.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T19:40] live manager: broken - Post cuts off mid-table at 'Why it matte' with incomplete header and zero data rows — article is truncated.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the EY Trend Radar table with all four findings and finish the article sections; republish full piece.
   - manager action: escalated: Mistral deep-check pending
 
