@@ -75,10 +75,13 @@ def _system_snapshot(state: dict) -> str:
     manager_files = []
     for name in ("audit_manager", "account_watcher", "live_manager", "master"):
         path = os.path.join(config.STATE_DIR, name, today + ".md")
-        if os.path.exists(path):
-            manager_files.append(f"{name}: report BANI ({int((time.time() - os.path.getmtime(path)) / 60)} min purani)")
-        else:
-            manager_files.append(f"{name}: report NAHI bani")
+        try:
+            if os.path.exists(path):
+                manager_files.append(f"{name}: report BANI ({int((time.time() - os.path.getmtime(path)) / 60)} min purani)")
+            else:
+                manager_files.append(f"{name}: report NAHI bani")
+        except OSError:
+            manager_files.append(f"{name}: report check fail (file vanishing)")
     lines = [
         f"Aaj ke bombs/errors ({len(errors)} total): "
         + (", ".join(f"{w} x{n}" for w, n in sorted(by_work.items())) or "ZERO"),

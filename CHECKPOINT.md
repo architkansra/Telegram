@@ -1916,3 +1916,37 @@ documented hai ki kaunsa area kis layer pe protected hai.
 
 Bomb coverage total: 40+ naye bombs (R38-42) + 1 (R50) + 20 handlers +
 full per-item isolation. Saare 10 areas documented-safe.
+
+## Round 53-72 — BOMB SCAN X20 (deep area sweep, har round scan->apply)
+- R53 agents/article.py: SAFE - 4 defs caller-protected (tick/per-proposal).
+- R54 agents/social.py: SAFE - 6 defs caller-protected.
+- R55 check_links: SAFE ALREADY - per-link try + gather (internal isolation).
+- R56 verify_link_content: SAFE - per-link try + gather.
+- R57 GAP MILA - _process_proposal ka link-verification block (check_links +
+  verify_link_content + verify_platform_links) bina try tha: crash hota to
+  USER KO POST SUMMARY KABHI NAHI MILTA (auto-diagnosis + summary send skip).
+  => BOMB "link verification fail" + summary phir bhi jati hai.
+- R58 main.py chat helpers: SAFE - save_chat_id (start-wrapped), load
+  internally safe.
+- R59 resolve_and_reply: SAFE - on_button + process_update double wrap;
+  edit_markup already try'd.
+- R60 regenerate_after_reject: SAFE - caller bombs (on_button/updates).
+- R61 llm post_manager_review: SAFE - internal except.
+- R62 llm ceo_fix/council_fix: SAFE - providers never raise, caller bombs;
+  council ke paas record_error already.
+- R63 master._save_files: SAFE - internal try.
+- R64 managers.run_manager: SAFE via run_all per-work try (R37).
+- R65 audit_manager inner loops: SAFE - bade try ke andar, simple ops.
+- R66 watcher/live-peek report sections: SAFE - umbrella + command wraps.
+- R67 GAP MILA - suggestion snapshot ka getmtime loop unprotected (file
+  vanish => round lost) => OSError-safe banaya.
+- R68 watchdog resurrect/commit_files/_gh_api: SAFE - main() wraps (R39),
+  probes apne try me.
+- R69-70 executors internals: SAFE - raise-by-design, callers wrapped (R43).
+- R71 state_store/settings/jobs/approvals: SAFE - R41/R51 covers confirmed.
+- R72 FINAL SWEEP: saare 8 send_message sites try/bomb-wrapped confirm;
+  _send_card internally HTML-fallback try.
+
+Naye bombs/guards: 2 (link-verification isolation, snapshot getmtime).
+18 areas documented-SAFE. Poora coverage ab 3 layers me: internal-try ->
+caller-bomb -> umbrella-bomb. Koi single point of failure nahi.

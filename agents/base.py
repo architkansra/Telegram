@@ -104,9 +104,16 @@ class BaseAgent:
         if status == "posted" and links:
             import errorbox
 
-            await errorbox.check_links(list(dict.fromkeys(links)))
-            await errorbox.verify_link_content(list(dict.fromkeys(links)), proposal.body)
-            errorbox.verify_platform_links(proposal.job, links)
+            try:
+                await errorbox.check_links(list(dict.fromkeys(links)))
+                await errorbox.verify_link_content(list(dict.fromkeys(links)), proposal.body)
+                errorbox.verify_platform_links(proposal.job, links)
+            except Exception as exc:
+                errorbox.record_error(
+                    proposal.job,
+                    f"link verification fail: {type(exc).__name__}: {str(exc)[:120]}",
+                    heal="post live hai - sirf link-check skip hua, summary aage jayegi",
+                )
         if status == "failed":
             import errorbox
 
