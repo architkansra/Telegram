@@ -1,6 +1,54 @@
 {
   "items": [
     {
+      "id": "user:1796935011",
+      "title": "[live:devto] Complete the missing content (section 2.2 onward) and republish, or delete this truncated version.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:36:51Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934998",
+      "title": "[live:bluesky] Provide the actual bluesky post text/URL so it can be evaluated against sibling posts for duplicates, completeness, and tone.",
+      "category": "fix_order",
+      "since": "2026-12-10T20:36:38Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934991",
+      "title": "[live:wordpress] Replace with real article content or remove from publishing queue",
+      "category": "fix_order",
+      "since": "2026-12-10T20:36:31Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934978",
+      "title": "[live:telegraph] Append missing EY Trend Radar findings rows, complete the table, add sections 3.2+, 4, and conclusion with proper formatting",
+      "category": "fix_order",
+      "since": "2026-12-10T20:36:18Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934963",
+      "title": "[live:telegram_channel] Re-publish with actual post content rendered, not raw embed code",
+      "category": "fix_order",
+      "since": "2026-12-10T20:36:03Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796934947",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T20:35:47Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796934741",
       "title": "[live:stars_paid_media] Republish with proper Telegram widget rendering or replace with actual post text and media from saanchitagents/9",
       "category": "fix_order",
@@ -37,14 +85,6 @@
       "title": "[live:bluesky] Provide the actual Bluesky post URL or text content for live review",
       "category": "fix_order",
       "since": "2026-12-10T20:31:09Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796934652",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T20:30:52Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -324,6 +364,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T20:33:36Z",
+  "updated": "2026-12-10T20:37:56Z",
   "last_digest": 1796933339.3267767
 }
