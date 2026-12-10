@@ -17,7 +17,8 @@
   "last_run": {
     "article": 1796896235.4921007,
     "social": 1796896235.4921007,
-    "report": 1796896235.4921007
+    "report": 1796896235.4921007,
+    "devto": 1796896235.4921007
   },
   "firedrill_done": [
     "ads_revenue",
@@ -51,16 +52,19 @@
     "counts": {
       "article": 1,
       "social": 1,
-      "report": 1
+      "report": 1,
+      "devto": 1
     },
     "posted": {
       "article": 1,
-      "social": 1
+      "social": 1,
+      "devto": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4cmghghuv2g"
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4cmghghuv2g",
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator-ey-4k7o"
     }
   }
 }
