@@ -1,6 +1,62 @@
 {
   "items": [
     {
+      "id": "user:1796941087",
+      "title": "[live:wordpress] Replace this placeholder content with a real, complete article or delete the post if not ready to publish",
+      "category": "fix_order",
+      "since": "2026-12-10T22:18:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796941078",
+      "title": "[live:telegraph] Remove this live post from publication",
+      "category": "fix_order",
+      "since": "2026-12-10T22:17:58Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796941057",
+      "title": "[live:telegram_channel] Replace with actual Telegram post text/content from t.me/saanchitagents/8, or ensure widget renders properly in publication",
+      "category": "fix_order",
+      "since": "2026-12-10T22:17:37Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796941047",
+      "title": "[live:stars_paid_media] Replace with actual post content or properly rendered Telegram embed",
+      "category": "fix_order",
+      "since": "2026-12-10T22:17:27Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796941038",
+      "title": "[live:star_subscriptions] Delete this broken embed-only post; replace with actual written content or proper Telegram cross-post",
+      "category": "fix_order",
+      "since": "2026-12-10T22:17:18Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796941027",
+      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T22:17:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796941025",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-10T22:17:05Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796940795",
       "title": "[live:social] Provide the actual published post content or republish the social post with full content.",
       "category": "fix_order",
@@ -29,22 +85,6 @@
       "title": "[live:wordpress] Replace with actual human-written post specific to this work's topic; remove default landing page copy.",
       "category": "fix_order",
       "since": "2026-12-10T22:12:17Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796940721",
-      "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T22:12:01Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796940718",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T22:11:58Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -691,6 +731,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T22:14:35Z",
+  "updated": "2026-12-10T22:19:17Z",
   "last_digest": 1796933339.3267767
 }
