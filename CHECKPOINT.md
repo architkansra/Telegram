@@ -1424,3 +1424,23 @@ AST scan se poore codebase ke silent except handlers nikale
    empty => social propose skip). Code bug nahi. Actions me pass.
 6. Full suite: 24/31 test files ALL_PASS; baaki pollution-only
    (M2c/N4/N5) ya sandbox-only (S2).
+
+## Round: Full audit REDO 5 (AI manager chain)
+1. Chain coverage verified: polish_until_approved GenericWorkAgent.propose
+   me NORMAL + dupe-regen dono paths me wired => saare 22 works QA ->
+   post-manager -> CEO -> council se guzarte hain. council quorum +
+   all-down bomb solid. Open question of last round RESOLVED.
+2. REAL GAP FIX (agents/social.py): SocialPostAgent brain() direct call
+   karta tha - social post bina kisi QA review ke public jata tha, jabki
+   spec hai "har ek work a to z manager chain". Ab _qa_review(): 3 QA
+   rounds, reject par remake (format-preserving: 220 char + hashtags +
+   plain text rules remake me bhi), 3 reject par junk SKIP + bomb
+   (agle cycle fresh auto-try), brains down par fail-open (baaki system
+   jaisa). test_socialqa 4/4 PASS.
+3. Executor sweep: 3 silent except-pass checks - pinterest token decrypt
+   (config fallback hai, upstream bomb pakadta hai), font fallback chain
+   (by design), gumroad nested bomb guard (fine). Social executor ka
+   "no executor" doubt galat nikla - SocialPostAgent.execute registered.
+4. jobs.py trivial loader. test suite: retrytillpass/workbombs/
+   round_final ALL PASS; socialfix S2/S2b wahi known sandbox-only
+   (no LLM keys in sandbox).

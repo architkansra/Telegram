@@ -19,6 +19,41 @@ class SocialPostAgent(BaseAgent):
             or (config.BLUESKY_HANDLE and config.BLUESKY_APP_PASSWORD)
         )
 
+    async def _qa_review(self, text: str, topic: str) -> str:
+        import errorbox
+
+        from llm import brain, manager_review
+        from radar import research_brief
+
+        brief = await research_brief()
+        for round_no in range(1, 4):
+            ok, issues, healthy = await manager_review(text, "Social Post", brief)
+            if not healthy:
+                return text
+            if ok:
+                return text
+            errorbox.record_event("reject", self.name, f"QA reject (round {round_no}/3): {issues[:80]}")
+            remake = await brain(
+                f"Topic: {topic}\n"
+                f"The QA manager rejected this social post with these issues: {issues}\n"
+                f"Rewrite the complete post fixing every issue.\n\nOriginal post:\n{text}",
+                system=(
+                    "You write punchy, human-sounding viral-style posts. "
+                    "Rules: max 220 characters, 2-3 relevant hashtags, plain "
+                    "text only, no quotes around the text, no markdown."
+                ),
+                big=False,
+            )
+            if not remake:
+                return text
+            text = remake.strip().strip('"')
+        errorbox.record_error(
+            "social",
+            f"3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: {topic[:60]}",
+            heal="agle cycle me fresh topic + fresh draft auto-try hoga",
+        )
+        return ""
+
     async def propose(self) -> list[Proposal]:
         import errorbox
 
@@ -44,6 +79,9 @@ class SocialPostAgent(BaseAgent):
         if not text:
             return []
         text = text.strip().strip('"')
+        text = await self._qa_review(text, topic)
+        if not text:
+            return []
         return [
             Proposal(
                 id="pending",
