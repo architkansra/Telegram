@@ -1,46 +1,46 @@
-📊 MASTER REPORT — 11 Dec 2026, 03:35 IST (har 30 min) | build aad9c75
+📊 MASTER REPORT — 11 Dec 2026, 04:06 IST (har 30 min) | build bd45cc2
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (4 min pehle run)
-⚙️ Last Actions: in_progress, 4 min pehle
+🤖 Bot: ALIVE (5 min pehle run)
+⚙️ Last Actions: in_progress, 5 min pehle
 🔁 Runs 24h: 27 ok / 2 fail / 0 cancel (24h) - 🔴 failures dekho
-⏳ Queued: 2
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 13 / failed 7 / draft 1 (planned ~57.5)
+📊 Aaj: posted 13 / failed 10 / draft 1 (planned ~57.5)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 24 fail - 🔴 content ruk sakta hai
+🧠 Brain 24h: 🔴 25 fail - 🔴 content ruk sakta hai
 🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | GitHub ✅ (🧊 cooldown: Gemini, GitHub)
 ⚖️ Pace overrides: 2 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (audit_process x173, brain x24, social x21) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (audit_process x146, brain x25, social x24) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 21🟢 0⚠️ 0🔴 managers
    🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
-   ⚠️ pending manual kaam: 82 (/reminders se list)
-   ⚠️ escalations pending (manual/Mistral): auditor x20, social x20, star_subscriptions x18, gumroad x14, watchdog x14, expiry x14
+   ⚠️ pending manual kaam: 105 (/reminders se list)
+   ⚠️ escalations pending (manual/Mistral): social x20, auditor x20, expiry x16, watchdog x15, devto x10, telegraph x10
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🧑‍💼 MANAGERS (3 works me dikkat, 8 theek):
    🔴 hashnode (5/day): 0✓/1✗
    🔴 pinterest (5/day): 0✓/1✗
-   🔴 x (4/day): 0✓/4✗
+   🔴 x (4/day): 0✓/7✗
    🟢 Theek: devto (6/day), telegraph (4/day), wordpress (5/day), bluesky (6/day), telegram_channel (5/day), stars_paid_media (4/day), star_subscriptions (every 2.5d), suggested_posts (every 2.5d)
    🔗 devto (6/day): 2✓ - https://dev.to/saanchit_kannsra_bbc5b7df/the-agentic-ai-paradox-contro
    🔗 telegraph (4/day): 1✓ - https://telegra.ph/The-agentic-AI-paradox-Control-isnt-a-brake-its-an-
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - social x7, bluesky x6, star_subscriptions x6
-   events: manager_escalate x200
+💣 BOMBS 24h: 60 total - social x7, x x6, star_subscriptions x6
+   events: manager_escalate x192, radar_source x3, post_retry x2, post_gate_pass x1, drafted x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -61,11 +61,11 @@ Works: 10 total (round-robin, har work ~2 ghante me peek hota hai)
 Orders: 5 fix/delete (bombs + reminders me bhi gaye)
 
 🔴 Theek-karo/hatao orders:
-- [social]: FIX (other): No social post content provided for review — cannot judge missing post.
-- [star_subscriptions]: FIX (broken): The post shows raw Telegram embed script and UI chrome ('Download Context Embed View In Channel', 'Cop
-- [stars_paid_media]: FIX (broken): Post displays raw Telegram embed script instead of rendered content
-- [telegram_channel]: FIX (broken): Live post displays raw embed JavaScript instead of the actual Telegram message content
-- [telegraph]: FIX (broken): Post cuts off mid-table at 'Why it matte' with no data rows or conclusion.
+- [social]: FIX (broken): Social post content is missing from the live web view — cannot evaluate.
+- [star_subscriptions]: FIX (broken): Post shows raw Telegram widget embed code instead of rendered content
+- [stars_paid_media]: FIX (garbled): Live post displays raw Telegram embed script tags as plain text instead of rendered widget or readable 
+- [telegram_channel]: FIX (broken): Only Telegram embed script visible, no actual post content rendered
+- [telegraph]: FIX (broken): Post cuts off mid-table at 'Why it matte' — incomplete EY Trend Radar findings.
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -76,27 +76,27 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (4-brain council, har 30 min naya focus):
-Updated: 03:35 IST | Focus: BUG HUNT | Brains bole: 2/4 | Round: 27
+Updated: 04:06 IST | Focus: CUSTOMER GROWTH | Brains bole: 2/4 | Round: 32
 
-**AGREEMENT:** `audit_process` (173/400 errors) = single upstream failure cascading to brain, social, monetization, platform workers. Fixing it clears ~80% errors automatically.
-**DISAGREEMENT:** nim wants circuit-breaker + async DLQ to unblock pipeline immediately; groq wants per-record validation + checkpointing + DB lock timeout to stop bad batches at source. Both valid — combine them.
-**ACTION LIST (priority order):**
-1. Add per-record schema validation in `audit_process` → skip bad rows to `audit_dead_letter` table, continue batch  
-2. Wrap audit loop with exponential backoff (5 retries) + Redis checkpoint (`last_successful_audit_id`)  
-3. Set DB lock timeout (5s) + transaction guard to prevent contention hangs  
-4. Implement circuit breaker on audit validator → on repeated failure, mark works `audit_pending` and drain via background worker  
-5. Add idempotency keys (`content_hash:platform`) to brain→social→monetization pipeline to prevent duplicates on retry  
+**Agreement:** Both brains converge on auto-repurposing every published piece into multiple platform‑native formats using the existing 21 works — zero manual steps, zero spend.  
+**Disagreement:** Nim proposes a dedicated `atomizer` micro‑work + SEO keyword flywheel + reply engine; Groq prefers a lightweight `content_hub` event listener + comment‑seeding bot + RSS‑to‑Telegram newsletter. Nim leans deeper on search‑driven compounding; Groq leans on community‑driven referral loops.  
+**Action List (priority order):**  
+1. Add a `content_hub` listener that fires on every `work_completed` event and pushes transformed payloads to `social`, `telegram_channel`, `pinterest`, `gumroad`, `devto`, `hashnode`, `telegraph` queues.  
+2. Implement an `atomizer` brain task that splits each blog into 7+ assets, injects unique long‑tail keywords from `suggestion_manager` trends, and publishes all in the same 30‑min cycle.  
+3. Deploy a `reply_engine` micro‑work that scans the top 50 niche accounts (auto‑updated via free API), posts ≤3 contextual replies per cycle with a link to the highest‑CTR asset from `audit_process` logs.  
+4. Repurpose `watchdog` into a `comment_seeder` that leaves ≤5 value‑add comments daily on a pre‑approved whitelist (Reddit, HN, Dev.to, Hashnode) with UTM‑tagged links to latest content.  
+5. Build a `trend_fetcher` script that pulls top‑5 RSS trends every 30 min, matches them via TF‑IDF to existing assets, and pushes a mini‑newsletter to `telegram_channel` queue.  
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 82 items (72 remind hone wale)
-   • [fix_order] [live:telegraph] Complete the EY Trend Radar table with all four findings and add concludi
-   • [fix_order] [live:telegram_channel] Fetch and publish the actual text/content of Telegram message saan
-   • [fix_order] [live:stars_paid_media] Replace embed script with native post content (text, images, links
-   • [fix_order] [live:star_subscriptions] Replace this widget code with the full rendered text/content fro
-   • [fix_order] [live:social] Provide the live social post text/content to evaluate.
+🔔 PENDING MANUAL: 105 items (95 remind hone wale)
+   • [fix_order] [live:telegraph] Complete the table with all four findings and finish the article; republi
+   • [fix_order] [live:telegram_channel] Fetch and display the actual Telegram post text/content from chann
+   • [fix_order] [live:stars_paid_media] Republish with properly rendered Telegram widget or replace with a
+   • [fix_order] [live:star_subscriptions] Replace with actual post content or remove broken embed code
+   • [fix_order] [live:social] Provide the actual social post URL or full text so I can peek and judge prop
    • [other] [x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo
-   +76 more (/reminders)
+   +99 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
