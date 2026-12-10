@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 00:13 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 5 / manual 0 / escalate 2
+Updated: 00:16 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 5 / manual 0 / escalate 3
 
-## Fails & wajah (7 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-10T08:04] nim: ReadTimeout
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -30,6 +30,11 @@ Errors (ledger): 7 | Events: 0 | autofix 5 / manual 0 / escalate 2
   - manager action: pace fix skip (interval unknown)
 
 - [2026-12-10T11:10] SAAARE BRAINS DOWN (nim+gemini+groq+github_models sab empty) - content generation ruk gaya
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: quota/key check karo - circuit breaker 5 min me auto-retry karega
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T18:44] SAAARE BRAINS DOWN (nim+gemini+groq+github_models sab empty) - content generation ruk gaya
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: quota/key check karo - circuit breaker 5 min me auto-retry karega
   - manager action: escalated: Mistral deep-check pending
