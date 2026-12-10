@@ -946,3 +946,19 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
    /tmp/tumblr_access.json me the, user ko dena hai), Pinterest token 24h
    expire (naya chahiye ya production access), Gumroad payout+publish,
    PayPal.
+
+## Round: Pinterest auto-refresh + Gumroad draft-enable (user: "pinterest karwao, gumroad payment ho gayi")
+1. Pinterest root cause: dashboard test token 24h expire hota hai. Sahi model:
+   OAuth flow se access token (30 din) + CONTINUOUS refresh token (60 din,
+   refreshable indefinitely) - par refresh pe RT ROTATE hota hai.
+2. exec_pin ab _pin_access_token() se chalta hai: RT se refresh -> naya
+   access token; naya RT state/pinterest_token.enc me PINTEREST_CRYPT_KEY
+   se XOR-encrypted save hota (public repo = plaintext leak nahi chalega).
+   PINTEREST_CRYPT_KEY na ho to errorbox me clear warning - user ko secret
+   update karna hota. Refresh fail -> static PINTEREST_TOKEN fallback.
+3. Naye secrets: PINTEREST_CLIENT_ID, PINTEREST_CLIENT_SECRET,
+   PINTEREST_REFRESH_TOKEN, PINTEREST_CRYPT_KEY (bot.yml passthrough added).
+4. Gumroad: exec_gumroad ab create se PEHLE products GET karta hai - unpublished
+   draft mila to PUT /v2/products/:id/enable (payout ab connected) -> LIVE,
+   duplicate create NAHI. Enable fail -> errorbox diagnosis.
+5. Gumroad re-drill armed (flag lagaya) - agli run stuck draft enable hogi.

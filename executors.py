@@ -206,12 +206,81 @@ async def exec_hashnode(proposal: Proposal) -> str:
     return _archived(f"Hashnode pe publish ho gaya: {article_url}", path)
 
 
+def _pin_crypt(data: bytes, key: str) -> bytes:
+    stream = b""
+    counter = 0
+    while len(stream) < len(data):
+        stream += hashlib.sha256(f"{key}:{counter}".encode()).digest()
+        counter += 1
+    return bytes(a ^ b for a, b in zip(data, stream))
+
+
+def _pin_load_refresh_token() -> str:
+    enc_path = os.path.join(config.STATE_DIR, "pinterest_token.enc")
+    if os.path.exists(enc_path) and config.PINTEREST_CRYPT_KEY:
+        try:
+            blob = base64.b64decode(open(enc_path).read())
+            return _pin_crypt(blob, config.PINTEREST_CRYPT_KEY).decode()
+        except Exception:
+            pass
+    return config.PINTEREST_REFRESH_TOKEN
+
+
+def _pin_save_refresh_token(rt: str) -> None:
+    if not config.PINTEREST_CRYPT_KEY:
+        import errorbox
+
+        errorbox.record_error(
+            "pinterest",
+            "naya refresh token mila par PINTEREST_CRYPT_KEY secret nahi hai - "
+            "PINTEREST_REFRESH_TOKEN secret ko is naye value se update karo, warna agli run fail hogi",
+        )
+        return
+    enc_path = os.path.join(config.STATE_DIR, "pinterest_token.enc")
+    blob = base64.b64encode(_pin_crypt(rt.encode(), config.PINTEREST_CRYPT_KEY)).decode()
+    open(enc_path, "w").write(blob)
+
+
+async def _pin_access_token() -> tuple[str, str]:
+    rt = _pin_load_refresh_token()
+    if not rt:
+        return config.PINTEREST_TOKEN, "static-token"
+    basic = base64.b64encode(
+        f"{config.PINTEREST_CLIENT_ID}:{config.PINTEREST_CLIENT_SECRET}".encode()
+    ).decode()
+    async with httpx.AsyncClient(timeout=60) as client:
+        res = await client.post(
+            "https://api.pinterest.com/v5/oauth/token",
+            headers={"Authorization": f"Basic {basic}"},
+            data={
+                "grant_type": "refresh_token",
+                "refresh_token": rt,
+                "scope": "boards:read,boards:write,pins:read,pins:write",
+            },
+        )
+    if res.status_code not in (200, 201):
+        import errorbox
+
+        errorbox.record_error(
+            "pinterest",
+            f"token refresh fail ({res.status_code}): {res.text[:150]} - "
+            "naya authorize flow chalao ya PINTEREST_REFRESH_TOKEN update karo",
+        )
+        return config.PINTEREST_TOKEN, "refresh-fail-static"
+    data = res.json()
+    new_rt = data.get("refresh_token", "")
+    if new_rt and new_rt != rt:
+        _pin_save_refresh_token(new_rt)
+    return data.get("access_token", config.PINTEREST_TOKEN), "refreshed"
+
+
 async def exec_pin(proposal: Proposal) -> str:
     keys = _missing(["PINTEREST_TOKEN"])
     if keys:
         await _archive(proposal)
         return _key_missing("Pinterest", keys)
-    headers = {"Authorization": f"Bearer {config.PINTEREST_TOKEN}", "Content-Type": "application/json"}
+    access_token, token_note = await _pin_access_token()
+    headers = {"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"}
     image_b64 = _render_design_png(_title(proposal))
     if not image_b64:
         raise RuntimeError("Pinterest pin image render fail")
@@ -983,6 +1052,31 @@ async def exec_gumroad(proposal: Proposal) -> str:
         )
         sales = sales_resp.json().get("sales", []) if sales_resp.status_code == 200 else []
         total = sum(float(s.get("price", 0)) for s in sales) / 100
+        products_res = await client.get(
+            "https://api.gumroad.com/v2/products",
+            params={"access_token": token},
+        )
+        products = products_res.json().get("products", []) if products_res.status_code == 200 else []
+        drafts = [p for p in products if not p.get("published")]
+        if drafts:
+            stuck = drafts[0]
+            enable = await client.put(
+                f"https://api.gumroad.com/v2/products/{stuck.get('id')}/enable",
+                params={"access_token": token},
+            )
+            if enable.status_code in (200, 201):
+                return _archived(
+                    f"Gumroad purana draft product LIVE kar diya (duplicate nahi banaya): "
+                    f"{stuck.get('short_url') or stuck.get('name')} "
+                    f"({len(drafts) - 1} aur draft bache). Sales ab tak: {len(sales)}, ${total:.2f}. "
+                    f"Draft backup: {path}",
+                    path,
+                )
+            return _archived(
+                f"Gumroad draft enable fail ({enable.status_code}): {enable.text[:200]} "
+                f"{len(drafts)} draft pade hain - payout/email confirm karo. Draft safe: {path}",
+                path,
+            )
         create = await client.post(
             "https://api.gumroad.com/v2/products",
             params={"access_token": token},

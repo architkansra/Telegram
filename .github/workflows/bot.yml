@@ -63,6 +63,10 @@ jobs:
           HASHNODE_HOST: ${{ secrets.HASHNODE_HOST }}
           PINTEREST_TOKEN: ${{ secrets.PINTEREST_TOKEN }}
           PINTEREST_BOARD_NAME: ${{ secrets.PINTEREST_BOARD_NAME }}
+          PINTEREST_CLIENT_ID: ${{ secrets.PINTEREST_CLIENT_ID }}
+          PINTEREST_CLIENT_SECRET: ${{ secrets.PINTEREST_CLIENT_SECRET }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          PINTEREST_CRYPT_KEY: ${{ secrets.PINTEREST_CRYPT_KEY }}
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           WORDPRESS_SITE_URL: ${{ secrets.WORDPRESS_SITE_URL }}
