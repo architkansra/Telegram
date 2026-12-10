@@ -2026,22 +2026,22 @@ user report dega (paste ya /master output), ye steps chalenge:
 Definition of PERFECTION: master report ke har section green, 0 bombs aaj,
 0 failed works, koi stale/missed nahi, sab posts live + verified.
 
-## STANDING PLAN — Brain Baithak Round (Round 2 of the cycle)
-Naam: BRAIN BAITHAK ROUND - 4-brain council ki suggestions par baithak.
+## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
+Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
 Cycle har master report ke saath:
 - ROUND 1 = PERFECTION LOOP (errors/rukawat fix - pehla protocol)
-- ROUND 2 = BRAIN BAITHAK (suggestion manager ki council conclusion par
+- ROUND 2 = EVOLVE ROUND (suggestion manager ki council conclusion par
   discussion - kya better ho sakta hai, kya naya add karein, market/
   customer/money suggestions)
 
-Brain Baithak flow:
+EVOLVE ROUND flow:
 1. Report se suggestion section lo (council ka conclusion + kis topic ka
    focus tha).
 2. User ke saath DISCUSS karo - kaunsi suggestion acchi, kaunsi baad me,
    kaunsi reject.
 3. Jo approved ho wo plan bana ke implement karo (agar hands-free aur
    zero-cost fit hai).
-4. Agli Brain Baithak me progress dikhao.
+4. Agli Evolve Round me progress dikhao.
 
 Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
