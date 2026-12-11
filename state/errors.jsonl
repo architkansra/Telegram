@@ -1,4 +1,3 @@
-{"type": "error", "work": "stars_paid_media", "detail": "live manager: duplicate - The post content is identical to the affiliate_deals link (t.me/saanchitagents/16) and thus is a duplicate of an existing live post.", "heal": "Remove this post from the live feed.", "ts": "2026-12-11T13:23:04Z"}
 {"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-11T13:23:05Z"}
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-11T13:23:06Z"}
 {"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-11T13:23:06Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 20 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T23:21:58Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (garbled) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-11T23:22:33Z"}
 {"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-11T23:24:51Z"}
+{"type": "error", "work": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'", "heal": "post delete/fix karo - agli cycle repost karegi", "ts": "2026-12-11T23:26:14Z"}
