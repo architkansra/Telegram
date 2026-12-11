@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 20:59 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 30 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 21:03 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:26] live manager: duplicate - The post is a duplicate of the post from the 'stars_paid_media' work.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Delete the 'affiliate_deals' post.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:31] live manager: garbled - The post content is incoherent and appears cut‑off, making it unreadable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 30 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T14:40] live manager: duplicate - Same content appears in other live posts (t.me/saanchitagents/12 and /13).
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:32] live manager: duplicate - The web post is a duplicate of the Bsky post.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the Telegram link from the web post to avoid duplication.
   - manager action: escalated: human deep-check pending
 
 
