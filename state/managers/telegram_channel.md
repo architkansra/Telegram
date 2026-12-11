@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 16:34 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 16:36 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 12 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:24] live manager: garbled - The post contains only a broken script tag with no readable content.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post entirely and replace it with a proper, complete, human‑written description of the channel or its content.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:30] live manager: broken - Post shows raw Telegram embed script instead of rendered content — viewer sees code, not the actual message.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T10:55] live manager: garbled - The post text is incomplete and contains odd phrasing such as "2 subscribers AI agents se automated earning — roz free tips," which makes it unclear and likely garbled.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to clearly state the purpose, include a proper title, a concise description of the AI earning tips, and a correct call‑to‑action link
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:05] live manager: garbled - The post content is truncated and contains incomplete sentences, making it unreadable and confusing for viewers.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Rewrite the post to provide a clear, complete description of the AI Earning Tips offer, including a proper call‑to‑action, correct links, and remove a
   - manager action: escalated: human deep-check pending
 
