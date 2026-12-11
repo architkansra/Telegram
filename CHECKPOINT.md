@@ -2335,6 +2335,19 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
    Pending (WAIT list): Pinterest OAuth - Pinterest team review me
       hai (2 din se, approval email aane pe 5-min flow karenge).
 
+## EVOLVE QUEUE (user-approved ideas, discussion pending - implement NAHI karna jab tak user bole)
+
+1. **Input Sanitization Layer** (Round 128, 4-brain unanimous) - brain() me
+   LLM calls se pehle injection-patterns strip + auditor log. Security fix,
+   zero cost. Status: QUEUED (user: discuss first)
+2. **"AI Control = Speed" 5-angle daily series** (Round 128) -
+   suggestion_manager -> brain -> telegraph -> social -> star_subscriptions
+   auto-chain, ek topic 5 angles (brain-quota friendly). Status: QUEUED
+   (user: discuss first; brains cooldown khatam hone ke baad chalu karna)
+
+Priority order agreed: 1 -> 2. Printify pet-niche aur Human-Verified badge
+parked (conditions: printify live / audience hone pe).
+
 ## STANDING PLAN — PERFECTIONIST ROUND (Round 1 of the cycle, user-approved)
 Naam: PERFECTIONIST ROUND - har 30-min master report se system ko
 PERFECTION tak le jaana hai. Jab bhi user report dega (paste ya /master
