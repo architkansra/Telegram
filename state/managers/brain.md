@@ -1,17 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 15:30 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 71 | Events: 0 | autofix 4 / manual 1 / escalate 5
+Updated: 15:34 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 72 | Events: 0 | autofix 5 / manual 1 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:40] deepseek: HTTP 402
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
-
-- [2026-12-11T09:41] groq: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T09:41] jina: HTTP 402
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -44,4 +36,12 @@ Errors (ledger): 71 | Events: 0 | autofix 4 / manual 1 / escalate 5
 - [2026-12-11T09:58] github_models: ConnectError
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T10:03] nim: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T10:03] zai: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
 
