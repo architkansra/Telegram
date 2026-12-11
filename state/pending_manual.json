@@ -37,21 +37,21 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Remove the post entirely.",
+      "title": "[live:telegram_channel] Replace with actual post text/media from telegram channel saanchitagents message 13, or remove broken embed code",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:34:31Z"
+      "last_seen": "2026-12-11T09:38:21Z"
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Remove the post entirely and replace it with a complete, human-written article that follows the work's guidelines.",
+      "title": "[live:affiliate_deals] Replace embed code with the actual text/content from the Telegram post saanchitagents/16",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:34:25Z"
+      "last_seen": "2026-12-11T09:37:55Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:34:18Z"
+      "last_seen": "2026-12-11T09:36:13Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -73,30 +73,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Remove the post entirely and replace it with a proper, complete article.",
+      "title": "[live:stars_paid_media] Delete this post entirely \u2014 it's publishing artifact, not content",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:34:29Z"
+      "last_seen": "2026-12-11T09:38:12Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Delete the post",
+      "title": "[live:social] Publish the actual social post content or restore the missing live post immediately.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:34:27Z"
+      "last_seen": "2026-12-11T09:38:01Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full text is available.",
+      "title": "[live:telegraph] Restore the full article text; ensure the ending is complete (likely 'six months'). Also verify the date 'December 11, 2026' is correct (fut",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:34:23Z"
+      "last_seen": "2026-12-11T09:37:48Z"
     },
     {
       "id": "user:1796972621",
@@ -2507,6 +2507,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T09:34:41Z",
+  "updated": "2026-12-11T09:39:02Z",
   "last_digest": 1796977194.7554867
 }
