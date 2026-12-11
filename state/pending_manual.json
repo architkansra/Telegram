@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796966283",
+      "title": "[live:stars_paid_media] remove this post from the live site",
+      "category": "fix_order",
+      "since": "2026-12-11T05:18:03Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796966282",
+      "title": "[live:telegraph] Complete the article or replace with full version; do not leave cut-off text live",
+      "category": "fix_order",
+      "since": "2026-12-11T05:18:02Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796965876",
       "title": "[live:stars_paid_media] Replace with actual post content or delete this broken embed",
       "category": "fix_order",
@@ -2234,6 +2250,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T05:15:53Z",
+  "updated": "2026-12-11T05:18:12Z",
   "last_digest": 1796966153.550015
 }
