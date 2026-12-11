@@ -1,9 +1,3 @@
-{"type": "error", "work": "telegraph", "detail": "live manager: broken - The article text is abruptly cut off mid‑sentence (“six mon”), indicating a garbled or incomplete post.", "heal": "Delete the post and request a complete, properly formatted version before reposting.", "ts": "2026-12-11T12:16:24Z"}
-{"type": "error", "work": "devto", "detail": "live manager: broken - The post is truncated and incomplete, ending abruptly with “Google spokesperson stated t”", "heal": "Delete the post and do not repost it. If a complete version is available, replace it with the full, properly formatted article. ", "ts": "2026-12-11T12:16:40Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 20 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T12:17:58Z"}
-{"type": "error", "work": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'", "heal": "post delete/fix karo - agli cycle repost karegi", "ts": "2026-12-11T12:18:01Z"}
-{"type": "error", "work": "telegram_channel", "detail": "live manager: garbled - The post content is incoherent and appears to be a broken copy of a promotional message, lacking clear structure and context.", "heal": "Remove the post from the live feed and do not repost it.", "ts": "2026-12-11T12:18:08Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: garbled - The article abruptly ends mid‑sentence, indicating a broken or incomplete post.", "heal": "Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.", "ts": "2026-12-11T12:18:15Z"}
 {"type": "error", "work": "affiliate_deals", "detail": "live manager: garbled - The post content is disjointed and appears to be a broken or incomplete promotional message.", "heal": "Rewrite the post to provide a clear, complete, and human‑written description of the AI earning tips, ensuring it is not duplicated elsewhere and is fully coherent.", "ts": "2026-12-11T12:18:18Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 22 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T12:20:18Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 24 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T12:21:56Z"}
@@ -398,3 +392,9 @@
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-11T19:30:10Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 45 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T19:32:05Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "sab brains empty - is round koi independent report nahi bani", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-11T19:32:59Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-11T19:39:01Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-11T19:39:01Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-11T19:39:01Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-11T19:39:01Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-11T19:40:30Z"}
+{"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a newsletter link, lacking a clear, human‑written description of the work.", "heal": "Remove the post from the live feed and replace it with a properly formatted, complete description of the AI Earning Tips content.", "ts": "2026-12-11T19:40:30Z"}
