@@ -20,7 +20,7 @@
     "report": 1796979403.9482396,
     "devto": 1796971567.3335488,
     "hashnode": 1796980180.7376306,
-    "pinterest": 1796962868.8665648,
+    "pinterest": 1796980180.7376306,
     "telegraph": 1796971370.1751108,
     "wordpress": 1796927996.5045595,
     "bluesky": 1796971567.3335488,
@@ -80,7 +80,7 @@
       "devto": 2,
       "bluesky": 2,
       "hashnode": 2,
-      "pinterest": 1,
+      "pinterest": 2,
       "telegram_channel": 1,
       "affiliate_deals": 1
     },
@@ -92,13 +92,15 @@
     },
     "failed": {
       "printify": 40,
-      "hashnode": 2
+      "hashnode": 2,
+      "pinterest": 1
     },
     "draft": {},
     "last_link": {
       "telegraph": "https://telegra.ph/Reconstructing-molecular-structures-with-AI---OpenAI-12-11-2",
       "stars_paid_media": "https://t.me/saanchitagents/12",
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4esijlgzx2s"
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4esijlgzx2s",
+      "pinterest": "https://api.pinterest.com/v5/boards'"
     },
     "last_result_ts": {
       "printify": "2026-12-11T08:58:16Z",
@@ -106,7 +108,8 @@
       "stars_paid_media": "2026-12-11T00:54:50Z",
       "social": "2026-12-11T06:50:54Z",
       "hashnode": "2026-12-11T09:12:19Z",
-      "article": "2026-12-11T06:50:50Z"
+      "article": "2026-12-11T06:50:50Z",
+      "pinterest": "2026-12-11T09:14:09Z"
     }
   },
   "pace_mark": "2026-12-10",
