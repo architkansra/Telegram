@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 22:42 IST | Aaj: 4 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
+Updated: 22:45 IST | Aaj: 4 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (6 recent)
-
-- [2026-12-11T10:47] live manager: broken - post content is missing
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: remove the incomplete post from the live feed
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (5 recent)
 
 - [2026-12-11T10:51] live manager: duplicate - The post is a duplicate of the affiliate_deals post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
