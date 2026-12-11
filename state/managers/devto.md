@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 13:23 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
+Updated: 13:30 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
 
-## Fails & wajah (5 recent)
-
-- [2026-12-10T23:28] live manager: broken - Post cuts off mid-sentence at the source citation: 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It"'
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the truncated source line (e.g., 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It's an Accelerator" (2026)') and republish.
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (4 recent)
 
 - [2026-12-10T23:39] live manager: broken - Post ends abruptly mid-sentence at 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It'' — citation and likely final paragraph are cut off.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
