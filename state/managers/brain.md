@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 13:46 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 55 | Events: 0 | autofix 5 / manual 1 / escalate 4
+Updated: 13:53 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 55 | Events: 0 | autofix 4 / manual 1 / escalate 5
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T07:42] zai: ReadTimeout
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
 - [2026-12-11T07:44] groq: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -42,6 +38,10 @@ Errors (ledger): 55 | Events: 0 | autofix 5 / manual 1 / escalate 4
   - manager action: escalated: human/Mistral ko over (report me likha hai)
 
 - [2026-12-11T08:12] ollama: HTTP 402
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T08:17] sambanova: HTTP 402
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - manager action: escalated: Mistral deep-check pending
 
