@@ -1,30 +1,31 @@
-📊 MASTER REPORT — 12 Dec 2026, 02:55 IST (har 30 min) | build b3ef8d7
+📊 MASTER REPORT — 12 Dec 2026, 03:26 IST (har 30 min) | build b3ef8d7
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (5 min pehle run)
-⚙️ Last Actions: in_progress, 6 min pehle
+🤖 Bot: ALIVE (3 min pehle run)
+⚙️ Last Actions: in_progress, 36 min pehle
 🔁 Runs 24h: 15 ok / 0 fail / 14 cancel (24h) - 🔴 cancels zyada (concurrency/skip issue)
-⏳ Queued: 0
+⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 16 / failed 50 / draft 1 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 92 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brain 24h: 🔴 93 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq 🧊 | OpenRouter ✅ | Cloudflare ✅ | SambaNova ✅ | Cohere ✅ | Z.ai ✅ | DeepSeek ✅ | Jina ✅ | Ollama ✅ | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: Groq, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x92, auditor x85, stars_paid_media x43) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x93, auditor x85, stars_paid_media x45) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report 36 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 307 (/reminders se list)
-   ⚠️ escalations pending (human/manual): affiliate_deals x20, auditor x20, suggestion_manager x20, stars_paid_media x18, pages x16, audit_process x16
+   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, telegram_channel x18, pages x16
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -38,8 +39,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x17, auditor x16, stars_paid_media x6
-   events: manager_escalate x199, live_delete x1
+💣 BOMBS 24h: 60 total - auditor x16, brain x13, stars_paid_media x7
+   events: manager_escalate x200
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -60,7 +61,7 @@ Works: 8 total (round-robin, har work ~2 ghante me peek hota hai)
 Orders: 1 fix/delete (bombs + reminders me bhi gaye)
 
 🔴 Theek-karo/hatao orders:
-- [stars_paid_media]: DELETE (garbled): The post content is incomplete and appears to be a broken or garbled copy of a title and link, lacki
+- [telegraph]: FIX (broken): The article abruptly ends mid‑sentence (“six mon”), indicating incomplete content.
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -71,12 +72,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 02:55 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 1/13 | Round: 161
+Updated: 03:26 IST | Focus: DAILY TECH UPDATE - duniya ki nayi AI/tech/tools jo system ko better kar sakti hain | Independent reports: 2/13 | Round: 171
 
 ### nim
-1. **Pre-flight validation pipeline** - Har post se pehle 3-layer check: (a) schema validation (required fields, char limits, media URLs), (b) content safety regex (banned words, spam patterns, broken links), (c) platform-specific rules (Telegram markdown, Dev.to frontmatter, Pinterest alt-text) - fail fast, log bomb, skip post, zero manual touch
-2. **Circuit breaker + auto-rollback** - Har work ke liye error rate counter (rolling 10 runs); agar >20% failures toh us work ko auto-pause karo 2 cycles ke liye, last known good config se rollback, alert manager - brain/auditor jaise high-error components isolate honge bina system roke
-3. **Shadow mode diff guard** - Naya content generate hone par, same prompt ke liye 3 variations banao, unme se consensus pick karo (majority vote on structure, links, tone); agar koi variation outlier hai toh usko reject karo pre-post - brain ke 92 bombs yaha
+1. **Pre-post validator gate**: Har work ke post se pehle mandatory schema+content check (title length, link validity, image exists, no banned words, affiliate ID present) - fail fast, auto-retry with fixed template, zero human touch.
+2. **Brain-auditor consensus rule**: Brain + auditor dono agree karein tabhi post jaye - disagreement pe auto-quarantine + self-heal prompt to brain (max 2 retries), fir bhi fail to dead-letter queue for next cycle auto-fix.
+3. **Idempotency + duplicate shield**: Har content piece ka content-hash store karo - same hash 24h me repeat hua to auto-skip, cross-platform duplicate bhi block (blog→devto→hashnode same title/content = block).
+**Most broken right now**: Brain (94 bombs) + auditor (85 bombs) - core decision engines hi fail ho rahe, validation layer hi galat decisions de raha.
+### zai
+1. Pre-Post Content Validation Guard: Har post se pehle content check kare ki wo platform ke rules ke according hai, spelling/grammar sahi hai aur relevant hai.
+2. Platform Connection Health Monitor: Har platform (Telegram, DevTo, Hashnode) ki connection real-time check kare automatically aur fail hone par backup plan activate kare.
 
 ━━━━━━━━━━━━━━━━━━━━
 
