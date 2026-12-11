@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 18:23 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 18:25 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T10:55] live manager: garbled - The post text is incomplete and contains odd phrasing such as "2 subscribers AI agents se automated earning — roz free tips," which makes it unclear and likely garbled.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to clearly state the purpose, include a proper title, a concise description of the AI earning tips, and a correct call‑to‑action link
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T11:05] live manager: garbled - The post content is truncated and contains incomplete sentences, making it unreadable and confusing for viewers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T12:52] live manager: garbled - The post contains unclear, fragmented sentences such as "2 subscribers AI agents se automated earning — roz free tips, tools deals, automation guides aur premium content."
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, complete description of the AI earning tips, remove the garbled fragments, and format it in a reader‑friendly way
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T12:54] live manager: duplicate - The post content is identical to the existing affiliate_deals post (t.me/saanchitagents/16).
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed.
   - manager action: escalated: human deep-check pending
 
