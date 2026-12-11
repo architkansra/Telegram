@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 12:32 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 66 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 12:34 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 67 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T05:32] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' and has duplicate title line at start.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Remove the duplicate title line. Complete the cut-off sentence and finish the article with a proper conclusion. Correct the future date (Dec 11, 2026)
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T05:43] live manager: broken - Post ends mid-sentence at "the inherent stochastici" — clearly cut off before completion
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 66 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T06:54] live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete publication
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the cut-off sentence ('six months') and republish full article
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T07:03] live manager: broken - Post cuts off mid-sentence at 'six mon' (likely 'months')
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off sentence and republish full article
   - manager action: escalated: Mistral deep-check pending
 
