@@ -1,17 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 03:41 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 89 | Events: 0 | autofix 6 / manual 0 / escalate 4
+Updated: 03:45 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 91 | Events: 0 | autofix 5 / manual 0 / escalate 5
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T20:29] plugsky: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-11T20:30] nim: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T20:54] cohere: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -44,4 +36,12 @@ Errors (ledger): 89 | Events: 0 | autofix 6 / manual 0 / escalate 4
 - [2026-12-11T21:44] deepseek: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
+
+- [2026-12-11T22:12] ollama: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T22:13] plugsky: ConnectTimeout
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
