@@ -1,9 +1,24 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 17:26 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:29 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 12 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
+
+- [2026-12-11T09:30] live manager: broken - Post shows raw Telegram embed script instead of rendered content — viewer sees code, not the actual message.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Re-publish with actual Telegram post content (text/media) visible, not the embed widget code.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T09:34] live manager: broken - The post contains only an incomplete script tag without any meaningful content.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post entirely.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T09:38] live manager: broken - Raw Telegram embed code published instead of rendered post content
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Replace with actual post text/media from telegram channel saanchitagents message 13, or remove broken embed code
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:48] live manager: broken - The post contains only an incomplete script tag with no visible content, making it unusable for readers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -38,20 +53,5 @@ Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:05] live manager: garbled - The post content is truncated and contains incomplete sentences, making it unreadable and confusing for viewers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, complete description of the AI Earning Tips offer, including a proper call‑to‑action, correct links, and remove a
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:18] live manager: duplicate - The post content is identical to the affiliate_deals post (t.me/saanchitagents/16), making it a duplicate.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed.
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:27] live manager: duplicate - Same content as affiliate_deals
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Delete this post
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:39] live manager: garbled - The post content is incomplete, contains fragmented sentences and lacks clear, coherent information, making it unreadable and unhelpful for viewers.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed and replace it with a properly formatted, complete version that clearly explains the offering and includes a funct
   - manager action: escalated: human deep-check pending
 
