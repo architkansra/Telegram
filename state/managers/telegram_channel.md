@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 18:40 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 18:42 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T12:10] live manager: duplicate - The post content is identical to the bluesky post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Replace the post with a unique version.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T12:16] live manager: garbled - The post content is incomplete, disjointed, and lacks clear structure, making it unreadable and unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T13:09] live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and context.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a properly composed, complete version that includes a clear title, description, and actionable 
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T13:12] live manager: duplicate - Same title and content as other live post "AI Earning Tips | Saanchit Agents"
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed
   - manager action: escalated: human deep-check pending
 
