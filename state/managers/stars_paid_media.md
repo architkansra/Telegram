@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 16:34 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 54 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 16:36 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 53 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:32] live manager: garbled - The post contains only a broken script snippet without any readable content.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post entirely.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:34] live manager: broken - The post contains only a script tag for a Telegram widget and no substantive content, making it incomplete and unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 54 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T10:54] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a title and link, lacking clear structure or meaningful information.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if available.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:05] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional message, lacking clear structure and proper formatting.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and replace it with a properly formatted, original version if needed.
   - manager action: escalated: human deep-check pending
 
