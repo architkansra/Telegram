@@ -46,12 +46,12 @@
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Replace with proper affiliate deal post: include product name, discount details, affiliate link, and human-readable description",
+      "title": "[live:affiliate_deals] Remove the post entirely and replace it with a complete, human-written article.",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:30:06Z"
+      "last_seen": "2026-12-11T09:32:28Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:28:12Z"
+      "last_seen": "2026-12-11T09:32:22Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -73,30 +73,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with actual post text/media from saanchitagents/12 or properly rendered embed",
+      "title": "[live:stars_paid_media] Remove the post entirely.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:30:24Z"
+      "last_seen": "2026-12-11T09:32:31Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Republish with actual post content; ensure the social post body, media, and metadata are present before going live.",
+      "title": "[live:social] Remove the post from the live site",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:30:14Z"
+      "last_seen": "2026-12-11T09:32:29Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the incomplete post from the live archive.",
+      "title": "[live:telegraph] Remove the incomplete post and replace it with a fully published, complete version once available.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:29:45Z"
+      "last_seen": "2026-12-11T09:32:26Z"
     },
     {
       "id": "user:1796972621",
@@ -463,14 +463,6 @@
       "title": "[live:telegraph] Restore the missing ending: complete the word 'stochasticity', finish the sentence, and add a proper closing paragraph summarizing im",
       "category": "fix_order",
       "since": "2026-12-11T05:00:15Z",
-      "last_reminded": 1796966153.5515902,
-      "status": "open"
-    },
-    {
-      "id": "user:1796965041",
-      "title": "[live:stars_paid_media] Remove the post entirely.",
-      "category": "fix_order",
-      "since": "2026-12-11T04:57:21Z",
       "last_reminded": 1796966153.5515902,
       "status": "open"
     },
@@ -2515,6 +2507,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T09:30:46Z",
+  "updated": "2026-12-11T09:32:43Z",
   "last_digest": 1796977194.7554867
 }
