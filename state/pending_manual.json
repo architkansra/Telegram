@@ -11,30 +11,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with actual Telegram post content or fix embed to render properly for viewers",
+      "title": "[live:stars_paid_media] Replace with the actual text content and media description from the Telegram post (saanchitagents/12), not the embed widget code.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:03:36Z"
+      "last_seen": "2026-12-11T09:07:25Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Provide the actual published post content for review.",
+      "title": "[live:social] Provide the actual live post text to evaluate",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:03:21Z"
+      "last_seen": "2026-12-11T09:07:16Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the truncated final sentence and republish the full article.",
+      "title": "[live:telegraph] Complete the truncated sentence and republish; ensure full article body is intact.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:03:14Z"
+      "last_seen": "2026-12-11T09:07:09Z"
     },
     {
       "id": "user:1796972621",
@@ -2485,6 +2485,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T09:05:12Z",
+  "updated": "2026-12-11T09:09:00Z",
   "last_digest": 1796977194.7554867
 }
