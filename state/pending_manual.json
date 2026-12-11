@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796968207",
+      "title": "[live:stars_paid_media] Replace with actual post text/media from the Telegram message saanchitagents/12",
+      "category": "fix_order",
+      "since": "2026-12-11T05:50:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796968197",
+      "title": "[live:social] Provide the actual published post text for review.",
+      "category": "fix_order",
+      "since": "2026-12-11T05:49:57Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796968193",
+      "title": "[live:telegraph] Republish the complete article with the full final sentence and any missing concluding sections restored",
+      "category": "fix_order",
+      "since": "2026-12-11T05:49:53Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796967979",
       "title": "[live:stars_paid_media] Replace with actual post content or remove broken embed",
       "category": "fix_order",
@@ -645,14 +669,6 @@
       "title": "[live:telegraph] Restore the full ending: complete the word 'stochasticity' and finish the sentence/paragraph properly.",
       "category": "fix_order",
       "since": "2026-12-11T03:13:18Z",
-      "last_reminded": 1796966153.5515902,
-      "status": "open"
-    },
-    {
-      "id": "user:1796958647",
-      "title": "[live:telegraph] Republish the complete article with the full final sentence and any missing sections restored",
-      "category": "fix_order",
-      "since": "2026-12-11T03:10:47Z",
       "last_reminded": 1796966153.5515902,
       "status": "open"
     },
@@ -2362,6 +2378,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T05:47:21Z",
+  "updated": "2026-12-11T05:50:41Z",
   "last_digest": 1796966153.550015
 }
