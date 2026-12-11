@@ -11,30 +11,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with actual text/media from the referenced Telegram post (saanchitagents/12) or delete if unavailable.",
+      "title": "[live:stars_paid_media] Replace with actual post text/summary from the Telegram message (saanchitagents/12), not the embed widget code",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:28:27Z"
+      "last_seen": "2026-12-11T07:31:17Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Provide the actual published post content for evaluation",
+      "title": "[live:social] Republish this work with the actual intended post content; do not leave it blank.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:28:15Z"
+      "last_seen": "2026-12-11T07:31:10Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the cut-off sentence (likely 'six months') or trim to a clean ending before 'We finished the final refinement in three weeks'.",
+      "title": "[live:telegraph] Complete the cut-off final sentence: change \"six mon\" to \"six months\" and add proper closing punctuation.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:28:12Z"
+      "last_seen": "2026-12-11T07:31:01Z"
     },
     {
       "id": "user:1796972621",
@@ -2550,6 +2550,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T07:28:37Z",
+  "updated": "2026-12-11T07:32:12Z",
   "last_digest": 1796966153.550015
 }
