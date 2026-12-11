@@ -22,14 +22,19 @@ MAX_REVIEW_ROUNDS = 3
 
 _BRAIN_COOLDOWN: dict = {}
 _BRAIN_COOLDOWN_S = 300
+_BRAIN_TIMEOUT_COOLDOWN_S = 1800
 
 
 def _cooldown_ok(name: str) -> bool:
-    return time.time() - _BRAIN_COOLDOWN.get(name, 0) > _BRAIN_COOLDOWN_S
+    return time.time() > _BRAIN_COOLDOWN.get(name, 0)
 
 
 def _mark_brain_fail(name: str) -> None:
-    _BRAIN_COOLDOWN[name] = time.time()
+    _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_COOLDOWN_S
+
+
+def _mark_brain_timeout(name: str) -> None:
+    _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
 
 
 def _content(payload: dict) -> str:
@@ -105,7 +110,7 @@ async def _gemini(prompt: str, system: str, temperature: float, max_tokens: int)
 
         errorbox.record_brain_fail("gemini", type(exc).__name__)
         if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_fail("gemini")
+            _mark_brain_timeout("gemini")
         logging.warning("gemini brain error: %s", exc)
     return ""
 
@@ -138,7 +143,7 @@ async def _groq(model: str, messages: list, temperature: float, max_tokens: int,
 
         errorbox.record_brain_fail("groq", type(exc).__name__)
         if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_fail("groq")
+            _mark_brain_timeout("groq")
         logging.warning("groq brain error: %s", exc)
     return ""
 
@@ -233,7 +238,7 @@ async def _cloudflare(messages: list, temperature: float, max_tokens: int) -> st
 
         errorbox.record_brain_fail("cloudflare", type(exc).__name__)
         if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_fail("cloudflare")
+            _mark_brain_timeout("cloudflare")
         logging.warning("cloudflare brain error: %s: %s", type(exc).__name__, exc)
     return ""
 
@@ -267,7 +272,7 @@ async def _sambanova(messages: list, temperature: float, max_tokens: int) -> str
 
         errorbox.record_brain_fail("sambanova", type(exc).__name__)
         if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_fail("sambanova")
+            _mark_brain_timeout("sambanova")
         logging.warning("sambanova brain error: %s: %s", type(exc).__name__, exc)
     return ""
 
@@ -301,7 +306,7 @@ async def _cohere(messages: list, temperature: float, max_tokens: int) -> str:
 
         errorbox.record_brain_fail("cohere", type(exc).__name__)
         if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_fail("cohere")
+            _mark_brain_timeout("cohere")
         logging.warning("cohere brain error: %s: %s", type(exc).__name__, exc)
     return ""
 
@@ -335,7 +340,7 @@ async def _zai(messages: list, temperature: float, max_tokens: int) -> str:
 
         errorbox.record_brain_fail("zai", type(exc).__name__)
         if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_fail("zai")
+            _mark_brain_timeout("zai")
         logging.warning("zai brain error: %s: %s", type(exc).__name__, exc)
     return ""
 
@@ -369,7 +374,7 @@ async def _deepseek(messages: list, temperature: float, max_tokens: int) -> str:
 
         errorbox.record_brain_fail("deepseek", type(exc).__name__)
         if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_fail("deepseek")
+            _mark_brain_timeout("deepseek")
         logging.warning("deepseek brain error: %s: %s", type(exc).__name__, exc)
     return ""
 
@@ -401,7 +406,7 @@ async def _jina(messages: list, temperature: float, max_tokens: int) -> str:
 
         errorbox.record_brain_fail("jina", type(exc).__name__)
         if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_fail("jina")
+            _mark_brain_timeout("jina")
         logging.warning("jina brain error: %s: %s", type(exc).__name__, exc)
     return ""
 
@@ -435,7 +440,7 @@ async def _ollama(messages: list, temperature: float, max_tokens: int) -> str:
 
         errorbox.record_brain_fail("ollama", type(exc).__name__)
         if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_fail("ollama")
+            _mark_brain_timeout("ollama")
         logging.warning("ollama brain error: %s: %s", type(exc).__name__, exc)
     return ""
 
@@ -469,7 +474,7 @@ async def _plugsky(messages: list, temperature: float, max_tokens: int) -> str:
 
         errorbox.record_brain_fail("plugsky", type(exc).__name__)
         if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_fail("plugsky")
+            _mark_brain_timeout("plugsky")
         logging.warning("plugsky brain error: %s: %s", type(exc).__name__, exc)
     return ""
 
@@ -776,7 +781,7 @@ async def _nim(model: str, messages: list, temperature: float, max_tokens: int) 
 
         errorbox.record_brain_fail("nim", type(exc).__name__)
         if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_fail("nim")
+            _mark_brain_timeout("nim")
         logging.warning("nim brain error: %s: %s", type(exc).__name__, exc)
     return ""
 
@@ -808,7 +813,7 @@ async def _github_models(messages: list, temperature: float, max_tokens: int) ->
 
         errorbox.record_brain_fail("github_models", type(exc).__name__)
         if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_fail("github_models")
+            _mark_brain_timeout("github_models")
         logging.warning("github models brain error: %s", exc)
     return ""
 

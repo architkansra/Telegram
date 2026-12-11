@@ -2263,6 +2263,15 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 146 — BRAIN SUGGESTIONS DEEP RECHECK: 3 REAL FIXES (error-snowball root cause)
+- User: "recheck har ek ka jo sach may improve". Aaj ke errors.jsonl (400 cap, 2026-12-11) se har suggestion evidence-check.
+- ROOT CAUSE MILA: 400 me se ~350 errors REPEAT-FLAGS hain. 108 unique flagged items me 99 sirf 1 baar (naye scan) — lekin garbled/broken posts har live_manager cycle RE-flag hote rahe (ek stars post 7 ghante x11) kyunki t.me garbled posts kabhi delete nahi hue. errors.jsonl me live_delete events 0 — Round 129 auto-delete sirf brain-verdict DELETE pe chalta hai, aur brains busy/quota me verdict skip → snowball.
+- FIX 1 (live_manager.py): repeat-flag escalation — har problem-verdict pe url flag-count bump (state/live_manager/.flags.json, cap 50). Same t.me url 2nd flag pe brains ke bina auto-delete (_telegram_delete, try+errorbox guarded, live_delete/live_delete_fail events, last_link pop). Non-t.me repeats pe record_error kam hoga (escalation branch pe continue). Report me "DELETED (repeat-flag)" note.
+- FIX 2 (llm.py): ReadTimeout/ConnectError pe cooldown 300s → 1800s (_BRAIN_TIMEOUT_COOLDOWN_S, 12 brain sites) — gemini 90x timeout/day waste khatam, hang time bachega. Normal fails abhi bhi 300s. Unit tests: cooldown math PASS (13 sites + def verified).
+- FIX 3 (auditor.py): watchdog-stale repeat dedupe — _recent_duplicate() 60-min window me same "watchdog stale" error skip (87x/day → 1x/episode). load_errors(100) scan, ts-parse fail-safe.
+- Verification: ast OK (teeno), pyflakes 0 real, bomb_scan 0 risky, 4 unit tests PASS.
+- Brains ke suggestions verdict: cascade/circuit-breaker/pre-post-validation/dashboard/keyword-injection ALREADY EXIST (fail-closed gates + radar→topics + watchdog/poke); stars multi-provider REJECTED (Telegram Stars single-provider by nature); cross-post amplification + affiliate review tools EVOLVE QUEUE me (user approval pending).
+
 ### Round 145 — DEEP AUDIT AUTOPILOT: 25 ROUNDS COMPLETE, 1 FIX
 - R1-5 (static): ast sab py files OK, pyflakes real errors 0 (sirf harmless duplicate-import shadows), bomb_scan 0 risky, removed platforms (gumroad/printify/tumblr/mistral) code/yml me koi remnant nahi, TODO/FIXME/HACK 0.
 - R6-7 (cross-module attrs): 5 suspects (auditor/main/managers me "reminder.py"/"works.py", poke me "watchdog.yml") sab string-literal false positives — heal-messages aur workflow paths, code references nahi. CLEAN.

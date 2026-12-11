@@ -47,6 +47,21 @@ def _age(path: str) -> float | None:
         return None
 
 
+def _recent_duplicate(detail_prefix: str, window_s: int) -> bool:
+    from datetime import datetime
+
+    for e in errorbox.load_errors(100):
+        if detail_prefix not in str(e.get("detail", "")):
+            continue
+        try:
+            ts = datetime.fromisoformat(str(e.get("ts", "")).replace("Z", "+00:00")).timestamp()
+        except (ValueError, TypeError):
+            continue
+        if time.time() - ts < window_s:
+            return True
+    return False
+
+
 def _ledger_error_counts() -> dict:
     counts = {}
     for e in errorbox.load_errors(400):
@@ -209,10 +224,11 @@ def audit() -> dict:
         findings.append(
             ("🔴", f"watchdog report {int(wd_age / 60)} min purani - 15-min cycle miss ho raha hai")
         )
-        errorbox.record_error(
-            "auditor", f"watchdog stale: {int(wd_age / 60)} min",
-            heal="watchdog cron (2,17,32,47) check karo",
-        )
+        if not _recent_duplicate("watchdog stale", 3600):
+            errorbox.record_error(
+                "auditor", f"watchdog stale: {int(wd_age / 60)} min",
+                heal="watchdog cron (2,17,32,47) check karo",
+            )
 
     try:
         import reminder as reminder_mod

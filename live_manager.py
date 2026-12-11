@@ -146,6 +146,41 @@ def _save_cursor(cursor: int) -> None:
         pass
 
 
+FLAGS_PATH = os.path.join("state", "live_manager", ".flags.json")
+_FLAG_ESCALATE = 2
+
+
+def _load_flags() -> dict:
+    try:
+        with open(FLAGS_PATH, encoding="utf-8") as handle:
+            return json.load(handle)
+    except Exception:
+        return {}
+
+
+def _save_flags(flags: dict) -> None:
+    try:
+        os.makedirs(os.path.dirname(FLAGS_PATH), exist_ok=True)
+        with open(FLAGS_PATH, "w", encoding="utf-8") as handle:
+            json.dump(flags, handle)
+    except Exception:
+        pass
+
+
+def _bump_flag(url: str) -> int:
+    flags = _load_flags()
+    entry = flags.get(url) or {"count": 0}
+    entry["count"] = int(entry.get("count", 0)) + 1
+    entry["last"] = time.time()
+    flags[url] = entry
+    if len(flags) > 50:
+        oldest = sorted(flags, key=lambda u: flags[u].get("last", 0))
+        for u in oldest[:-50]:
+            flags.pop(u, None)
+    _save_flags(flags)
+    return entry["count"]
+
+
 async def _telegram_delete(url: str) -> tuple[bool, str]:
     import config
 
@@ -256,12 +291,51 @@ async def run_live_peek(state: dict) -> dict:
             order = str(verdict.get("order", ""))[:220]
             if v in ("fix", "delete"):
                 problems += 1
-                orders += 1
+                flag_count = 1
+                try:
+                    flag_count = _bump_flag(url)
+                except Exception:
+                    pass
+                if flag_count >= _FLAG_ESCALATE and "t.me/" in url:
+                    orders += 1
+                    errorbox.record_error(
+                        work,
+                        f"live manager: repeat-flag {flag_count}x ({problem}) - brains ke bina auto-delete",
+                        heal="garbled post delete - repeat escalation",
+                    )
+                    try:
+                        ok_del, del_note = await _telegram_delete(url)
+                        already_gone = "not found" in del_note.lower()
+                        if ok_del or already_gone:
+                            errorbox.record_event(
+                                "live_delete",
+                                work,
+                                f"repeat-flag auto-delete: {del_note}" if ok_del else f"post pehle se gone: {del_note}",
+                            )
+                            note = f"DELETED (repeat-flag): {del_note}"
+                            try:
+                                import state_store
+
+                                fresh = state_store.load()
+                                if (fresh.get("today") or {}).get("last_link", {}).get(work) == url:
+                                    fresh["today"]["last_link"].pop(work, None)
+                                    state_store.save(fresh)
+                            except Exception:
+                                pass
+                        else:
+                            errorbox.record_event("live_delete_fail", work, del_note)
+                            _remind_order(work, f"repeat-flag {flag_count}x - manual delete karo: {del_note}")
+                    except Exception as exc:
+                        errorbox.record_event("live_delete_fail", work, f"{type(exc).__name__}")
+                        _remind_order(work, "repeat-flag post manual delete karo")
+                    entries.append((work, url, note))
+                    continue
                 errorbox.record_error(
                     work,
                     f"live manager: {problem} - {reason}",
                     heal=order or ("post theek karo / delete karke fresh angle se repost karo"),
                 )
+                orders += 1
                 if v == "delete":
                     try:
                         ok_del, del_note = await _telegram_delete(url)
