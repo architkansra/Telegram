@@ -2263,6 +2263,12 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 137 — TEEPUBLIC BATCH MODE + APPAREL-ONLY RECIPE
+- works.py: teepublic interval 21600 -> 86400 (1 batch/day, 4 designs per batch); GenericWorkAgent.propose() teepublic special-case -> _propose_teepublic_batch(): 4 unique dupe-skipped topics ek hi proposal me (payload["topics"]), brain draft/polish SKIP (design quotes short hain, brain drain nahi), slugs history me pre-recorded, "teepublic_batch"/"teepublic_batch_empty" events.
+- executors.py: exec_teepublic() batch branch -> _exec_teepublic_batch(): har topic ka PNG render (try+errorbox guard) + _commit_binary, ONE package md (4 sections), ONE result message with all download links + "review karo" marker. Single-topic fallback path intact.
+- Recipe apparel-only (publish-blocker fix): sirf 7 apparel ON (T-Shirt, Hoodie, Tank, Crewneck, Long Sleeve, Baseball Tee, Kids), accessories OFF, har ON product Select Default = White, Product Colors All, Print on Front only. Sticker/Mug defaults removed from package text (wo publish block karte the).
+- Virtual-human / mouse-keyboard automation idea REFUSED (3rd time): TeePublic TOS bots/scripts ban karta hai, "no bot detected" = detection evasion = ban risk + pending payout loss. Legal path final: batch mode + apparel recipe (~1.5 min/design, ~10 min/week).
+- Verify: ast.parse OK, pyflakes clean, bomb_scan 0 risky (naya I/O call-site nahi: _commit_binary pehle se guarded, render try-guarded).
 ### Round 136 — FIRST TEEPUBLIC DESIGN PUBLISHED (user manual upload)
 - Design: "Trust Me I'm An AI Agent" — 5000x5500 transparent, auto-fit renderer se bana, zero-touch upload WORKED
 - Payout setup pending: PayPal email TeePublic settings me (user ka agla step)

@@ -1024,6 +1024,9 @@ def _tee_tags(topic: str) -> list:
 
 
 async def exec_teepublic(proposal: Proposal) -> str:
+    topics = proposal.payload.get("topics") if isinstance(proposal.payload, dict) else None
+    if topics:
+        return await _exec_teepublic_batch(proposal, topics)
     quote = _title(proposal)
     slug = re.sub(r"[^a-z0-9]+", "-", quote.lower()).strip("-")[:50] or "design"
     png_b64 = _render_design_png(quote)
@@ -1044,16 +1047,16 @@ async def exec_teepublic(proposal: Proposal) -> str:
     pkg = (
         f"# TeePublic Upload Package: {quote}\n\n"
         f"Title (80 chars max): {quote[:80]}\n"
-        f"Tags (comma separated): {', '.join(tags)}\n"
-        f"Default products: Mens T-Shirt, Womens T-Shirt, Sticker, Hoodie, Mug\n\n"
-        f"## Upload steps (2 min)\n"
+        f"Tags (comma separated): {', '.join(tags)}\n\n"
+        f"## Upload steps (~1.5 min)\n"
         f"1) https://www.teepublic.com/studio/new_design kholo\n"
         f"2) Design PNG download: {dl}\n"
         f"3) PNG upload karo, title/tags copy-paste karo\n"
-        f"4) Product Colors: All select karo\n"
-        f"5) HAR enabled product ka 'Select Default' = White (TeePublic rule - ye chhoda to publish block hoga)\n"
-        f"6) Print on Front only, Save & Submit - publish ho jayega\n\n"
-        f"Payout: teepublic.com/settings me PayPal email daalo (no minimum, har mahine ki 15 ko payment)\n"
+        f"4) Sirf 7 apparel products ON rakho: T-Shirt, Hoodie, Tank Top, Crewneck Sweatshirt, Long Sleeve, Baseball Tee, Kids Tee - baaki accessories OFF\n"
+        f"5) Product Colors: All select karo\n"
+        f"6) Har ON product ka 'Select Default' = White (7 taps - TeePublic rule, ye chhoda to publish block hoga)\n"
+        f"7) Print on Front only, Save & Submit - publish ho jayega\n\n"
+        f"Payout: PayPal connected (no minimum, har mahine ki 15 ko payment)\n"
     )
     path = await commit_draft("teepublic", f"{slug}-package", pkg)
     fallback = await _archive(proposal)
@@ -1063,6 +1066,67 @@ async def exec_teepublic(proposal: Proposal) -> str:
         f"Package: {path or fallback}\n"
         f"Upload studio: https://www.teepublic.com/studio/new_design"
     )
+
+
+async def _exec_teepublic_batch(proposal: Proposal, topics: list) -> str:
+    date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    stamp = datetime.now(timezone.utc).strftime("%H%M%S")
+    sections: list = []
+    links: list = []
+    for n, raw in enumerate(topics, start=1):
+        quote = str(raw)
+        slug = re.sub(r"[^a-z0-9]+", "-", quote.lower()).strip("-")[:50] or f"design-{n}"
+        try:
+            png_b64 = _render_design_png(quote)
+        except Exception as exc:
+            import errorbox
+
+            errorbox.record_error(
+                "teepublic",
+                f"design {n} render fail ({slug}): {type(exc).__name__}: {str(exc)[:100]}",
+                heal="agle run me auto-retry",
+            )
+            png_b64 = None
+        if not png_b64:
+            sections.append(f"## Design {n}: {quote[:80]}\nRENDER FAIL - agli cycle fresh banega\n")
+            continue
+        png_bytes = base64.b64decode(png_b64)
+        png_path = f"drafts/teepublic/{date}-{stamp}-{n}-{slug}.png"
+        committed = await _commit_binary(png_path, png_bytes, "teepublic")
+        tags = _tee_tags(quote)
+        dl = (
+            f"https://raw.githubusercontent.com/{config.GITHUB_REPO}/{config.GITHUB_BRANCH}/{png_path}"
+            if committed
+            else "(design commit fail - agli cycle fresh banega)"
+        )
+        links.append((n, quote[:80], dl))
+        sections.append(
+            f"## Design {n}: {quote[:80]}\n"
+            f"PNG: {dl}\n"
+            f"Title (80 chars max): {quote[:80]}\n"
+            f"Tags (comma separated): {', '.join(tags)}\n"
+        )
+    pkg = (
+        f"# TeePublic Batch Upload Package ({len(links)}/{len(topics)} designs)\n\n"
+        + "\n".join(sections)
+        + "\n## Upload steps (~1.5 min per design)\n"
+        "1) https://www.teepublic.com/studio/new_design kholo\n"
+        "2) Har design PNG download karke upload karo, title/tags copy-paste karo\n"
+        "3) Sirf 7 apparel products ON rakho: T-Shirt, Hoodie, Tank Top, Crewneck Sweatshirt, Long Sleeve, Baseball Tee, Kids Tee - baaki accessories OFF\n"
+        "4) Product Colors: All select karo\n"
+        "5) Har ON product ka 'Select Default' = White (7 taps - TeePublic rule, ye chhoda to publish block hoga)\n"
+        "6) Print on Front only, Save & Submit - publish ho jayega\n\n"
+        "Payout: PayPal connected (no minimum, har mahine ki 15 ko payment)\n"
+    )
+    path = await commit_draft("teepublic", f"batch-{stamp}-package", pkg)
+    fallback = await _archive(proposal)
+    msg = [f"TeePublic batch ready - {len(links)}/{len(topics)} designs - review karo."]
+    msg += [f"Design {n}: {dl}" for n, _t, dl in links]
+    msg += [
+        f"Package: {path or fallback}",
+        "Upload studio: https://www.teepublic.com/studio/new_design",
+    ]
+    return "\n".join(msg)
 
 
 async def commit_site_file(path: str, content: str) -> bool:

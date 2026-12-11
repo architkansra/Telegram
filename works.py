@@ -63,7 +63,7 @@ CATALOG = [
          ["Channel 1000+ subscribers status"]),
     Work("affiliate_deals", "Affiliate deal post", 17280, "deal", ["AMAZON_PARTNER_TAG"],
          ["Best AI tools deals", "Automation gear picks", "Book deals for creators"]),
-    Work("teepublic", "TeePublic design", 21600, "design", [],
+    Work("teepublic", "TeePublic design", 86400, "design", [],
          ["Motivational quote tees", "AI humor merch", "Minimalist slogan designs"]),
     Work("itchio", "itch.io product", 216000, "product", ["ITCHIO_API_KEY"],
          ["Notion-style templates", "Prompt packs", "Indie toolkits"]),
@@ -180,6 +180,8 @@ class GenericWorkAgent(BaseAgent):
             )
         seen = state_store.load().get("posted_slugs", {}).get(self.work.name, [])
         candidates = fresh or self.work.topics or [self.work.label]
+        if self.work.name == "teepublic":
+            return await self._propose_teepublic_batch(candidates, seen)
         topic = candidates[self._index % len(candidates)]
         for offset in range(len(candidates)):
             candidate = candidates[(self._index + offset) % len(candidates)]
@@ -305,6 +307,54 @@ class GenericWorkAgent(BaseAgent):
                 title=f"{self.work.label}: {topic}",
                 body=content,
                 payload={"slug": slug, "content": content, "topic": topic},
+                requires_approval=False,
+            )
+        ]
+
+    async def _propose_teepublic_batch(self, candidates: list, seen: list) -> list:
+        import state_store
+
+        state = state_store.load()
+        history = state.setdefault("posted_slugs", {}).setdefault(self.work.name, [])
+        topics: list = []
+        slugs: list = []
+        for offset in range(len(candidates)):
+            if len(topics) >= 4:
+                break
+            candidate = candidates[(self._index + offset) % len(candidates)]
+            slug = re.sub(r"[^a-z0-9]+", "-", candidate.lower()).strip("-")[:60]
+            if slug in seen or slug in history or slug in slugs:
+                import errorbox
+
+                errorbox.record_event("dupe_skip", self.work.name, f"repeat topic skip: {candidate[:50]}")
+                continue
+            topics.append(candidate)
+            slugs.append(slug)
+        self._index += max(len(topics), 1)
+        if not topics:
+            import errorbox
+
+            errorbox.record_event(
+                "teepublic_batch_empty",
+                self.work.name,
+                "fresh topics nahi mile (sab dupe) - agli cycle radar se naye aayenge",
+            )
+            return []
+        for slug in slugs:
+            history.append(slug)
+        del history[:-50]
+        state_store.save(state)
+        import errorbox
+
+        errorbox.record_event("teepublic_batch", self.work.name, f"{len(topics)} designs: {topics[0][:40]} ...")
+        body = "batch designs: " + " | ".join(t[:60] for t in topics)
+        return [
+            Proposal(
+                id="pending",
+                job=self.work.name,
+                title=f"{self.work.label} x{len(topics)}",
+                body=body,
+                payload={"slug": slugs[0], "topics": topics, "slugs": slugs, "topic": topics[0], "content": body},
                 requires_approval=False,
             )
         ]
