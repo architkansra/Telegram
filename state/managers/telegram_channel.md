@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 13:41 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 3 | Events: 0 | autofix 0 / manual 0 / escalate 3
+Updated: 13:46 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 2 | Events: 0 | autofix 0 / manual 0 / escalate 2
 
-## Fails & wajah (3 recent)
-
-- [2026-12-10T23:42] live manager: garbled - Live post shows raw Telegram embed widget code (<script> tag) instead of actual post content — viewer sees technical garbage, not the message.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with actual post text/media from t.me/saanchitagents/8; render human-readable content, not embed script.
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (2 recent)
 
 - [2026-12-10T23:50] live manager: garbled - The live post displays raw Telegram embed widget UI code ('Download Context Embed View In Channel <script...>') instead of the actual channel message content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
