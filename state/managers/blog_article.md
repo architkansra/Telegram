@@ -1,12 +1,12 @@
 # 🧑‍💼 MANAGER: blog_article
 
-Updated: 18:11 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 20:24 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
 
-- [2026-12-11T06:50] post gate dono baar reject (remake ke baad bhi): Content appears incomplete and abruptly cut off mid‑section; readers will not receive a full article. 1) Duplicate or recycled‑feeling content: The op
+- [2026-12-11T14:50] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: post cadence skip nahi hota - agli cycle fresh topic se regen hoga
+  - heal: agli cycle dobara try karega
   - manager action: escalated: human deep-check pending
 
