@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 20:31 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 80 | Events: 0 | autofix 5 / manual 0 / escalate 5
+Updated: 20:34 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 78 | Events: 0 | autofix 5 / manual 0 / escalate 5
 
 ## Fails & wajah (10 recent)
 
