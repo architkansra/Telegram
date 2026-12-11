@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 09:16 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 09:19 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T23:07] live manager: other - No live post content provided for social work — cannot judge without the actual published text.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Provide the live social post content (text + link) so I can peek and judge against sibling posts.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T23:15] live manager: broken - No live post content provided for the social work/account — cannot evaluate empty input.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T00:44] 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: GitHub Sponsors took a $1k fee on a $1k donation
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: agle cycle me fresh topic + fresh draft auto-try hoga
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T03:48] live manager: broken - Live post content is missing/empty — nothing to evaluate.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Republish with actual post content; ensure the social post body, media, and metadata are fully rendered before going live.
   - manager action: escalated: Mistral deep-check pending
 
