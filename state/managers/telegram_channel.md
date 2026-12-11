@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 17:08 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 14 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:10 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:38] live manager: broken - Raw Telegram embed code published instead of rendered post content
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Replace with actual post text/media from telegram channel saanchitagents message 13, or remove broken embed code
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:48] live manager: broken - The post contains only an incomplete script tag with no visible content, making it unusable for readers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 14 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:27] live manager: duplicate - Same content as affiliate_deals
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Delete this post
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:39] live manager: garbled - The post content is incomplete, contains fragmented sentences and lacks clear, coherent information, making it unreadable and unhelpful for viewers.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed and replace it with a properly formatted, complete version that clearly explains the offering and includes a funct
   - manager action: escalated: human deep-check pending
 
