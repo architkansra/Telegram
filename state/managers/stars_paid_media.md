@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 23:06 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 23:07 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 39 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T15:08] live manager: garbled - The post content is incoherent and appears cut‑off, making it unreadable and unusable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if needed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T15:24] live manager: garbled - The post text is incomplete and contains awkward phrasing, making it unclear and difficult to read.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 39 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T17:06] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a newsletter link, lacking a clear, complete message.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a properly formatted, human‑written version if needed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T17:37] live manager: broken - The post content is garbled and incomplete, making it unreadable and unusable.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and do not repost it.
   - manager action: escalated: human deep-check pending
 
