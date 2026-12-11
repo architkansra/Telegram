@@ -1,31 +1,32 @@
-📊 MASTER REPORT — 11 Dec 2026, 16:39 IST (har 30 min) | build db90a8e
+📊 MASTER REPORT — 11 Dec 2026, 17:09 IST (har 30 min) | build db90a8e
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🤖 Bot: ALIVE (1 min pehle run)
-⚙️ Last Actions: in_progress, 2 min pehle
-🔁 Runs 24h: 27 ok / 0 fail / 2 cancel (24h)
+⚙️ Last Actions: pending, 27 min pehle
+🔁 Runs 24h: 26 ok / 0 fail / 2 cancel (24h)
 ⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 11 / failed 47 / draft 0 (planned ~53.5)
+📊 Aaj: posted 11 / failed 48 / draft 0 (planned ~53.5)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 78 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere ✅ | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Cloudflare, SambaNova, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brain 24h: 🔴 80 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere ✅ | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: wordpress (16h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x78, telegraph x55, social x53) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x80, telegraph x53, stars_paid_media x46) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 20🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report 32 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 310 (/reminders se list)
    ⚠️ overdue works: wordpress (16h)
-   ⚠️ escalations pending (human/manual): auditor x20, suggestion_manager x20, pod_design_listing x16, expiry x14, pages x10, telegraph x10
+   ⚠️ escalations pending (human/manual): auditor x20, social x16, audit_process x16, expiry x14, pages x12, devto x10
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -34,15 +35,15 @@
    🔴 pinterest (5/day): 0✓/1✗
    🔴 wordpress (5/day): 0✓/0✗, 16h se run nahi
    🔴 affiliate_deals (5/day): 0✓/1✗
-   🔴 printify (6/day): 0✓/43✗
+   🔴 printify (6/day): 0✓/44✗
    🟢 Theek: devto (6/day), telegraph (4/day), bluesky (6/day), telegram_channel (5/day), stars_paid_media (4/day)
    🔗 devto (6/day): 1✓ - https://dev.to/saanchit_kannsra_bbc5b7df/i-lost-confidence-another-goo
    🔗 telegraph (4/day): 2✓ - https://telegra.ph/Reconstructing-molecular-structures-with-AI---OpenA
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - auditor x11, brain x10, telegraph x6
-   events: manager_escalate x193, live_delete_fail x6, master_report x1
+💣 BOMBS 24h: 60 total - brain x11, devto x9, telegraph x8
+   events: manager_escalate x195, live_delete_fail x3, live_delete x2
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -60,10 +61,14 @@ Issues: 1 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 8 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 1 fix/delete (bombs + reminders me bhi gaye)
+Orders: 5 fix/delete (bombs + reminders me bhi gaye)
 
 🔴 Theek-karo/hatao orders:
-- [telegraph]: DELETE (broken): The article abruptly ends mid‑sentence, indicating a garbled or incomplete post.
+- [stars_paid_media]: FIX (garbled): sentence structure broken and repetitive
+- [telegram_channel]: DELETE (garbled): The post content is incomplete, contains fragmented sentences and lacks clear, coherent information,
+- [telegraph]: DELETE (broken): The article text is abruptly cut off mid‑sentence (“six mon”), indicating a broken or incomplete post.
+- [affiliate_deals]: DELETE (broken): The post is garbled and incomplete, lacking clear structure and context.
+- [devto]: DELETE (broken): Post is cut off mid-sentence and incomplete
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -74,22 +79,22 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 16:39 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 2/13 | Round: 161
+Updated: 17:09 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Independent reports: 1/13 | Round: 176
 
-### groq
-**Most broken right now:** The **brain** module (78 errors) is the biggest leak – it’s the core that feeds every work, so its failures cascade into all other bombs.
-**Hands‑free guard ideas (priority order, 1‑line each)**  
-1. **Real‑time schema validator** – attach a lightweight JSON‑schema check to every output payload before it enters the queue; reject/auto‑requeue any record that deviates from the expected fields.  
-2. **Checksum‑based idempotency layer** – generate a hash of each work’s content + metadata; if the same hash appears within the last 30 min, auto‑drop it to stop duplicate posts.  
-3. **Self‑healing watchdog bot** – a separate micro‑service monitors error logs; on detecting a repeat error pattern (e.g., >5 same‑type failures in 2 cycles) it auto‑restarts the offending brain and reloads its config without human touch.  
-4. **Predictive anomaly scorer** – run a tiny ML mo
 ### cohere
+**System Analysis and Suggestions:**
+1. **Cadence and Posting Schedule:**
+   - The system is currently posting 7 works daily, with 4 failures, indicating a need for better scheduling and consistency. Consider implementing a more dynamic posting strategy, optimizing the cadence to reduce errors and maximize success rates.
+2. **Gates and Approval Process:**
+   - The system's CORE RULE emphasizes hands-free operations, but the current situation suggests a need for refinement. Implement a more robust gate system to filter and approve suggestions before posting, ensuring quality control and reducing errors. This will help maintain the hands-free approach while minimizing mistakes.
+3. **Audits and Quality Control:**
+   - The audit_manager, account_watcher, and live_manager reports indicate BANI (BANI meaning "no issues" in Hindi, likely a placeholder for "report BANI" which means "report is
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 310 items (9 remind hone wale)
+🔔 PENDING MANUAL: 310 items (0 remind hone wale)
    • [fix_order] [live:bluesky] Remove the post from the live feed.
-   • [fix_order] [live:devto] Delete the post and do not repost until a complete, properly formatted versio
+   • [fix_order] [live:devto] Remove the post from the live site
    • [setup] pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakt
    • [setup] pinterest: setup/secret fail - dry-run executor fail (Pinterest design pin: Reconstructing
    • [setup] pinterest: setup/secret fail - execution failed: Client error '401 Unauthorized' for url '
