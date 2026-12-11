@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 08:59 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 46 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 09:04 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 47 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T02:41] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated thought
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the cut-off sentence (likely 'stochasticity' or 'stochastic nature') and republish the full post
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T02:49] live manager: broken - Post ends mid-word 'stochastici' with no conclusion — truncated mid-sentence
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 46 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T03:28] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete publication
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the cut-off sentence and republish full article
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T03:31] live manager: garbled - Post cuts off mid-word at 'stochastici' instead of completing 'stochasticity'
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Republish with complete ending: 'the inherent stochasticity of molecular motion.'
   - manager action: escalated: Mistral deep-check pending
 
