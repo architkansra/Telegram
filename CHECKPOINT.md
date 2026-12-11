@@ -2264,6 +2264,25 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 107 — 3 bot-side bugs fixed (master report sweep, 06:54 UTC)
+   1. watchdog commit fail: "Author identity unknown" - workflow checkout me
+      git identity nahi thi, isliye state/watchdog/YYYY-MM-DD.md kabhi commit
+      nahi hota aur auditor har cycle 🔴 false-alarm deta tha. Fix: watchdog.py
+      commit_files() ab khud user.email/user.name set karta hai.
+   2. pending_manual bloat 312 items - reminder.add_item() har call pe naya
+      epoch id banata tha; live_manager har cycle alag verdict text ke saath
+      fix-order add karta tha (titles unique, dedup impossible). Fix: add_item()
+      ab [prefix] key (live:work / work) se stable id banata hai - ek work ka
+      ek hi open item, naya purane ko replace karta hai.
+   3. One-time cleanup: pending_manual 315 -> 17 items (298 same-work dupes
+      removed, ids prefix-hash pe migrate kiye).
+   Not bot bugs (context): audit-manager "report missing" alarms = brain 429
+   outage raat bhar (brains cooldown); wordpress placeholder post = site
+   "Coming Soon" mode me hai - user ko launch karna hoga; brain 45 fails =
+   free quota exhaustion, pace manager already slowed 3 works.
+   Printify: multi-blueprint fallback pushed (3 tees + 2 generic x 8
+   providers) - 600s test overrides reverted.
+
 ### Round 106 — X FULLY REMOVED (user decision after research: X API free tier hai hi nahi)
    Research (Dec 2026, multiple sources incl. docs.x.com): X ne Feb 6, 2026
    ko free tier band kar diya — pay-per-use credits only. Post with URL =

@@ -345,6 +345,14 @@ def rebuild_bomb_file() -> str:
 
 def commit_files() -> None:
     subprocess.run(
+        ["git", "config", "user.email", "bot@sa-agents.local"],
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "config", "user.name", "sa-agents-bot"],
+        capture_output=True,
+    )
+    subprocess.run(
         ["git", "add", WATCHDOG_DIR, "state/bombs", "state/errors.jsonl"],
         capture_output=True,
     )

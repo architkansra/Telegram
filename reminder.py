@@ -399,9 +399,21 @@ def run_scan() -> str:
 
 
 def add_item(title: str, category: str = "other") -> str:
+    import hashlib
+    import re
+
+    m = re.match(r"\[([a-z_:-]+)\]", title or "")
+    key = m.group(1) if m else (title or "")
+    item_id = "user:" + hashlib.sha1(key.encode()).hexdigest()[:12]
     data = _load_pending()
-    item_id = f"user:{int(_now())}"
-    _ensure(data.setdefault("items", []), item_id, title, category)
+    items = data.setdefault("items", [])
+    for it in items:
+        if it.get("id") == item_id and it.get("status", "open") == "open":
+            it["title"] = title
+            it["last_seen"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            _save_pending(data)
+            return item_id
+    _ensure(items, item_id, title, category)
     _save_pending(data)
     return item_id
 
