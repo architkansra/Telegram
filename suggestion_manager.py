@@ -168,12 +168,11 @@ async def run_suggestions(state: dict) -> dict:
     market_brief = await _market_brief() if key == "market_update" else ""
     question = _topic_question(key, snapshot, market_brief)
     verdict = await council(question)
-    conclusion = (verdict.get("conclusion") or "").strip()
     voices = verdict.get("answers") or {}
-    if not conclusion:
+    if not voices:
         errorbox.record_error(
             "suggestion_manager",
-            "brain council down (sab brains empty) - is round suggestion nahi bana",
+            "sab brains empty - is round koi independent report nahi bani",
             heal="circuit breaker 5 min me auto-retry karega",
         )
         return {"path": "", "topic": key, "conclusion": ""}
@@ -189,28 +188,23 @@ async def run_suggestions(state: dict) -> dict:
         "# 💡 SUGGESTION MANAGER",
         "",
         f"Updated: {time.strftime('%H:%M', time.gmtime(time.time() + 19800))} IST | "
-        f"Focus: {label} | Brains bole: {len(voices)}/4 | Round: {cursor + 1}",
+        f"Focus: {label} | Independent reports: {len(voices)}/13 | Round: {cursor + 1}",
         "",
         SEP,
         "",
-        f"## 🧠 Council ka conclusion - {label}",
-        "",
-        conclusion[:2600],
+        f"## 🧠 Har brain ki INDEPENDENT report - {label} (aapas me baat nahi hui)",
         "",
     ]
-    if voices:
-        lines.extend([SEP, "", "## Har brain ki salah (kisne kya bola)"])
+    for name, text in voices.items():
+        lines.append(f"### {name}")
         lines.append("")
-        for name, text in voices.items():
-            lines.append(f"### {name}")
-            lines.append("")
-            lines.append(text[:700])
-            lines.append("")
-    lines.extend([SEP, "", "## System snapshot jo council ko diya gaya", ""])
+        lines.append(text[:900])
+        lines.append("")
+    lines.extend([SEP, "", "## System snapshot jo sab brains ko diya gaya", ""])
     lines.append(snapshot)
     lines.append("")
     if old.strip() and not old.startswith("# 💡"):
         lines.extend([SEP, "", old.rstrip()])
     with open(path, "w", encoding="utf-8") as handle:
         handle.write("\n".join(lines))
-    return {"path": path, "topic": key, "conclusion": conclusion, "voices": len(voices)}
+    return {"path": path, "topic": key, "conclusion": "", "voices": len(voices)}

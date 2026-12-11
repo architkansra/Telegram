@@ -410,19 +410,19 @@ def _suggestion_section() -> list:
             content = handle.read()
         head = [ln for ln in content.splitlines() if ln.startswith("Updated:")]
         body = []
-        in_conclusion = False
+        in_reports = False
         for ln in content.splitlines():
             if ln.startswith("## 🧠"):
-                in_conclusion = True
+                in_reports = True
                 continue
-            if in_conclusion:
+            if in_reports:
                 if ln.startswith(SEP) or ln.startswith("## "):
                     break
-                if ln.strip():
+                if ln.startswith("### ") or (ln.strip() and not ln.startswith("#")):
                     body.append(ln)
             if len(body) >= 8:
                 break
-        return ["💡 SUGGESTION MANAGER (4-brain council, har 30 min naya focus):"] + head[:1] + [""] + body
+        return ["💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):"] + head[:1] + [""] + body
     except Exception as exc:
         return [f"💡 Suggestion section fail: {type(exc).__name__}: {str(exc)[:80]}"]
 

@@ -1070,9 +1070,12 @@ def _gate_work_key(work_label: str) -> str:
 async def council(question: str, system: str = "", big: bool = True) -> dict:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system_line = system or (
-        "You are one of 4 equal brains in the council of Saanchit Agents, an "
-        f"automated earning system with 21 works. Today is {today}. Think hard, "
-        "be specific and practical, answer in Hinglish-friendly plain English."
+        "You are one of 13 independent brains of Saanchit Agents, an "
+        f"automated earning system with 21 works. Today is {today}. You CANNOT "
+        "see or discuss with other brains - give YOUR OWN independent report "
+        "only: max 4 concrete suggestions, priority order, 1 line each, plus "
+        "1 line on what is most broken right now. Think hard, be specific, "
+        "answer in Hinglish-friendly plain English."
     )
     messages = [
         {"role": "system", "content": system_line},
@@ -1095,24 +1098,13 @@ async def council(question: str, system: str = "", big: bool = True) -> dict:
         return_exceptions=True,
     )
     answers = {}
-    for name, res in zip(("gemini", "nim", "groq", "github_models"), results):
+    for name, res in zip(("gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova", "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models"), results):
         if isinstance(res, BaseException) or not res:
             continue
         text = final_text(res)
         if text:
             answers[name] = text
-    if not answers:
-        return {"answers": {}, "conclusion": ""}
-    voices = "\n\n".join(f"### {name} ki salah:\n{text}" for name, text in answers.items())
-    conclusion = await brain(
-        f"Question tha:\n{question}\n\n"
-        f"{len(answers)} brains ne aapas me baat karke apni-apni salah di:\n\n{voices}\n\n"
-        "Tu council ka speaker hai: sab ko mila kar EK final conclusion bana — "
-        "kahan sab agree hain, kahan disagreement hai (agar hai), aur CLEAR ACTION "
-        "LIST priority order me (max 6 items, har item 1 line). Sirf conclusion, "
-        "koi intro nahi."
-    )
-    return {"answers": answers, "conclusion": conclusion}
+    return {"answers": answers, "conclusion": ""}
 
 
 async def _gate_or_remake(content: str, work_label: str, brief: str, topic: str, big: bool) -> str:

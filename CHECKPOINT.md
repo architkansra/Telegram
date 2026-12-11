@@ -2264,6 +2264,25 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 117 — EVOLVE round redesign: independent brain reports (user ka naya design)
+   User ka rule: brains aapas me baat NAHI karenge. Har brain apni
+   INDEPENDENT report dega; hum saari reports ke ideas dekh ke best
+   pick karenge (human decision, bot merge nahi karega).
+   Changes:
+   - llm.py council(): BUG FIX - zip sirf 4 names tha, 9 naye brains ke
+     answers chupchap drop ho rahe the. Ab saare 13 collect hote hain.
+     Merge/conclusion step REMOVED (no cross-talk). System prompt: "13
+     independent brains, aapas me baat nahi, apni report only - max 4
+     suggestions priority order + 1 line sabse bada bug".
+   - suggestion_manager.py: report format ab "Har brain ki INDEPENDENT
+     report" (13 sections, 900 chars each), council-conclusion section
+     hata. Header: "Independent reports: X/13". Bonus: har round me 1
+     brain call bachta hai (merge call gaya).
+   - master.py: suggestion summary parser naye format ke liye update
+     (brain names + report lines dikhta hai, label "13-brain independent
+     reports").
+   Syntax pass (3 files), bomb_scan 16/16. Pushed.
+
 ### Round 116 — Brain Rotation (EVOLVE #3, user-approved live)
    Throttle (429) ka permanent ilaaj: pehle chain hamesha nim -> gemini
    -> groq se shuru hoti thi, teeno pe burst padta tha. Ab _rotated_head()
