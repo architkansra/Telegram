@@ -37,21 +37,21 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Remove the post entirely and replace it with a proper, complete, human\u2011written description of the channel or its content.",
+      "title": "[live:telegram_channel] Re-publish with actual Telegram post content (text/media) visible, not the embed widget code.",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:24:08Z"
+      "last_seen": "2026-12-11T09:30:38Z"
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Replace embed code with properly rendered Telegram widget or extract the actual deal text/image from saanchitagents/16 and republish as read",
+      "title": "[live:affiliate_deals] Replace with proper affiliate deal post: include product name, discount details, affiliate link, and human-readable description",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:23:50Z"
+      "last_seen": "2026-12-11T09:30:06Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:23:25Z"
+      "last_seen": "2026-12-11T09:28:12Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -73,30 +73,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace the raw embed code with either a properly rendered Telegram embed or the actual text/content from the referenced Telegram post (saan",
+      "title": "[live:stars_paid_media] Replace with actual post text/media from saanchitagents/12 or properly rendered embed",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:24:01Z"
+      "last_seen": "2026-12-11T09:30:24Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Provide the actual published post text/content so I can judge it.",
+      "title": "[live:social] Republish with actual post content; ensure the social post body, media, and metadata are present before going live.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:23:55Z"
+      "last_seen": "2026-12-11T09:30:14Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the repeated headline prefix and complete the cut-off ending sentence.",
+      "title": "[live:telegraph] Remove the incomplete post from the live archive.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:23:40Z"
+      "last_seen": "2026-12-11T09:29:45Z"
     },
     {
       "id": "user:1796972621",
@@ -771,14 +771,6 @@
       "status": "open"
     },
     {
-      "id": "user:1796960903",
-      "title": "[live:social] Republish with actual post content; ensure the social post body, media, and metadata are fully rendered before going live.",
-      "category": "fix_order",
-      "since": "2026-12-11T03:48:23Z",
-      "last_reminded": 1796966153.5515902,
-      "status": "open"
-    },
-    {
       "id": "user:1796960898",
       "title": "[live:telegraph] Complete the cut-off word ('stochasticity' or 'stochastic nature'), finish the paragraph, and add a proper concluding section before ",
       "category": "fix_order",
@@ -1039,14 +1031,6 @@
       "title": "[live:telegraph] Restore the full ending of the article; ensure the final sentence and any concluding paragraphs are complete and published.",
       "category": "fix_order",
       "since": "2026-12-11T01:42:47Z",
-      "last_reminded": 1796955317.0574317,
-      "status": "open"
-    },
-    {
-      "id": "user:1796953358",
-      "title": "[live:stars_paid_media] Replace with actual post text/media from saanchitagents/12 or delete this broken embed",
-      "category": "fix_order",
-      "since": "2026-12-11T01:42:38Z",
       "last_reminded": 1796955317.0574317,
       "status": "open"
     },
@@ -2531,6 +2515,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T09:24:25Z",
+  "updated": "2026-12-11T09:30:46Z",
   "last_digest": 1796977194.7554867
 }
