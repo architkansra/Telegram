@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 01:26 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
+Updated: 01:31 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (6 recent)
+## Fails & wajah (7 recent)
 
 - [2026-12-11T12:46] commit fail state/managers/rapidapi.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -26,6 +26,10 @@ Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T19:48] commit fail state/managers/suggested_posts.md: HTTP 500
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T19:57] commit_site_file fail state/managers/itchio.md: RemoteProtocolError: Server disconnected without sending a response.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
