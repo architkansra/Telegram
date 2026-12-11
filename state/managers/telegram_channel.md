@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 19:38 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 30 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 19:39 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T12:54] live manager: duplicate - The post content is identical to the existing affiliate_deals post (t.me/saanchitagents/16).
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:04] live manager: duplicate - Same content appears in affiliate_deals post (t.me/saanchitagents/16).
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 30 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T14:06] live manager: garbled - The post contains incomplete sentences and awkward phrasing that make it unclear and robotic.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, human‑friendly description of the AI earning tips, including a concise call‑to‑action and proper punctuation. Ens
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T14:09] live manager: garbled - The post content is incoherent and appears to be a broken copy of a Telegram channel announcement, lacking clear structure and proper formatting.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed and replace it with a properly formatted, unique version if needed.
   - manager action: escalated: human deep-check pending
 
