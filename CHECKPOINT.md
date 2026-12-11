@@ -2263,6 +2263,15 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 147 — CROSS-POST AMPLIFICATION (campaign topic) + HUMAN-TOUCH RECIPE
+- User green light: "amplification karo, human-touch bhi".
+- HUMAN-TOUCH (works.py make_ai_draft system prompt): first-person practitioner voice, concrete details, specific numbers/tools/steps, one honest limitation/trade-off, generic AI openers ("In today's fast-paced world") explicitly banned. ZAI+NIM dono ka market-trend suggestion ab live.
+- CROSS-POST AMPLIFICATION (works.py GenericWorkAgent._campaign_topic): radar se jo topic pehla fresh nikla, wo 6-ghante ke CAMPAIGN WINDOW me SAB content works (article/post/digest/design/premium kinds) ke liye shared topic ban gaya — ek topic, saare platforms (devto+hashnode+telegraph+wordpress+bluesky+telegram+pinterest+stars), har work apna alag draft likhta hai. state["campaign"] = {topic, until, used_by}.
+- Guards: used_by me ho toh join nahi (ek work ek campaign me ek baar); work ka apna slug seen me ho toh fallback normal rotation; naya campaign pichla topic skip karta hai (repeat circulation nahi); non-content kinds (deal/product/spec/checklist) campaign se bahar; teepublic batch apne flow pe.
+- Events: campaign_start / campaign_join errors.jsonl me dikhenge — monitoring ready.
+- Unit tests 8/8 PASS (fake store): start, join, used_by guard, per-work dupe guard, expired-renew-avoid-prev, kind filter, events. ast OK, pyflakes 0 real, bomb_scan 0 risky.
+- Affiliate review tools (ZAI) SKIPPED — deals flow already chal raha, alag content-type ka scope nahi banta is round me.
+
 ### Round 146 — BRAIN SUGGESTIONS DEEP RECHECK: 3 REAL FIXES (error-snowball root cause)
 - User: "recheck har ek ka jo sach may improve". Aaj ke errors.jsonl (400 cap, 2026-12-11) se har suggestion evidence-check.
 - ROOT CAUSE MILA: 400 me se ~350 errors REPEAT-FLAGS hain. 108 unique flagged items me 99 sirf 1 baar (naye scan) — lekin garbled/broken posts har live_manager cycle RE-flag hote rahe (ek stars post 7 ghante x11) kyunki t.me garbled posts kabhi delete nahi hue. errors.jsonl me live_delete events 0 — Round 129 auto-delete sirf brain-verdict DELETE pe chalta hai, aur brains busy/quota me verdict skip → snowball.

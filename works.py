@@ -79,6 +79,13 @@ CATALOG = [
 
 BIG_BRAIN_JOBS = {"article", "itchio"}
 
+CAMPAIGN_WINDOW_S = 21600
+_CAMPAIGN_KINDS = {"article", "post", "digest", "design", "premium"}
+
+
+def _slug_of(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")[:60]
+
 
 def _content_fp(text: str) -> str:
     norm = re.sub(r"\s+", " ", (text or "").lower()).strip()
@@ -118,10 +125,13 @@ async def make_ai_draft(work: Work, topic: str) -> str:
     system = (
         f"You generate ready-to-publish content for the '{work.label}' work "
         "of an automated online-earning system. Content must be complete, "
-        "specific and immediately usable. Write in a natural, human, "
-        "viewer-friendly tone — conversational rhythm, varied sentences, "
-        "no robotic AI phrasing, no clichés, no emoji spam. Readers should "
-        "feel a human expert wrote it."
+        "specific and immediately usable. Write like a human practitioner "
+        "sharing real experience: first-person voice, concrete details, "
+        "specific numbers/tools/steps you can stand behind, and one honest "
+        "limitation or trade-off. Never open with generic AI phrasing "
+        "(like 'In today's fast-paced world' or 'In the realm of'). No "
+        "robotic tone, no clichés, no emoji spam. Readers should feel a "
+        "human expert wrote it."
     )
     context = f"\n\nCurrent research from our trend radar:\n{brief}" if brief else ""
     prompt = (
@@ -166,6 +176,50 @@ class GenericWorkAgent(BaseAgent):
                 heal="overrides.json check karo - pace fix/settings dobara likh denge",
             )
 
+    def _campaign_topic(self, state_store, candidates: list, seen: list) -> str:
+        import time as time_mod
+
+        if self.work.kind not in _CAMPAIGN_KINDS or not candidates:
+            return ""
+        state = state_store.load()
+        camp = state.get("campaign") or {}
+        topic = str(camp.get("topic") or "")
+        now = time_mod.time()
+        import errorbox
+
+        if not topic or now > float(camp.get("until") or 0):
+            prev_slug = _slug_of(camp.get("topic") or "")
+            topic = next(
+                (c for c in candidates if _slug_of(c) not in seen and _slug_of(c) != prev_slug),
+                "",
+            )
+            if not topic:
+                return ""
+            state["campaign"] = {
+                "topic": topic,
+                "until": now + CAMPAIGN_WINDOW_S,
+                "started_by": self.work.name,
+                "used_by": [self.work.name],
+            }
+            state_store.save(state)
+            errorbox.record_event(
+                "campaign_start",
+                self.work.name,
+                f"topic: {topic[:50]} - 6h window, sab content works isko use karenge",
+            )
+            return topic
+        if self.work.name in (camp.get("used_by") or []):
+            return ""
+        if _slug_of(topic) in seen:
+            return ""
+        camp.setdefault("used_by", []).append(self.work.name)
+        state["campaign"] = camp
+        state_store.save(state)
+        errorbox.record_event(
+            "campaign_join", self.work.name, f"campaign topic: {topic[:50]}"
+        )
+        return topic
+
     async def propose(self) -> list[Proposal]:
         import state_store
 
@@ -182,17 +236,19 @@ class GenericWorkAgent(BaseAgent):
         candidates = fresh or self.work.topics or [self.work.label]
         if self.work.name == "teepublic":
             return await self._propose_teepublic_batch(candidates, seen)
-        topic = candidates[self._index % len(candidates)]
-        for offset in range(len(candidates)):
-            candidate = candidates[(self._index + offset) % len(candidates)]
-            slug = re.sub(r"[^a-z0-9]+", "-", candidate.lower()).strip("-")[:60]
-            if slug not in seen:
-                topic = candidate
-                break
-            import errorbox
+        topic = self._campaign_topic(state_store, candidates, seen)
+        if not topic:
+            topic = candidates[self._index % len(candidates)]
+            for offset in range(len(candidates)):
+                candidate = candidates[(self._index + offset) % len(candidates)]
+                slug = re.sub(r"[^a-z0-9]+", "-", candidate.lower()).strip("-")[:60]
+                if slug not in seen:
+                    topic = candidate
+                    break
+                import errorbox
 
-            errorbox.record_event("dupe_skip", self.work.name, f"repeat topic skip: {candidate[:50]}")
-        self._index += 1
+                errorbox.record_event("dupe_skip", self.work.name, f"repeat topic skip: {candidate[:50]}")
+            self._index += 1
         if self.work.name == "wordpress":
             wp_slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
             if wp_slug in seen:
