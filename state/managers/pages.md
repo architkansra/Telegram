@@ -1,17 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 03:23 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
+Updated: 03:26 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
-## Fails & wajah (8 recent)
-
-- [2026-12-11T12:46] commit fail state/managers/rapidapi.md: HTTP 409
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T12:55] commit fail state/managers/apify.md: HTTP 500
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (10 recent)
 
 - [2026-12-11T16:14] commit fail state/audit_manager/2026-12-11.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -34,6 +26,22 @@ Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T20:16] commit fail state/pending_manual.json: HTTP 409
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T21:55] commit fail state/live_manager/2026-12-11.md: HTTP 500
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T21:55] commit fail state/main_audit/2026-12-11.md: HTTP 500
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T21:56] commit fail state/suggestion_manager/2026-12-11.md: HTTP 500
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T21:56] commit fail state/pending_manual.json: HTTP 500
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
