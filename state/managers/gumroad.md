@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: gumroad
 
-Updated: 20:09 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
+Updated: 20:11 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
 
-## Fails & wajah (5 recent)
-
-- [2026-12-11T09:34] 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: payout method connect + email confirm hona chahiye - next run auto-enable try karega
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (4 recent)
 
 - [2026-12-11T10:04] 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)
   - wajah (escalate): unknown reason - over to human/manual deep-check
