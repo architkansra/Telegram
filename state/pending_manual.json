@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796967142",
+      "title": "[live:stars_paid_media] Replace with actual post content or properly rendered Telegram embed",
+      "category": "fix_order",
+      "since": "2026-12-11T05:32:22Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796967135",
+      "title": "[live:social] Provide the actual published post text/URL so I can peek and judge properly.",
+      "category": "fix_order",
+      "since": "2026-12-11T05:32:15Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796967126",
+      "title": "[live:telegraph] Remove the duplicate title line. Complete the cut-off sentence and finish the article with a proper conclusion. Correct the future da",
+      "category": "fix_order",
+      "since": "2026-12-11T05:32:06Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796966608",
       "title": "[live:stars_paid_media] Re-publish by extracting the real message content from https://t.me/saanchitagents/12 (text, media, caption) and posting that ",
       "category": "fix_order",
@@ -309,14 +333,6 @@
       "title": "[live:telegraph] Restore the full ending (likely 'stochasticity' plus remainder of paragraph) and republish; if source content is lost, delete this ve",
       "category": "fix_order",
       "since": "2026-12-11T04:26:07Z",
-      "last_reminded": 1796966153.5515902,
-      "status": "open"
-    },
-    {
-      "id": "user:1796962449",
-      "title": "[live:stars_paid_media] Replace with actual post content or properly rendered Telegram embed that displays the message, not the widget code",
-      "category": "fix_order",
-      "since": "2026-12-11T04:14:09Z",
       "last_reminded": 1796966153.5515902,
       "status": "open"
     },
@@ -2282,6 +2298,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T05:24:37Z",
+  "updated": "2026-12-11T05:33:30Z",
   "last_digest": 1796966153.550015
 }
