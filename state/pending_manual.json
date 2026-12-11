@@ -11,30 +11,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with actual post content: either the rendered Telegram post text/media with a human caption, or delete this broken embed placeholder",
+      "title": "[live:stars_paid_media] Replace with actual Telegram post content or fix embed to render properly for viewers",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T08:54:13Z"
+      "last_seen": "2026-12-11T09:03:36Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Republish the post with the intended social content; do not leave an empty slot.",
+      "title": "[live:social] Provide the actual published post content for review.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T08:42:38Z"
+      "last_seen": "2026-12-11T09:03:21Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the cut-off sentence (likely 'six months') or truncate cleanly at the last full sentence before the break.",
+      "title": "[live:telegraph] Complete the truncated final sentence and republish the full article.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T08:42:31Z"
+      "last_seen": "2026-12-11T09:03:14Z"
     },
     {
       "id": "user:1796972621",
@@ -649,14 +649,6 @@
       "title": "[live:stars_paid_media] Delete this embed-code-only post; replace with actual written content, media, or a proper Telegram forward with context.",
       "category": "fix_order",
       "since": "2026-12-11T04:04:37Z",
-      "last_reminded": 1796966153.5515902,
-      "status": "open"
-    },
-    {
-      "id": "user:1796961850",
-      "title": "[live:social] Provide the actual published post content for review.",
-      "category": "fix_order",
-      "since": "2026-12-11T04:04:10Z",
       "last_reminded": 1796966153.5515902,
       "status": "open"
     },
@@ -2493,6 +2485,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T09:01:02Z",
+  "updated": "2026-12-11T09:05:12Z",
   "last_digest": 1796977194.7554867
 }
