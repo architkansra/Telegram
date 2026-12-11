@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 13:08 IST | Aaj: 2 posted / 0 failed / 0 draft
+Updated: 13:12 IST | Aaj: 2 posted / 0 failed / 0 draft
 Errors (ledger): 71 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T06:37] live manager: broken - Post cuts off mid-word at the end: 'the inherent stochastici' — incomplete sentence, likely missing 'ty' or rest of paragraph.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Restore the full published article text; ensure the final sentence/paragraph is complete and not truncated.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T06:41] live manager: broken - Post ends mid-sentence with 'the inherent stochastici' — clearly truncated/cut off
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 71 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T07:31] live manager: broken - Post cuts off mid-sentence at "six mon" instead of completing "six months"
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the cut-off final sentence: change "six mon" to "six months" and add proper closing punctuation.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T07:40] live manager: broken - Post ends mid-sentence: 'something that would have taken a post‑doc six mon' — cut off at 'mon' (presumably 'months')
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the truncated final sentence and republish the full post.
   - manager action: escalated: Mistral deep-check pending
 
