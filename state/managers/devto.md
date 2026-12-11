@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 12:09 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 12:13 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (10 recent)
-
-- [2026-12-10T22:28] live manager: broken - Post ends mid-sentence: 'Agentic models evolve after deploymen' — clearly cut off before completion.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Restore the full article text; complete the truncated sentence and any missing sections.
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (9 recent)
 
 - [2026-12-10T22:39] live manager: broken - Post includes dev.to UI chrome (navigation, login buttons, Algolia banner) and cuts off mid-sentence at 'Agentic models evolve after deploymen'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
