@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 17:05 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:06 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T10:51] live manager: duplicate - The post is a duplicate of the one found on the affiliate_deals channel.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the duplicate post to avoid content overlap.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:53] live manager: garbled - The post is abruptly cut off mid-sentence and lacks a complete conclusion, making it unreadable and unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 10 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:29] live manager: garbled - The post ends abruptly with an incomplete sentence: "Google spokesperson stated t"
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the incomplete post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:36] live manager: broken - The post is abruptly cut off mid-sentence, indicating a broken or incomplete article.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Delete the post from the live feed.
   - manager action: escalated: human deep-check pending
 
