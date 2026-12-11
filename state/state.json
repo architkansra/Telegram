@@ -33,7 +33,7 @@
     "suggested_posts": 1796901140.601085,
     "ads_revenue": 1796927996.5045595,
     "affiliate_deals": 1796945485.9428296,
-    "printify": 1796957694.9573138,
+    "printify": 1796958409.8557186,
     "itchio": 1796927996.5045595,
     "gumroad": 1796927996.5045595,
     "apify": 1796927996.5045595,
@@ -66,12 +66,12 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1796958220.530161,
+  "heartbeat": 1796958404.5085468,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-11",
     "counts": {
-      "printify": 15,
+      "printify": 16,
       "report": 3,
       "social": 1,
       "telegraph": 1,
@@ -85,7 +85,7 @@
       "stars_paid_media": 1
     },
     "failed": {
-      "printify": 13
+      "printify": 14
     },
     "draft": {},
     "last_link": {
@@ -93,7 +93,7 @@
       "stars_paid_media": "https://t.me/saanchitagents/12"
     },
     "last_result_ts": {
-      "printify": "2026-12-11T02:56:25Z",
+      "printify": "2026-12-11T03:09:08Z",
       "telegraph": "2026-12-11T00:49:46Z",
       "stars_paid_media": "2026-12-11T00:54:50Z"
     }
