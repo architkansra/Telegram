@@ -16,7 +16,7 @@
   },
   "last_run": {
     "article": 1796942475.2316291,
-    "social": 1796938874.1205473,
+    "social": 1796949767.190132,
     "report": 1796949581.512442,
     "devto": 1796942475.2316291,
     "hashnode": 1796945485.9428296,
@@ -66,13 +66,14 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1796949576.238998,
+  "heartbeat": 1796949761.8484793,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-11",
     "counts": {
       "printify": 3,
-      "report": 1
+      "report": 1,
+      "social": 1
     },
     "posted": {},
     "failed": {
