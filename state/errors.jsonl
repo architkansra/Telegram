@@ -1,6 +1,3 @@
-{"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-11T10:03:00Z"}
-{"type": "error", "work": "social", "detail": "live manager: broken - Post content is missing (empty).", "heal": "Delete the post and notify the author to resubmit with complete content.", "ts": "2026-12-11T10:03:42Z"}
-{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-11T10:03:43Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post contains only a Telegram widget script with no content, making it incomplete and unusable.", "heal": "Remove the post entirely.", "ts": "2026-12-11T10:03:43Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: broken - The post contains only an incomplete script tag with no actual content, making it unusable and unreadable.", "heal": "Remove the post entirely and replace it with a proper, complete message that includes the intended content.", "ts": "2026-12-11T10:03:45Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 38 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T10:04:07Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "devto", "detail": "live manager: broken - The post is cut off mid-sentence and incomplete.", "heal": "Delete the post from the live feed.", "ts": "2026-12-11T15:39:36Z"}
 {"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-11T15:41:07Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 20 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:42:42Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 21 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:44:20Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: duplicate - The post is a duplicate of the original, with only minor changes in the URL and the addition of the word 'right away' at the end.", "heal": "Remove the duplicate post and ensure the content is unique across all platforms.", "ts": "2026-12-11T15:44:29Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - The post is cut off mid-sentence and lacks completion, making it unreadable.", "heal": "Remove the incomplete post from the platform.", "ts": "2026-12-11T15:44:41Z"}
