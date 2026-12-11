@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 19:43 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 9 | Events: 0 | autofix 0 / manual 9 / escalate 0
+Updated: 19:45 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 0 / manual 8 / escalate 0
 
-## Fails & wajah (9 recent)
-
-- [2026-12-11T09:14] execution failed: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'
-For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
-  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
-  - manager action: escalated: human/human ko over (report me likha hai)
+## Fails & wajah (8 recent)
 
 - [2026-12-11T09:16] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
