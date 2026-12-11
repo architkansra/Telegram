@@ -1,19 +1,9 @@
 # 🧑‍💼 MANAGER: printify
 
-Updated: 14:45 IST | Aaj: 0 posted / 40 failed / 0 draft
-Errors (ledger): 37 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 14:52 IST | Aaj: 0 posted / 41 failed / 0 draft
+Errors (ledger): 36 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T06:22] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-062222-reconstructing-molecular-structures-with-ai-openai.md
-Archive: drafts/printify/2026-12-11-062222-rec
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
-
-- [2026-12-11T06:33] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-063304-reconstructing-molecular-structures-with-ai-openai.md
-Archive: drafts/printify/2026-12-11-063304-rec
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T07:01] dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): UnboundLocalError: cannot access local variable 'blueprint_id' where it is not associated with a value
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -51,6 +41,15 @@ Archive: drafts/printify/2026-12-11-063304-rec
 - [2026-12-11T09:14] tick crashed: NameError: name '_hard_gate' is not defined
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: agle run me auto-retry hoga
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T09:22] dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): UnboundLocalError: cannot access local variable 'blueprint_id' where it is not associated with a value
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: executor code check karo - approve karne se pehle pakda gaya
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T09:22] execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - manager action: escalated: Mistral deep-check pending
 
 
