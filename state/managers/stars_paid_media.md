@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 03:16 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 44 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:19 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 45 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T18:16] live manager: duplicate - Identical content to affiliate_deals post https://t.me/saanchitagents/16
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Delete this post immediately as it duplicates content from affiliate_deals work
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T18:38] live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a promotional message, lacking clear structure and proper formatting.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 44 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T21:35] live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and proper punctuation.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, complete description of the AI Earning Tips, include proper headings, bullet points, and a concise call‑to‑action
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T21:47] live manager: garbled - The post contains repeated phrases and unclear formatting, making it unreadable.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Rewrite the post to remove duplicate text, correct punctuation, and present a clear, concise description of the AI earning tips, including proper link
   - manager action: escalated: human deep-check pending
 
