@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 13:12 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 71 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 13:17 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 72 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T06:41] live manager: broken - Post ends mid-sentence with 'the inherent stochastici' — clearly truncated/cut off
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the final sentence (likely 'stochasticity') and add a proper concluding paragraph wrapping up the implications for drug discovery and computa
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T06:54] live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete publication
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 71 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T07:40] live manager: broken - Post ends mid-sentence: 'something that would have taken a post‑doc six mon' — cut off at 'mon' (presumably 'months')
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the truncated final sentence and republish the full post.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T07:44] live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off sentence and republish the full article.
   - manager action: escalated: Mistral deep-check pending
 
