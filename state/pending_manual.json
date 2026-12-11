@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796963912",
+      "title": "[live:stars_paid_media] Replace with actual post content from the Telegram channel (saanchitagents/12), not the embed script",
+      "category": "fix_order",
+      "since": "2026-12-11T04:38:32Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796963901",
+      "title": "[live:social] Delete this empty post slot; do not publish without content",
+      "category": "fix_order",
+      "since": "2026-12-11T04:38:21Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796963879",
+      "title": "[live:telegraph] Complete the truncated ending (likely \"stochasticity\") and republish the full article",
+      "category": "fix_order",
+      "since": "2026-12-11T04:37:59Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796963714",
       "title": "[live:stars_paid_media] Delete this broken embed-only publication; replace with actual post content or proper Telegram embed that renders.",
       "category": "fix_order",
@@ -661,14 +685,6 @@
       "title": "[live:telegraph] Complete the cut-off sentence and paragraph, or remove the incomplete trailing fragment",
       "category": "fix_order",
       "since": "2026-12-11T01:05:43Z",
-      "last_reminded": 1796955317.0574317,
-      "status": "open"
-    },
-    {
-      "id": "user:1796951137",
-      "title": "[live:stars_paid_media] Replace with actual post content from the Telegram channel or remove the broken embed",
-      "category": "fix_order",
-      "since": "2026-12-11T01:05:37Z",
       "last_reminded": 1796955317.0574317,
       "status": "open"
     },
@@ -2075,6 +2091,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T04:35:47Z",
+  "updated": "2026-12-11T04:39:05Z",
   "last_digest": 1796955317.0555193
 }
