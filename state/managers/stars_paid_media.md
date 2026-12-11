@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 19:23 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 19:25 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 38 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:04] live manager: duplicate - The post content is identical to the affiliate_deals Telegram post (t.me/saanchitagents/16).
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:09] live manager: garbled - The post content appears incomplete and contains formatting issues, making it unreadable and unprofessional.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 38 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T13:52] live manager: garbled - Scraped Telegram UI boilerplate ('2 subscribers', 'View Post', 'If you have Telegram...') is dumped directly into the post text.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Strip out the Telegram UI artifacts and rewrite into a clean promo post for the AI earning channel and newsletter.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T13:54] live manager: garbled - The post content is incoherent and appears to be a broken or duplicated version of the affiliate_deals post.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed.
   - manager action: escalated: human deep-check pending
 
