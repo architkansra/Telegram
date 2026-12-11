@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 21:15 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 21:18 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 32 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:54] live manager: duplicate - The post content and title mirror the existing affiliate_deals post (https://t.me/saanchitagents/16), indicating a duplicate publication.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and ensure no duplicate content remains.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:06] live manager: garbled - The post contains incomplete sentences and awkward phrasing that make it unclear and robotic.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 32 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T15:44] live manager: duplicate - The post is a duplicate of the original, with only minor changes in the URL and the addition of the word 'right away' at the end.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the duplicate post and ensure the content is unique across all platforms.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:47] live manager: broken - The post contains garbled, incomplete sentences such as "2 subscribers AI agents se automated earning — roz free tips" which indicates a broken or poorly formatted entry.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Rewrite the post to provide a clear, complete description of the AI earning tips, remove any duplicate promotional language, and ensure proper formatt
   - manager action: escalated: human deep-check pending
 
