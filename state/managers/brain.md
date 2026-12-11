@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 10:48 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 42 | Events: 0 | autofix 6 / manual 0 / escalate 4
+Updated: 10:51 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 43 | Events: 0 | autofix 7 / manual 0 / escalate 3
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T03:54] github_models: ConnectError
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T04:04] gemini: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -46,4 +42,8 @@ Errors (ledger): 42 | Events: 0 | autofix 6 / manual 0 / escalate 4
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo
   - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T05:20] groq: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
 
