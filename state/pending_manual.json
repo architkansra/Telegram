@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796970369",
+      "title": "[live:stars_paid_media] Replace with proper stars_paid_media post content \u2014 specific, viewer-friendly text/media, not embed script",
+      "category": "fix_order",
+      "since": "2026-12-11T06:26:09Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796970361",
+      "title": "[live:social] Provide the live post content for evaluation",
+      "category": "fix_order",
+      "since": "2026-12-11T06:26:01Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796970351",
+      "title": "[live:telegraph] Restore the full published article from source/backup and republish complete version; if unrecoverable, delete this truncated post",
+      "category": "fix_order",
+      "since": "2026-12-11T06:25:51Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796969713",
       "title": "[live:stars_paid_media] Replace with proper post content - remove embed script and publish human-written message",
       "category": "fix_order",
@@ -2418,6 +2442,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T06:23:35Z",
+  "updated": "2026-12-11T06:26:58Z",
   "last_digest": 1796966153.550015
 }
