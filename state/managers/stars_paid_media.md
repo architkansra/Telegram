@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 19:39 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 19:41 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 36 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:12] live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a promotional message, lacking clear structure and context.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if needed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:19] live manager: garbled - The post content is incomplete, disjointed, and appears to be a promotional snippet rather than a coherent, human‑written article.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 36 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T14:05] live manager: garbled - The post content is incoherent, contains repeated fragments, and lacks a clear, human‑readable message.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a properly formatted, complete version that follows the work’s style guidelines.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T14:11] live manager: garbled - The post contains incomplete sentences and unclear formatting, making it difficult to understand the offer.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Rewrite the post to provide a clear, complete description of the AI earning tips, include a proper call‑to‑action, and ensure all links and titles are
   - manager action: escalated: human deep-check pending
 
