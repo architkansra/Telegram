@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: audit_process
 
-Updated: 15:55 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 12 | Events: 0 | autofix 6 / manual 0 / escalate 4
+Updated: 15:57 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 13 | Events: 0 | autofix 7 / manual 0 / escalate 3
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T04:03] telegraph — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: works.propose dupe-check hamesha chalna chahiye - code check karo
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T04:23] affiliate_deals — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
@@ -51,6 +46,11 @@ Errors (ledger): 12 | Events: 0 | autofix 6 / manual 0 / escalate 4
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:01] devto — process violation [DRAFT]: draft khali aaya - saare brains down/quota
+  - wajah (autofix): pace slow karunga (interval badha)
+  - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T10:26] bluesky — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
   - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
   - manager action: pace fix skip (interval unknown)
