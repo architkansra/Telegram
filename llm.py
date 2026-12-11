@@ -814,6 +814,7 @@ async def _github_models(messages: list, temperature: float, max_tokens: int) ->
 
 
 async def brain(prompt: str, system: str = "", big: bool = False) -> str:
+    max_tok = 3500 if big else 1600
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system_line = system or (
         "You are the AI brain of Saanchit Agents, an automated earning system. "
@@ -826,46 +827,46 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         {"role": "system", "content": system_line},
         {"role": "user", "content": prompt},
     ]
-    text = final_text(await _rotated_head(messages, 0.8, 1600))
+    text = final_text(await _rotated_head(messages, 0.8, max_tok))
     if not text:
-        text = final_text(await _nim(NIM_MODEL, messages, 0.8, 1600))
+        text = final_text(await _nim(NIM_MODEL, messages, 0.8, max_tok))
     if text:
         return text
-    text = final_text(await _gemini(prompt, system_line, 0.8, 1600))
+    text = final_text(await _gemini(prompt, system_line, 0.8, max_tok))
     if text:
         return text
     if config.GROQ_API_KEY:
-        text = final_text(await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600))
+        text = final_text(await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, max_tok))
         if text:
             return text
-    text = final_text(await _openrouter(messages, 0.8, 1600))
+    text = final_text(await _openrouter(messages, 0.8, max_tok))
     if text:
         return text
-    text = final_text(await _cloudflare(messages, 0.8, 1600))
+    text = final_text(await _cloudflare(messages, 0.8, max_tok))
     if text:
         return text
-    text = final_text(await _sambanova(messages, 0.8, 1600))
+    text = final_text(await _sambanova(messages, 0.8, max_tok))
     if text:
         return text
-    text = final_text(await _cohere(messages, 0.8, 1600))
+    text = final_text(await _cohere(messages, 0.8, max_tok))
     if text:
         return text
-    text = final_text(await _zai(messages, 0.8, 1600))
+    text = final_text(await _zai(messages, 0.8, max_tok))
     if text:
         return text
-    text = final_text(await _deepseek(messages, 0.8, 1600))
+    text = final_text(await _deepseek(messages, 0.8, max_tok))
     if text:
         return text
-    text = final_text(await _jina(messages, 0.8, 1600))
+    text = final_text(await _jina(messages, 0.8, max_tok))
     if text:
         return text
-    text = final_text(await _ollama(messages, 0.8, 1600))
+    text = final_text(await _ollama(messages, 0.8, max_tok))
     if text:
         return text
-    text = final_text(await _plugsky(messages, 0.8, 1600))
+    text = final_text(await _plugsky(messages, 0.8, max_tok))
     if text:
         return text
-    text = final_text(await _github_models(messages, 0.8, 1600))
+    text = final_text(await _github_models(messages, 0.8, max_tok))
     if text:
         return text
     import errorbox

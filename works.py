@@ -1,3 +1,4 @@
+import asyncio
 import hashlib
 import re
 import uuid
@@ -101,6 +102,7 @@ async def _draft_till_pass(work: Work, topic: str, tries: int = MAX_DRAFT_TRIES)
         if content:
             break
         errorbox.record_event("draft_retry", work.name, f"attempt {attempt}/{tries}: {topic[:50]}")
+        await asyncio.sleep(30 * (attempt - 1))
         try:
             content = await make_ai_draft(work, topic)
         except Exception as exc:

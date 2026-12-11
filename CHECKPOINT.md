@@ -2263,6 +2263,13 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 130 — Chumi round ke aur bot-side fixes (telegraph cut-off ka root cause)
+- FIX 4 (TELEGRAPH CUT-OFF x67 ka ROOT CAUSE): brain() me max_tokens hardcode 1600 tha (har brain, har call) - lamble articles ~1200 words par kat jate the ("six mon", "stochastici"). Ab adaptive: big=True -> 3500, small -> 1600 (14 call sites updated). Cut-off posts ab generation level par hi nahi banege (hard gate bhi backup hai).
+- FIX 5: draft retry backoff - _draft_till_pass ke retries me 30s * attempt sleep (pehle turant 3 attempts = 429 cascade ka fuel). asyncio import added.
+- Gumroad draft stuck: bot-side already handled (enable API call + fail par detail record) - enable bar-bar fail ho raha hai (dashboard/token side), isliye reminder me hai.
+- Brain adaptive cooldown (402/401 -> 1hr) evaluate kiya - skip kiya: retry waste trivial hai (240 calls/day/brain max) vs 27 call-sites ka risky churn. Current 300s cooldown theek hai.
+- Verified: syntax OK, no SyntaxWarnings, bomb_scan 0, brain() no-keys graceful "" test pass.
+
 ### Round 129 — CHUMI rukawat fixes (bot-side)
 - FIX 1 (printify 41 fails ROOT CAUSE): exec_printify `blueprint_id`/`provider_id` uninitialized -> UnboundLocalError crash jab kisi candidate se variants na mile. Init added.
 - FIX 2: pace overrides reset (wordpress 24h-slow, printify 10-min hammering, dead x) - bot-owned state, agli cycle me apne aap apply.
