@@ -1,31 +1,30 @@
-📊 MASTER REPORT — 12 Dec 2026, 02:19 IST (har 30 min) | build 9303326
+📊 MASTER REPORT — 12 Dec 2026, 02:55 IST (har 30 min) | build b3ef8d7
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 21 min pehle
-🔁 Runs 24h: 16 ok / 0 fail / 13 cancel (24h) - 🔴 cancels zyada (concurrency/skip issue)
-⏳ Queued: 2
+🤖 Bot: ALIVE (5 min pehle run)
+⚙️ Last Actions: in_progress, 6 min pehle
+🔁 Runs 24h: 15 ok / 0 fail / 14 cancel (24h) - 🔴 cancels zyada (concurrency/skip issue)
+⏳ Queued: 0
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 16 / failed 50 / draft 1 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
 🧠 Brain 24h: 🔴 92 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x92, auditor x83, stars_paid_media x43) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x92, auditor x85, stars_paid_media x43) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 21 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 307 (/reminders se list)
-   ⚠️ escalations pending (human/manual): affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16, pages x16, audit_process x16
+   ⚠️ escalations pending (human/manual): affiliate_deals x20, auditor x20, suggestion_manager x20, stars_paid_media x18, pages x16, audit_process x16
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -39,8 +38,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x16, auditor x15, stars_paid_media x5
-   events: manager_escalate x200
+💣 BOMBS 24h: 60 total - brain x17, auditor x16, stars_paid_media x6
+   events: manager_escalate x199, live_delete x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -58,7 +57,10 @@ Issues: 1 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 8 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 0 fix/delete (bombs + reminders me bhi gaye)
+Orders: 1 fix/delete (bombs + reminders me bhi gaye)
+
+🔴 Theek-karo/hatao orders:
+- [stars_paid_media]: DELETE (garbled): The post content is incomplete and appears to be a broken or garbled copy of a title and link, lacki
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -69,14 +71,12 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 02:19 IST | Focus: HANDS-FREE MONEY MAKING | Independent reports: 1/13 | Round: 166
+Updated: 02:55 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 1/13 | Round: 161
 
-### zai
-1. Content repurposing system jo existing blogs se automatically short videos, tweets aur infographics banaaye.
-2. Automated affiliate product discovery jo trending topics ko track karke relevant products dhundhe aur post kare.
-3. SEO optimization system jo existing content ko analyze karke automatically improvement suggest kare.
-4. Email newsletter generator jo recent content se automatically newsletter banaaye aur bheje.
-Sabse broken abhi hai brain function jo 92 errors hai - yeh core decision-making system ka issue hai jo poori system ko affect kar raha hai.
+### nim
+1. **Pre-flight validation pipeline** - Har post se pehle 3-layer check: (a) schema validation (required fields, char limits, media URLs), (b) content safety regex (banned words, spam patterns, broken links), (c) platform-specific rules (Telegram markdown, Dev.to frontmatter, Pinterest alt-text) - fail fast, log bomb, skip post, zero manual touch
+2. **Circuit breaker + auto-rollback** - Har work ke liye error rate counter (rolling 10 runs); agar >20% failures toh us work ko auto-pause karo 2 cycles ke liye, last known good config se rollback, alert manager - brain/auditor jaise high-error components isolate honge bina system roke
+3. **Shadow mode diff guard** - Naya content generate hone par, same prompt ke liye 3 variations banao, unme se consensus pick karo (majority vote on structure, links, tone); agar koi variation outlier hai toh usko reject karo pre-post - brain ke 92 bombs yaha
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -85,8 +85,8 @@ Sabse broken abhi hai brain function jo 92 errors hai - yeh core decision-making
    • [fix_order] [live:devto] Strip all UI chrome; republish only the clean article text with a proper endi
    • [setup] pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakt
    • [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 4
-   • [fix_order] [live:telegram_channel] Reformat the post to include a proper title, concise description, 
-   • [fix_order] [live:affiliate_deals] Rewrite the post to clearly state the offer, correct grammar, and r
+   • [fix_order] [live:telegram_channel] Rewrite the title and description to be clear, concise, and free o
+   • [fix_order] [live:affiliate_deals] Rewrite the post to be clear, complete, and human‑friendly, removin
    +301 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
