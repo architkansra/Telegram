@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 20:59 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 34 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 21:03 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:52] live manager: garbled - Scraped Telegram UI boilerplate ('2 subscribers', 'View Post', 'If you have Telegram...') is dumped directly into the post text.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Strip out the Telegram UI artifacts and rewrite into a clean promo post for the AI earning channel and newsletter.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:54] live manager: garbled - The post content is incoherent and appears to be a broken or duplicated version of the affiliate_deals post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 34 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T15:24] live manager: garbled - The post text is incomplete and contains awkward phrasing, making it unclear and difficult to read.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to be clear, complete, and human‑friendly: remove duplicated fragments, add proper punctuation, and ensure the call‑to‑action is conc
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:31] live manager: garbled - The post content is disjointed and appears cut‑off, with repeated phrases and unclear structure.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Rewrite the post to provide a clear, concise description of the AI earning tips, remove duplicate wording, and ensure proper formatting and links.
   - manager action: escalated: human deep-check pending
 
