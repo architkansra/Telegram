@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 07:53 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 07:58 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 36 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T01:14] live manager: broken - Post cuts off mid-word at 'stochastici' — incomplete sentence, truncated content
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish the complete article with the full ending (likely 'stochasticity' and remaining paragraphs)
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T01:17] live manager: broken - Post ends mid-word 'stochastici' (incomplete sentence) and has duplicate title line at top
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T02:14] live manager: broken - Post ends abruptly mid-word: 'the inherent stochastici' — clearly cut off before completing 'stochasticity' or 'stochastic nature'.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Restore the full ending of the post; ensure the final sentence completes cleanly and the article has a proper conclusion.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T02:25] live manager: broken - Post ends mid-word 'stochastici' — cut off before completing the final sentence about thermal fluctuation and stochasticity
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off final sentence (likely 'stochasticity of molecular motion') and republish the full article
   - manager action: escalated: Mistral deep-check pending
 
