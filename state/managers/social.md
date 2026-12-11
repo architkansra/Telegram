@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 16:16 IST | Aaj: 3 posted / 0 failed / 0 draft
+Updated: 16:18 IST | Aaj: 3 posted / 0 failed / 0 draft
 Errors (ledger): 59 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:38] live manager: broken - No live post content provided for evaluation — the post appears missing or empty on the web.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Publish the actual social post content or restore the missing live post immediately.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:40] live manager: broken - Live post content is missing/empty — nothing to evaluate.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 59 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T10:38] live manager: broken - No content provided in the live post
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the empty post from the live site
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T10:47] live manager: broken - post content is missing
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: remove the incomplete post from the live feed
   - manager action: escalated: human deep-check pending
 
