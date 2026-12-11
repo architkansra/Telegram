@@ -2264,6 +2264,17 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 111 — Master report brains-line upgrade + secret verify
+   - User ne DEEPSEEK_API_KEY + JINA_API_KEY secrets add kar diye.
+   - Gap pakda: master report ka "Brains:" line sirf 4 purane brains
+      dikha raha tha. master.py _brains_line() ab saare 12 brains
+      dikhata hai: ❌ (no key) / 🧊 (cooldown) / ✅ (ready).
+   - errors.jsonl se 1-time fails mile (cooldown handle karta hai, par
+      user ko bataya): mistral 402 (Experiment plan activation chahiye),
+      cloudflare 401 (token/account-id check), sambanova 402+410
+      (suspicious - next report me dekhenge).
+   Syntax pass. Pushed.
+
 ### Round 110 — Brain #12: Jina (DeepSearch)
    _jina() added in llm.py - deepsearch.jina.ai/v1/chat/completions,
    model jina-deepsearch-v1, OpenAI-compatible, free 1M tokens no-card.
