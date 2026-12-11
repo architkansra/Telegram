@@ -1,9 +1,3 @@
-{"type": "error", "work": "pinterest", "detail": "execution failed: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401", "heal": "", "ts": "2026-12-11T09:14:09Z"}
-{"type": "error", "work": "affiliate_deals", "detail": "approved deal content me koi Amazon affiliate link nahi mila (tag missing?)", "heal": "draft generator prompt check karo - link me ?tag=AMAZON_PARTNER_TAG hona chahiye", "ts": "2026-12-11T09:14:22Z"}
-{"type": "error", "work": "affiliate_deals", "detail": "Deal channel pe post hui (tag: saanchitagent-21). Content me koi Amazon link nahi mila. Channel pe post LIVE: https://t.me/saanchitagents/16\nArchive: drafts/affiliate_deals/2026-12-11-091444-reconstructing-molecular-structures-with-ai-openai.md", "heal": "", "ts": "2026-12-11T09:14:45Z"}
-{"type": "error", "work": "printify", "detail": "tick crashed: NameError: name '_hard_gate' is not defined", "heal": "agle run me auto-retry hoga", "ts": "2026-12-11T09:14:56Z"}
-{"type": "error", "work": "audit_process", "detail": "affiliate_deals — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha", "heal": "works.propose dupe-check hamesha chalna chahiye - code check karo", "ts": "2026-12-11T09:16:04Z"}
-{"type": "error", "work": "audit_process", "detail": "pinterest — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha", "heal": "works.propose dupe-check hamesha chalna chahiye - code check karo", "ts": "2026-12-11T09:16:04Z"}
 {"type": "error", "work": "audit_process", "detail": "telegram_channel — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha", "heal": "works.propose dupe-check hamesha chalna chahiye - code check karo", "ts": "2026-12-11T09:16:04Z"}
 {"type": "error", "work": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'", "heal": "post delete/fix karo - agli cycle repost karegi", "ts": "2026-12-11T09:16:06Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete final paragraph.", "heal": "Complete the truncated sentence: 'six months' and ensure the post ends properly.", "ts": "2026-12-11T09:16:13Z"}
@@ -398,3 +392,9 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 33 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T14:12:42Z"}
 {"type": "error", "work": "affiliate_deals", "detail": "live manager: duplicate - The post is a duplicate of the post from the 'stars_paid_media' work.", "heal": "Remove the work/account name from the post to avoid duplication.", "ts": "2026-12-11T14:13:16Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 34 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T14:13:32Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 35 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T14:14:49Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-11T14:14:54Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-11T14:14:54Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-11T14:14:54Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-11T14:14:54Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-11T14:14:55Z"}
