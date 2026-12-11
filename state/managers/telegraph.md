@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 10:22 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 58 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 10:25 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 59 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T04:04] live manager: broken - Post ends mid-sentence mid-word: 'the inherent stochastici' — clearly truncated.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Restore the complete ending; ensure the final sentence finishes properly (e.g., 'stochasticity of molecular motion') and remove the duplicated title l
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T04:10] live manager: broken - Post cuts off mid-word ('stochastici') and mid-sentence at the end of the first section
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 58 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T04:48] live manager: broken - Post cuts off mid-word at 'stochastici' — incomplete sentence
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the cut-off sentence and publish full article
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T04:53] live manager: broken - Post cuts off mid-word 'stochastici' at end and has duplicate title line
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off sentence (likely 'stochasticity') and remove the duplicated title line at the top
   - manager action: escalated: Mistral deep-check pending
 
