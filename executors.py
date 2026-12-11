@@ -1045,6 +1045,7 @@ async def exec_printify(proposal: Proposal) -> str:
         candidates = tee_list[:3] + bp_list[:2]
         provider_err = ""
         provider_id = ""
+        blueprint_id = ""
         variant_list = []
         for cand in candidates:
             bid = str(cand["id"])

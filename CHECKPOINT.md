@@ -2263,6 +2263,14 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 129 — CHUMI rukawat fixes (bot-side)
+- FIX 1 (printify 41 fails ROOT CAUSE): exec_printify `blueprint_id`/`provider_id` uninitialized -> UnboundLocalError crash jab kisi candidate se variants na mile. Init added.
+- FIX 2: pace overrides reset (wordpress 24h-slow, printify 10-min hammering, dead x) - bot-owned state, agli cycle me apne aap apply.
+- FIX 3: live_manager `_telegram_delete()` - DELETE verdict + t.me link par bot khud post delete karta hai (fix orders reminder me hi). Success "live_delete" event, fail -> reminder.
+- User-side pending: Pinterest re-auth, Cloudflare 401, payouts x3, WordPress launch, Gumroad publish, promotion.
+- Verified: syntax OK, bomb_scan 0, no-token graceful test pass.
+
+
 ### Round 128 — BOMB AUDIT FOR ALL LAYERS (scanner ke bahar wale gaps) - ZERO new gaps
 - Naya detector likha: ~110 silent-except candidates nikale, sab ek-ek karke triage kiye:
 - executors (8 silent spots): pin token cache fallback (safe-side env token), expiry stamp best-effort, get_chat diagnostic, font fallbacks, gumroad nested swallow (pehle errorbox record hota hai) - SAB legitimate fallbacks.

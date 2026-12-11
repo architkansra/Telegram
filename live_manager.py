@@ -146,6 +146,30 @@ def _save_cursor(cursor: int) -> None:
         pass
 
 
+async def _telegram_delete(url: str) -> tuple[bool, str]:
+    import config
+
+    m = re.match(r"https?://t\.me/([A-Za-z0-9_]+)/(\d+)", url or "")
+    if not m:
+        return False, "t.me link nahi - auto-delete possible nahi"
+    chat, mid = "@" + m.group(1), int(m.group(2))
+    token = config.TELEGRAM_BOT_TOKEN
+    if not token:
+        return False, "bot token missing - delete skip"
+    try:
+        async with httpx.AsyncClient(timeout=15) as client:
+            r = await client.post(
+                f"https://api.telegram.org/bot{token}/deleteMessage",
+                json={"chat_id": chat, "message_id": mid},
+            )
+            data = r.json()
+        if data.get("ok"):
+            return True, f"deleted {chat}/{mid}"
+        return False, f"delete API fail: {str(data.get('description', ''))[:100]}"
+    except Exception as exc:
+        return False, f"delete fail: {type(exc).__name__}"
+
+
 def _remind_order(work: str, order: str) -> None:
     try:
         import reminder
@@ -236,7 +260,20 @@ async def run_live_peek(state: dict) -> dict:
                     f"live manager: {problem} - {reason}",
                     heal=order or ("post theek karo / delete karke fresh angle se repost karo"),
                 )
-                _remind_order(work, order or reason)
+                if v == "delete":
+                    try:
+                        ok_del, del_note = await _telegram_delete(url)
+                        if ok_del:
+                            errorbox.record_event("live_delete", work, f"garbled post auto-delete: {del_note}")
+                            note = f"DELETED (garbled): {del_note}"
+                        else:
+                            errorbox.record_event("live_delete_fail", work, del_note)
+                            _remind_order(work, order or reason)
+                    except Exception as exc:
+                        errorbox.record_event("live_delete_fail", work, f"{type(exc).__name__}")
+                        _remind_order(work, order or reason)
+                else:
+                    _remind_order(work, order or reason)
                 try:
                     import state_store
 
