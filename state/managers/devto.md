@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 20:31 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 20:34 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 36 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:54] live manager: garbled - The post is abruptly cut off mid-sentence and lacks completeness.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the incomplete post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:07] live manager: garbled - The post is cut off mid-sentence and lacks complete information.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T14:56] live manager: duplicate - The post is a duplicate of the one found on the telegram_channel.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the duplicate post to avoid confusion and maintain content integrity.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:02] live manager: broken - Post is cut off mid-sentence and incomplete
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Delete the post
   - manager action: escalated: human deep-check pending
 
