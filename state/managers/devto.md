@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 05:31 IST | Aaj: 3 posted / 0 failed / 0 draft
+Updated: 05:36 IST | Aaj: 3 posted / 0 failed / 0 draft
 Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T22:13] live manager: duplicate - Post duplicates telegraph article 'The agentic AI paradox: Control isn't a brake, it's an accelerator - EY' and cuts off mid-sentence at 'Agentic models evolve after deployme
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Strip DEV UI chrome (Algolia, reactions, share buttons), complete the truncated paragraph, and add a distinct devto-only perspective (e.g., code snipp
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T22:23] live manager: duplicate - Identical article 'The Agentic AI Paradox: Control Isn't a Brake, It's an Accelerator - EY' by Saanchit Kannsra published Dec 10 already live on telegraph, wordpress, telegra
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:43] live manager: broken - Post ends abruptly mid-sentence at 'Source: EY, “The Agentic AI Paradox: Control Isn’t a Brake, It’'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the post with the full source citation and any missing content; if the full text cannot be recovered, delete the post.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T00:03] live manager: broken - Post ends mid-sentence at 'Source: EY, “The Agentic AI Paradox: Control Isn’t a Brake, It’'
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off sentence and add proper attribution/link to the EY whitepaper.
   - manager action: escalated: Mistral deep-check pending
 
