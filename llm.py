@@ -306,6 +306,40 @@ async def _sambanova(messages: list, temperature: float, max_tokens: int) -> str
     return ""
 
 
+async def _cohere(messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.COHERE_API_KEY or not _cooldown_ok("cohere"):
+        return ""
+    try:
+        async with httpx.AsyncClient(timeout=90) as client:
+            response = await client.post(
+                "https://api.cohere.ai/compatibility/v1/chat/completions",
+                headers={"Authorization": f"Bearer {config.COHERE_API_KEY}"},
+                json={
+                    "model": "command-r7b-12-2024",
+                    "messages": messages,
+                    "temperature": temperature,
+                    "max_tokens": max_tokens,
+                },
+            )
+        if response.status_code == 200:
+            return _content(response.json())
+        import errorbox
+
+        errorbox.record_brain_fail("cohere", f"HTTP {response.status_code}")
+        _mark_brain_fail("cohere")
+        logging.warning(
+            "cohere brain fail (%s): %s", response.status_code, response.text[:120]
+        )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail("cohere", type(exc).__name__)
+        if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
+            _mark_brain_fail("cohere")
+        logging.warning("cohere brain error: %s: %s", type(exc).__name__, exc)
+    return ""
+
+
 async def _nim(model: str, messages: list, temperature: float, max_tokens: int) -> str:
     if not config.NVIDIA_API_KEY or not _cooldown_ok("nim"):
         return ""
@@ -405,6 +439,9 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
     text = final_text(await _sambanova(messages, 0.8, 1600))
     if text:
         return text
+    text = final_text(await _cohere(messages, 0.8, 1600))
+    if text:
+        return text
     text = final_text(await _github_models(messages, 0.8, 1600))
     if text:
         return text
@@ -419,7 +456,7 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
 
 
 async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.GITHUB_TOKEN:
         return True, "", False
     if not draft:
         return True, "", False
@@ -455,6 +492,8 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
     if not text:
         text = await _sambanova(nim_messages, 0.3, 1200)
     if not text:
+        text = await _cohere(nim_messages, 0.3, 1200)
+    if not text:
         text = await _github_models(nim_messages, 0.3, 1200)
     if not text:
         return True, "", False
@@ -474,7 +513,7 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
 
 
 async def post_manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.GITHUB_TOKEN:
         return False, "", False
     if not draft:
         return False, "", False
@@ -508,6 +547,8 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
     if not text:
         text = await _sambanova(nim_messages, 0.3, 1200)
     if not text:
+        text = await _cohere(nim_messages, 0.3, 1200)
+    if not text:
         text = await _github_models(nim_messages, 0.3, 1200)
     if not text:
         return False, "", False
@@ -527,7 +568,7 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
 
 
 async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bool) -> str:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.GITHUB_TOKEN:
         return ""
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system = (
@@ -560,6 +601,8 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
     if not text:
         text = final_text(await _sambanova(messages, 0.4, 4000))
     if not text:
+        text = final_text(await _cohere(messages, 0.4, 4000))
+    if not text:
         text = final_text(await _github_models(messages, 0.4, 4000))
     if not text:
         return ""
@@ -571,7 +614,7 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
 
 
 async def council_fix(content: str, work_label: str, brief: str, topic: str, big: bool) -> tuple[str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.GITHUB_TOKEN:
         return content, False
     ok1, iss1, healthy1 = await manager_review(content, work_label, brief)
     ok2, iss2, healthy2 = await post_manager_review(content, work_label, brief)
@@ -633,6 +676,8 @@ async def council_fix(content: str, work_label: str, brief: str, topic: str, big
     if not text:
         text = final_text(await _sambanova(messages, 0.4, 4000))
     if not text:
+        text = final_text(await _cohere(messages, 0.4, 4000))
+    if not text:
         text = final_text(await _github_models(messages, 0.4, 4000))
     if not text:
         return content, False
@@ -673,6 +718,8 @@ async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, 
     if not text:
         text = await _sambanova(messages, 0.3, 1200)
     if not text:
+        text = await _cohere(messages, 0.3, 1200)
+    if not text:
         text = await _github_models(messages, 0.3, 1200)
     if not text:
         return False, "", False
@@ -712,7 +759,7 @@ def _hard_gate(content: str) -> str:
 
 
 async def final_post_gate(content: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.GITHUB_TOKEN:
         return True, "", False
     if not content:
         return False, "content khali hai - gate ne rok diya", True
@@ -751,6 +798,8 @@ async def final_post_gate(content: str, work_label: str, brief: str = "") -> tup
         text = await _cloudflare(messages, 0.2, 800)
     if not text:
         text = await _sambanova(messages, 0.2, 800)
+    if not text:
+        text = await _cohere(messages, 0.2, 800)
     if not text:
         text = await _github_models(messages, 0.2, 800)
     if not text:
@@ -791,6 +840,7 @@ async def council(question: str, system: str = "", big: bool = True) -> dict:
         _mistral(messages, 0.6, 1400),
         _cloudflare(messages, 0.6, 1400),
         _sambanova(messages, 0.6, 1400),
+        _cohere(messages, 0.6, 1400),
         _github_models(messages, 0.6, 1400),
         return_exceptions=True,
     )
@@ -851,7 +901,7 @@ async def _gate_or_remake(content: str, work_label: str, brief: str, topic: str,
 async def polish_until_approved(content: str, work_label: str, topic: str, big: bool) -> tuple[str, bool]:
     from radar import research_brief
 
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.GITHUB_TOKEN:
         return content, False
     if not content:
         return content, False
