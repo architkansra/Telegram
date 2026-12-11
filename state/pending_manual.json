@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796956225",
+      "title": "[live:telegraph] Complete the cut-off sentence: finish \"inherent stochasticity\" and close the paragraph with the intended explanation of how diffusion",
+      "category": "fix_order",
+      "since": "2026-12-11T02:30:25Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796956209",
+      "title": "[live:stars_paid_media] Replace with actual human-readable post content from the Telegram source (saanchitagents/12)",
+      "category": "fix_order",
+      "since": "2026-12-11T02:30:09Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796955910",
       "title": "[live:telegraph] Complete the cut-off final sentence (likely 'stochasticity of molecular motion') and republish the full article",
       "category": "fix_order",
@@ -1651,6 +1667,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T02:26:27Z",
+  "updated": "2026-12-11T02:31:28Z",
   "last_digest": 1796955317.0555193
 }
