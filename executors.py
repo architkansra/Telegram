@@ -1071,7 +1071,7 @@ async def exec_printify(proposal: Proposal) -> str:
             for prov in provs.json()[:8]:
                 pid = str(prov["id"])
                 vr = await client.get(
-                    f"https://api.printify.com/v1/catalog/blueprints/{bid}/{pid}/variants.json",
+                    f"https://api.printify.com/v1/catalog/blueprints/{bid}/print_providers/{pid}/variants.json",
                     headers=headers,
                 )
                 if vr.status_code == 200 and vr.json():
