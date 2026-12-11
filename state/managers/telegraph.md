@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 13:56 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 75 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 14:07 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 76 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T07:28] live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete final paragraph.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the cut-off sentence (likely 'six months') or trim to a clean ending before 'We finished the final refinement in three weeks'.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T07:31] live manager: broken - Post cuts off mid-sentence at "six mon" instead of completing "six months"
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 75 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T08:17] live manager: broken - Post ends mid-sentence ('six mon') — truncated.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the final sentence (e.g., 'six months') and republish.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T08:28] live manager: broken - Post cuts off mid-sentence at 'six mon' — truncated/incomplete
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the truncated final sentence (likely 'six months') and republish full article
   - manager action: escalated: Mistral deep-check pending
 
