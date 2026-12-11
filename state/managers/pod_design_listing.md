@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: pod_design_listing
 
-Updated: 15:16 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
+Updated: 15:19 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (7 recent)
-
-- [2026-12-11T02:37] post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: post cadence skip nahi hota - agli cycle fresh topic se regen hoga
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-11T05:30] post gate dono baar reject (remake ke baad bhi): Process miss: Content makes numerous specific scientific claims (RFdiffusion 10-50% hit rates, ProteinMPNN 94% recovery, 10,000× luciferase brightness
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
