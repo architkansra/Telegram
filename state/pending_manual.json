@@ -64,12 +64,12 @@
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Rewrite the post to provide a concise, complete overview of the AI earning tips, remove excessive promotional tags, and format it in a reade",
+      "title": "[live:affiliate_deals] Rewrite the post to a clear, concise, human\u2011written description: remove duplicate phrases, correct punctuation, and present the newsletter l",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T13:02:13Z"
+      "last_seen": "2026-12-11T13:20:56Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -78,7 +78,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T13:18:00Z"
+      "last_seen": "2026-12-11T13:20:40Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -109,12 +109,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Delete the post",
+      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the missing content is restored.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T13:19:06Z"
+      "last_seen": "2026-12-11T13:20:52Z"
     },
     {
       "id": "user:1796972621",
@@ -2493,6 +2493,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T13:19:21Z",
+  "updated": "2026-12-11T13:21:05Z",
   "last_digest": 1796990531.2343824
 }
