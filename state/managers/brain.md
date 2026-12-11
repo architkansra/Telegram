@@ -1,17 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 22:34 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 82 | Events: 0 | autofix 6 / manual 0 / escalate 4
+Updated: 22:38 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 84 | Events: 0 | autofix 5 / manual 0 / escalate 5
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T15:54] github_models: ConnectError
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T15:57] nim: HTTP 502
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
 - [2026-12-11T16:04] groq: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -44,4 +36,12 @@ Errors (ledger): 82 | Events: 0 | autofix 6 / manual 0 / escalate 4
 - [2026-12-11T16:49] nim: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T17:05] ollama: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T17:05] sambanova: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
 
