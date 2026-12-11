@@ -2263,6 +2263,11 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 141 — WORDPRESS SITE LAUNCHED (manual list complete)
+- User navigated the full WordPress.com launch flow (classic wp-admin + my.wordpress.com hosting overview): domain step SKIPPED (free saanchitagents.wordpress.com kept, zero-cost rule), plan upsell SKIPPED (Free), final launch confirmed - dashboard shows "Congrats, your site is live!".
+- Site: https://saanchitagents.wordpress.com - 7 published posts, 2 pages live publicly.
+- Remaining site hygiene (bot/later): "Search engines discouraged" setting - uncheck in wp-admin Settings > Reading so Google indexes the site; 3 duplicate "How much water and electricity does AI use?" posts on site (live_manager cleanup). NOTE: launch checklist search-engine step - verify next Chumi.
+- MANUAL LIST STATUS: complete. Pending user-side only: Pinterest re-auth (approval email wait), channel promotion (ongoing). Parked: Apify (needs monetized Actor, EVOLVE #3).
 ### Round 140 — APIFY PAYOUT PARKED (needs monetized Actor)
 - User explored Apify Console: Billing (free $5/$5 limit reached, period Dec 3 - Jan 2), Settings profile (placeholders fixed: fake torvalds/BillGates/tyler-corp removed, real bio/homepage/GitHub), Insights page ("no public Actors yet").
 - Deep search (official docs): payout flow = Development > Insights > Payouts tab, Billing details Edit + PayPal/bank + KYC; unlocks only with monetized public Actor. Payout cycle: invoice day 11, payment days 21-25.
