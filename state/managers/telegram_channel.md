@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 02:42 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 02:45 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T15:26] live manager: duplicate - The post is a duplicate of the affiliate_deals post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the duplicate content and keep the original post.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T15:31] live manager: garbled - The post content appears incomplete and poorly formatted, lacking clear structure and proper punctuation.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T20:10] live manager: garbled - The post content appears incomplete and poorly formatted, lacking clear structure and context.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Reformat the post to include a proper title, concise description, and functional links. Ensure the text is coherent, human‑written, and free of trunca
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T21:13] live manager: garbled - The post title and description are poorly formatted and contain repeated phrases, making it unreadable and confusing for readers.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Rewrite the title and description to be clear, concise, and free of repetition. Ensure the post includes a proper call‑to‑action, correct links, and a
   - manager action: escalated: human deep-check pending
 
