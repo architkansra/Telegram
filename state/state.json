@@ -20,7 +20,7 @@
     "report": 1796960806.765269,
     "devto": 1796957024.2045138,
     "hashnode": 1796962868.8665648,
-    "pinterest": 1796945485.9428296,
+    "pinterest": 1796962868.8665648,
     "telegraph": 1796949767.190132,
     "wordpress": 1796927996.5045595,
     "bluesky": 1796957024.2045138,
@@ -79,7 +79,8 @@
       "article": 1,
       "devto": 1,
       "bluesky": 1,
-      "hashnode": 1
+      "hashnode": 1,
+      "pinterest": 1
     },
     "posted": {
       "telegraph": 1,
