@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 20:40 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 36 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 20:43 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 37 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:07] live manager: garbled - The post is cut off mid-sentence and lacks complete information.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the incomplete post and replace it with a fully drafted, coherent article.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:11] live manager: garbled - The post is abruptly cut off mid-sentence and lacks completeness, making it unreadable and unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 36 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T15:02] live manager: broken - Post is cut off mid-sentence and incomplete
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Delete the post
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:12] live manager: duplicate - The post from devto is a duplicate of the post from telegraph.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the duplicate post from devto.
   - manager action: escalated: human deep-check pending
 
