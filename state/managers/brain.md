@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 14:07 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 56 | Events: 0 | autofix 4 / manual 1 / escalate 5
+Updated: 14:11 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 57 | Events: 0 | autofix 4 / manual 1 / escalate 5
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T07:48] zai: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T07:55] deepseek: HTTP 402
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -42,6 +38,10 @@ Errors (ledger): 56 | Events: 0 | autofix 4 / manual 1 / escalate 5
   - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T08:37] gemini: HTTP 503
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-11T08:40] zai: ReadTimeout
   - wajah (autofix): transient - agle run me auto-retry hoga
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
