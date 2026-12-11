@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 11:11 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 62 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 11:14 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 63 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T04:43] live manager: broken - Post cuts off mid-word at 'stochastici' (should be 'stochasticity') and title appears duplicated at start
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Truncate duplicate title line; complete the cut-off sentence and publish full article
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T04:46] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete/truncated content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 62 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T05:32] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' and has duplicate title line at start.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Remove the duplicate title line. Complete the cut-off sentence and finish the article with a proper conclusion. Correct the future date (Dec 11, 2026)
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T05:43] live manager: broken - Post ends mid-sentence at "the inherent stochastici" — clearly cut off before completion
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the truncated sentence and publish the full article; ensure no other sections are missing
   - manager action: escalated: Mistral deep-check pending
 
