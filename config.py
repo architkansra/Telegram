@@ -46,6 +46,7 @@ COHERE_API_KEY = os.getenv("COHERE_API_KEY", "")
 ZAI_API_KEY = os.getenv("ZAI_API_KEY", "")
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 JINA_API_KEY = os.getenv("JINA_API_KEY", "")
+OLLAMA_API_KEY = os.getenv("OLLAMA_API_KEY", "")
 NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY", "")
 RAPIDAPI_OWNER_ID = os.getenv("RAPIDAPI_OWNER_ID", "")
 RAPIDAPI_PLATFORM_URL = os.getenv(
