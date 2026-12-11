@@ -11,12 +11,12 @@
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Remove the duplicate post to avoid content overlap.",
+      "title": "[live:devto] Remove the incomplete post and replace it with a fully written, coherent article before reposting.",
       "category": "fix_order",
       "since": "2026-12-11T10:51:10Z",
       "last_reminded": 1796988078.1535203,
       "status": "open",
-      "last_seen": "2026-12-11T11:43:58Z"
+      "last_seen": "2026-12-11T11:46:36Z"
     },
     {
       "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
@@ -78,7 +78,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796988078.1535203,
       "status": "open",
-      "last_seen": "2026-12-11T11:43:39Z"
+      "last_seen": "2026-12-11T11:46:24Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -109,12 +109,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.",
+      "title": "[live:telegraph] Remove the post entirely and request a complete, properly formatted version before reposting.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T11:39:32Z"
+      "last_seen": "2026-12-11T11:46:30Z"
     },
     {
       "id": "user:1796972621",
@@ -2493,6 +2493,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T11:44:27Z",
+  "updated": "2026-12-11T11:46:44Z",
   "last_digest": 1796988078.1512086
 }
