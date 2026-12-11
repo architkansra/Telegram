@@ -11,30 +11,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with actual post content from saanchitagents/12 or fix embed rendering",
+      "title": "[live:stars_paid_media] Replace with actual post text/content from the Telegram message saanchitagents/12",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T08:17:50Z"
+      "last_seen": "2026-12-11T08:28:17Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Provide the actual published post text for review.",
+      "title": "[live:social] Republish with actual social post content (caption, media, hashtags, CTA).",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T08:17:40Z"
+      "last_seen": "2026-12-11T08:28:05Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the final sentence (e.g., 'six months') and republish.",
+      "title": "[live:telegraph] Complete the truncated final sentence (likely 'six months') and republish full article",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T08:17:33Z"
+      "last_seen": "2026-12-11T08:28:00Z"
     },
     {
       "id": "user:1796972621",
@@ -469,14 +469,6 @@
       "status": "open"
     },
     {
-      "id": "user:1796964544",
-      "title": "[live:social] Republish with actual social post content (caption, media, hashtags, CTA).",
-      "category": "fix_order",
-      "since": "2026-12-11T04:49:04Z",
-      "last_reminded": 1796966153.5515902,
-      "status": "open"
-    },
-    {
       "id": "user:1796964539",
       "title": "[live:telegraph] Complete the cut-off sentence and publish full article",
       "category": "fix_order",
@@ -825,14 +817,6 @@
       "title": "[live:telegraph] Restore full article text from source or delete if unrecoverable",
       "category": "fix_order",
       "since": "2026-12-11T03:17:50Z",
-      "last_reminded": 1796966153.5515902,
-      "status": "open"
-    },
-    {
-      "id": "user:1796959061",
-      "title": "[live:stars_paid_media] Replace with actual post text/content from the Telegram message (saanchitagents/12) \u2014 extract the human-readable message, medi",
-      "category": "fix_order",
-      "since": "2026-12-11T03:17:41Z",
       "last_reminded": 1796966153.5515902,
       "status": "open"
     },
@@ -2517,6 +2501,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T08:26:00Z",
+  "updated": "2026-12-11T08:30:30Z",
   "last_digest": 1796977194.7554867
 }
