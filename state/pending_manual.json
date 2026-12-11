@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T21:50:57Z"
+      "last_seen": "2026-12-11T21:57:45Z"
     },
     {
       "id": "user:e034e9b612c8",
@@ -82,12 +82,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] delete",
+      "title": "[live:telegraph] Complete the truncated paragraph and ensure the article ends with a proper conclusion or summary. Remove any unfinished fragments and verify",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T21:41:10Z"
+      "last_seen": "2026-12-11T21:54:52Z"
     },
     {
       "id": "user:1796972621",
@@ -2466,6 +2466,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T21:52:55Z",
+  "updated": "2026-12-11T21:59:50Z",
   "last_digest": 1797019932.8704689
 }
