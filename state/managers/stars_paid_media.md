@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 15:01 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 15:03 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 79 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T08:17] live manager: garbled - Live post shows raw Telegram embed script code instead of rendered content
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with actual post content from saanchitagents/12 or fix embed rendering
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T08:28] live manager: broken - Shows raw Telegram widget embed code instead of rendered post content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 79 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T09:30] live manager: garbled - Post displays raw Telegram embed script code instead of human-readable content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace with actual post text/media from saanchitagents/12 or properly rendered embed
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T09:32] live manager: garbled - The post contains only a broken script snippet without any readable content.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Remove the post entirely.
   - manager action: escalated: Mistral deep-check pending
 
