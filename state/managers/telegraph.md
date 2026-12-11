@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 09:41 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 55 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 09:48 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 56 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T03:31] live manager: garbled - Post cuts off mid-word at 'stochastici' instead of completing 'stochasticity'
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish with complete ending: 'the inherent stochasticity of molecular motion.'
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T03:35] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated thought.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 55 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T04:10] live manager: broken - Post cuts off mid-word ('stochastici') and mid-sentence at the end of the first section
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the truncated sentence ('the inherent stochasticity of molecular motion') and finish the paragraph before the next section header
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T04:13] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and unfinished thought.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the truncated final paragraph and republish; ensure the post ends with a proper conclusion, not a partial word.
   - manager action: escalated: Mistral deep-check pending
 
