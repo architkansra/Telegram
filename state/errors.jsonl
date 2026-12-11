@@ -1,6 +1,3 @@
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-11T12:29:50Z"}
-{"type": "error", "work": "pod_design_listing", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-11T12:30:13Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 33 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T12:31:23Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating it is incomplete and garbled.", "heal": "Remove the post from the live feed and replace it with a complete, properly formatted version once the full text is available.", "ts": "2026-12-11T12:31:33Z"}
 {"type": "error", "work": "affiliate_deals", "detail": "live manager: duplicate|broken - The post content is garbled and appears to duplicate the same message found in the other live posts (stars_paid_media and telegram_channel).", "heal": "Remove this post from the live feed.", "ts": "2026-12-11T12:31:37Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - The post ends abruptly with an incomplete sentence: \"Google spokesperson stated t\"", "heal": "Remove the incomplete post from the live feed.", "ts": "2026-12-11T12:31:41Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-11T20:11:03Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 35 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T20:13:30Z"}
 {"type": "error", "work": "pages", "detail": "commit fail state/pending_manual.json: HTTP 409", "heal": "", "ts": "2026-12-11T20:16:44Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 40 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T20:18:08Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - The post is truncated and incomplete, ending abruptly after \"Google spokesperson stated t\".", "heal": "Delete the post entirely and do not repost.", "ts": "2026-12-11T20:18:29Z"}
+{"type": "error", "work": "stars_paid_media", "detail": "live manager: duplicate - The post content is identical to the affiliate_deals Telegram post (t.me/saanchitagents/16).", "heal": "Remove this post from the live feed.", "ts": "2026-12-11T20:18:45Z"}
