@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796972064",
+      "title": "[live:stars_paid_media] Replace with actual post content from the Telegram message or fix publishing pipeline to render embed properly",
+      "category": "fix_order",
+      "since": "2026-12-11T06:54:24Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796972055",
+      "title": "[live:social] Republish with complete human-written content for social work",
+      "category": "fix_order",
+      "since": "2026-12-11T06:54:15Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796972047",
+      "title": "[live:telegraph] Complete the cut-off sentence ('six months') and republish full article",
+      "category": "fix_order",
+      "since": "2026-12-11T06:54:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796971280",
       "title": "[live:stars_paid_media] Replace with actual post content from Telegram message saanchitagents/12 \u2014 fetch the embedded message text/media and publish t",
       "category": "fix_order",
@@ -2498,6 +2522,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T06:52:07Z",
+  "updated": "2026-12-11T06:54:55Z",
   "last_digest": 1796966153.550015
 }
