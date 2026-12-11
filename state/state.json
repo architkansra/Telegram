@@ -39,7 +39,8 @@
     "apify": 1796927996.5045595,
     "rapidapi": 1796927996.5045595,
     "github_sponsors": 1796927996.5045595,
-    "mini_app": 1796927996.5045595
+    "mini_app": 1796927996.5045595,
+    "teepublic": 1796993325.6375437
   },
   "firedrill_done": [
     "ads_revenue",
@@ -66,7 +67,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1796993040.1668034,
+  "heartbeat": 1796993320.3592172,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-11",
@@ -82,7 +83,8 @@
       "hashnode": 2,
       "pinterest": 2,
       "telegram_channel": 2,
-      "affiliate_deals": 2
+      "affiliate_deals": 2,
+      "teepublic": 1
     },
     "posted": {
       "telegraph": 2,
@@ -99,7 +101,9 @@
       "pinterest": 1,
       "affiliate_deals": 1
     },
-    "draft": {},
+    "draft": {
+      "teepublic": 1
+    },
     "last_link": {
       "telegraph": "https://telegra.ph/Reconstructing-molecular-structures-with-AI---OpenAI-12-11-2",
       "stars_paid_media": "https://t.me/saanchitagents/12",
@@ -121,7 +125,8 @@
       "telegram_channel": "2026-12-11T09:14:17Z",
       "affiliate_deals": "2026-12-11T09:14:45Z",
       "devto": "2026-12-11T10:47:59Z",
-      "bluesky": "2026-12-11T10:48:10Z"
+      "bluesky": "2026-12-11T10:48:10Z",
+      "teepublic": "2026-12-11T12:48:59Z"
     }
   },
   "pace_mark": "2026-12-10",
