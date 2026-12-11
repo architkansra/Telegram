@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 08:41 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 44 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 08:46 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 45 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T02:14] live manager: broken - Post ends abruptly mid-word: 'the inherent stochastici' — clearly cut off before completing 'stochasticity' or 'stochastic nature'.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Restore the full ending of the post; ensure the final sentence completes cleanly and the article has a proper conclusion.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T02:25] live manager: broken - Post ends mid-word 'stochastici' — cut off before completing the final sentence about thermal fluctuation and stochasticity
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 44 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T03:10] live manager: broken - Post cuts off mid-sentence and mid-word at 'the inherent stochastici' — incomplete publication
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Republish the complete article with the full final sentence and any missing sections restored
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T03:13] live manager: broken - Post cuts off mid-word at 'stochastici' and mid-sentence — incomplete publication.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Restore the full ending: complete the word 'stochasticity' and finish the sentence/paragraph properly.
   - manager action: escalated: Mistral deep-check pending
 
