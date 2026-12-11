@@ -2264,6 +2264,30 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 108 — BRAIN ARMY: 6 naye free-quota brains (quota-over ka permanent ilaaj)
+   Research (Dec 2026): free LLM API landscape badal gaya - GitHub Models
+   band, Cerebras card-required. User ne naye keys banayi, maine wire kiya:
+   - OpenRouter (brain 5): 3 :free models rotation (deepseek-v3.1 / llama-3.3-
+      70b / qwen3-235b), model-unavailable pe next model. Secret
+      OPENROUTER_API_KEY.
+   - Mistral (brain 6): mistral-small-latest, Experiment tier ~1B tokens/mo.
+      Secret MISTRAL_API_KEY (config/passthrough pehle se tha).
+   - Cloudflare (brain 7): llama-3.1-8b via OpenAI-compat
+      /accounts/{id}/ai/v1/chat/completions. Secrets CLOUDFLARE_API_KEY +
+      CLOUDFLARE_ACCOUNT_ID.
+   - SambaNova (brain 8): Meta-Llama-3.3-70B-Instruct. Secret
+      SAMBANOVA_API_KEY.
+   - Cohere (brain 9): command-r7b-12-2024 via api.cohere.ai/compatibility
+      (OpenAI-format). Secret COHERE_API_KEY (trial key, 1K calls/mo).
+   - Z.ai (brain 10): glm-4.5-flash free. Secret ZAI_API_KEY.
+   Sab har brain-call chain me wired (brain, manager_review,
+   post_manager_review, ceo_fix, council - 8 sites har naye brain ke liye).
+   Cooldown pattern same (_cooldown_ok/_mark_brain_fail). Chain ab:
+   nim -> gemini -> groq -> openrouter -> mistral -> cloudflare -> sambanova
+   -> cohere -> zai -> github_models (dead, last resort).
+   Double-call sanity pass, bomb_scan 16/16 intact. User-side secrets still
+   being added; agle master report me brain-fail drop verify hoga.
+
 ### Round 107 — 3 bot-side bugs fixed (master report sweep, 06:54 UTC)
    1. watchdog commit fail: "Author identity unknown" - workflow checkout me
       git identity nahi thi, isliye state/watchdog/YYYY-MM-DD.md kabhi commit
