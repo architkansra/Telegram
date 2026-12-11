@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 15:09 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
+Updated: 15:15 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (8 recent)
+## Fails & wajah (9 recent)
 
 - [2026-12-11T09:14] approved deal content me koi Amazon affiliate link nahi mila (tag missing?)
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -43,6 +43,11 @@ Archive: drafts/affiliate_deals/2026-12-11-091444-reconstru
 - [2026-12-11T09:37] live manager: broken - Post shows raw Telegram embed widget code instead of actual content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace embed code with the actual text/content from the Telegram post saanchitagents/16
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T09:40] live manager: garbled - Post shows raw Telegram embed widget code instead of actual affiliate deal content
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace with proper affiliate deal description, link, and human-readable details
   - manager action: escalated: Mistral deep-check pending
 
 
