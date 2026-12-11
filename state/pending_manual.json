@@ -11,12 +11,12 @@
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] delete",
+      "title": "[live:devto] Remove the post from the live site",
       "category": "fix_order",
       "since": "2026-12-11T10:51:10Z",
       "last_reminded": 1796988078.1535203,
       "status": "open",
-      "last_seen": "2026-12-11T11:37:57Z"
+      "last_seen": "2026-12-11T11:39:38Z"
     },
     {
       "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
@@ -78,7 +78,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796988078.1535203,
       "status": "open",
-      "last_seen": "2026-12-11T11:37:49Z"
+      "last_seen": "2026-12-11T11:39:22Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -91,12 +91,12 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Remove the post from the live feed and replace it with a properly formatted, original version if needed.",
+      "title": "[live:stars_paid_media] Rewrite the post to clear, concise language, remove duplicate phrases, and format properly for readability.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T11:05:25Z"
+      "last_seen": "2026-12-11T11:39:26Z"
     },
     {
       "id": "user:5b47583b6a52",
@@ -109,12 +109,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Retrieve the complete article from the source, ensure the full text is present, and re\u2011publish the corrected version. If the full content ca",
+      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T11:37:53Z"
+      "last_seen": "2026-12-11T11:39:32Z"
     },
     {
       "id": "user:1796972621",
@@ -2493,6 +2493,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T11:38:06Z",
+  "updated": "2026-12-11T11:39:46Z",
   "last_digest": 1796988078.1512086
 }
