@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 17:41 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
+Updated: 17:43 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (8 recent)
+## Fails & wajah (9 recent)
 
 - [2026-12-11T10:51] live manager: duplicate - The post is a duplicate of the one found on the affiliate_deals channel.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -43,5 +43,10 @@ Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 - [2026-12-11T12:05] live manager: duplicate - The post is a duplicate of the one found on the telegram_channel.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the duplicate post to avoid confusion and maintain content integrity.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T12:12] live manager: duplicate - The post is a duplicate of the one found on the affiliate_deals channel.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the duplicate post to avoid content overlap.
   - manager action: escalated: human deep-check pending
 
