@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pod_design_listing
 
-Updated: 17:24 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
+Updated: 17:26 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (8 recent)
+## Fails & wajah (9 recent)
 
 - [2026-12-11T07:01] post gate dono baar reject (remake ke baad bhi): Content is incomplete — cuts off mid-sentence at 'OpenAI's fi' with no closing paragraph, call to action, or product details (sizing, fabric, care, pr
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -43,5 +43,10 @@ Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 - [2026-12-11T11:35] post gate dono baar reject (remake ke baad bhi): The draft ends abruptly mid-sentence, leaving the description incomplete and potentially confusing for readers. - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:56] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle dobara try karega
   - manager action: escalated: human deep-check pending
 
