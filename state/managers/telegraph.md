@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 09:16 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 49 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 09:19 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 50 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T03:01] live manager: broken - Article cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated thought
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the cut-off sentence and paragraph; publish the full finished article
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T03:05] live manager: broken - Post ends mid-sentence at 'inherent stochastici' — clearly cut off before completion
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 49 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T03:42] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — clearly truncated before completion.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Republish the full completed article; ensure the final sentence finishes (likely 'stochasticity' or 'stochastic nature') and the piece has a proper co
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T03:48] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and no conclusion
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off word ('stochasticity' or 'stochastic nature'), finish the paragraph, and add a proper concluding section before republishing
   - manager action: escalated: Mistral deep-check pending
 
