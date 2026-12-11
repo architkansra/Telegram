@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796959680",
+      "title": "[live:telegraph] Complete the cut-off sentence and republish full article",
+      "category": "fix_order",
+      "since": "2026-12-11T03:28:00Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796959674",
+      "title": "[live:stars_paid_media] Replace with the actual text/media from saanchitagents/12; if unavailable, delete this placeholder.",
+      "category": "fix_order",
+      "since": "2026-12-11T03:27:54Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796959070",
       "title": "[live:telegraph] Restore full article text from source or delete if unrecoverable",
       "category": "fix_order",
@@ -1779,6 +1795,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T03:25:43Z",
+  "updated": "2026-12-11T03:28:43Z",
   "last_digest": 1796955317.0555193
 }
