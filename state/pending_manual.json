@@ -1,6 +1,54 @@
 {
   "items": [
     {
+      "id": "user:1796947470",
+      "title": "[live:stars_paid_media] Replace the raw embed code with the actual text/media from t.me/saanchitagents/9 or write a native summary for stars_paid_medi",
+      "category": "fix_order",
+      "since": "2026-12-11T00:04:30Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947452",
+      "title": "[live:star_subscriptions] Replace with the actual text/content from t.me/saanchitagents/10 or delete this broken embed.",
+      "category": "fix_order",
+      "since": "2026-12-11T00:04:12Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947438",
+      "title": "[live:social] Provide the live post content or URL for the social work to evaluate",
+      "category": "fix_order",
+      "since": "2026-12-11T00:03:58Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947427",
+      "title": "[live:devto] Complete the cut-off sentence and add proper attribution/link to the EY whitepaper.",
+      "category": "fix_order",
+      "since": "2026-12-11T00:03:47Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947388",
+      "title": "[live:bluesky] Fetch and provide the actual Bluesky post URL/content for evaluation",
+      "category": "fix_order",
+      "since": "2026-12-11T00:03:08Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947377",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-11T00:02:57Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796947080",
       "title": "[live:wordpress] Delete this placeholder post entirely; it is not a real article.",
       "category": "fix_order",
@@ -45,14 +93,6 @@
       "title": "[x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo",
       "category": "other",
       "since": "2026-12-10T23:57:00Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796947019",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-10T23:56:59Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -1339,6 +1379,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-10T23:59:29Z",
+  "updated": "2026-12-11T00:05:25Z",
   "last_digest": 1796944362.0771444
 }
