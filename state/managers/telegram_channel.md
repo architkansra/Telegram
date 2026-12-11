@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 15:51 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
+Updated: 15:55 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (8 recent)
+## Fails & wajah (9 recent)
 
 - [2026-12-11T09:17] live manager: garbled - The live post shows raw Telegram embed widget code (`<script async src=...>`) instead of the actual message content — viewers see code, not the post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -43,5 +43,10 @@ Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 - [2026-12-11T10:20] live manager: garbled - The post contains only a script tag and the word 'Copy', lacking any meaningful content.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post entirely and replace it with a complete, human-written description of the Telegram channel content.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T10:24] live manager: garbled - The post content is incoherent and appears cut‑off, making it unreadable and unhelpful for readers.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and replace it with a clear, complete, and properly formatted version if needed.
   - manager action: escalated: human deep-check pending
 
