@@ -30,10 +30,6 @@ Status legend: `[ ] pending | [x] done`
 
 ## Phase 3 — Advanced (jab Phase 1-2 chal raha ho)
 
-- [x] **Gumroad** -> `GUMROAD_ACCESS_TOKEN`
-      gumroad.com signup (free) -> Advanced settings -> application -> Generate access token
-      (Draft2Digital REJECTED: $20 fee | Leanpub REJECTED: API sirf Pro paid plan me)
-      NOTE: Gumroad API product-create nahi karta — product publish 1 manual click, baaki automation pe
 - [x] **Apify** (actors becho) -> `APIFY_TOKEN`
       apify.com signup -> Settings -> Integrations -> API token
 - [ ] **RapidAPI** (API becho) -> apna Workers endpoint + `RAPIDAPI_APP_NAME`

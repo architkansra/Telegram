@@ -1013,7 +1013,6 @@ a{color:#00e6be}
 <h1>Saanchit Agents</h1>
 <p>AI agents wala automated earning system</p>
 <div class="card"><h3>Merch</h3><p>T-shirts &amp; designs (Printify)</p><a href="https://saanchitkannsra.printify.me" target="_blank">Visit store</a></div>
-<div class="card"><h3>Ebooks</h3><p>Guides &amp; prompt packs (Gumroad)</p><a href="https://gumroad.com" target="_blank">Coming up</a></div>
 <div class="card"><h3>Newsletter</h3><p>Weekly AI earning digest</p><a href="https://buttondown.email/saanchit" target="_blank">Subscribe</a></div>
 <p>24/7 automated - just approve</p>
 </body></html>"""
@@ -1129,115 +1128,6 @@ async def exec_printify(proposal: Proposal) -> str:
         )
 
 
-async def exec_gumroad(proposal: Proposal) -> str:
-    if not config.GUMROAD_ACCESS_TOKEN:
-        await _archive(proposal)
-        return _key_missing("Gumroad", ["GUMROAD_ACCESS_TOKEN"])
-    path = await _archive(proposal)
-    token = config.GUMROAD_ACCESS_TOKEN
-    async with httpx.AsyncClient(timeout=60) as client:
-        sales_resp = await client.get(
-            "https://api.gumroad.com/v2/sales",
-            params={"access_token": token},
-        )
-        sales = sales_resp.json().get("sales", []) if sales_resp.status_code == 200 else []
-        total = sum(float(s.get("price", 0)) for s in sales) / 100
-        products_res = await client.get(
-            "https://api.gumroad.com/v2/products",
-            params={"access_token": token},
-        )
-        products = products_res.json().get("products", []) if products_res.status_code == 200 else []
-        drafts = [p for p in products if not p.get("published")]
-        if drafts:
-            stuck = drafts[0]
-            enable = await client.put(
-                f"https://api.gumroad.com/v2/products/{stuck.get('id')}/enable",
-                params={"access_token": token},
-            )
-            if enable.status_code in (200, 201):
-                return _archived(
-                    f"Gumroad purana draft product LIVE kar diya (duplicate nahi banaya): "
-                    f"{stuck.get('short_url') or stuck.get('name')} "
-                    f"({len(drafts) - 1} aur draft bache). Sales ab tak: {len(sales)}, ${total:.2f}. "
-                    f"Draft backup: {path}",
-                    path,
-                )
-            return _archived(
-                f"Gumroad draft enable fail ({enable.status_code}): {enable.text[:200]} "
-                f"{len(drafts)} draft pade hain - payout/email confirm karo. Draft safe: {path}",
-                path,
-            )
-        create = await client.post(
-            "https://api.gumroad.com/v2/products",
-            params={"access_token": token},
-            data={
-                "name": _title(proposal)[:80],
-                "price": "499",
-                "description": proposal.payload.get("content", proposal.body)[:5000],
-            },
-        )
-        if create.status_code not in (200, 201):
-            return _archived(
-                f"Gumroad product create fail ({create.status_code}): {create.text[:200]} "
-                f"Sales ab tak: {len(sales)}, ${total:.2f}. Draft safe: {path}",
-                path,
-            )
-        data = create.json().get("data") or create.json()
-        product = data.get("product", data) if isinstance(data, dict) else {}
-        product_id = product.get("id", "")
-        if product_id:
-            try:
-                body = proposal.payload.get("content", proposal.body)
-                presign = await client.post(
-                    "https://api.gumroad.com/v2/uploads/presign",
-                    params={"access_token": token},
-                    data={"name": f"{product.get('permalink', 'ebook') or 'ebook'}.txt", "file_size": str(len(body.encode()))},
-                )
-                if presign.status_code in (200, 201):
-                    upload = presign.json().get("data") or presign.json()
-                    upload_url = upload.get("presigned_url") or upload.get("url") or ""
-                    upload_id = upload.get("id", "")
-                    if upload_url and upload_id:
-                        await client.put(upload_url, content=body.encode(), headers={"Content-Type": "text/plain"})
-                        await client.post(
-                            f"https://api.gumroad.com/v2/uploads/{upload_id}/complete",
-                            params={"access_token": token},
-                        )
-                        await client.put(
-                            f"https://api.gumroad.com/v2/products/{product_id}",
-                            params={"access_token": token},
-                            data={"files[]": upload_id},
-                        )
-            except Exception as exc:
-                logging.warning("gumroad file attach skipped: %s", exc)
-                try:
-                    import errorbox
-
-                    errorbox.record_error(
-                        "gumroad",
-                        f"product FILE ATTACH fail - bina design file ke product live ho sakta hai: {type(exc).__name__}: {str(exc)[:120]}",
-                        heal="gumroad dashboard me file manually attach karo",
-                    )
-                except Exception:
-                    pass
-    published = product.get("published")
-    warning = data.get("warning") or product.get("warning")
-    url = product.get("short_url") or product.get("preview_url") or ""
-    sales_note = f"Sales ab tak: {len(sales)}, ${total:.2f}. "
-    if published:
-        return _archived(
-            f"Gumroad product ZERO-CLICK LIVE ho gaya! \U0001f389 {url} {sales_note}Draft backup: {path}",
-            path,
-        )
-    note = f" Warning: {str(warning)[:350]}" if warning else ""
-    return _archived(
-        f"Gumroad product ban gaya (draft me hai){note}. "
-        f"Payout method connect karke PUT /products/:id/enable ya dashboard se publish karo. "
-        f"{sales_note}Draft backup: {path}",
-        path,
-    )
-
-
 def _split_tweets(content: str, limit: int = 5) -> list:
     import re as re_mod
 
@@ -1270,7 +1160,6 @@ def _split_tweets(content: str, limit: int = 5) -> list:
 EXECUTORS = {
     "telegraph": exec_telegraph,
     "printify": exec_printify,
-    "gumroad": exec_gumroad,
     "devto": exec_devto,
     "hashnode": exec_hashnode,
     "pinterest": exec_pin,

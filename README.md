@@ -28,7 +28,6 @@ GitHub Actions cron (har 30 min, zero cost)
 | Bluesky | Social posts | bsky.app |
 | Tumblr | Blog posts | tumblr.com |
 | Buttondown | Newsletter digest | buttondown.email/saanchit |
-| Gumroad | Digital products (ebook/packs) | gumroad.com |
 | itch.io | Game/asset product specs + uploads | itch.io |
 | Printify | Print-on-demand designs | printify.com pop-up store |
 | Draft2Digital | Ebook distribution | draft2digital.com |

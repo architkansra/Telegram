@@ -67,8 +67,6 @@ CATALOG = [
          ["Motivational quote tees", "AI humor merch", "Minimalist slogan designs"]),
     Work("itchio", "itch.io product", 216000, "product", ["ITCHIO_API_KEY"],
          ["Notion-style templates", "Prompt packs", "Indie toolkits"]),
-    Work("gumroad", "Gumroad launch plan", 216000, "ebook", ["GUMROAD_ACCESS_TOKEN"],
-         ["Beginner guide to AI income", "Automation playbook", "Agent prompt pack"]),
     Work("apify", "Apify actor spec", 604800, "spec", ["APIFY_TOKEN"],
          ["Price tracker actor", "Deal scraper actor", "Review collector actor"]),
     Work("rapidapi", "RapidAPI listing", 604800, "spec", [],
@@ -79,7 +77,7 @@ CATALOG = [
          ["Storefront mini app build"]),
 ]
 
-BIG_BRAIN_JOBS = {"article", "gumroad", "itchio", "printify"}
+BIG_BRAIN_JOBS = {"article", "itchio", "printify"}
 
 
 def _content_fp(text: str) -> str:

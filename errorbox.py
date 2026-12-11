@@ -83,7 +83,6 @@ _PLATFORM_DOMAINS = {
     "telegraph": ("telegra.ph",),
     "stars_paid_media": ("t.me", "telegram.me"),
     "star_subscriptions": ("t.me", "telegram.me"),
-    "gumroad": ("gumroad.com",),
     "itchio": ("itch.io",),
     "printify": ("printify",),
     "apify": ("apify.com",),
@@ -389,45 +388,6 @@ async def check_earnings(state: dict) -> list:
 
     earnings = state.setdefault("earnings", {})
     events = []
-
-    if config.GUMROAD_ACCESS_TOKEN:
-        try:
-            async with httpx.AsyncClient(timeout=20) as client:
-                res = await client.get(
-                    "https://api.gumroad.com/v2/sales",
-                    params={"access_token": config.GUMROAD_ACCESS_TOKEN},
-                )
-            if res.status_code == 200:
-                count = len(res.json().get("sales", []))
-                prev = earnings.get("gumroad", 0)
-                if count > prev:
-                    events.append(("gumroad", f"{count - prev} nayi sale! total {count}"))
-                earnings["gumroad"] = count
-            else:
-                record_error("earnings", f"gumroad poll fail HTTP {res.status_code}")
-        except Exception as exc:
-            record_error("earnings", f"gumroad poll error {type(exc).__name__}")
-
-        try:
-            async with httpx.AsyncClient(timeout=20) as client:
-                prods = await client.get(
-                    "https://api.gumroad.com/v2/products",
-                    params={"access_token": config.GUMROAD_ACCESS_TOKEN, "limit": 50},
-                )
-            if prods.status_code == 200:
-                products = prods.json().get("products", [])
-                drafts = [p for p in products if not p.get("published", True)]
-                if drafts:
-                    names = ", ".join((p.get("name") or "?")[:40] for p in drafts[:3])
-                    record_error(
-                        "gumroad",
-                        f"{len(drafts)} product abhi bhi DRAFT me atke hain ({names})",
-                        heal="payout method connect + email confirm hona chahiye - next run auto-enable try karega",
-                    )
-            else:
-                record_error("earnings", f"gumroad products poll fail HTTP {prods.status_code}")
-        except Exception as exc:
-            record_error("earnings", f"gumroad products poll error {type(exc).__name__}")
 
     if config.BUTTONDOWN_API_KEY:
         try:
