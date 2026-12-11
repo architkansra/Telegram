@@ -2,11 +2,12 @@
   "items": [
     {
       "id": "user:97b6d0f29127",
-      "title": "[live:bluesky] Remove the bluesky post from the live feed and ensure only the telegram_channel version remains visible.",
+      "title": "[live:bluesky] Remove the post from the live feed",
       "category": "fix_order",
       "since": "2026-12-11T10:53:18Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "last_seen": "2026-12-11T10:55:52Z"
     },
     {
       "id": "user:a1574c625990",
@@ -15,7 +16,7 @@
       "since": "2026-12-11T10:51:10Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T10:53:20Z"
+      "last_seen": "2026-12-11T10:56:51Z"
     },
     {
       "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
@@ -54,12 +55,12 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Clean up the text: remove duplicate phrases, correct grammar, and present a clear, concise description of the channel and its benefits. Ensu",
+      "title": "[live:telegram_channel] Rewrite the post to clearly state the purpose, include a proper title, a concise description of the AI earning tips, and a correct call\u2011to\u2011a",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T10:47:12Z"
+      "last_seen": "2026-12-11T10:55:23Z"
     },
     {
       "id": "user:9a727793f79f",
@@ -77,7 +78,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T10:53:05Z"
+      "last_seen": "2026-12-11T10:54:48Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -90,12 +91,12 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Remove the Telegram link and the mention of Telegram in the post.",
+      "title": "[live:stars_paid_media] Remove the post from the live feed and replace it with a properly formatted, complete version if available.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T10:51:13Z"
+      "last_seen": "2026-12-11T10:54:59Z"
     },
     {
       "id": "user:5b47583b6a52",
@@ -108,12 +109,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the incomplete post and replace it with a fully published, properly formatted version once the full content is available.",
+      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T10:53:13Z"
+      "last_seen": "2026-12-11T10:55:31Z"
     },
     {
       "id": "user:1796972621",
@@ -2492,6 +2493,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T10:53:34Z",
+  "updated": "2026-12-11T10:57:30Z",
   "last_digest": 1796977194.7554867
 }
