@@ -1,10 +1,10 @@
-📊 MASTER REPORT — 11 Dec 2026, 22:12 IST (har 30 min) | build ad836be
+📊 MASTER REPORT — 11 Dec 2026, 22:38 IST (har 30 min) | build bb413c8
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 29 min pehle
-🔁 Runs 24h: 21 ok / 0 fail / 8 cancel (24h)
+🤖 Bot: ALIVE (3 min pehle run)
+⚙️ Last Actions: in_progress, 3 min pehle
+🔁 Runs 24h: 20 ok / 0 fail / 9 cancel (24h)
 ⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
@@ -18,15 +18,14 @@
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x84, auditor x71, devto x42) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x84, auditor x73, devto x43) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 29 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 308 (/reminders se list)
    ⚠️ overdue works: wordpress (22h)
-   ⚠️ escalations pending (human/manual): auditor x20, audit_process x16, expiry x16, social x14, pages x12, suggestion_manager x11
+   ⚠️ escalations pending (human/manual): auditor x19, expiry x16, suggestion_manager x16, audit_process x15, social x12, pages x12
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -41,8 +40,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x15, auditor x14, stars_paid_media x7
-   events: manager_escalate x199, live_delete_fail x1
+💣 BOMBS 24h: 60 total - brain x16, auditor x14, stars_paid_media x7
+   events: manager_escalate x199, live_delete x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -60,7 +59,10 @@ Issues: 1 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 8 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 0 fix/delete (bombs + reminders me bhi gaye)
+Orders: 1 fix/delete (bombs + reminders me bhi gaye)
+
+🔴 Theek-karo/hatao orders:
+- [stars_paid_media]: DELETE (garbled): The post content is incoherent and appears to be a broken or garbled copy of a newsletter link, lack
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -71,22 +73,22 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 22:12 IST | Focus: BUG HUNT | Independent reports: 2/13 | Round: 167
+Updated: 22:38 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 2/13 | Round: 161
 
 ### nim
-**Fix 1:** Brain core refactor - 84 errors show decision engine crashing on null inputs/timeout retries; add circuit-breaker + structured logging to every think() call  
-**Fix 2:** Auditor validation pipeline - 71 errors from stale schema checks on affiliate_deals/stars_paid_media; migrate to versioned contracts with auto-rollback on mismatch  
-**Fix 3:** Devto+Telegraph publish wrapper - 81 combined errors from rate-limit 429s and markdown sanitization; implement exponential backoff + pre-flight render test  
-**Most broken right now:** Brain (84 errors) - central decision engine failing silently, cascading into auditor, devto, telegraph, telegram_channel all downstream
+**3 Hands-Free Guards (Priority Order):**
+1. **Pre-Flight Validation Pipeline** — Har work ke `execute()` se pehle ek `validate()` stage jisme: platform schema check (character limits, required fields, media specs), content hash dedup check (Redis/Bloom filter last 30 din), broken link/media probe (HEAD request), policy keyword scan (spam/ban triggers), auth token freshness verify — sirf `validate() == PASS` pe hi post API call fire hota hai.
+2. **Circuit Breaker + Health Gate** — Har platform ke liye ek shared `HealthGate` (per-brain singleton) jo pre-flight me check karta: API reachable (2s timeout), rate limit headroom > 20%, auth token valid > 1 hr, recent error rate < 5% (sliding 10 min window) — koi bhi fail = work **skip + requeue** (no bomb, no post), auto-retry next cycle.
+3. **Immutable Content Fingerprint Ledger** — Har published piece ka `content_fingerprint` (title+body+m
 ### zai
-1. Brain system fix karo - 84 errors hai, yeh sabse zyada critical hai, decision-making system mein update lagao
-2. Auditor system repair karo - 71 errors, content quality check karne mein fail ho raha hai
+1. Pre-posting validation system implement karo jo content ko platform-specific requirements aur quality standards ke against check kare before posting.
+2. Automated error recovery system add karo jo common error patterns detect karke fixes bina manual intervention se apply kare.
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔔 PENDING MANUAL: 308 items (0 remind hone wale)
    • [fix_order] [live:bluesky] Remove the post from the live feed.
-   • [fix_order] [live:devto] Remove the incomplete post from the live site.
+   • [fix_order] [live:devto] Complete the missing section with a proper conclusion, ensuring the article e
    • [setup] pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakt
    • [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 4
    • [fix_order] [live:telegram_channel] Rewrite the post to provide a clear, complete description of the A
