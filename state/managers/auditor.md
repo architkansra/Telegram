@@ -1,57 +1,57 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 15:45 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 15:49 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 17 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
 
 - [2026-12-11T09:50] watchdog stale: 24 min
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:54] watchdog stale: 28 min
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:59] watchdog stale: 33 min
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:01] watchdog stale: 36 min
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:04] watchdog stale: 38 min
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:05] watchdog stale: 39 min
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:07] watchdog stale: 41 min
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:09] watchdog stale: 43 min
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:12] watchdog stale: 46 min
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:14] watchdog stale: 48 min
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
