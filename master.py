@@ -37,15 +37,30 @@ def _brains_line() -> str:
     try:
         import llm
 
+        brain_defs = (
+            ("NVIDIA", config.NVIDIA_API_KEY, "nim"),
+            ("Gemini", config.GEMINI_API_KEY, "gemini"),
+            ("Groq", config.GROQ_API_KEY, "groq"),
+            ("OpenRouter", config.OPENROUTER_API_KEY, "openrouter"),
+            ("Mistral", config.MISTRAL_API_KEY, "mistral"),
+            ("Cloudflare", config.CLOUDFLARE_API_KEY, "cloudflare"),
+            ("SambaNova", config.SAMBANOVA_API_KEY, "sambanova"),
+            ("Cohere", config.COHERE_API_KEY, "cohere"),
+            ("Z.ai", config.ZAI_API_KEY, "zai"),
+            ("DeepSeek", config.DEEPSEEK_API_KEY, "deepseek"),
+            ("Jina", config.JINA_API_KEY, "jina"),
+            ("GitHub", config.GITHUB_TOKEN, "github_models"),
+        )
         parts = []
-        for label, key in (
-            ("NVIDIA", config.NVIDIA_API_KEY),
-            ("Gemini", config.GEMINI_API_KEY),
-            ("Groq", config.GROQ_API_KEY),
-            ("GitHub", config.GITHUB_TOKEN),
-        ):
-            parts.append(f"{label} {'✅' if key else '❌'}")
-        cold = [n for n, ok in (("NVIDIA", llm._cooldown_ok("nim")), ("Gemini", llm._cooldown_ok("gemini")), ("Groq", llm._cooldown_ok("groq")), ("GitHub", llm._cooldown_ok("github_models"))) if not ok]
+        cold = []
+        for label, key, cid in brain_defs:
+            if not key:
+                parts.append(f"{label} ❌")
+            elif not llm._cooldown_ok(cid):
+                parts.append(f"{label} 🧊")
+                cold.append(label)
+            else:
+                parts.append(f"{label} ✅")
         line = "🧠 Brains: " + " | ".join(parts)
         if cold:
             line += " (🧊 cooldown: " + ", ".join(cold) + ")"
