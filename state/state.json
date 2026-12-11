@@ -15,7 +15,7 @@
     ]
   },
   "last_run": {
-    "article": 1796957024.2045138,
+    "article": 1796971567.3335488,
     "social": 1796960622.2588897,
     "report": 1796968122.8214204,
     "devto": 1796957024.2045138,
@@ -66,7 +66,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1796971364.894413,
+  "heartbeat": 1796971562.0646698,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-11",
@@ -76,7 +76,7 @@
       "social": 2,
       "telegraph": 2,
       "stars_paid_media": 2,
-      "article": 1,
+      "article": 2,
       "devto": 1,
       "bluesky": 1,
       "hashnode": 1,
@@ -87,7 +87,8 @@
     "posted": {
       "telegraph": 2,
       "stars_paid_media": 1,
-      "social": 1
+      "social": 1,
+      "article": 1
     },
     "failed": {
       "printify": 29,
@@ -104,7 +105,8 @@
       "telegraph": "2026-12-11T06:43:26Z",
       "stars_paid_media": "2026-12-11T00:54:50Z",
       "social": "2026-12-11T03:44:34Z",
-      "hashnode": "2026-12-11T04:22:48Z"
+      "hashnode": "2026-12-11T04:22:48Z",
+      "article": "2026-12-11T06:50:50Z"
     }
   },
   "pace_mark": "2026-12-10",
