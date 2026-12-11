@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 11:54 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
+Updated: 11:57 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (9 recent)
-
-- [2026-12-10T22:18] live manager: broken - Post shows generic WordPress.com landing page placeholder text ('A bright idea, coming soon... Log in Start a website') instead of actual published article content
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace this placeholder content with a real, complete article or delete the post if not ready to publish
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (8 recent)
 
 - [2026-12-10T22:38] live manager: robotic - This is the default WordPress.com landing page placeholder text, not an actual published post — generic marketing copy with zero specific content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
