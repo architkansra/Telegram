@@ -1,9 +1,3 @@
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-11T07:44:25Z"}
-{"type": "error", "work": "pages", "detail": "commit fail state/managers/hashnode.md: HTTP 500", "heal": "", "ts": "2026-12-11T07:47:04Z"}
-{"type": "error", "work": "watchdog", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-11T07:48:04Z"}
-{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-11T07:48:16Z"}
-{"type": "error", "work": "pages", "detail": "commit fail state/master/2026-12-11.md: HTTP 409", "heal": "", "ts": "2026-12-11T07:48:31Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: broken - Post ends mid-sentence: 'something that would have taken a post‑doc six mon' — clearly truncated.", "heal": "Complete the truncated sentence and paragraph, or delete the post if source content is unavailable.", "ts": "2026-12-11T07:51:03Z"}
 {"type": "error", "work": "social", "detail": "live manager: broken - Live post content is completely empty/missing — nothing to evaluate.", "heal": "Replace with actual published post content (text, media, captions) before re-check.", "ts": "2026-12-11T07:51:11Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: broken - Post shows raw Telegram embed script code instead of rendered content or human-readable text", "heal": "Replace with actual post content from the Telegram message (saanchitagents/12) — extract text, media, and context; publish as proper viewer-friendly post", "ts": "2026-12-11T07:51:25Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete", "heal": "Complete the cut-off sentence (likely 'six months') and remove the duplicate title line at the top", "ts": "2026-12-11T07:54:58Z"}
@@ -398,3 +392,9 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 25 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T13:13:54Z"}
 {"type": "error", "work": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'", "heal": "post delete/fix karo - agli cycle repost karegi", "ts": "2026-12-11T13:13:58Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 27 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T13:15:38Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 29 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T13:17:56Z"}
+{"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content is incomplete, disjointed, and appears to be a promotional snippet rather than a coherent, human‑written article.", "heal": "Remove this post from the live feed and replace it with a properly formatted, complete article that follows the work’s guidelines.", "ts": "2026-12-11T13:19:00Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-11T13:19:01Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: garbled - Incomplete sentence ending with \"six mon\" indicates a broken or cut‑off post", "heal": "Delete the post", "ts": "2026-12-11T13:19:06Z"}
+{"type": "error", "work": "affiliate_deals", "detail": "live manager: garbled - The post content is incomplete and poorly formatted, making it unreadable and unhelpful for readers.", "heal": "Remove this post from the live feed and do not repost until a clear, complete version is available.", "ts": "2026-12-11T13:19:08Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - The post is cut off mid-sentence and lacks completion, making it unusable.", "heal": "Remove the incomplete post from the live feed.", "ts": "2026-12-11T13:19:11Z"}
