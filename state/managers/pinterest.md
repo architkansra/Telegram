@@ -1,12 +1,6 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 13:41 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 1 | Events: 0 | autofix 0 / manual 1 / escalate 0
+Updated: 13:46 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 0 | Events: 0 | autofix 0 / manual 0 / escalate 0
 
-## Fails & wajah (1 recent)
-
-- [2026-12-10T23:42] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
-  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to Mistral/manual
-  - heal: post delete/fix karo - agli cycle repost karegi
-  - manager action: escalated: human/Mistral ko over (report me likha hai)
-
+## Koi fail nahi ✅
