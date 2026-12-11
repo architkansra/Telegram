@@ -1801,15 +1801,6 @@
       "status": "open"
     },
     {
-      "id": "setup:x:x token nahi mila: refresh fail (400): {\"error\":\"invalid_req",
-      "title": "x: setup/secret fail - X token nahi mila: refresh fail (400): {\"error\":\"invalid_request\",\"error_description\":\"Value passed ",
-      "category": "setup",
-      "since": "2026-12-10T21:34:54Z",
-      "last_reminded": 1796944362.078475,
-      "status": "done",
-      "resolved": "auto: setup error ledger me nahi raha"
-    },
-    {
       "id": "user:1796938416",
       "title": "[live:stars_paid_media] Replace embed code with actual post text/media or fix embedding so content displays properly for viewers.",
       "category": "fix_order",
@@ -2219,6 +2210,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T05:01:53Z",
+  "updated": "2026-12-11T05:08:15Z",
   "last_digest": 1796955317.0555193
 }
