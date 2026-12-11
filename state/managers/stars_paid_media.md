@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 09:07 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 50 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 09:11 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 51 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T02:49] live manager: broken - Raw Telegram embed script code published instead of rendered post content — viewers see widget markup, not the actual message.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish with proper Telegram embed rendering (ensure widget JS loads and post displays) or replace with screenshot/text summary of the referenced po
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T02:52] live manager: garbled - Post shows raw Telegram embed widget code instead of rendered content — viewers see HTML/JS snippet, not the actual post
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 50 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T03:35] live manager: broken - Live post displays raw Telegram embed script code instead of rendered widget content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Fix embed implementation so Telegram widget renders properly for viewers; if unsupported, replace with screenshot and link to original post.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T03:39] live manager: garbled - Post shows raw Telegram widget embed script and UI chrome ('Download Context Embed View In Channel Copy') instead of rendered content or human-readable summary.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace the raw embed code with the actual Telegram post text/media content, or ensure the widget renders properly on the live page. If the source pos
   - manager action: escalated: Mistral deep-check pending
 
