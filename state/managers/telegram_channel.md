@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 03:03 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:06 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T15:31] live manager: garbled - The post content appears incomplete and poorly formatted, lacking clear structure and proper punctuation.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to provide a clear, complete description of the AI earning tips, include proper links, and ensure the title and body are coherent and
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T15:44] live manager: duplicate - The post is a duplicate of the original, with only minor changes in the URL and the addition of the word 'right away' at the end.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T21:13] live manager: garbled - The post title and description are poorly formatted and contain repeated phrases, making it unreadable and confusing for readers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the title and description to be clear, concise, and free of repetition. Ensure the post includes a proper call‑to‑action, correct links, and a
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T21:35] live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and meaning.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed.
   - manager action: escalated: human deep-check pending
 
