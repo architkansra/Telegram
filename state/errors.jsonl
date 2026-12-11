@@ -1,7 +1,3 @@
-{"type": "error", "work": "wordpress", "detail": "live manager: off_topic - This is WordPress.com's default landing page marketing copy, not an actual published post for the work.", "heal": "Replace with real editorial content specific to this work; remove generic platform boilerplate.", "ts": "2026-12-10T23:06:28Z"}
-{"type": "error", "work": "bluesky", "detail": "live manager: other - No Bluesky post content provided for evaluation — cannot judge missing post", "heal": "Provide the actual Bluesky post URL or full text content to evaluate", "ts": "2026-12-10T23:06:34Z"}
-{"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at the end: 'Source: EY, \"The Agentic AI Paradox: Control Isn't a Brake, It''", "heal": "Republish the complete article with the full source citation and any missing concluding sections.", "ts": "2026-12-10T23:06:48Z"}
-{"type": "error", "work": "social", "detail": "live manager: other - No live post content provided for social work — cannot judge without the actual published text.", "heal": "Provide the live social post content (text + link) so I can peek and judge against sibling posts.", "ts": "2026-12-10T23:07:01Z"}
 {"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-10T23:07:05Z"}
 {"type": "error", "work": "gumroad", "detail": "1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "heal": "payout method connect + email confirm hona chahiye - next run auto-enable try karega", "ts": "2026-12-10T23:08:15Z"}
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-10T23:09:35Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-11T07:20:20Z"}
 {"type": "error", "work": "brain", "detail": "cloudflare: HTTP 401", "heal": "", "ts": "2026-12-11T07:23:38Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 410", "heal": "", "ts": "2026-12-11T07:23:38Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete final paragraph.", "heal": "Complete the cut-off sentence (likely 'six months') or trim to a clean ending before 'We finished the final refinement in three weeks'.", "ts": "2026-12-11T07:28:12Z"}
+{"type": "error", "work": "social", "detail": "live manager: broken - No post content provided - the live post appears empty/missing", "heal": "Provide the actual published post content for evaluation", "ts": "2026-12-11T07:28:15Z"}
+{"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - Post shows raw Telegram embed script instead of rendered content.", "heal": "Replace with actual text/media from the referenced Telegram post (saanchitagents/12) or delete if unavailable.", "ts": "2026-12-11T07:28:27Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-11T07:28:31Z"}
