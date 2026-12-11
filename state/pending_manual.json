@@ -2,30 +2,30 @@
   "items": [
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Delete this broken embed code snippet; fetch and publish the actual content from t.me/saanchitagents/12 or remove slot.",
+      "title": "[live:stars_paid_media] Remove the post entirely",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:14:20Z"
+      "last_seen": "2026-12-11T07:17:42Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Provide the actual published post text for review.",
+      "title": "[live:social] Delete this empty post immediately and republish with the intended social content.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:14:07Z"
+      "last_seen": "2026-12-11T07:17:41Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the cutoff sentence (likely 'six months') and remove the duplicate title line 'Reconstructing molecular structures with AI - OpenAI",
+      "title": "[live:telegraph] Complete the cut-off sentence (likely 'six months') and republish full article.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:14:04Z"
+      "last_seen": "2026-12-11T07:17:32Z"
     },
     {
       "id": "user:1796972621",
@@ -2549,6 +2549,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T07:14:29Z",
+  "updated": "2026-12-11T07:17:45Z",
   "last_digest": 1796966153.550015
 }
