@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: printify
 
-Updated: 14:11 IST | Aaj: 0 posted / 38 failed / 0 draft
-Errors (ledger): 37 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 14:18 IST | Aaj: 0 posted / 39 failed / 0 draft
+Errors (ledger): 38 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T05:57] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-055740-reconstructing-molecular-structures-with-ai-openai.md
-Archive: drafts/printify/2026-12-11-055740-rec
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T06:11] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-061136-reconstructing-molecular-structures-with-ai-openai.md
 Archive: drafts/printify/2026-12-11-061136-rec
@@ -51,6 +46,11 @@ Archive: drafts/printify/2026-12-11-063304-rec
 
 - [2026-12-11T08:00] execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T08:48] dry-run executor fail (POD design listing: Anthropic says ‘catastrophic’ AI risks have grown since last): UnboundLocalError: cannot access local variable 'blueprint_id' where it is not associated with
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: executor code check karo - approve karne se pehle pakda gaya
   - manager action: escalated: Mistral deep-check pending
 
 
