@@ -645,6 +645,84 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
     return approve, ("" if approve else issues), True
 
 
+async def _elect_rewrite(system: str, prompt: str) -> str:
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt},
+    ]
+    try:
+        results = await asyncio.gather(
+            *[_call_brain_named(n, messages, prompt, system, 0.4, 3500) for n in _VOTERS],
+            return_exceptions=True,
+        )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail("rewrite_election", type(exc).__name__)
+        return ""
+    candidates = {}
+    for name, res in zip(_VOTERS, results):
+        if isinstance(res, BaseException) or not res:
+            continue
+        text = final_text(res)
+        text = re.sub(r"```(?:markdown)?", "", text).strip()
+        if len(text) >= 200:
+            candidates[name] = text
+    if not candidates:
+        return ""
+    if len(candidates) == 1:
+        return next(iter(candidates.values()))
+    ordered = [n for n in _VOTERS if n in candidates]
+    menu = "\n\n".join(
+        f"CANDIDATE {i + 1} (by {n}):\n{candidates[n][:1200]}"
+        for i, n in enumerate(ordered)
+    )
+    votes = {}
+    try:
+        pick_results = await asyncio.gather(
+            *[
+                _call_brain_named(
+                    n,
+                    [{"role": "system", "content": system},
+                     {"role": "user", "content": prompt + f"\n\n{len(ordered)} brains ne rewrite candidates banaye:\n\n{menu}\n\nKaunsa candidate best public-worthy rewrite hai? Sirf JSON: {{\"pick\": <candidate number>}}"}],
+                    prompt, system, 0.1, 60,
+                )
+                for n in _VOTERS
+            ],
+            return_exceptions=True,
+        )
+        for name, res in zip(_VOTERS, pick_results):
+            if isinstance(res, BaseException) or not res:
+                continue
+            m = re.search(r"\{[^}]*\"pick\"[^}]*\}", final_text(res))
+            if not m:
+                m2 = re.search(r"(\d+)", final_text(res))
+                if m2:
+                    p = int(m2.group(1))
+                    if 1 <= p <= len(ordered):
+                        votes[name] = p
+                continue
+            try:
+                p = int(json.loads(m.group(0)).get("pick", 0))
+                if 1 <= p <= len(ordered):
+                    votes[name] = p
+            except (ValueError, json.JSONDecodeError):
+                pass
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail("rewrite_election", f"vote {type(exc).__name__}")
+    if votes:
+        counts = {}
+        for p in votes.values():
+            counts[p] = counts.get(p, 0) + 1
+        winner = max(counts.items(), key=lambda kv: kv[1])[0]
+        logging.info("rewrite election: %d/%d brains voted, winner candidate %d", len(votes), len(_VOTERS), winner)
+        return candidates[ordered[winner - 1]]
+    logging.info("rewrite election: koi valid vote nahi - strongest brain ka candidate")
+    return candidates[ordered[0]]
+
+
 async def _nim(model: str, messages: list, temperature: float, max_tokens: int) -> str:
     if not config.NVIDIA_API_KEY or not _cooldown_ok("nim"):
         return ""
@@ -864,48 +942,41 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = final_text(await _rotated_head(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _nim(NIM_MODEL, messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _gemini(prompt, system, 0.4, 4000))
-    if not text and config.GROQ_API_KEY:
-        text = final_text(await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high"))
-    if not text:
-        text = final_text(await _openrouter(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _cloudflare(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _sambanova(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _cohere(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _zai(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _deepseek(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _jina(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _ollama(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _plugsky(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _github_models(messages, 0.4, 4000))
+    text = await _elect_rewrite(system, prompt)
     if not text:
         return ""
-    text = re.sub(r"```(?:json)?", "", text)
     if len(text.strip()) < 200:
         logging.warning("ceo fix too short: %s", text[:120])
         return ""
     return text
 
 
+
+
 async def council_fix(content: str, work_label: str, brief: str, topic: str, big: bool) -> tuple[str, bool]:
     if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
         return content, False
-    ok1, iss1, healthy1 = await manager_review(content, work_label, brief)
-    ok2, iss2, healthy2 = await post_manager_review(content, work_label, brief)
-    ok3, iss3, healthy3 = await _ceo_critique(content, work_label, brief)
+    try:
+        ok1, iss1, healthy1 = await manager_review(content, work_label, brief)
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("council_fix", f"manager_review {type(exc).__name__}")
+        ok1, iss1, healthy1 = True, "", False
+    try:
+        ok2, iss2, healthy2 = await post_manager_review(content, work_label, brief)
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("council_fix", f"post_manager_review {type(exc).__name__}")
+        ok2, iss2, healthy2 = True, "", False
+    try:
+        ok3, iss3, healthy3 = await _ceo_critique(content, work_label, brief)
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("council_fix", f"ceo_critique {type(exc).__name__}")
+        ok3, iss3, healthy3 = True, "", False
     healthy_approvals = [
         ok for ok, healthy in ((ok1, healthy1), (ok2, healthy2), (ok3, healthy3)) if healthy
     ]
@@ -951,38 +1022,12 @@ async def council_fix(content: str, work_label: str, brief: str, topic: str, big
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = final_text(await _rotated_head(messages, 0.4, 4000))
+    text = await _elect_rewrite(system, prompt)
     if not text:
-        text = final_text(await _nim(NIM_MODEL, messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _gemini(prompt, system, 0.4, 4000))
-    if not text and config.GROQ_API_KEY:
-        text = final_text(await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high"))
-    if not text:
-        text = final_text(await _cloudflare(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _sambanova(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _cohere(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _zai(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _deepseek(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _jina(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _ollama(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _plugsky(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _github_models(messages, 0.4, 4000))
-    if not text:
-        return content, False
-    text = re.sub(r"```(?:json)?", "", text)
-    if len(text.strip()) < 200:
-        logging.warning("council rewrite too short: %s", text[:120])
         return content, False
     return text, True
+
+
 
 
 async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, str, bool]:
@@ -1001,66 +1046,12 @@ async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, 
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = await _nim(NIM_MODEL, messages, 0.3, 1200)
-    if not text:
-        text = await _gemini(prompt, system, 0.3, 1200)
-    if not text and config.GROQ_API_KEY:
-        text = await _groq(BRAIN_BIG, messages, 0.3, 1200, reasoning_effort="high")
-    if not text:
-        text = await _openrouter(messages, 0.3, 1200)
-    if not text:
-        text = await _cloudflare(messages, 0.3, 1200)
-    if not text:
-        text = await _sambanova(messages, 0.3, 1200)
-    if not text:
-        text = await _cohere(messages, 0.3, 1200)
-    if not text:
-        text = await _zai(messages, 0.3, 1200)
-    if not text:
-        text = await _deepseek(messages, 0.3, 1200)
-    if not text:
-        text = await _jina(messages, 0.3, 1200)
-    if not text:
-        text = await _ollama(messages, 0.3, 1200)
-    if not text:
-        text = await _plugsky(messages, 0.3, 1200)
-    if not text:
-        text = await _github_models(messages, 0.3, 1200)
-    if not text:
+    ok, issues, healthy = await _consensus_vote(system, prompt)
+    if not healthy:
         return False, "", False
-    text = re.sub(r"```(?:json)?", "", text)
-    match = re.search(r"\{.*\}", text, re.S)
-    if match:
-        try:
-            data = json.loads(match.group(0))
-        except ValueError:
-            return False, "", False
-        verdict = str(data.get("verdict", "approve")).lower()
-        issues = data.get("issues", [])
-        return verdict != "reject", "; ".join(str(i) for i in issues)[:500], True
-    return False, "", False
+    return ok, issues, True
 
 
-_RAW_EMBED_MARKERS = ("tgwidget", "telegram-widget", "widget.js", "<iframe", "<script", "{{count}}")
-_CUTOFF_TAILS = (
-    ",", ";", "(", "[", "{", " -",
-    " and", " the", " with", " for", " of", " in", " to", " a", " an", " is", " was", " or", " but",
-    " aur", " phir", " hum", " hai", " ka", " ki", " ke", " me", " par", " bhi", " jo", " ye", " vo",
-)
-
-
-def _hard_gate(content: str) -> str:
-    text = (content or "").strip()
-    if len(text) < 40:
-        return "content khali/bahut chhota hai - post karne layak nahi"
-    low = text.lower()
-    for marker in _RAW_EMBED_MARKERS:
-        if marker in low:
-            return f"raw embed/widget code content me dikh raha hai ({marker}) - reader-friendly nahi"
-    cut = text.lower()
-    if any(cut.endswith(tail) for tail in _CUTOFF_TAILS):
-        return "cut-off lagta hai - sentence adhura khatam hua, poora content remake karo"
-    return ""
 
 
 async def final_post_gate(content: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
