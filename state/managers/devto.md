@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 16:49 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
+Updated: 16:51 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (7 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-11T10:51] live manager: duplicate - The post is a duplicate of the one found on the affiliate_deals channel.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -38,5 +38,10 @@ Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 - [2026-12-11T11:18] live manager: garbled - cut‑off text
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: delete the post
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:21] live manager: garbled - The post ends abruptly with an incomplete sentence and lacks a proper conclusion, making it unreadable and unusable.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and do not repost it.
   - manager action: escalated: human deep-check pending
 
