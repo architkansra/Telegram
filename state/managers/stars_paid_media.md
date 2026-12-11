@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 21:50 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 21:55 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 36 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:20] live manager: garbled - The post content is incomplete and poorly formatted, making it unreadable and unhelpful to readers.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if needed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:24] live manager: garbled - The post content is disjointed and appears to be a broken or incomplete copy of a promotional message.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T16:15] live manager: garbled - The post content is incomplete, contains repeated phrases, and appears to be a broken promotional snippet rather than a coherent, unique article.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post from the live feed and replace it with a properly formatted, original piece that follows the work’s guidelines.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T16:23] live manager: duplicate|garbled - The post content is a duplicate of the affiliate_deals telegram link and is garbled, lacking clear structure or unique value.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed and ensure the original affiliate_deals content remains as the sole source.
   - manager action: escalated: human deep-check pending
 
