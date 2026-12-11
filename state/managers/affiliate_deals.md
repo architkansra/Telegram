@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 05:04 IST | Aaj: 0 posted / 1 failed / 0 draft
+Updated: 05:11 IST | Aaj: 0 posted / 1 failed / 0 draft
 Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T15:36] live manager: duplicate - The post is a direct copy of the original post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the duplicate content and ensure the post is unique.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T15:47] live manager: duplicate - The post is a duplicate of the Bluesky post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T23:06] live manager: duplicate - Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4fnibbwws2l
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Delete duplicate content from live post while preserving unique value in newsletter link
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T23:41] brains ne approve nahi kiya (topic: Draft run of show: Responsible AI: A Transformation That Bel) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
 
