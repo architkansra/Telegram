@@ -92,16 +92,16 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T23:49:42Z"
+      "last_seen": "2026-12-11T23:53:44Z"
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Rewrite the post to a clear, concise description: e.g., \"Download AI Earning Tips \u2013 a free, hands\u2011free system for automated earnings using A",
+      "title": "[live:stars_paid_media] Rewrite the post to provide a clear, complete, and human\u2011written description of the AI earning tips, including a proper title, concise summa",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T23:03:35Z"
+      "last_seen": "2026-12-11T23:54:01Z"
     },
     {
       "id": "user:5b47583b6a52",
@@ -650,6 +650,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T23:50:33Z",
+  "updated": "2026-12-11T23:54:52Z",
   "last_digest": 1797030844.3430235
 }
