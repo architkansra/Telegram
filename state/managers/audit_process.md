@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: audit_process
 
-Updated: 23:06 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
+Updated: 23:07 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (7 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-11T14:16] affiliate_deals — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -36,6 +36,11 @@ Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T17:31] bluesky — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: works.propose dupe-check hamesha chalna chahiye - code check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T17:37] devto — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: works.propose dupe-check hamesha chalna chahiye - code check karo
   - manager action: escalated: human deep-check pending
