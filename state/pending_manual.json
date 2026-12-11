@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796958307",
+      "title": "[live:telegraph] Complete the truncated final sentence (likely 'stochasticity') and ensure full article is published; verify date (Dec 11, 2026 is in ",
+      "category": "fix_order",
+      "since": "2026-12-11T03:05:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796958296",
+      "title": "[live:stars_paid_media] Replace with actual post content or properly rendered Telegram embed",
+      "category": "fix_order",
+      "since": "2026-12-11T03:04:56Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796958068",
       "title": "[live:telegraph] Complete the cut-off sentence and paragraph; publish the full finished article",
       "category": "fix_order",
@@ -1089,14 +1105,6 @@
       "status": "open"
     },
     {
-      "id": "user:1796941047",
-      "title": "[live:stars_paid_media] Replace with actual post content or properly rendered Telegram embed",
-      "category": "fix_order",
-      "since": "2026-12-10T22:17:27Z",
-      "last_reminded": 1796944362.078475,
-      "status": "open"
-    },
-    {
       "id": "user:1796941038",
       "title": "[live:star_subscriptions] Delete this broken embed-only post; replace with actual written content or proper Telegram cross-post",
       "category": "fix_order",
@@ -1747,6 +1755,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T03:02:19Z",
+  "updated": "2026-12-11T03:05:58Z",
   "last_digest": 1796955317.0555193
 }
