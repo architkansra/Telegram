@@ -11,12 +11,12 @@
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Remove the incomplete post from the live feed.",
+      "title": "[live:devto] delete",
       "category": "fix_order",
       "since": "2026-12-11T10:51:10Z",
       "last_reminded": 1796988078.1535203,
       "status": "open",
-      "last_seen": "2026-12-11T11:52:39Z"
+      "last_seen": "2026-12-11T11:55:35Z"
     },
     {
       "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
@@ -78,7 +78,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796988078.1535203,
       "status": "open",
-      "last_seen": "2026-12-11T11:52:08Z"
+      "last_seen": "2026-12-11T11:55:08Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -109,12 +109,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Please ensure the post is complete and legible.",
+      "title": "[live:telegraph] Retrieve the full, uncut version of the article from the original source, ensure all sentences are complete, and replace the truncated secti",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T11:48:09Z"
+      "last_seen": "2026-12-11T11:55:25Z"
     },
     {
       "id": "user:1796972621",
@@ -2493,6 +2493,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T11:53:47Z",
+  "updated": "2026-12-11T11:55:45Z",
   "last_digest": 1796988078.1512086
 }
