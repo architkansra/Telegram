@@ -1,12 +1,12 @@
 # 🧑‍💼 MANAGER: blog_article
 
-Updated: 15:45 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 15:49 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
 
 - [2026-12-11T06:50] post gate dono baar reject (remake ke baad bhi): Content appears incomplete and abruptly cut off mid‑section; readers will not receive a full article. 1) Duplicate or recycled‑feeling content: The op
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: post cadence skip nahi hota - agli cycle fresh topic se regen hoga
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
