@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 21:13 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 21:15 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 32 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:45] live manager: duplicate|garbled - The post content is a garbled, duplicate copy of the affiliate_deals post (https://t.me/saanchitagents/16) and contains broken, nonsensical phrasing.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and do not repost it. If a new, clean version is needed, create a fresh post with proper formatting and unique cont
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:54] live manager: duplicate - The post content and title mirror the existing affiliate_deals post (https://t.me/saanchitagents/16), indicating a duplicate publication.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T15:31] live manager: garbled - The post content appears incomplete and poorly formatted, lacking clear structure and proper punctuation.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, complete description of the AI earning tips, include proper links, and ensure the title and body are coherent and
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:44] live manager: duplicate - The post is a duplicate of the original, with only minor changes in the URL and the addition of the word 'right away' at the end.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the duplicate post and ensure the content is unique across all platforms.
   - manager action: escalated: human deep-check pending
 
