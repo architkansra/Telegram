@@ -200,6 +200,40 @@ async def _openrouter(messages: list, temperature: float, max_tokens: int) -> st
     return ""
 
 
+async def _mistral(messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.MISTRAL_API_KEY or not _cooldown_ok("mistral"):
+        return ""
+    try:
+        async with httpx.AsyncClient(timeout=90) as client:
+            response = await client.post(
+                "https://api.mistral.ai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {config.MISTRAL_API_KEY}"},
+                json={
+                    "model": "mistral-small-latest",
+                    "messages": messages,
+                    "temperature": temperature,
+                    "max_tokens": max_tokens,
+                },
+            )
+        if response.status_code == 200:
+            return _content(response.json())
+        import errorbox
+
+        errorbox.record_brain_fail("mistral", f"HTTP {response.status_code}")
+        _mark_brain_fail("mistral")
+        logging.warning(
+            "mistral brain fail (%s): %s", response.status_code, response.text[:120]
+        )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail("mistral", type(exc).__name__)
+        if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
+            _mark_brain_fail("mistral")
+        logging.warning("mistral brain error: %s: %s", type(exc).__name__, exc)
+    return ""
+
+
 async def _nim(model: str, messages: list, temperature: float, max_tokens: int) -> str:
     if not config.NVIDIA_API_KEY or not _cooldown_ok("nim"):
         return ""
@@ -290,6 +324,9 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
     text = final_text(await _openrouter(messages, 0.8, 1600))
     if text:
         return text
+    text = final_text(await _mistral(messages, 0.8, 1600))
+    if text:
+        return text
     text = final_text(await _github_models(messages, 0.8, 1600))
     if text:
         return text
@@ -334,7 +371,7 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
     if not text:
         text = await _openrouter(nim_messages, 0.3, 1200)
     if not text:
-        text = await _openrouter(nim_messages, 0.3, 1200)
+        text = await _mistral(nim_messages, 0.3, 1200)
     if not text:
         text = await _github_models(nim_messages, 0.3, 1200)
     if not text:
@@ -383,6 +420,8 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
     if not text and config.GROQ_API_KEY:
         text = await _groq(BRAIN_FAST, nim_messages, 0.3, 1200)
     if not text:
+        text = await _mistral(nim_messages, 0.3, 1200)
+    if not text:
         text = await _github_models(nim_messages, 0.3, 1200)
     if not text:
         return False, "", False
@@ -429,9 +468,9 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
     if not text:
         text = final_text(await _openrouter(messages, 0.4, 4000))
     if not text:
-        text = final_text(await _openrouter(messages, 0.4, 4000))
-        if not text:
-            text = final_text(await _github_models(messages, 0.4, 4000))
+        text = final_text(await _mistral(messages, 0.4, 4000))
+    if not text:
+        text = final_text(await _github_models(messages, 0.4, 4000))
     if not text:
         return ""
     text = re.sub(r"```(?:json)?", "", text)
@@ -498,6 +537,8 @@ async def council_fix(content: str, work_label: str, brief: str, topic: str, big
     if not text and config.GROQ_API_KEY:
         text = final_text(await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high"))
     if not text:
+        text = final_text(await _mistral(messages, 0.4, 4000))
+    if not text:
         text = final_text(await _github_models(messages, 0.4, 4000))
     if not text:
         return content, False
@@ -531,6 +572,8 @@ async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, 
         text = await _groq(BRAIN_BIG, messages, 0.3, 1200, reasoning_effort="high")
     if not text:
         text = await _openrouter(messages, 0.3, 1200)
+    if not text:
+        text = await _mistral(messages, 0.3, 1200)
     if not text:
         text = await _github_models(messages, 0.3, 1200)
     if not text:
@@ -605,6 +648,8 @@ async def final_post_gate(content: str, work_label: str, brief: str = "") -> tup
     if not text:
         text = await _openrouter(messages, 0.2, 800)
     if not text:
+        text = await _mistral(messages, 0.2, 800)
+    if not text:
         text = await _github_models(messages, 0.2, 800)
     if not text:
         return True, "", False
@@ -641,6 +686,7 @@ async def council(question: str, system: str = "", big: bool = True) -> dict:
         _nim(NIM_MODEL, messages, 0.6, 1400),
         _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.6, 1400),
         _openrouter(messages, 0.6, 1400),
+        _mistral(messages, 0.6, 1400),
         _github_models(messages, 0.6, 1400),
         return_exceptions=True,
     )
