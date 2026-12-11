@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 17:54 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:56 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T10:10] live manager: broken - Post contains only raw Telegram embed widget code instead of actual affiliate deal content
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Delete this post entirely - it's publishing raw HTML/JS embed code instead of rendered content or deal information
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:20] live manager: broken - Post shows raw Telegram embed code instead of rendered content or human-readable text
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T12:24] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional message, lacking clear structure and proper formatting.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if needed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T12:25] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional message, lacking clear structure or meaningful information.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live site and replace it with a properly formatted, human‑written article that follows the work’s guidelines.
   - manager action: escalated: human deep-check pending
 
 
