@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 15:03 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
+Updated: 15:04 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (6 recent)
+## Fails & wajah (7 recent)
 
 - [2026-12-11T09:14] approved deal content me koi Amazon affiliate link nahi mila (tag missing?)
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -33,6 +33,11 @@ Archive: drafts/affiliate_deals/2026-12-11-091444-reconstru
 - [2026-12-11T09:32] live manager: garbled - The post contains only a broken script tag with no content or context.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Remove the post entirely and replace it with a complete, human-written article.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T09:34] live manager: broken - The post contains only a script tag with no meaningful content, making it incomplete and unusable.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Remove the post entirely and replace it with a complete, human-written article that follows the work's guidelines.
   - manager action: escalated: Mistral deep-check pending
 
 
