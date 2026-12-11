@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 16:16 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
+Updated: 16:18 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 10 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
-## Fails & wajah (9 recent)
+## Fails & wajah (10 recent)
 
 - [2026-12-11T09:17] live manager: garbled - The live post shows raw Telegram embed widget code (`<script async src=...>`) instead of the actual message content — viewers see code, not the post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -48,5 +48,10 @@ Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 - [2026-12-11T10:24] live manager: garbled - The post content is incoherent and appears cut‑off, making it unreadable and unhelpful for readers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a clear, complete, and properly formatted version if needed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T10:47] live manager: garbled - The post contains disjointed fragments such as "2 subscribers AI agents se automated earning — roz free tips" and UI placeholders like "View Post View context", making the cont
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Clean up the text: remove duplicate phrases, correct grammar, and present a clear, concise description of the channel and its benefits. Ensure the new
   - manager action: escalated: human deep-check pending
 
