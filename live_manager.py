@@ -188,6 +188,8 @@ async def _peek_one(work: str, url: str, sibling_links: list) -> tuple[str, str,
         if response.status_code >= 400:
             return url, f"⚠️ fetch HTTP {response.status_code} (dead-link watcher dekhega)", {}
         live_text = _extract_text(response.text)[:2200]
+        if len(live_text) < 80:
+            return url, "⚠️ page ka text hi nahi nikla (JS app shell / render block) - brain verdict skip, agli round dobara", {}
     except Exception as exc:
         return url, f"⚠️ fetch fail ({type(exc).__name__}) - agli round dobara", {}
 
@@ -263,9 +265,23 @@ async def run_live_peek(state: dict) -> dict:
                 if v == "delete":
                     try:
                         ok_del, del_note = await _telegram_delete(url)
-                        if ok_del:
-                            errorbox.record_event("live_delete", work, f"garbled post auto-delete: {del_note}")
+                        already_gone = "not found" in del_note.lower()
+                        if ok_del or already_gone:
+                            errorbox.record_event(
+                                "live_delete",
+                                work,
+                                f"garbled post auto-delete: {del_note}" if ok_del else f"post pehle se gone: {del_note}",
+                            )
                             note = f"DELETED (garbled): {del_note}"
+                            try:
+                                import state_store
+
+                                fresh = state_store.load()
+                                if (fresh.get("today") or {}).get("last_link", {}).get(work) == url:
+                                    fresh["today"]["last_link"].pop(work, None)
+                                    state_store.save(fresh)
+                            except Exception:
+                                pass
                         else:
                             errorbox.record_event("live_delete_fail", work, del_note)
                             _remind_order(work, order or reason)

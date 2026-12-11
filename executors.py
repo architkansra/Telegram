@@ -157,6 +157,18 @@ def _devto_description(proposal: Proposal) -> str:
     return text[:140]
 
 
+def _safe_json(response, label: str) -> dict:
+    try:
+        return response.json()
+    except Exception as exc:
+        body = ""
+        try:
+            body = (response.text or "")[:160].replace("\n", " ")
+        except Exception:
+            pass
+        raise RuntimeError(f"{label}: JSON nahi mila ({type(exc).__name__}) status={response.status_code} body={body!r}") from exc
+
+
 async def exec_devto(proposal: Proposal) -> str:
     keys = _missing(["DEVTO_API_KEY"])
     if keys:
@@ -176,7 +188,7 @@ async def exec_devto(proposal: Proposal) -> str:
     async with httpx.AsyncClient(timeout=60) as client:
         response = await client.post(url, headers=headers, json=payload)
         response.raise_for_status()
-        article_url = response.json().get("url", "dev.to")
+        article_url = _safe_json(response, "dev.to").get("url", "dev.to")
     path = await _archive(proposal)
     return _archived(f"dev.to pe publish ho gaya: {article_url}", path)
 
@@ -199,7 +211,7 @@ async def exec_hashnode(proposal: Proposal) -> str:
             },
         )
         pub_res.raise_for_status()
-        pub_data = pub_res.json()
+        pub_data = _safe_json(pub_res, "Hashnode publication")
         errors = pub_data.get("errors")
         if errors or not pub_data.get("data", {}).get("publication"):
             raise RuntimeError(f"Hashnode publication not found: {errors or pub_data}")
@@ -218,12 +230,12 @@ async def exec_hashnode(proposal: Proposal) -> str:
         post_res = await client.post(
             endpoint, headers=headers, json={"query": mutation, "variables": {"input": tagged}}
         )
-        post_data = post_res.json()
+        post_data = _safe_json(post_res, "Hashnode createPost")
         if post_data.get("errors"):
             post_res = await client.post(
                 endpoint, headers=headers, json={"query": mutation, "variables": {"input": base_input}}
             )
-            post_data = post_res.json()
+            post_data = _safe_json(post_res, "Hashnode createPost retry")
             if post_data.get("errors"):
                 raise RuntimeError(f"Hashnode createPost failed: {post_data['errors']}")
         article_url = post_data.get("data", {}).get("createPost", {}).get("post", {}).get("url", "hashnode")
@@ -529,20 +541,18 @@ async def exec_affiliate(proposal: Proposal) -> str:
         return _key_missing("Amazon Associates", keys)
     content = proposal.payload.get("content", proposal.body)
     deal_links = re.findall(r"https?://(?:www\.)?amazon\.\S+", content)
-    if deal_links:
-        for link in deal_links[:5]:
-            errorbox.record_event("affiliate", "amazon", link[:150])
-    else:
-        errorbox.record_event(
-            "no_amazon_link", "affiliate_deals", "deal post me koi Amazon link nahi - earning zero rahegi"
-        )
+    if not deal_links:
+        path = await _archive(proposal)
         errorbox.record_error(
             "affiliate_deals",
-            "approved deal content me koi Amazon affiliate link nahi mila (tag missing?)",
-            heal="draft generator prompt check karo - link me ?tag=AMAZON_PARTNER_TAG hona chahiye",
+            "approved deal content me koi Amazon affiliate link nahi - earning-zero post BLOCK, draft archive me",
+            heal="agle cycle me fresh deal topic se regen hoga - draft generator ko Amazon link mandatory hai",
         )
+        return _archived("Deal BLOCK: content me Amazon affiliate link nahi tha (earning-zero post nahi bheja).", path)
+    for link in deal_links[:5]:
+        errorbox.record_event("affiliate", "amazon", link[:150])
     result = await _send_channel(content)
-    link_note = f" {len(deal_links)} Amazon links tracked." if deal_links else " Content me koi Amazon link nahi mila."
+    link_note = f" {len(deal_links)} Amazon links tracked."
     path = await _archive(proposal)
     return _archived(f"Deal channel pe post hui (tag: {config.AMAZON_PARTNER_TAG}).{link_note} {result}", path)
 

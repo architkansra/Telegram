@@ -2263,6 +2263,15 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 131 — Chumi round autopilot: false-alarm + earning-zero fixes (bot-side)
+- agents/base.py: last_link ab SIRF posted status par record hota hai + trailing punct (' " ; . ,) sanitize — pinterest ka corrupt "boards'" link aur fake dead-link alarms khatam
+- live_manager.py: tiny-text guard — agar page se <80 chars nikle (bsky.app JS shell) to brain verdict skip, false "empty post" DELETE orders band
+- live_manager.py: delete success ya "not found" par today.last_link clear — deleted posts dobara flag nahi honge, reminder spam band
+- executors.py: _safe_json helper (hashnode 3 calls + devto) — JSONDecodeError ki jagah proper status+body diagnosis
+- exec_affiliate fail-closed: Amazon link ke bina content channel par POST NHI hoga — archive + regen error (earning-zero posts band)
+- CHECKPOINT: CHUMI ROUND heading se emoji hataya (user rule: ab aur aage Chumi me emoji nahi)
+- Verify: pyflakes clean, bomb_scan 0 risky, syntax OK
+
 ### Round 130 — Chumi round ke aur bot-side fixes (telegraph cut-off ka root cause)
 - FIX 4 (TELEGRAPH CUT-OFF x67 ka ROOT CAUSE): brain() me max_tokens hardcode 1600 tha (har brain, har call) - lamble articles ~1200 words par kat jate the ("six mon", "stochastici"). Ab adaptive: big=True -> 3500, small -> 1600 (14 call sites updated). Cut-off posts ab generation level par hi nahi banege (hard gate bhi backup hai).
 - FIX 5: draft retry backoff - _draft_till_pass ke retries me 30s * attempt sleep (pehle turant 3 attempts = 429 cascade ka fuel). asyncio import added.
@@ -2596,7 +2605,7 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
    Pending (WAIT list): Pinterest OAuth - Pinterest team review me
       hai (2 din se, approval email aane pe 5-min flow karenge).
 
-## STANDING TASK — CHUMI ROUND 💋
+## STANDING TASK — CHUMI ROUND
 Har cycle me poore system ka AAINA: master + saari sub-reports a-to-z ek saath read (state/master/latest.md, state/auditor, state/audit_manager, state/account_watcher, state/live_manager, state/suggestion_manager, state/reminders/latest.md, state/watchdog, state/bombs/<aaj>.md, state/errors.jsonl, state/managers/*). Naye systems/reports apne aap include honge. User ka naam: CHUMI.
 
 ## EVOLVE QUEUE (user-approved ideas, discussion pending - implement NAHI karna jab tak user bole)

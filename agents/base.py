@@ -118,10 +118,12 @@ class BaseAgent:
         logging.info("work %s result=%s: %s", proposal.job, status, (result or "")[:300])
         import state_store
 
-        first_link = next(iter(dict.fromkeys(re.findall(r"https?://\S+", result or ""))), "")
+        raw_links = re.findall(r"https?://\S+", result or "")
+        clean_links = [re.sub(r"[)'\";.,]+$", "", lnk) for lnk in raw_links]
+        first_link = next(iter(dict.fromkeys(clean_links)), "") if status == "posted" else ""
         state_store.record_result(proposal.job, status, first_link)
         body = f"{proposal.summary()}\n\nResult: {result}"
-        links = re.findall(r"https?://\S+", result or "")
+        links = raw_links
         if links:
             body += "\n\n\U0001f517 PUBLISHED LINKS\n" + "\n".join(dict.fromkeys(links))
         if status == "posted" and links:
