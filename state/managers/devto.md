@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 12:56 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
+Updated: 12:59 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (6 recent)
-
-- [2026-12-10T23:06] live manager: broken - Post cuts off mid-sentence at the end: 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It''
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish the complete article with the full source citation and any missing concluding sections.
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (5 recent)
 
 - [2026-12-10T23:28] live manager: broken - Post cuts off mid-sentence at the source citation: 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It"'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
