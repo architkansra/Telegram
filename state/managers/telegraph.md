@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 05:26 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 05:31 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T22:17] live manager: duplicate - Exact same title and content appear in devto post
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Remove this live post from publication
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T22:28] live manager: broken - Post ends mid-table at 'Why it matte', missing the four EY findings and any conclusion section
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:50] live manager: duplicate|broken - The post is an incomplete copy of other live posts and ends abruptly with a garbled table header.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Delete this post immediately; it duplicates content from devto and wordpress and is incomplete.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:57] live manager: broken - Post cuts off mid-sentence at 'Why it matte' in section 3.1 table.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the missing content in the EY Trend Radar table or truncate cleanly with a 'Read more' link.
   - manager action: escalated: Mistral deep-check pending
 
