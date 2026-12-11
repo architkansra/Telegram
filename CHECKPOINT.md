@@ -2264,6 +2264,17 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 113 — Brain #14: Plugsky
+   _plugsky() added in llm.py - api.plugsky.com/v1/chat/completions
+   (OpenAI-compatible, verified via web research), model plugsky-lite
+   (free, no card). Wired at all 8 call sites + 6 no-keys gates +
+   config.PLUGSKY_API_KEY + bot.yml passthrough + master.py brains line.
+   Secret: PLUGSKY_API_KEY (user-side add). Chain ab 14: nim -> gemini ->
+   groq -> openrouter -> mistral -> cloudflare -> sambanova -> cohere ->
+   zai -> deepseek -> jina -> ollama -> plugsky -> github_models (dead).
+   NOTE: user ka Plugsky key screenshot me visible tha - rotate advise.
+   Syntax pass, bomb_scan 16/16. Pushed.
+
 ### Round 112 — Brain #13: Ollama Cloud
    _ollama() added in llm.py - ollama.com/v1/chat/completions (OpenAI
    compatible), model gpt-oss:120b, free cloud tier. Wired at all 8 call
