@@ -11,12 +11,12 @@
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Remove the duplicate post from devto.",
+      "title": "[live:devto] Delete the post from the live feed.",
       "category": "fix_order",
       "since": "2026-12-11T10:51:10Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T15:12:31Z"
+      "last_seen": "2026-12-11T15:39:36Z"
     },
     {
       "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T15:35:01Z"
+      "last_seen": "2026-12-11T15:38:55Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T15:37:28Z",
+  "updated": "2026-12-11T15:41:27Z",
   "last_digest": 1796990531.2343824
 }
