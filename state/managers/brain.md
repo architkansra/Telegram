@@ -1,17 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 08:46 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 08:54 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 34 | Events: 0 | autofix 6 / manual 0 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T01:01] gemini: ReadTimeout
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
-
-- [2026-12-11T01:05] github_models: ConnectError
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T01:14] gemini: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -46,4 +38,13 @@ Errors (ledger): 34 | Events: 0 | autofix 6 / manual 0 / escalate 4
 - [2026-12-11T03:10] nim: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T03:17] gemini: HTTP 503
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-11T03:24] council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo
+  - manager action: escalated: Mistral deep-check pending
 
