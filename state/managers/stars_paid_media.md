@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 18:02 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 44 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 18:04 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 42 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:48] live manager: broken - The post contains only a script tag for a Telegram widget with no accompanying content, making it incomplete and unusable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post entirely.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:03] live manager: garbled - The post contains only a Telegram widget script with no content, making it incomplete and unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 44 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T12:15] live manager: garbled - The post content appears incomplete and contains disjointed fragments, making it unreadable and likely broken.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, complete description of the AI Earning Tips offering, including a proper title, concise summary, and functional l
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T12:33] live manager: garbled - Incomplete, promotional text with missing context
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed
   - manager action: escalated: human deep-check pending
 
