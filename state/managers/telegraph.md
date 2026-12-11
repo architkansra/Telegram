@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 10:28 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 59 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 10:36 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 60 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T04:13] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and unfinished thought.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the truncated final paragraph and republish; ensure the post ends with a proper conclusion, not a partial word.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T04:26] live manager: broken - Post cuts off mid-word at the end: 'the inherent stochastici' — incomplete sentence, likely truncated during publish.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 59 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T04:57] live manager: broken - Post ends mid-sentence mid-word: 'the inherent stochastici' — clearly cut off before completion.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the truncated final sentence and publish the full article.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T05:00] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — truncated word 'stochasticity' and no conclusion.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Restore the missing ending: complete the word 'stochasticity', finish the sentence, and add a proper closing paragraph summarizing implications for dr
   - manager action: escalated: Mistral deep-check pending
 
