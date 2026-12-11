@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 00:13 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 00:30 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:17] live manager: garbled - The post content is incomplete, contains broken formatting, and lacks clear, coherent information, making it unusable for readers.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed and replace it with a properly formatted, complete version if needed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:27] live manager: duplicate - The post is a duplicate of the bluesky post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T18:19] live manager: duplicate - Same content as telegram post 12/13, no unique value
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post from the live feed
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T19:00] brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
 
