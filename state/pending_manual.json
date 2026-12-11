@@ -78,7 +78,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T10:58:48Z"
+      "last_seen": "2026-12-11T11:01:10Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -100,12 +100,12 @@
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Provide the actual social post content from the live web for review",
+      "title": "[live:social] Remove the duplicate content and re-write the post to avoid overlap.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T10:58:58Z"
+      "last_seen": "2026-12-11T11:01:18Z"
     },
     {
       "id": "user:515e3bdd1d0c",
@@ -2493,6 +2493,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T10:59:48Z",
+  "updated": "2026-12-11T11:01:36Z",
   "last_digest": 1796977194.7554867
 }
