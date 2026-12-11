@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796954598",
+      "title": "[live:telegraph] Complete the cut-off sentence and restore full article ending",
+      "category": "fix_order",
+      "since": "2026-12-11T02:03:18Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796954584",
+      "title": "[live:stars_paid_media] Replace with actual post content or remove broken embed code",
+      "category": "fix_order",
+      "since": "2026-12-11T02:03:04Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796953983",
       "title": "[live:telegraph] Republish with complete final paragraph; ensure full sentence closure and proper word 'stochasticity' or intended term",
       "category": "fix_order",
@@ -1587,6 +1603,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T02:01:05Z",
+  "updated": "2026-12-11T02:04:19Z",
   "last_digest": 1796944362.0771444
 }
