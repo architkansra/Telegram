@@ -1,5 +1,3 @@
-{"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-10T19:23:08Z"}
-{"type": "error", "work": "telegram_channel", "detail": "live manager: broken - The post contains only an incomplete script tag with no visible content or context.", "heal": "Remove the post entirely and replace it with a proper, complete, human-written message.", "ts": "2026-12-10T19:23:08Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - The article abruptly ends mid-sentence and is incomplete", "heal": "Remove this post from the live site", "ts": "2026-12-10T19:23:09Z"}
 {"type": "error", "work": "audit_process", "detail": "ads_revenue — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-10T19:26:00Z"}
 {"type": "error", "work": "audit_process", "detail": "affiliate_deals — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-10T19:26:00Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "star_subscriptions", "detail": "live manager: garbled - Post shows raw Telegram widget embed code instead of rendered content or original star_subscriptions material", "heal": "Replace with actual star_subscriptions content or properly rendered Telegram post preview with context", "ts": "2026-12-11T00:07:49Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: broken - Live post displays raw Telegram embed script tag instead of rendered widget or readable content", "heal": "Re-publish with proper Telegram widget rendering or extract native text/media from message 9", "ts": "2026-12-11T00:08:07Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-11T00:08:11Z"}
+{"type": "error", "work": "printify", "detail": "overdue: 1h se nahi chala (interval 600s)", "heal": "timer reset", "ts": "2026-12-11T00:09:35Z"}
+{"type": "error", "work": "printify", "detail": "Printify variants fetch fail. Draft safe: drafts/printify/2026-12-11-001218-reconstructing-molecular-structures-with-ai-openai.md\nArchive: drafts/printify/2026-12-11-001218-reconstructing-molecular-structures-with-ai-openai.md", "heal": "", "ts": "2026-12-11T00:12:20Z"}
