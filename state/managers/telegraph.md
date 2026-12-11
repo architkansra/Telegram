@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 06:39 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 06:42 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T22:35] live manager: broken - Post cuts off mid-table at 'Why it matte' — incomplete EY Trend Radar findings.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the table with all four findings and finish the article; republish full version.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T22:56] live manager: broken - Post ends abruptly at 'Why it matte' with incomplete table and missing content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T01:05] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated ending
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the cut-off sentence and paragraph, or remove the incomplete trailing fragment
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T01:10] live manager: broken - Post cuts off mid-sentence at 'inherent stochastici' — incomplete publication
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off sentence ('inherent stochasticity...') and republish full article
   - manager action: escalated: Mistral deep-check pending
 
