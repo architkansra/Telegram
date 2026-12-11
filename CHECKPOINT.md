@@ -2263,6 +2263,13 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 135 — TeePublic renderer auto-fit (zero-touch upload)
+- User feedback: shirt preview me design misaligned lag raha tha — root cause: chhota text + bahut transparent margin, TeePublic auto-fit kharab dikhata tha
+- _render_design_png ab AUTO-FIT hai: font size 1500->200 try karke text canvas ka 88% width x 80% height bharta hai, greedy word-wrap, max 7 lines
+- Teal dot hata diya (bbox sirf text — perfect centering), stroke 26px white outline (light+dark shirts)
+- Verified: 5000x5500 RGBA 150dpi, text fills 86% width 71% height, OCR readable
+- Ab upload par koi scale/position edit nahi chahiye — drop, tags paste, submit
+
 ### Round 134 — TeePublic work add (India-safe POD earning)
 - Research: Printify Pop-Up payout India me BLOCKED hai (Printify eligibility list me India nahi + Stripe India invite-only) — Stripe verification try mat karna
 - Decision (user): TeePublic sabse practical — PayPal no-min payout 15 har mahine, zero cost, fixed ~$4/shirt royalty

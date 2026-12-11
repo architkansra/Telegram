@@ -918,34 +918,57 @@ def _load_bold_font(size: int):
 def _render_design_png(quote: str):
     try:
         import io
-        import textwrap
 
-        from PIL import Image, ImageDraw
+        from PIL import Image, ImageDraw, ImageFont
     except Exception:
         return None
     w, h = 5000, 5500
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    font = _load_bold_font(520)
-    lines = textwrap.wrap(quote, width=11)[:6]
-    if not lines:
-        lines = ["Saanchit Agents"]
-    bbox = d.textbbox((0, 0), "Ag", font=font)
-    line_h = (bbox[3] - bbox[1]) + 200
+    target_w, target_h = int(w * 0.88), int(h * 0.80)
+    words = (quote or "Saanchit Agents").split()
+    chosen = None
+    for size in range(1500, 199, -20):
+        font = _load_bold_font(size)
+        lines = []
+        line = ""
+        for word in words:
+            trial = (line + " " + word).strip()
+            if d.textlength(trial, font=font) <= target_w:
+                line = trial
+            else:
+                if line:
+                    lines.append(line)
+                line = word
+        if line:
+            lines.append(line)
+        if len(lines) > 7:
+            continue
+        ascent, descent = font.getmetrics()
+        line_h = ascent + descent + 120
+        block_h = line_h * len(lines)
+        widest = max((d.textlength(ln, font=font) for ln in lines), default=0)
+        if block_h <= target_h and widest <= target_w:
+            chosen = (font, lines, line_h, int(widest))
+            break
+    if not chosen:
+        font = _load_bold_font(400)
+        lines = [" ".join(words)[:40]]
+        chosen = (font, lines, 900, int(d.textlength(lines[0], font=font)))
+    font, lines, line_h, widest = chosen
     y = (h - line_h * len(lines)) // 2
     for line in lines:
-        lb = d.textbbox((0, 0), line, font=font)
-        x = (w - (lb[2] - lb[0])) // 2
+        lw = d.textlength(line, font=font)
+        x = (w - lw) // 2
         d.text(
             (x, y),
             line,
             font=font,
             fill=(20, 18, 40, 255),
-            stroke_width=28,
+            stroke_width=26,
             stroke_fill=(255, 255, 255, 255),
         )
         y += line_h
-    d.ellipse([w // 2 - 200, h - 900, w // 2 + 200, h - 500], fill=(0, 230, 190, 255))
     buf = io.BytesIO()
     img.save(buf, format="PNG", dpi=(150, 150))
     return base64.b64encode(buf.getvalue()).decode()
