@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T16:38:04Z"
+      "last_seen": "2026-12-11T16:41:16Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T16:39:45Z",
+  "updated": "2026-12-11T16:42:35Z",
   "last_digest": 1796990531.2343824
 }
