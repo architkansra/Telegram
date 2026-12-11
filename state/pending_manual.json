@@ -37,12 +37,12 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Rewrite the title and description to be clear, concise, and free of repetition. Ensure the post includes a proper call\u2011to\u2011action, correct li",
+      "title": "[live:telegram_channel] Rewrite the post to provide a clear, coherent description of the AI earning tips, remove unrelated fragments, and ensure proper formatting a",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T21:13:43Z"
+      "last_seen": "2026-12-11T22:02:14Z"
     },
     {
       "id": "user:9a727793f79f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T21:57:45Z"
+      "last_seen": "2026-12-11T22:01:13Z"
     },
     {
       "id": "user:e034e9b612c8",
@@ -2466,6 +2466,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T21:59:50Z",
+  "updated": "2026-12-11T22:03:47Z",
   "last_digest": 1797019932.8704689
 }
