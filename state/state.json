@@ -21,7 +21,7 @@
     "devto": 1796942475.2316291,
     "hashnode": 1796945485.9428296,
     "pinterest": 1796945485.9428296,
-    "telegraph": 1796927996.5045595,
+    "telegraph": 1796949767.190132,
     "wordpress": 1796927996.5045595,
     "bluesky": 1796942475.2316291,
     "x": 1796946372.9155042,
@@ -73,16 +73,22 @@
     "counts": {
       "printify": 3,
       "report": 1,
-      "social": 1
+      "social": 1,
+      "telegraph": 1
     },
-    "posted": {},
+    "posted": {
+      "telegraph": 1
+    },
     "failed": {
       "printify": 3
     },
     "draft": {},
-    "last_link": {},
+    "last_link": {
+      "telegraph": "https://telegra.ph/Reconstructing-molecular-structures-with-AI---OpenAI-12-11"
+    },
     "last_result_ts": {
-      "printify": "2026-12-11T00:36:44Z"
+      "printify": "2026-12-11T00:36:44Z",
+      "telegraph": "2026-12-11T00:49:46Z"
     }
   },
   "pace_mark": "2026-12-10",
