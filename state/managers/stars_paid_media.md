@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 16:55 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 16:57 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 49 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:41] live manager: broken - Post shows raw Telegram widget embed code instead of rendered human-readable content
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Replace with actual post text/media from the Telegram message (saanchitagents/12) so viewers see content, not script tags
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:48] live manager: broken - The post contains only a script tag for a Telegram widget with no accompanying content, making it incomplete and unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 49 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:18] live manager: garbled - The post content is incomplete and appears cut off, lacking a clear title, body, and proper formatting.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a complete, properly formatted version if available.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:27] live manager: duplicate - The post content is essentially the same as the existing affiliate_deals telegram post (t.me/saanchitagents/16), making it a duplicate.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed.
   - manager action: escalated: human deep-check pending
 
