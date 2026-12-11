@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 03:41 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 03:45 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 44 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T18:38] live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a promotional message, lacking clear structure and proper formatting.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if needed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T18:58] brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 44 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T21:47] live manager: garbled - The post contains repeated phrases and unclear formatting, making it unreadable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to remove duplicate text, correct punctuation, and present a clear, concise description of the AI earning tips, including proper link
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T22:13] live manager: duplicate - Same title and content as a previous post on the same channel
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed
   - manager action: escalated: human deep-check pending
 
