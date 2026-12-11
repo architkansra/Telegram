@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 06:34 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 06:39 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T22:28] live manager: broken - Post ends mid-table at 'Why it matte', missing the four EY findings and any conclusion section
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the table with all four findings (fill 'Why it matters' column) and add a concluding section summarizing implications
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T22:35] live manager: broken - Post cuts off mid-table at 'Why it matte' — incomplete EY Trend Radar findings.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:57] live manager: broken - Post cuts off mid-sentence at 'Why it matte' in section 3.1 table.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the missing content in the EY Trend Radar table or truncate cleanly with a 'Read more' link.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T01:05] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated ending
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off sentence and paragraph, or remove the incomplete trailing fragment
   - manager action: escalated: Mistral deep-check pending
 
