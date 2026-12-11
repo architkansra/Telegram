@@ -1,15 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 19:41 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 11 | Events: 0 | autofix 0 / manual 10 / escalate 0
+Updated: 19:43 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 9 | Events: 0 | autofix 0 / manual 9 / escalate 0
 
-## Fails & wajah (10 recent)
-
-- [2026-12-11T09:13] dry-run executor fail (Pinterest design pin: Reconstructing molecular structures with AI - OpenAI): HTTPStatusError: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'
-For m
-  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
-  - heal: executor code check karo - approve karne se pehle pakda gaya
-  - manager action: escalated: human/human ko over (report me likha hai)
+## Fails & wajah (9 recent)
 
 - [2026-12-11T09:14] execution failed: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
