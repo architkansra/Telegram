@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 19:02 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 19:04 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 38 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T12:50] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional message, lacking clear structure or meaningful information.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T12:54] live manager: garbled - The post contains incomplete sentences, odd punctuation, and unclear formatting, making it unreadable for viewers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 38 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T13:30] live manager: duplicate - The live post shares the same title and content focus as the Bluesky post, indicating a duplicate publication.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the live post from the website and ensure only the original Bluesky version remains visible.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T13:33] live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a Telegram announcement, lacking a clear title, description, and actionable information.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version that includes a clear title, description, and functional
   - manager action: escalated: human deep-check pending
 
