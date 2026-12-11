@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 06:54 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 30 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 06:57 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T23:20] live manager: broken - Post cuts off mid-sentence at 'Why it matte' in section 3.1 — the EY Trend Radar table and all subsequent sections are missing.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Restore the complete EY Trend Radar table (all four findings), add sections 3.2–4 (regulatory evidence, case studies, conclusion), and ensure the byli
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T23:24] live manager: broken - Post ends abruptly mid-table at 'Why it matte' with incomplete EY Trend Radar findings section
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 30 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T01:22] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete publication
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Delete this truncated post and republish the complete article
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T01:26] live manager: broken - Post ends mid-word ('stochastici') and has duplicate title header
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Remove duplicate title line; complete the cut-off sentence at 'inherent stochasticity' and ensure full post body is published
   - manager action: escalated: Mistral deep-check pending
 
