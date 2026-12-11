@@ -37,12 +37,12 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Rewrite the post to provide a clear, complete description of the AI earning tips, include proper links, and remove any garbled or duplicated",
+      "title": "[live:telegram_channel] Remove the duplicate content and keep the original post.",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T14:16:58Z"
+      "last_seen": "2026-12-11T15:26:51Z"
     },
     {
       "id": "user:9a727793f79f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T15:24:08Z"
+      "last_seen": "2026-12-11T15:26:41Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T15:25:10Z",
+  "updated": "2026-12-11T15:27:02Z",
   "last_digest": 1796990531.2343824
 }
