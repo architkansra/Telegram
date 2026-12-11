@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 18:34 IST | Aaj: 2 posted / 0 failed / 0 draft
+Updated: 18:38 IST | Aaj: 2 posted / 0 failed / 0 draft
 Errors (ledger): 47 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T12:18] live manager: garbled - The article abruptly ends mid‑sentence, indicating a broken or incomplete post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T12:24] live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating it is incomplete and garbled.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 47 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T13:02] live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating a truncated or garbled post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the incomplete post and replace it with a fully rendered version once the missing content is restored.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T13:07] live manager: broken - The post ends abruptly mid-word at 'six mon' and has duplicated headline text at the start.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the duplicated title prefix and complete the truncated sentence ending at 'six months'.
   - manager action: escalated: human deep-check pending
 
