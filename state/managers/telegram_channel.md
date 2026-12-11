@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 15:04 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
+Updated: 15:09 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (4 recent)
+## Fails & wajah (5 recent)
 
 - [2026-12-11T09:17] live manager: garbled - The live post shows raw Telegram embed widget code (`<script async src=...>`) instead of the actual message content — viewers see code, not the post.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -23,5 +23,10 @@ Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
 - [2026-12-11T09:34] live manager: broken - The post contains only an incomplete script tag without any meaningful content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Remove the post entirely.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T09:38] live manager: broken - Raw Telegram embed code published instead of rendered post content
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Replace with actual post text/media from telegram channel saanchitagents message 13, or remove broken embed code
   - manager action: escalated: Mistral deep-check pending
 
