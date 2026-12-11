@@ -1,9 +1,19 @@
 # 🧑‍💼 MANAGER: printify
 
-Updated: 17:26 IST | Aaj: 0 posted / 45 failed / 0 draft
-Errors (ledger): 18 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:29 IST | Aaj: 0 posted / 44 failed / 0 draft
+Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
+
+- [2026-12-11T08:48] dry-run executor fail (POD design listing: Anthropic says ‘catastrophic’ AI risks have grown since last): UnboundLocalError: cannot access local variable 'blueprint_id' where it is not associated with
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: executor code check karo - approve karne se pehle pakda gaya
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T09:14] tick crashed: NameError: name '_hard_gate' is not defined
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agle run me auto-retry hoga
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:22] dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): UnboundLocalError: cannot access local variable 'blueprint_id' where it is not associated with a value
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -34,21 +44,12 @@ Archive: drafts/printify
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
-- [2026-12-11T11:13] dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): KeyError: slice(None, 3, None)
+- [2026-12-11T11:59] dry-run executor fail (POD design listing: AI agent Instinct rolls out its own app ahead of WhatsApp re): KeyError: slice(None, 3, None)
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: executor code check karo - approve karne se pehle pakda gaya
   - manager action: escalated: human deep-check pending
 
-- [2026-12-11T11:13] execution failed: slice(None, 3, None)
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:45] dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): KeyError: slice(None, 3, None)
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: executor code check karo - approve karne se pehle pakda gaya
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:45] execution failed: slice(None, 3, None)
+- [2026-12-11T11:59] execution failed: slice(None, 3, None)
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
