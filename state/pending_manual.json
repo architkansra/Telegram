@@ -1,6 +1,62 @@
 {
   "items": [
     {
+      "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
+      "title": "pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakta",
+      "category": "setup",
+      "since": "2026-12-11T09:18:43Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "setup:pinterest:dry-run executor fail (pinterest design pin: reconstructing",
+      "title": "pinterest: setup/secret fail - dry-run executor fail (Pinterest design pin: Reconstructing molecular structures with AI - OpenAI): ",
+      "category": "setup",
+      "since": "2026-12-11T09:18:43Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "setup:pinterest:execution failed: client error '401 unauthorized' for url 'h",
+      "title": "pinterest: setup/secret fail - execution failed: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'\nFor ",
+      "category": "setup",
+      "since": "2026-12-11T09:18:43Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "setup:pinterest:account watcher: published link dead/nahi khul raha (http 40",
+      "title": "pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'",
+      "category": "setup",
+      "since": "2026-12-11T09:18:43Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:e3766f236564",
+      "title": "[live:telegram_channel] Delete this broken embed-code artifact from the channel; republish the actual message text/media from saanchitagents/13 as a p",
+      "category": "fix_order",
+      "since": "2026-12-11T09:17:06Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:9a727793f79f",
+      "title": "[live:affiliate_deals] Replace with actual deal details: product name, price, discount, affiliate link, and human-readable description",
+      "category": "fix_order",
+      "since": "2026-12-11T09:16:27Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:ea273f4e5b4f",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-11T09:16:06Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "setup:brain:cloudflare: http 401",
       "title": "brain: setup/secret fail - cloudflare: HTTP 401",
       "category": "setup",
@@ -11,30 +67,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with the actual text content and media description from the Telegram post (saanchitagents/12), not the embed widget code.",
+      "title": "[live:stars_paid_media] Replace with the actual Telegram post content (text/media from saanchitagents/12) or delete this broken embed placeholder",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:07:25Z"
+      "last_seen": "2026-12-11T09:16:49Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Provide the actual live post text to evaluate",
+      "title": "[live:social] Provide the actual live post content from the web for the social work/account so it can be properly judged",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:07:16Z"
+      "last_seen": "2026-12-11T09:16:38Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the truncated sentence and republish; ensure full article body is intact.",
+      "title": "[live:telegraph] Complete the truncated sentence: 'six months' and ensure the post ends properly.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:07:09Z"
+      "last_seen": "2026-12-11T09:16:13Z"
     },
     {
       "id": "user:1796972621",
@@ -1149,14 +1205,6 @@
       "status": "open"
     },
     {
-      "id": "user:1796947619",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-11T00:06:59Z",
-      "last_reminded": 1796955317.0574317,
-      "status": "open"
-    },
-    {
       "id": "user:1796947470",
       "title": "[live:stars_paid_media] Replace the raw embed code with the actual text/media from t.me/saanchitagents/9 or write a native summary for stars_paid_medi",
       "category": "fix_order",
@@ -2141,14 +2189,6 @@
       "status": "open"
     },
     {
-      "id": "user:1796935252",
-      "title": "[live:stars_paid_media] Replace with the actual Telegram post content (text/media from saanchitagents/9) or delete this broken embed code",
-      "category": "fix_order",
-      "since": "2026-12-10T20:40:52Z",
-      "last_reminded": 1796944362.078475,
-      "status": "open"
-    },
-    {
       "id": "user:1796935244",
       "title": "[live:star_subscriptions] Replace with the actual Telegram post content (text/media from saanchitagents/10), not the embed script",
       "category": "fix_order",
@@ -2485,6 +2525,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T09:09:00Z",
+  "updated": "2026-12-11T09:18:43Z",
   "last_digest": 1796977194.7554867
 }
