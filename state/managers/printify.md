@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: printify
 
-Updated: 16:30 IST | Aaj: 0 posted / 42 failed / 0 draft
-Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 16:32 IST | Aaj: 0 posted / 43 failed / 0 draft
+Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T07:35] dry-run executor fail (POD design listing: Anthropic says ‘catastrophic’ AI risks have grown since last): UnboundLocalError: cannot access local variable 'blueprint_id' where it is not associated with
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: executor code check karo - approve karne se pehle pakda gaya
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T07:59] dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): UnboundLocalError: cannot access local variable 'blueprint_id' where it is not associated with a value
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -50,6 +45,11 @@ Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 - [2026-12-11T10:18] Printify variants fetch fail (blueprint 6 provider 30: HTTP 404). Draft safe: drafts/printify/2026-12-11-101855-reconstructing-molecular-structures-with-ai-openai.md
 Archive: drafts/printify/2026-12-1
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:02] Printify variants fetch fail (blueprint 6 provider 30: HTTP 404). Draft safe: drafts/printify/2026-12-11-110220-i-lost-confidence-another-google-engineer-resigns-as-company.md
+Archive: drafts/printify
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
