@@ -11,30 +11,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with actual post text/content from the Telegram message saanchitagents/12",
+      "title": "[live:stars_paid_media] Remove the post entirely and replace it with a complete, human-written article that follows the work's guidelines.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T08:28:17Z"
+      "last_seen": "2026-12-11T08:38:56Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Republish with actual social post content (caption, media, hashtags, CTA).",
+      "title": "[live:social] Remove the post entirely and replace with a complete, coherent draft before resubmission",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T08:28:05Z"
+      "last_seen": "2026-12-11T08:38:56Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the truncated final sentence (likely 'six months') and republish full article",
+      "title": "[live:telegraph] Remove the post from the live feed and request a full, properly formatted version before reposting.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T08:28:00Z"
+      "last_seen": "2026-12-11T08:38:55Z"
     },
     {
       "id": "user:1796972621",
@@ -2501,6 +2501,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T08:30:30Z",
+  "updated": "2026-12-11T08:40:34Z",
   "last_digest": 1796977194.7554867
 }
