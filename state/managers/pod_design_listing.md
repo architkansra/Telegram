@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pod_design_listing
 
-Updated: 17:01 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
+Updated: 17:05 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (8 recent)
+## Fails & wajah (9 recent)
 
 - [2026-12-11T05:57] post gate dono baar reject (remake ke baad bhi): Incomplete output — 'Who This Is For' section cuts off mid-sentence at 'attention-over'; Research integration failure — 6 of 8 provided sources are ir
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -43,5 +43,10 @@ Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 - [2026-12-11T11:23] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle dobara try karega
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:35] post gate dono baar reject (remake ke baad bhi): The draft ends abruptly mid-sentence, leaving the description incomplete and potentially confusing for readers. - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
