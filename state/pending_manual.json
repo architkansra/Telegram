@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796970559",
+      "title": "[live:stars_paid_media] Replace with actual Telegram post content or proper embed that renders correctly",
+      "category": "fix_order",
+      "since": "2026-12-11T06:29:19Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796970554",
+      "title": "[live:social] Republish with actual social content or delete this empty slot",
+      "category": "fix_order",
+      "since": "2026-12-11T06:29:14Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796970547",
+      "title": "[live:telegraph] Complete the truncated final sentence and republish the full post",
+      "category": "fix_order",
+      "since": "2026-12-11T06:29:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796970369",
       "title": "[live:stars_paid_media] Replace with proper stars_paid_media post content \u2014 specific, viewer-friendly text/media, not embed script",
       "category": "fix_order",
@@ -2442,6 +2466,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T06:26:58Z",
+  "updated": "2026-12-11T06:30:02Z",
   "last_digest": 1796966153.550015
 }
