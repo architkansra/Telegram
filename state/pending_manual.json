@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T21:01:26Z"
+      "last_seen": "2026-12-11T21:04:27Z"
     },
     {
       "id": "user:e034e9b612c8",
@@ -82,12 +82,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.",
+      "title": "[live:telegraph] Remove the incomplete post and replace it with a fully rendered, complete version once the source text is available.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T20:51:38Z"
+      "last_seen": "2026-12-11T21:04:45Z"
     },
     {
       "id": "user:1796972621",
@@ -2466,6 +2466,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T21:03:09Z",
+  "updated": "2026-12-11T21:06:33Z",
   "last_digest": 1797019932.8704689
 }
