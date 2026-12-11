@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796962245",
+      "title": "[live:stars_paid_media] Replace with actual post content or fix embed rendering so viewers see the post, not code.",
+      "category": "fix_order",
+      "since": "2026-12-11T04:10:45Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796962237",
+      "title": "[live:social] Provide the actual live post content for review.",
+      "category": "fix_order",
+      "since": "2026-12-11T04:10:37Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796962232",
+      "title": "[live:telegraph] Complete the truncated sentence ('the inherent stochasticity of molecular motion') and finish the paragraph before the next section h",
+      "category": "fix_order",
+      "since": "2026-12-11T04:10:32Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796961877",
       "title": "[live:stars_paid_media] Delete this embed-code-only post; replace with actual written content, media, or a proper Telegram forward with context.",
       "category": "fix_order",
@@ -1971,6 +1995,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T04:05:19Z",
+  "updated": "2026-12-11T04:10:49Z",
   "last_digest": 1796955317.0555193
 }
