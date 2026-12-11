@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 12:46 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 68 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 12:48 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 69 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T05:59] live manager: broken - Post ends mid-sentence and mid-word ('stochastici') — clearly truncated/cut off before completion
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish the complete article with the full final paragraph and any missing sections restored
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T06:14] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated thought.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 68 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T07:14] live manager: broken - Post cuts off mid-sentence at 'six mon' and has duplicate title line at top
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the cutoff sentence (likely 'six months') and remove the duplicate title line 'Reconstructing molecular structures with AI - OpenAI' that app
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T07:17] live manager: broken - Post ends mid-sentence: 'six mon' cut off
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off sentence (likely 'six months') and republish full article.
   - manager action: escalated: Mistral deep-check pending
 
