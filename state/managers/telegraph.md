@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 21:15 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 40 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 21:18 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 41 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:06] live manager: broken - The article text ends abruptly with “six mon” indicating a truncated or garbled ending.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Retrieve the complete, uncut version of the article and replace the truncated portion with the full concluding paragraph. Ensure the final post is ful
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:09] live manager: garbled - The article text cuts off abruptly mid‑sentence (“six mon”), indicating a broken or incomplete post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 40 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T15:14] live manager: broken - The article text is abruptly cut off mid‑sentence (“six mon”), indicating a broken or incomplete post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:47] live manager: broken - Post cuts off mid-sentence at the end: 'something that would have taken a post‑doc six mon'
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Complete the cut-off sentence (likely 'six months') and republish the full article.
   - manager action: escalated: human deep-check pending
 
