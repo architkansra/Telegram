@@ -1,128 +1,3 @@
-{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output — cuts off mid-sentence at 'Subtle details insiders c", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content is incomplete — cuts off mid-sentence at 'Sizes': XS–4XL (see s", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake ka", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Process miss: Content makes numerous specific scientific claims (RFdiff", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output — 'Who This Is For' section cuts off mid-sentence at ", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content is incomplete — cuts off mid-sentence at 'OpenAI's fi' with no ", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content lacks specific research details and concrete examples from the ", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content is incomplete – the design specifications table is cut off and ", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content appears incomplete and abruptly cut off mid-sentence, making it", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: mid-run state commit fail: RemoteProtocolError: Server disconnected without sending a response.", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/hashnode.md: HTTP 500", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/master/2026-12-11.md: HTTP 409", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/suggested_posts.md: HTTP 409", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: social — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass ", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: stars_paid_media — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate che", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: telegraph — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypa", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content appears incomplete and abruptly cut off mid‑section; readers wi", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "telegram", "detail": "unknown fail: get_updates fail: httpx.ConnectError:  - is cycle approvals skip", "ts": "2026-12-11T08:58:20Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - Post ends mid-sentence at 'Source: EY, “The Agentic AI Paradox: Control Isn’t a Brake, It’'", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - Post ends mid-sentence: 'Source: EY, \"The Agentic AI Paradox: Control Isn't a Brake, It'\" — conte", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "hashnode", "detail": "unknown fail: dry-run executor fail (Hashnode article: Reconstructing molecular structures with AI - OpenAI): JSONDecodeError: Expecti", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "hashnode", "detail": "unknown fail: execution failed: Expecting value: line 1 column 1 (char 0)", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post ends mid-sentence: 'something that would have taken a post‑doc six mon' — clearly truncated.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - truncated sentence", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete publication.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post is cut off mid‑sentence (“six mon”), making it incomplete and unusable.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post ends mid-sentence ('six mon') — truncated.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at 'six mon' — truncated/incomplete", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating it is incomplete and garbled.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence: 'something that would have taken a post‑doc six mon'", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: live manager: broken - Bluesky post content missing from input", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: live manager: other - Bluesky post content not provided for evaluation", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - Post shows raw Telegram embed script code instead of rendered content or human-readable text", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - Published raw Telegram embed widget code (<script> tag) instead of rendered post content", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post consists only of an incomplete script tag with no readable content.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - Published content is raw Telegram embed code instead of actual post content", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - The post contains only an incomplete Telegram widget script, lacking any substantive content.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - Live post shows raw Telegram embed script code instead of rendered content", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - Shows raw Telegram widget embed code instead of rendered post content", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - The post contains only a script tag for a Telegram widget with no accompanying content, making it", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - Only Telegram embed script code is visible, no actual post content rendered", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - Post shows raw Telegram embed code and UI button text ('Download Context Embed View In Channel Co", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "star_subscriptions", "detail": "unknown fail: live manager: broken - Post shows raw Telegram widget embed code instead of rendered content — viewer sees script tags, ", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "star_subscriptions", "detail": "unknown fail: live manager: garbled - Post shows raw Telegram widget embed code instead of rendered content or original star_subscript", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-061136-reconstructing-molec", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-062222-reconstructing-molec", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-063304-reconstructing-molec", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): UnboundLocalError: can", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: GitLab pushes a prompt injection to every instance): UnboundLocalError: canno", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: Anthropic says ‘catastrophic’ AI risks have grown since last): UnboundLocalEr", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): UnboundLocalError: can", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: Anthropic says ‘catastrophic’ AI risks have grown since last): UnboundLocalEr", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: suggestion_manager stale: file bani hi nahi", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: main_audit stale: file bani hi nahi", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: bomb file missing: file bani hi nahi", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "master", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "account_watcher", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "live_manager", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - The live post content is completely missing/empty — nothing to evaluate.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Live post content is completely empty/missing — nothing to evaluate.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Live post content is empty/missing — nothing to evaluate", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: none - No post content provided for evaluation.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Post body is completely empty on the live URL — nothing rendered.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: none - No post content provided to evaluate", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Live post content is empty/missing — nothing to evaluate.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Live post content is completely missing/empty — nothing to evaluate.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - No content present in the submitted post", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - The live post content is completely missing/empty — nothing to evaluate.", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "cloudflare: HTTP 401 -> manual/Mistral", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: ollama: HTTP 402", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: sambanova: HTTP 402", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake ka", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:01:57Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:01:57Z"}
 {"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:01:57Z"}
 {"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:01:57Z"}
 {"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output — cuts off mid-sentence at 'Subtle details insiders c", "ts": "2026-12-11T09:01:57Z"}
@@ -398,3 +273,128 @@
 {"type": "manager_escalate", "id": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content appears incomplete and abruptly cut off mid‑section; readers wi", "ts": "2026-12-11T09:15:00Z"}
 {"type": "manager_escalate", "id": "telegram", "detail": "unknown fail: get_updates fail: httpx.ConnectError:  - is cycle approvals skip", "ts": "2026-12-11T09:15:00Z"}
 {"type": "manager_escalate", "id": "consensus_gate", "detail": "unknown fail: NameError: name 'i' is not defined", "ts": "2026-12-11T09:15:00Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-11T09:19:50Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-11T09:19:50Z"}
+{"type": "radar_source", "id": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-11T09:19:50Z"}
+{"type": "reject", "id": "printify", "detail": "topic: Reconstructing molecular structures with AI - OpenAI", "ts": "2026-12-11T09:21:55Z"}
+{"type": "drafted", "id": "printify", "detail": "POD design listing: Reconstructing molecular structures with AI - OpenAI", "ts": "2026-12-11T09:21:55Z"}
+{"type": "post_retry", "id": "printify", "detail": "attempt 1/3: execution failed: cannot access local variable 'blueprint_id' where it is not associated with a valu", "ts": "2026-12-11T09:22:04Z"}
+{"type": "post_retry", "id": "printify", "detail": "attempt 2/3: execution failed: cannot access local variable 'blueprint_id' where it is not associated with a valu", "ts": "2026-12-11T09:22:11Z"}
+{"type": "message", "id": "261211-092224-3ee2", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): POD design listing: Reconstructing molecular structures with AI - OpenAI", "ok": true, "detail": "", "ts": "2026-12-11T09:22:24Z"}
+{"type": "manager_escalate", "id": "hashnode", "detail": "unknown fail: dry-run executor fail (Hashnode article: Reconstructing molecular structures with AI - OpenAI): JSONDecodeError: Expecti", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "hashnode", "detail": "unknown fail: execution failed: Expecting value: line 1 column 1 (char 0)", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "hashnode", "detail": "unknown fail: dry-run executor fail (Hashnode article: Reconstructing molecular structures with AI - OpenAI): JSONDecodeError: Expecti", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "hashnode", "detail": "unknown fail: execution failed: Expecting value: line 1 column 1 (char 0)", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "refresh token missing - Pinterest auto-refresh nahi ho sakta -> manual/Mistral", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "dry-run executor fail (Pinterest design pin: Reconstructing molecular structures with AI - OpenAI): HTTPStatusError: Cli -> manual/Mistral", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "execution failed: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'\nFor more information che -> manual/Mistral", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> manual/Mistral", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - truncated sentence", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete publication.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post is cut off mid‑sentence (“six mon”), making it incomplete and unusable.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post ends mid-sentence ('six mon') — truncated.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at 'six mon' — truncated/incomplete", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating it is incomplete and garbled.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence: 'something that would have taken a post‑doc six mon'", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post ends mid-sentence: 'something that would have taken a post‑doc six mon' — cut off at 'mon' (", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete final paragraph.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The live post shows raw Telegram embed widget code (`<script async src=...>`) instead of the act", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - Published content is raw Telegram embed code instead of actual post content", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - The post contains only an incomplete Telegram widget script, lacking any substantive content.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - Live post shows raw Telegram embed script code instead of rendered content", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - Shows raw Telegram widget embed code instead of rendered post content", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - The post contains only a script tag for a Telegram widget with no accompanying content, making it", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - Only Telegram embed script code is visible, no actual post content rendered", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - Post shows raw Telegram embed code and UI button text ('Download Context Embed View In Channel Co", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - Post displays raw Telegram widget embed script instead of actual rendered post content", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - Published content is raw Telegram embed script code instead of the actual post text/media.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: broken - Post shows raw Telegram embed widget code and UI text ('Download Context Embed View In Channel Co", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: approved deal content me koi Amazon affiliate link nahi mila (tag missing?)", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: Deal channel pe post hui (tag: saanchitagent-21). Content me koi Amazon link nahi mila. Channel pe post LIVE: https://t.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: broken - Post shows raw Telegram embed script tag instead of rendered deal content — viewers see code, not", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): UnboundLocalError: can", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: GitLab pushes a prompt injection to every instance): UnboundLocalError: canno", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: Anthropic says ‘catastrophic’ AI risks have grown since last): UnboundLocalEr", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): UnboundLocalError: can", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: Anthropic says ‘catastrophic’ AI risks have grown since last): UnboundLocalEr", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: tick crashed: NameError: name '_hard_gate' is not defined", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): UnboundLocalError: can", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: deepseek: HTTP 402", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: github_models: ConnectError", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "cloudflare: HTTP 401 -> manual/Mistral", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: ollama: HTTP 402", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: sambanova: HTTP 402", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content is incomplete — cuts off mid-sentence at 'Sizes': XS–4XL (see s", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake ka", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Process miss: Content makes numerous specific scientific claims (RFdiff", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output — 'Who This Is For' section cuts off mid-sentence at ", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content is incomplete — cuts off mid-sentence at 'OpenAI's fi' with no ", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content lacks specific research details and concrete examples from the ", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content is incomplete – the design specifications table is cut off and ", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content appears incomplete and abruptly cut off mid-sentence, making it", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: mid-run state commit fail: RemoteProtocolError: Server disconnected without sending a response.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/hashnode.md: HTTP 500", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/master/2026-12-11.md: HTTP 409", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/suggested_posts.md: HTTP 409", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: stars_paid_media — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate che", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: telegraph — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypa", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: affiliate_deals — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate chec", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: pinterest — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypa", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: telegram_channel — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate che", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: none - No post content provided for evaluation.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Post body is completely empty on the live URL — nothing rendered.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: none - No post content provided to evaluate", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Live post content is empty/missing — nothing to evaluate.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Live post content is completely missing/empty — nothing to evaluate.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - No content present in the submitted post", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - The live post content is completely missing/empty — nothing to evaluate.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Live post content is missing/empty — nothing to evaluate.", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - No live post content provided for social work — empty/missing publish", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - No live post content provided for evaluation — the published post appears empty or missing", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content appears incomplete and abruptly cut off mid‑section; readers wi", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "telegram", "detail": "unknown fail: get_updates fail: httpx.ConnectError:  - is cycle approvals skip", "ts": "2026-12-11T09:22:28Z"}
+{"type": "manager_escalate", "id": "consensus_gate", "detail": "unknown fail: NameError: name 'i' is not defined", "ts": "2026-12-11T09:22:28Z"}
+{"type": "master_report", "id": "master", "detail": "30-min master report ready (5934 chars)", "ts": "2026-12-11T09:24:25Z"}
