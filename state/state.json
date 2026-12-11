@@ -28,7 +28,7 @@
     "tumblr": 1796927996.5045595,
     "buttondown": 1796901140.601085,
     "telegram_channel": 1796945485.9428296,
-    "stars_paid_media": 1796927996.5045595,
+    "stars_paid_media": 1796949767.190132,
     "star_subscriptions": 1796901140.601085,
     "suggested_posts": 1796901140.601085,
     "ads_revenue": 1796927996.5045595,
@@ -74,21 +74,25 @@
       "printify": 3,
       "report": 1,
       "social": 1,
-      "telegraph": 1
+      "telegraph": 1,
+      "stars_paid_media": 1
     },
     "posted": {
-      "telegraph": 1
+      "telegraph": 1,
+      "stars_paid_media": 1
     },
     "failed": {
       "printify": 3
     },
     "draft": {},
     "last_link": {
-      "telegraph": "https://telegra.ph/Reconstructing-molecular-structures-with-AI---OpenAI-12-11"
+      "telegraph": "https://telegra.ph/Reconstructing-molecular-structures-with-AI---OpenAI-12-11",
+      "stars_paid_media": "https://t.me/saanchitagents/12"
     },
     "last_result_ts": {
       "printify": "2026-12-11T00:36:44Z",
-      "telegraph": "2026-12-11T00:49:46Z"
+      "telegraph": "2026-12-11T00:49:46Z",
+      "stars_paid_media": "2026-12-11T00:54:50Z"
     }
   },
   "pace_mark": "2026-12-10",
