@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 17:21 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 42 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:24 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 43 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T10:20] live manager: broken - The post contains only a Telegram widget script tag with no accompanying content, making it incomplete and unusable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post entirely and replace it with a proper, complete article.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:51] live manager: duplicate - The post is a duplicate of the affiliate_deals post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 42 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:41] live manager: duplicate - The web and Bluesky posts are identical.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the duplicate post on Bluesky.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:52] live manager: duplicate - The post content and title are identical to the affiliate_deals telegram post (t.me/saanchitagents/16), making it a duplicate.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed.
   - manager action: escalated: human deep-check pending
 
