@@ -32,7 +32,7 @@
     "star_subscriptions": 1796901140.601085,
     "suggested_posts": 1796901140.601085,
     "ads_revenue": 1796927996.5045595,
-    "affiliate_deals": 1796962868.8665648,
+    "affiliate_deals": 1796980180.7376306,
     "printify": 1796979403.9482396,
     "itchio": 1796927996.5045595,
     "gumroad": 1796927996.5045595,
@@ -82,7 +82,7 @@
       "hashnode": 2,
       "pinterest": 2,
       "telegram_channel": 2,
-      "affiliate_deals": 1
+      "affiliate_deals": 2
     },
     "posted": {
       "telegraph": 2,
@@ -94,7 +94,8 @@
     "failed": {
       "printify": 40,
       "hashnode": 2,
-      "pinterest": 1
+      "pinterest": 1,
+      "affiliate_deals": 1
     },
     "draft": {},
     "last_link": {
@@ -102,7 +103,8 @@
       "stars_paid_media": "https://t.me/saanchitagents/12",
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4esijlgzx2s",
       "pinterest": "https://api.pinterest.com/v5/boards'",
-      "telegram_channel": "https://t.me/saanchitagents/13"
+      "telegram_channel": "https://t.me/saanchitagents/13",
+      "affiliate_deals": "https://t.me/saanchitagents/16"
     },
     "last_result_ts": {
       "printify": "2026-12-11T08:58:16Z",
@@ -112,7 +114,8 @@
       "hashnode": "2026-12-11T09:12:19Z",
       "article": "2026-12-11T06:50:50Z",
       "pinterest": "2026-12-11T09:14:09Z",
-      "telegram_channel": "2026-12-11T09:14:17Z"
+      "telegram_channel": "2026-12-11T09:14:17Z",
+      "affiliate_deals": "2026-12-11T09:14:45Z"
     }
   },
   "pace_mark": "2026-12-10",
