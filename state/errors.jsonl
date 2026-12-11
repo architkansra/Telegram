@@ -1,8 +1,3 @@
-{"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - Published post shows raw Telegram embed script code instead of rendered content", "heal": "Replace with actual post content or properly rendered embed", "ts": "2026-12-11T04:53:57Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: broken - Post ends mid-sentence mid-word: 'the inherent stochastici' — clearly cut off before completion.", "heal": "Complete the truncated final sentence and publish the full article.", "ts": "2026-12-11T04:57:15Z"}
-{"type": "error", "work": "social", "detail": "live manager: broken - Post content is completely missing/empty — nothing to evaluate", "heal": "Delete this empty post slot", "ts": "2026-12-11T04:57:20Z"}
-{"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-11T04:57:21Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-11T04:57:21Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post contains only a broken script embed and no readable content.", "heal": "Remove the post entirely.", "ts": "2026-12-11T04:57:21Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — truncated word 'stochasticity' and no conclusion.", "heal": "Restore the missing ending: complete the word 'stochasticity', finish the sentence, and add a proper closing paragraph summarizing implications for drug discovery and the competitive landscape.", "ts": "2026-12-11T05:00:15Z"}
 {"type": "error", "work": "social", "detail": "live manager: broken - Live post content is missing/empty — nothing to evaluate.", "heal": "Republish with actual social post content.", "ts": "2026-12-11T05:00:19Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "bluesky", "detail": "live manager: other - Unable to retrieve or verify the content of the live post for assessment.", "heal": "Remove the post from the live feed.", "ts": "2026-12-11T11:05:45Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - The post is truncated and incomplete, ending abruptly with \"Google's Response In response to the recent resignation, a Google spokesperson stated t\".", "heal": "Delete the post and do not repost until a complete, properly formatted version is available.", "ts": "2026-12-11T11:05:48Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 49 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T11:06:04Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-11T11:08:54Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 401", "heal": "", "ts": "2026-12-11T11:08:54Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-11T11:08:54Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: broken - The article abruptly ends mid‑sentence, indicating a garbled or incomplete post.", "heal": "Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.", "ts": "2026-12-11T11:09:16Z"}
+{"type": "error", "work": "gumroad", "detail": "1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "heal": "payout method connect + email confirm hona chahiye - next run auto-enable try karega", "ts": "2026-12-11T11:09:37Z"}
