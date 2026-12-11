@@ -1164,9 +1164,17 @@ async def _gate_or_remake(content: str, work_label: str, brief: str, topic: str,
     if healthy2 and not ok2:
         errorbox.record_error(
             _gate_work_key(work_label),
-            f"post gate dono baar reject (remake ke baad bhi): {issues2[:150]}",
-            heal="post cadence skip nahi hota - agli cycle fresh topic se regen hoga",
+            f"post gate dono baar reject (remake ke baad bhi): {issues2[:150]} - post BLOCK",
+            heal="agli cycle fresh topic se regen hoga",
         )
+        return ""
+    if not healthy2:
+        errorbox.record_error(
+            _gate_work_key(work_label),
+            "remake ke baad final gate down - bina voting post nahi hoga - post BLOCK",
+            heal="agli cycle dobara try karega",
+        )
+        return ""
     return content
 
 

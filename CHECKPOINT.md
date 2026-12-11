@@ -2263,6 +2263,14 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 121 — GOD EYE autopilot round 2: _gate_or_remake fail-closed (2nd hole fixed)
+- DOOSRA SAME-TYPE HOLE PAKDA: llm.py `_gate_or_remake` double-reject ya remake-ke-baad-gate-down par bhi content wapas return karta tha jo post ho jata tha (social.py jaisa fail-open).
+- FIX: ab dono cases me "" return (post BLOCK) + errorbox "post BLOCK" note. Downstream sab safe: works.py `if not content: return []`, article.py/`_draft_till_pass` empty = retry/skip, council path ("", ok) = no post.
+- Autopilot sweep poora: saare AI calls sirf llm.py se (grep: koi direct model URL llm.py ke bahar nahi). Bacha har single `brain()` call = generation hai jo consensus gates se wapas guzarta hai. Verdict logic: live_manager consensus, llm consensus/elect, suggestion_manager council (EVOLVE exception — untouched), main/master = display strings.
+- bomb_scan: 15/15 baseline. ast.parse llm.py OK.
+- NOTE (policy, change nahi kiya): final gate par agar saare 13 brains ek saath down hon to cadence-policy se already-consensus-approved content pass hota hai (pehle manager_review se approved tha) — yehi Round 118/119 ka documented fail-open-on-unhealthy hai.
+
+
 ### Round 120 — GOD EYE autopilot: live_manager consensus + social fail-closed
 - live_manager.py `_peek_one`: single `brain()` verdict -> `_consensus_json()` — 13 brains parallel vote (ok/fix/delete), split par 1 debate round (minority ko dusre votes dikhe), final majority verdict + `votes: N/M` field. Fail-safe `{}` -> "brains busy, agli round dobara".
 - agents/social.py HOLE FIXED: double-reject ya remake-par-brains-down par bhi post nikal raha tha (fail-open). Ab dono cases me post block (return []) + errorbox — bina voting koi post aage nahi jayega.
