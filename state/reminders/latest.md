@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-11
 
-Updated: 03:38 IST | Pending manual: 307 | Naye scan me: 9
+Updated: 03:44 IST | Pending manual: 308 | Naye scan me: 10
 
 - [setup] pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakta (since 2026-12-11, id: setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta)
 - [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' (since 2026-12-11, id: setup:pinterest:account watcher: published link dead/nahi khul raha (http 40)
@@ -8,6 +8,7 @@ Updated: 03:38 IST | Pending manual: 307 | Naye scan me: 9
 - [payment] Printify payout connect karo (PayPal/Payoneer) (since 2026-12-10, id: printify_payout)
 - [payment] itch.io payout connect karo (PayPal/Payoneer) (since 2026-12-10, id: itchio_payout)
 - [payment] Apify payout connect karo (PayPal) (since 2026-12-10, id: apify_payout)
+- [monetization] Channel/site promotion karo (audience badhao) (since 2026-12-11, id: promotion)
 - [monetization] Channel subscriber-unlock monetization setup (since 2026-12-10, id: subscriber_unlock)
 - [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-11, id: user:ea273f4e5b4f)
 - [other] [x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo (since 2026-12-10, id: user:1796947020)
