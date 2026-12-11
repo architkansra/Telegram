@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 16:22 IST | Aaj: 3 posted / 0 failed / 0 draft
+Updated: 16:23 IST | Aaj: 3 posted / 0 failed / 0 draft
 Errors (ledger): 59 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:46] tick crashed: NameError: name '_hard_gate' is not defined
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agle run me auto-retry hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:47] live manager: broken - post content is missing
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 59 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T10:51] live manager: duplicate - The post is a duplicate of the affiliate_deals post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the duplicate content and re-write the post to ensure it is unique.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T10:53] live manager: broken - Post content is missing or incomplete
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version once the content is available.
   - manager action: escalated: human deep-check pending
 
