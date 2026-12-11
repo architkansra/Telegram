@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 03:03 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 43 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:06 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 44 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T18:12] live manager: garbled - The post content is incoherent, contains repeated fragments, and lacks a clear, complete message, making it unusable for readers.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a properly formatted, unique article.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T18:16] live manager: duplicate - Identical content to affiliate_deals post https://t.me/saanchitagents/16
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 43 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T21:21] live manager: garbled - The post content is incomplete and appears to be a broken or garbled copy of a title and link, lacking any substantive information.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if available.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T21:35] live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and proper punctuation.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Rewrite the post to provide a clear, complete description of the AI Earning Tips, include proper headings, bullet points, and a concise call‑to‑action
   - manager action: escalated: human deep-check pending
 
