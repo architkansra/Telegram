@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pod_design_listing
 
-Updated: 13:56 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
+Updated: 14:07 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (8 recent)
+## Fails & wajah (9 recent)
 
 - [2026-12-11T01:03] post gate dono baar reject (remake ke baad bhi): Incomplete output — cuts off mid-sentence at 'Subtle details insiders catch:' with no bullet points or closing content; Missing product details: no di
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -41,6 +41,11 @@ Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
   - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T08:11] post gate dono baar reject (remake ke baad bhi): Content is incomplete – the design specifications table is cut off and does not provide full variant details; the draft cannot be published as is.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: post cadence skip nahi hota - agli cycle fresh topic se regen hoga
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T08:37] post gate dono baar reject (remake ke baad bhi): Content appears incomplete and abruptly cut off mid-sentence, making it unusable for publication.; The tone is highly technical and formal, lacking a 
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: post cadence skip nahi hota - agli cycle fresh topic se regen hoga
   - manager action: escalated: Mistral deep-check pending
