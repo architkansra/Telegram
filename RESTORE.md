@@ -30,7 +30,7 @@ https://api.mistral.ai/v1/chat/completions, model mistral-small-latest.
 | Telegram chat history (bot ke messages) | Telegram server pe, humara backup nahi | Pending proposals `state.json` me hain, isliye approval flow survive karta hai |
 | Telegram update offset purani value | 24h purani updates Telegram drop karta hai | `state.json` ka `update_offset` latest hi rakho; chat_id se `/start` dobara |
 | Telegraph access_token | Secret hai, public repo me leak hoga | `state/telegraph_token.json` gitignored hai; kho jaye to file delete karo — bot agli approval pe naya account bana lega |
-| Bluesky/WordPress/Printify... app passwords | User se paste hote hain | User regenerate karke de, `gh secret set` |
+| Bluesky/WordPress... app passwords | User se paste hote hain | User regenerate karke de, `gh secret set` |
 | Mistral/GitHub PAT values | Secrets | PAT regenerate |
 | X (Twitter) access | X API free tier band (Feb 2026, pay-per-use: $0.20/post with link) | Agar user credits khareede: `git show <sha>:state/x_oauth.json.enc` se token file wapas, works.py me X entry add, 6h interval — CHECKPOINT Round 106 |
 

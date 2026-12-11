@@ -29,7 +29,6 @@ GitHub Actions cron (har 30 min, zero cost)
 | Tumblr | Blog posts | tumblr.com |
 | Buttondown | Newsletter digest | buttondown.email/saanchit |
 | itch.io | Game/asset product specs + uploads | itch.io |
-| Printify | Print-on-demand designs | printify.com pop-up store |
 | Draft2Digital | Ebook distribution | draft2digital.com |
 | Apify | Actor/scraper specs | apify.com |
 | RapidAPI | API listing (OpenAPI + GitHub Pages backend) | rapidapi.com |
@@ -54,7 +53,7 @@ AI Manager har draft ko 3 rounds tak QA karta hai; sirf approved content public 
 
 1. Repo fork/clone karo, GitHub Actions already `*/30` cron pe hai.
 2. `Settings -> Secrets -> Actions` me keys daalo (sab free, koi card nahi):
-   `TELEGRAM_BOT_TOKEN`, `CHAT_ID`, `TELEGRAM_CHANNEL_ID`, `GROQ_API_KEY`, `NVIDIA_API_KEY`, `GEMINI_API_KEY` (optional), `DEVTO_API_KEY`, `HASHNODE_API_KEY`, `HASHNODE_HOST`, `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD`, `WORDPRESS_SITE_URL`, `WORDPRESS_ACCESS_TOKEN`, `TUMBLR_CONSUMER_KEY`, `TUMBLR_CONSUMER_SECRET`, `BUTTONDOWN_API_KEY`, `PRINTIFY_TOKEN`, `ITCHIO_API_KEY`, `ITCHIO_USER`, `GUMROAD_ACCESS_TOKEN`, `APIFY_TOKEN`, `RAPIDAPI_KEY`, `RAPIDAPI_OWNER_ID`, `GITHUB_TOKEN`.
+   `TELEGRAM_BOT_TOKEN`, `CHAT_ID`, `TELEGRAM_CHANNEL_ID`, `GROQ_API_KEY`, `NVIDIA_API_KEY`, `GEMINI_API_KEY` (optional), `DEVTO_API_KEY`, `HASHNODE_API_KEY`, `HASHNODE_HOST`, `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD`, `WORDPRESS_SITE_URL`, `WORDPRESS_ACCESS_TOKEN`, `TUMBLR_CONSUMER_KEY`, `TUMBLR_CONSUMER_SECRET`, `BUTTONDOWN_API_KEY`, `ITCHIO_API_KEY`, `ITCHIO_USER`, `APIFY_TOKEN`, `RAPIDAPI_KEY`, `RAPIDAPI_OWNER_ID`, `GITHUB_TOKEN`.
 3. Bas. Bot khud account ke andar publish karega, state repo me commit karega (`state/state.json`), CHECKPOINT.md diary likhta hai.
 
 ## Telegram control

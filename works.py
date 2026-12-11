@@ -63,8 +63,6 @@ CATALOG = [
          ["Channel 1000+ subscribers status"]),
     Work("affiliate_deals", "Affiliate deal post", 17280, "deal", ["AMAZON_PARTNER_TAG"],
          ["Best AI tools deals", "Automation gear picks", "Book deals for creators"]),
-    Work("printify", "POD design listing", 14400, "design", ["PRINTIFY_TOKEN"],
-         ["Motivational quote tees", "AI humor merch", "Minimalist slogan designs"]),
     Work("teepublic", "TeePublic design", 21600, "design", [],
          ["Motivational quote tees", "AI humor merch", "Minimalist slogan designs"]),
     Work("itchio", "itch.io product", 216000, "product", ["ITCHIO_API_KEY"],
@@ -79,7 +77,7 @@ CATALOG = [
          ["Storefront mini app build"]),
 ]
 
-BIG_BRAIN_JOBS = {"article", "itchio", "printify"}
+BIG_BRAIN_JOBS = {"article", "itchio"}
 
 
 def _content_fp(text: str) -> str:

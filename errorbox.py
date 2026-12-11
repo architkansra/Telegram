@@ -84,7 +84,6 @@ _PLATFORM_DOMAINS = {
     "stars_paid_media": ("t.me", "telegram.me"),
     "star_subscriptions": ("t.me", "telegram.me"),
     "itchio": ("itch.io",),
-    "printify": ("printify",),
     "apify": ("apify.com",),
     "rapidapi": ("rapidapi.com",),
     "buttondown": ("buttondown.com", "buttondown.email"),
@@ -406,29 +405,6 @@ async def check_earnings(state: dict) -> list:
                 record_error("earnings", f"buttondown poll fail HTTP {subs.status_code}")
         except Exception as exc:
             record_error("earnings", f"buttondown poll error {type(exc).__name__}")
-
-    if config.PRINTIFY_TOKEN:
-        try:
-            async with httpx.AsyncClient(timeout=20) as client:
-                headers = {"Authorization": f"Bearer {config.PRINTIFY_TOKEN}"}
-                shops_res = await client.get("https://api.printify.com/v1/shops.json", headers=headers)
-                shops = shops_res.json() if shops_res.status_code == 200 else []
-                if isinstance(shops, list) and shops:
-                    orders_res = await client.get(
-                        f"https://api.printify.com/v1/shops/{shops[0]['id']}/orders.json?limit=50",
-                        headers=headers,
-                    )
-                    if orders_res.status_code == 200:
-                        data = orders_res.json()
-                        count = len(data.get("data", data)) if isinstance(data, dict) else len(data)
-                        prev = earnings.get("printify", 0)
-                        if count > prev:
-                            events.append(("printify", f"{count - prev} naya order! total {count}"))
-                        earnings["printify"] = count
-                    else:
-                        record_error("earnings", f"printify orders fail HTTP {orders_res.status_code}")
-        except Exception as exc:
-            record_error("earnings", f"printify poll error {type(exc).__name__}")
 
     for work, detail in events:
         record_event("sale", work, f"\U0001f389 {detail}")

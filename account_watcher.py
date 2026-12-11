@@ -71,7 +71,7 @@ async def _watch_one(work: str, hashes: dict, last_links: dict, dupe_errors: lis
     publish_domains = (
         "medium.com", "dev.to", "wordpress",
         "hashnode", "substack", "blogspot", "github.io", "buttondown",
-        "itch.io", "printify", "pinterest.com", "bsky.app",
+        "itch.io", "pinterest.com", "bsky.app",
         "linkedin.com", "facebook.com", "instagram.com",
     )
     if link and not any(d in link for d in publish_domains):

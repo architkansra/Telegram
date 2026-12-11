@@ -78,8 +78,6 @@ jobs:
           WORDPRESS_ACCESS_TOKEN: ${{ secrets.WORDPRESS_ACCESS_TOKEN }}
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           AMAZON_PARTNER_TAG: ${{ secrets.AMAZON_PARTNER_TAG }}
-          PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
-          PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
           ITCHIO_API_KEY: ${{ secrets.ITCHIO_API_KEY }}
           ITCHIO_USER: ${{ secrets.ITCHIO_USER }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}

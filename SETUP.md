@@ -21,8 +21,6 @@ Status legend: `[ ] pending | [x] done`
       developer.wordpress.com/apps OAuth app -> authorize -> Bearer token (free plan pe kaam karta hai)
 - [x] **Tumblr** -> `TUMBLR_CONSUMER_KEY` + `TUMBLR_CONSUMER_SECRET`
       tumblr.com signup -> tumblr.com/oauth/apps -> register app -> keys (access token baad me, bot live hote waqt)
-- [x] **Printify** -> `PRINTIFY_TOKEN`
-      printify.com signup -> Pop-Up Store ("Nice-list Swag") -> Personal access token; SHOP_ID bot khud discover karega
 - [x] **Buttondown** (newsletter) -> `BUTTONDOWN_API_KEY`
       buttondown.com signup (free 100 subs) -> Settings -> API keys
 - [x] **itch.io** (digital products) -> `ITCHIO_API_KEY` + `ITCHIO_USER`

@@ -1101,120 +1101,10 @@ a{color:#00e6be}
 </style></head><body>
 <h1>Saanchit Agents</h1>
 <p>AI agents wala automated earning system</p>
-<div class="card"><h3>Merch</h3><p>T-shirts &amp; designs (Printify)</p><a href="https://saanchitkannsra.printify.me" target="_blank">Visit store</a></div>
 <div class="card"><h3>Newsletter</h3><p>Weekly AI earning digest</p><a href="https://buttondown.email/saanchit" target="_blank">Subscribe</a></div>
 <p>24/7 automated - just approve</p>
 </body></html>"""
 
-
-async def exec_printify(proposal: Proposal) -> str:
-    if not config.PRINTIFY_TOKEN:
-        await _archive(proposal)
-        return _key_missing("Printify", ["PRINTIFY_TOKEN"])
-    headers = {"Authorization": f"Bearer {config.PRINTIFY_TOKEN}"}
-    path = await _archive(proposal)
-    quote = _title(proposal)
-    async with httpx.AsyncClient(timeout=120) as client:
-        shops = await client.get("https://api.printify.com/v1/shops.json", headers=headers)
-        if shops.status_code != 200:
-            return _archived(f"Printify shops fetch fail ({shops.status_code}). Draft safe: {path}", path)
-        shop_list = shops.json()
-        if not shop_list:
-            return _archived(f"Printify token sahi hai par koi shop nahi mila — Pop-Up Store on karo. Draft safe: {path}", path)
-        shop = shop_list[0]
-        shop_id = config.PRINTIFY_SHOP_ID or str(shop["id"])
-
-        image_b64 = _render_design_png(quote)
-        image_id = ""
-        if image_b64:
-            up = await client.post(
-                "https://api.printify.com/v1/uploads/images.json",
-                headers=headers,
-                json={
-                    "file_name": f"design-{quote[:20].strip().replace(' ', '-') or 'agents'}.png",
-                    "contents": f"data:image/png;base64,{image_b64}",
-                },
-            )
-            if up.status_code in (200, 201):
-                image_id = up.json().get("id", "")
-
-        blueprints = await client.get("https://api.printify.com/v1/catalog/blueprints.json", headers=headers)
-        if blueprints.status_code != 200 or not blueprints.json():
-            return _archived("Printify blueprint catalog fetch fail. Draft safe: " + path, path)
-        bp_list = blueprints.json()
-        tee_list = [b for b in bp_list if "tee" in str(b.get("title", "")).lower()]
-        candidates = tee_list[:3] + bp_list[:2]
-        provider_err = ""
-        provider_id = ""
-        blueprint_id = ""
-        variant_list = []
-        for cand in candidates:
-            bid = str(cand["id"])
-            provs = await client.get(
-                f"https://api.printify.com/v1/catalog/blueprints/{bid}/print_providers.json", headers=headers
-            )
-            if provs.status_code != 200 or not provs.json():
-                provider_err = f"blueprint {bid}: providers HTTP {provs.status_code}"
-                continue
-            for prov in provs.json()[:8]:
-                pid = str(prov["id"])
-                vr = await client.get(
-                    f"https://api.printify.com/v1/catalog/blueprints/{bid}/print_providers/{pid}/variants.json",
-                    headers=headers,
-                )
-                if vr.status_code == 200 and vr.json():
-                    blueprint_id = bid
-                    provider_id = pid
-                    variant_list = vr.json()
-                    break
-                provider_err = f"blueprint {bid} provider {pid}: HTTP {vr.status_code}"
-            if variant_list:
-                break
-        if not blueprint_id or not variant_list:
-            return _archived(f"Printify variants fetch fail ({provider_err}). Draft safe: {path}", path)
-        variant_ids = [str(v["id"]) for v in variant_list[:3]]
-
-        payload = {
-            "title": quote[:80],
-            "description": f"{quote} — automated by Saanchit Agents.",
-            "blueprint_id": int(blueprint_id),
-            "print_provider_id": int(provider_id),
-            "variants": [{"id": int(vid), "price": 1499, "is_enabled": True} for vid in variant_ids],
-        }
-        if image_id:
-            payload["print_areas"] = [
-                {
-                    "variant_ids": [int(vid) for vid in variant_ids],
-                    "placeholders": [
-                        {
-                            "position": "front",
-                            "images": [{"id": image_id, "x": 0.5, "y": 0.5, "scale": 1, "angle": 0}],
-                        }
-                    ],
-                }
-            ]
-        create = await client.post(
-            f"https://api.printify.com/v1/shops/{shop_id}/products.json", headers=headers, json=payload
-        )
-        if create.status_code not in (200, 201):
-            return _archived(
-                f"Printify product create fail ({create.status_code}): {create.text[:200]} Draft safe: {path}", path
-            )
-        product = create.json()
-        product_id = product.get("id", "")
-        pub = await client.post(
-            f"https://api.printify.com/v1/shops/{shop_id}/products/{product_id}/publish.json",
-            headers=headers,
-            json={"title": True, "description": True, "images": True, "variants": True, "tags": True},
-        )
-        status = "LIVE publish ho gaya!" if pub.status_code in (200, 201) else "ban gaya (publish pending)."
-        design_note = "bot-generated design ke saath" if image_id else "design ke bina (image render fail hua tha)"
-        return _archived(
-            f"Printify product {status} {design_note} "
-            f"(shop: {shop.get('title')}, $14.99). "
-            f"Console: https://printify.com/app/products/{product_id} Draft backup: {path}",
-            path,
-        )
 
 
 def _split_tweets(content: str, limit: int = 5) -> list:
@@ -1248,7 +1138,6 @@ def _split_tweets(content: str, limit: int = 5) -> list:
 
 EXECUTORS = {
     "telegraph": exec_telegraph,
-    "printify": exec_printify,
     "teepublic": exec_teepublic,
     "devto": exec_devto,
     "hashnode": exec_hashnode,

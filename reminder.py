@@ -27,7 +27,6 @@ REMIND_INTERVAL = 24 * 3600
 DIGEST_INTERVAL = 3 * 3600
 
 SEED_ITEMS = [
-    {"id": "printify_payout", "title": "Printify payout connect karo (PayPal/Payoneer)", "category": "payment"},
     {"id": "itchio_payout", "title": "itch.io payout connect karo (PayPal/Payoneer)", "category": "payment"},
     {"id": "apify_payout", "title": "Apify payout connect karo (PayPal)", "category": "payment"},
     {"id": "channel_dp", "title": "Telegram channel ki DP banao/set karo", "category": "other"},
