@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 13:08 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
+Updated: 13:12 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
 
-## Fails & wajah (5 recent)
-
-- [2026-12-10T23:11] live manager: off_topic - This is generic WordPress.com landing page marketing copy, not an actual published blog post for the account.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with the actual latest published article from this WordPress site, not the homepage placeholder text.
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (4 recent)
 
 - [2026-12-10T23:20] live manager: robotic - Generic WordPress.com landing page placeholder text, not a specific human-written post
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
