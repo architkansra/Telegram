@@ -397,4 +397,4 @@
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-11T17:53:11Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-11T17:53:11Z"}
 {"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-11T17:53:12Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 19 ok / 0 fail / 10 cancel (24h) - 🔴 cancels zyada (concurrency/skip issue)", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-11T17:58:38Z"}
+{"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a promotional message, making it unusable for readers.", "heal": "Remove the post from the live feed and do not repost it. If a proper version exists elsewhere, link to that instead.", "ts": "2026-12-11T17:57:42Z"}
