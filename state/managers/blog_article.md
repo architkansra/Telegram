@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: blog_article
 
-Updated: 14:52 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 14:57 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
