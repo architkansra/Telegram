@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: printify
 
-Updated: 20:01 IST | Aaj: 0 posted / 46 failed / 0 draft
-Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
+Updated: 20:06 IST | Aaj: 0 posted / 46 failed / 0 draft
+Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (8 recent)
-
-- [2026-12-11T09:31] brains ne approve nahi kiya (topic: Reconstructing molecular structures with AI - OpenAI) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (7 recent)
 
 - [2026-12-11T09:44] tick crashed: NameError: name '_hard_gate' is not defined
   - wajah (escalate): unknown reason - over to human/manual deep-check
