@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 01:38 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 01:42 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:47] live manager: duplicate|garbled - The post content is a garbled, promotional duplicate of the affiliate_deals post (https://t.me/saanchitagents/16).
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post entirely and do not repost.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T15:26] live manager: duplicate - The post is a duplicate of the affiliate_deals post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T19:28] live manager: duplicate - The post content is identical to the existing affiliate_deals post (t.me/saanchitagents/16).
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T20:10] live manager: garbled - The post content appears incomplete and poorly formatted, lacking clear structure and context.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Reformat the post to include a proper title, concise description, and functional links. Ensure the text is coherent, human‑written, and free of trunca
   - manager action: escalated: human deep-check pending
 
