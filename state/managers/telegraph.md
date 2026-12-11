@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 09:19 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 50 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 09:22 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 51 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T03:05] live manager: broken - Post ends mid-sentence at 'inherent stochastici' — clearly cut off before completion
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the truncated final sentence (likely 'stochasticity') and ensure full article is published; verify date (Dec 11, 2026 is in the future)
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T03:10] live manager: broken - Post cuts off mid-sentence and mid-word at 'the inherent stochastici' — incomplete publication
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 50 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T03:48] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and no conclusion
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the cut-off word ('stochasticity' or 'stochastic nature'), finish the paragraph, and add a proper concluding section before republishing
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T03:50] live manager: broken - Post ends mid-word 'stochastici' and has duplicate title line.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off sentence (likely 'stochasticity') and remove the duplicated title line.
   - manager action: escalated: Mistral deep-check pending
 
