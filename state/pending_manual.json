@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "id": "promotion",
+      "title": "Channel/site promotion karo (audience badhao)",
+      "category": "monetization",
+      "since": "2026-12-11T22:14:57Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:97b6d0f29127",
       "title": "[live:bluesky] Remove the post from the live feed.",
       "category": "fix_order",
@@ -60,7 +68,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T22:05:09Z"
+      "last_seen": "2026-12-11T22:12:22Z"
     },
     {
       "id": "user:e034e9b612c8",
@@ -82,12 +90,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the truncated paragraph and ensure the article ends with a proper conclusion or summary. Remove any unfinished fragments and verify",
+      "title": "[live:telegraph] Remove the post from the live feed.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T21:54:52Z"
+      "last_seen": "2026-12-11T22:14:17Z"
     },
     {
       "id": "user:1796972621",
@@ -2466,6 +2474,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T22:08:36Z",
+  "updated": "2026-12-11T22:14:57Z",
   "last_digest": 1797019932.8704689
 }
