@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: pod_design_listing
 
-Updated: 18:51 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
+Updated: 18:53 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (7 recent)
-
-- [2026-12-11T07:59] post gate dono baar reject (remake ke baad bhi): Content lacks specific research details and concrete examples from the cited sources, making it feel generic and unsubstantiated; the tone is overly p
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: post cadence skip nahi hota - agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-11T08:11] post gate dono baar reject (remake ke baad bhi): Content is incomplete – the design specifications table is cut off and does not provide full variant details; the draft cannot be published as is.
   - wajah (escalate): unknown reason - over to human/manual deep-check
