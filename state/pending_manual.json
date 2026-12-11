@@ -46,12 +46,12 @@
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Delete duplicate content from live post while preserving unique value proposition",
+      "title": "[live:affiliate_deals] Rewrite the post to clearly state the offer, correct grammar, and remove any nonsensical fragments. Ensure the call\u2011to\u2011action is concise and",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T18:13:46Z"
+      "last_seen": "2026-12-11T19:35:46Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T19:32:09Z"
+      "last_seen": "2026-12-11T19:34:19Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T19:32:59Z",
+  "updated": "2026-12-11T19:36:39Z",
   "last_digest": 1796990531.2343824
 }
