@@ -2264,6 +2264,15 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 110 — Brain #12: Jina (DeepSearch)
+   _jina() added in llm.py - deepsearch.jina.ai/v1/chat/completions,
+   model jina-deepsearch-v1, OpenAI-compatible, free 1M tokens no-card.
+   Wired at all 8 call sites + 6 no-keys gates + config.JINA_API_KEY +
+   bot.yml passthrough. Secret: JINA_API_KEY (user-side). Chain ab 12:
+   nim -> gemini -> groq -> openrouter -> mistral -> cloudflare ->
+   sambanova -> cohere -> zai -> deepseek -> jina -> github_models (dead).
+   Syntax pass, bomb_scan 16/16. Pushed.
+
 ### Round 109 — Brain #11: DeepSeek + Fireworks skip
    - Fireworks: account suspended (CREDIT_DEPLETED) - billing required,
       zero-cost rule ke against. SKIP. Brain #11 = DeepSeek.
