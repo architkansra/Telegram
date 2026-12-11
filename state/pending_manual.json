@@ -6,34 +6,35 @@
       "category": "setup",
       "since": "2026-12-11T07:25:30Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with the actual Telegram post content (text, media, caption) that the embed should display, or delete if the embed cannot be rendere",
+      "title": "[live:stars_paid_media] Replace with actual text/media from the referenced Telegram post (saanchitagents/12) or delete if unavailable.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:20:17Z"
+      "last_seen": "2026-12-11T07:28:27Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Provide the actual published post text for review.",
+      "title": "[live:social] Provide the actual published post content for evaluation",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:19:59Z"
+      "last_seen": "2026-12-11T07:28:15Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the truncated final sentence (likely 'six months') and ensure the article has a proper ending.",
+      "title": "[live:telegraph] Complete the cut-off sentence (likely 'six months') or trim to a clean ending before 'We finished the final refinement in three weeks'.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:19:53Z"
+      "last_seen": "2026-12-11T07:28:12Z"
     },
     {
       "id": "user:1796972621",
@@ -2549,6 +2550,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T07:25:30Z",
+  "updated": "2026-12-11T07:28:37Z",
   "last_digest": 1796966153.550015
 }
