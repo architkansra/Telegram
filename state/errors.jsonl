@@ -1,4 +1,3 @@
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-11T04:39:49Z"}
 {"type": "error", "work": "printify", "detail": "Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-044143-reconstructing-molecular-structures-with-ai-openai.md\nArchive: drafts/printify/2026-12-11-044143-reconstructing-molecular-structures-with-ai-openai.md", "heal": "", "ts": "2026-12-11T04:41:45Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog report missing: file bani hi nahi", "heal": "watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo", "ts": "2026-12-11T04:42:47Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - Post cuts off mid-word at 'stochastici' (should be 'stochasticity') and title appears duplicated at start", "heal": "Truncate duplicate title line; complete the cut-off sentence and publish full article", "ts": "2026-12-11T04:43:04Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-11T11:01:12Z"}
 {"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-11T11:01:12Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-11T11:01:36Z"}
+{"type": "error", "work": "watchdog", "detail": "3 workflow runs QUEUED stuck", "heal": "runner backlog - agle run me clear ho jayega", "ts": "2026-12-11T11:02:41Z"}
