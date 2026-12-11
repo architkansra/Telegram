@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 23:44 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 41 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 23:47 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 42 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:56] live manager: duplicate - The post is a duplicate of the one found on the telegram_channel.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the duplicate post to avoid confusion and maintain content integrity.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T15:02] live manager: broken - Post is cut off mid-sentence and incomplete
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 41 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T17:50] live manager: garbled - The article abruptly ends mid-sentence, indicating a broken or incomplete post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the article to include a complete conclusion, proper citations, and ensure the text is fully coherent and not truncated.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T18:16] live manager: duplicate - This post is a near-identical duplicate of the live post on NDTV with the same headline, content structure, and phrasing, differing only in minor formatting and the truncated
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: delete
   - manager action: escalated: human deep-check pending
 
