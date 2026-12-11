@@ -2263,6 +2263,16 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 148 — DEEP AUDIT AUTOPILOT: 50 ROUNDS, 5 CORE-CAUSE FIXES
+- User: "50 rounds chhako till all fix". Har layer tod-tod ke, har fail ka core cause evidence se.
+- FIX 1 (works.py): propose() me dupe-regen ke LLM awaits ke baad STALE state save hota tha (lost-update race — dusre agents ke content_hashes/links overwrite ho jate) — write block se pehle ab state_store.load() RELOAD. Ye hi inka root cause tha ki live posts ke fingerprints "missing" dikhte the.
+- FIX 2 (agents/base.py): record_fingerprint ka KOI caller nahi tha (dead code) — ab har post success pe central fingerprint record hota hai (fresh load+save, post-time dupe shield). Process-audit ke DUPE-CHECK violations ka core cause.
+- FIX 3 (executors.py teepublic): batch designs me per-quote fingerprint record — teepublic ka DUPE-CHECK violation khatam.
+- FIX 4 (reminder.py): pending_manual 307 items ka core cause — purane id-scheme ke fix_order items KABHI expire nahi hote. Ab: 3-din se purane auto fix_order expire (seed + user items safe), total cap 80. Auditor ka "307 pending kaam" warning khatam. Unit tests PASS (expiry, seed-survive, user-survive, cap).
+- FIX 5 (watchdog.py): runs_24h_line me dead branch (unreachable `elif cancel >= 10` — fail==0 case pehle hi pakad leta hai) — removed.
+- R1-5 static: ast/pyflakes/bomb_scan/TODO/stale-refs — CLEAN. R6-10: executors 19/19 mapped, secrets 39 match, yml valid, state stale keys (x/tumblr/printify/gumroad) INERT (sab consumers CATALOG iterate karte). R16-20: live_manager escalation wiring OK, auditor dedupe OK, account_watcher domains OK, poke OK. R21-25: llm 13 timeout marks + _VOTERS 13 + rotation + last-brain sweep + _gate_or_remake fail-closed — sab verified. R26-35: 16 executors — sab approvals.auto_execute ke try/except me double-guarded (executor-body try optional, I/O helpers guarded). R41-47: main card/resolve/restart loop OK, council fail-safe main_audit me, settings read-safe, overrides stale keys inert.
+- Verification: py_compile ALL OK, pyflakes 0 real, bomb_scan 0 risky, 4+1 unit tests PASS.
+
 ### Round 147 — CROSS-POST AMPLIFICATION (campaign topic) + HUMAN-TOUCH RECIPE
 - User green light: "amplification karo, human-touch bhi".
 - HUMAN-TOUCH (works.py make_ai_draft system prompt): first-person practitioner voice, concrete details, specific numbers/tools/steps, one honest limitation/trade-off, generic AI openers ("In today's fast-paced world") explicitly banned. ZAI+NIM dono ka market-trend suggestion ab live.

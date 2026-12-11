@@ -311,6 +311,30 @@ def scan() -> dict:
         deduped.append(i)
     items = deduped
 
+    from datetime import datetime as _dt
+
+    seed_ids = {s["id"] for s in SEED_ITEMS}
+    order_cutoff = time.time() - 3 * 86400
+    kept = []
+    for i in items:
+        if (
+            i.get("status") != "done"
+            and i.get("category") == "fix_order"
+            and i.get("id") not in seed_ids
+        ):
+            try:
+                since_ts = _dt.fromisoformat(
+                    str(i.get("since", "")).replace("Z", "+00:00")
+                ).timestamp()
+            except (ValueError, TypeError):
+                since_ts = None
+            if since_ts and since_ts < order_cutoff:
+                continue
+        kept.append(i)
+    items = kept
+    if len(items) > 80:
+        items = items[:80]
+
     open_count = sum(1 for i in items if i.get("status") != "done")
     data["items"] = items
     data["updated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())

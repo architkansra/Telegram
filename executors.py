@@ -1182,6 +1182,12 @@ async def _exec_teepublic_batch(proposal: Proposal, topics: list) -> str:
             else "(design commit fail - agli cycle fresh banega)"
         )
         links.append((n, quote[:80], dl))
+        try:
+            import works as works_mod
+
+            works_mod.record_fingerprint("teepublic", quote)
+        except Exception:
+            pass
         sections.append(
             f"## Design {n}: {quote[:80]}\n"
             f"PNG: {dl}\n"

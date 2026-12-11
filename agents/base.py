@@ -118,6 +118,15 @@ class BaseAgent:
         logging.info("work %s result=%s: %s", proposal.job, status, (result or "")[:300])
         import state_store
 
+        if status == "posted":
+            try:
+                import works as works_mod
+
+                works_mod.record_fingerprint(
+                    proposal.job, proposal.payload.get("content") or proposal.body
+                )
+            except Exception:
+                pass
         raw_links = re.findall(r"https?://\S+", result or "")
         clean_links = [re.sub(r"[)'\";.,]+$", "", lnk) for lnk in raw_links]
         first_link = next(iter(dict.fromkeys(clean_links)), "") if status == "posted" else ""

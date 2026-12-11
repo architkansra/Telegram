@@ -349,6 +349,8 @@ class GenericWorkAgent(BaseAgent):
                     f"{self.work.name}: 5 regen ke baad bhi similar - forced fresh post (round skip nahi hoga)",
                 )
         slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
+        state = state_store.load()
+        hashes = state.setdefault("content_hashes", {}).setdefault(self.work.name, [])
         history = state.setdefault("posted_slugs", {}).setdefault(self.work.name, [])
         if slug in history:
             import errorbox
