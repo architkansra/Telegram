@@ -2264,6 +2264,18 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 115 — Teeno maray brains ka ilaaj
+   1. Mistral: REMOVED (Round 114, free API dead - 402 permanent).
+   2. Cloudflare 401: user ne nayi API token banaya (Global API Key galat
+      tha) + account ID afad2f13... secrets me update. No code change.
+   3. SambaNova 402/410: research se pata chala SambaNova ab "SambaCloud"
+      hai, purana Meta-Llama-3.3-70B-Instruct model retired (410 ka
+      reason). Docs confirm: 4 preview models all developer accounts ke
+      liye (gpt-oss-120b, MiniMax-M3.1-Flash, gemma-4-31B-it, GLM-5.3).
+      _sambanova() model -> "MiniMax-M3.1-Flash" (1M ctx, text+vision;
+      gpt-oss-120b Ollama me already hai isliye diversity ke liye MiniMax).
+   Agle master report me teeno ka result verify hoga. Pushed.
+
 ### Round 114 — Mistral brain REMOVED (free API dead)
    Deep research (Dec 2026, multiple sources): Mistral ne free API tier
    band kar diya - free account key har call pe HTTP 402 "You need a
