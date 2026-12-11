@@ -1,16 +1,3 @@
-{"type": "error", "work": "telegram_channel", "detail": "live manager: duplicate - Same content appears in affiliate_deals post (t.me/saanchitagents/16).", "heal": "Remove this post from the live feed.", "ts": "2026-12-11T13:04:08Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: broken - The post ends abruptly mid-word at 'six mon' and has duplicated headline text at the start.", "heal": "Remove the duplicated title prefix and complete the truncated sentence ending at 'six months'.", "ts": "2026-12-11T13:07:01Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-11T13:07:03Z"}
-{"type": "error", "work": "devto", "detail": "live manager: duplicate - The post is a duplicate of the one found on the telegram_channel.", "heal": "Remove the duplicate post to avoid confusion and maintain content integrity.", "ts": "2026-12-11T13:07:31Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 20 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T13:09:15Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content appears incomplete and contains formatting issues, making it unreadable and unprofessional.", "heal": "Rewrite the post to provide a clear, complete description of the AI earning tips, remove broken links, and ensure proper formatting and punctuation.", "ts": "2026-12-11T13:09:35Z"}
-{"type": "error", "work": "telegram_channel", "detail": "live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and context.", "heal": "Remove the post from the live feed and replace it with a properly composed, complete version that includes a clear title, description, and actionable links.", "ts": "2026-12-11T13:09:51Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: garbled - The article is abruptly cut off mid‑sentence, leaving the content incomplete and unreadable.", "heal": "Remove the post entirely and replace it with a fully edited, complete version before republishing.", "ts": "2026-12-11T13:10:03Z"}
-{"type": "error", "work": "devto", "detail": "live manager: broken - The post is truncated and incomplete, ending abruptly with \"Google's Response In response to the recent resignation, a Google spokesperson stated t\".", "heal": "Remove the post entirely and do not repost it. If a full article is needed, source a complete, original version from a reputable outlet and rewrite it in your own words. ", "ts": "2026-12-11T13:10:33Z"}
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-11T13:10:49Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 23 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T13:11:55Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-11T13:12:02Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-11T13:12:02Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a promotional message, lacking clear structure and context.", "heal": "Remove the post from the live feed and replace it with a properly formatted, complete version if needed.", "ts": "2026-12-11T13:12:05Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: duplicate - Same title and content as other live post \"AI Earning Tips | Saanchit Agents\"", "heal": "Remove this post from the live feed", "ts": "2026-12-11T13:12:12Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: garbled - The article abruptly ends mid‑sentence, indicating a broken or incomplete post.", "heal": "Remove the post from the live feed and replace it with a complete, properly formatted version.", "ts": "2026-12-11T13:12:15Z"}
@@ -398,3 +385,16 @@
 {"type": "error", "work": "pages", "detail": "commit_site_file fail state/suggestion_manager/2026-12-11.md: ConnectTimeout: ", "heal": "", "ts": "2026-12-11T22:43:55Z"}
 {"type": "error", "work": "pages", "detail": "commit_site_file fail state/pending_manual.json: ConnectTimeout: ", "heal": "", "ts": "2026-12-11T22:44:55Z"}
 {"type": "error", "work": "pages", "detail": "commit_site_file fail state/reminders/latest.md: ConnectTimeout: ", "heal": "", "ts": "2026-12-11T22:45:56Z"}
+{"type": "error", "work": "pages", "detail": "commit_site_file fail state/managers/mini_app.md: ReadTimeout: ", "heal": "", "ts": "2026-12-11T22:49:41Z"}
+{"type": "error", "work": "pages", "detail": "commit_site_file fail state/managers/brain.md: ConnectTimeout: ", "heal": "", "ts": "2026-12-11T22:50:41Z"}
+{"type": "error", "work": "pages", "detail": "commit_site_file fail state/managers/auditor.md: ConnectTimeout: ", "heal": "", "ts": "2026-12-11T22:51:41Z"}
+{"type": "error", "work": "pages", "detail": "commit_site_file fail state/managers/expiry.md: ConnectTimeout: ", "heal": "", "ts": "2026-12-11T22:52:41Z"}
+{"type": "error", "work": "pages", "detail": "commit_site_file fail state/managers/suggestion_manager.md: ConnectTimeout: ", "heal": "", "ts": "2026-12-11T22:53:41Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-11T22:54:03Z"}
+{"type": "error", "work": "devto", "detail": "live manager: garbled - The post is cut off mid-sentence and lacks complete information.", "heal": "Remove the incomplete post from the live feed.", "ts": "2026-12-11T22:55:33Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: duplicate - Same content as affiliate_deals post (t.me/saanchitagents/16)", "heal": "Remove this post from the live feed", "ts": "2026-12-11T22:56:24Z"}
+{"type": "error", "work": "pages", "detail": "commit_site_file fail state/live_manager/2026-12-11.md: ConnectTimeout: ", "heal": "", "ts": "2026-12-11T22:57:25Z"}
+{"type": "error", "work": "pages", "detail": "commit_site_file fail state/main_audit/2026-12-11.md: ConnectTimeout: ", "heal": "", "ts": "2026-12-11T22:58:25Z"}
+{"type": "error", "work": "radar", "detail": "source github fail: ", "heal": "", "ts": "2026-12-11T22:58:45Z"}
+{"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-11T22:58:45Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-11T22:59:39Z"}
