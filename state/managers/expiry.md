@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: expiry
 
-Updated: 09:11 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 09:14 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 
 ## Fails & wajah (7 recent)
