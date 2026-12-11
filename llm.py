@@ -143,6 +143,63 @@ async def _groq(model: str, messages: list, temperature: float, max_tokens: int,
     return ""
 
 
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+OPENROUTER_MODELS = [
+    "deepseek/deepseek-chat-v3.1:free",
+    "meta-llama/llama-3.3-70b-instruct:free",
+    "qwen/qwen3-235b-a22b:free",
+]
+
+
+async def _openrouter(messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.OPENROUTER_API_KEY or not _cooldown_ok("openrouter"):
+        return ""
+    try:
+        async with httpx.AsyncClient(timeout=90) as client:
+            for model in OPENROUTER_MODELS:
+                try:
+                    response = await client.post(
+                        OPENROUTER_URL,
+                        headers={
+                            "Authorization": f"Bearer {config.OPENROUTER_API_KEY}",
+                            "HTTP-Referer": "https://github.com/architkansra/Telegram",
+                            "X-Title": "Saanchit Agents",
+                        },
+                        json={
+                            "model": model,
+                            "messages": messages,
+                            "temperature": temperature,
+                            "max_tokens": max_tokens,
+                        },
+                    )
+                except Exception as exc:
+                    import errorbox
+
+                    errorbox.record_brain_fail("openrouter", type(exc).__name__)
+                    _mark_brain_fail("openrouter")
+                    logging.warning("openrouter brain error: %s", exc)
+                    return ""
+                if response.status_code == 200:
+                    return _content(response.json())
+                if response.status_code in (400, 404):
+                    logging.warning("openrouter model %s unavailable (%s), next", model, response.status_code)
+                    continue
+                import errorbox
+
+                errorbox.record_brain_fail("openrouter", f"HTTP {response.status_code}")
+                _mark_brain_fail("openrouter")
+                logging.warning(
+                    "openrouter brain fail (%s): %s", response.status_code, response.text[:120]
+                )
+                return ""
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail("openrouter", type(exc).__name__)
+        logging.warning("openrouter brain error: %s: %s", type(exc).__name__, exc)
+    return ""
+
+
 async def _nim(model: str, messages: list, temperature: float, max_tokens: int) -> str:
     if not config.NVIDIA_API_KEY or not _cooldown_ok("nim"):
         return ""
@@ -230,6 +287,9 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         text = final_text(await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, 1600))
         if text:
             return text
+    text = final_text(await _openrouter(messages, 0.8, 1600))
+    if text:
+        return text
     text = final_text(await _github_models(messages, 0.8, 1600))
     if text:
         return text
@@ -237,14 +297,14 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
 
     errorbox.record_error(
         "brain",
-        "SAAARE BRAINS DOWN (nim+gemini+groq+github_models sab empty) - content generation ruk gaya",
+        "SAAARE BRAINS DOWN (nim+gemini+groq+openrouter+github_models sab empty) - content generation ruk gaya",
         heal="quota/key check karo - circuit breaker 5 min me auto-retry karega",
     )
     return ""
 
 
 async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.GITHUB_TOKEN:
         return True, "", False
     if not draft:
         return True, "", False
@@ -272,6 +332,10 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
     if not text and config.GROQ_API_KEY:
         text = await _groq(BRAIN_BIG, nim_messages, 0.3, 1200)
     if not text:
+        text = await _openrouter(nim_messages, 0.3, 1200)
+    if not text:
+        text = await _openrouter(nim_messages, 0.3, 1200)
+    if not text:
         text = await _github_models(nim_messages, 0.3, 1200)
     if not text:
         return True, "", False
@@ -291,7 +355,7 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
 
 
 async def post_manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.GITHUB_TOKEN:
         return False, "", False
     if not draft:
         return False, "", False
@@ -338,7 +402,7 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
 
 
 async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bool) -> str:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.GITHUB_TOKEN:
         return ""
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system = (
@@ -363,7 +427,11 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
     if not text and config.GROQ_API_KEY:
         text = final_text(await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high"))
     if not text:
-        text = final_text(await _github_models(messages, 0.4, 4000))
+        text = final_text(await _openrouter(messages, 0.4, 4000))
+    if not text:
+        text = final_text(await _openrouter(messages, 0.4, 4000))
+        if not text:
+            text = final_text(await _github_models(messages, 0.4, 4000))
     if not text:
         return ""
     text = re.sub(r"```(?:json)?", "", text)
@@ -374,7 +442,7 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
 
 
 async def council_fix(content: str, work_label: str, brief: str, topic: str, big: bool) -> tuple[str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.GITHUB_TOKEN:
         return content, False
     ok1, iss1, healthy1 = await manager_review(content, work_label, brief)
     ok2, iss2, healthy2 = await post_manager_review(content, work_label, brief)
@@ -462,6 +530,8 @@ async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, 
     if not text and config.GROQ_API_KEY:
         text = await _groq(BRAIN_BIG, messages, 0.3, 1200, reasoning_effort="high")
     if not text:
+        text = await _openrouter(messages, 0.3, 1200)
+    if not text:
         text = await _github_models(messages, 0.3, 1200)
     if not text:
         return False, "", False
@@ -501,7 +571,7 @@ def _hard_gate(content: str) -> str:
 
 
 async def final_post_gate(content: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.GITHUB_TOKEN:
         return True, "", False
     if not content:
         return False, "content khali hai - gate ne rok diya", True
@@ -532,6 +602,8 @@ async def final_post_gate(content: str, work_label: str, brief: str = "") -> tup
         text = await _nim(NIM_MODEL, messages, 0.2, 800)
     if not text and config.GROQ_API_KEY:
         text = await _groq(BRAIN_FAST, messages, 0.2, 800)
+    if not text:
+        text = await _openrouter(messages, 0.2, 800)
     if not text:
         text = await _github_models(messages, 0.2, 800)
     if not text:
@@ -568,6 +640,7 @@ async def council(question: str, system: str = "", big: bool = True) -> dict:
         _gemini(question, system_line, 0.6, 1400),
         _nim(NIM_MODEL, messages, 0.6, 1400),
         _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.6, 1400),
+        _openrouter(messages, 0.6, 1400),
         _github_models(messages, 0.6, 1400),
         return_exceptions=True,
     )
@@ -628,7 +701,7 @@ async def _gate_or_remake(content: str, work_label: str, brief: str, topic: str,
 async def polish_until_approved(content: str, work_label: str, topic: str, big: bool) -> tuple[str, bool]:
     from radar import research_brief
 
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.GITHUB_TOKEN:
         return content, False
     if not content:
         return content, False
