@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 07:42 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 07:47 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 36 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T01:10] live manager: broken - Post cuts off mid-sentence at 'inherent stochastici' — incomplete publication
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the cut-off sentence ('inherent stochasticity...') and republish full article
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T01:14] live manager: broken - Post cuts off mid-word at 'stochastici' — incomplete sentence, truncated content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T02:03] live manager: broken - Post ends abruptly mid-word at 'the inherent stochastici' — clearly truncated
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the cut-off sentence and restore full article ending
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T02:14] live manager: broken - Post ends abruptly mid-word: 'the inherent stochastici' — clearly cut off before completing 'stochasticity' or 'stochastic nature'.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Restore the full ending of the post; ensure the final sentence completes cleanly and the article has a proper conclusion.
   - manager action: escalated: Mistral deep-check pending
 
