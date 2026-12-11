@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: pod_design_listing
 
-Updated: 16:55 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
+Updated: 16:57 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (9 recent)
-
-- [2026-12-11T05:30] post gate dono baar reject (remake ke baad bhi): Process miss: Content makes numerous specific scientific claims (RFdiffusion 10-50% hit rates, ProteinMPNN 94% recovery, 10,000× luciferase brightness
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: post cadence skip nahi hota - agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (8 recent)
 
 - [2026-12-11T05:57] post gate dono baar reject (remake ke baad bhi): Incomplete output — 'Who This Is For' section cuts off mid-sentence at 'attention-over'; Research integration failure — 6 of 8 provided sources are ir
   - wajah (escalate): unknown reason - over to human/manual deep-check
