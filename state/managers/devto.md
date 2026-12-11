@@ -1,57 +1,37 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 17:26 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 16 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:29 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (10 recent)
+## Fails & wajah (6 recent)
 
-- [2026-12-11T11:18] live manager: garbled - cut‑off text
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: delete the post
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:21] live manager: garbled - The post ends abruptly with an incomplete sentence and lacks a proper conclusion, making it unreadable and unusable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and do not repost it.
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:26] live manager: broken - The post ends abruptly with an incomplete sentence: "Google spokesperson stated t".
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the incomplete post and replace it with a complete, properly sourced article if needed.
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:29] live manager: garbled - The post ends abruptly with an incomplete sentence: "Google spokesperson stated t"
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the incomplete post from the live feed.
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:36] live manager: broken - The post is abruptly cut off mid-sentence, indicating a broken or incomplete article.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Delete the post from the live feed.
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:37] live manager: garbled - cut-off text
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: delete
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:39] live manager: broken - Post is cut off mid-sentence and incomplete
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live site
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:43] live manager: duplicate - The post is a duplicate of the one found on the affiliate_deals channel.
+- [2026-12-11T10:51] live manager: duplicate - The post is a duplicate of the one found on the affiliate_deals channel.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the duplicate post to avoid content overlap.
   - manager action: escalated: human deep-check pending
 
-- [2026-12-11T11:52] live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete information.
+- [2026-12-11T10:53] live manager: garbled - The post is abruptly cut off mid-sentence and lacks a complete conclusion, making it unreadable and unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the incomplete post from the live feed.
   - manager action: escalated: human deep-check pending
 
-- [2026-12-11T11:55] live manager: garbled - cut‑off text
+- [2026-12-11T10:56] live manager: broken - The post is cut off mid-sentence and lacks completion, making it unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: delete
+  - heal: Remove the incomplete post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:03] live manager: broken - The post ends abruptly with an incomplete sentence: "In response to the recent resignation, a Google spokesperson stated t"
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the incomplete post and replace it with a fully edited, complete version if needed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:05] live manager: broken - The post is truncated and incomplete, ending abruptly with "Google's Response In response to the recent resignation, a Google spokesperson stated t".
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Delete the post and do not repost until a complete, properly formatted version is available.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:10] live manager: garbled - The post is abruptly cut off mid-sentence and lacks a complete narrative, making it unreadable and uninformative.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the platform.
   - manager action: escalated: human deep-check pending
 
