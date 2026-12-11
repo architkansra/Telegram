@@ -37,12 +37,12 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Rewrite with unique value proposition specific to Telegram channel audience",
+      "title": "[live:telegram_channel] Reformat the post to include a proper title, concise description, and functional links. Ensure the text is coherent, human\u2011written, and free",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T18:16:40Z"
+      "last_seen": "2026-12-11T20:10:44Z"
     },
     {
       "id": "user:9a727793f79f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T20:05:37Z"
+      "last_seen": "2026-12-11T20:09:41Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -2399,7 +2399,7 @@
       "title": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo",
       "category": "expiry",
       "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
+      "last_reminded": 1797019932.8724163,
       "status": "open"
     },
     {
@@ -2407,7 +2407,7 @@
       "title": "Printify payout connect karo (PayPal/Payoneer)",
       "category": "payment",
       "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
+      "last_reminded": 1797019932.8724163,
       "status": "open"
     },
     {
@@ -2415,7 +2415,7 @@
       "title": "itch.io payout connect karo (PayPal/Payoneer)",
       "category": "payment",
       "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
+      "last_reminded": 1797019932.8724163,
       "status": "open"
     },
     {
@@ -2423,7 +2423,7 @@
       "title": "Apify payout connect karo (PayPal)",
       "category": "payment",
       "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
+      "last_reminded": 1797019932.8724163,
       "status": "open"
     },
     {
@@ -2431,7 +2431,7 @@
       "title": "Telegram channel ki DP banao/set karo",
       "category": "other",
       "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
+      "last_reminded": 1797019932.8724163,
       "status": "open"
     },
     {
@@ -2439,7 +2439,7 @@
       "title": "Channel subscriber-unlock monetization setup",
       "category": "monetization",
       "since": "2026-12-10T20:08:59Z",
-      "last_reminded": 1796933339.3271265,
+      "last_reminded": 1797019932.8724163,
       "status": "open"
     },
     {
@@ -2447,7 +2447,7 @@
       "title": "[live:devto] Republish the complete article with full sections, stripping all navigation/UI elements.",
       "category": "fix_order",
       "since": "2026-12-10T20:07:19Z",
-      "last_reminded": 1796933339.3271265,
+      "last_reminded": 1797019932.8724163,
       "status": "open"
     },
     {
@@ -2455,7 +2455,7 @@
       "title": "[live:bluesky] Provide the actual Bluesky post URL or content for review.",
       "category": "fix_order",
       "since": "2026-12-10T20:06:19Z",
-      "last_reminded": 1796933339.3271265,
+      "last_reminded": 1797019932.8724163,
       "status": "open"
     },
     {
@@ -2463,7 +2463,7 @@
       "title": "[live:wordpress] Delete this non-post placeholder; publish only when actual article content exists",
       "category": "fix_order",
       "since": "2026-12-10T20:06:13Z",
-      "last_reminded": 1796933339.3271265,
+      "last_reminded": 1797019932.8724163,
       "status": "open"
     },
     {
@@ -2471,10 +2471,10 @@
       "title": "[live:telegraph] Complete the EY Trend Radar table (all four findings), finish the article sections, and republish the full version.",
       "category": "fix_order",
       "since": "2026-12-10T20:05:58Z",
-      "last_reminded": 1796933339.3271265,
+      "last_reminded": 1797019932.8724163,
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T20:08:19Z",
-  "last_digest": 1796990531.2343824
+  "updated": "2026-12-11T20:12:12Z",
+  "last_digest": 1797019932.8704689
 }
