@@ -1,10 +1,26 @@
 {
   "items": [
     {
-      "id": "user:1796961065",
-      "title": "[live:stars_paid_media] Replace with the actual rendered post content from saanchitagents/12 or delete this broken embed placeholder",
+      "id": "user:1796961256",
+      "title": "[live:stars_paid_media] Replace with the actual rendered post content from saanchitagents/12, not the embed script",
       "category": "fix_order",
-      "since": "2026-12-11T03:51:05Z",
+      "since": "2026-12-11T03:54:16Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796961252",
+      "title": "[live:social] Provide the actual published post content from the live web for this work/account so it can be judged.",
+      "category": "fix_order",
+      "since": "2026-12-11T03:54:12Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796961247",
+      "title": "[live:telegraph] Complete the truncated sentence and restore the full article content after 'the inherent stochasticity'",
+      "category": "fix_order",
+      "since": "2026-12-11T03:54:07Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -1907,6 +1923,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T03:51:37Z",
+  "updated": "2026-12-11T03:55:03Z",
   "last_digest": 1796955317.0555193
 }
