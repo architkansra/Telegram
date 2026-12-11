@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 12:22 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
+Updated: 12:32 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (9 recent)
-
-- [2026-12-10T22:39] live manager: broken - Post includes dev.to UI chrome (navigation, login buttons, Algolia banner) and cuts off mid-sentence at 'Agentic models evolve after deploymen'
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Strip all dev.to UI wrapper text; republish only the clean article starting from 'The Agentic AI Paradox' title through complete Section 2.2 and any f
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (8 recent)
 
 - [2026-12-10T22:51] live manager: broken - Post ends abruptly mid-sentence at 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It'" — cut-off citation.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
