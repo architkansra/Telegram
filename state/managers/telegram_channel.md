@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 20:01 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 29 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 20:06 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 30 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:09] live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and context.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a properly composed, complete version that includes a clear title, description, and actionable 
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:12] live manager: duplicate - Same title and content as other live post "AI Earning Tips | Saanchit Agents"
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 29 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T14:16] live manager: garbled - The post contains incomplete and poorly formatted text (e.g., “2 subscribers AI agents se automated earning — roz free tips”), making it unclear and unprofessional.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, complete description of the AI earning tips, include proper links, and remove any garbled or duplicated content. 
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T14:33] live manager: duplicate - Same content appears in the telegram_channel post and the bluesky post, making it a duplicate.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the telegram_channel post from the live feed.
   - manager action: escalated: human deep-check pending
 
