@@ -33,7 +33,7 @@
     "suggested_posts": 1796901140.601085,
     "ads_revenue": 1796927996.5045595,
     "affiliate_deals": 1796962868.8665648,
-    "printify": 1796978773.8001726,
+    "printify": 1796979403.9482396,
     "itchio": 1796927996.5045595,
     "gumroad": 1796927996.5045595,
     "apify": 1796927996.5045595,
@@ -71,7 +71,7 @@
   "today": {
     "date": "2026-12-11",
     "counts": {
-      "printify": 44,
+      "printify": 45,
       "report": 9,
       "social": 3,
       "telegraph": 2,
@@ -91,7 +91,7 @@
       "article": 1
     },
     "failed": {
-      "printify": 39,
+      "printify": 40,
       "hashnode": 1
     },
     "draft": {},
@@ -101,7 +101,7 @@
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4esijlgzx2s"
     },
     "last_result_ts": {
-      "printify": "2026-12-11T08:48:27Z",
+      "printify": "2026-12-11T08:58:16Z",
       "telegraph": "2026-12-11T06:43:26Z",
       "stars_paid_media": "2026-12-11T00:54:50Z",
       "social": "2026-12-11T06:50:54Z",
