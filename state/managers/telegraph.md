@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 09:04 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 47 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 09:07 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 48 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T02:49] live manager: broken - Post ends mid-word 'stochastici' with no conclusion — truncated mid-sentence
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the truncated post or remove from live
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T02:52] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word 'stochasticity' and no conclusion.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 47 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T03:31] live manager: garbled - Post cuts off mid-word at 'stochastici' instead of completing 'stochasticity'
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Republish with complete ending: 'the inherent stochasticity of molecular motion.'
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T03:35] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated thought.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Restore the full ending; ensure the sentence completes (e.g., 'stochasticity of molecular motion') and the article continues to its intended conclusio
   - manager action: escalated: Mistral deep-check pending
 
