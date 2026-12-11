@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 03:30 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:34 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 29 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T15:44] live manager: duplicate - The post is a duplicate of the original, with only minor changes in the URL and the addition of the word 'right away' at the end.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the duplicate post and ensure the content is unique across all platforms.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T15:47] live manager: broken - The post contains garbled, incomplete sentences such as "2 subscribers AI agents se automated earning — roz free tips" which indicates a broken or poorly formatted entry.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T21:35] live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and meaning.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T22:02] live manager: garbled - The post contains fragmented, nonsensical phrases such as "2 subscribers AI agents se automated earning — roz free tips, tools deals, automation guides aur premium content."
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Rewrite the post to provide a clear, coherent description of the AI earning tips, remove unrelated fragments, and ensure proper formatting and punctua
   - manager action: escalated: human deep-check pending
 
