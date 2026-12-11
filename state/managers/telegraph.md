@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 16:49 IST | Aaj: 2 posted / 0 failed / 0 draft
+Updated: 16:51 IST | Aaj: 2 posted / 0 failed / 0 draft
 Errors (ledger): 55 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T10:37] live manager: broken - The post ends mid-sentence: "something that would have taken a post‑doc six mon"
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Complete the cut-off sentence (likely "six months") and republish the full article.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:43] live manager: broken - Post ends mid-sentence at 'six mon' — cut off before completion
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 55 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:17] live manager: garbled - The article abruptly ends mid‑sentence (“six mon”), indicating a broken or incomplete post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a complete, properly formatted version once the missing content is restored.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:20] live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating a truncated or garbled post.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the incomplete post from the live feed.
   - manager action: escalated: human deep-check pending
 
