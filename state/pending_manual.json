@@ -37,21 +37,21 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Remove the duplicate post and ensure the content is unique across all platforms.",
+      "title": "[live:telegram_channel] Rewrite the post to provide a clear, complete description of the AI earning tips, remove any duplicate promotional language, and ensure prop",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T15:44:29Z"
+      "last_seen": "2026-12-11T15:47:02Z"
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Remove the duplicate content and ensure the post is unique.",
+      "title": "[live:affiliate_deals] Remove the duplicate post and ensure the content is unique to the platform.",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T15:36:31Z"
+      "last_seen": "2026-12-11T15:47:45Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T15:44:24Z"
+      "last_seen": "2026-12-11T15:46:14Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -91,12 +91,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.",
+      "title": "[live:telegraph] Complete the cut-off sentence (likely 'six months') and republish the full article.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T15:14:59Z"
+      "last_seen": "2026-12-11T15:47:17Z"
     },
     {
       "id": "user:1796972621",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T15:44:50Z",
+  "updated": "2026-12-11T15:48:42Z",
   "last_digest": 1796990531.2343824
 }
