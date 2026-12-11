@@ -247,7 +247,7 @@ async def _sambanova(messages: list, temperature: float, max_tokens: int) -> str
                 "https://api.sambanova.ai/v1/chat/completions",
                 headers={"Authorization": f"Bearer {config.SAMBANOVA_API_KEY}"},
                 json={
-                    "model": "Meta-Llama-3.3-70B-Instruct",
+                    "model": "MiniMax-M3.1-Flash",
                     "messages": messages,
                     "temperature": temperature,
                     "max_tokens": max_tokens,
