@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: printify
 
-Updated: 21:37 IST | Aaj: 0 posted / 46 failed / 0 draft
-Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
+Updated: 21:43 IST | Aaj: 0 posted / 46 failed / 0 draft
+Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (6 recent)
-
-- [2026-12-11T10:18] Printify variants fetch fail (blueprint 6 provider 30: HTTP 404). Draft safe: drafts/printify/2026-12-11-101855-reconstructing-molecular-structures-with-ai-openai.md
-Archive: drafts/printify/2026-12-1
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (5 recent)
 
 - [2026-12-11T11:02] Printify variants fetch fail (blueprint 6 provider 30: HTTP 404). Draft safe: drafts/printify/2026-12-11-110220-i-lost-confidence-another-google-engineer-resigns-as-company.md
 Archive: drafts/printify
