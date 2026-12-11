@@ -11,12 +11,12 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with actual post content from saanchitagents/12 or remove broken embed",
+      "title": "[live:stars_paid_media] Replace with actual post content: either the rendered Telegram post text/media with a human caption, or delete this broken embed placeholder",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T08:42:45Z"
+      "last_seen": "2026-12-11T08:54:13Z"
     },
     {
       "id": "user:5b47583b6a52",
@@ -185,14 +185,6 @@
       "title": "[live:telegraph] Complete the cut-off sentence (likely 'stochasticity' or 'stochastic nature') and ensure the full article body is published without t",
       "category": "fix_order",
       "since": "2026-12-11T06:14:59Z",
-      "last_reminded": 1796977194.7601366,
-      "status": "open"
-    },
-    {
-      "id": "user:1796968773",
-      "title": "[live:stars_paid_media] Replace with actual post content: either the rendered Telegram embed (if JS executes) or the text/media from saanchitagents/12",
-      "category": "fix_order",
-      "since": "2026-12-11T05:59:33Z",
       "last_reminded": 1796977194.7601366,
       "status": "open"
     },
@@ -2501,6 +2493,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T08:51:30Z",
+  "updated": "2026-12-11T08:55:50Z",
   "last_digest": 1796977194.7554867
 }
