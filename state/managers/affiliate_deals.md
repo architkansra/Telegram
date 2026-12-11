@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 16:57 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 16:59 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T10:10] live manager: broken - Post contains only raw Telegram embed widget code instead of actual affiliate deal content
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Delete this post entirely - it's publishing raw HTML/JS embed code instead of rendered content or deal information
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:20] live manager: broken - Post shows raw Telegram embed code instead of rendered content or human-readable text
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:20] live manager: duplicate - Same title and content as other live posts (Telegram links)
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post from the live site
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:29] live manager: duplicate - Same content as telegram_channel post
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: remove this post from the live feed
   - manager action: escalated: human deep-check pending
 
 
