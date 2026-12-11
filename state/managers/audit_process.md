@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: audit_process
 
-Updated: 15:23 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 13 | Events: 0 | autofix 5 / manual 0 / escalate 5
+Updated: 15:30 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 12 | Events: 0 | autofix 5 / manual 0 / escalate 5
 
 ## Fails & wajah (10 recent)
 
