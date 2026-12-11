@@ -46,12 +46,12 @@
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Delete this post entirely - it's publishing raw HTML/JS embed code instead of rendered content or deal information",
+      "title": "[live:affiliate_deals] Replace with actual deal content, description, and properly rendered affiliate link or embedded post preview",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T10:10:21Z"
+      "last_seen": "2026-12-11T10:20:24Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T10:14:19Z"
+      "last_seen": "2026-12-11T10:20:03Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -82,21 +82,21 @@
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Republish with actual social post content (caption, media, hashtags, engagement hooks)",
+      "title": "[live:social] Republish with actual post content (text, media, caption) for the social work.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T10:10:26Z"
+      "last_seen": "2026-12-11T10:20:38Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the truncated sentence and publish the full article; ensure no content is missing at the end.",
+      "title": "[live:telegraph] Delete the post from the live feed.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T10:10:12Z"
+      "last_seen": "2026-12-11T10:20:17Z"
     },
     {
       "id": "user:1796972621",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T10:14:36Z",
+  "updated": "2026-12-11T10:20:53Z",
   "last_digest": 1796977194.7554867
 }
