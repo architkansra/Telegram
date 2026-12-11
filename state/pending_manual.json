@@ -78,7 +78,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796988078.1535203,
       "status": "open",
-      "last_seen": "2026-12-11T11:46:24Z"
+      "last_seen": "2026-12-11T11:48:00Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -109,12 +109,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the post entirely and request a complete, properly formatted version before reposting.",
+      "title": "[live:telegraph] Please ensure the post is complete and legible.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T11:46:30Z"
+      "last_seen": "2026-12-11T11:48:09Z"
     },
     {
       "id": "user:1796972621",
@@ -2493,6 +2493,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T11:46:44Z",
+  "updated": "2026-12-11T11:48:22Z",
   "last_digest": 1796988078.1512086
 }
