@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: audit_process
 
-Updated: 21:50 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 0 | autofix 1 / manual 0 / escalate 8
+Updated: 21:55 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (9 recent)
-
-- [2026-12-11T10:26] bluesky — process violation [DRAFT]: draft khali aaya - saare brains down/quota
-  - wajah (autofix): pace slow karunga (interval badha)
-  - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
-  - manager action: pace fix skip (interval unknown)
+## Fails & wajah (8 recent)
 
 - [2026-12-11T10:43] social — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
   - wajah (escalate): unknown reason - over to human/manual deep-check
