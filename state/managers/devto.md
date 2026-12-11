@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 18:32 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 16 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 18:34 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 17 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T12:03] live manager: garbled - The post ends abruptly with an incomplete sentence: "In response to the recent resignation, a Google spokesperson stated t"
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the incomplete post from the platform.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T12:05] live manager: duplicate - The post is a duplicate of the one found on the telegram_channel.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 16 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T12:56] live manager: broken - The post is cut off mid-sentence and lacks a complete conclusion, making it unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the incomplete post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T13:03] live manager: broken - Post is cut off mid-sentence and incomplete
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the incomplete post from the live feed
   - manager action: escalated: human deep-check pending
 
