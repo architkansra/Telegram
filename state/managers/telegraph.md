@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 07:11 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 33 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 07:16 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 34 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T23:50] live manager: duplicate|broken - The post is an incomplete copy of other live posts and ends abruptly with a garbled table header.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Delete this post immediately; it duplicates content from devto and wordpress and is incomplete.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T23:57] live manager: broken - Post cuts off mid-sentence at 'Why it matte' in section 3.1 table.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 33 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T01:38] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — appears truncated/incomplete
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Restore the full article text; ensure the piece concludes properly with complete sentences and all sections intact
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T01:42] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — clearly truncated/incomplete.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Restore the full ending of the article; ensure the final sentence and any concluding paragraphs are complete and published.
   - manager action: escalated: Mistral deep-check pending
 
