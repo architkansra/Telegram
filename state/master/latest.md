@@ -1,31 +1,31 @@
-📊 MASTER REPORT — 12 Dec 2026, 01:46 IST (har 30 min) | build 14082d7
+📊 MASTER REPORT — 12 Dec 2026, 02:19 IST (har 30 min) | build 9303326
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (4 min pehle run)
-⚙️ Last Actions: in_progress, 39 min pehle
-🔁 Runs 24h: 17 ok / 0 fail / 12 cancel (24h) - 🔴 cancels zyada (concurrency/skip issue)
-⏳ Queued: 1
+🤖 Bot: ALIVE (2 min pehle run)
+⚙️ Last Actions: in_progress, 21 min pehle
+🔁 Runs 24h: 16 ok / 0 fail / 13 cancel (24h) - 🔴 cancels zyada (concurrency/skip issue)
+⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 16 / failed 50 / draft 1 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
 🧠 Brain 24h: 🔴 92 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare ✅ | SambaNova ✅ | Cohere ✅ | Z.ai ✅ | DeepSeek ✅ | Jina ✅ | Ollama ✅ | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Plugsky, GitHub)
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x92, auditor x83, stars_paid_media x42) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x92, auditor x83, stars_paid_media x43) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 39 min purani - 15-min cycle miss ho raha hai
-   ⚠️ pending manual kaam: 308 (/reminders se list)
-   ⚠️ escalations pending (human/manual): affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16, audit_process x16, pages x14
+   🔴 watchdog report 21 min purani - 15-min cycle miss ho raha hai
+   ⚠️ pending manual kaam: 307 (/reminders se list)
+   ⚠️ escalations pending (human/manual): affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16, pages x16, audit_process x16
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -39,8 +39,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - auditor x16, brain x16, pages x5
-   events: manager_escalate x198, live_delete x1, manual_reminder x1
+💣 BOMBS 24h: 60 total - brain x16, auditor x15, stars_paid_media x5
+   events: manager_escalate x200
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -69,27 +69,25 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 01:46 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Independent reports: 2/13 | Round: 169
+Updated: 02:19 IST | Focus: HANDS-FREE MONEY MAKING | Independent reports: 1/13 | Round: 166
 
-### groq
-**Most broken right now:** The **brain** module is spiking with 92 errors – it’s the single biggest failure point and is cascading into almost every work.  
-**3 biggest weaknesses & hands‑free fixes**
-1. **Brain error overload** – frequent crashes stop content generation.  
-   *Fix:* Deploy an auto‑restart watchdog that monitors the brain’s health every 30 seconds, rolls back to the last stable snapshot, and queues failed jobs for re‑processing without human touch.
-2. **Auditor & audit_process overload (84 + 8 errors)** – audits are bottlenecked, causing posts to be flagged or dropped.  
-   *Fix:* Switch to a rule‑based AI auditor that runs in a stateless container; pre‑load validation rules and let it auto‑approve any item that passes a confidence > 95 % threshold, logging only exceptions for later review.
-3. **Telegram channel flood (28 + 1 errors)** – posting limits and duplicate 
+### zai
+1. Content repurposing system jo existing blogs se automatically short videos, tweets aur infographics banaaye.
+2. Automated affiliate product discovery jo trending topics ko track karke relevant products dhundhe aur post kare.
+3. SEO optimization system jo existing content ko analyze karke automatically improvement suggest kare.
+4. Email newsletter generator jo recent content se automatically newsletter banaaye aur bheje.
+Sabse broken abhi hai brain function jo 92 errors hai - yeh core decision-making system ka issue hai jo poori system ko affect kar raha hai.
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 308 items (0 remind hone wale)
+🔔 PENDING MANUAL: 307 items (0 remind hone wale)
    • [fix_order] [live:bluesky] Remove the post from the live feed.
-   • [fix_order] [live:devto] Remove the incomplete post from the live feed.
+   • [fix_order] [live:devto] Strip all UI chrome; republish only the clean article text with a proper endi
    • [setup] pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakt
    • [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 4
    • [fix_order] [live:telegram_channel] Reformat the post to include a proper title, concise description, 
    • [fix_order] [live:affiliate_deals] Rewrite the post to clearly state the offer, correct grammar, and r
-   +302 more (/reminders)
+   +301 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -97,9 +95,9 @@ Updated: 01:46 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Independent reports: 2/13 
    ☝️ pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakta
    ☝️ pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
    ☝️ [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo
-   ☝️ brain: setup/secret fail - cloudflare: HTTP 401
    ☝️ [x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo
    ☝️ PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo
    ☝️ Printify payout connect karo (PayPal/Payoneer)
    ☝️ itch.io payout connect karo (PayPal/Payoneer)
-   +3 more (/reminders)
+   ☝️ Apify payout connect karo (PayPal)
+   +2 more (/reminders)
