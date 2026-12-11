@@ -1,17 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 13:33 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 51 | Events: 0 | autofix 6 / manual 0 / escalate 4
+Updated: 13:41 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 53 | Events: 0 | autofix 7 / manual 0 / escalate 3
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T07:23] sambanova: HTTP 410
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
-
-- [2026-12-11T07:28] sambanova: HTTP 402
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T07:35] gemini: HTTP 503
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -44,4 +36,12 @@ Errors (ledger): 51 | Events: 0 | autofix 6 / manual 0 / escalate 4
 - [2026-12-11T08:01] github_models: ConnectError
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T08:05] mistral: HTTP 402
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T08:10] nim: ReadTimeout
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
