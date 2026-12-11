@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 20:11 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 33 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 20:13 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 34 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:44] live manager: broken|garbled - The post is cut off mid-sentence and lacks completion, making it unreadable and unusable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post entirely and do not repost it. If a full article is needed, source it from a reliable, complete publication and rewrite it in original
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:48] live manager: garbled - Post ends abruptly with incomplete sentence
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 33 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T14:40] live manager: broken - The post is cut off mid-sentence and lacks complete content.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Delete the post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T14:42] live manager: duplicate - The content is identical to the post on DEV Community.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the duplicate content from this response.
   - manager action: escalated: human deep-check pending
 
