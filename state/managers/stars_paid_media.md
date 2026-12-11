@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 20:14 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 20:24 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 34 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:30] live manager: duplicate - The live post shares the same title and content focus as the Bluesky post, indicating a duplicate publication.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the live post from the website and ensure only the original Bluesky version remains visible.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:33] live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a Telegram announcement, lacking a clear title, description, and actionable information.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 34 | Events: 0 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:38] live manager: duplicate|garbled - The post content is a garbled, duplicate of the Telegram link https://t.me/saanchitagents/16 and offers no new information.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T14:46] live manager: duplicate - The post content is essentially a duplicate of the affiliate_deals telegram link, offering the same AI earning tips and newsletter subscription, with no new or unique informa
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post from the live feed.
   - manager action: escalated: human deep-check pending
