@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: printify
 
-Updated: 10:28 IST | Aaj: 0 posted / 22 failed / 0 draft
-Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 10:36 IST | Aaj: 0 posted / 23 failed / 0 draft
+Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T02:56] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-025623-reconstructing-molecular-structures-with-ai-openai.md
-Archive: drafts/printify/2026-12-11-025623-rec
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T03:09] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-030907-reconstructing-molecular-structures-with-ai-openai.md
 Archive: drafts/printify/2026-12-11-030907-rec
@@ -52,6 +47,11 @@ Archive: drafts/printify/2026-12-11-044143-rec
 
 - [2026-12-11T04:52] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-045227-reconstructing-molecular-structures-with-ai-openai.md
 Archive: drafts/printify/2026-12-11-045227-rec
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T05:06] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-050636-gitlab-pushes-a-prompt-injection-to-every-instance.md
+Archive: drafts/printify/2026-12-11-050636-git
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - manager action: escalated: Mistral deep-check pending
 
