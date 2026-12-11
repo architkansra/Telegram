@@ -1,30 +1,31 @@
-📊 MASTER REPORT — 12 Dec 2026, 04:37 IST (har 30 min) | build 237d354
+📊 MASTER REPORT — 12 Dec 2026, 05:13 IST (har 30 min) | build 237d354
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (6 min pehle run)
-⚙️ Last Actions: in_progress, 6 min pehle
+🤖 Bot: ALIVE (8 min pehle run)
+⚙️ Last Actions: in_progress, 42 min pehle
 🔁 Runs 24h: 13 ok / 0 fail / 16 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 17 / failed 50 / draft 1 (planned ~48.1)
+📊 Aaj: posted 18 / failed 50 / draft 1 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 91 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, GitHub)
+🧠 Brain 24h: 🔴 93 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x91, auditor x87, stars_paid_media x43) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x93, auditor x81, stars_paid_media x40) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report 42 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
-   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, telegram_channel x16, audit_process x16
+   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, telegram_channel x19, expiry x16
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -38,14 +39,14 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - pages x14, brain x12, auditor x8
-   events: manager_escalate x194, radar_source x3, live_delete x2, live_delete_fail x1
+💣 BOMBS 24h: 60 total - brain x16, pages x10, telegram_channel x5
+   events: manager_escalate x189, draft_retry x5, radar_source x3, campaign_start x3
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 1/9 works full process follow kar rahe hain
-Violations: 8 aaj
+Score: 1/10 works full process follow kar rahe hain
+Violations: 12 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -57,12 +58,7 @@ Issues: 1 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 8 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 3 fix/delete (bombs + reminders me bhi gaye)
-
-🔴 Theek-karo/hatao orders:
-- [stars_paid_media]: FIX (garbled): The post contains disjointed, incomplete sentences and repeated phrases that make it unreadable.
-- [telegram_channel]: DELETE (duplicate): Same content appears on multiple platforms (Telegram, Bluesky, etc.)
-- [affiliate_deals]: FIX (duplicate): Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4fnibbww
+Orders: 0 fix/delete (bombs + reminders me bhi gaye)
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -73,20 +69,17 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 04:37 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/13 | Round: 161
+Updated: 05:13 IST | Focus: HANDS-FREE MONEY MAKING | Independent reports: 1/13 | Round: 173
 
 ### nim
-1. **Pre-flight validation gauntlet** - Har work post hone se pehle 5-check pipeline se guzare: JSON schema validation + broken link scanner + platform character limits + image aspect ratio + duplicate content hash. Yeh auditor (87) + brain (91) bombs 90% pakdega.
-2. **Shadow post + auto-diff** - Pehle private test channel pe post karo, rendered output ko expected template se compare karo (pixel diff for images, text diff for content). Agar mismatch > 2% to auto-reject + retry with fixed template. Telegraph (31) + devto (32) + telegram (26) formatting errors yahan marenge.
-3. **Circuit breaker + instant rollback** - Har work type ka error rate track karo (rolling 10 posts). Agar kisi ka > 5% to us work ko auto-pause + last post API se delete + Telegram alert. Stars_paid_media (43) jaise cascade failures yahan rukege.
-**Sabse badi gap abhi**: Auditor aur brain ke paas **pre-post valida
-### zai
-1. Brain Self-Validation guard implement karo jo har decision se pehle khud ko core rules se check kare - 91 brain errors fix karne ke liye.  
-2. Recursive Auditor system banao jo auditor ko bhi audit kare - 87 auditor errors aur BANI manager status ko handle karne ke liye.  
+1. **Auto-compile top posts into paid Gumroad/Notion templates** → pehla step: GitHub Action jo har Sunday top-5 articles (views>1k) ka Markdown bundle bana ke Gumroad draft product create kare via API (zero manual, zero cost)
+2. **Smart affiliate link rotator at CDN edge** → pehla step: Cloudflare Worker deploy karo jo har outbound link ko geo/device ke hisaab se best-paying affiliate ID se rewrite kare before serve (ToS-safe, $0)
+3. **RSS-to-newsletter licensing pipeline** → pehla step: RSS feed me `licensing: true` tag add karo + GitHub Action jo har naye post ko Beehiiv/Substack partner API pe auto-pitch kare with rev-share terms (hands-free syndication)
+**Sabse toota: Auditor + Brain bombs (174/400) = core reliability layer fail ho raha har cycle, naye revenue streams se pehle ye fix chahiye warna naya bhi tootega**
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 80 items (4 remind hone wale)
+🔔 PENDING MANUAL: 80 items (0 remind hone wale)
    • [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo
    • [other] Telegram channel ki DP banao/set karo
    • [monetization] Channel subscriber-unlock monetization setup
