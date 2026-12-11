@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pod_design_listing
 
-Updated: 11:18 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
+Updated: 11:27 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (4 recent)
+## Fails & wajah (5 recent)
 
 - [2026-12-11T01:03] post gate dono baar reject (remake ke baad bhi): Incomplete output — cuts off mid-sentence at 'Subtle details insiders catch:' with no bullet points or closing content; Missing product details: no di
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -21,6 +21,11 @@ Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
   - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T05:30] post gate dono baar reject (remake ke baad bhi): Process miss: Content makes numerous specific scientific claims (RFdiffusion 10-50% hit rates, ProteinMPNN 94% recovery, 10,000× luciferase brightness
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: post cadence skip nahi hota - agli cycle fresh topic se regen hoga
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T05:57] post gate dono baar reject (remake ke baad bhi): Incomplete output — 'Who This Is For' section cuts off mid-sentence at 'attention-over'; Research integration failure — 6 of 8 provided sources are ir
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: post cadence skip nahi hota - agli cycle fresh topic se regen hoga
   - manager action: escalated: Mistral deep-check pending
