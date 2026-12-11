@@ -46,12 +46,12 @@
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Delete this broken embed code post and publish proper affiliate deal content with title, description, and link",
+      "title": "[live:affiliate_deals] Remove the post entirely and replace it with a proper, fully written article.",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:51:14Z"
+      "last_seen": "2026-12-11T09:55:47Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:50:04Z"
+      "last_seen": "2026-12-11T09:54:44Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -73,30 +73,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Remove this post entirely.",
+      "title": "[live:stars_paid_media] Remove the post entirely and replace it with a proper, complete article that provides value to readers.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:48:00Z"
+      "last_seen": "2026-12-11T09:57:00Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Delete the post",
+      "title": "[live:social] remove the empty post from the live site",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:47:58Z"
+      "last_seen": "2026-12-11T09:56:36Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the cut-off sentence (likely \"six months\") and republish full article",
+      "title": "[live:telegraph] Delete the post entirely and do not repost until a complete, properly formatted version is available.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:50:56Z"
+      "last_seen": "2026-12-11T09:55:06Z"
     },
     {
       "id": "user:1796972621",
@@ -2491,6 +2491,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T09:52:36Z",
+  "updated": "2026-12-11T09:59:06Z",
   "last_digest": 1796977194.7554867
 }
