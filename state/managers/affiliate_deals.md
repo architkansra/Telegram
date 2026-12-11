@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 16:34 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 19 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 16:36 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:47] live manager: broken - The post contains only a Telegram widget script tag with no substantive content, making it incomplete and unusable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post entirely and replace it with a full, human-written article that provides value to readers.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:51] live manager: broken - Post shows raw Telegram embed widget code instead of actual affiliate deal content
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 19 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:03] live manager: broken - The post content is incomplete and garbled, lacking clear structure or meaningful information.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:05] live manager: garbled - The post content is incomplete, disjointed, and lacks coherent information, making it unreadable and unusable.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if needed.
   - manager action: escalated: human deep-check pending
 
 
