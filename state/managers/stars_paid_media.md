@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 20:52 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 33 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 20:55 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 34 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:44] live manager: duplicate - The post content is essentially a duplicate of the existing Telegram post (t.me/saanchitagents/16) and offers no new information.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed and rely on the original Telegram link for the content.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:52] live manager: garbled - Scraped Telegram UI boilerplate ('2 subscribers', 'View Post', 'If you have Telegram...') is dumped directly into the post text.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 33 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T15:08] live manager: garbled - The post content is incoherent and appears cut‑off, making it unreadable and unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if needed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:24] live manager: garbled - The post text is incomplete and contains awkward phrasing, making it unclear and difficult to read.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Rewrite the post to be clear, complete, and human‑friendly: remove duplicated fragments, add proper punctuation, and ensure the call‑to‑action is conc
   - manager action: escalated: human deep-check pending
 
