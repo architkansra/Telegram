@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-11
 
-Updated: 08:55 IST | Pending manual: 222 | Naye scan me: 7
+Updated: 08:58 IST | Pending manual: 224 | Naye scan me: 7
 
 - [setup] x: setup/secret fail - X token nahi mila: refresh fail (400): {"error":"invalid_request","error_description":"Value passed  (since 2026-12-10, id: setup:x:x token nahi mila: refresh fail (400): {"error":"invalid_req)
 - [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' (since 2026-12-10, id: setup:pinterest:account watcher: published link dead/nahi khul raha (http 40)
