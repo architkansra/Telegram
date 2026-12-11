@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796967979",
+      "title": "[live:stars_paid_media] Replace with actual post content or remove broken embed",
+      "category": "fix_order",
+      "since": "2026-12-11T05:46:19Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796967968",
+      "title": "[live:social] Publish actual content for the social work post; current slot is blank",
+      "category": "fix_order",
+      "since": "2026-12-11T05:46:08Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796967959",
+      "title": "[live:telegraph] Complete the cut-off final sentence (likely 'stochasticity of molecular motion') and republish the full article",
+      "category": "fix_order",
+      "since": "2026-12-11T05:45:59Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796967807",
       "title": "[live:stars_paid_media] Replace with actual post content or delete if embed cannot be rendered",
       "category": "fix_order",
@@ -741,14 +765,6 @@
       "title": "[live:stars_paid_media] Replace with actual human-readable post content from the Telegram source (saanchitagents/12)",
       "category": "fix_order",
       "since": "2026-12-11T02:30:09Z",
-      "last_reminded": 1796966153.5515902,
-      "status": "open"
-    },
-    {
-      "id": "user:1796955910",
-      "title": "[live:telegraph] Complete the cut-off final sentence (likely 'stochasticity of molecular motion') and republish the full article",
-      "category": "fix_order",
-      "since": "2026-12-11T02:25:10Z",
       "last_reminded": 1796966153.5515902,
       "status": "open"
     },
@@ -2346,6 +2362,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T05:44:04Z",
+  "updated": "2026-12-11T05:47:21Z",
   "last_digest": 1796966153.550015
 }
