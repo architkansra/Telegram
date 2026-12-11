@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796957353",
+      "title": "[live:telegraph] Complete the truncated post or remove from live",
+      "category": "fix_order",
+      "since": "2026-12-11T02:49:13Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796957343",
+      "title": "[live:stars_paid_media] Republish with proper Telegram embed rendering (ensure widget JS loads and post displays) or replace with screenshot/text summ",
+      "category": "fix_order",
+      "since": "2026-12-11T02:49:03Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796956872",
       "title": "[live:telegraph] Complete the cut-off sentence (likely 'stochasticity' or 'stochastic nature') and republish the full post",
       "category": "fix_order",
@@ -1683,6 +1699,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T02:46:17Z",
+  "updated": "2026-12-11T02:50:13Z",
   "last_digest": 1796955317.0555193
 }
