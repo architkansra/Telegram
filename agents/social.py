@@ -109,6 +109,16 @@ class SocialPostAgent(BaseAgent):
                     f"social post gate dono baar reject: {issues2[:120]}",
                     heal="agli cycle fresh topic auto-try karegi",
                 )
+                return []
+            if not healthy2:
+                import errorbox
+
+                errorbox.record_error(
+                    self.name,
+                    "social post remake par brains down - bina voting post nahi hoga",
+                    heal="agli cycle dobara try karega",
+                )
+                return []
         elif healthy:
             import errorbox
 

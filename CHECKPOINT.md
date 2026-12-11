@@ -17,7 +17,6 @@ Ek hi bot me har work ka apna Yes/No proposal. Zero cost. ToS-safe GitHub Action
 
 ## Build history (kya hua, kyu)
 
-### Round 1 — Bot v1 (3 works)
 - ArticleAgent (Mistral → GitHub publish), SocialPostAgent (webhook), DailyReportAgent
 - PR #1 draft khola (`vibe/telegram-earning-bot-3c4ce3`)
 - Seekha: empty repo me branch push karne ke liye `main` banana pada,
@@ -2263,6 +2262,14 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
    Conclusion: bomb_scan 17 baseline SAHI - har flagged target ki
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
+
+### Round 120 — GOD EYE autopilot: live_manager consensus + social fail-closed
+- live_manager.py `_peek_one`: single `brain()` verdict -> `_consensus_json()` — 13 brains parallel vote (ok/fix/delete), split par 1 debate round (minority ko dusre votes dikhe), final majority verdict + `votes: N/M` field. Fail-safe `{}` -> "brains busy, agli round dobara".
+- agents/social.py HOLE FIXED: double-reject ya remake-par-brains-down par bhi post nikal raha tha (fail-open). Ab dono cases me post block (return []) + errorbox — bina voting koi post aage nahi jayega.
+- Autopilot grep poora repo: bacha har llm call ya generation hai (works/article/social drafts) jo 3 consensus gates se guzarta hai, ya EVOLVE exception (suggestion_manager council). Koi single-brain DECISION point nahi bacha.
+- bomb_scan: 15/15 baseline maintained, koi naya unprotected target nahi.
+- Verified: ast.parse live_manager/llm/social OK; _consensus_json + asyncio import present; single brain call _peek_one se removed.
+
 
 ### Round 119 — GOD EYE a-to-z: bache hue decision points bhi all-brain (user ka rule: bina voting koi step aage nahi)
    - _ceo_critique: ab _consensus_vote (13 brains) - pehle 1 brain tha.

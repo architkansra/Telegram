@@ -1,3 +1,4 @@
+import asyncio
 import html as html_mod
 import json
 import os
@@ -50,6 +51,84 @@ def _parse_verdict(raw: str) -> dict:
     return data
 
 
+async def _consensus_json(system: str, prompt: str) -> dict:
+    from llm import _VOTERS, _call_brain_named
+
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt},
+    ]
+    try:
+        results = await asyncio.gather(
+            *[_call_brain_named(n, messages, prompt, system, 0.2, 400) for n in _VOTERS],
+            return_exceptions=True,
+        )
+    except Exception:
+        return {}
+    votes = {}
+    for name, res in zip(_VOTERS, results):
+        if isinstance(res, BaseException) or not res:
+            continue
+        data = _parse_verdict(final_text_safe(res))
+        if data.get("verdict"):
+            votes[name] = data
+    if not votes:
+        return {}
+
+    def tally(vote_map):
+        counts = {}
+        for d in vote_map.values():
+            counts[d["verdict"]] = counts.get(d["verdict"], 0) + 1
+        return counts
+
+    counts = tally(votes)
+    if len(counts) > 1:
+        majority = max(counts.items(), key=lambda kv: kv[1])[0]
+        minority = [n for n, d in votes.items() if d["verdict"] != majority]
+        try:
+            deb = await asyncio.gather(
+                *[
+                    _call_brain_named(
+                        n,
+                        messages,
+                        prompt
+                        + "\n\nDusre brains ke verdicts (debate - sab EK point par agree karo):\n"
+                        + "\n".join(f"- {o}: {d['verdict']}" for o, d in votes.items() if o != n)
+                        + '\n\nApna final verdict dobara do. Sirf JSON: {"verdict": "ok" or "fix" or "delete", "problem": "...", "reason": "...", "order": "..."}',
+                        system,
+                        0.2,
+                        400,
+                    )
+                    for n in minority
+                ],
+                return_exceptions=True,
+            )
+            for name, res in zip(minority, deb):
+                if isinstance(res, BaseException) or not res:
+                    continue
+                data = _parse_verdict(final_text_safe(res))
+                if data.get("verdict"):
+                    votes[name] = data
+        except Exception:
+            pass
+        counts = tally(votes)
+    majority = max(counts.items(), key=lambda kv: kv[1])[0]
+    for d in votes.values():
+        if d["verdict"] == majority:
+            out = dict(d)
+            out["votes"] = f"{counts[majority]}/{len(votes)}"
+            return out
+    return {}
+
+
+def final_text_safe(res) -> str:
+    try:
+        raw = res if isinstance(res, str) else str(res)
+        return re.sub(r"\s+", " ", raw).strip()
+    except Exception:
+        return ""
+
+
 def _load_cursor() -> int:
     try:
         with open(CURSOR_PATH, encoding="utf-8") as handle:
@@ -88,19 +167,16 @@ async def _peek_one(work: str, url: str, sibling_links: list) -> tuple[str, str,
     except Exception as exc:
         return url, f"⚠️ fetch fail ({type(exc).__name__}) - agli round dobara", {}
 
-    from llm import brain
-
     siblings = "\n".join(f"- {w}: {u[:90]}" for w, u in sibling_links[:8]) or "(none)"
-    raw = await brain(
+    verdict = await _consensus_json(
+        SYSTEM,
         f"Work/account: {work}\n"
         f"This work's LIVE published post (from the web):\n{live_text}\n\n"
         f"Other works' live posts today (check duplicate/overlap against these):\n{siblings}\n\n"
         f"Peek inside and judge. Think harder before deciding.",
-        system=SYSTEM,
     )
-    verdict = _parse_verdict(raw)
     if not verdict:
-        return url, "⚠️ brain busy - is round check skip, agli round dobara", {}
+        return url, "⚠️ brains busy - is round check skip, agli round dobara", {}
     return url, "", verdict
 
 
