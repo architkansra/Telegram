@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 15:49 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 15:51 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 14 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:23] live manager: garbled - Post shows raw Telegram embed script code instead of rendered content — viewers see '<script async src=...>' not the actual deal.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Replace embed code with properly rendered Telegram widget or extract the actual deal text/image from saanchitagents/16 and republish as readable conte
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:30] live manager: garbled - Published raw Telegram embed script code instead of actual affiliate deal content
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T10:10] live manager: broken - Post contains only raw Telegram embed widget code instead of actual affiliate deal content
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Delete this post entirely - it's publishing raw HTML/JS embed code instead of rendered content or deal information
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T10:20] live manager: broken - Post shows raw Telegram embed code instead of rendered content or human-readable text
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Replace with actual deal content, description, and properly rendered affiliate link or embedded post preview
   - manager action: escalated: human deep-check pending
 
 
