@@ -92,12 +92,20 @@ MAX_DRAFT_TRIES = 3
 async def _draft_till_pass(work: Work, topic: str, tries: int = MAX_DRAFT_TRIES) -> str:
     import errorbox
 
-    content = await make_ai_draft(work, topic)
+    try:
+        content = await make_ai_draft(work, topic)
+    except Exception as exc:
+        errorbox.record_error(work.name, f"draft_till_pass fail: {type(exc).__name__}: {str(exc)[:120]}")
+        return ""
     for attempt in range(2, tries + 1):
         if content:
             break
         errorbox.record_event("draft_retry", work.name, f"attempt {attempt}/{tries}: {topic[:50]}")
-        content = await make_ai_draft(work, topic)
+        try:
+            content = await make_ai_draft(work, topic)
+        except Exception as exc:
+            errorbox.record_error(work.name, f"draft retry fail: {type(exc).__name__}: {str(exc)[:120]}")
+            content = ""
     return content
 
 
@@ -124,7 +132,17 @@ async def make_ai_draft(work: Work, topic: str) -> str:
         "Use the research to make the content current, specific and better "
         "than competing content on the same topic."
     )
-    return await brain(prompt, system=system, big=big)
+    try:
+        return await brain(prompt, system=system, big=big)
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            work.name,
+            f"draft brain fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle attempt/run me dobara",
+        )
+        return ""
 
 
 class GenericWorkAgent(BaseAgent):

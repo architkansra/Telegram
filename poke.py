@@ -28,10 +28,22 @@ def _gh(args: list) -> subprocess.CompletedProcess:
 
 
 def bot_active() -> bool:
-    proc = _gh([
-        "api",
-        f"repos/{REPO}/actions/workflows/bot.yml/runs?per_page=3",
-    ])
+    try:
+        return _bot_active_inner()
+    except Exception as exc:
+        print(f"bot_active fail: {type(exc).__name__}: {str(exc)[:120]} - safe-side start karunga")
+        return False
+
+
+def _bot_active_inner() -> bool:
+    try:
+        proc = _gh([
+            "api",
+            f"repos/{REPO}/actions/workflows/bot.yml/runs?per_page=3",
+        ])
+    except Exception as exc:
+        print(f"run-list fail: {type(exc).__name__}: {str(exc)[:120]} - safe-side se bot start karunga")
+        return False
     if proc.returncode != 0:
         print("run-list fail, safe-side se bot start karunga:", proc.stderr[:150])
         return False
@@ -40,7 +52,11 @@ def bot_active() -> bool:
 
 
 def dispatch_bot() -> bool:
-    proc = _gh(["workflow", "run", "bot.yml", "--repo", REPO, "--ref", REF])
+    try:
+        proc = _gh(["workflow", "run", "bot.yml", "--repo", REPO, "--ref", REF])
+    except Exception as exc:
+        print(f"dispatch_bot fail: {type(exc).__name__}: {str(exc)[:120]}")
+        return False
     if proc.returncode != 0:
         print("dispatch fail:", (proc.stderr or proc.stdout).strip()[:200])
         return False
@@ -75,7 +91,11 @@ def watchdog_needs_poke() -> bool:
 
 
 def dispatch_watchdog() -> bool:
-    proc = _gh(["workflow", "run", "watchdog.yml", "--repo", REPO, "--ref", REF])
+    try:
+        proc = _gh(["workflow", "run", "watchdog.yml", "--repo", REPO, "--ref", REF])
+    except Exception as exc:
+        print(f"dispatch_watchdog fail: {type(exc).__name__}: {str(exc)[:120]}")
+        return False
     if proc.returncode != 0:
         print("watchdog dispatch fail:", (proc.stderr or proc.stdout).strip()[:200])
         return False
@@ -94,13 +114,17 @@ def main() -> int:
     except Exception as exc:
         print(f"check fail: {type(exc).__name__}: {str(exc)[:150]} - skip (bomb-safe: galat poke se double-run)")
         code = 1
-    if watchdog_needs_poke():
-        ok = dispatch_watchdog()
-        print("watchdog DISPATCHED - poke done" if ok else "watchdog poke fail")
-        if not ok:
-            code = 1
-    else:
-        print("watchdog fresh hai - poke skip")
+    try:
+        if watchdog_needs_poke():
+            ok = dispatch_watchdog()
+            print("watchdog DISPATCHED - poke done" if ok else "watchdog poke fail")
+            if not ok:
+                code = 1
+        else:
+            print("watchdog fresh hai - poke skip")
+    except Exception as exc:
+        print(f"watchdog poke fail: {type(exc).__name__}: {str(exc)[:150]} - bomb-safe skip")
+        code = 1
     return code
 
 

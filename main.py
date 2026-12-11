@@ -328,24 +328,33 @@ async def regenerate_after_reject(old) -> None:
         )
         return
     for proposal in proposals:
-        proposal.id = f"{old.job}-re-{uuid.uuid4().hex[:8]}"
-        if proposal.requires_approval:
-            await approval_queue.submit(proposal)
-            await notify(proposal)
-            continue
-        result = await approval_queue.auto_execute(proposal)
-        from agents.base import result_status
+        try:
+            proposal.id = f"{old.job}-re-{uuid.uuid4().hex[:8]}"
+            if proposal.requires_approval:
+                await approval_queue.submit(proposal)
+                await notify(proposal)
+                continue
+            result = await approval_queue.auto_execute(proposal)
+            from agents.base import result_status
 
-        status = result_status(result)
-        report = Proposal(
-            id=f"{proposal.id}-auto",
-            job=proposal.job,
-            title=proposal.title,
-            body=f"{proposal.summary()}\n\nResult: {result}",
-            requires_approval=False,
-            payload={"post_status": status},
-        )
-        await notify(report)
+            status = result_status(result)
+            report = Proposal(
+                id=f"{proposal.id}-auto",
+                job=proposal.job,
+                title=proposal.title,
+                body=f"{proposal.summary()}\n\nResult: {result}",
+                requires_approval=False,
+                payload={"post_status": status},
+            )
+            await notify(report)
+        except Exception as exc:
+            import errorbox
+
+            errorbox.record_error(
+                old.job,
+                f"regen notify/execute fail: {type(exc).__name__}: {str(exc)[:120]}",
+                heal="agle run me dobara draft banega",
+            )
 
 
 async def track_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -381,19 +390,26 @@ async def resolve_and_reply(query, action: str, proposal_id: str, bot) -> None:
     import errorbox
 
     errorbox.record_event("button", proposal_id, f"{action} dabaya gaya")
-    old = approval_queue.get(proposal_id) if action == "reject" else None
-    handled, message = await approval_queue.resolve(proposal_id, action == "approve")
-    if action == "reject" and handled and old is not None:
-        message = f"\U0001f504 No mila \u2014 naya draft bana raha hoon: {old.title}"
-    await query.answer()
-    if query.message is not None:
-        try:
-            await query.edit_message_reply_markup(reply_markup=None)
-        except Exception:
-            pass
-        await bot.send_message(chat_id=query.message.chat_id, text=message)
-    if action == "reject" and handled and old is not None:
-        await regenerate_after_reject(old)
+    try:
+        old = approval_queue.get(proposal_id) if action == "reject" else None
+        handled, message = await approval_queue.resolve(proposal_id, action == "approve")
+        if action == "reject" and handled and old is not None:
+            message = f"\U0001f504 No mila \u2014 naya draft bana raha hoon: {old.title}"
+        await query.answer()
+        if query.message is not None:
+            try:
+                await query.edit_message_reply_markup(reply_markup=None)
+            except Exception:
+                pass
+            await bot.send_message(chat_id=query.message.chat_id, text=message)
+        if action == "reject" and handled and old is not None:
+            await regenerate_after_reject(old)
+    except Exception as exc:
+        errorbox.record_error(
+            "telegram_button",
+            f"resolve_and_reply fail: {type(exc).__name__}: {str(exc)[:150]}",
+            heal="proposal queue me safe hai - /pending se dobara handle karo",
+        )
 
 
 async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -1197,4 +1213,12 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    while True:
+        try:
+            main()
+        except KeyboardInterrupt:
+            logging.info("manual stop - exit")
+            break
+        except Exception as exc:
+            logging.exception("main crash: %s - 60s me khud restart hoga", type(exc).__name__)
+            time.sleep(60)

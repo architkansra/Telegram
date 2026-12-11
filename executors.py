@@ -810,10 +810,20 @@ async def exec_draft(proposal: Proposal) -> str:
 
 
 async def _archive(proposal: Proposal) -> str:
-    slug = proposal.payload.get("slug", "post")
-    return await commit_draft(
-        proposal.job, slug, proposal.payload.get("content", proposal.body)
-    )
+    try:
+        slug = proposal.payload.get("slug", "post")
+        return await commit_draft(
+            proposal.job, slug, proposal.payload.get("content", proposal.body)
+        )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            proposal.job,
+            f"archive fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="draft card me safe hai - post pe affect nahi",
+        )
+        return ""
 
 
 def _md_to_nodes(content: str) -> list:
@@ -929,19 +939,24 @@ async def commit_site_file(path: str, content: str) -> bool:
     url = f"https://api.github.com/repos/{config.GITHUB_REPO}/contents/{path}"
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     body = {"message": f"site update: {path}", "content": encoded, "branch": config.GITHUB_BRANCH}
-    async with httpx.AsyncClient(timeout=60) as client:
-        response = await client.put(url, headers=headers, json=body)
-        if response.status_code == 422:
-            sha = await client.get(f"{url}?ref={config.GITHUB_BRANCH}", headers=headers)
-            if sha.status_code == 200:
-                body["sha"] = sha.json()["sha"]
-                response = await client.put(url, headers=headers, json=body)
-        if response.status_code >= 300:
-            import errorbox
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            response = await client.put(url, headers=headers, json=body)
+            if response.status_code == 422:
+                sha = await client.get(f"{url}?ref={config.GITHUB_BRANCH}", headers=headers)
+                if sha.status_code == 200:
+                    body["sha"] = sha.json()["sha"]
+                    response = await client.put(url, headers=headers, json=body)
+            if response.status_code >= 300:
+                import errorbox
 
-            errorbox.record_error("pages", f"commit fail {path}: HTTP {response.status_code}")
-        return response.status_code < 300
-    return False
+                errorbox.record_error("pages", f"commit fail {path}: HTTP {response.status_code}")
+            return response.status_code < 300
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("pages", f"commit_site_file fail {path}: {type(exc).__name__}: {str(exc)[:120]}")
+        return False
 
 
 def _pages_url() -> str:

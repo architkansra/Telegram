@@ -41,12 +41,23 @@ def load() -> dict:
 
 
 def save(state: dict) -> None:
-    os.makedirs(config.STATE_DIR, exist_ok=True)
-    target = path()
-    tmp = target + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as handle:
-        json.dump(state, handle, indent=2)
-    os.replace(tmp, target)
+    try:
+        os.makedirs(config.STATE_DIR, exist_ok=True)
+        target = path()
+        tmp = target + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as handle:
+            json.dump(state, handle, indent=2)
+        os.replace(tmp, target)
+    except Exception as exc:
+        import logging
+
+        try:
+            import errorbox
+
+            errorbox.record_error("state_store", f"save fail: {type(exc).__name__}: {str(exc)[:120]}")
+        except Exception:
+            pass
+        logging.warning("state save fail: %s", exc)
 
 
 def today_date() -> str:

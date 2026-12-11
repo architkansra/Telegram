@@ -94,11 +94,22 @@ def _salvage_pending() -> dict:
 
 
 def _save_pending(data: dict) -> None:
-    os.makedirs(config.STATE_DIR, exist_ok=True)
-    tmp = PENDING_PATH + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as handle:
-        json.dump(data, handle, indent=2)
-    os.replace(tmp, PENDING_PATH)
+    try:
+        os.makedirs(config.STATE_DIR, exist_ok=True)
+        tmp = PENDING_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as handle:
+            json.dump(data, handle, indent=2)
+        os.replace(tmp, PENDING_PATH)
+    except Exception as exc:
+        import logging
+
+        try:
+            import errorbox
+
+            errorbox.record_error("reminder", f"pending save fail: {type(exc).__name__}: {str(exc)[:120]}")
+        except Exception:
+            pass
+        logging.warning("pending save fail: %s", exc)
 
 
 def _now() -> float:

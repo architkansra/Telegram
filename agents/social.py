@@ -22,6 +22,19 @@ class SocialPostAgent(BaseAgent):
     async def _qa_review(self, text: str, topic: str) -> str:
         import errorbox
 
+        try:
+            return await self._qa_review_inner(text, topic)
+        except Exception as exc:
+            errorbox.record_error(
+                self.name,
+                f"qa_review fail: {type(exc).__name__}: {str(exc)[:120]} - post skip",
+                heal="agle cycle me fresh topic auto-try hoga",
+            )
+            return ""
+
+    async def _qa_review_inner(self, text: str, topic: str) -> str:
+        import errorbox
+
         from llm import brain, manager_review
         from radar import research_brief
 

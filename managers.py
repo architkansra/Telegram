@@ -154,6 +154,16 @@ def _escalate_once(work: str, detail: str) -> None:
 
 
 def run_manager(work: str, state: dict | None = None) -> dict:
+    try:
+        return _run_manager_inner(work, state)
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("managers", f"run_manager fail ({work}): {type(exc).__name__}: {str(exc)[:120]}")
+        return {"work": work, "path": "", "error": str(exc)[:120]}
+
+
+def _run_manager_inner(work: str, state: dict | None = None) -> dict:
     state = state or _load_state()
     errors = collect_errors(work)
     events = collect_events(work)

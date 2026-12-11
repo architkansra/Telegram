@@ -2263,6 +2263,19 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 124 — BOMB TOTAL COVERAGE: 15 -> 0 risky call-targets (autopilot head-to-toe)
+- bomb_scan 15 long-standing targets ko ek-ek karke audit kiya (caller-chain + internal guards), phir har genuinely unprotected spot par bomb lagaya:
+- poke.py: watchdog section try (pehle try ke bahar tha), bot_active/dispatch_bot/dispatch_watchdog/_bot_active_inner internal try (safe-side False).
+- main.py: regenerate loop body try (notify unprotected tha), resolve_and_reply outer try, main() entry par auto-restart loop (crash -> 60s me khud wapas - process-level self-heal).
+- state_store.save: internal try + errorbox (saare state writes repo-wide protected).
+- reminder._save_pending: internal try + errorbox (7 call sites ek saath protected).
+- executors: _archive internal try (28 call sites), commit_site_file internal try (httpx exceptions ab caught).
+- works.py: make_ai_draft + _draft_till_pass (dono calls) internal try.
+- agents/article.py: _write outer/inner split + try. agents/social.py: _qa_review outer/inner split + try.
+- llm.py: _gate_or_remake remake call, polish remake call, ceo_fix elect call - sab try + record_brain_fail.
+- RESULT: bomb_scan.py -> "SCAN DONE: 0 risky call-targets" (pehle 15). Poore repo syntax OK, imports OK.
+
+
 ### Round 123 — LAST-BRAIN GUARD (user ka rule: kam se kam 1 brain sab dekhe, warna post block)
 - USER FEARS FIXED: "saare brains down par posting glitch" - ab impossible:
 - llm.py `_last_brain_sweep()`: consensus me 0 votes aaye toh 13 brains par EK-EK karke sequential sweep - jo bhi pehla jawaab de usi ka verdict final (errorbox "last_brain_guard"). Sweep bhi fail (literally 0/13 zinda) -> (False, healthy=False) = FAIL-CLOSED, pehle (True,"",False) fail-open tha.

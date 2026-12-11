@@ -968,7 +968,13 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = await _elect_rewrite(system, prompt)
+    try:
+        text = await _elect_rewrite(system, prompt)
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail("ceo_fix", type(exc).__name__)
+        return ""
     if not text:
         return ""
     if len(text.strip()) < 200:
@@ -1182,14 +1188,20 @@ async def _gate_or_remake(content: str, work_label: str, brief: str, topic: str,
         _gate_work_key(work_label),
         f"final gate reject: {issues[:120]} - usi waqt remake",
     )
-    remake = await brain(
-        f"Topic: {topic}\n"
-        f"The final post gate rejected this draft right before posting with these issues: {issues}\n"
-        f"Rewrite the complete draft fixing every issue. Keep it human, viewer-friendly, "
-        f"research-based and non-duplicate:\n\n{content[:2500]}",
-        system="You fix drafts based on final gate feedback. Return the full corrected content in markdown.",
-        big=big,
-    )
+    try:
+        remake = await brain(
+            f"Topic: {topic}\n"
+            f"The final post gate rejected this draft right before posting with these issues: {issues}\n"
+            f"Rewrite the complete draft fixing every issue. Keep it human, viewer-friendly, "
+            f"research-based and non-duplicate:\n\n{content[:2500]}",
+            system="You fix drafts based on final gate feedback. Return the full corrected content in markdown.",
+            big=big,
+        )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail("gate_remake", type(exc).__name__)
+        remake = ""
     if remake:
         content = remake
     ok2, issues2, healthy2 = await final_post_gate(content, work_label, brief)
@@ -1224,16 +1236,22 @@ async def polish_until_approved(content: str, work_label: str, topic: str, big: 
             return content, False
         if ok:
             return await _gate_or_remake(content, work_label, brief, topic, big), True
-        remake = await brain(
-            f"Topic: {topic}\n"
-            f"The QA manager rejected this draft with these issues: {issues}\n"
-            f"Rewrite the complete draft fixing every issue:\n\n{content[:3000]}",
-            system=(
-                "You fix drafts based on QA manager feedback. "
-                "Return the full corrected content in markdown."
-            ),
-            big=big,
-        )
+        try:
+            remake = await brain(
+                f"Topic: {topic}\n"
+                f"The QA manager rejected this draft with these issues: {issues}\n"
+                f"Rewrite the complete draft fixing every issue:\n\n{content[:3000]}",
+                system=(
+                    "You fix drafts based on QA manager feedback. "
+                    "Return the full corrected content in markdown."
+                ),
+                big=big,
+            )
+        except Exception as exc:
+            import errorbox
+
+            errorbox.record_brain_fail("polish_remake", type(exc).__name__)
+            return content, False
         if not remake:
             return content, False
         content = remake

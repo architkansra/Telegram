@@ -86,6 +86,19 @@ class ArticleAgent(BaseAgent):
         return f"Published to {config.GITHUB_REPO}:{path}"
 
     async def _write(self, topic: str) -> str:
+        import errorbox
+
+        try:
+            return await self._write_inner(topic)
+        except Exception as exc:
+            errorbox.record_error(
+                self.name,
+                f"article _write fail: {type(exc).__name__}: {str(exc)[:120]}",
+                heal="agle cycle me fresh topic auto-try hoga",
+            )
+            return "", False
+
+    async def _write_inner(self, topic: str) -> str:
         from llm import brain
         from radar import research_brief
 
@@ -113,3 +126,4 @@ class ArticleAgent(BaseAgent):
             )
             return ai_article, approved
         return "", False
+
