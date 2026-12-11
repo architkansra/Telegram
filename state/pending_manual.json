@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796972621",
+      "title": "[live:stars_paid_media] Replace with the actual text/content from the Telegram post (saanchitagents/12), not the embed widget code",
+      "category": "fix_order",
+      "since": "2026-12-11T07:03:41Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796972610",
+      "title": "[live:social] Provide the actual live post content for social work so it can be evaluated.",
+      "category": "fix_order",
+      "since": "2026-12-11T07:03:30Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796972604",
+      "title": "[live:telegraph] Complete the cut-off sentence and republish full article",
+      "category": "fix_order",
+      "since": "2026-12-11T07:03:24Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796972064",
       "title": "[live:stars_paid_media] Replace with actual post content from the Telegram message or fix publishing pipeline to render embed properly",
       "category": "fix_order",
@@ -785,14 +809,6 @@
       "status": "open"
     },
     {
-      "id": "user:1796959680",
-      "title": "[live:telegraph] Complete the cut-off sentence and republish full article",
-      "category": "fix_order",
-      "since": "2026-12-11T03:28:00Z",
-      "last_reminded": 1796966153.5515902,
-      "status": "open"
-    },
-    {
       "id": "user:1796959674",
       "title": "[live:stars_paid_media] Replace with the actual text/media from saanchitagents/12; if unavailable, delete this placeholder.",
       "category": "fix_order",
@@ -845,14 +861,6 @@
       "title": "[live:telegraph] Complete the cut-off sentence and paragraph; publish the full finished article",
       "category": "fix_order",
       "since": "2026-12-11T03:01:08Z",
-      "last_reminded": 1796966153.5515902,
-      "status": "open"
-    },
-    {
-      "id": "user:1796958055",
-      "title": "[live:stars_paid_media] Replace with the actual text/content from the Telegram post (saanchitagents/12), not the embed script",
-      "category": "fix_order",
-      "since": "2026-12-11T03:00:55Z",
       "last_reminded": 1796966153.5515902,
       "status": "open"
     },
@@ -2522,6 +2530,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T06:54:55Z",
+  "updated": "2026-12-11T07:03:51Z",
   "last_digest": 1796966153.550015
 }
