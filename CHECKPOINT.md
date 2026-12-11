@@ -2264,6 +2264,20 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 114 — Mistral brain REMOVED (free API dead)
+   Deep research (Dec 2026, multiple sources): Mistral ne free API tier
+   band kar diya - free account key har call pe HTTP 402 "You need a
+   subscription to access this API". Purana Experiment plan docs se
+   removed. User ne console me khud "API is blocked" message dekha.
+   User approved removal. X-style clean removal:
+   llm.py _mistral() fn + 8 call sites + 6 gates, config.MISTRAL_API_KEY,
+   bot.yml passthrough, master.py brains line, article.py dead
+   MISTRAL_URL constant. Chain 14 -> 13: nim -> gemini -> groq ->
+   openrouter -> cloudflare -> sambanova -> cohere -> zai -> deepseek ->
+   jina -> ollama -> plugsky -> github_models (dead last resort).
+   RESTORE.md me recovery path likha. Syntax pass, bomb_scan 16/16.
+   Diff-audit: sirf mistral lines removed, koi chain break nahi. Pushed.
+
 ### Round 113 — Brain #14: Plugsky
    _plugsky() added in llm.py - api.plugsky.com/v1/chat/completions
    (OpenAI-compatible, verified via web research), model plugsky-lite
