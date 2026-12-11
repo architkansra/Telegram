@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 23:47 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 23:50 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 29 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:13] live manager: duplicate - The post is a duplicate of the post from the 'stars_paid_media' work.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the work/account name from the post to avoid duplication.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:17] live manager: garbled - The post content is incomplete, contains broken formatting, and lacks clear, coherent information, making it unusable for readers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T18:13] live manager: duplicate - Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4fnibbwws2l
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Delete duplicate content from live post while preserving unique value proposition
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T18:19] live manager: duplicate - Same content as telegram post 12/13, no unique value
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed
   - manager action: escalated: human deep-check pending
 
 
