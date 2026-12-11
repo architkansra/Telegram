@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796971280",
+      "title": "[live:stars_paid_media] Replace with actual post content from Telegram message saanchitagents/12 \u2014 fetch the embedded message text/media and publish t",
+      "category": "fix_order",
+      "since": "2026-12-11T06:41:20Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796971269",
+      "title": "[live:social] Provide the actual published post content from the live web for this social work",
+      "category": "fix_order",
+      "since": "2026-12-11T06:41:09Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796971265",
+      "title": "[live:telegraph] Complete the final sentence (likely 'stochasticity') and add a proper concluding paragraph wrapping up the implications for drug disc",
+      "category": "fix_order",
+      "since": "2026-12-11T06:41:05Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796971052",
       "title": "[live:stars_paid_media] Replace broken embed with the actual Telegram post content (text, media, caption) from saanchitagents/12, or fix widget render",
       "category": "fix_order",
@@ -637,14 +661,6 @@
       "title": "[live:stars_paid_media] Replace with the actual rendered post content from saanchitagents/12, not the embed script",
       "category": "fix_order",
       "since": "2026-12-11T03:54:16Z",
-      "last_reminded": 1796966153.5515902,
-      "status": "open"
-    },
-    {
-      "id": "user:1796961252",
-      "title": "[live:social] Provide the actual published post content from the live web for this work/account so it can be judged.",
-      "category": "fix_order",
-      "since": "2026-12-11T03:54:12Z",
       "last_reminded": 1796966153.5515902,
       "status": "open"
     },
@@ -2482,6 +2498,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T06:38:20Z",
+  "updated": "2026-12-11T06:41:24Z",
   "last_digest": 1796966153.550015
 }
