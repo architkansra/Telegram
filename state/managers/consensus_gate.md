@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: consensus_gate
 
-Updated: 19:07 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 19:09 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 2 | Events: 0 | autofix 0 / manual 0 / escalate 2
 
 ## Fails & wajah (2 recent)
