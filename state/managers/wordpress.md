@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 05:26 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 05:31 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 24 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T21:58] live manager: robotic - Post is generic WordPress.com placeholder landing page text ('A bright idea, coming soon... Log in Start a website'), not an actual published article.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with a real, specific post written for this WordPress site — remove all default template copy.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T22:12] live manager: robotic - Content is generic WordPress.com placeholder marketing text ('A bright idea, coming soon... Log in Start a website') — not a real published article.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:54] live manager: broken - Post is a generic WordPress.com placeholder ('A bright idea, coming soon... Log in Start a website') not a real published article.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace with actual human-written content specific to this work, or delete this placeholder post.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-10T23:58] live manager: garbled - Post contains only WordPress.com default marketing placeholder text ('A bright idea, coming soon Build a website...'), not actual published content
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Delete this placeholder post entirely; it is not a real article.
   - manager action: escalated: Mistral deep-check pending
 
