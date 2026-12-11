@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 22:19 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 42 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 22:20 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 43 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:40] live manager: broken - The post is cut off mid-sentence and lacks complete content.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Delete the post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:42] live manager: duplicate - The content is identical to the post on DEV Community.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 42 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T16:38] live manager: broken - The post is cut off mid-sentence and lacks completion.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the incomplete post from the live site.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T16:50] live manager: broken - The post ends abruptly with "Google's Response In response to the recent resignation, a Google spokesperson stated t" indicating incomplete content.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Complete the missing section with a proper conclusion, ensuring the article ends with a full sentence and a clear closing paragraph. Remove any unfini
   - manager action: escalated: human deep-check pending
 
