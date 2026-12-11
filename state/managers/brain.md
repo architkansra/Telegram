@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 03:00 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 92 | Events: 0 | autofix 7 / manual 0 / escalate 3
+Updated: 03:03 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 93 | Events: 0 | autofix 7 / manual 0 / escalate 3
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T19:40] plugsky: ConnectTimeout
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
 - [2026-12-11T20:01] zai: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -44,4 +40,8 @@ Errors (ledger): 92 | Events: 0 | autofix 7 / manual 0 / escalate 3
 - [2026-12-11T21:25] zai: ReadTimeout
   - wajah (autofix): transient - agle run me auto-retry hoga
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-11T21:32] gemini: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
 
