@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 04:50 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 97 | Events: 0 | autofix 5 / manual 0 / escalate 5
+Updated: 04:55 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 98 | Events: 0 | autofix 6 / manual 0 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T22:58] github_models: ConnectError
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T23:04] groq: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -45,4 +41,8 @@ Errors (ledger): 97 | Events: 0 | autofix 5 / manual 0 / escalate 5
 - [2026-12-11T23:15] deepseek: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
+
+- [2026-12-11T23:24] zai: ReadTimeout
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
