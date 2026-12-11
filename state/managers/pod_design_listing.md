@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: pod_design_listing
 
-Updated: 22:23 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 3 | Events: 0 | autofix 0 / manual 0 / escalate 3
+Updated: 22:27 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 2 | Events: 0 | autofix 0 / manual 0 / escalate 2
 
-## Fails & wajah (3 recent)
-
-- [2026-12-11T10:42] remake ke baad final gate down - bina voting post nahi hoga - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle dobara try karega
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (2 recent)
 
 - [2026-12-11T12:09] remake ke baad final gate down - bina voting post nahi hoga - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
