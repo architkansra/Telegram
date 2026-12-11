@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-11
 
-Updated: 19:57 IST | Pending manual: 308 | Naye scan me: 13
+Updated: 20:06 IST | Pending manual: 308 | Naye scan me: 13
 
 - [setup] pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakta (since 2026-12-11, id: setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta)
 - [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' (since 2026-12-11, id: setup:pinterest:account watcher: published link dead/nahi khul raha (http 40)
