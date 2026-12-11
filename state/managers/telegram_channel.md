@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 04:50 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:55 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T17:26] live manager: duplicate - The content is identical to the Telegram post at t.me/saanchitagents/16, making it a duplicate.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T18:16] live manager: duplicate - Identical content to affiliate_deals post https://t.me/saanchitagents/16
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T23:04] live manager: duplicate - Same content appears on multiple platforms (Telegram, Bluesky, etc.)
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the duplicate Telegram post to avoid redundancy.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T23:22] live manager: repeat-flag 2x (garbled) - brains ke bina auto-delete
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: garbled post delete - repeat escalation
   - manager action: escalated: human deep-check pending
 
