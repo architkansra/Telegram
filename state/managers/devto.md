@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 17:12 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:15 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 14 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T11:03] live manager: broken - The post ends abruptly with an incomplete sentence: "In response to the recent resignation, a Google spokesperson stated t"
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the incomplete post and replace it with a fully edited, complete version if needed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T11:05] live manager: broken - The post is truncated and incomplete, ending abruptly with "Google's Response In response to the recent resignation, a Google spokesperson stated t".
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:39] live manager: broken - Post is cut off mid-sentence and incomplete
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live site
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:43] live manager: duplicate - The post is a duplicate of the one found on the affiliate_deals channel.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the duplicate post to avoid content overlap.
   - manager action: escalated: human deep-check pending
 
