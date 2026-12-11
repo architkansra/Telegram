@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: printify
 
-Updated: 15:09 IST | Aaj: 0 posted / 41 failed / 0 draft
-Errors (ledger): 33 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 15:15 IST | Aaj: 0 posted / 41 failed / 0 draft
+Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T07:01] execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T07:10] dry-run executor fail (POD design listing: GitLab pushes a prompt injection to every instance): UnboundLocalError: cannot access local variable 'blueprint_id' where it is not associated with a value
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -50,6 +46,11 @@ Errors (ledger): 33 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T09:31] brains ne approve nahi kiya (topic: Reconstructing molecular structures with AI - OpenAI) - post BLOCK
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T09:44] tick crashed: NameError: name '_hard_gate' is not defined
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: agle run me auto-retry hoga
   - manager action: escalated: Mistral deep-check pending
 
 
