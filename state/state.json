@@ -33,7 +33,7 @@
     "suggested_posts": 1796901140.601085,
     "ads_revenue": 1796927996.5045595,
     "affiliate_deals": 1796945485.9428296,
-    "printify": 1796942475.2316291,
+    "printify": 1796947781.0648236,
     "itchio": 1796927996.5045595,
     "gumroad": 1796927996.5045595,
     "apify": 1796927996.5045595,
@@ -66,75 +66,21 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1796946953.6964862,
+  "heartbeat": 1796947775.6293366,
   "pending_reminders": {},
   "today": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "counts": {
-      "article": 3,
-      "social": 3,
-      "report": 6,
-      "devto": 3,
-      "hashnode": 3,
-      "pinterest": 3,
-      "telegraph": 2,
-      "wordpress": 2,
-      "bluesky": 3,
-      "x": 13,
-      "tumblr": 2,
-      "buttondown": 1,
-      "telegram_channel": 3,
-      "stars_paid_media": 2,
-      "star_subscriptions": 1,
-      "suggested_posts": 1,
-      "ads_revenue": 1,
-      "affiliate_deals": 2,
-      "printify": 2,
-      "itchio": 1,
-      "gumroad": 1,
-      "apify": 1,
-      "rapidapi": 1,
-      "github_sponsors": 1,
-      "mini_app": 1
+      "printify": 1
     },
-    "posted": {
-      "article": 3,
-      "social": 2,
-      "devto": 3,
-      "telegraph": 1,
-      "wordpress": 1,
-      "bluesky": 1,
-      "telegram_channel": 1,
-      "stars_paid_media": 1,
-      "star_subscriptions": 1,
-      "suggested_posts": 1
-    },
+    "posted": {},
     "failed": {
-      "hashnode": 2,
-      "pinterest": 1,
-      "x": 11,
-      "tumblr": 1
+      "printify": 1
     },
-    "draft": {
-      "buttondown": 1
-    },
-    "last_link": {
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4djskfbkp2j",
-      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator-ey-4khc",
-      "pinterest": "https://api.pinterest.com/v5/boards'",
-      "telegraph": "https://telegra.ph/The-agentic-AI-paradox-Control-isnt-a-brake-its-an-accelerator---EY-12-10",
-      "wordpress": "https://saanchitagents.wordpress.com/2026/12/10/the-agentic-ai-paradox-control-isnt-a-brake-its-an-accelerator-ey/",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4cos54yjv2l",
-      "telegram_channel": "https://t.me/saanchitagents/8",
-      "stars_paid_media": "https://t.me/saanchitagents/9",
-      "star_subscriptions": "https://t.me/saanchitagents/10",
-      "x": "https://console.x.com\",\"detail\":\"credits"
-    },
+    "draft": {},
+    "last_link": {},
     "last_result_ts": {
-      "x": "2026-12-10T23:47:51Z",
-      "article": "2026-12-10T22:46:20Z",
-      "devto": "2026-12-10T22:46:33Z",
-      "hashnode": "2026-12-10T23:35:48Z"
+      "printify": "2026-12-11T00:12:20Z"
     }
   },
   "pace_mark": "2026-12-10",
@@ -146,5 +92,6 @@
     "gumroad": 0,
     "buttondown_subs": 0,
     "printify": 0
-  }
+  },
+  "daily_circle_mark": "2026-12-11"
 }
