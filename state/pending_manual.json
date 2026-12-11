@@ -11,12 +11,12 @@
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Remove the post entirely and do not repost it. If a full article is needed, source it from a reliable, complete original and rewrite it in o",
+      "title": "[live:devto] Complete the missing conclusion, ensuring the article ends with a proper closing paragraph and correct any formatting issues.",
       "category": "fix_order",
       "since": "2026-12-11T10:51:10Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T14:19:31Z"
+      "last_seen": "2026-12-11T14:23:04Z"
     },
     {
       "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T14:18:44Z"
+      "last_seen": "2026-12-11T14:22:29Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -91,12 +91,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.",
+      "title": "[live:telegraph] Remove the incomplete post from the live archive.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T14:17:03Z"
+      "last_seen": "2026-12-11T14:22:50Z"
     },
     {
       "id": "user:1796972621",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T14:20:59Z",
+  "updated": "2026-12-11T14:23:13Z",
   "last_digest": 1796990531.2343824
 }
