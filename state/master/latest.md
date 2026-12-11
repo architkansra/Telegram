@@ -1,50 +1,50 @@
-📊 MASTER REPORT — 11 Dec 2026, 06:26 IST (har 30 min) | build c3b0279
+📊 MASTER REPORT — 11 Dec 2026, 06:36 IST (har 30 min) | build 23c9ad1
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (13 min pehle run)
-⚙️ Last Actions: in_progress, 13 min pehle
+🤖 Bot: ALIVE (10 min pehle run)
+⚙️ Last Actions: in_progress, 10 min pehle
 🔁 Runs 24h: 29 ok / 0 fail / 0 cancel (24h)
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 2 / failed 3 / draft 0 (planned ~53.5)
+📊 Aaj: posted 2 / failed 4 / draft 0 (planned ~53.5)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 28 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, GitHub)
+🧠 Brain 24h: 🔴 30 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | GitHub ✅ (🧊 cooldown: GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (audit_process x78, social x31, bluesky x28) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (audit_process x72, social x31, brain x30) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 20🟢 0⚠️ 0🔴 managers
    🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
-   ⚠️ pending manual kaam: 176 (/reminders se list)
-   ⚠️ escalations pending (manual/Mistral): x x20, auditor x18, devto x10, telegraph x10, wordpress x10, bluesky x10
+   ⚠️ pending manual kaam: 178 (/reminders se list)
+   ⚠️ escalations pending (manual/Mistral): auditor x20, x x20, suggestion_manager x10, devto x10, telegraph x10, wordpress x10
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🧑‍💼 MANAGERS (1 works me dikkat, 2 theek):
-   🔴 printify (6/day): 0✓/3✗
+   🔴 printify (6/day): 0✓/4✗
    🟢 Theek: telegraph (4/day), stars_paid_media (4/day)
    🔗 telegraph (4/day): 1✓ - https://telegra.ph/Reconstructing-molecular-structures-with-AI---OpenA
    🔗 stars_paid_media (4/day): 1✓ - https://t.me/saanchitagents/12
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - auditor x7, social x6, star_subscriptions x5
-   events: manager_escalate x181, radar_source x3, reject x3, drafted x2, link_content_ok x2
+💣 BOMBS 24h: 60 total - auditor x8, brain x7, social x5
+   events: manager_escalate x191, radar_source x3, post_retry x2, master_report x1, post_gate_remake x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 1/4 works full process follow kar rahe hain
-Violations: 3 aaj
+Score: 2/4 works full process follow kar rahe hain
+Violations: 2 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -56,7 +56,11 @@ Issues: 0 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 2 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 0 fix/delete (bombs + reminders me bhi gaye)
+Orders: 2 fix/delete (bombs + reminders me bhi gaye)
+
+🔴 Theek-karo/hatao orders:
+- [stars_paid_media]: FIX (garbled): Post shows raw Telegram embed widget code instead of rendered content
+- [telegraph]: FIX (broken): Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated ending
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -67,27 +71,27 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (4-brain council, har 30 min naya focus):
-Updated: 06:11 IST | Focus: HANDS-FREE MONEY MAKING | Brains bole: 1/4 | Round: 54
+Updated: 06:36 IST | Focus: BUG HUNT | Brains bole: 2/4 | Round: 55
 
-**Consensus:** Sab agree — **stability pehle, revenue baad**. 25 bombs + 0 posted = foundation cracked. Nim ke teeno ideas solid hain kyunki **naya content nahi mangte**, existing 21 works ko hi asset bana dete hain. Disagreement koi nahi, sirf **sequence** ka hai: Nim ke hisaab se Affiliate → Repurpose → Product; main **Stability → Affiliate → Repurpose → Product** lagata hoon kyunki broken pipe pe paani chalana bekar hai.
-**Action List (Priority Order):**
-1. **Bomb Resolution Sprint:** Har failing component (auditor x6, printify x4, brain x2) ka root-cause fix + auto-retry logic GH Actions mein daalo — bina iske sab idle.
-2. **Affiliate Injection Layer:** `publisher`/`social` workflows ke `post-publish` hook mein `affiliate_injector.py` jodo — context-aware link swap + UTM tracking, zero manual.
-3. **Repurpose Engine:** Ek naya workflow `repurpose.yml` banao jo `workflow_run` pe trigger ho (blogs/devto/hashing) → LLM se thread/LinkedIn/script bana ke `social` queue mein daal de.
-4. **Digital Product Compiler:** Weekly cron job jo top-performing posts (analytics se) ek `bundle.md` mein merge kare → Pandoc se PDF/EPUB bana ke Gumroad/Notion draft API pe push kare.
-5. **Unified Observability Dashboard:** Saare manager reports + bombs + earnings ek single GH Pages dashboard pe auto-refresh — Telegram alert sirf critical pe.
-6. **Self-Healing Retry Framework:** Transient errors (network, rate-limit) ke liye exponential backoff + circuit breaker har job wrapper mein — manual retriggers zero.
+**Agreements:** Auditor (6) → Printify (5) → Brain (4) top failures; auditor is gatekeeper whose fix unblocks downstream; printify needs token auto-refresh + payload validation; brain needs concurrency fix + fallback chain; rate-limiting required for social APIs; retry/backoff + circuit-breaker pattern needed across all three.
+**Disagreements:** Nim frames auditor as cascade blocker, Groq pinpoints external-API timeout + hardcoded zero-retry; Nim wants idempotency keys for printify, Groq emphasizes 24h token expiry + template drift; Nim wants deterministic decision logs for brain, Groq identifies SQLite race condition; Nim proposes dead-letter queue as quick win, Groq proposes global token-bucket throttler as fix #3.
+**Action List (priority order):**
+1. Harden auditor: configurable timeout (8s), exponential backoff (3 retries), circuit-breaker (5 consecutive timeouts → 5-min skip with auto-approve).
+2. Fix printify: auto-refresh token 5-min before expiry, JSON-schema payload validation, idempotency keys (hash work_id+design) for safe retries.
+3. Stabilize brain: serialize SQLite writes (WAL mode + mutex), structured decision log (decision, confidence, fallback_used), fallback chain LLM → rule-based → defer.
+4. Deploy global async token-bucket rate-limiter per external service (Twitter, LinkedIn, Bluesky, Printify, auditor dependencies).
+5. Implement dead-letter queue table (bombs_dlq) with retry_worker (max 3 retries, 5-min interval, exponential backoff).
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 176 items (50 remind hone wale)
+🔔 PENDING MANUAL: 178 items (52 remind hone wale)
+   • [fix_order] [live:telegraph] Complete the cut-off sentence and paragraph, or remove the incomplete tra
+   • [fix_order] [live:stars_paid_media] Replace with actual post content from the Telegram channel or remo
    • [fix_order] [live:stars_paid_media] Re-publish with proper Telegram widget rendering or extract native
    • [fix_order] [live:star_subscriptions] Replace with actual star_subscriptions content or properly rende
    • [fix_order] [live:social] Provide the actual published social post content (text, link, or screenshot)
    • [fix_order] [live:devto] Republish the full article on devto with complete EY citation, all key findin
-   • [fix_order] [live:bluesky] Provide the actual Bluesky post text/content to evaluate
-   • [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo
-   +170 more (/reminders)
+   +172 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
