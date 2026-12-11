@@ -1050,7 +1050,9 @@ async def exec_teepublic(proposal: Proposal) -> str:
         f"1) https://www.teepublic.com/studio/new_design kholo\n"
         f"2) Design PNG download: {dl}\n"
         f"3) PNG upload karo, title/tags copy-paste karo\n"
-        f"4) Save & Submit - publish ho jayega\n\n"
+        f"4) Product Colors: All select karo\n"
+        f"5) HAR enabled product ka 'Select Default' = White (TeePublic rule - ye chhoda to publish block hoga)\n"
+        f"6) Print on Front only, Save & Submit - publish ho jayega\n\n"
         f"Payout: teepublic.com/settings me PayPal email daalo (no minimum, har mahine ki 15 ko payment)\n"
     )
     path = await commit_draft("teepublic", f"{slug}-package", pkg)
