@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 18:16 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 84 | Events: 0 | autofix 6 / manual 1 / escalate 3
+Updated: 18:19 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 85 | Events: 0 | autofix 6 / manual 1 / escalate 3
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T12:22] gemini: HTTP 503
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
 - [2026-12-11T12:22] zai: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -42,6 +38,10 @@ Errors (ledger): 84 | Events: 0 | autofix 6 / manual 1 / escalate 3
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T12:43] nim: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T12:47] zai: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
 
