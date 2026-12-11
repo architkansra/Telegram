@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 12:34 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 12:40 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 14 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T00:02] account_watcher stale: file bani hi nahi
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: bot run me account_watcher run ho nahi raha - main.py wiring check karo
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T00:02] live_manager stale: file bani hi nahi
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T05:45] watchdog report missing: file bani hi nahi
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T07:05] watchdog report missing: file bani hi nahi
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo
   - manager action: escalated: Mistral deep-check pending
