@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 12:22 IST | Aaj: 2 posted / 0 failed / 0 draft
+Updated: 12:32 IST | Aaj: 2 posted / 0 failed / 0 draft
 Errors (ledger): 66 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T05:23] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated thought
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the cut-off sentence and paragraph; restore full article text from source or delete if source unavailable
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T05:32] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' and has duplicate title line at start.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 66 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T06:41] live manager: broken - Post ends mid-sentence with 'the inherent stochastici' — clearly truncated/cut off
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the final sentence (likely 'stochasticity') and add a proper concluding paragraph wrapping up the implications for drug discovery and computa
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T06:54] live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete publication
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off sentence ('six months') and republish full article
   - manager action: escalated: Mistral deep-check pending
 
