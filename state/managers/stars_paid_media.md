@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 04:31 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 43 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:42 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 42 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T20:10] live manager: garbled - The post content is disjointed, contains repeated phrases, and lacks clear structure, making it unreadable and unhelpful for readers.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version that clearly explains the AI earning tips and how to acc
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T20:18] live manager: duplicate - The post content is identical to the affiliate_deals Telegram post (t.me/saanchitagents/16).
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 43 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T22:38] live manager: repeat-flag 3x (garbled) - brains ke bina auto-delete
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: garbled post delete - repeat escalation
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T23:03] live manager: garbled - The post contains disjointed, incomplete sentences and repeated phrases that make it unreadable.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Rewrite the post to a clear, concise description: e.g., "Download AI Earning Tips – a free, hands‑free system for automated earnings using AI agents. 
   - manager action: escalated: human deep-check pending
 
