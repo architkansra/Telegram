@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 12:22 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
+Updated: 12:32 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (8 recent)
-
-- [2026-12-10T22:38] live manager: robotic - This is the default WordPress.com landing page placeholder text, not an actual published post — generic marketing copy with zero specific content.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Delete this placeholder post entirely; replace with a real, human-written article for the wordpress work.
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (7 recent)
 
 - [2026-12-10T22:56] live manager: broken - Post shows default WordPress 'coming soon' placeholder text instead of actual published content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
