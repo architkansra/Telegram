@@ -11,30 +11,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with the actual rendered content from Telegram message saanchitagents/12",
+      "title": "[live:stars_paid_media] Remove the post from the live feed.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T08:05:55Z"
+      "last_seen": "2026-12-11T08:12:43Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Republish the intended social post content immediately; do not leave blank.",
+      "title": "[live:social] Remove the empty or missing post",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T08:05:46Z"
+      "last_seen": "2026-12-11T08:12:42Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the truncated sentence (likely 'six months') and verify/correct the publication date discrepancy (post dated Dec 11, 2026 vs paper ",
+      "title": "[live:telegraph] Remove the incomplete post and do not replace it with a partial version.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T08:05:15Z"
+      "last_seen": "2026-12-11T08:12:41Z"
     },
     {
       "id": "user:1796972621",
@@ -2370,7 +2370,7 @@
       "category": "setup",
       "since": "2026-12-10T20:19:05Z",
       "last_reminded": 1796944362.078475,
-      "status": "open",
+      "status": "done",
       "resolved": "auto: setup error ledger me nahi raha"
     },
     {
@@ -2526,6 +2526,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T08:07:41Z",
+  "updated": "2026-12-11T08:14:16Z",
   "last_digest": 1796966153.550015
 }
