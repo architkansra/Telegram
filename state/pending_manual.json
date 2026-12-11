@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796955669",
+      "title": "[live:telegraph] Restore the full article text or truncate cleanly at a logical paragraph break with a proper ending",
+      "category": "fix_order",
+      "since": "2026-12-11T02:21:09Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796955660",
+      "title": "[live:stars_paid_media] Replace embed code with actual post text and media description",
+      "category": "fix_order",
+      "since": "2026-12-11T02:21:00Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796955257",
       "title": "[live:telegraph] Restore the full ending of the post; ensure the final sentence completes cleanly and the article has a proper conclusion.",
       "category": "fix_order",
@@ -1619,6 +1635,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T02:18:50Z",
+  "updated": "2026-12-11T02:22:21Z",
   "last_digest": 1796955317.0555193
 }
