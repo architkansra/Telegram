@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: audit_process
 
-Updated: 09:52 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 0 | autofix 2 / manual 0 / escalate 3
+Updated: 09:54 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 5 / manual 0 / escalate 3
 
-## Fails & wajah (5 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-11T02:46] devto — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
@@ -29,4 +29,19 @@ Errors (ledger): 5 | Events: 0 | autofix 2 / manual 0 / escalate 3
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: works.propose dupe-check hamesha chalna chahiye - code check karo
   - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T04:23] affiliate_deals — process violation [DRAFT]: draft khali aaya - saare brains down/quota
+  - wajah (autofix): pace slow karunga (interval badha)
+  - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T04:23] pinterest — process violation [DRAFT]: draft khali aaya - saare brains down/quota
+  - wajah (autofix): pace slow karunga (interval badha)
+  - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T04:23] telegram_channel — process violation [DRAFT]: draft khali aaya - saare brains down/quota
+  - wajah (autofix): pace slow karunga (interval badha)
+  - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
+  - manager action: pace fix skip (interval unknown)
 
