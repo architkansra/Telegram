@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 19:34 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 80 | Events: 0 | autofix 4 / manual 0 / escalate 6
+Updated: 19:38 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 78 | Events: 0 | autofix 4 / manual 0 / escalate 6
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:21] github_models: ConnectError
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:23] cloudflare: HTTP 410
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -44,4 +40,8 @@ Errors (ledger): 80 | Events: 0 | autofix 4 / manual 0 / escalate 6
 - [2026-12-11T14:03] gemini: HTTP 503
   - wajah (autofix): transient - agle run me auto-retry hoga
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-11T14:07] github_models: ConnectError
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
 
