@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796961877",
+      "title": "[live:stars_paid_media] Delete this embed-code-only post; replace with actual written content, media, or a proper Telegram forward with context.",
+      "category": "fix_order",
+      "since": "2026-12-11T04:04:37Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796961850",
+      "title": "[live:social] Provide the actual published post content for review.",
+      "category": "fix_order",
+      "since": "2026-12-11T04:04:10Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796961846",
+      "title": "[live:telegraph] Restore the complete ending; ensure the final sentence finishes properly (e.g., 'stochasticity of molecular motion') and remove the d",
+      "category": "fix_order",
+      "since": "2026-12-11T04:04:06Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796961620",
       "title": "[live:stars_paid_media] Delete this broken post immediately - it publishes raw HTML/JS widget code rather than rendered content",
       "category": "fix_order",
@@ -1947,6 +1971,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T04:01:28Z",
+  "updated": "2026-12-11T04:05:19Z",
   "last_digest": 1796955317.0555193
 }
