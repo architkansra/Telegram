@@ -33,7 +33,7 @@
     "suggested_posts": 1796901140.601085,
     "ads_revenue": 1796927996.5045595,
     "affiliate_deals": 1796980180.7376306,
-    "printify": 1796985618.283998,
+    "printify": 1796986304.8118198,
     "itchio": 1796927996.5045595,
     "gumroad": 1796927996.5045595,
     "apify": 1796927996.5045595,
@@ -66,12 +66,12 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1796986049.4269834,
+  "heartbeat": 1796986299.4943693,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-11",
     "counts": {
-      "printify": 51,
+      "printify": 52,
       "report": 10,
       "social": 4,
       "telegraph": 2,
