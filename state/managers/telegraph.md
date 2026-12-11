@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 17:24 IST | Aaj: 2 posted / 0 failed / 0 draft
+Updated: 17:26 IST | Aaj: 2 posted / 0 failed / 0 draft
 Errors (ledger): 50 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T11:05] live manager: broken - The article text is abruptly cut off mid‑sentence (“six mon”), indicating a broken or incomplete post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T11:09] live manager: broken - The article abruptly ends mid‑sentence, indicating a garbled or incomplete post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 50 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:48] live manager: garbled - The post is cut off at the end and contains some garbled text.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Please ensure the post is complete and legible.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:55] live manager: broken - The article text cuts off mid‑sentence (“six mon”), indicating a garbled or incomplete post.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Retrieve the full, uncut version of the article from the original source, ensure all sentences are complete, and replace the truncated section with th
   - manager action: escalated: human deep-check pending
 
