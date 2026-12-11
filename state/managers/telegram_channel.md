@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 18:02 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 17 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 18:04 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 18 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T10:20] live manager: garbled - The post contains only a script tag and the word 'Copy', lacking any meaningful content.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post entirely and replace it with a complete, human-written description of the Telegram channel content.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:24] live manager: garbled - The post content is incoherent and appears cut‑off, making it unreadable and unhelpful for readers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 17 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T12:24] live manager: garbled - The post text is incomplete and contains abrupt, disjointed fragments that make it unreadable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, complete description of the AI earning tips, include a proper call‑to‑action, and ensure all links and formatting
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T12:33] live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and proper punctuation, making it unreadable and unprofessional.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version that follows the platform’s content guidelines.
   - manager action: escalated: human deep-check pending
 
