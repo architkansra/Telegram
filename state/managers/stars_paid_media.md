@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 01:38 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 41 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 01:42 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 42 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T16:44] live manager: garbled - The post content appears truncated and contains disjointed fragments, making it unreadable and incomplete.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to provide a clear, complete description of the AI Earning Tips offer, including a proper title, concise summary, and functional link
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T17:06] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a newsletter link, lacking a clear, complete message.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 41 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T19:40] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a newsletter link, lacking a clear, human‑written description of the work.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a properly formatted, complete description of the AI Earning Tips content.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T20:10] live manager: garbled - The post content is disjointed, contains repeated phrases, and lacks clear structure, making it unreadable and unhelpful for readers.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version that clearly explains the AI earning tips and how to acc
   - manager action: escalated: human deep-check pending
 
