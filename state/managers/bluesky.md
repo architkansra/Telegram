@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: bluesky
 
-Updated: 05:31 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 05:36 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T22:28] live manager: broken - Bluesky post content missing from evaluation data — cannot judge empty post
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Provide the actual live Bluesky post URL or content for review
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T22:39] live manager: other - No Bluesky post content provided for review — cannot judge missing post.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-10T23:54] live manager: broken - No Bluesky post content provided for evaluation — cannot judge empty/missing post
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Provide the actual Bluesky post text/URL to evaluate against sibling posts for duplication, completeness, and human tone
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T00:03] live manager: broken - Bluesky post content missing from input
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Fetch and provide the actual Bluesky post URL/content for evaluation
   - manager action: escalated: Mistral deep-check pending
 
