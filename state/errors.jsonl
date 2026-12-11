@@ -1,10 +1,3 @@
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-11T09:43:19Z"}
-{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-11T09:44:57Z"}
-{"type": "error", "work": "printify", "detail": "tick crashed: NameError: name '_hard_gate' is not defined", "heal": "agle run me auto-retry hoga", "ts": "2026-12-11T09:44:57Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 20 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T09:46:01Z"}
-{"type": "error", "work": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'", "heal": "post delete/fix karo - agli cycle repost karegi", "ts": "2026-12-11T09:46:05Z"}
-{"type": "error", "work": "social", "detail": "tick crashed: NameError: name '_hard_gate' is not defined", "heal": "agle run me auto-retry hoga", "ts": "2026-12-11T09:46:39Z"}
-{"type": "error", "work": "consensus_gate", "detail": "NameError: name 'i' is not defined", "heal": "gate fail-safe approve - agli cycle dobara review", "ts": "2026-12-11T09:46:45Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 21 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T09:47:46Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating a cut‑off and incomplete content.", "heal": "Remove the post from the live feed and replace it with a complete, properly formatted version once the full text is available.", "ts": "2026-12-11T09:47:54Z"}
 {"type": "error", "work": "affiliate_deals", "detail": "live manager: broken - The post contains only a Telegram widget script tag with no substantive content, making it incomplete and unusable.", "heal": "Remove the post entirely and replace it with a full, human-written article that provides value to readers.", "ts": "2026-12-11T09:47:56Z"}
@@ -398,3 +391,10 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 28 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:00:16Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 30 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:02:10Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - Post is cut off mid-sentence and incomplete", "heal": "Delete the post", "ts": "2026-12-11T15:02:33Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 34 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:05:51Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-11T15:05:57Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-11T15:05:57Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-11T15:05:57Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-11T15:05:58Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-11T15:05:58Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 35 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:07:10Z"}
