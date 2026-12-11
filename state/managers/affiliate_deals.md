@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 03:48 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:55 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:40] live manager: duplicate - Same content appears in other live posts (t.me/saanchitagents/12 and /13).
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T15:32] live manager: duplicate - The web post is a duplicate of the Bsky post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T20:52] live manager: garbled - The post contains incomplete sentences, odd formatting, and unclear references (e.g., "2 subscribers" and abrupt line breaks).
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to be clear, complete, and human‑friendly, removing garbled text and ensuring it reads as a proper announcement with a concise call‑t
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T22:19] live manager: garbled - The post content is incomplete and poorly formatted, making it unreadable and unusable for readers.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed and replace it with a properly formatted, complete version if available.
   - manager action: escalated: human deep-check pending
 
 
