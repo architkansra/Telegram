@@ -1023,37 +1023,39 @@ async def exec_printify(proposal: Proposal) -> str:
                 image_id = up.json().get("id", "")
 
         blueprints = await client.get("https://api.printify.com/v1/catalog/blueprints.json", headers=headers)
-        blueprint_id = ""
-        if blueprints.status_code == 200:
-            bp_list = blueprints.json()
-            tee = next((b for b in bp_list if "tee" in str(b.get("title", "")).lower()), None)
-            chosen = tee or (bp_list[0] if bp_list else None)
-            blueprint_id = str(chosen["id"]) if chosen else ""
-        if not blueprint_id:
-            return _archived(f"Printify blueprint catalog fetch fail. Draft safe: {path}", path)
-
-        providers = await client.get(
-            f"https://api.printify.com/v1/catalog/blueprints/{blueprint_id}/print_providers.json", headers=headers
-        )
-        if providers.status_code != 200 or not providers.json():
-            return _archived(f"Printify print-provider fetch fail. Draft safe: {path}", path)
+        if blueprints.status_code != 200 or not blueprints.json():
+            return _archived("Printify blueprint catalog fetch fail. Draft safe: " + path, path)
+        bp_list = blueprints.json()
+        tee_list = [b for b in bp_list if "tee" in str(b.get("title", "")).lower()]
+        candidates = tee_list[:3] + bp_list[:2]
+        provider_err = ""
         provider_id = ""
         variant_list = []
-        provider_err = ""
-        for prov in providers.json()[:3]:
-            pid = str(prov["id"])
-            vr = await client.get(
-                f"https://api.printify.com/v1/catalog/blueprints/{blueprint_id}/{pid}/variants.json",
-                headers=headers,
+        for cand in candidates:
+            bid = str(cand["id"])
+            provs = await client.get(
+                f"https://api.printify.com/v1/catalog/blueprints/{bid}/print_providers.json", headers=headers
             )
-            if vr.status_code == 200 and vr.json():
-                provider_id = pid
-                variant_list = vr.json()
+            if provs.status_code != 200 or not provs.json():
+                provider_err = f"blueprint {bid}: providers HTTP {provs.status_code}"
+                continue
+            for prov in provs.json()[:8]:
+                pid = str(prov["id"])
+                vr = await client.get(
+                    f"https://api.printify.com/v1/catalog/blueprints/{bid}/{pid}/variants.json",
+                    headers=headers,
+                )
+                if vr.status_code == 200 and vr.json():
+                    blueprint_id = bid
+                    provider_id = pid
+                    variant_list = vr.json()
+                    break
+                provider_err = f"blueprint {bid} provider {pid}: HTTP {vr.status_code}"
+            if variant_list:
                 break
-            provider_err = f"provider {pid}: HTTP {vr.status_code}"
-        if not variant_list:
+        if not blueprint_id or not variant_list:
             return _archived(f"Printify variants fetch fail ({provider_err}). Draft safe: {path}", path)
-        variant_ids = [str(v["id"]) for v in variant_list]
+        variant_ids = [str(v["id"]) for v in variant_list[:3]]
 
         payload = {
             "title": quote[:80],
