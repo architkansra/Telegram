@@ -2581,6 +2581,9 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
    Pending (WAIT list): Pinterest OAuth - Pinterest team review me
       hai (2 din se, approval email aane pe 5-min flow karenge).
 
+## STANDING TASK — CHUMI ROUND 💋
+Har cycle me poore system ka AAINA: master + saari sub-reports a-to-z ek saath read (state/master/latest.md, state/auditor, state/audit_manager, state/account_watcher, state/live_manager, state/suggestion_manager, state/reminders/latest.md, state/watchdog, state/bombs/<aaj>.md, state/errors.jsonl, state/managers/*). Naye systems/reports apne aap include honge. User ka naam: CHUMI.
+
 ## EVOLVE QUEUE (user-approved ideas, discussion pending - implement NAHI karna jab tak user bole)
 
 1. **Input Sanitization Layer** (Round 128, 4-brain unanimous) - brain() me
