@@ -1,4 +1,3 @@
-{"type": "error", "work": "stars_paid_media", "detail": "live manager: broken - Raw Telegram widget embed code published as raw text instead of rendered content or human-readable post", "heal": "Replace with proper human-written post content describing the paid media campaign, or delete if no actual content exists", "ts": "2026-12-11T05:20:07Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-11T05:20:14Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated thought", "heal": "Complete the cut-off sentence and paragraph; restore full article text from source or delete if source unavailable", "ts": "2026-12-11T05:23:07Z"}
 {"type": "error", "work": "social", "detail": "live manager: broken - No live post content provided — empty/missing publication", "heal": "Delete this empty publication slot; require actual content before republication", "ts": "2026-12-11T05:23:14Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "pod_design_listing", "detail": "remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-11T12:09:46Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: duplicate - The post content is identical to the bluesky post.", "heal": "Replace the post with a unique version.", "ts": "2026-12-11T12:10:57Z"}
 {"type": "error", "work": "pages", "detail": "commit fail state/live_manager/2026-12-11.md: HTTP 409", "heal": "", "ts": "2026-12-11T12:11:05Z"}
+{"type": "error", "work": "devto", "detail": "live manager: duplicate - The post is a duplicate of the one found on the affiliate_deals channel.", "heal": "Remove the duplicate post to avoid content overlap.", "ts": "2026-12-11T12:12:29Z"}
