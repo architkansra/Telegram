@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796951675",
+      "title": "[live:telegraph] Republish the complete article with the full ending (likely 'stochasticity' and remaining paragraphs)",
+      "category": "fix_order",
+      "since": "2026-12-11T01:14:35Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796951662",
+      "title": "[live:stars_paid_media] Replace with actual post text/media or properly rendered Telegram embed; remove raw script tags from live view",
+      "category": "fix_order",
+      "since": "2026-12-11T01:14:22Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796951456",
       "title": "[live:telegraph] Complete the cut-off sentence ('inherent stochasticity...') and republish full article",
       "category": "fix_order",
@@ -1443,6 +1459,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T01:11:53Z",
+  "updated": "2026-12-11T01:15:31Z",
   "last_digest": 1796944362.0771444
 }
