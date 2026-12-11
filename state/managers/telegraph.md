@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 14:52 IST | Aaj: 2 posted / 0 failed / 0 draft
+Updated: 14:57 IST | Aaj: 2 posted / 0 failed / 0 draft
 Errors (ledger): 77 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T07:54] live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the cut-off sentence (likely 'six months') and remove the duplicate title line at the top
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T08:01] live manager: broken - truncated sentence
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 77 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T09:16] live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete final paragraph.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the truncated sentence: 'six months' and ensure the post ends properly.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T09:23] live manager: broken - The post ends abruptly mid-sentence with 'six mon' and has duplicate header text at the start.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Remove the repeated headline prefix and complete the cut-off ending sentence.
   - manager action: escalated: Mistral deep-check pending
 
