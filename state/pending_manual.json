@@ -46,12 +46,12 @@
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Replace the post with a unique version.",
+      "title": "[live:affiliate_deals] Rewrite the post to provide a clear, complete, and human\u2011friendly description of the AI Earning Tips offer, including proper punctuation, a ",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T14:27:00Z"
+      "last_seen": "2026-12-11T14:35:18Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T14:26:47Z"
+      "last_seen": "2026-12-11T14:32:50Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -91,12 +91,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the incomplete post from the live archive.",
+      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T14:25:03Z"
+      "last_seen": "2026-12-11T14:33:48Z"
     },
     {
       "id": "user:1796972621",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T14:27:10Z",
+  "updated": "2026-12-11T14:36:12Z",
   "last_digest": 1796990531.2343824
 }
