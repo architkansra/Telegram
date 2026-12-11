@@ -1,39 +1,38 @@
-📊 MASTER REPORT — 11 Dec 2026, 23:08 IST (har 30 min) | build bb413c8
+📊 MASTER REPORT — 11 Dec 2026, 23:29 IST (har 30 min) | build a9f4806
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (1 min pehle run)
-⚙️ Last Actions: in_progress, 34 min pehle
-🔁 Runs 24h: 20 ok / 0 fail / 9 cancel (24h)
-⏳ Queued: 1
+🤖 Bot: ALIVE (3 min pehle run)
+⚙️ Last Actions: in_progress, 3 min pehle
+🔁 Runs 24h: 19 ok / 0 fail / 10 cancel (24h) - 🔴 cancels zyada (concurrency/skip issue)
+⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 14 / failed 50 / draft 1 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 85 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brain 24h: 🔴 91 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
-⏰ Missed: wordpress (22h)
+⏰ Missed: wordpress (23h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x85, auditor x73, devto x42) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x91, auditor x76, devto x41) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 34 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 308 (/reminders se list)
-   ⚠️ overdue works: wordpress (22h)
-   ⚠️ escalations pending (human/manual): auditor x20, suggestion_manager x19, audit_process x15, expiry x14, affiliate_deals x11, brain x11
+   ⚠️ overdue works: wordpress (23h)
+   ⚠️ escalations pending (human/manual): auditor x20, suggestion_manager x20, affiliate_deals x18, audit_process x16, expiry x14, printify x10
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🧑‍💼 MANAGERS (4 works me dikkat, 5 theek):
    🔴 hashnode (5/day): 0✓/2✗
    🔴 pinterest (5/day): 0✓/1✗
-   🔴 wordpress (5/day): 0✓/0✗, 22h se run nahi
+   🔴 wordpress (5/day): 0✓/0✗, 23h se run nahi
    🔴 affiliate_deals (5/day): 0✓/1✗
    🟢 Theek: devto (6/day), telegraph (4/day), bluesky (6/day), telegram_channel (5/day), stars_paid_media (4/day)
    🔗 devto (6/day): 1✓ - https://dev.to/saanchit_kannsra_bbc5b7df/i-lost-confidence-another-goo
@@ -41,7 +40,7 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - auditor x16, brain x15, stars_paid_media x7
+💣 BOMBS 24h: 60 total - brain x18, auditor x15, stars_paid_media x8
    events: manager_escalate x199, live_delete x1
 
 ━━━━━━━━━━━━━━━━━━━━
@@ -60,7 +59,10 @@ Issues: 1 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 8 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 0 fix/delete (bombs + reminders me bhi gaye)
+Orders: 1 fix/delete (bombs + reminders me bhi gaye)
+
+🔴 Theek-karo/hatao orders:
+- [stars_paid_media]: DELETE (garbled): The post content is incoherent and appears to be a broken or incomplete copy of a promotional messag
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -71,21 +73,19 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 23:05 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 1/13 | Round: 168
+Updated: 23:29 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 1/13 | Round: 161
 
-### groq
-**Most broken right now:** The `brain` module is spiking with 85 errors – it’s the biggest source of post‑failures.  
-**Hands‑free guard suggestions (priority order):**  
-1. **Add a real‑time schema validator** that checks every outgoing payload (title, tags, URLs, markdown) against a JSON‑Schema before the work queue is accepted; reject mismatches automatically.  
-2. **Wrap each work‑type API call in a circuit‑breaker with auto‑retry** that monitors response codes; on the first 4xx/5xx it aborts the job and logs the error without posting.  
-3. **Introduce a content‑hash fingerprint cache**: compute a SHA‑256 of the final formatted post and compare it to the cache of the last 1 k successful posts; duplicate or near‑duplicate hashes trigger an automatic drop.  
-4. **Deploy a lightweight AI‑based sanity filter** (tiny transformer model) that runs offline on the generated text to flag prof
+### zai
+1. Pre-posting content validation guard: Implement neural network-based grammar/relevance/compliance checker before any content goes live.
+2. Service health monitoring guard: Create real-time API health dashboard with auto-retry logic and circuit breakers for all external platforms.
+3. Automated error pattern detection: Build ML system that analyzes recurring failures across work types and applies automatic fixes without manual intervention.
+Sabse broken abhi "brain" component hai jo 91 errors se overload hai - ye system ki core functionality ko directly affect kar raha hai.
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔔 PENDING MANUAL: 308 items (0 remind hone wale)
    • [fix_order] [live:bluesky] Remove the post from the live feed.
-   • [fix_order] [live:devto] Complete the missing section with a proper conclusion, ensuring the article e
+   • [fix_order] [live:devto] Rewrite the article to include a complete conclusion, proper citations, and e
    • [setup] pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakt
    • [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 4
    • [fix_order] [live:telegram_channel] Rewrite the post to provide a clear, complete description of the A
