@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 15:04 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 73 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 15:09 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 72 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T08:12] live manager: broken - Post is cut off mid‑sentence (“six mon”), making it incomplete and unusable.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Remove the incomplete post and do not replace it with a partial version.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T08:17] live manager: broken - Post ends mid-sentence ('six mon') — truncated.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 73 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T09:34] live manager: broken|garbled - The article abruptly ends mid‑sentence (“six mon”), indicating incomplete or corrupted content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Remove the post from the live feed and replace it with a complete, properly formatted version once the full text is available.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T09:37] live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete publication.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Restore the full article text; ensure the ending is complete (likely 'six months'). Also verify the date 'December 11, 2026' is correct (future date).
   - manager action: escalated: Mistral deep-check pending
 
