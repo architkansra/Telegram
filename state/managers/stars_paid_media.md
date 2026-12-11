@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 18:51 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 38 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 18:53 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 39 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T12:36] live manager: duplicate - The post is a direct copy of the Bluesky post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the duplicate content and ensure the post is unique.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T12:39] live manager: garbled - The post content is incoherent and appears to be a broken or duplicate copy of the affiliate_deals link, lacking clear structure or useful information.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 38 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T13:20] live manager: garbled - The post title and description are incoherent and appear to be a malformed or duplicate entry, lacking clear, human‑written content.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post from the live feed and replace it with a properly formatted, unique article that follows the work’s guidelines.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T13:23] live manager: duplicate - The post content is identical to the affiliate_deals link (t.me/saanchitagents/16) and thus is a duplicate of an existing live post.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed.
   - manager action: escalated: human deep-check pending
 
