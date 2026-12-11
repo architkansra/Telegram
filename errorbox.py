@@ -425,7 +425,10 @@ def rebuild_daily_bomb_file() -> str:
 
     today = time.strftime("%Y-%m-%d", time.gmtime())
     bombs_dir = os.path.join(config.STATE_DIR, "bombs")
-    os.makedirs(bombs_dir, exist_ok=True)
+    try:
+        os.makedirs(bombs_dir, exist_ok=True)
+    except OSError:
+        pass
     path = os.path.join(bombs_dir, f"{today}.md")
 
     def _read_today(path_ledger: str) -> list:

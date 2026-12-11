@@ -316,7 +316,10 @@ def probe_problems() -> int:
 def save_report_file(report: str) -> str:
     today = time.strftime("%Y-%m-%d", time.gmtime())
     ist = time.strftime("%H:%M", time.gmtime(time.time() + 5 * 3600 + 30 * 60))
-    os.makedirs(WATCHDOG_DIR, exist_ok=True)
+    try:
+        os.makedirs(WATCHDOG_DIR, exist_ok=True)
+    except OSError:
+        pass
     path = os.path.join(WATCHDOG_DIR, f"{today}.md")
     try:
         with open(path, encoding="utf-8") as handle:
@@ -330,8 +333,11 @@ def save_report_file(report: str) -> str:
         sections = []
     new_section = f"{ist} IST\n```\n{report}\n```"
     sections = sections[-(MAX_SECTIONS - 1):] + [new_section]
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write("\n\n".join([header] + [f"## {s}" for s in sections]) + "\n")
+    try:
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write("\n\n".join([header] + [f"## {s}" for s in sections]) + "\n")
+    except OSError as exc:
+        record_error(f"watchdog report write fail: {type(exc).__name__}: {str(exc)[:100]}")
     return path
 
 

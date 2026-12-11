@@ -473,7 +473,10 @@ def build_report() -> str:
 
 
 def _save_files(report: str) -> tuple[str, str]:
-    os.makedirs(MASTER_DIR, exist_ok=True)
+    try:
+        os.makedirs(MASTER_DIR, exist_ok=True)
+    except OSError:
+        pass
     today = time.strftime("%Y-%m-%d", time.gmtime())
     daily = os.path.join(MASTER_DIR, f"{today}.md")
     ist = _ist_now()
@@ -489,11 +492,27 @@ def _save_files(report: str) -> tuple[str, str]:
         header = f"# 📊 MASTER REPORTS — {today}"
         sections = []
     sections = sections[-(MAX_SECTIONS - 1):] + [section]
-    with open(daily, "w", encoding="utf-8") as handle:
-        handle.write("\n\n".join([header] + [f"## {s}" for s in sections]) + "\n")
+    try:
+        with open(daily, "w", encoding="utf-8") as handle:
+            handle.write("\n\n".join([header] + [f"## {s}" for s in sections]) + "\n")
+    except OSError as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "master", f"master daily file write fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="agle run pe dobara try hoga",
+        )
     latest = os.path.join(MASTER_DIR, "latest.md")
-    with open(latest, "w", encoding="utf-8") as handle:
-        handle.write(report + "\n")
+    try:
+        with open(latest, "w", encoding="utf-8") as handle:
+            handle.write(report + "\n")
+    except OSError as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "master", f"master latest write fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="agle run pe dobara try hoga",
+        )
     return daily, latest
 
 

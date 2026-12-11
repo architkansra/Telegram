@@ -197,7 +197,10 @@ def _run_manager_inner(work: str, state: dict | None = None) -> dict:
             }
         )
 
-    os.makedirs(MANAGERS_DIR, exist_ok=True)
+    try:
+        os.makedirs(MANAGERS_DIR, exist_ok=True)
+    except OSError:
+        pass
     path = os.path.join(MANAGERS_DIR, f"{work}.md")
     ist = time.strftime("%H:%M", time.gmtime(time.time() + 5 * 3600 + 30 * 60))
     lines = [
@@ -224,8 +227,14 @@ def _run_manager_inner(work: str, state: dict | None = None) -> dict:
     if failed > posted and failed > 0:
         lines.append("⚠️ Aaj fails > posts - upar wale fails ki wajah yahi hai, pehla fix karo.")
         lines.append("")
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write("\n".join(lines))
+    try:
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(lines))
+    except OSError as exc:
+        errorbox.record_error(
+            work, f"manager report write fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="agle run pe dobara try hoga",
+        )
 
     return {
         "work": work,
@@ -295,8 +304,14 @@ def summary_text(reports: list) -> str:
 def report_text(work: str) -> str:
     path = os.path.join(MANAGERS_DIR, f"{work}.md")
     if os.path.exists(path):
-        with open(path, encoding="utf-8") as handle:
-            return handle.read()[:3900]
+        try:
+            with open(path, encoding="utf-8") as handle:
+                return handle.read()[:3900]
+        except OSError:
+            pass
     report = run_manager(work)
-    with open(report["path"], encoding="utf-8") as handle:
-        return handle.read()[:3900]
+    try:
+        with open(report["path"], encoding="utf-8") as handle:
+            return handle.read()[:3900]
+    except (OSError, KeyError):
+        return ""

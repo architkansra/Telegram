@@ -177,7 +177,10 @@ async def run_suggestions(state: dict) -> dict:
         )
         return {"path": "", "topic": key, "conclusion": ""}
 
-    os.makedirs(out_dir, exist_ok=True)
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+    except OSError:
+        pass
     old = ""
     if os.path.exists(path):
         with open(path, encoding="utf-8") as handle:
@@ -205,6 +208,14 @@ async def run_suggestions(state: dict) -> dict:
     lines.append("")
     if old.strip() and not old.startswith("# 💡"):
         lines.extend([SEP, "", old.rstrip()])
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write("\n".join(lines))
+    try:
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(lines))
+    except OSError as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "suggestion_manager", f"report write fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="agle run pe dobara try hoga",
+        )
     return {"path": path, "topic": key, "conclusion": "", "voices": len(voices)}

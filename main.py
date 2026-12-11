@@ -51,10 +51,13 @@ def load_chat_id():
         return int(state["chat_id"])
     path = chat_id_path()
     if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as handle:
-            value = handle.read().strip()
-        if value:
-            return int(value)
+        try:
+            with open(path, "r", encoding="utf-8") as handle:
+                value = handle.read().strip()
+            if value:
+                return int(value)
+        except (OSError, ValueError):
+            pass
     return None
 
 
@@ -62,9 +65,14 @@ def save_chat_id(chat_id: int) -> None:
     state = state_store.load()
     state["chat_id"] = chat_id
     state_store.save(state)
-    os.makedirs(config.STATE_DIR, exist_ok=True)
-    with open(chat_id_path(), "w", encoding="utf-8") as handle:
-        handle.write(str(chat_id))
+    try:
+        os.makedirs(config.STATE_DIR, exist_ok=True)
+        with open(chat_id_path(), "w", encoding="utf-8") as handle:
+            handle.write(str(chat_id))
+    except OSError as exc:
+        import errorbox
+
+        errorbox.record_error("telegram", f"chat_id file save fail: {type(exc).__name__}: {str(exc)[:100]}")
 
 
 CARD_LINE = "\u2501" * 26
@@ -1183,7 +1191,10 @@ def main() -> None:
     if "--run-once" in sys.argv:
         flag = os.path.join(config.STATE_DIR, "firedrill.flag")
         if os.path.exists(flag):
-            os.remove(flag)
+            try:
+                os.remove(flag)
+            except OSError:
+                pass
             asyncio.run(fire_drill())
         else:
             asyncio.run(run_once())

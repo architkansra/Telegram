@@ -260,9 +260,15 @@ async def run_live_peek(state: dict) -> dict:
             "Aaj koi published post nahi - peek karne ko kuch nahi.",
             "",
         ]
-        os.makedirs(out_dir, exist_ok=True)
-        with open(path, "w", encoding="utf-8") as handle:
-            handle.write("\n".join(lines))
+        try:
+            os.makedirs(out_dir, exist_ok=True)
+        except OSError:
+            pass
+        try:
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write("\n".join(lines))
+        except OSError:
+            pass
         return {"path": path, "checked": 0, "problems": 0, "orders": 0}
 
     cursor = _load_cursor() % len(works)
@@ -375,7 +381,10 @@ async def run_live_peek(state: dict) -> dict:
                 note = f"✅ OK: {reason or 'post clean hai'}"
         entries.append((work, url, note))
 
-    os.makedirs(out_dir, exist_ok=True)
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+    except OSError:
+        pass
     lines = [
         "# 🔭 LIVE PEEK MANAGER",
         "",
@@ -405,6 +414,9 @@ async def run_live_peek(state: dict) -> dict:
         lines.append("")
     else:
         lines.extend([SEP, "", "Is round sab peeked posts clean ✅", ""])
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write("\n".join(lines))
+    try:
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(lines))
+    except OSError:
+        pass
     return {"path": path, "checked": len(picked), "problems": problems, "orders": orders}

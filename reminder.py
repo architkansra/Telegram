@@ -340,7 +340,13 @@ def scan() -> dict:
     data["updated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     _save_pending(data)
 
-    os.makedirs(REMIND_DIR, exist_ok=True)
+    try:
+        os.makedirs(REMIND_DIR, exist_ok=True)
+    except OSError as exc:
+        errorbox.record_error(
+            "reminder", f"remind dir create fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="state/ writable hai?",
+        )
     ist = time.strftime("%H:%M", time.gmtime(_now() + 5 * 3600 + 30 * 60))
     lines = [
         f"# 🔔 REMINDER MANAGER — {time.strftime('%Y-%m-%d')}",

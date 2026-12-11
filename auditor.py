@@ -362,7 +362,10 @@ def audit() -> dict:
     red_count = sum(1 for s in manager_scores.values() if s.startswith("🔴"))
     yellow_count = sum(1 for s in manager_scores.values() if s.startswith("⚠️"))
 
-    os.makedirs(AUDITOR_DIR, exist_ok=True)
+    try:
+        os.makedirs(AUDITOR_DIR, exist_ok=True)
+    except OSError:
+        pass
     today = time.strftime("%Y-%m-%d", time.gmtime())
     ist = time.strftime("%H:%M", time.gmtime(time.time() + 5 * 3600 + 30 * 60))
     path = os.path.join(AUDITOR_DIR, f"{today}.md")
@@ -409,8 +412,15 @@ def audit() -> dict:
 
 def report_text() -> str:
     result = audit()
-    with open(result["path"], encoding="utf-8") as handle:
-        return handle.read()[:3900]
+    try:
+        with open(result["path"], encoding="utf-8") as handle:
+            return handle.read()[:3900]
+    except OSError as exc:
+        errorbox.record_error(
+            "auditor", f"report read fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="agle run pe dobara try hoga",
+        )
+        return ""
 
 
 def telegram_text() -> str:
