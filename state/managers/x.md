@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: x
 
-Updated: 12:13 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
+Updated: 12:21 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (7 recent)
-
-- [2026-12-10T22:33] X API fail (402): {"billing_url":"https://console.x.com","detail":"credits depleted","status":402,"title":"Payment Required","type":"https://api.x.com/2/problems/credits-depleted"}. Draft safe: drafts
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-10T22:47] account watcher: published link dead/nahi khul raha (InvalidURL): https://console.x.com","detail":"credits
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
