@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 08:46 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 45 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 08:54 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 46 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T02:25] live manager: broken - Post ends mid-word 'stochastici' — cut off before completing the final sentence about thermal fluctuation and stochasticity
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the cut-off final sentence (likely 'stochasticity of molecular motion') and republish the full article
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T02:30] live manager: broken - Post cuts off mid-sentence at "stochastici" — incomplete word, unfinished thought
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 45 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T03:13] live manager: broken - Post cuts off mid-word at 'stochastici' and mid-sentence — incomplete publication.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Restore the full ending: complete the word 'stochasticity' and finish the sentence/paragraph properly.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T03:17] live manager: broken - Post ends mid-word 'stochastici' — clearly truncated/cut off before completion
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Restore full article text from source or delete if unrecoverable
   - manager action: escalated: Mistral deep-check pending
 
