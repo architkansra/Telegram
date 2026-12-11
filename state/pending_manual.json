@@ -37,21 +37,21 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Re-publish with actual Telegram post content (text/media) visible, not the embed widget code.",
+      "title": "[live:telegram_channel] Remove the post entirely.",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:30:38Z"
+      "last_seen": "2026-12-11T09:34:31Z"
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Remove the post entirely and replace it with a complete, human-written article.",
+      "title": "[live:affiliate_deals] Remove the post entirely and replace it with a complete, human-written article that follows the work's guidelines.",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:32:28Z"
+      "last_seen": "2026-12-11T09:34:25Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:32:22Z"
+      "last_seen": "2026-12-11T09:34:18Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -73,30 +73,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Remove the post entirely.",
+      "title": "[live:stars_paid_media] Remove the post entirely and replace it with a proper, complete article.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:32:31Z"
+      "last_seen": "2026-12-11T09:34:29Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Remove the post from the live site",
+      "title": "[live:social] Delete the post",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:32:29Z"
+      "last_seen": "2026-12-11T09:34:27Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the incomplete post and replace it with a fully published, complete version once available.",
+      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full text is available.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:32:26Z"
+      "last_seen": "2026-12-11T09:34:23Z"
     },
     {
       "id": "user:1796972621",
@@ -2507,6 +2507,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T09:32:43Z",
+  "updated": "2026-12-11T09:34:41Z",
   "last_digest": 1796977194.7554867
 }
