@@ -2263,6 +2263,16 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 128 — BOMB AUDIT FOR ALL LAYERS (scanner ke bahar wale gaps) - ZERO new gaps
+- Naya detector likha: ~110 silent-except candidates nikale, sab ek-ek karke triage kiye:
+- executors (8 silent spots): pin token cache fallback (safe-side env token), expiry stamp best-effort, get_chat diagnostic, font fallbacks, gumroad nested swallow (pehle errorbox record hota hai) - SAB legitimate fallbacks.
+- radar.py 6 sources "no internal try" dikha par FALSE POSITIVE: trending_topics ka run() wrapper har source ko individually bomb karta hai (try + errorbox + return []) - ek dead source baaki sources ko nahi maarta, poora fetch bhi outer try me.
+- state_store.load: corrupt state -> backup + errorbox + fresh start (crash-proof).
+- asyncio.gather sweep: 10 gather sites - llm (5), live_manager (2) sab return_exceptions=True; radar run() never-raises; errorbox one() internal try + dead_link record. Ek fail = sab fail wala pattern KAHI Nahi.
+- Silent-swallow policy verdict: optional reads ka default-return by design hai (spam nahi hoga), koi network/post failure chhupa hua Nahi mila.
+- VERDICT: bomb coverage 7/7 layers me complete - scanner 0 targets + scanner-ke-bahar bhi 0 gaps.
+
+
 ### Round 127 — FULL-STACK RECHECK (7 layers, organ-by-organ, zero new errors)
 - LAYER 0 GitHub machine: 4 workflows (bot/poke/watchdog/sync-main) — steps, timeout-minutes, concurrency, permissions sab present. poke.yml -> poke.py, watchdog.yml -> watchdog.py wiring OK.
 - LAYER 1 config/secrets: 44 env vars bot.yml me, 43 secrets mapped 1:1, config.X used-but-undefined = NONE. RAPIDAPI_PLATFORM_URL public URL default ke saath (theek).
