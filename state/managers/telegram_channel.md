@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 16:47 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 12 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 16:49 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:30] live manager: broken - Post shows raw Telegram embed script instead of rendered content — viewer sees code, not the actual message.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Re-publish with actual Telegram post content (text/media) visible, not the embed widget code.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:34] live manager: broken - The post contains only an incomplete script tag without any meaningful content.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 12 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:05] live manager: garbled - The post content is truncated and contains incomplete sentences, making it unreadable and confusing for viewers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, complete description of the AI Earning Tips offer, including a proper call‑to‑action, correct links, and remove a
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:18] live manager: duplicate - The post content is identical to the affiliate_deals post (t.me/saanchitagents/16), making it a duplicate.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed.
   - manager action: escalated: human deep-check pending
 
