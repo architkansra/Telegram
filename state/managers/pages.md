@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 18:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
+Updated: 18:26 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (7 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-11T07:47] commit fail state/managers/hashnode.md: HTTP 500
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -30,6 +30,10 @@ Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T12:46] commit fail state/managers/rapidapi.md: HTTP 409
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T12:55] commit fail state/managers/apify.md: HTTP 500
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
