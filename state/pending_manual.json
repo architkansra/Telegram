@@ -11,12 +11,12 @@
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Delete the post and do not repost until a complete, properly formatted version is available.",
+      "title": "[live:devto] Remove the post from the platform.",
       "category": "fix_order",
       "since": "2026-12-11T10:51:10Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T11:05:48Z"
+      "last_seen": "2026-12-11T11:10:57Z"
     },
     {
       "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
@@ -78,7 +78,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T11:08:51Z"
+      "last_seen": "2026-12-11T11:10:52Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -2493,6 +2493,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T11:09:26Z",
+  "updated": "2026-12-11T11:11:11Z",
   "last_digest": 1796977194.7554867
 }
