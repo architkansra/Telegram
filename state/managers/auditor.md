@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 15:43 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 16 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 15:45 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 17 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:47] watchdog stale: 21 min
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T09:50] watchdog stale: 24 min
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 16 | Events: 0 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T10:12] watchdog stale: 46 min
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: watchdog cron (2,17,32,47) check karo
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T10:14] watchdog stale: 48 min
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
   - manager action: escalated: Mistral deep-check pending
