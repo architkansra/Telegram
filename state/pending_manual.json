@@ -11,12 +11,12 @@
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Remove the duplicate post to avoid confusion and maintain content integrity.",
+      "title": "[live:devto] Remove the post entirely and do not repost it. If a full article is needed, source a complete, original version from a reputable outlet and ",
       "category": "fix_order",
       "since": "2026-12-11T10:51:10Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T13:07:31Z"
+      "last_seen": "2026-12-11T13:10:33Z"
     },
     {
       "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
@@ -78,7 +78,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T13:05:45Z"
+      "last_seen": "2026-12-11T13:09:19Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -91,12 +91,12 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Rewrite the post to provide a clear, complete description of the AI Earning Tips offer, include proper links, and remove any redundant or co",
+      "title": "[live:stars_paid_media] Rewrite the post to provide a clear, complete description of the AI earning tips, remove broken links, and ensure proper formatting and punc",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T12:54:42Z"
+      "last_seen": "2026-12-11T13:09:35Z"
     },
     {
       "id": "user:5b47583b6a52",
@@ -109,12 +109,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the duplicated title prefix and complete the truncated sentence ending at 'six months'.",
+      "title": "[live:telegraph] Remove the post entirely and replace it with a fully edited, complete version before republishing.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T13:07:01Z"
+      "last_seen": "2026-12-11T13:10:03Z"
     },
     {
       "id": "user:1796972621",
@@ -2493,6 +2493,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T13:07:59Z",
+  "updated": "2026-12-11T13:10:41Z",
   "last_digest": 1796990531.2343824
 }
