@@ -68,7 +68,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T22:16:20Z"
+      "last_seen": "2026-12-11T22:19:02Z"
     },
     {
       "id": "user:e034e9b612c8",
@@ -90,12 +90,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the post from the live feed.",
+      "title": "[live:telegraph] Complete the truncated concluding paragraph and clean up duplicate header text.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T22:14:17Z"
+      "last_seen": "2026-12-11T22:19:18Z"
     },
     {
       "id": "user:1796972621",
@@ -2474,6 +2474,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T22:17:48Z",
+  "updated": "2026-12-11T22:20:32Z",
   "last_digest": 1797019932.8704689
 }
