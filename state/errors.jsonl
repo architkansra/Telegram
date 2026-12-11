@@ -1,8 +1,3 @@
-{"type": "error", "work": "printify", "detail": "execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value", "heal": "", "ts": "2026-12-11T07:01:56Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: broken - Post cuts off mid-sentence at 'six mon' (likely 'months')", "heal": "Complete the cut-off sentence and republish full article", "ts": "2026-12-11T07:03:24Z"}
-{"type": "error", "work": "social", "detail": "live manager: broken - No post content provided — the live published post field is empty.", "heal": "Provide the actual live post content for social work so it can be evaluated.", "ts": "2026-12-11T07:03:30Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "live manager: broken - Raw Telegram embed code published instead of actual post content — viewers see script tags, not readable content", "heal": "Replace with the actual text/content from the Telegram post (saanchitagents/12), not the embed widget code", "ts": "2026-12-11T07:03:41Z"}
-{"type": "error", "work": "gumroad", "detail": "1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "heal": "payout method connect + email confirm hona chahiye - next run auto-enable try karega", "ts": "2026-12-11T07:03:55Z"}
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-11T07:04:49Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog report missing: file bani hi nahi", "heal": "watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo", "ts": "2026-12-11T07:05:55Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - Post ends mid-sentence at \"six mon\" — clearly truncated/cut off", "heal": "Complete the final sentence (likely \"six months\") or remove the incomplete trailing paragraph before republishing.", "ts": "2026-12-11T07:06:11Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "stars_paid_content", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-11T12:44:29Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 47 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T12:45:33Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: garbled - The post is cut off at the end and contains some garbled text.", "heal": "Please ensure the post is complete and legible.", "ts": "2026-12-11T12:45:44Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/rapidapi.md: HTTP 409", "heal": "", "ts": "2026-12-11T12:46:43Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 49 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T12:47:12Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-11T12:47:35Z"}
+{"type": "error", "work": "affiliate_deals", "detail": "live manager: duplicate - The post is a duplicate of the bluesky post.", "heal": "Remove the Telegram link and any other specific references to the platform to avoid duplication.", "ts": "2026-12-11T12:47:42Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-11T12:47:50Z"}
