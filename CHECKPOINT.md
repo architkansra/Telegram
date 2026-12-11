@@ -2263,6 +2263,12 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 136 — FIRST TEEPUBLIC DESIGN PUBLISHED (user manual upload)
+- Design: "Trust Me I'm An AI Agent" — 5000x5500 transparent, auto-fit renderer se bana, zero-touch upload WORKED
+- Payout setup pending: PayPal email TeePublic settings me (user ka agla step)
+- 4 designs/day auto-generate honge; user upload+submit karega (2 min/design)
+- TeePublic upload flow ka full manual recipe package me baked hai (default color White, front-only, colors All)
+
 ### Round 135 — TeePublic renderer auto-fit (zero-touch upload)
 - User feedback: shirt preview me design misaligned lag raha tha — root cause: chhota text + bahut transparent margin, TeePublic auto-fit kharab dikhata tha
 - _render_design_png ab AUTO-FIT hai: font size 1500->200 try karke text canvas ka 88% width x 80% height bharta hai, greedy word-wrap, max 7 lines
