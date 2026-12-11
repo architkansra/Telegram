@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: star_subscriptions
 
-Updated: 12:40 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 12:42 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (10 recent)
-
-- [2026-12-10T22:51] live manager: broken - Post shows raw Telegram widget embed script instead of rendered content or human-readable summary
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with actual text content from Telegram post saanchitagents/10, or delete if it duplicates the agentic AI paradox topic already covered in tele
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (9 recent)
 
 - [2026-12-10T23:00] live manager: broken - Post contains only a Telegram embed script tag with no visible content, title, or summary — just raw widget code.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
