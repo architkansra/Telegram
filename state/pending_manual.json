@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T20:33:11Z"
+      "last_seen": "2026-12-11T20:36:15Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -68,7 +68,7 @@
       "category": "setup",
       "since": "2026-12-11T07:25:30Z",
       "last_reminded": 1796977194.7601366,
-      "status": "open",
+      "status": "done",
       "resolved": "auto: setup error ledger me nahi raha"
     },
     {
@@ -91,12 +91,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full text is available.",
+      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T19:49:22Z"
+      "last_seen": "2026-12-11T20:36:36Z"
     },
     {
       "id": "user:1796972621",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T20:34:53Z",
+  "updated": "2026-12-11T20:38:28Z",
   "last_digest": 1797019932.8704689
 }
