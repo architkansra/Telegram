@@ -1,39 +1,38 @@
-📊 MASTER REPORT — 11 Dec 2026, 19:04 IST (har 30 min) | build 9f9d120
+📊 MASTER REPORT — 11 Dec 2026, 19:13 IST (har 30 min) | build 3042b04
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 46 min pehle
-🔁 Runs 24h: 25 ok / 0 fail / 4 cancel (24h)
+🤖 Bot: ALIVE (3 min pehle run)
+⚙️ Last Actions: in_progress, 3 min pehle
+🔁 Runs 24h: 24 ok / 0 fail / 5 cancel (24h)
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 12 / failed 50 / draft 1 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 85 fail - 🔴 content ruk sakta hai
+🧠 Brain 24h: 🔴 83 fail - 🔴 content ruk sakta hai
 🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere ✅ | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
-⏰ Missed: wordpress (18h)
+⏰ Missed: wordpress (19h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x85, auditor x50, telegraph x44) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x83, auditor x52, telegraph x43) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 46 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 310 (/reminders se list)
-   ⚠️ overdue works: wordpress (18h)
-   ⚠️ escalations pending (human/manual): auditor x20, audit_process x16, printify x15, expiry x14, suggestion_manager x14, gumroad x12
+   ⚠️ overdue works: wordpress (19h)
+   ⚠️ escalations pending (human/manual): auditor x20, printify x18, audit_process x16, expiry x14, suggestion_manager x14, gumroad x12
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🧑‍💼 MANAGERS (4 works me dikkat, 5 theek):
    🔴 hashnode (5/day): 0✓/2✗
    🔴 pinterest (5/day): 0✓/1✗
-   🔴 wordpress (5/day): 0✓/0✗, 18h se run nahi
+   🔴 wordpress (5/day): 0✓/0✗, 19h se run nahi
    🔴 affiliate_deals (5/day): 0✓/1✗
    🟢 Theek: devto (6/day), telegraph (4/day), bluesky (6/day), telegram_channel (5/day), stars_paid_media (4/day)
    🔗 devto (6/day): 1✓ - https://dev.to/saanchit_kannsra_bbc5b7df/i-lost-confidence-another-goo
@@ -41,8 +40,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x12, auditor x12, stars_paid_media x9
-   events: manager_escalate x194, live_delete x4, live_delete_fail x2
+💣 BOMBS 24h: 60 total - auditor x13, brain x12, stars_paid_media x8
+   events: manager_escalate x196, live_delete_fail x3, live_delete x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -60,12 +59,10 @@ Issues: 1 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 8 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 3 fix/delete (bombs + reminders me bhi gaye)
+Orders: 1 fix/delete (bombs + reminders me bhi gaye)
 
 🔴 Theek-karo/hatao orders:
-- [devto]: DELETE (broken): The post ends abruptly mid-sentence, indicating a cut‑off and incomplete content.
-- [stars_paid_media]: DELETE (garbled): The post content is incoherent and appears to be a broken or incomplete copy of a Telegram announcem
-- [telegram_channel]: DELETE (duplicate): Same content appears in affiliate_deals post (t.me/saanchitagents/16).
+- [telegraph]: DELETE (garbled): The article abruptly ends mid‑sentence, indicating a broken or incomplete post.
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -76,22 +73,22 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 19:04 IST | Focus: DAILY TECH UPDATE - duniya ki nayi AI/tech/tools jo system ko better kar sakti hain | Independent reports: 3/13 | Round: 178
+Updated: 19:13 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/13 | Round: 161
 
 ### nim
-1. **Pre-publish schema validator** — har work ke output ko strict JSON schema + regex rules se validate karo (title length, link format, image alt, tags, price > 0) aur fail karo agar mismatch; ye brain/telegraph/stars_paid_media ke 80% bombs pakdega bina human ke.
-2. **Idempotency + duplicate guard** — har publish se pehle content hash (title+body+media) check karo against last 48h posted logs; duplicate ya near-duplicate (similarity > 0.85) auto-reject karo, ye telegraph/telegram_channel/social ke repeat posts rokega.
-3. **Circuit-breaker health gate** — har external API (Printify, Gumroad, Telegraph, Dev.to) ke liye 3-min sliding window me error rate > 20% ho to us work ko auto-skip + alert; ye auditor/affiliate_deals/devto ke cascading failures rokega.
-**Sabse toota:** Brain pipeline (85 bombs) + Telegraph dual-path (88 combined) — content generation aur publishing ke beech zero 
+1. **Pre-Publish Validation Pipeline** – Har work post hone se pehle automated gate: content quality (length, formatting, broken links), media exists/accessible, platform-specific rules (char limits, tags), affiliate link live + tracking verified. Brain/telegraph/social/devto errors yahan pakde jayenge.
+2. **Automated Audit Gate with Auto-Rollback** – Audit_manager **post se pehle** chalega, nahi baad me: uniqueness check (no dup), policy compliance, required fields present, dependencies ready (media uploaded, links work). Fail = auto-reject + re-queue + telegram alert. Auditor/audit_process/affiliate_deals errors yahan rukenge.
+3. **Per-Platform Circuit Breaker + Health Probe** – Post attempt se pehle real-time check: API up, auth valid, rate limit headroom, last 10-min error rate <5%. Unhealthy = pause that work type, alert, auto-retry jab healthy. Telegram_channel/devto/printify/pin
 ### groq
-**Most broken right now:** `brain` errors (85) – the core decision engine is crashing far more than any other module.  
-**Priority‑ordered hands‑free guards (max 4):**  
+**Most broken right now:** `brain` errors (83) – the core decision engine is spitting out wrong payloads, causing cascade failures across all works.  
+**Priority suggestions (max 4, 1 line each)**  
+1. **Deploy a real‑time schema‑validator micro‑service** in front of every work queue to reject malformed payloads before they hit the brain.  
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔔 PENDING MANUAL: 310 items (0 remind hone wale)
    • [fix_order] [live:bluesky] Remove the post from the live feed.
-   • [fix_order] [live:devto] Remove the incomplete post from the live feed.
+   • [fix_order] [live:devto] Remove the post from the live feed.
    • [setup] pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakt
    • [setup] pinterest: setup/secret fail - dry-run executor fail (Pinterest design pin: Reconstructing
    • [setup] pinterest: setup/secret fail - execution failed: Client error '401 Unauthorized' for url '
