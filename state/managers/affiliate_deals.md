@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 20:09 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 33 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 20:11 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 34 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:20] live manager: garbled - The post contains broken, incomplete sentences and unclear formatting.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to a clear, concise, human‑written description: remove duplicate phrases, correct punctuation, and present the newsletter link and Te
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:26] live manager: duplicate - The post is a duplicate of the post from the 'stars_paid_media' work.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 33 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T14:35] live manager: garbled - The post contains incomplete, unclear sentences and appears cut off, making it hard to understand.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, complete, and human‑friendly description of the AI Earning Tips offer, including proper punctuation, a concise he
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T14:40] live manager: duplicate - Same content appears in other live posts (t.me/saanchitagents/12 and /13).
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed.
   - manager action: escalated: human deep-check pending
 
 
