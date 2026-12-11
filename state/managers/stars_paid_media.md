@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 23:44 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 41 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 23:47 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 42 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T16:00] live manager: duplicate - The post content is essentially a duplicate of the affiliate_deals telegram post (t.me/saanchitagents/16) and is not a distinct, original piece.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and ensure no duplicate content remains.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T16:15] live manager: garbled - The post content is incomplete, contains repeated phrases, and appears to be a broken promotional snippet rather than a coherent, unique article.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 41 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T18:12] live manager: garbled - The post content is incoherent, contains repeated fragments, and lacks a clear, complete message, making it unusable for readers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a properly formatted, unique article.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T18:16] live manager: duplicate - Identical content to affiliate_deals post https://t.me/saanchitagents/16
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Delete this post immediately as it duplicates content from affiliate_deals work
   - manager action: escalated: human deep-check pending
 
