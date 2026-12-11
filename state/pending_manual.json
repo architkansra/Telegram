@@ -11,12 +11,12 @@
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Remove the incomplete post from the live feed.",
+      "title": "[live:devto] Remove the post entirely and do not repost it. If a full article is needed, source it from a reliable, complete original and rewrite it in o",
       "category": "fix_order",
       "since": "2026-12-11T10:51:10Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T14:11:06Z"
+      "last_seen": "2026-12-11T14:19:31Z"
     },
     {
       "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T14:16:51Z"
+      "last_seen": "2026-12-11T14:18:44Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T14:17:16Z",
+  "updated": "2026-12-11T14:20:59Z",
   "last_digest": 1796990531.2343824
 }
