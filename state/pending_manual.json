@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796960549",
+      "title": "[live:telegraph] Republish the full completed article; ensure the final sentence finishes (likely 'stochasticity' or 'stochastic nature') and the piec",
+      "category": "fix_order",
+      "since": "2026-12-11T03:42:29Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796960542",
+      "title": "[live:stars_paid_media] Republish with actual post content visible, not embed widget code",
+      "category": "fix_order",
+      "since": "2026-12-11T03:42:22Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796960351",
       "title": "[live:telegraph] Complete the cut-off sentence and paragraph, or remove the post if source content is unavailable",
       "category": "fix_order",
@@ -1843,6 +1859,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T03:39:59Z",
+  "updated": "2026-12-11T03:42:38Z",
   "last_digest": 1796955317.0555193
 }
