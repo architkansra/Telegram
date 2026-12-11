@@ -11,30 +11,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with actual post content from the Telegram message (saanchitagents/12) \u2014 extract text, media, and context; publish as proper viewer-",
+      "title": "[live:stars_paid_media] Replace with actual Telegram post content or fix embed rendering so widget displays properly",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:51:25Z"
+      "last_seen": "2026-12-11T07:55:32Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Replace with actual published post content (text, media, captions) before re-check.",
+      "title": "[live:social] Republish with actual social post content",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:51:11Z"
+      "last_seen": "2026-12-11T07:55:08Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the truncated sentence and paragraph, or delete the post if source content is unavailable.",
+      "title": "[live:telegraph] Complete the cut-off sentence (likely 'six months') and remove the duplicate title line at the top",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:51:03Z"
+      "last_seen": "2026-12-11T07:54:58Z"
     },
     {
       "id": "user:1796972621",
@@ -345,14 +345,6 @@
       "title": "[live:stars_paid_media] Replace with proper human-written post content describing the paid media campaign, or delete if no actual content exists",
       "category": "fix_order",
       "since": "2026-12-11T05:20:07Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796966401",
-      "title": "[live:social] Republish with actual social post content",
-      "category": "fix_order",
-      "since": "2026-12-11T05:20:01Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -2534,6 +2526,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T07:52:45Z",
+  "updated": "2026-12-11T07:57:16Z",
   "last_digest": 1796966153.550015
 }
