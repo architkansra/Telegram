@@ -1037,15 +1037,22 @@ async def exec_printify(proposal: Proposal) -> str:
         )
         if providers.status_code != 200 or not providers.json():
             return _archived(f"Printify print-provider fetch fail. Draft safe: {path}", path)
-        provider_id = str(providers.json()[0]["id"])
-
-        variants = await client.get(
-            f"https://api.printify.com/v1/catalog/blueprints/{blueprint_id}/{provider_id}/variants.json",
-            headers=headers,
-        )
-        if variants.status_code != 200 or not variants.json():
-            return _archived(f"Printify variants fetch fail. Draft safe: {path}", path)
-        variant_list = variants.json()[:3]
+        provider_id = ""
+        variant_list = []
+        provider_err = ""
+        for prov in providers.json()[:3]:
+            pid = str(prov["id"])
+            vr = await client.get(
+                f"https://api.printify.com/v1/catalog/blueprints/{blueprint_id}/{pid}/variants.json",
+                headers=headers,
+            )
+            if vr.status_code == 200 and vr.json():
+                provider_id = pid
+                variant_list = vr.json()
+                break
+            provider_err = f"provider {pid}: HTTP {vr.status_code}"
+        if not variant_list:
+            return _archived(f"Printify variants fetch fail ({provider_err}). Draft safe: {path}", path)
         variant_ids = [str(v["id"]) for v in variant_list]
 
         payload = {
