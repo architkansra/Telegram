@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: printify
 
-Updated: 09:41 IST | Aaj: 0 posted / 18 failed / 0 draft
-Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 09:48 IST | Aaj: 0 posted / 19 failed / 0 draft
+Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T02:12] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-021229-reconstructing-molecular-structures-with-ai-openai.md
-Archive: drafts/printify/2026-12-11-021229-rec
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T02:17] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-021732-reconstructing-molecular-structures-with-ai-openai.md
 Archive: drafts/printify/2026-12-11-021732-rec
@@ -52,6 +47,11 @@ Archive: drafts/printify/2026-12-11-035701-rec
 
 - [2026-12-11T04:09] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-040901-reconstructing-molecular-structures-with-ai-openai.md
 Archive: drafts/printify/2026-12-11-040901-rec
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T04:18] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-041838-reconstructing-molecular-structures-with-ai-openai.md
+Archive: drafts/printify/2026-12-11-041838-rec
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - manager action: escalated: Mistral deep-check pending
 
