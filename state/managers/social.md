@@ -1,19 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 21:43 IST | Aaj: 4 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
+Updated: 21:50 IST | Aaj: 4 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (9 recent)
-
-- [2026-12-11T10:20] live manager: broken - Live post content is empty/missing — nothing to evaluate.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Republish with actual post content (text, media, caption) for the social work.
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T10:23] live manager: broken - post contains no content
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: remove the post from the live site
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (8 recent)
 
 - [2026-12-11T10:27] live manager: broken - No content provided for the live post
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -48,5 +38,10 @@ Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 - [2026-12-11T11:03] live manager: broken - No content provided for the live post
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the empty or incomplete post from the live feed
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T16:20] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle dobara try karega
   - manager action: escalated: human deep-check pending
 
