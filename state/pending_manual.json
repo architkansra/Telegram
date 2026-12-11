@@ -1,6 +1,54 @@
 {
   "items": [
     {
+      "id": "user:1796947687",
+      "title": "[live:stars_paid_media] Re-publish with proper Telegram widget rendering or extract native text/media from message 9",
+      "category": "fix_order",
+      "since": "2026-12-11T00:08:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947669",
+      "title": "[live:star_subscriptions] Replace with actual star_subscriptions content or properly rendered Telegram post preview with context",
+      "category": "fix_order",
+      "since": "2026-12-11T00:07:49Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947653",
+      "title": "[live:social] Provide the actual published social post content (text, link, or screenshot) so I can evaluate it against the sibling posts.",
+      "category": "fix_order",
+      "since": "2026-12-11T00:07:33Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947647",
+      "title": "[live:devto] Republish the full article on devto with complete EY citation, all key findings, and a proper conclusion. Strip out the scraped UI chrome",
+      "category": "fix_order",
+      "since": "2026-12-11T00:07:27Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947627",
+      "title": "[live:bluesky] Provide the actual Bluesky post text/content to evaluate",
+      "category": "fix_order",
+      "since": "2026-12-11T00:07:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796947619",
+      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-11T00:06:59Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796947470",
       "title": "[live:stars_paid_media] Replace the raw embed code with the actual text/media from t.me/saanchitagents/9 or write a native summary for stars_paid_medi",
       "category": "fix_order",
@@ -37,14 +85,6 @@
       "title": "[live:bluesky] Fetch and provide the actual Bluesky post URL/content for evaluation",
       "category": "fix_order",
       "since": "2026-12-11T00:03:08Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796947377",
-      "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
-      "category": "other",
-      "since": "2026-12-11T00:02:57Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -349,14 +389,6 @@
       "title": "[live:star_subscriptions] Replace with the actual post text, key points, and a link to t.me/saanchitagents/10; keep the embed only as a supplement.",
       "category": "fix_order",
       "since": "2026-12-10T23:15:18Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796944507",
-      "title": "[live:social] Provide the actual published social post content (text, link, or screenshot) so it can be judged against sibling posts.",
-      "category": "fix_order",
-      "since": "2026-12-10T23:15:07Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -1379,6 +1411,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T00:05:25Z",
+  "updated": "2026-12-11T00:09:06Z",
   "last_digest": 1796944362.0771444
 }
