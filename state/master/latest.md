@@ -1,31 +1,32 @@
-📊 MASTER REPORT — 11 Dec 2026, 18:34 IST (har 30 min) | build 9f9d120
+📊 MASTER REPORT — 11 Dec 2026, 19:04 IST (har 30 min) | build 9f9d120
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (1 min pehle run)
-⚙️ Last Actions: in_progress, 15 min pehle
+🤖 Bot: ALIVE (2 min pehle run)
+⚙️ Last Actions: in_progress, 46 min pehle
 🔁 Runs 24h: 25 ok / 0 fail / 4 cancel (24h)
-⏳ Queued: 2
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 11 / failed 50 / draft 1 (planned ~48.1)
+📊 Aaj: posted 12 / failed 50 / draft 1 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 86 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere ✅ | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Z.ai, DeepSeek, Jina, Ollama, GitHub)
+🧠 Brain 24h: 🔴 85 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere ✅ | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: wordpress (18h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x86, telegraph x47, stars_paid_media x40) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x85, auditor x50, telegraph x44) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report 46 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 310 (/reminders se list)
    ⚠️ overdue works: wordpress (18h)
-   ⚠️ escalations pending (human/manual): auditor x20, suggestion_manager x16, audit_process x16, expiry x14, pod_design_listing x14, devto x10
+   ⚠️ escalations pending (human/manual): auditor x20, audit_process x16, printify x15, expiry x14, suggestion_manager x14, gumroad x12
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -40,8 +41,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x13, auditor x7, stars_paid_media x7
-   events: manager_escalate x195, live_delete x3, live_delete_fail x2
+💣 BOMBS 24h: 60 total - brain x12, auditor x12, stars_paid_media x9
+   events: manager_escalate x194, live_delete x4, live_delete_fail x2
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -62,8 +63,8 @@ Works: 8 total (round-robin, har work ~2 ghante me peek hota hai)
 Orders: 3 fix/delete (bombs + reminders me bhi gaye)
 
 🔴 Theek-karo/hatao orders:
-- [devto]: DELETE (broken): Post is cut off mid-sentence and incomplete
-- [stars_paid_media]: DELETE (duplicate): The post content is identical to the affiliate_deals Telegram post (t.me/saanchitagents/16).
+- [devto]: DELETE (broken): The post ends abruptly mid-sentence, indicating a cut‑off and incomplete content.
+- [stars_paid_media]: DELETE (garbled): The post content is incoherent and appears to be a broken or incomplete copy of a Telegram announcem
 - [telegram_channel]: DELETE (duplicate): Same content appears in affiliate_deals post (t.me/saanchitagents/16).
 
 ━━━━━━━━━━━━━━━━━━━━
@@ -75,22 +76,22 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 18:34 IST | Focus: HANDS-FREE MONEY MAKING | Independent reports: 2/13 | Round: 166
+Updated: 19:04 IST | Focus: DAILY TECH UPDATE - duniya ki nayi AI/tech/tools jo system ko better kar sakti hain | Independent reports: 3/13 | Round: 178
 
-### cohere
-Here are three concrete ideas for hands-free money-making opportunities within the Telegram-governed earning machine system, along with the first automatic step for each:
-1. **Affiliate Marketing Automation:**
-   - **First Step:** Integrate with affiliate networks like Amazon Associates, ShareASale, or ClickBank. Set up automated tracking links for products relevant to the system's niche (e.g., tech gadgets, online marketing tools).
-2. **Paid Content Creation:**
-   - **First Step:** Utilize AI-powered content generation tools like Jasper, Copy.ai, or Anyword. Create templates for blog posts, social media captions, or product descriptions based on trending topics and keywords related to the system's expertise.
-3. **Sponsored Posts and Product Reviews:**
-   - **First Step:** Build a database of businesses or influencers in the system's target market. Use tools like Hunter.io or Leadf
+### nim
+1. **Pre-publish schema validator** — har work ke output ko strict JSON schema + regex rules se validate karo (title length, link format, image alt, tags, price > 0) aur fail karo agar mismatch; ye brain/telegraph/stars_paid_media ke 80% bombs pakdega bina human ke.
+2. **Idempotency + duplicate guard** — har publish se pehle content hash (title+body+media) check karo against last 48h posted logs; duplicate ya near-duplicate (similarity > 0.85) auto-reject karo, ye telegraph/telegram_channel/social ke repeat posts rokega.
+3. **Circuit-breaker health gate** — har external API (Printify, Gumroad, Telegraph, Dev.to) ke liye 3-min sliding window me error rate > 20% ho to us work ko auto-skip + alert; ye auditor/affiliate_deals/devto ke cascading failures rokega.
+**Sabse toota:** Brain pipeline (85 bombs) + Telegraph dual-path (88 combined) — content generation aur publishing ke beech zero 
+### groq
+**Most broken right now:** `brain` errors (85) – the core decision engine is crashing far more than any other module.  
+**Priority‑ordered hands‑free guards (max 4):**  
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔔 PENDING MANUAL: 310 items (0 remind hone wale)
    • [fix_order] [live:bluesky] Remove the post from the live feed.
-   • [fix_order] [live:devto] Remove the incomplete post from the live feed
+   • [fix_order] [live:devto] Remove the incomplete post from the live feed.
    • [setup] pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakt
    • [setup] pinterest: setup/secret fail - dry-run executor fail (Pinterest design pin: Reconstructing
    • [setup] pinterest: setup/secret fail - execution failed: Client error '401 Unauthorized' for url '
