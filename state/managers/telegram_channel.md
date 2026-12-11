@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 20:55 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 29 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 20:57 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 30 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:30] live manager: garbled - The post contains incomplete and confusing phrasing such as "2 subscribers AI agents se automated earning — roz free tips" which makes it hard to understand.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to be clear, complete, and human‑friendly, removing any garbled or incomplete sentences and ensuring the call‑to‑action is concise an
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:33] live manager: duplicate - Same content appears in affiliate_deals post (t.me/saanchitagents/16).
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 29 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T14:47] live manager: duplicate|garbled - The post content is a garbled, promotional duplicate of the affiliate_deals post (https://t.me/saanchitagents/16).
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post entirely and do not repost.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:26] live manager: duplicate - The post is a duplicate of the affiliate_deals post.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the duplicate content and keep the original post.
   - manager action: escalated: human deep-check pending
 
