@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: printify
 
-Updated: 07:16 IST | Aaj: 0 posted / 8 failed / 0 draft
+Updated: 07:18 IST | Aaj: 0 posted / 8 failed / 0 draft
 Errors (ledger): 9 | Events: 0 | autofix 0 / manual 0 / escalate 9
 
 ## Fails & wajah (9 recent)
