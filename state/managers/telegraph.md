@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 08:56 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 08:59 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 46 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T02:30] live manager: broken - Post cuts off mid-sentence at "stochastici" — incomplete word, unfinished thought
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the cut-off sentence: finish "inherent stochasticity" and close the paragraph with the intended explanation of how diffusion models map to mo
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T02:41] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated thought
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 46 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T03:17] live manager: broken - Post ends mid-word 'stochastici' — clearly truncated/cut off before completion
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Restore full article text from source or delete if unrecoverable
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T03:28] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete publication
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off sentence and republish full article
   - manager action: escalated: Mistral deep-check pending
 
