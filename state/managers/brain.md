@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 08:59 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 34 | Events: 0 | autofix 6 / manual 0 / escalate 4
+Updated: 09:04 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 35 | Events: 0 | autofix 6 / manual 0 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T01:14] gemini: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T01:59] council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -47,4 +43,8 @@ Errors (ledger): 34 | Events: 0 | autofix 6 / manual 0 / escalate 4
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo
   - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T03:31] groq: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
 
