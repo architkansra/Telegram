@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796963714",
+      "title": "[live:stars_paid_media] Delete this broken embed-only publication; replace with actual post content or proper Telegram embed that renders.",
+      "category": "fix_order",
+      "since": "2026-12-11T04:35:14Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796963709",
+      "title": "[live:social] Supply the actual live post text or URL immediately so I can audit it against quality standards.",
+      "category": "fix_order",
+      "since": "2026-12-11T04:35:09Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796963701",
+      "title": "[live:telegraph] Restore the full ending; the sentence should complete 'stochasticity' and continue with the rest of the article",
+      "category": "fix_order",
+      "since": "2026-12-11T04:35:01Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796963501",
       "title": "[live:stars_paid_media] Replace embed code with actual post text/media or delete this broken publish",
       "category": "fix_order",
@@ -2051,6 +2075,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T04:32:30Z",
+  "updated": "2026-12-11T04:35:47Z",
   "last_digest": 1796955317.0555193
 }
