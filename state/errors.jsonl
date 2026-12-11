@@ -1,4 +1,3 @@
-{"type": "error", "work": "affiliate_deals", "detail": "live manager: garbled - The post content is disjointed and appears to be a broken or incomplete promotional message.", "heal": "Rewrite the post to provide a clear, complete, and human‑written description of the AI earning tips, ensuring it is not duplicated elsewhere and is fully coherent.", "ts": "2026-12-11T12:18:18Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 22 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T12:20:18Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 24 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T12:21:56Z"}
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-11T12:22:02Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-11T19:39:01Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-11T19:40:30Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a newsletter link, lacking a clear, human‑written description of the work.", "heal": "Remove the post from the live feed and replace it with a properly formatted, complete description of the AI Earning Tips content.", "ts": "2026-12-11T19:40:30Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-11T19:42:25Z"}
