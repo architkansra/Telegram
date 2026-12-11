@@ -567,6 +567,114 @@ PUBLISH_GUIDES = {
     ),
 }
 
+ITCHIO_TARGET = ("ai-research-pack",)
+
+
+async def _itchio_find_game(key: str):
+    import errorbox
+
+    try:
+        async with httpx.AsyncClient(timeout=30) as client:
+            response = await client.get(
+                "https://api.itch.io/api/1/x/my-games",
+                headers={"Authorization": f"Bearer {key}"},
+            )
+            if response.status_code >= 300:
+                errorbox.record_error(
+                    "itchio",
+                    f"my-games fail: HTTP {response.status_code}",
+                    heal="ITCHIO_API_KEY check karo - agli cycle retry",
+                )
+                return None
+            games = (response.json() or {}).get("games") or []
+    except Exception as exc:
+        errorbox.record_error(
+            "itchio",
+            f"my-games fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agli cycle retry",
+        )
+        return None
+    for game in games:
+        url = str(game.get("url", "")).lower()
+        title = str(game.get("title", "")).lower()
+        if any(s in url or s in title for s in ITCHIO_TARGET):
+            return {"id": game.get("id"), "url": game.get("url")}
+    errorbox.record_event(
+        "itchio_no_game",
+        "itchio",
+        "target pack page nahi mila - draft fallback",
+    )
+    return None
+
+
+async def _itchio_upload_file(key: str, game_id, filename: str, data: bytes) -> bool:
+    import errorbox
+
+    try:
+        async with httpx.AsyncClient(timeout=120) as client:
+            response = await client.post(
+                f"https://api.itch.io/api/1/x/game/{game_id}/upload",
+                headers={"Authorization": f"Bearer {key}"},
+                files={"file": (filename, data, "text/plain")},
+            )
+            if response.status_code >= 300:
+                errorbox.record_error(
+                    "itchio",
+                    f"upload fail: HTTP {response.status_code}",
+                    heal="agli cycle retry - draft safe hai",
+                )
+                return False
+            return True
+    except Exception as exc:
+        errorbox.record_error(
+            "itchio",
+            f"upload fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agli cycle retry - draft safe hai",
+        )
+        return False
+
+
+async def _itchio_fallback(proposal: Proposal) -> str:
+    import errorbox
+
+    try:
+        return await exec_draft(proposal)
+    except Exception as exc:
+        errorbox.record_error(
+            "itchio",
+            f"draft fallback fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="content proposal card me safe hai",
+        )
+        return _archived("itch.io upload skip hua, par content draft card me safe hai.", "")
+
+
+async def exec_itchio(proposal: Proposal) -> str:
+    key = config.ITCHIO_API_KEY
+    if not key:
+        import errorbox
+
+        errorbox.record_event(
+            "itchio_no_key",
+            "itchio",
+            "ITCHIO_API_KEY missing - draft fallback (manual upload)",
+        )
+        return await _itchio_fallback(proposal)
+    title = _title(proposal)
+    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60] or "report"
+    game = await _itchio_find_game(key)
+    if not game:
+        return await _itchio_fallback(proposal)
+    content = proposal.payload.get("content") or proposal.body
+    filename = f"{datetime.now(timezone.utc).strftime('%Y-%m-%d')}-{slug}.txt"
+    uploaded = await _itchio_upload_file(key, game["id"], filename, content.encode())
+    if not uploaded:
+        return await _itchio_fallback(proposal)
+    path = await _archive(proposal)
+    return _archived(
+        f"itch.io pack me file API se upload ho gayi: {filename} -> {game['url']}. Draft bhi safe: {path}",
+        path,
+    )
+
 APIFY_ACTOR_NAME = "saanchit-agents-auto"
 
 APIFY_ACTOR_FILES = [
@@ -603,7 +711,7 @@ APIFY_ACTOR_FILES = [
     },
 ]
 
-MANUAL_CLICK_JOBS = {"itchio"}
+MANUAL_CLICK_JOBS = set()
 
 
 def _manual_click_note(job: str) -> str:
@@ -1235,6 +1343,7 @@ def _split_tweets(content: str, limit: int = 5) -> list:
 EXECUTORS = {
     "telegraph": exec_telegraph,
     "teepublic": exec_teepublic,
+    "itchio": exec_itchio,
     "devto": exec_devto,
     "hashnode": exec_hashnode,
     "pinterest": exec_pin,

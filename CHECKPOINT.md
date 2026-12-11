@@ -2263,6 +2263,13 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 139 — EXEC_ITCHIO API UPGRADE (itch.io now bot-driven)
+- executors.py: new exec_itchio() — itch.io API v1 (Bearer ITCHIO_API_KEY): GET /api/1/x/my-games to find target pack page (slug/title match "ai-research-pack"), POST /api/1/x/game/{id}/upload with dated .txt file of the drafted report. All call sites bomb-guarded (my-games try+errorbox, upload try+errorbox, _itchio_fallback wraps exec_draft).
+- Fail-safe chain: no key -> draft fallback; page not found -> draft fallback; upload fail -> draft fallback. Events: itchio_no_key / itchio_no_game / errors recorded.
+- MANUAL_CLICK_JOBS emptied (itchio removed), EXECUTORS map has "itchio": exec_itchio. itchio work now: brain draft -> API upload to pack page -> zero manual.
+- USER-SIDE PENDING (new): add GitHub secret ITCHIO_API_KEY (itch.io -> Settings -> API keys -> generate) + ITCHIO_USER optional. Without it bot stays in draft fallback (harmless).
+- Verify: ast OK, pyflakes clean, bomb_scan 0 risky (1 regression caught + fixed during dev), no-key fallback smoke test OK.
+
 ### Round 138 — ITH.IO FIRST PRODUCT LIVE (user manual setup done)
 - User completed full itch.io seller setup, guided step-by-step: billing address (Country fixed US -> India), first project "AI Research Pack - Vol. 1" (classification: Book, Downloadable, Released), report.txt upload + 630x500 cover (assets/itchio/), tags, AI generation disclosure = Yes (Text & Dialog) + honest statement, custom noun "research pack", Draft -> payout mode "Collected by itch.io, paid later" -> W-8BEN tax interview on Tax Identity (foreign TIN = PAN, India-US treaty rate claimed instead of 30% default) -> e-sign submit -> Paid $2 -> Public.
 - Product content: bot's draft "How Much Water and Electricity Does AI Use?" (90 lines) — authorship fixed from fake "By OpenAI Research & Insights" to "A Saanchit Agents Research Brief" + non-affiliation disclaimer (impersonation risk removed).
