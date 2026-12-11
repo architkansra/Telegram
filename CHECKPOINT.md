@@ -2264,6 +2264,15 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 112 — Brain #13: Ollama Cloud
+   _ollama() added in llm.py - ollama.com/v1/chat/completions (OpenAI
+   compatible), model gpt-oss:120b, free cloud tier. Wired at all 8 call
+   sites + 6 no-keys gates + config.OLLAMA_API_KEY + bot.yml passthrough
+   + master.py brains line. Secret: OLLAMA_API_KEY (user-side add).
+   Chain ab 13: nim -> gemini -> groq -> openrouter -> mistral ->
+   cloudflare -> sambanova -> cohere -> zai -> deepseek -> jina ->
+   ollama -> github_models (dead). Syntax pass, bomb_scan 16/16. Pushed.
+
 ### Round 111 — Master report brains-line upgrade + secret verify
    - User ne DEEPSEEK_API_KEY + JINA_API_KEY secrets add kar diye.
    - Gap pakda: master report ka "Brains:" line sirf 4 purane brains
