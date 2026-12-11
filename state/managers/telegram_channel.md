@@ -1,42 +1,42 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 15:45 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 15:49 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 
 ## Fails & wajah (7 recent)
 
 - [2026-12-11T09:17] live manager: garbled - The live post shows raw Telegram embed widget code (`<script async src=...>`) instead of the actual message content — viewers see code, not the post.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Delete this broken embed-code artifact from the channel; republish the actual message text/media from saanchitagents/13 as a proper Telegram post.
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:24] live manager: garbled - The post contains only a broken script tag with no readable content.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post entirely and replace it with a proper, complete, human‑written description of the channel or its content.
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:30] live manager: broken - Post shows raw Telegram embed script instead of rendered content — viewer sees code, not the actual message.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Re-publish with actual Telegram post content (text/media) visible, not the embed widget code.
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:34] live manager: broken - The post contains only an incomplete script tag without any meaningful content.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post entirely.
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:38] live manager: broken - Raw Telegram embed code published instead of rendered post content
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Replace with actual post text/media from telegram channel saanchitagents message 13, or remove broken embed code
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:48] live manager: broken - The post contains only an incomplete script tag with no visible content, making it unusable for readers.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post entirely and replace it with a proper, complete message that includes the intended content.
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:03] live manager: broken - The post contains only an incomplete script tag with no actual content, making it unusable and unreadable.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post entirely and replace it with a proper, complete message that includes the intended content.
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
