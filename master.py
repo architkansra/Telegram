@@ -50,6 +50,7 @@ def _brains_line() -> str:
             ("DeepSeek", config.DEEPSEEK_API_KEY, "deepseek"),
             ("Jina", config.JINA_API_KEY, "jina"),
             ("Ollama", config.OLLAMA_API_KEY, "ollama"),
+            ("Plugsky", config.PLUGSKY_API_KEY, "plugsky"),
             ("GitHub", config.GITHUB_TOKEN, "github_models"),
         )
         parts = []
