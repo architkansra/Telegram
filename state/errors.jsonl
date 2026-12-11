@@ -1,5 +1,3 @@
-{"type": "error", "work": "affiliate_deals", "detail": "live manager: broken - The post content is incomplete and garbled, lacking clear structure or meaningful information.", "heal": "Remove this post from the live feed.", "ts": "2026-12-11T11:03:35Z"}
-{"type": "error", "work": "bluesky", "detail": "live manager: broken - The post content is missing or incomplete, making it unusable.", "heal": "Remove the post from the live feed and notify the author to resubmit a complete version.", "ts": "2026-12-11T11:03:37Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - The post ends abruptly with an incomplete sentence: \"In response to the recent resignation, a Google spokesperson stated t\"", "heal": "Remove the incomplete post and replace it with a fully edited, complete version if needed.", "ts": "2026-12-11T11:03:39Z"}
 {"type": "error", "work": "social", "detail": "live manager: broken - No content provided for the live post", "heal": "Remove the empty or incomplete post from the live feed", "ts": "2026-12-11T11:03:40Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 48 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T11:05:07Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 22 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T18:18:38Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating a truncated or incomplete post.", "heal": "Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.", "ts": "2026-12-11T18:18:56Z"}
 {"type": "error", "work": "affiliate_deals", "detail": "live manager: duplicate - Same content as telegram post 12/13, no unique value", "heal": "Remove this post from the live feed", "ts": "2026-12-11T18:19:11Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 25 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T18:21:26Z"}
+{"type": "error", "work": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'", "heal": "post delete/fix karo - agli cycle repost karegi", "ts": "2026-12-11T18:21:29Z"}
