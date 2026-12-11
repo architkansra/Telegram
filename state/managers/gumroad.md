@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: gumroad
 
-Updated: 09:48 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
+Updated: 09:52 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (8 recent)
-
-- [2026-12-10T20:02] 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: payout method connect + email confirm hona chahiye - next run auto-enable try karega
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (7 recent)
 
 - [2026-12-10T21:35] 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
