@@ -1,9 +1,9 @@
-📊 MASTER REPORT — 12 Dec 2026, 01:12 IST (har 30 min) | build 14082d7
+📊 MASTER REPORT — 12 Dec 2026, 01:46 IST (har 30 min) | build 14082d7
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🤖 Bot: ALIVE (4 min pehle run)
-⚙️ Last Actions: in_progress, 4 min pehle
+⚙️ Last Actions: in_progress, 39 min pehle
 🔁 Runs 24h: 17 ok / 0 fail / 12 cancel (24h) - 🔴 cancels zyada (concurrency/skip issue)
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
@@ -11,20 +11,21 @@
 📊 Aaj: posted 16 / failed 50 / draft 1 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 95 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brain 24h: 🔴 92 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare ✅ | SambaNova ✅ | Cohere ✅ | Z.ai ✅ | DeepSeek ✅ | Jina ✅ | Ollama ✅ | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x95, auditor x83, stars_paid_media x41) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x92, auditor x83, stars_paid_media x42) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report 39 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 308 (/reminders se list)
-   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, audit_process x16, expiry x14
+   ⚠️ escalations pending (human/manual): affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16, audit_process x16, pages x14
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -38,8 +39,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x20, auditor x13, stars_paid_media x6
-   events: manager_escalate x199, live_delete x1
+💣 BOMBS 24h: 60 total - auditor x16, brain x16, pages x5
+   events: manager_escalate x198, live_delete x1, manual_reminder x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -57,10 +58,7 @@ Issues: 1 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 8 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 1 fix/delete (bombs + reminders me bhi gaye)
-
-🔴 Theek-karo/hatao orders:
-- [stars_paid_media]: DELETE (garbled): The post content is incoherent and appears to be a broken or garbled copy of a newsletter link, lack
+Orders: 0 fix/delete (bombs + reminders me bhi gaye)
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -71,25 +69,25 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 01:06 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Independent reports: 2/13 | Round: 169
+Updated: 01:46 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Independent reports: 2/13 | Round: 169
 
 ### groq
-**Most broken right now:** The **brain** module is spiking with 90 errors – it’s the core orchestrator and its failures cascade to almost every work.  
-**3 biggest weaknesses & hands‑free fixes**  
-1. **Brain orchestration crashes** – frequent “brain” errors stop task dispatch.  
-   *Fix:* Deploy an auto‑restart watchdog that monitors the brain process health every 30 seconds and spins up a fresh container from the latest stable image if a crash is detected; use a lightweight queue (Redis Stream) to persist pending jobs so no work is lost during a restart.  
-2. **Auditor overload** – 85 auditor errors indicate the audit pipeline can’t keep up, causing bottlenecks and BANI reports.  
-   *Fix:* Shift the audit step to an asynchronous batch job: push each new post ID to a Kafka topic, let a pool of stateless auditor workers consume with auto‑scaling based on queue depth, and mark posts “
-### zai
+**Most broken right now:** The **brain** module is spiking with 92 errors – it’s the single biggest failure point and is cascading into almost every work.  
+**3 biggest weaknesses & hands‑free fixes**
+1. **Brain error overload** – frequent crashes stop content generation.  
+   *Fix:* Deploy an auto‑restart watchdog that monitors the brain’s health every 30 seconds, rolls back to the last stable snapshot, and queues failed jobs for re‑processing without human touch.
+2. **Auditor & audit_process overload (84 + 8 errors)** – audits are bottlenecked, causing posts to be flagged or dropped.  
+   *Fix:* Switch to a rule‑based AI auditor that runs in a stateless container; pre‑load validation rules and let it auto‑approve any item that passes a confidence > 95 % threshold, logging only exceptions for later review.
+3. **Telegram channel flood (28 + 1 errors)** – posting limits and duplicate 
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔔 PENDING MANUAL: 308 items (0 remind hone wale)
    • [fix_order] [live:bluesky] Remove the post from the live feed.
-   • [fix_order] [live:devto] delete
+   • [fix_order] [live:devto] Remove the incomplete post from the live feed.
    • [setup] pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakt
    • [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 4
-   • [fix_order] [live:telegram_channel] Rewrite with unique value proposition specific to Telegram channel
+   • [fix_order] [live:telegram_channel] Reformat the post to include a proper title, concise description, 
    • [fix_order] [live:affiliate_deals] Rewrite the post to clearly state the offer, correct grammar, and r
    +302 more (/reminders)
 
