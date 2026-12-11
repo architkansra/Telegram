@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 23:41 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 40 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 23:44 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 41 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T15:46] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a newsletter announcement, not a proper, complete post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T16:00] live manager: duplicate - The post content is essentially a duplicate of the affiliate_deals telegram post (t.me/saanchitagents/16) and is not a distinct, original piece.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 40 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T17:57] live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a promotional message, making it unusable for readers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and do not repost it. If a proper version exists elsewhere, link to that instead.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T18:12] live manager: garbled - The post content is incoherent, contains repeated fragments, and lacks a clear, complete message, making it unusable for readers.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and replace it with a properly formatted, unique article.
   - manager action: escalated: human deep-check pending
 
