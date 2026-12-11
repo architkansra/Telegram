@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 18:58 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 19:02 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T12:18] live manager: garbled - The post content is incoherent and appears to be a broken copy of a promotional message, lacking clear structure and context.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and do not repost it.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T12:24] live manager: garbled - The post text is incomplete and contains abrupt, disjointed fragments that make it unreadable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T13:20] live manager: broken - The post content is incomplete and garbled, lacking clear structure and context.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T13:30] live manager: garbled - The post contains incomplete and confusing phrasing such as "2 subscribers AI agents se automated earning — roz free tips" which makes it hard to understand.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Rewrite the post to be clear, complete, and human‑friendly, removing any garbled or incomplete sentences and ensuring the call‑to‑action is concise an
   - manager action: escalated: human deep-check pending
 
