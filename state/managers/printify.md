@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: printify
 
-Updated: 14:57 IST | Aaj: 0 posted / 41 failed / 0 draft
+Updated: 15:01 IST | Aaj: 0 posted / 41 failed / 0 draft
 Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T07:01] dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): UnboundLocalError: cannot access local variable 'blueprint_id' where it is not associated with a value
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: executor code check karo - approve karne se pehle pakda gaya
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T07:01] execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -50,6 +45,11 @@ Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 - [2026-12-11T09:22] execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T09:31] brains ne approve nahi kiya (topic: Reconstructing molecular structures with AI - OpenAI) - post BLOCK
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: Mistral deep-check pending
 
 
