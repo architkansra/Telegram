@@ -1,7 +1,3 @@
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 22 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T12:20:18Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 24 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T12:21:56Z"}
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-11T12:22:02Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-11T12:22:03Z"}
 {"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-11T12:22:03Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-11T12:22:03Z"}
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-11T12:22:28Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-11T19:40:30Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a newsletter link, lacking a clear, human‑written description of the work.", "heal": "Remove the post from the live feed and replace it with a properly formatted, complete description of the AI Earning Tips content.", "ts": "2026-12-11T19:40:30Z"}
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-11T19:42:25Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/stars_paid_media.md: HTTP 500", "heal": "", "ts": "2026-12-11T19:47:57Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/suggested_posts.md: HTTP 500", "heal": "", "ts": "2026-12-11T19:48:02Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating it is incomplete and garbled.", "heal": "Remove the post from the live feed and replace it with a complete, properly formatted version once the full text is available.", "ts": "2026-12-11T19:49:22Z"}
+{"type": "error", "work": "affiliate_deals", "detail": "live manager: duplicate - Same title and content as other live posts (stars_paid_media and telegram_channel)", "heal": "Remove this post from the live feed", "ts": "2026-12-11T19:49:53Z"}
