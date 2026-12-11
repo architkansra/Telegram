@@ -64,12 +64,12 @@
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Remove the duplicate content and ensure the post is unique.",
+      "title": "[live:affiliate_deals] Remove the work/account name from the post to avoid duplication.",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T13:53:08Z"
+      "last_seen": "2026-12-11T14:13:16Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -78,7 +78,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T14:11:02Z"
+      "last_seen": "2026-12-11T14:12:45Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -2493,6 +2493,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T14:11:25Z",
+  "updated": "2026-12-11T14:13:25Z",
   "last_digest": 1796990531.2343824
 }
