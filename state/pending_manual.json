@@ -27,15 +27,6 @@
       "status": "open"
     },
     {
-      "id": "setup:pinterest:execution failed: client error '401 unauthorized' for url 'h",
-      "title": "pinterest: setup/secret fail - execution failed: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'\nFor ",
-      "category": "setup",
-      "since": "2026-12-11T09:18:43Z",
-      "last_reminded": 1796990531.2368257,
-      "status": "done",
-      "resolved": "auto: setup error ledger me nahi raha"
-    },
-    {
       "id": "setup:pinterest:account watcher: published link dead/nahi khul raha (http 40",
       "title": "pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'",
       "category": "setup",
@@ -46,12 +37,12 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Rewrite the post to provide a clear, human\u2011friendly description of the AI earning tips, including a concise call\u2011to\u2011action and proper punctu",
+      "title": "[live:telegram_channel] Rewrite the post to provide a clear, complete description of the AI earning tips, include proper links, and remove any garbled or duplicated",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T14:06:13Z"
+      "last_seen": "2026-12-11T14:16:58Z"
     },
     {
       "id": "user:9a727793f79f",
@@ -69,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T14:14:52Z"
+      "last_seen": "2026-12-11T14:16:51Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -105,7 +96,7 @@
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T14:09:32Z"
+      "last_seen": "2026-12-11T14:17:03Z"
     },
     {
       "id": "user:1796972621",
@@ -2484,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T14:15:30Z",
+  "updated": "2026-12-11T14:17:16Z",
   "last_digest": 1796990531.2343824
 }
