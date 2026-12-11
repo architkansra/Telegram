@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 14:07 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 2 | Events: 0 | autofix 0 / manual 0 / escalate 2
+Updated: 14:11 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
 
-## Fails & wajah (2 recent)
-
-- [2026-12-10T23:54] live manager: broken - Post is a generic WordPress.com placeholder ('A bright idea, coming soon... Log in Start a website') not a real published article.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with actual human-written content specific to this work, or delete this placeholder post.
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (1 recent)
 
 - [2026-12-10T23:58] live manager: garbled - Post contains only WordPress.com default marketing placeholder text ('A bright idea, coming soon Build a website...'), not actual published content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
