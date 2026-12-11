@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796955910",
+      "title": "[live:telegraph] Complete the cut-off final sentence (likely 'stochasticity of molecular motion') and republish the full article",
+      "category": "fix_order",
+      "since": "2026-12-11T02:25:10Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796955895",
+      "title": "[live:stars_paid_media] Delete this post immediately; it exposes backend embed code to viewers.",
+      "category": "fix_order",
+      "since": "2026-12-11T02:24:55Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796955669",
       "title": "[live:telegraph] Restore the full article text or truncate cleanly at a logical paragraph break with a proper ending",
       "category": "fix_order",
@@ -1635,6 +1651,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T02:22:21Z",
+  "updated": "2026-12-11T02:26:27Z",
   "last_digest": 1796955317.0555193
 }
