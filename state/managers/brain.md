@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 22:57 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 84 | Events: 0 | autofix 5 / manual 0 / escalate 5
+Updated: 23:00 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 85 | Events: 0 | autofix 5 / manual 0 / escalate 5
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T16:04] groq: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T16:11] nim: ReadTimeout
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -44,4 +40,8 @@ Errors (ledger): 84 | Events: 0 | autofix 5 / manual 0 / escalate 5
 - [2026-12-11T17:05] sambanova: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
+
+- [2026-12-11T17:28] cohere: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
 
