@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796971052",
+      "title": "[live:stars_paid_media] Replace broken embed with the actual Telegram post content (text, media, caption) from saanchitagents/12, or fix widget render",
+      "category": "fix_order",
+      "since": "2026-12-11T06:37:32Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796971041",
+      "title": "[live:social] Republish with the intended social post content; ensure body text, hashtags, and media are present before going live.",
+      "category": "fix_order",
+      "since": "2026-12-11T06:37:21Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796971034",
+      "title": "[live:telegraph] Restore the full published article text; ensure the final sentence/paragraph is complete and not truncated.",
+      "category": "fix_order",
+      "since": "2026-12-11T06:37:14Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796970559",
       "title": "[live:stars_paid_media] Replace with actual Telegram post content or proper embed that renders correctly",
       "category": "fix_order",
@@ -77,14 +101,6 @@
       "title": "[live:stars_paid_media] Replace with actual post content: either the rendered Telegram embed (if JS executes) or the text/media from saanchitagents/12",
       "category": "fix_order",
       "since": "2026-12-11T05:59:33Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796968754",
-      "title": "[live:social] Republish with the intended social post content; ensure body text, media, and metadata are fully loaded before going live.",
-      "category": "fix_order",
-      "since": "2026-12-11T05:59:14Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -2466,6 +2482,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T06:34:17Z",
+  "updated": "2026-12-11T06:38:20Z",
   "last_digest": 1796966153.550015
 }
