@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 18:53 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 18:57 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 32 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T12:24] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional message, lacking clear structure and proper formatting.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if needed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T12:25] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional message, lacking clear structure or meaningful information.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T13:20] live manager: garbled - The post contains broken, incomplete sentences and unclear formatting.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to a clear, concise, human‑written description: remove duplicate phrases, correct punctuation, and present the newsletter link and Te
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T13:26] live manager: duplicate - The post is a duplicate of the post from the 'stars_paid_media' work.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Delete the 'affiliate_deals' post.
   - manager action: escalated: human deep-check pending
 
 
