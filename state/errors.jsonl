@@ -1,5 +1,3 @@
-{"type": "error", "work": "watchdog", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-10T23:06:12Z"}
-{"type": "error", "work": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'", "heal": "post delete/fix karo - agli cycle repost karegi", "ts": "2026-12-10T23:06:15Z"}
 {"type": "error", "work": "wordpress", "detail": "live manager: off_topic - This is WordPress.com's default landing page marketing copy, not an actual published post for the work.", "heal": "Replace with real editorial content specific to this work; remove generic platform boilerplate.", "ts": "2026-12-10T23:06:28Z"}
 {"type": "error", "work": "bluesky", "detail": "live manager: other - No Bluesky post content provided for evaluation — cannot judge missing post", "heal": "Provide the actual Bluesky post URL or full text content to evaluate", "ts": "2026-12-10T23:06:34Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at the end: 'Source: EY, \"The Agentic AI Paradox: Control Isn't a Brake, It''", "heal": "Republish the complete article with the full source citation and any missing concluding sections.", "ts": "2026-12-10T23:06:48Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "social", "detail": "live manager: broken - Live post content is missing/empty — nothing to evaluate.", "heal": "Provide the actual published post text for review.", "ts": "2026-12-11T07:19:59Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: broken - Post shows raw Telegram embed code instead of rendered content — viewers see script tags, not the actual message.", "heal": "Replace with the actual Telegram post content (text, media, caption) that the embed should display, or delete if the embed cannot be rendered properly.", "ts": "2026-12-11T07:20:17Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-11T07:20:20Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 401", "heal": "", "ts": "2026-12-11T07:23:38Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 410", "heal": "", "ts": "2026-12-11T07:23:38Z"}
