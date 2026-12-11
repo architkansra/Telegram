@@ -1,44 +1,46 @@
-📊 MASTER REPORT — 11 Dec 2026, 07:13 IST (har 30 min) | build 4227536
+📊 MASTER REPORT — 11 Dec 2026, 07:45 IST (har 30 min) | build 0d2289e
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 3 min pehle
+🤖 Bot: ALIVE (9 min pehle run)
+⚙️ Last Actions: in_progress, 9 min pehle
 🔁 Runs 24h: 29 ok / 0 fail / 0 cancel (24h)
-⏳ Queued: 2
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 2 / failed 7 / draft 0 (planned ~53.5)
+📊 Aaj: posted 2 / failed 10 / draft 0 (planned ~53.5)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 29 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | GitHub ✅ (🧊 cooldown: Groq, GitHub)
+🧠 Brain 24h: 🔴 30 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | GitHub ✅ (🧊 cooldown: Gemini, Groq, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
-⏰ Missed: sab on-time ✅
+⏰ Missed: wordpress (7h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (audit_process x58, stars_paid_media x35, telegraph x34) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (audit_process x58, stars_paid_media x39, telegraph x36) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 20🟢 0⚠️ 0🔴 managers
    🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
-   ⚠️ pending manual kaam: 194 (/reminders se list)
-   ⚠️ escalations pending (manual/Mistral): x x20, watchdog x14, social x13, suggestion_manager x12, devto x10, telegraph x10
+   ⚠️ pending manual kaam: 202 (/reminders se list)
+   ⚠️ overdue works: wordpress (7h)
+   ⚠️ escalations pending (manual/Mistral): x x20, auditor x16, suggestion_manager x12, devto x10, telegraph x10, wordpress x10
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🧑‍💼 MANAGERS (1 works me dikkat, 2 theek):
-   🔴 printify (6/day): 0✓/7✗
+🧑‍💼 MANAGERS (2 works me dikkat, 2 theek):
+   🔴 wordpress (5/day): 0✓/0✗, 7h se run nahi
+   🔴 printify (6/day): 0✓/10✗
    🟢 Theek: telegraph (4/day), stars_paid_media (4/day)
    🔗 telegraph (4/day): 1✓ - https://telegra.ph/Reconstructing-molecular-structures-with-AI---OpenA
    🔗 stars_paid_media (4/day): 1✓ - https://t.me/saanchitagents/12
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - stars_paid_media x11, telegraph x9, printify x8
-   events: manager_escalate x200
+💣 BOMBS 24h: 60 total - stars_paid_media x14, telegraph x12, printify x11
+   events: manager_escalate x191, radar_source x3, post_retry x2, post_gate_remake x1, drafted x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -59,8 +61,8 @@ Works: 2 total (round-robin, har work ~2 ghante me peek hota hai)
 Orders: 2 fix/delete (bombs + reminders me bhi gaye)
 
 🔴 Theek-karo/hatao orders:
-- [stars_paid_media]: FIX (broken): Post shows raw Telegram embed script code instead of rendered content — viewer sees garbage HTML/JS
-- [telegraph]: FIX (broken): Post cuts off mid-sentence at 'the inherent stochastici' — clearly truncated/incomplete.
+- [stars_paid_media]: FIX (garbled): Published raw Telegram embed script code instead of actual post content
+- [telegraph]: FIX (broken): Post ends abruptly mid-word: 'the inherent stochastici' — clearly cut off before completing 'stochasticity' or 
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -71,27 +73,27 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (4-brain council, har 30 min naya focus):
-Updated: 07:13 IST | Focus: BUG HUNT | Brains bole: 2/4 | Round: 62
+Updated: 07:45 IST | Focus: HANDS-FREE MONEY MAKING | Brains bole: 1/4 | Round: 68
 
-**AGREEMENT:** Top 3 offenders = `stars_paid_media` (11), `telegraph` (10), `printify` (10) = 50% of all bombs. Root cause = external API brittleness (rate limits, schema drift, timeout rigidity) + cascading auditor/brain false positives. Both brains converge on: universal resilience wrapper, auditor→advisory with auto-fix, stars idempotency hardening.
-**DISAGREEMENT:** None material. Gemini frames it as "payload rejections"; Nim frames as "non-deterministic latency + static timeouts" — same problem, different lens. Nim's execution timeline is more granular; Gemini's error grouping is sharper.
-**ACTION LIST (Priority Order):**
-1. Deploy `ResilientAPI` wrapper (exponential backoff, circuit breaker, idempotency, schema validation) on `telegraph` + `printify` today.
-2. Switch `auditor` to advisory mode: severity="warn" + 3 auto-fix hints (trim, fallback image, retry) on top 5 rules today.
-3. Migrate `stars_paid_media` to idempotency keys (hash work_id+action+minute) + webhook dedupe + persisted state machine tomorrow.
-4. Roll `ResilientAPI` to `bluesky`, `devto`, `gumroad`, `social` by day 3.
-5. Add circuit-breaker dashboard + alert-on-open by day 4.
+**Consensus:** Teeno add-ons system ke architecture me fit hain — affiliate layer monetization deta hai, lead magnet funnel banata hai, repurpose reach badhata hai. Koi fundamental conflict nahi; sequence hi critical hai.
+**Disagreement (Internal Trade-off):** Nim ne teenon ko parallel daala hai. Reality: GitHub Actions minutes limited hain. Affiliate injection *pehle* chahiye (har content pe lagta hai), lead magnet *baad* me (sirf published works pe), repurpose *last* me (bandwidth heavy). Saath-saath chalane se queue block hogi.
+**Action List (Priority Order):**
+1. `affiliate_injector` workflow banao + `config/affiliate_rules.yaml` seed karo (keywords → URLs), tick 2 pe hook karo `audit_manager` se link health check ke saath.
+2. `lead_magnet_factory` workflow banao template ke saath, `published_works/latest.json` ko trigger banao, tick 12 pe `live_manager` conversion webhook se jodo.
+3. `repurpose_pipeline` workflow banao 5 formats ke liye, `config/repurpose_targets.yaml` me rate-limits daalo, tick 14 pe `master` backlink index % report ke saath.
+4. Har naye bomb category (`affiliate_injector`, `lead_magnet`, `repurpose`) ko `bombs/` registry me add karo aur `brain` council se auto-PR approval rule set karo.
+5. GitHub Actions matrix strategy laga ke teenon jobs ko sequential stages me chalao (inject → magnet → repurpose) taaki minutes bachein aur failure isolation rahe.
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 194 items (68 remind hone wale)
-   • [fix_order] [live:telegraph] Restore the full ending of the article; ensure the final sentence and any
-   • [fix_order] [live:stars_paid_media] Replace with actual post text/media from saanchitagents/12 or dele
-   • [fix_order] [live:telegraph] Restore the full article text; ensure the piece concludes properly with c
-   • [fix_order] [live:stars_paid_media] Replace with actual post content or delete if no content exists
-   • [fix_order] [live:telegraph] Complete the cut-off sentence ending 'stochasticity' and finish the parag
-   • [fix_order] [live:stars_paid_media] Replace with actual published post content or remove broken embed 
-   +188 more (/reminders)
+🔔 PENDING MANUAL: 202 items (0 remind hone wale)
+   • [fix_order] [live:telegraph] Restore the full ending of the post; ensure the final sentence completes 
+   • [fix_order] [live:stars_paid_media] Replace with actual human-written post content from the Telegram m
+   • [fix_order] [live:telegraph] Complete the cut-off sentence and restore full article ending
+   • [fix_order] [live:stars_paid_media] Replace with actual post content or remove broken embed code
+   • [fix_order] [live:telegraph] Republish with complete final paragraph; ensure full sentence closure and
+   • [fix_order] [live:stars_paid_media] Replace with actual post content from Telegram post saanchitagents
+   +196 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
