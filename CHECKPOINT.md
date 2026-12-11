@@ -2263,7 +2263,19 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
-### Round 144 — DEEP AUDIT AUTOPILOT: 4 ROUNDS, 4 FINDINGS FIXED
+### Round 145 — DEEP AUDIT AUTOPILOT: 25 ROUNDS COMPLETE, 1 FIX
+- R1-5 (static): ast sab py files OK, pyflakes real errors 0 (sirf harmless duplicate-import shadows), bomb_scan 0 risky, removed platforms (gumroad/printify/tumblr/mistral) code/yml me koi remnant nahi, TODO/FIXME/HACK 0.
+- R6-7 (cross-module attrs): 5 suspects (auditor/main/managers me "reminder.py"/"works.py", poke me "watchdog.yml") sab string-literal false positives — heal-messages aur workflow paths, code references nahi. CLEAN.
+- R8-9 (wiring + secrets): 19 works, sab EXECUTORS me mapped (16 direct + 3 checklist→DRAFT_EXECUTOR fallback by design — suggested_posts/ads_revenue/github_sponsors checklist-kind hai, exec_draft sahi); required-secrets vs config getenv full match. CLEAN.
+- R10 (FIX): account_watcher publish_domains me "raw.githubusercontent.com" missing tha — teepublic apna live design-link isi host pe deta hai, watcher usko "non-publish link" samajh ke link-alive check skip kar deta tha (dead design detect nahi hota tha). Add kiya — teepublic posts ab bhi alive-check honge.
+- R11-12 (deps/env): requirements.txt ke sab 6 packages code me use hote (PyNaCl RESTORE.md decrypt ke liye reserved — workflow install safe); bot.yml/watchdog.yml dono requirements install karte. CLEAN.
+- R13 (docs): README 19-works table current (19 CATALOG matches); SETUP.md Tumblr line stale-marked but [x] done tick (harmless tracker history); RESTORE.md Mistral section already REMOVED-marked. CLEAN.
+- R14 (dead code): 9 candidates me 8 false positives (radar SOURCES tuple refs, auditor _ledger_error_counts wrapper, executors _split_tweets X-reserved, main _card_tag Round 144 me fixed + referenced via call). CLEAN.
+- R15-18 (state schema/logic re-read): posted_slugs/content_hashes sirf works.py likhta (history 50/fp 20 cap sahi), account_watcher/audit_manager read-only; har propose path (normal + wordpress special + teepublic batch) slug/history writes consistent; approvals.py executor-missing safe string return (crash nahi); agents/base retry (3x, quota-marker abort) + link verification + result reporting fail-safe. CLEAN.
+- R19-21 (radar/reminder/poke re-read): radar 6 sources gather+errorbox+cache+fallback solid; reminder add_item/_save_pending tmp+os.replace atomic; poke watchdog.yml run-name string hi hai (workflow ref). CLEAN.
+- R22-23 (workflows): bot.yml pip install + secrets match; poke.yml 1-min dispatch — ROUND VERIFIED pehle bhi. CLEAN.
+- R24-25 (final sweep): pyflakes re-run 0 real, bomb_scan 0 risky, ast re-run OK. NET RESULT: 25 rounds me 1 asli fix (teepublic link-alive check). Sab aur layers pehle ke rounds me already hardened.
+
 - Round 1 (static): ast + pyflakes (real errors) + bomb_scan full repo - CLEAN, 0 risky.
 - Round 2 (dead refs): reminder.py SEED_ITEMS me stale itchio_payout/apify_payout seeds (itch payout done, apify parked) - hatake "promotion" seed add kiya; main.py /remind usage me stale Printify example - live example se replace; executors.py me dead manual-click stack (PUBLISH_GUIDES stale itchio guide + _manual_click_note + MANUAL_CLICK_JOBS) - deleted, exec_draft simplified.
 - Round 3 (logic + cross-module): ASLI BUG PAKDA - main.py:76 _card_tag() deleted executors.MANUAL_CLICK_JOBS ko refer kar raha tha (pyflakes cross-module nahi pakta) - card me "1-CLICK MANUAL" tag dead code se crash hota jab manual job aata; _card_tag ab hamesha ZERO-CLICK tag (sahi - sab works ab zero-click). Unit tests: wordpress dupe round-skip PASS, fresh-topic passes guard PASS, teepublic batch dupe-skip PASS (Quote A duplicate in-batch skip, 3 unique + events).
