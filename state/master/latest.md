@@ -1,31 +1,30 @@
-📊 MASTER REPORT — 12 Dec 2026, 05:13 IST (har 30 min) | build 237d354
+📊 MASTER REPORT — 12 Dec 2026, 05:24 IST (har 30 min) | build fe68025
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (8 min pehle run)
-⚙️ Last Actions: in_progress, 42 min pehle
-🔁 Runs 24h: 13 ok / 0 fail / 16 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
+🤖 Bot: ALIVE (2 min pehle run)
+⚙️ Last Actions: in_progress, 2 min pehle
+🔁 Runs 24h: 12 ok / 0 fail / 17 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 18 / failed 50 / draft 1 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 93 fail - 🔴 content ruk sakta hai
+🧠 Brain 24h: 🔴 94 fail - 🔴 content ruk sakta hai
 🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x93, auditor x81, stars_paid_media x40) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x94, auditor x80, stars_paid_media x40) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 42 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
-   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, telegram_channel x19, expiry x16
+   ⚠️ escalations pending (human/manual): telegraph x20, telegram_channel x20, stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -39,8 +38,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x16, pages x10, telegram_channel x5
-   events: manager_escalate x189, draft_retry x5, radar_source x3, campaign_start x3
+💣 BOMBS 24h: 60 total - brain x16, pages x11, stars_paid_media x5
+   events: manager_escalate x200
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -58,7 +57,10 @@ Issues: 1 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 8 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 0 fix/delete (bombs + reminders me bhi gaye)
+Orders: 1 fix/delete (bombs + reminders me bhi gaye)
+
+🔴 Theek-karo/hatao orders:
+- [stars_paid_media]: FIX (garbled): The post content is incoherent and appears to be a broken or incomplete copy of a promotional message.
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -69,13 +71,13 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 05:13 IST | Focus: HANDS-FREE MONEY MAKING | Independent reports: 1/13 | Round: 173
+Updated: 05:24 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 1/13 | Round: 161
 
 ### nim
-1. **Auto-compile top posts into paid Gumroad/Notion templates** → pehla step: GitHub Action jo har Sunday top-5 articles (views>1k) ka Markdown bundle bana ke Gumroad draft product create kare via API (zero manual, zero cost)
-2. **Smart affiliate link rotator at CDN edge** → pehla step: Cloudflare Worker deploy karo jo har outbound link ko geo/device ke hisaab se best-paying affiliate ID se rewrite kare before serve (ToS-safe, $0)
-3. **RSS-to-newsletter licensing pipeline** → pehla step: RSS feed me `licensing: true` tag add karo + GitHub Action jo har naye post ko Beehiiv/Substack partner API pe auto-pitch kare with rev-share terms (hands-free syndication)
-**Sabse toota: Auditor + Brain bombs (174/400) = core reliability layer fail ho raha har cycle, naye revenue streams se pehle ye fix chahiye warna naya bhi tootega**
+1. Pre-publish "triple-lock" gate: har work ko auditor + brain + format-validator (links, images, char-limits, alt-text) teenon se PASS karna padega, tabhi publish API call jayega - fail hua to auto-quarantine + retry queue mein daal do
+2. Post-publish 2-min watchdog: publish hone ke baad 120 sec tak live URL check karega (HTTP 200, content match, no 404/500, schema valid) - fail to auto-delete + alert + corrected version re-push karega bina human ke
+3. Self-healing prompt patches: common bombs (missing alt, broken UTMs, wrong CTA format, hashtag limit) ke liye pre-trained micro-prompts jo brain/auditor ko auto-inject karke content fix kar dete hain pehle attempt se pehle
+Sabse toota: **auditor (80) + brain (94) bombs** - ye do core validation engines hi galat content approve kar rahe hain, baaki sab symptoms hain
 
 ━━━━━━━━━━━━━━━━━━━━
 
