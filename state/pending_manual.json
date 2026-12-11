@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796952550",
+      "title": "[live:telegraph] Complete the cut-off sentence ending 'stochasticity' and finish the paragraph, or remove the incomplete fragment entirely",
+      "category": "fix_order",
+      "since": "2026-12-11T01:29:10Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796952543",
+      "title": "[live:stars_paid_media] Replace with actual published post content or remove broken embed code",
+      "category": "fix_order",
+      "since": "2026-12-11T01:29:03Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796952371",
       "title": "[live:telegraph] Remove duplicate title line; complete the cut-off sentence at 'inherent stochasticity' and ensure full post body is published",
       "category": "fix_order",
@@ -1507,6 +1523,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T01:26:55Z",
+  "updated": "2026-12-11T01:29:56Z",
   "last_digest": 1796944362.0771444
 }
