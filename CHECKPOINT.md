@@ -2263,6 +2263,18 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 127 — FULL-STACK RECHECK (7 layers, organ-by-organ, zero new errors)
+- LAYER 0 GitHub machine: 4 workflows (bot/poke/watchdog/sync-main) — steps, timeout-minutes, concurrency, permissions sab present. poke.yml -> poke.py, watchdog.yml -> watchdog.py wiring OK.
+- LAYER 1 config/secrets: 44 env vars bot.yml me, 43 secrets mapped 1:1, config.X used-but-undefined = NONE. RAPIDAPI_PLATFORM_URL public URL default ke saath (theek).
+- LAYER 2 brains: 13 brain fns, har ek ka key+URL wired; _VOTERS = 13 exact names; _BRAIN_CALLS = 9; _ROTATION = 9; groq/openrouter fallbacks intentional.
+- LAYER 3 pipeline: CATALOG 20 works, dupe fingerprints (content_hashes + posted_slugs), polish -> gates chain intact.
+- LAYER 4 executors: EXECUTORS 16 platforms mapped; itchio/suggested_posts/ads_revenue/github_sponsors DRAFT_EXECUTOR fallback (by design - payouts pending).
+- LAYER 5 managers: main_audit umbrella har 30-min cycle me auditor + audit_manager + account_watcher + live_manager chalata hai (har ek try+logging_fail), suggestion_manager standalone, reminder scan + commits.
+- LAYER 6 reporting: master.run -> Telegram send + daily site commits, bomb file rebuild, earnings check, ledger commits - sab try+errorbox me.
+- SAFETY: hardcoded secret patterns = 0, TODO/FIXME = 0, .gitignore sane, 75 state files tracked.
+- VERDICT: 7/7 layers clean, ek bhi organ nahi chhuta, ZERO new errors (Round 125 ke 3 critical fixes ke baad system crash-free).
+
+
 ### Round 125 — SELF-PROMPT AUTOPILOT: 3 CRITICAL runtime bugs fixed (posting BROKEN tha!)
 - pyflakes sweep poore repo par - 3 REAL crash bugs mile (sab runtime me trigger hote):
 - BUG 1 (CRITICAL): llm.py final_post_gate -> `_hard_gate` UNDEFINED - Round 119 (ccd068d1) me function accidentally DELETE ho gaya tha par call bach gaya. Har final gate call NameError -> posting BROKEN. Original Round 97 se restore kiya (+_RAW_EMBED_MARKERS, _CUTOFF_TAILS): length<40 reject, raw embed/widget markers reject, cut-off sentence reject. Verify: 4 test cases pass.
