@@ -14,7 +14,8 @@
       "category": "setup",
       "since": "2026-12-11T09:18:43Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:pinterest:execution failed: client error '401 unauthorized' for url 'h",
@@ -22,7 +23,8 @@
       "category": "setup",
       "since": "2026-12-11T09:18:43Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:pinterest:account watcher: published link dead/nahi khul raha (http 40",
@@ -30,23 +32,26 @@
       "category": "setup",
       "since": "2026-12-11T09:18:43Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Delete this broken embed-code artifact from the channel; republish the actual message text/media from saanchitagents/13 as a p",
+      "title": "[live:telegram_channel] Remove the post entirely and replace it with a proper, complete, human\u2011written description of the channel or its content.",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "last_seen": "2026-12-11T09:24:08Z"
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Replace with actual deal details: product name, price, discount, affiliate link, and human-readable description",
+      "title": "[live:affiliate_deals] Replace embed code with properly rendered Telegram widget or extract the actual deal text/image from saanchitagents/16 and republish as read",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "last_seen": "2026-12-11T09:23:50Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -54,7 +59,8 @@
       "category": "other",
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "last_seen": "2026-12-11T09:23:25Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -67,30 +73,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with the actual Telegram post content (text/media from saanchitagents/12) or delete this broken embed placeholder",
+      "title": "[live:stars_paid_media] Replace the raw embed code with either a properly rendered Telegram embed or the actual text/content from the referenced Telegram post (saan",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:16:49Z"
+      "last_seen": "2026-12-11T09:24:01Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Provide the actual live post content from the web for the social work/account so it can be properly judged",
+      "title": "[live:social] Provide the actual published post text/content so I can judge it.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:16:38Z"
+      "last_seen": "2026-12-11T09:23:55Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the truncated sentence: 'six months' and ensure the post ends properly.",
+      "title": "[live:telegraph] Remove the repeated headline prefix and complete the cut-off ending sentence.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:16:13Z"
+      "last_seen": "2026-12-11T09:23:40Z"
     },
     {
       "id": "user:1796972621",
@@ -2525,6 +2531,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T09:18:43Z",
+  "updated": "2026-12-11T09:24:17Z",
   "last_digest": 1796977194.7554867
 }
