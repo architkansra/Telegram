@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: pod_design_listing
 
-Updated: 15:03 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
+Updated: 15:04 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (8 recent)
-
-- [2026-12-11T01:35] post gate dono baar reject (remake ke baad bhi): Content is incomplete — cuts off mid-sentence at 'Sizes': XS–4XL (see si' in the Apparel specifications table, making it unusable for publishing
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: post cadence skip nahi hota - agli cycle fresh topic se regen hoga
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (7 recent)
 
 - [2026-12-11T02:37] post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
