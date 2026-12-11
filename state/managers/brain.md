@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 03:48 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 91 | Events: 0 | autofix 5 / manual 0 / escalate 5
+Updated: 03:55 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 92 | Events: 0 | autofix 4 / manual 0 / escalate 6
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T20:54] cohere: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T20:59] github_models: ConnectError
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -44,4 +40,8 @@ Errors (ledger): 91 | Events: 0 | autofix 5 / manual 0 / escalate 5
 - [2026-12-11T22:13] plugsky: ConnectTimeout
   - wajah (autofix): transient - agle run me auto-retry hoga
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-11T22:24] sambanova: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
 
