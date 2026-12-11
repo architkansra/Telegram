@@ -1,32 +1,31 @@
-📊 MASTER REPORT — 11 Dec 2026, 16:36 IST (har 30 min) | build 6adcb76
+📊 MASTER REPORT — 11 Dec 2026, 16:39 IST (har 30 min) | build db90a8e
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 49 min pehle
-🔁 Runs 24h: 28 ok / 0 fail / 1 cancel (24h)
+🤖 Bot: ALIVE (1 min pehle run)
+⚙️ Last Actions: in_progress, 2 min pehle
+🔁 Runs 24h: 27 ok / 0 fail / 2 cancel (24h)
 ⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 11 / failed 47 / draft 0 (planned ~53.5)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 76 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere ✅ | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brain 24h: 🔴 78 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere ✅ | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Cloudflare, SambaNova, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: wordpress (16h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x76, social x55, telegraph x55) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x78, telegraph x55, social x53) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 20🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 49 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 310 (/reminders se list)
    ⚠️ overdue works: wordpress (16h)
-   ⚠️ escalations pending (human/manual): suggestion_manager x20, audit_process x16, pod_design_listing x16, expiry x14, telegraph x10, telegram_channel x10
+   ⚠️ escalations pending (human/manual): auditor x20, suggestion_manager x20, pod_design_listing x16, expiry x14, pages x10, telegraph x10
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -42,8 +41,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - auditor x12, brain x7, telegraph x6
-   events: manager_escalate x190, live_delete_fail x10
+💣 BOMBS 24h: 60 total - auditor x11, brain x10, telegraph x6
+   events: manager_escalate x193, live_delete_fail x6, master_report x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -61,15 +60,10 @@ Issues: 1 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 8 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 6 fix/delete (bombs + reminders me bhi gaye)
+Orders: 1 fix/delete (bombs + reminders me bhi gaye)
 
 🔴 Theek-karo/hatao orders:
-- [stars_paid_media]: DELETE (garbled): The post content is incoherent and appears to be a broken or garbled copy of a promotional message, 
-- [telegram_channel]: FIX (garbled): The post content is truncated and contains incomplete sentences, making it unreadable and confusing for
-- [telegraph]: DELETE (broken): The article text is abruptly cut off mid‑sentence (“six mon”), indicating a broken or incomplete post.
-- [affiliate_deals]: DELETE (garbled): The post content is incomplete, disjointed, and lacks coherent information, making it unreadable and 
-- [bluesky]: DELETE (other): Unable to retrieve or verify the content of the live post for assessment.
-- [devto]: DELETE (broken): The post is truncated and incomplete, ending abruptly with "Google's Response In response to the recent resignat
+- [telegraph]: DELETE (broken): The article abruptly ends mid‑sentence, indicating a garbled or incomplete post.
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -80,12 +74,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 16:35 IST | Focus: DAILY TECH UPDATE - duniya ki nayi AI/tech/tools jo system ko better kar sakti hain | Independent reports: 1/13 | Round: 178
+Updated: 16:39 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 2/13 | Round: 161
 
+### groq
+**Most broken right now:** The **brain** module (78 errors) is the biggest leak – it’s the core that feeds every work, so its failures cascade into all other bombs.
+**Hands‑free guard ideas (priority order, 1‑line each)**  
+1. **Real‑time schema validator** – attach a lightweight JSON‑schema check to every output payload before it enters the queue; reject/auto‑requeue any record that deviates from the expected fields.  
+2. **Checksum‑based idempotency layer** – generate a hash of each work’s content + metadata; if the same hash appears within the last 30 min, auto‑drop it to stop duplicate posts.  
+3. **Self‑healing watchdog bot** – a separate micro‑service monitors error logs; on detecting a repeat error pattern (e.g., >5 same‑type failures in 2 cycles) it auto‑restarts the offending brain and reloads its config without human touch.  
+4. **Predictive anomaly scorer** – run a tiny ML mo
 ### cohere
-1. **AI-Driven Content Moderation**: Implement an advanced AI moderation system that can detect and flag potential errors or inappropriate content before it's posted. This system can learn from past mistakes and continuously improve, ensuring that every post is reviewed and approved automatically. 
-2. **Real-Time Error Detection and Correction**: Develop a feature that scans each post in real-time as it's being generated. This tool can identify common errors like spelling mistakes, incorrect links, or inappropriate language, and automatically suggest corrections. This way, you can catch and fix issues before they become public. 
-3. **Automated Post-Deployment Audit**: Create a post-deployment audit process that runs after each post is published. This audit can check for a set of predefined rules, such as ensuring the content is factually correct, checking for plagiarism, and verifying 
 
 ━━━━━━━━━━━━━━━━━━━━
 
