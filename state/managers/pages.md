@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 01:17 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
+Updated: 01:21 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (4 recent)
+## Fails & wajah (6 recent)
 
 - [2026-12-11T12:46] commit fail state/managers/rapidapi.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -18,6 +18,14 @@ Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T18:24] commit fail state/managers/affiliate_deal_post.md: HTTP 409
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T19:47] commit fail state/managers/stars_paid_media.md: HTTP 500
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T19:48] commit fail state/managers/suggested_posts.md: HTTP 500
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
