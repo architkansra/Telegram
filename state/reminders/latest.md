@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-11
 
-Updated: 14:31 IST | Pending manual: 311 | Naye scan me: 3
+Updated: 14:35 IST | Pending manual: 310 | Naye scan me: 3
 
 - [setup] brain: setup/secret fail - cloudflare: HTTP 401 (since 2026-12-11, id: setup:brain:cloudflare: http 401)
 - [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo (since 2026-12-10, id: expiry:PINTEREST_TOKEN)
