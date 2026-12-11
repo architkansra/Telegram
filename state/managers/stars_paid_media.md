@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 21:15 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 21:18 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:54] live manager: garbled - The post content is incoherent and appears to be a broken or duplicated version of the affiliate_deals post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:05] live manager: garbled - The post content is incoherent, contains repeated fragments, and lacks a clear, human‑readable message.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T15:31] live manager: garbled - The post content is disjointed and appears cut‑off, with repeated phrases and unclear structure.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, concise description of the AI earning tips, remove duplicate wording, and ensure proper formatting and links.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:46] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a newsletter announcement, not a proper, complete post.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed.
   - manager action: escalated: human deep-check pending
 
