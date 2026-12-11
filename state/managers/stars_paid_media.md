@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 02:42 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 02:45 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 43 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T17:51] live manager: duplicate|garbled - The post content is a garbled, duplicate of the Telegram link https://t.me/saanchitagents/16 and contains no clear, unique information.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T17:57] live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a promotional message, making it unusable for readers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 43 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T20:58] live manager: garbled - Title appears garbled and incomplete
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post title and description to be clear, complete, and human‑friendly, ensuring it accurately reflects the content and avoids duplicated or
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T21:13] live manager: duplicate|broken - The post content is a garbled, promotional snippet that duplicates the same message found in the Bluesky post and lacks coherent structure.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed and replace it with a properly formatted, original article that follows the work’s guidelines.
   - manager action: escalated: human deep-check pending
 
