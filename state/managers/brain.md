@@ -1,25 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 15:19 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 67 | Events: 0 | autofix 7 / manual 0 / escalate 3
+Updated: 15:23 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 70 | Events: 0 | autofix 5 / manual 1 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:20] sambanova: HTTP 402
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
-
-- [2026-12-11T09:23] gemini: HTTP 503
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
-
-- [2026-12-11T09:30] nim: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-11T09:40] gemini: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T09:40] plugsky: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -44,4 +28,20 @@ Errors (ledger): 67 | Events: 0 | autofix 7 / manual 0 / escalate 3
 - [2026-12-11T09:44] zai: ReadTimeout
   - wajah (autofix): transient - agle run me auto-retry hoga
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-11T09:51] cloudflare: HTTP 401
+  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to Mistral/manual
+  - manager action: escalated: human/Mistral ko over (report me likha hai)
+
+- [2026-12-11T09:51] ollama: HTTP 402
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T09:51] gemini: HTTP 503
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-11T09:51] sambanova: HTTP 402
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - manager action: escalated: Mistral deep-check pending
 
