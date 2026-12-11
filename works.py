@@ -202,6 +202,7 @@ class GenericWorkAgent(BaseAgent):
                 f"{self.work.name}: draft khali aaya - saare brains down/quota khatam?",
                 heal="agle run me auto-retry",
             )
+            return []
         approved = False
         if content:
             from llm import polish_until_approved
@@ -219,6 +220,13 @@ class GenericWorkAgent(BaseAgent):
                 )
                 return []
         if not content:
+            import errorbox
+
+            errorbox.record_event(
+                "polish_empty",
+                self.work.name,
+                "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry",
+            )
             return []
         state = state_store.load()
         hashes = state.setdefault("content_hashes", {}).setdefault(self.work.name, [])
@@ -257,6 +265,13 @@ class GenericWorkAgent(BaseAgent):
                     )
                     return []
                 if not content:
+                    import errorbox
+
+                    errorbox.record_event(
+                        "polish_empty",
+                        self.work.name,
+                        f"dupe-regen attempt {attempt} polish fail-closed (brains down) - agli cycle auto-retry",
+                    )
                     return []
                 fp = _content_fp(content)
                 if fp not in hashes:
