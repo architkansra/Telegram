@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 16:57 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
+Updated: 16:59 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (5 recent)
+## Fails & wajah (6 recent)
 
 - [2026-12-11T07:47] commit fail state/managers/hashnode.md: HTTP 500
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -22,6 +22,10 @@ Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T11:02] commit fail state/managers/suggested_posts.md: HTTP 409
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:28] commit fail state/managers/blog_article.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
