@@ -2,27 +2,30 @@
   "items": [
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with the actual text/media from telegram post saanchitagents/12, or delete this broken embed",
+      "title": "[live:stars_paid_media] Delete this broken embed code snippet; fetch and publish the actual content from t.me/saanchitagents/12 or remove slot.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "last_seen": "2026-12-11T07:14:20Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Republish with actual social content (caption, media, hashtags) or delete this empty slot.",
+      "title": "[live:social] Provide the actual published post text for review.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "last_seen": "2026-12-11T07:14:07Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the final sentence (likely \"six months\") or remove the incomplete trailing paragraph before republishing.",
+      "title": "[live:telegraph] Complete the cutoff sentence (likely 'six months') and remove the duplicate title line 'Reconstructing molecular structures with AI - OpenAI",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "open",
+      "last_seen": "2026-12-11T07:14:04Z"
     },
     {
       "id": "user:1796972621",
@@ -213,14 +216,6 @@
       "title": "[live:stars_paid_media] Replace with actual post text/media from the Telegram message saanchitagents/12",
       "category": "fix_order",
       "since": "2026-12-11T05:50:07Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796968197",
-      "title": "[live:social] Provide the actual published post text for review.",
-      "category": "fix_order",
-      "since": "2026-12-11T05:49:57Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -2554,6 +2549,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T07:11:43Z",
+  "updated": "2026-12-11T07:14:29Z",
   "last_digest": 1796966153.550015
 }
