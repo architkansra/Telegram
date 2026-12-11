@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 05:36 IST | Aaj: 0 posted / 2 failed / 0 draft
+Updated: 05:42 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 2 | Events: 0 | autofix 0 / manual 0 / escalate 2
 
 ## Fails & wajah (2 recent)
@@ -14,5 +14,3 @@ Errors (ledger): 2 | Events: 0 | autofix 0 / manual 0 / escalate 2
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - manager action: escalated: Mistral deep-check pending
 
-
-⚠️ Aaj fails > posts - upar wale fails ki wajah yahi hai, pehla fix karo.
