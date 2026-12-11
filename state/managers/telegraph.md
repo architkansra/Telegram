@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 07:58 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 36 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 08:07 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 37 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T01:17] live manager: broken - Post ends mid-word 'stochastici' (incomplete sentence) and has duplicate title line at top
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish complete article with proper ending and remove duplicate title line
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T01:22] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete publication
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 36 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T02:25] live manager: broken - Post ends mid-word 'stochastici' — cut off before completing the final sentence about thermal fluctuation and stochasticity
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the cut-off final sentence (likely 'stochasticity of molecular motion') and republish the full article
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T02:30] live manager: broken - Post cuts off mid-sentence at "stochastici" — incomplete word, unfinished thought
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off sentence: finish "inherent stochasticity" and close the paragraph with the intended explanation of how diffusion models map to mo
   - manager action: escalated: Mistral deep-check pending
 
