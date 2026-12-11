@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 21:37 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 39 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 21:42 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 40 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:23] live manager: broken - The post ends abruptly with an incomplete sentence: "In response to the recent resignation, a Google spokesperson stated t"
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Complete the missing conclusion, ensuring the article ends with a proper closing paragraph and correct any formatting issues.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:25] live manager: broken - The post ends abruptly with an incomplete sentence: "Google's Response In response to the recent resignation, a Google spokesperson stated t".
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 39 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T15:44] live manager: broken - The post is cut off mid-sentence and lacks completion, making it unreadable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the incomplete post from the platform.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T16:10] live manager: garbled - The post ends abruptly mid-sentence with incomplete content.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the incomplete post and replace it with a fully written, coherent article before reposting.
   - manager action: escalated: human deep-check pending
 
