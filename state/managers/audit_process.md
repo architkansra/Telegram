@@ -1,14 +1,14 @@
 # 🧑‍💼 MANAGER: audit_process
 
-Updated: 15:45 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 15:49 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 13 | Events: 0 | autofix 6 / manual 0 / escalate 4
 
 ## Fails & wajah (10 recent)
 
 - [2026-12-11T04:03] telegraph — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: works.propose dupe-check hamesha chalna chahiye - code check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T04:23] affiliate_deals — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
@@ -36,19 +36,19 @@ Errors (ledger): 13 | Events: 0 | autofix 6 / manual 0 / escalate 4
   - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T09:16] affiliate_deals — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: works.propose dupe-check hamesha chalna chahiye - code check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:16] pinterest — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: works.propose dupe-check hamesha chalna chahiye - code check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:16] telegram_channel — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: works.propose dupe-check hamesha chalna chahiye - code check karo
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:01] devto — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
