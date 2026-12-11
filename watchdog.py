@@ -156,7 +156,11 @@ def runs_24h_line() -> str:
             line += f" - ⚠️ {queued} QUEUED (stuck?)"
         if fail:
             line += " - 🔴 failures dekho"
-        if cancel >= 10:
+        elif ok == 0:
+            line += " - 🔴 koi run success nahi hua"
+        elif cancel >= 10 and fail == 0:
+            line += " - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)"
+        elif cancel >= 10:
             line += " - 🔴 cancels zyada (concurrency/skip issue)"
         return line
     except Exception as exc:

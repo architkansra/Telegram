@@ -2263,6 +2263,11 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 143 — DEEP AUDIT: CANCELS FALSE ALARM FIXED (root cause found)
+- Deep audit of "14 cancels" in master report: gh API pe bot.yml cancelled runs nikaale - sab workflow_dispatch runs, job duration EXACTLY 50min (timeout-minutes hit). Root cause: main() auto-restart loop run ko 50-min workflow timeout tak zinda rakhta hai, GitHub kill karta hai (conclusion "cancelled"), poke turant nayi dispatch karta hai. Ye DESIGN hai, error nahi - 0 bot failures.
+- False alarm fix: watchdog.py runs_24h_line() - ab fail==0 + cancels>=10 pe "info: 50-min timeout restarts (poke cycle, normal)" dikhega (red alarm nahi); red alarm sirf fail>0 ya ok==0 pe. Alarm ka matlab ab asli dikkat hogi.
+- Deep audit verdict table: cancels=FIXED (false alarm), garbled posts=bot auto-handle (live_delete working), brains quota=free-tier wait (koi fix nahi), pinterest=user (email wait), audience=user (promotion).
+- Verify: ast OK, pyflakes clean, bomb_scan 0 risky.
 ### Round 142 — WORDPRESS TOPIC-LEVEL DUPE GUARD
 - Root cause of 4 duplicate "How much water..." posts on wordpress: propose() ka dupe-check sirf `seen` (posted_slugs) pe tha, par sab candidates dupe hone pe fallback topic suffix ke saath republish hota tha + brain har baar alag content banata hai (content-hash alag -> pass).
 - Fix: works.py propose() me wordpress special-case - agar chosen topic ka slug already `seen` me hai to suffix-republish ki jagah round SKIP ("wordpress_topic_dupe" event). Public site pe duplicate articles kabhi nahi bana.
