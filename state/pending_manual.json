@@ -46,12 +46,12 @@
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Remove the post entirely and replace it with a full, human-written article that provides value to readers.",
+      "title": "[live:affiliate_deals] Delete this broken embed code post and publish proper affiliate deal content with title, description, and link",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:47:56Z"
+      "last_seen": "2026-12-11T09:51:14Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:47:50Z"
+      "last_seen": "2026-12-11T09:50:04Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -91,12 +91,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full text is available.",
+      "title": "[live:telegraph] Complete the cut-off sentence (likely \"six months\") and republish full article",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:47:54Z"
+      "last_seen": "2026-12-11T09:50:56Z"
     },
     {
       "id": "user:1796972621",
@@ -2491,6 +2491,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T09:48:12Z",
+  "updated": "2026-12-11T09:52:36Z",
   "last_digest": 1796977194.7554867
 }
