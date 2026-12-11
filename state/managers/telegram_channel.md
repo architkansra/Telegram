@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 17:39 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:41 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 14 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:34] live manager: broken - The post contains only an incomplete script tag without any meaningful content.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post entirely.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:38] live manager: broken - Raw Telegram embed code published instead of rendered post content
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T12:03] live manager: garbled - The post content is incomplete and appears to be a broken copy of a Telegram announcement, lacking proper structure and context.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if needed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T12:10] live manager: duplicate - The post content is identical to the bluesky post.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Replace the post with a unique version.
   - manager action: escalated: human deep-check pending
 
