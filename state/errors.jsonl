@@ -1,6 +1,3 @@
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-11T08:12:46Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: broken - Post ends mid-sentence ('six mon') — truncated.", "heal": "Complete the final sentence (e.g., 'six months') and republish.", "ts": "2026-12-11T08:17:33Z"}
-{"type": "error", "work": "social", "detail": "live manager: broken - Live post content is empty/missing — nothing to evaluate.", "heal": "Provide the actual published post text for review.", "ts": "2026-12-11T08:17:40Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - Live post shows raw Telegram embed script code instead of rendered content", "heal": "Replace with actual post content from saanchitagents/12 or fix embed rendering", "ts": "2026-12-11T08:17:50Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-11T08:17:53Z"}
 {"type": "error", "work": "pages", "detail": "commit fail state/managers/suggested_posts.md: HTTP 409", "heal": "", "ts": "2026-12-11T08:23:32Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a Telegram announcement, lacking a clear title, description, and actionable information.", "heal": "Remove the post from the live feed and replace it with a properly formatted, complete version that includes a clear title, description, and functional links.", "ts": "2026-12-11T13:33:42Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: duplicate - Same content appears in affiliate_deals post (t.me/saanchitagents/16).", "heal": "Remove this post entirely to avoid redundancy.", "ts": "2026-12-11T13:33:53Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 46 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T13:34:38Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 47 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T13:35:55Z"}
+{"type": "error", "work": "affiliate_deals", "detail": "live manager: duplicate - Same content appears in stars_paid_media and telegram_channel posts", "heal": "Remove this post from the live feed", "ts": "2026-12-11T13:36:26Z"}
+{"type": "error", "work": "devto", "detail": "live manager: garbled - The post ends abruptly with an incomplete sentence and lacks a proper conclusion, making it unreadable and incomplete.", "heal": "Remove the post from the live feed.", "ts": "2026-12-11T13:36:48Z"}
