@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796966608",
+      "title": "[live:stars_paid_media] Re-publish by extracting the real message content from https://t.me/saanchitagents/12 (text, media, caption) and posting that ",
+      "category": "fix_order",
+      "since": "2026-12-11T05:23:28Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796966594",
+      "title": "[live:social] Delete this empty publication slot; require actual content before republication",
+      "category": "fix_order",
+      "since": "2026-12-11T05:23:14Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796966587",
+      "title": "[live:telegraph] Complete the cut-off sentence and paragraph; restore full article text from source or delete if source unavailable",
+      "category": "fix_order",
+      "since": "2026-12-11T05:23:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796966407",
       "title": "[live:stars_paid_media] Replace with proper human-written post content describing the paid media campaign, or delete if no actual content exists",
       "category": "fix_order",
@@ -13,14 +37,6 @@
       "title": "[live:social] Republish with actual social post content",
       "category": "fix_order",
       "since": "2026-12-11T05:20:01Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796966397",
-      "title": "[live:telegraph] Complete the cut-off sentence and paragraph; restore full article text from source or remove if unrecoverable",
-      "category": "fix_order",
-      "since": "2026-12-11T05:19:57Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -413,14 +429,6 @@
       "title": "[live:telegraph] Complete the truncated sentence and restore the full article content after 'the inherent stochasticity'",
       "category": "fix_order",
       "since": "2026-12-11T03:54:07Z",
-      "last_reminded": 1796966153.5515902,
-      "status": "open"
-    },
-    {
-      "id": "user:1796961061",
-      "title": "[live:social] Delete this empty publication slot; require actual content before republication",
-      "category": "fix_order",
-      "since": "2026-12-11T03:51:01Z",
       "last_reminded": 1796966153.5515902,
       "status": "open"
     },
@@ -2274,6 +2282,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T05:21:01Z",
+  "updated": "2026-12-11T05:24:37Z",
   "last_digest": 1796966153.550015
 }
