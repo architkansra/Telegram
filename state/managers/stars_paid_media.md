@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 01:01 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 41 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 01:03 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 40 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
 
