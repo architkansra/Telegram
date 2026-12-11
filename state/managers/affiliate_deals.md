@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 15:38 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 12 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 15:41 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:16] live manager: broken - Post shows raw Telegram embed script tag instead of rendered deal content — viewers see code, not affiliate offer
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with actual deal details: product name, price, discount, affiliate link, and human-readable description
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T09:23] live manager: garbled - Post shows raw Telegram embed script code instead of rendered content — viewers see '<script async src=...>' not the actual deal.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 12 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T10:02] live manager: garbled - Published raw Telegram embed script code instead of actual affiliate deal content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace with proper affiliate deal post: product name, current price, original price, discount percentage, key features, and affiliate link
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T10:10] live manager: broken - Post contains only raw Telegram embed widget code instead of actual affiliate deal content
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Delete this post entirely - it's publishing raw HTML/JS embed code instead of rendered content or deal information
   - manager action: escalated: Mistral deep-check pending
 
 
