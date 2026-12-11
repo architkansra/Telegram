@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 13:23 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 3 | Events: 0 | autofix 0 / manual 0 / escalate 3
+Updated: 13:30 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 2 | Events: 0 | autofix 0 / manual 0 / escalate 2
 
-## Fails & wajah (3 recent)
-
-- [2026-12-10T23:27] live manager: broken - Content is default WordPress landing page placeholder text, not a real published article.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with a complete, human-written article specific to this work's topic.
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (2 recent)
 
 - [2026-12-10T23:54] live manager: broken - Post is a generic WordPress.com placeholder ('A bright idea, coming soon... Log in Start a website') not a real published article.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
