@@ -1,7 +1,3 @@
-{"type": "error", "work": "hashnode", "detail": "execution failed: Expecting value: line 1 column 1 (char 0)", "heal": "", "ts": "2026-12-11T04:22:48Z"}
-{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-11T04:22:50Z"}
-{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-11T04:22:52Z"}
-{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-11T04:22:53Z"}
 {"type": "error", "work": "audit_process", "detail": "affiliate_deals — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-11T04:23:55Z"}
 {"type": "error", "work": "audit_process", "detail": "pinterest — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-11T04:23:55Z"}
 {"type": "error", "work": "audit_process", "detail": "telegram_channel — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-11T04:23:55Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "audit_process", "detail": "devto — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha", "heal": "works.propose dupe-check hamesha chalna chahiye - code check karo", "ts": "2026-12-11T10:49:09Z"}
 {"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-11T10:49:31Z"}
 {"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-11T10:49:47Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 34 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T10:51:02Z"}
+{"type": "error", "work": "devto", "detail": "live manager: duplicate - The post is a duplicate of the one found on the affiliate_deals channel.", "heal": "Remove the duplicate post to avoid content overlap.", "ts": "2026-12-11T10:51:10Z"}
+{"type": "error", "work": "social", "detail": "live manager: duplicate - The post is a duplicate of the affiliate_deals post.", "heal": "Remove the duplicate content and re-write the post to ensure it is unique.", "ts": "2026-12-11T10:51:11Z"}
+{"type": "error", "work": "stars_paid_media", "detail": "live manager: duplicate - The post is a duplicate of the affiliate_deals post.", "heal": "Remove the Telegram link and the mention of Telegram in the post.", "ts": "2026-12-11T10:51:13Z"}
