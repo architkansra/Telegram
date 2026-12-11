@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 18:04 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 84 | Events: 0 | autofix 6 / manual 1 / escalate 3
+Updated: 18:07 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 85 | Events: 0 | autofix 5 / manual 1 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T12:22] plugsky: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T12:22] deepseek: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -44,4 +40,8 @@ Errors (ledger): 84 | Events: 0 | autofix 6 / manual 1 / escalate 3
 - [2026-12-11T12:33] groq: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T12:36] github_models: ConnectError
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
 
