@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: audit_process
 
-Updated: 21:07 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 0 | autofix 2 / manual 0 / escalate 8
+Updated: 21:11 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 0 | autofix 1 / manual 0 / escalate 8
 
-## Fails & wajah (10 recent)
-
-- [2026-12-11T10:01] devto — process violation [DRAFT]: draft khali aaya - saare brains down/quota
-  - wajah (autofix): pace slow karunga (interval badha)
-  - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
-  - manager action: pace fix skip (interval unknown)
+## Fails & wajah (9 recent)
 
 - [2026-12-11T10:26] bluesky — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
