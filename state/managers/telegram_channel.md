@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 21:27 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 32 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 21:32 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 33 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:06] live manager: garbled - The post contains incomplete sentences and awkward phrasing that make it unclear and robotic.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to provide a clear, human‑friendly description of the AI earning tips, including a concise call‑to‑action and proper punctuation. Ens
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:09] live manager: garbled - The post content is incoherent and appears to be a broken copy of a Telegram channel announcement, lacking clear structure and proper formatting.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 32 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T15:47] live manager: broken - The post contains garbled, incomplete sentences such as "2 subscribers AI agents se automated earning — roz free tips" which indicates a broken or poorly formatted entry.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, complete description of the AI earning tips, remove any duplicate promotional language, and ensure proper formatt
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T16:01] live manager: garbled - The post content is incomplete and appears cut off, lacking clear structure and proper formatting.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and do not repost it.
   - manager action: escalated: human deep-check pending
 
