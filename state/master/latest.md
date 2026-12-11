@@ -1,18 +1,18 @@
-📊 MASTER REPORT — 11 Dec 2026, 05:44 IST (har 30 min) | build 5c79138
+📊 MASTER REPORT — 11 Dec 2026, 05:49 IST (har 30 min) | build 7a741ad
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (5 min pehle run)
-⚙️ Last Actions: in_progress, 5 min pehle
+🤖 Bot: ALIVE (3 min pehle run)
+⚙️ Last Actions: in_progress, 3 min pehle
 🔁 Runs 24h: 29 ok / 0 fail / 0 cancel (24h)
-⏳ Queued: 2
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 0 / failed 1 / draft 0 (planned ~53.5)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 26 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | GitHub ✅ (🧊 cooldown: Gemini, Groq, GitHub)
+🧠 Brain 24h: 🔴 27 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
@@ -26,7 +26,7 @@
    🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
    ⚠️ pending manual kaam: 176 (/reminders se list)
    🔴 bomb tracker file missing - rebuild nahi ho raha
-   ⚠️ escalations pending (manual/Mistral): auditor x20, x x20, expiry x14, watchdog x10, devto x10, telegraph x10
+   ⚠️ escalations pending (manual/Mistral): auditor x20, x x20, social x16, expiry x14, brain x10, devto x10
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -35,8 +35,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - auditor x7, social x5, star_subscriptions x5
-   events: manager_escalate x191, radar_source x3, post_retry x2, new_day x1, reject x1
+💣 BOMBS 24h: 60 total - auditor x7, brain x5, social x5
+   events: manager_escalate x199, master_report x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -63,16 +63,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (4-brain council, har 30 min naya focus):
-Updated: 05:44 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Brains bole: 1/4 | Round: 50
+Updated: 05:49 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Brains bole: 2/4 | Round: 50
 
-**COUNCIL CONSensus: SYSTEM CRITICAL — MASTER DEAD, AUDITOR BLOCKING PIPELINE, 22 BOMBS/0 POSTED**
-**AGREEMENTS:** Master orchestration collapse is root blocker; Auditor false-positive flood is secondary blocker; All fixes must be zero-touch, auto-healing, telemetry-driven.
-**DISAGREEMENTS:** None — single-brain input, but logic holds across all failure vectors.
-**PRIORITY ACTION LIST (6/6):**
-1. Deploy Master Auto-Heal Loop: 60s health check, 2-miss failover to Brain-2 via Redis lock, replay pending works from Audit Manager, silent Telegram log.
-2. Activate Auditor Shadow Mode + Circuit Breaker: 10-cycle parallel run, auto-promote if shadow >95% pass & prod <50%, bypass on 3 consecutive bombs with 5-cycle cooldown.
-3. Harden Component Retry Gates: Exponential backoff (2/4/8m) + per-component circuit breakers for Bluesky, Devto, Printify, Social, Stars (2 bombs each) — auto-quarantine after 3 failures/cycle.
-4. Enforce Cycle Completion Contract: Every manager must emit `cycle_complete` event; missing event = auto-restart + alert; Master aggregates, zero tolerance.
+- All agree that the auditor is the single point of failure; disagreement on whether to replace or augment it.  
+- Consensus that token‑refresh automation is essential; some prefer a centralized vault, others a per‑service refresh micro‑service.  
+- Printify SKU sync is unanimously seen as a missing link, but debate remains on whether to pre‑create all SKUs or retry on demand.  
+**Priority action list (max 6 items)**  
+1. Deploy an audit‑circuit‑breaker with a lightweight “quick‑audit” fallback to keep the pipeline moving.  
+2. Implement a centralized token‑refresh service (vault‑backed) that auto‑refreshes and retries on 401 errors.  
+3. Launch a Printify SKU‑sync daemon that diffs local catalog and auto‑creates/updates missing SKUs.  
+4. Add a self‑healing retry queue for failed works, with exponential back‑off and max 3 attempts.  
 
 ━━━━━━━━━━━━━━━━━━━━
 
