@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796961620",
+      "title": "[live:stars_paid_media] Delete this broken post immediately - it publishes raw HTML/JS widget code rather than rendered content",
+      "category": "fix_order",
+      "since": "2026-12-11T04:00:20Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796961611",
+      "title": "[live:social] Provide the actual live post content for review, or publish missing content.",
+      "category": "fix_order",
+      "since": "2026-12-11T04:00:11Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796961602",
+      "title": "[live:telegraph] Complete the truncated sentence and restore the full article ending",
+      "category": "fix_order",
+      "since": "2026-12-11T04:00:02Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796961256",
       "title": "[live:stars_paid_media] Replace with the actual rendered post content from saanchitagents/12, not the embed script",
       "category": "fix_order",
@@ -1923,6 +1947,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T03:58:14Z",
+  "updated": "2026-12-11T04:01:28Z",
   "last_digest": 1796955317.0555193
 }
