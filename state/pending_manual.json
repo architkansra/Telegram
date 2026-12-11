@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "id": "user:a1574c625990",
+      "title": "[live:devto] Remove the duplicate post to avoid content overlap.",
+      "category": "fix_order",
+      "since": "2026-12-11T10:51:10Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
       "title": "pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakta",
       "category": "setup",
@@ -60,7 +68,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T10:49:11Z"
+      "last_seen": "2026-12-11T10:51:06Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -73,21 +81,21 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with actual post content from Telegram post saanchitagents/12, not the embed code",
+      "title": "[live:stars_paid_media] Remove the Telegram link and the mention of Telegram in the post.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T10:10:35Z"
+      "last_seen": "2026-12-11T10:51:13Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] remove the incomplete post from the live feed",
+      "title": "[live:social] Remove the duplicate content and re-write the post to ensure it is unique.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T10:47:10Z"
+      "last_seen": "2026-12-11T10:51:11Z"
     },
     {
       "id": "user:515e3bdd1d0c",
@@ -2475,6 +2483,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T10:49:52Z",
+  "updated": "2026-12-11T10:51:30Z",
   "last_digest": 1796977194.7554867
 }
