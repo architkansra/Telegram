@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 02:20 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 02:23 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:35] live manager: garbled - The post contains incomplete, unclear sentences and appears cut off, making it hard to understand.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to provide a clear, complete, and human‑friendly description of the AI Earning Tips offer, including proper punctuation, a concise he
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:40] live manager: duplicate - Same content appears in other live posts (t.me/saanchitagents/12 and /13).
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T19:49] live manager: duplicate - Same title and content as other live posts (stars_paid_media and telegram_channel)
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post from the live feed
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T20:52] live manager: garbled - The post contains incomplete sentences, odd formatting, and unclear references (e.g., "2 subscribers" and abrupt line breaks).
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Rewrite the post to be clear, complete, and human‑friendly, removing garbled text and ensuring it reads as a proper announcement with a concise call‑t
   - manager action: escalated: human deep-check pending
 
 
