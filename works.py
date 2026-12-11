@@ -65,6 +65,8 @@ CATALOG = [
          ["Best AI tools deals", "Automation gear picks", "Book deals for creators"]),
     Work("printify", "POD design listing", 14400, "design", ["PRINTIFY_TOKEN"],
          ["Motivational quote tees", "AI humor merch", "Minimalist slogan designs"]),
+    Work("teepublic", "TeePublic design", 21600, "design", [],
+         ["Motivational quote tees", "AI humor merch", "Minimalist slogan designs"]),
     Work("itchio", "itch.io product", 216000, "product", ["ITCHIO_API_KEY"],
          ["Notion-style templates", "Prompt packs", "Indie toolkits"]),
     Work("apify", "Apify actor spec", 604800, "spec", ["APIFY_TOKEN"],

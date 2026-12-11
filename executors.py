@@ -944,6 +944,95 @@ def _render_design_png(quote: str):
     return base64.b64encode(buf.getvalue()).decode()
 
 
+async def _commit_binary(path: str, data: bytes, label: str) -> str:
+    token = config.GITHUB_TOKEN
+    if not token:
+        return ""
+    encoded = base64.b64encode(data).decode()
+    url = f"https://api.github.com/repos/{config.GITHUB_REPO}/contents/{path}"
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    body = {"message": f"draft archive: {label}", "content": encoded, "branch": config.GITHUB_BRANCH}
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            response = await client.put(url, headers=headers, json=body)
+            if response.status_code == 422:
+                sha_response = await client.get(f"{url}?ref={config.GITHUB_BRANCH}", headers=headers)
+                if sha_response.status_code == 200:
+                    body["sha"] = sha_response.json()["sha"]
+                    response = await client.put(url, headers=headers, json=body)
+            if response.status_code >= 300:
+                import errorbox
+
+                errorbox.record_error(
+                    label,
+                    f"design commit fail {path}: HTTP {response.status_code}",
+                    heal="agli cycle fresh design banega",
+                )
+                return ""
+        return path
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            label,
+            f"design commit fail {path}: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agli cycle fresh design banega",
+        )
+        return ""
+
+
+def _tee_tags(topic: str) -> list:
+    words = re.sub(r"[^a-z0-9 ]", " ", topic.lower()).split()
+    stop = {"the", "a", "an", "for", "of", "and", "to", "in", "on", "with", "is", "are"}
+    tags = [w for w in words if w not in stop and len(w) > 2][:10]
+    for extra in ("ai", "funny", "tech", "quote", "gift"):
+        if len(tags) >= 15:
+            break
+        if extra not in tags:
+            tags.append(extra)
+    return tags or ["ai", "quote", "funny"]
+
+
+async def exec_teepublic(proposal: Proposal) -> str:
+    quote = _title(proposal)
+    slug = re.sub(r"[^a-z0-9]+", "-", quote.lower()).strip("-")[:50] or "design"
+    png_b64 = _render_design_png(quote)
+    if not png_b64:
+        path = await _archive(proposal)
+        return _archived(f"TeePublic design render fail (PIL missing). Draft safe: {path}", path)
+    png_bytes = base64.b64decode(png_b64)
+    date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    stamp = datetime.now(timezone.utc).strftime("%H%M%S")
+    png_path = f"drafts/teepublic/{date}-{stamp}-{slug}.png"
+    committed = await _commit_binary(png_path, png_bytes, "teepublic")
+    tags = _tee_tags(quote)
+    dl = (
+        f"https://raw.githubusercontent.com/{config.GITHUB_REPO}/{config.GITHUB_BRANCH}/{png_path}"
+        if committed
+        else "(design commit fail - agli cycle fresh banega)"
+    )
+    pkg = (
+        f"# TeePublic Upload Package: {quote}\n\n"
+        f"Title (80 chars max): {quote[:80]}\n"
+        f"Tags (comma separated): {', '.join(tags)}\n"
+        f"Default products: Mens T-Shirt, Womens T-Shirt, Sticker, Hoodie, Mug\n\n"
+        f"## Upload steps (2 min)\n"
+        f"1) https://www.teepublic.com/studio/new_design kholo\n"
+        f"2) Design PNG download: {dl}\n"
+        f"3) PNG upload karo, title/tags copy-paste karo\n"
+        f"4) Save & Submit - publish ho jayega\n\n"
+        f"Payout: teepublic.com/settings me PayPal email daalo (no minimum, har mahine ki 15 ko payment)\n"
+    )
+    path = await commit_draft("teepublic", f"{slug}-package", pkg)
+    fallback = await _archive(proposal)
+    return (
+        f"TeePublic design package ready - review karo.\n"
+        f"Design PNG: {dl}\n"
+        f"Package: {path or fallback}\n"
+        f"Upload studio: https://www.teepublic.com/studio/new_design"
+    )
+
+
 async def commit_site_file(path: str, content: str) -> bool:
     token = config.GITHUB_TOKEN
     if not token:
@@ -1160,6 +1249,7 @@ def _split_tweets(content: str, limit: int = 5) -> list:
 EXECUTORS = {
     "telegraph": exec_telegraph,
     "printify": exec_printify,
+    "teepublic": exec_teepublic,
     "devto": exec_devto,
     "hashnode": exec_hashnode,
     "pinterest": exec_pin,

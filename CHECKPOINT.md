@@ -2263,6 +2263,16 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 134 — TeePublic work add (India-safe POD earning)
+- Research: Printify Pop-Up payout India me BLOCKED hai (Printify eligibility list me India nahi + Stripe India invite-only) — Stripe verification try mat karna
+- Decision (user): TeePublic sabse practical — PayPal no-min payout 15 har mahine, zero cost, fixed ~$4/shirt royalty
+- Gumroad poora system se REMOVED (user decision): works.py, exec_gumroad, errorbox earnings poll, account_watcher, bot.yml env, config, README/SETUP docs
+- Naya work: teepublic (6h interval, design kind, koi key nahi chahiye)
+- exec_teepublic: _render_design_png se 2000x2400 PNG + _tee_tags (10 topic tags + extras) + upload package md (title/tags/steps/Payout note)
+- _commit_binary helper: PNG bytes GitHub contents API se drafts/teepublic/ me commit (422 sha-retry, bomb-guarded)
+- Upload hi ek manual step hai (TeePublic API nahi deta, automation ban-risk) — bot baaki sab karta hai
+- Verify: pyflakes clean, bomb_scan 0 risky, design render + tags smoke-test pass
+
 ### Round 131 — Chumi round autopilot: false-alarm + earning-zero fixes (bot-side)
 - agents/base.py: last_link ab SIRF posted status par record hota hai + trailing punct (' " ; . ,) sanitize — pinterest ka corrupt "boards'" link aur fake dead-link alarms khatam
 - live_manager.py: tiny-text guard — agar page se <80 chars nikle (bsky.app JS shell) to brain verdict skip, false "empty post" DELETE orders band
