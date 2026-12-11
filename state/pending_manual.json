@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796965041",
+      "title": "[live:stars_paid_media] Remove the post entirely.",
+      "category": "fix_order",
+      "since": "2026-12-11T04:57:21Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796965040",
+      "title": "[live:social] Delete this empty post slot",
+      "category": "fix_order",
+      "since": "2026-12-11T04:57:20Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796965035",
+      "title": "[live:telegraph] Complete the truncated final sentence and publish the full article.",
+      "category": "fix_order",
+      "since": "2026-12-11T04:57:15Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796964837",
       "title": "[live:stars_paid_media] Replace with actual post content or properly rendered embed",
       "category": "fix_order",
@@ -2171,6 +2195,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T04:54:51Z",
+  "updated": "2026-12-11T04:57:31Z",
   "last_digest": 1796955317.0555193
 }
