@@ -557,16 +557,6 @@ async def exec_affiliate(proposal: Proposal) -> str:
     return _archived(f"Deal channel pe post hui (tag: {config.AMAZON_PARTNER_TAG}).{link_note} {result}", path)
 
 
-PUBLISH_GUIDES = {
-    "itchio": (
-        "1) itch.io/dashboard pe jao -> Upload new project\n"
-        "2) Title + description copy-paste karo (bot ne likha hai)\n"
-        "3) PDF/ZIP attach karo (draft repo me hai)\n"
-        "4) Price $4.99 -> Visibility: Public -> Save\n"
-        "Payout: PayPal/Payoneer (Settings -> App payments)"
-    ),
-}
-
 ITCHIO_TARGET = ("ai-research-pack",)
 
 
@@ -710,18 +700,6 @@ APIFY_ACTOR_FILES = [
         ),
     },
 ]
-
-MANUAL_CLICK_JOBS = set()
-
-
-def _manual_click_note(job: str) -> str:
-    if job not in MANUAL_CLICK_JOBS:
-        return ""
-    return (
-        "[1-CLICK MANUAL] Bot ne sab kuch bana diya hai. "
-        "Tumhe sirf ye final click karna hai:\n"
-        + PUBLISH_GUIDES.get(job, "")
-    )
 
 
 async def exec_apify(proposal: Proposal) -> str:
@@ -916,14 +894,10 @@ async def exec_mini_app(proposal: Proposal) -> str:
 
 async def exec_draft(proposal: Proposal) -> str:
     path = await _archive(proposal)
-    note = _manual_click_note(proposal.job)
     if path:
-        message = "Approved draft repo me save ho gaya."
-        if note:
-            message = f"{message}\n\n{note}"
-        else:
-            message = f"{message} Keys add hone pe ye work live publish karega."
-        return _archived(message, path)
+        return _archived(
+            "Approved draft repo me save ho gaya. Keys add hone pe ye work live publish karega.", path
+        )
     return "Approved, par GITHUB_TOKEN missing hai — draft repo me save nahi hua."
 
 

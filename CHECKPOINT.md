@@ -2263,6 +2263,12 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 144 — DEEP AUDIT AUTOPILOT: 4 ROUNDS, 4 FINDINGS FIXED
+- Round 1 (static): ast + pyflakes (real errors) + bomb_scan full repo - CLEAN, 0 risky.
+- Round 2 (dead refs): reminder.py SEED_ITEMS me stale itchio_payout/apify_payout seeds (itch payout done, apify parked) - hatake "promotion" seed add kiya; main.py /remind usage me stale Printify example - live example se replace; executors.py me dead manual-click stack (PUBLISH_GUIDES stale itchio guide + _manual_click_note + MANUAL_CLICK_JOBS) - deleted, exec_draft simplified.
+- Round 3 (logic + cross-module): ASLI BUG PAKDA - main.py:76 _card_tag() deleted executors.MANUAL_CLICK_JOBS ko refer kar raha tha (pyflakes cross-module nahi pakta) - card me "1-CLICK MANUAL" tag dead code se crash hota jab manual job aata; _card_tag ab hamesha ZERO-CLICK tag (sahi - sab works ab zero-click). Unit tests: wordpress dupe round-skip PASS, fresh-topic passes guard PASS, teepublic batch dupe-skip PASS (Quote A duplicate in-batch skip, 3 unique + events).
+- Round 4 (config/env): bot.yml secrets vs config.py getenv - CLEAN match; 4 non-secret constants (GITHUB_BRANCH/REPO/JOBS_FILE/STATE_DIR) yml me nahi - code defaults, theek.
+- Verify: ast OK, pyflakes clean, bomb_scan 0 risky, stale-ref sweep khali.
 ### Round 143 — DEEP AUDIT: CANCELS FALSE ALARM FIXED (root cause found)
 - Deep audit of "14 cancels" in master report: gh API pe bot.yml cancelled runs nikaale - sab workflow_dispatch runs, job duration EXACTLY 50min (timeout-minutes hit). Root cause: main() auto-restart loop run ko 50-min workflow timeout tak zinda rakhta hai, GitHub kill karta hai (conclusion "cancelled"), poke turant nayi dispatch karta hai. Ye DESIGN hai, error nahi - 0 bot failures.
 - False alarm fix: watchdog.py runs_24h_line() - ab fail==0 + cancels>=10 pe "info: 50-min timeout restarts (poke cycle, normal)" dikhega (red alarm nahi); red alarm sirf fail>0 ya ok==0 pe. Alarm ka matlab ab asli dikkat hogi.

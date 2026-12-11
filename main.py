@@ -73,8 +73,6 @@ _trackers = {}
 
 
 def _card_tag(job: str) -> str:
-    if job in executors.MANUAL_CLICK_JOBS:
-        return "\U0001f7e1 <b>1-CLICK MANUAL</b> \u2014 Yes ke baad sirf 1 final click tumhara"
     return "\U0001f7e2 <b>ZERO-CLICK</b> \u2014 Yes dabao, publish automatic"
 
 
@@ -460,7 +458,7 @@ async def remind_add_cmd(update, context) -> None:
 
         title = " ".join(context.args).strip()
         if not title:
-            await update.message.reply_text("Usage: /remind <kaam>  (jaise /remind Printify payout connect)")
+            await update.message.reply_text("Usage: /remind <kaam>  (jaise /remind Telegram channel DP set karo)")
             return
         item_id = reminder_mod.add_item(title)
         await update.message.reply_text(f"🔔 Reminder add hua (id: {item_id})\n24h baad se remind hota rahega. Done: /reminddone {item_id}")
