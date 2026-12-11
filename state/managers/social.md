@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 15:16 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 56 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 15:19 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 57 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T08:42] live manager: broken - The live post content is completely missing/empty — nothing to evaluate.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish the post with the intended social content; do not leave an empty slot.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T09:03] live manager: broken - Live post content is missing/empty — nothing to evaluate.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 56 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T09:46] tick crashed: NameError: name '_hard_gate' is not defined
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: agle run me auto-retry hoga
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T09:47] live manager: broken - post content is missing
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Delete the post
   - manager action: escalated: Mistral deep-check pending
 
