@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796966407",
+      "title": "[live:stars_paid_media] Replace with proper human-written post content describing the paid media campaign, or delete if no actual content exists",
+      "category": "fix_order",
+      "since": "2026-12-11T05:20:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796966401",
+      "title": "[live:social] Republish with actual social post content",
+      "category": "fix_order",
+      "since": "2026-12-11T05:20:01Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796966397",
+      "title": "[live:telegraph] Complete the cut-off sentence and paragraph; restore full article text from source or remove if unrecoverable",
+      "category": "fix_order",
+      "since": "2026-12-11T05:19:57Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796966283",
       "title": "[live:stars_paid_media] remove this post from the live site",
       "category": "fix_order",
@@ -2250,6 +2274,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T05:18:12Z",
+  "updated": "2026-12-11T05:21:01Z",
   "last_digest": 1796966153.550015
 }
