@@ -2264,6 +2264,19 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 109 — Brain #11: DeepSeek + Fireworks skip
+   - Fireworks: account suspended (CREDIT_DEPLETED) - billing required,
+      zero-cost rule ke against. SKIP. Brain #11 = DeepSeek.
+   - _deepseek() added in llm.py (api.deepseek.com/chat/completions,
+      model deepseek-chat, same cooldown pattern). Wired at all 8 call
+      sites (brain, 2x nim manager json, ceo_fix, council rewrite,
+      post_manager_review, suggestion gate, council gather) + 6 no-keys
+      gates + config.DEEPSEEK_API_KEY + bot.yml passthrough.
+   - Secret: DEEPSEEK_API_KEY (user-side add). Chain ab:
+      nim -> gemini -> groq -> openrouter -> mistral -> cloudflare ->
+      sambanova -> cohere -> zai -> deepseek -> github_models (dead).
+   Syntax pass, bomb_scan 16/16. Pushed.
+
 ### Round 108 — BRAIN ARMY: 6 naye free-quota brains (quota-over ka permanent ilaaj)
    Research (Dec 2026): free LLM API landscape badal gaya - GitHub Models
    band, Cerebras card-required. User ne naye keys banayi, maine wire kiya:
