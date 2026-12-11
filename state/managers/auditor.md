@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 00:38 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 78 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 00:42 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 79 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T17:41] watchdog stale: 37 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T17:46] watchdog stale: 41 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 78 | Events: 0 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T18:38] watchdog stale: 42 min
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: watchdog cron (2,17,32,47) check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T19:10] watchdog stale: 23 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
   - manager action: escalated: human deep-check pending
