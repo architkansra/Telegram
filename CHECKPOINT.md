@@ -2263,6 +2263,18 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 150 — 4-SIDED BOMBS: HAR I/O SITE PE CHAAR WALLS, 0 UNGUARDED
+- User: "har jagah 4-sided bombs — har square pe 4 screws". Matlab har I/O call-site pe: (1) local try, (2) errorbox record, (3) caller try, (4) cycle-level guard.
+- R1 SCAN: 32 lexical-unguarded sites bache the (executors 22, radar 5, article 3, social 1, suggestion 1).
+- FIXED — sab 32 ab local try+errorbox se wrapped:
+  - executors.py 11 API flows: devto, hashnode, pin (+_pin_access_token refresh), bluesky, wordpress, buttondown, apify, rapidapi, mini_app, telegraph (poora body: token-read + makedirs + posts) — except me errorbox.record_error + fail-string return (BaseAgent retry us string pe chalta hai, draft bhi archive hota hai).
+  - radar.py 5 sources: har get try me — except errorbox + return [] (source khali rahega, baaki sources chalte rahenge).
+  - agents/article.py: GitHub put/get/put flow wrapped — fail pe errorbox + fail-string.
+  - agents/social.py: webhook post wrapped.
+  - suggestion_manager.py: purani report read guarded.
+- R49 FINAL SCAN: 0 unguarded I/O sites poore repo me (bomb_hunt AST detector). Har site ab dual/triple-layer: local try (wall 1) + errorbox (wall 2) + caller/auto_execute try (wall 3) + run_once/main try (wall 4).
+- Verification: py_compile ALL OK, pyflakes 0 real, bomb_scan 0 risky, telegraph/apify spot-check OK, 22 try-blocks executors me.
+
 ### Round 149 — BOMB HUNT HEAD-TO-TOE: 50 ROUNDS, 19 NEW LOCAL GUARDS
 - User: "bomb missing head-to-toe each area 50 rounds". Naya AST scanner banaya (/tmp/bomb_hunt.py): har function me I/O calls (httpx get/post/put, open, makedirs, os.remove, subprocess) jo kisi try-block me nahi — lexical unguarded detector, bomb_scan se gehra.
 - R1 SCAN: 55 unguarded sites / 31 functions mile. R2-40 TRIAGE: har site ka call-layer context verify kiya.

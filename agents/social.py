@@ -174,12 +174,22 @@ class SocialPostAgent(BaseAgent):
 
     async def execute(self, proposal: Proposal) -> str:
         if config.POSTING_WEBHOOK_URL:
-            async with httpx.AsyncClient(timeout=60) as client:
-                response = await client.post(
-                    config.POSTING_WEBHOOK_URL,
-                    json={"text": proposal.payload["text"]},
+            try:
+                async with httpx.AsyncClient(timeout=60) as client:
+                    response = await client.post(
+                        config.POSTING_WEBHOOK_URL,
+                        json={"text": proposal.payload["text"]},
+                    )
+                    response.raise_for_status()
+            except Exception as exc:
+                import errorbox
+
+                errorbox.record_error(
+                    self.name,
+                    f"webhook post fail: {type(exc).__name__}: {str(exc)[:120]}",
+                    heal="agle cycle me dobara try hoga",
                 )
-                response.raise_for_status()
+                return f"Webhook post FAIL: {type(exc).__name__} - agli run me retry"
             return "Posted via webhook."
         import executors
 

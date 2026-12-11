@@ -73,16 +73,26 @@ class ArticleAgent(BaseAgent):
             "content": content,
             "branch": config.GITHUB_BRANCH,
         }
-        async with httpx.AsyncClient(timeout=60) as client:
-            response = await client.put(url, headers=headers, json=body)
-            if response.status_code == 422:
-                sha_response = await client.get(
-                    f"{url}?ref={config.GITHUB_BRANCH}", headers=headers
-                )
-                if sha_response.status_code == 200:
-                    body["sha"] = sha_response.json()["sha"]
-                    response = await client.put(url, headers=headers, json=body)
-            response.raise_for_status()
+        try:
+            async with httpx.AsyncClient(timeout=60) as client:
+                response = await client.put(url, headers=headers, json=body)
+                if response.status_code == 422:
+                    sha_response = await client.get(
+                        f"{url}?ref={config.GITHUB_BRANCH}", headers=headers
+                    )
+                    if sha_response.status_code == 200:
+                        body["sha"] = sha_response.json()["sha"]
+                        response = await client.put(url, headers=headers, json=body)
+                response.raise_for_status()
+        except Exception as exc:
+            import errorbox
+
+            errorbox.record_error(
+                self.name,
+                f"article publish fail: {type(exc).__name__}: {str(exc)[:120]}",
+                heal="agle cycle me fresh topic auto-try hoga",
+            )
+            return f"Article publish FAIL (API error): {type(exc).__name__} - agli run me retry"
         return f"Published to {config.GITHUB_REPO}:{path}"
 
     async def _write(self, topic: str) -> str:

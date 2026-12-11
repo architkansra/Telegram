@@ -183,8 +183,11 @@ async def run_suggestions(state: dict) -> dict:
         pass
     old = ""
     if os.path.exists(path):
-        with open(path, encoding="utf-8") as handle:
-            old = handle.read()
+        try:
+            with open(path, encoding="utf-8") as handle:
+                old = handle.read()
+        except OSError:
+            old = ""
         if old.startswith("# 💡 SUGGESTION MANAGER"):
             old = old.split(SEP + "\n", 1)[-1] if SEP + "\n" in old else ""
     lines = [

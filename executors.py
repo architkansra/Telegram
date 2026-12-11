@@ -185,10 +185,20 @@ async def exec_devto(proposal: Proposal) -> str:
             "published": True,
         }
     }
-    async with httpx.AsyncClient(timeout=60) as client:
-        response = await client.post(url, headers=headers, json=payload)
-        response.raise_for_status()
-        article_url = _safe_json(response, "dev.to").get("url", "dev.to")
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            response = await client.post(url, headers=headers, json=payload)
+            response.raise_for_status()
+            article_url = _safe_json(response, "dev.to").get("url", "dev.to")
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "devto",
+            f"dev.to fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle run me auto-retry",
+        )
+        return _archived("dev.to publish FAIL (API error) - agli run me retry", await _archive(proposal))
     path = await _archive(proposal)
     return _archived(f"dev.to pe publish ho gaya: {article_url}", path)
 
@@ -201,44 +211,54 @@ async def exec_hashnode(proposal: Proposal) -> str:
     endpoint = "https://gql.hashnode.com"
     headers = {"Authorization": config.HASHNODE_API_KEY, "Content-Type": "application/json"}
     tags = _devto_tags(proposal.payload.get("topic", ""))
-    async with httpx.AsyncClient(timeout=60, follow_redirects=True) as client:
-        pub_res = await client.post(
-            endpoint,
-            headers=headers,
-            json={
-                "query": "query pub($host: String!) { publication(host: $host) { id } }",
-                "variables": {"host": config.HASHNODE_HOST},
-            },
-        )
-        pub_res.raise_for_status()
-        pub_data = _safe_json(pub_res, "Hashnode publication")
-        errors = pub_data.get("errors")
-        if errors or not pub_data.get("data", {}).get("publication"):
-            raise RuntimeError(f"Hashnode publication not found: {errors or pub_data}")
-        publication_id = pub_data["data"]["publication"]["id"]
-        content = proposal.payload.get("content", proposal.body)
-        mutation = (
-            "mutation createPost($input: CreatePostInput!) { createPost(input: $input) "
-            "{ post { url } } }"
-        )
-        base_input = {
-            "publicationId": publication_id,
-            "title": _title(proposal),
-            "content": {"markdown": content},
-        }
-        tagged = dict(base_input, tags=[{"slug": t, "name": t.replace("-", " ").title()} for t in tags])
-        post_res = await client.post(
-            endpoint, headers=headers, json={"query": mutation, "variables": {"input": tagged}}
-        )
-        post_data = _safe_json(post_res, "Hashnode createPost")
-        if post_data.get("errors"):
-            post_res = await client.post(
-                endpoint, headers=headers, json={"query": mutation, "variables": {"input": base_input}}
+    try:
+        async with httpx.AsyncClient(timeout=60, follow_redirects=True) as client:
+            pub_res = await client.post(
+                endpoint,
+                headers=headers,
+                json={
+                    "query": "query pub($host: String!) { publication(host: $host) { id } }",
+                    "variables": {"host": config.HASHNODE_HOST},
+                },
             )
-            post_data = _safe_json(post_res, "Hashnode createPost retry")
+            pub_res.raise_for_status()
+            pub_data = _safe_json(pub_res, "Hashnode publication")
+            errors = pub_data.get("errors")
+            if errors or not pub_data.get("data", {}).get("publication"):
+                raise RuntimeError(f"Hashnode publication not found: {errors or pub_data}")
+            publication_id = pub_data["data"]["publication"]["id"]
+            content = proposal.payload.get("content", proposal.body)
+            mutation = (
+                "mutation createPost($input: CreatePostInput!) { createPost(input: $input) "
+                "{ post { url } } }"
+            )
+            base_input = {
+                "publicationId": publication_id,
+                "title": _title(proposal),
+                "content": {"markdown": content},
+            }
+            tagged = dict(base_input, tags=[{"slug": t, "name": t.replace("-", " ").title()} for t in tags])
+            post_res = await client.post(
+                endpoint, headers=headers, json={"query": mutation, "variables": {"input": tagged}}
+            )
+            post_data = _safe_json(post_res, "Hashnode createPost")
             if post_data.get("errors"):
-                raise RuntimeError(f"Hashnode createPost failed: {post_data['errors']}")
-        article_url = post_data.get("data", {}).get("createPost", {}).get("post", {}).get("url", "hashnode")
+                post_res = await client.post(
+                    endpoint, headers=headers, json={"query": mutation, "variables": {"input": base_input}}
+                )
+                post_data = _safe_json(post_res, "Hashnode createPost retry")
+                if post_data.get("errors"):
+                    raise RuntimeError(f"Hashnode createPost failed: {post_data['errors']}")
+            article_url = post_data.get("data", {}).get("createPost", {}).get("post", {}).get("url", "hashnode")
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "hashnode",
+            f"Hashnode fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle run me auto-retry",
+        )
+        return _archived("Hashnode publish FAIL (API error) - agli run me retry", await _archive(proposal))
     path = await _archive(proposal)
     return _archived(f"Hashnode pe publish ho gaya: {article_url}", path)
 
@@ -314,16 +334,26 @@ async def _pin_access_token() -> tuple[str, str]:
     basic = base64.b64encode(
         f"{config.PINTEREST_CLIENT_ID}:{config.PINTEREST_CLIENT_SECRET}".encode()
     ).decode()
-    async with httpx.AsyncClient(timeout=60) as client:
-        res = await client.post(
-            "https://api.pinterest.com/v5/oauth/token",
-            headers={"Authorization": f"Basic {basic}"},
-            data={
-                "grant_type": "refresh_token",
-                "refresh_token": rt,
-                "scope": "boards:read,boards:write,pins:read,pins:write",
-            },
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            res = await client.post(
+                "https://api.pinterest.com/v5/oauth/token",
+                headers={"Authorization": f"Basic {basic}"},
+                data={
+                    "grant_type": "refresh_token",
+                    "refresh_token": rt,
+                    "scope": "boards:read,boards:write,pins:read,pins:write",
+                },
+            )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "pinterest",
+            f"pinterest token refresh API fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle run me auto-retry",
         )
+        return config.PINTEREST_TOKEN, "refresh-error-static"
     if res.status_code not in (200, 201):
         import errorbox
 
@@ -358,29 +388,39 @@ async def exec_pin(proposal: Proposal) -> str:
     image_b64 = _render_design_png(_title(proposal))
     if not image_b64:
         raise RuntimeError("Pinterest pin image render fail")
-    async with httpx.AsyncClient(timeout=120) as client:
-        boards_res = await client.get("https://api.pinterest.com/v5/boards", headers=headers)
-        boards_res.raise_for_status()
-        boards = boards_res.json().get("items", [])
-        if not boards:
-            raise RuntimeError("Pinterest pe koi board nahi mila — ek board banao")
-        wanted = (config.PINTEREST_BOARD_NAME or "").strip().lower()
-        board = next((b for b in boards if str(b.get("name", "")).strip().lower() == wanted), boards[0])
-        pin_payload = {
-            "title": _title(proposal)[:100],
-            "description": _devto_description(proposal)[:500],
-            "board_id": board["id"],
-            "media_source": {"source_type": "image_base64", "data": image_b64},
-        }
-        link = proposal.payload.get("link") or proposal.payload.get("product_url")
-        if link:
-            pin_payload["link"] = link
-        pin_res = await client.post(
-            "https://api.pinterest.com/v5/pins", headers=headers, json={"pin": pin_payload}
+    try:
+        async with httpx.AsyncClient(timeout=120) as client:
+            boards_res = await client.get("https://api.pinterest.com/v5/boards", headers=headers)
+            boards_res.raise_for_status()
+            boards = boards_res.json().get("items", [])
+            if not boards:
+                raise RuntimeError("Pinterest pe koi board nahi mila — ek board banao")
+            wanted = (config.PINTEREST_BOARD_NAME or "").strip().lower()
+            board = next((b for b in boards if str(b.get("name", "")).strip().lower() == wanted), boards[0])
+            pin_payload = {
+                "title": _title(proposal)[:100],
+                "description": _devto_description(proposal)[:500],
+                "board_id": board["id"],
+                "media_source": {"source_type": "image_base64", "data": image_b64},
+            }
+            link = proposal.payload.get("link") or proposal.payload.get("product_url")
+            if link:
+                pin_payload["link"] = link
+            pin_res = await client.post(
+                "https://api.pinterest.com/v5/pins", headers=headers, json={"pin": pin_payload}
+            )
+            if pin_res.status_code not in (200, 201):
+                raise RuntimeError(f"Pinterest pin fail ({pin_res.status_code}): {pin_res.text[:150]}")
+            pin_url = f"https://pinterest.com/pin/{pin_res.json().get('id', '')}"
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "pinterest",
+            f"Pinterest pin fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle run me auto-retry",
         )
-        if pin_res.status_code not in (200, 201):
-            raise RuntimeError(f"Pinterest pin fail ({pin_res.status_code}): {pin_res.text[:150]}")
-        pin_url = f"https://pinterest.com/pin/{pin_res.json().get('id', '')}"
+        return _archived("Pinterest pin FAIL (API error) - agli run me retry", await _archive(proposal))
     path = await _archive(proposal)
     return _archived(f"Pinterest pe pin ho gaya ({board.get('name', 'board')}): {pin_url}", path)
 
@@ -392,31 +432,41 @@ async def exec_bluesky(proposal: Proposal) -> str:
         return _key_missing("Bluesky", keys)
     text = _plain_text(proposal.payload.get("content", proposal.body))[:300]
     base = "https://bsky.social/xrpc"
-    async with httpx.AsyncClient(timeout=60) as client:
-        session = await client.post(
-            f"{base}/com.atproto.server.createSession",
-            json={"identifier": config.BLUESKY_HANDLE, "password": config.BLUESKY_APP_PASSWORD},
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            session = await client.post(
+                f"{base}/com.atproto.server.createSession",
+                json={"identifier": config.BLUESKY_HANDLE, "password": config.BLUESKY_APP_PASSWORD},
+            )
+            session.raise_for_status()
+            access = session.json()["accessJwt"]
+            did = session.json()["did"]
+            record = {
+                "repo": did,
+                "collection": "app.bsky.feed.post",
+                "record": {"text": text, "createdAt": datetime.now(timezone.utc).isoformat()},
+            }
+            response = await client.post(
+                f"{base}/com.atproto.repo.createRecord",
+                headers={"Authorization": f"Bearer {access}"},
+                json=record,
+            )
+            response.raise_for_status()
+            uri = response.json().get("uri", "")
+            post_url = ""
+            if uri:
+                rkey = uri.rsplit("/", 1)[-1]
+                handle = config.BLUESKY_HANDLE.lstrip("@")
+                post_url = f"https://bsky.app/profile/{handle}/post/{rkey}"
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "bluesky",
+            f"Bluesky fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle run me auto-retry",
         )
-        session.raise_for_status()
-        access = session.json()["accessJwt"]
-        did = session.json()["did"]
-        record = {
-            "repo": did,
-            "collection": "app.bsky.feed.post",
-            "record": {"text": text, "createdAt": datetime.now(timezone.utc).isoformat()},
-        }
-        response = await client.post(
-            f"{base}/com.atproto.repo.createRecord",
-            headers={"Authorization": f"Bearer {access}"},
-            json=record,
-        )
-        response.raise_for_status()
-        uri = response.json().get("uri", "")
-        post_url = ""
-        if uri:
-            rkey = uri.rsplit("/", 1)[-1]
-            handle = config.BLUESKY_HANDLE.lstrip("@")
-            post_url = f"https://bsky.app/profile/{handle}/post/{rkey}"
+        return _archived("Bluesky post FAIL (API error) - agli run me retry", await _archive(proposal))
     path = await _archive(proposal)
     if post_url:
         return _archived(f"Bluesky pe post LIVE: {post_url}", path)
@@ -434,14 +484,24 @@ async def exec_wordpress(proposal: Proposal) -> str:
         "content": proposal.payload.get("content", proposal.body),
         "status": "publish",
     }
-    async with httpx.AsyncClient(timeout=60) as client:
-        response = await client.post(
-            f"https://public-api.wordpress.com/rest/v1.1/sites/{site}/posts/new",
-            headers={"Authorization": f"Bearer {config.WORDPRESS_ACCESS_TOKEN}"},
-            data=payload,
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            response = await client.post(
+                f"https://public-api.wordpress.com/rest/v1.1/sites/{site}/posts/new",
+                headers={"Authorization": f"Bearer {config.WORDPRESS_ACCESS_TOKEN}"},
+                data=payload,
+            )
+            response.raise_for_status()
+            link = response.json().get("URL", f"https://{site}")
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "wordpress",
+            f"WordPress fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle run me auto-retry",
         )
-        response.raise_for_status()
-        link = response.json().get("URL", f"https://{site}")
+        return _archived("WordPress publish FAIL (API error) - agli run me retry", await _archive(proposal))
     path = await _archive(proposal)
     return _archived(f"WordPress pe publish ho gaya: {link}", path)
 
@@ -455,13 +515,23 @@ async def exec_buttondown(proposal: Proposal) -> str:
         "subject": _title(proposal),
         "body": _html_text(proposal.payload.get("content", proposal.body)),
     }
-    async with httpx.AsyncClient(timeout=60) as client:
-        response = await client.post(
-            "https://api.buttondown.email/v1/emails",
-            headers={"Authorization": f"Token {config.BUTTONDOWN_API_KEY}"},
-            json=payload,
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            response = await client.post(
+                "https://api.buttondown.email/v1/emails",
+                headers={"Authorization": f"Token {config.BUTTONDOWN_API_KEY}"},
+                json=payload,
+            )
+            response.raise_for_status()
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "buttondown",
+            f"Buttondown newsletter fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle run me auto-retry",
         )
-        response.raise_for_status()
+        return _archived("Buttondown newsletter FAIL (API error) - agli run me retry", await _archive(proposal))
     path = await _archive(proposal)
     return _archived("Newsletter draft Buttondown pe queue ho gaya (drafts me review karo).", path)
 
@@ -711,43 +781,53 @@ async def exec_apify(proposal: Proposal) -> str:
         return _key_missing("Apify", keys)
     path = await _archive(proposal)
     headers = {"Authorization": f"Bearer {config.APIFY_TOKEN}"}
-    async with httpx.AsyncClient(timeout=60) as client:
-        resp = await client.post(
-            "https://api.apify.com/v2/acts",
-            headers=headers,
-            json={"name": APIFY_ACTOR_NAME, "title": "Saanchit Agents Auto Actor"},
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            resp = await client.post(
+                "https://api.apify.com/v2/acts",
+                headers=headers,
+                json={"name": APIFY_ACTOR_NAME, "title": "Saanchit Agents Auto Actor"},
+            )
+            if resp.status_code == 409:
+                lst = await client.get("https://api.apify.com/v2/acts", headers=headers, params={"my": "true", "limit": 100})
+                actors = lst.json().get("data", {}).get("items", []) if lst.status_code == 200 else []
+                actor = next((a for a in actors if a.get("name") == APIFY_ACTOR_NAME), None)
+                if not actor:
+                    errorbox.record_error("apify", f"actor lookup fail HTTP {lst.status_code}")
+                    return _archived(f"Apify actor pehle se hai par lookup fail ({lst.status_code}). Draft safe: {path}", path)
+            elif resp.status_code not in (200, 201):
+                errorbox.record_error("apify", f"actor create fail {resp.status_code}: {resp.text[:150]}")
+                return _archived(f"Apify actor create fail ({resp.status_code}): {resp.text[:150]} Draft safe: {path}", path)
+            else:
+                actor = resp.json().get("data")
+            actor_id = actor.get("id")
+            ver = await client.put(
+                f"https://api.apify.com/v2/acts/{actor_id}/versions/0.1",
+                headers=headers,
+                json={
+                    "versionNumber": "0.1",
+                    "buildTag": "latest",
+                    "sourceType": "SOURCE_FILES",
+                    "sourceFiles": APIFY_ACTOR_FILES,
+                },
+            )
+            if ver.status_code not in (200, 201):
+                errorbox.record_error("apify", f"version upload fail {ver.status_code}: {ver.text[:150]}")
+                return _archived(f"Apify version upload fail ({ver.status_code}): {ver.text[:150]} Draft safe: {path}", path)
+            build = await client.post(
+                f"https://api.apify.com/v2/acts/{actor_id}/builds",
+                headers=headers,
+                params={"version": "0.1"},
+            )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "apify",
+            f"Apify API fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle run me auto-retry",
         )
-        if resp.status_code == 409:
-            lst = await client.get("https://api.apify.com/v2/acts", headers=headers, params={"my": "true", "limit": 100})
-            actors = lst.json().get("data", {}).get("items", []) if lst.status_code == 200 else []
-            actor = next((a for a in actors if a.get("name") == APIFY_ACTOR_NAME), None)
-            if not actor:
-                errorbox.record_error("apify", f"actor lookup fail HTTP {lst.status_code}")
-                return _archived(f"Apify actor pehle se hai par lookup fail ({lst.status_code}). Draft safe: {path}", path)
-        elif resp.status_code not in (200, 201):
-            errorbox.record_error("apify", f"actor create fail {resp.status_code}: {resp.text[:150]}")
-            return _archived(f"Apify actor create fail ({resp.status_code}): {resp.text[:150]} Draft safe: {path}", path)
-        else:
-            actor = resp.json().get("data")
-        actor_id = actor.get("id")
-        ver = await client.put(
-            f"https://api.apify.com/v2/acts/{actor_id}/versions/0.1",
-            headers=headers,
-            json={
-                "versionNumber": "0.1",
-                "buildTag": "latest",
-                "sourceType": "SOURCE_FILES",
-                "sourceFiles": APIFY_ACTOR_FILES,
-            },
-        )
-        if ver.status_code not in (200, 201):
-            errorbox.record_error("apify", f"version upload fail {ver.status_code}: {ver.text[:150]}")
-            return _archived(f"Apify version upload fail ({ver.status_code}): {ver.text[:150]} Draft safe: {path}", path)
-        build = await client.post(
-            f"https://api.apify.com/v2/acts/{actor_id}/builds",
-            headers=headers,
-            params={"version": "0.1"},
-        )
+        return _archived(f"Apify API fail ({type(exc).__name__}) - agli run me retry. Draft safe: {path}", path)
     if build.status_code in (200, 201):
         errorbox.record_event("apify_actor", "apify", f"actor deployed: https://console.apify.com/actors/{actor_id}")
         return _archived(
@@ -825,8 +905,18 @@ async def exec_rapidapi(proposal: Proposal) -> str:
 
     host = os.getenv("RAPIDAPI_HOST") or urlparse(config.RAPIDAPI_PLATFORM_URL).netloc
     headers = {"x-rapidapi-key": config.RAPIDAPI_KEY, "x-rapidapi-host": host}
-    async with httpx.AsyncClient(timeout=60) as client:
-        response = await client.post(config.RAPIDAPI_PLATFORM_URL, headers=headers, files=files)
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            response = await client.post(config.RAPIDAPI_PLATFORM_URL, headers=headers, files=files)
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "rapidapi",
+            f"RapidAPI upload fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle run me auto-retry",
+        )
+        return _archived(f"RapidAPI upload FAIL (API error): {type(exc).__name__} - agli run me retry. Draft safe: {path}", path)
     if response.status_code not in (200, 201):
         hint = (
             " Ye Platform API key nahi hai - Provider Dashboard > Platform API se "
@@ -865,12 +955,22 @@ async def exec_mini_app(proposal: Proposal) -> str:
         )
     pages_url = _pages_url()
     headers = {"Authorization": f"Bearer {config.GITHUB_TOKEN}", "Accept": "application/vnd.github+json"}
-    async with httpx.AsyncClient(timeout=60) as client:
-        enable = await client.post(
-            f"https://api.github.com/repos/{config.GITHUB_REPO}/pages",
-            headers=headers,
-            json={"source": {"branch": config.GITHUB_BRANCH, "path": "/"}},
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            enable = await client.post(
+                f"https://api.github.com/repos/{config.GITHUB_REPO}/pages",
+                headers=headers,
+                json={"source": {"branch": config.GITHUB_BRANCH, "path": "/"}},
+            )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "mini_app",
+            f"Mini App pages-enable fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle run me auto-retry",
         )
+        return _archived(f"Mini App pages-enable FAIL (API error): {type(exc).__name__} - agli run me retry. Draft safe: {path}", path)
     pages_ready = enable.status_code in (201, 204, 409)
     if not pages_ready:
         return _archived(
@@ -929,44 +1029,54 @@ def _md_to_nodes(content: str) -> list:
 
 
 async def exec_telegraph(proposal: Proposal) -> str:
-    token_path = os.path.join(config.STATE_DIR, "telegraph_token.json")
-    token = None
-    if os.path.exists(token_path):
-        with open(token_path, "r", encoding="utf-8") as handle:
-            token = json.load(handle).get("access_token")
-    async with httpx.AsyncClient(timeout=60) as client:
-        if not token:
-            response = await client.post(
-                "https://api.telegra.ph/createAccount",
-                json={"short_name": "AgentPress", "author_name": "Agent Team"},
-            )
-            response.raise_for_status()
-            data = response.json()
-            if not data.get("ok"):
-                return f"Telegraph account create nahi hua: {data.get('error', 'unknown')}"
-            token = data["result"]["access_token"]
-            os.makedirs(config.STATE_DIR, exist_ok=True)
-            with open(token_path, "w", encoding="utf-8") as handle:
-                json.dump({"access_token": token}, handle)
-        payload = {
-            "access_token": token,
-            "title": _title(proposal),
-            "content": _md_to_nodes(proposal.payload.get("content", proposal.body)),
-            "return_content": False,
-        }
-        page_data = None
-        for attempt in range(4):
-            page = await client.post("https://api.telegra.ph/createPage", json=payload)
-            page.raise_for_status()
-            page_data = page.json()
-            if page_data.get("ok"):
-                break
-            if page_data.get("error") != "ACCOUNT_NOT_FOUND":
-                return f"Telegraph publish fail: {page_data.get('error', 'unknown')}"
-            await asyncio.sleep(3 * (attempt + 1))
-        if page_data is None or not page_data.get("ok"):
-            return "Telegraph publish fail: account abhi sync nahi hua, dobara approval do."
-        page_url = page_data["result"]["url"]
+    try:
+        token_path = os.path.join(config.STATE_DIR, "telegraph_token.json")
+        token = None
+        if os.path.exists(token_path):
+            with open(token_path, "r", encoding="utf-8") as handle:
+                token = json.load(handle).get("access_token")
+        async with httpx.AsyncClient(timeout=60) as client:
+            if not token:
+                response = await client.post(
+                    "https://api.telegra.ph/createAccount",
+                    json={"short_name": "AgentPress", "author_name": "Agent Team"},
+                )
+                response.raise_for_status()
+                data = response.json()
+                if not data.get("ok"):
+                    return f"Telegraph account create nahi hua: {data.get('error', 'unknown')}"
+                token = data["result"]["access_token"]
+                os.makedirs(config.STATE_DIR, exist_ok=True)
+                with open(token_path, "w", encoding="utf-8") as handle:
+                    json.dump({"access_token": token}, handle)
+            payload = {
+                "access_token": token,
+                "title": _title(proposal),
+                "content": _md_to_nodes(proposal.payload.get("content", proposal.body)),
+                "return_content": False,
+            }
+            page_data = None
+            for attempt in range(4):
+                page = await client.post("https://api.telegra.ph/createPage", json=payload)
+                page.raise_for_status()
+                page_data = page.json()
+                if page_data.get("ok"):
+                    break
+                if page_data.get("error") != "ACCOUNT_NOT_FOUND":
+                    return f"Telegraph publish fail: {page_data.get('error', 'unknown')}"
+                await asyncio.sleep(3 * (attempt + 1))
+            if page_data is None or not page_data.get("ok"):
+                return "Telegraph publish fail: account abhi sync nahi hua, dobara approval do."
+            page_url = page_data["result"]["url"]
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "telegraph",
+            f"Telegraph fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle run me auto-retry",
+        )
+        return f"Telegraph publish FAIL (API error): {type(exc).__name__} - agli run me retry"
     path = await _archive(proposal)
     return _archived(f"Telegraph pe live publish ho gaya: {page_url}", path)
 

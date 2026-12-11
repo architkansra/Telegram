@@ -30,9 +30,19 @@ def _source_blocked(name: str, status: int) -> None:
 
 
 async def _google_news(client) -> list[str]:
-    response = await client.get(
-        "https://news.google.com/rss/search?q=AI+OR+%22make+money+online%22+OR+automation+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
-    )
+    try:
+        response = await client.get(
+            "https://news.google.com/rss/search?q=AI+OR+%22make+money+online%22+OR+automation+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+        )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "radar",
+            f"source fetch fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="agle cycle me dobara try hoga",
+        )
+        return []
     if response.status_code != 200:
         _source_blocked("news", response.status_code)
         return []
@@ -41,9 +51,19 @@ async def _google_news(client) -> list[str]:
 
 
 async def _hacker_news(client) -> list[str]:
-    response = await client.get(
-        "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=8"
-    )
+    try:
+        response = await client.get(
+            "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=8"
+        )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "radar",
+            f"source fetch fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="agle cycle me dobara try hoga",
+        )
+        return []
     if response.status_code != 200:
         _source_blocked("hn", response.status_code)
         return []
@@ -52,7 +72,17 @@ async def _hacker_news(client) -> list[str]:
 
 
 async def _google_trends(client) -> list[str]:
-    response = await client.get("https://trends.google.com/trending/rss?geo=IN")
+    try:
+        response = await client.get("https://trends.google.com/trending/rss?geo=IN")
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "radar",
+            f"source fetch fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="agle cycle me dobara try hoga",
+        )
+        return []
     if response.status_code != 200:
         _source_blocked("trends", response.status_code)
         return []
@@ -76,7 +106,17 @@ async def _reddit(client) -> list[str]:
 
 
 async def _devto(client) -> list[str]:
-    response = await client.get("https://dev.to/api/articles?top=1&per_page=8")
+    try:
+        response = await client.get("https://dev.to/api/articles?top=1&per_page=8")
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "radar",
+            f"source fetch fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="agle cycle me dobara try hoga",
+        )
+        return []
     if response.status_code != 200:
         _source_blocked("devto", response.status_code)
         return []
@@ -93,10 +133,20 @@ async def _github_trending(client) -> list[str]:
     if config.GITHUB_TOKEN:
         headers["Authorization"] = f"Bearer {config.GITHUB_TOKEN}"
     since = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
-    response = await client.get(
-        f"https://api.github.com/search/repositories?q=created:>={since}&sort=stars&order=desc&per_page=6",
-        headers=headers,
-    )
+    try:
+        response = await client.get(
+            f"https://api.github.com/search/repositories?q=created:>={since}&sort=stars&order=desc&per_page=6",
+            headers=headers,
+        )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "radar",
+            f"source fetch fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="agle cycle me dobara try hoga",
+        )
+        return []
     if response.status_code != 200:
         _source_blocked("github", response.status_code)
         return []
