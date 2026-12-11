@@ -2263,6 +2263,11 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 142 — WORDPRESS TOPIC-LEVEL DUPE GUARD
+- Root cause of 4 duplicate "How much water..." posts on wordpress: propose() ka dupe-check sirf `seen` (posted_slugs) pe tha, par sab candidates dupe hone pe fallback topic suffix ke saath republish hota tha + brain har baar alag content banata hai (content-hash alag -> pass).
+- Fix: works.py propose() me wordpress special-case - agar chosen topic ka slug already `seen` me hai to suffix-republish ki jagah round SKIP ("wordpress_topic_dupe" event). Public site pe duplicate articles kabhi nahi bana.
+- User-side cleanup done: site live (saanchitagents.wordpress.com), Public + search engines ON, "Hello World!" sample post trashed, duplicates removed - site pe 2 solid articles.
+- Verify: ast OK, pyflakes clean, bomb_scan 0 risky.
 ### Round 141 — WORDPRESS SITE LAUNCHED (manual list complete)
 - User navigated the full WordPress.com launch flow (classic wp-admin + my.wordpress.com hosting overview): domain step SKIPPED (free saanchitagents.wordpress.com kept, zero-cost rule), plan upsell SKIPPED (Free), final launch confirmed - dashboard shows "Congrats, your site is live!".
 - Site: https://saanchitagents.wordpress.com - 7 published posts, 2 pages live publicly.

@@ -193,6 +193,17 @@ class GenericWorkAgent(BaseAgent):
 
             errorbox.record_event("dupe_skip", self.work.name, f"repeat topic skip: {candidate[:50]}")
         self._index += 1
+        if self.work.name == "wordpress":
+            wp_slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:60]
+            if wp_slug in seen:
+                import errorbox
+
+                errorbox.record_event(
+                    "wordpress_topic_dupe",
+                    self.work.name,
+                    f"topic pehle publish ho chuka: {topic[:50]} - round skip (suffix-republish nahi)",
+                )
+                return []
         content = await _draft_till_pass(self.work, topic)
         if not content:
             import errorbox
