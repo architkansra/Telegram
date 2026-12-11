@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796967807",
+      "title": "[live:stars_paid_media] Replace with actual post content or delete if embed cannot be rendered",
+      "category": "fix_order",
+      "since": "2026-12-11T05:43:27Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796967797",
+      "title": "[live:social] Provide the actual live post content from the web for proper editorial review",
+      "category": "fix_order",
+      "since": "2026-12-11T05:43:17Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796967787",
+      "title": "[live:telegraph] Complete the truncated sentence and publish the full article; ensure no other sections are missing",
+      "category": "fix_order",
+      "since": "2026-12-11T05:43:07Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796967381",
       "title": "[live:stars_paid_media] Replace with actual post text/media from the referenced Telegram message (saanchitagents/12) or remove broken embed.",
       "category": "fix_order",
@@ -2322,6 +2346,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T05:37:21Z",
+  "updated": "2026-12-11T05:44:04Z",
   "last_digest": 1796966153.550015
 }
