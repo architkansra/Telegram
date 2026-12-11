@@ -22,7 +22,7 @@
     "hashnode": 1796997499.0795932,
     "pinterest": 1796997499.0795932,
     "telegraph": 1796993045.627846,
-    "wordpress": 1796927996.5045595,
+    "wordpress": 1797014502.194304,
     "bluesky": 1797000507.6956553,
     "x": 1796946372.9155042,
     "tumblr": 1796927996.5045595,
@@ -67,7 +67,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797012876.463537,
+  "heartbeat": 1797014496.8519745,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-11",
@@ -84,7 +84,8 @@
       "pinterest": 3,
       "telegram_channel": 3,
       "affiliate_deals": 3,
-      "teepublic": 1
+      "teepublic": 1,
+      "wordpress": 1
     },
     "posted": {
       "telegraph": 2,
@@ -135,7 +136,7 @@
   "last_commit": "a9f4806baae11226168f1d9d0bd9e33343022b44",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797011969.3293536,
+  "last_master": 1797013813.5238001,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
