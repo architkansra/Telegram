@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 18:46 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 29 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 18:49 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 30 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T11:05] live manager: garbled - The post content is incomplete, disjointed, and lacks coherent information, making it unreadable and unusable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if needed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T12:18] live manager: garbled - The post content is disjointed and appears to be a broken or incomplete promotional message.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 29 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T13:02] live manager: garbled - The post contains incomplete, promotional language and lacks a clear, human‑friendly description of the content.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a concise, complete overview of the AI earning tips, remove excessive promotional tags, and format it in a reader‑friendly
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T13:19] live manager: garbled - The post content is incomplete and poorly formatted, making it unreadable and unhelpful for readers.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed and do not repost until a clear, complete version is available.
   - manager action: escalated: human deep-check pending
 
 
