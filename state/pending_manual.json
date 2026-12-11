@@ -11,30 +11,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with actual Telegram post content or fix embed rendering so widget displays properly",
+      "title": "[live:stars_paid_media] Remove this post entirely and replace it with a proper, complete article that follows the work\u2019s guidelines.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:55:32Z"
+      "last_seen": "2026-12-11T08:01:23Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Republish with actual social post content",
+      "title": "[live:social] Remove the incomplete or missing post from the live publishing system.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:55:08Z"
+      "last_seen": "2026-12-11T08:01:23Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the cut-off sentence (likely 'six months') and remove the duplicate title line at the top",
+      "title": "[live:telegraph] Delete the incomplete post",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:54:58Z"
+      "last_seen": "2026-12-11T08:01:22Z"
     },
     {
       "id": "user:1796972621",
@@ -2526,6 +2526,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T07:57:16Z",
+  "updated": "2026-12-11T08:02:56Z",
   "last_digest": 1796966153.550015
 }
