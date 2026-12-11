@@ -1,29 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 20:34 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 78 | Events: 0 | autofix 5 / manual 0 / escalate 5
+Updated: 20:37 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 81 | Events: 0 | autofix 4 / manual 0 / escalate 6
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:14] jina: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T14:14] plugsky: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-11T14:14] deepseek: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T14:20] zai: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-11T14:23] nim: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T14:25] ollama: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -44,4 +24,24 @@ Errors (ledger): 78 | Events: 0 | autofix 5 / manual 0 / escalate 5
 - [2026-12-11T14:56] groq: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T15:05] cloudflare: HTTP 410
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:05] gemini: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T15:05] jina: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:05] plugsky: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T15:05] deepseek: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
 
