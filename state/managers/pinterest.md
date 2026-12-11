@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 18:11 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 8 | Events: 0 | autofix 0 / manual 8 / escalate 0
+Updated: 18:14 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 9 | Events: 0 | autofix 0 / manual 9 / escalate 0
 
-## Fails & wajah (8 recent)
+## Fails & wajah (9 recent)
 
 - [2026-12-11T09:13] refresh token missing - Pinterest auto-refresh nahi ho sakta
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
@@ -42,6 +42,11 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
   - manager action: escalated: human/human ko over (report me likha hai)
 
 - [2026-12-11T12:18] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
+  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
+  - heal: post delete/fix karo - agli cycle repost karegi
+  - manager action: escalated: human/human ko over (report me likha hai)
+
+- [2026-12-11T12:43] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
   - heal: post delete/fix karo - agli cycle repost karegi
   - manager action: escalated: human/human ko over (report me likha hai)
