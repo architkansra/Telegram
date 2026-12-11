@@ -64,12 +64,12 @@
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Remove the post from the live feed and replace it with a properly formatted, complete version if needed.",
+      "title": "[live:affiliate_deals] Remove the social post or modify it to make it unique.",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T11:05:45Z"
+      "last_seen": "2026-12-11T11:15:18Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -78,7 +78,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T11:12:29Z"
+      "last_seen": "2026-12-11T11:14:46Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -109,12 +109,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.",
+      "title": "[live:telegraph] Please ensure the entire post is provided for a thorough review.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T11:09:16Z"
+      "last_seen": "2026-12-11T11:15:13Z"
     },
     {
       "id": "user:1796972621",
@@ -2493,6 +2493,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T11:12:51Z",
+  "updated": "2026-12-11T11:15:27Z",
   "last_digest": 1796977194.7554867
 }
