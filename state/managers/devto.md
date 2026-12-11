@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 19:51 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 29 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 19:53 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 30 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:19] live manager: broken - The post is cut off mid-sentence and lacks completion, making it unusable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the incomplete post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:22] live manager: broken - The post is cut off mid-sentence and lacks completion.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 29 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T14:19] live manager: broken|garbled - The post is abruptly cut off mid-sentence and lacks complete information, making it unreadable and unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post entirely and do not repost it. If a full article is needed, source it from a reliable, complete original and rewrite it in original vo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T14:23] live manager: broken - The post ends abruptly with an incomplete sentence: "In response to the recent resignation, a Google spokesperson stated t"
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Complete the missing conclusion, ensuring the article ends with a proper closing paragraph and correct any formatting issues.
   - manager action: escalated: human deep-check pending
 
