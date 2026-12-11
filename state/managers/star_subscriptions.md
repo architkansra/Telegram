@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: star_subscriptions
 
-Updated: 13:12 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
+Updated: 13:17 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (7 recent)
-
-- [2026-12-10T23:15] live manager: broken - Post is only a raw Telegram embed script tag — no human-readable content, title, or excerpt visible to readers.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Replace with the actual post text, key points, and a link to t.me/saanchitagents/10; keep the embed only as a supplement.
-  - manager action: escalated: Mistral deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-10T23:24] live manager: broken - Post is raw Telegram embed script (`<script async src=...>`) instead of rendered, human-readable content.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
