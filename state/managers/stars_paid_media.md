@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 03:55 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 44 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 03:58 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 45 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T18:58] brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T19:40] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a newsletter link, lacking a clear, human‑written description of the work.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 44 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T22:13] live manager: duplicate - Same title and content as a previous post on the same channel
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post from the live feed
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T22:26] live manager: repeat-flag 2x (garbled) - brains ke bina auto-delete
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: garbled post delete - repeat escalation
   - manager action: escalated: human deep-check pending
 
