@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796958647",
+      "title": "[live:telegraph] Republish the complete article with the full final sentence and any missing sections restored",
+      "category": "fix_order",
+      "since": "2026-12-11T03:10:47Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796958635",
+      "title": "[live:stars_paid_media] Fix embed rendering to display actual Telegram post content, or delete if embed cannot be fixed",
+      "category": "fix_order",
+      "since": "2026-12-11T03:10:35Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796958307",
       "title": "[live:telegraph] Complete the truncated final sentence (likely 'stochasticity') and ensure full article is published; verify date (Dec 11, 2026 is in ",
       "category": "fix_order",
@@ -189,14 +205,6 @@
       "title": "[live:stars_paid_media] Replace with actual post content from Telegram post saanchitagents/12, not the embed script",
       "category": "fix_order",
       "since": "2026-12-11T01:52:55Z",
-      "last_reminded": 1796955317.0574317,
-      "status": "open"
-    },
-    {
-      "id": "user:1796953814",
-      "title": "[live:telegraph] Republish the complete article with the full final sentence and any missing concluding paragraphs restored",
-      "category": "fix_order",
-      "since": "2026-12-11T01:50:14Z",
       "last_reminded": 1796955317.0574317,
       "status": "open"
     },
@@ -1755,6 +1763,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T03:05:58Z",
+  "updated": "2026-12-11T03:10:57Z",
   "last_digest": 1796955317.0555193
 }
