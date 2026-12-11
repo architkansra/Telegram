@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 01:17 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 01:21 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:27] live manager: duplicate - The post is a duplicate of the bluesky post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Replace the post with a unique version.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:35] live manager: garbled - The post contains incomplete, unclear sentences and appears cut off, making it hard to understand.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T19:00] brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T19:49] live manager: duplicate - Same title and content as other live posts (stars_paid_media and telegram_channel)
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed
   - manager action: escalated: human deep-check pending
 
 
