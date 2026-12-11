@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 23:53 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
+Updated: 23:56 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (4 recent)
+## Fails & wajah (5 recent)
 
 - [2026-12-11T12:11] commit fail state/live_manager/2026-12-11.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -18,6 +18,10 @@ Errors (ledger): 4 | Events: 0 | autofix 0 / manual 0 / escalate 4
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T16:14] commit fail state/audit_manager/2026-12-11.md: HTTP 409
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T18:24] commit fail state/managers/affiliate_deal_post.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
