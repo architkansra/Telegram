@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: printify
 
-Updated: 12:34 IST | Aaj: 0 posted / 30 failed / 0 draft
-Errors (ledger): 33 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 12:40 IST | Aaj: 0 posted / 31 failed / 0 draft
+Errors (ledger): 34 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T04:52] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-045227-reconstructing-molecular-structures-with-ai-openai.md
-Archive: drafts/printify/2026-12-11-045227-rec
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T05:06] Printify variants fetch fail (provider 50: HTTP 404). Draft safe: drafts/printify/2026-12-11-050636-gitlab-pushes-a-prompt-injection-to-every-instance.md
 Archive: drafts/printify/2026-12-11-050636-git
@@ -52,6 +47,11 @@ Archive: drafts/printify/2026-12-11-063304-rec
 
 - [2026-12-11T07:01] execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T07:10] dry-run executor fail (POD design listing: GitLab pushes a prompt injection to every instance): UnboundLocalError: cannot access local variable 'blueprint_id' where it is not associated with a value
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: executor code check karo - approve karne se pehle pakda gaya
   - manager action: escalated: Mistral deep-check pending
 
 
