@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 23:19 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 23:21 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 42 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:42] live manager: duplicate - The content is identical to the post on DEV Community.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the duplicate content from this response.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:56] live manager: duplicate - The post is a duplicate of the one found on the telegram_channel.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 42 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T16:50] live manager: broken - The post ends abruptly with "Google's Response In response to the recent resignation, a Google spokesperson stated t" indicating incomplete content.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Complete the missing section with a proper conclusion, ensuring the article ends with a full sentence and a clear closing paragraph. Remove any unfini
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T17:50] live manager: garbled - The article abruptly ends mid-sentence, indicating a broken or incomplete post.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Rewrite the article to include a complete conclusion, proper citations, and ensure the text is fully coherent and not truncated.
   - manager action: escalated: human deep-check pending
 
