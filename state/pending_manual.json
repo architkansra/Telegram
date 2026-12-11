@@ -37,12 +37,12 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Remove the post entirely and replace it with a proper, complete message that includes the intended content.",
+      "title": "[live:telegram_channel] Remove the post from the live feed and replace it with a clear, complete, and properly formatted version if needed.",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T10:03:45Z"
+      "last_seen": "2026-12-11T10:24:06Z"
     },
     {
       "id": "user:9a727793f79f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T10:20:03Z"
+      "last_seen": "2026-12-11T10:22:12Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -82,21 +82,21 @@
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Republish with actual post content (text, media, caption) for the social work.",
+      "title": "[live:social] remove the post from the live site",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T10:20:38Z"
+      "last_seen": "2026-12-11T10:23:31Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Delete the post from the live feed.",
+      "title": "[live:telegraph] Remove the post from the live site.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T10:20:17Z"
+      "last_seen": "2026-12-11T10:22:48Z"
     },
     {
       "id": "user:1796972621",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T10:20:53Z",
+  "updated": "2026-12-11T10:25:16Z",
   "last_digest": 1796977194.7554867
 }
