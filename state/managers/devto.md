@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 02:08 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 36 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 02:13 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 37 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T15:44] live manager: broken - The post is cut off mid-sentence and lacks completion, making it unreadable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the incomplete post from the platform.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T16:10] live manager: garbled - The post ends abruptly mid-sentence with incomplete content.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 36 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T20:18] live manager: broken - The post is truncated and incomplete, ending abruptly after "Google spokesperson stated t".
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Delete the post entirely and do not repost.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T20:41] live manager: broken - Post includes dev.to UI chrome (navigation, reactions, share buttons) and cuts off mid-sentence at 'Google spokesperson stated t'
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Strip all UI chrome; republish only the clean article text with a proper ending or note if source truncated.
   - manager action: escalated: human deep-check pending
 
