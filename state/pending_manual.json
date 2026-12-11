@@ -37,21 +37,21 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Remove the duplicate content and keep the original post.",
+      "title": "[live:telegram_channel] Rewrite the post to provide a clear, complete description of the AI earning tips, include proper links, and ensure the title and body are co",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T15:26:51Z"
+      "last_seen": "2026-12-11T15:31:36Z"
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Rewrite the post to provide a clear, complete, and human\u2011friendly description of the AI Earning Tips offer, including proper punctuation, a ",
+      "title": "[live:affiliate_deals] Remove the Telegram link from the web post to avoid duplication.",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T14:35:18Z"
+      "last_seen": "2026-12-11T15:32:19Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T15:28:28Z"
+      "last_seen": "2026-12-11T15:30:11Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -73,12 +73,12 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Rewrite the post to be clear, complete, and human\u2011friendly: remove duplicated fragments, add proper punctuation, and ensure the call\u2011to\u2011acti",
+      "title": "[live:stars_paid_media] Rewrite the post to provide a clear, concise description of the AI earning tips, remove duplicate wording, and ensure proper formatting and ",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T15:24:31Z"
+      "last_seen": "2026-12-11T15:31:07Z"
     },
     {
       "id": "user:5b47583b6a52",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T15:28:46Z",
+  "updated": "2026-12-11T15:33:39Z",
   "last_digest": 1796990531.2343824
 }
