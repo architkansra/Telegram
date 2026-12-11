@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796960910",
+      "title": "[live:stars_paid_media] Replace with the actual rendered Telegram post content (text, media, caption) or fix the embed so it displays properly on the ",
+      "category": "fix_order",
+      "since": "2026-12-11T03:48:30Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796960903",
+      "title": "[live:social] Republish with actual post content; ensure the social post body, media, and metadata are fully rendered before going live.",
+      "category": "fix_order",
+      "since": "2026-12-11T03:48:23Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796960898",
+      "title": "[live:telegraph] Complete the cut-off word ('stochasticity' or 'stochastic nature'), finish the paragraph, and add a proper concluding section before ",
+      "category": "fix_order",
+      "since": "2026-12-11T03:48:18Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796960549",
       "title": "[live:telegraph] Republish the full completed article; ensure the final sentence finishes (likely 'stochasticity' or 'stochastic nature') and the piec",
       "category": "fix_order",
@@ -1859,6 +1883,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T03:45:54Z",
+  "updated": "2026-12-11T03:48:39Z",
   "last_digest": 1796955317.0555193
 }
