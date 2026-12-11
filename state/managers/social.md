@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 15:51 IST | Aaj: 3 posted / 0 failed / 0 draft
+Updated: 15:55 IST | Aaj: 3 posted / 0 failed / 0 draft
 Errors (ledger): 60 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:23] live manager: other - No live post content provided for review — the 'LIVE published post' field is empty.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Provide the actual published post text/content so I can judge it.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:32] live manager: broken - Post content is missing or empty
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 60 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T10:20] live manager: broken - Live post content is empty/missing — nothing to evaluate.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Republish with actual post content (text, media, caption) for the social work.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T10:23] live manager: broken - post contains no content
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: remove the post from the live site
   - manager action: escalated: human deep-check pending
 
