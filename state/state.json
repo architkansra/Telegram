@@ -18,7 +18,7 @@
     "article": 1796986054.7361016,
     "social": 1796984204.6146803,
     "report": 1796983164.9028673,
-    "devto": 1796971567.3335488,
+    "devto": 1796986054.7361016,
     "hashnode": 1796980180.7376306,
     "pinterest": 1796980180.7376306,
     "telegraph": 1796971370.1751108,
@@ -77,7 +77,7 @@
       "telegraph": 2,
       "stars_paid_media": 2,
       "article": 3,
-      "devto": 2,
+      "devto": 3,
       "bluesky": 2,
       "hashnode": 2,
       "pinterest": 2,
@@ -89,7 +89,8 @@
       "stars_paid_media": 1,
       "social": 3,
       "article": 2,
-      "telegram_channel": 1
+      "telegram_channel": 1,
+      "devto": 1
     },
     "failed": {
       "printify": 42,
@@ -104,7 +105,8 @@
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4f5zvinjr2o",
       "pinterest": "https://api.pinterest.com/v5/boards'",
       "telegram_channel": "https://t.me/saanchitagents/13",
-      "affiliate_deals": "https://t.me/saanchitagents/16"
+      "affiliate_deals": "https://t.me/saanchitagents/16",
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/i-lost-confidence-another-google-engineer-resigns-as-company-breaks-ai-promise-ndtv-4ana"
     },
     "last_result_ts": {
       "printify": "2026-12-11T10:18:57Z",
@@ -115,7 +117,8 @@
       "article": "2026-12-11T10:47:45Z",
       "pinterest": "2026-12-11T09:14:09Z",
       "telegram_channel": "2026-12-11T09:14:17Z",
-      "affiliate_deals": "2026-12-11T09:14:45Z"
+      "affiliate_deals": "2026-12-11T09:14:45Z",
+      "devto": "2026-12-11T10:47:59Z"
     }
   },
   "pace_mark": "2026-12-10",
