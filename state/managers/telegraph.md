@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 13:33 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 73 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 13:41 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 74 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T07:14] live manager: broken - Post cuts off mid-sentence at 'six mon' and has duplicate title line at top
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the cutoff sentence (likely 'six months') and remove the duplicate title line 'Reconstructing molecular structures with AI - OpenAI' that app
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T07:17] live manager: broken - Post ends mid-sentence: 'six mon' cut off
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 73 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T08:01] live manager: broken - truncated sentence
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Delete the incomplete post
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T08:05] live manager: broken - Post cuts off mid-sentence at 'six mon' — incomplete publication.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the truncated sentence (likely 'six months') and verify/correct the publication date discrepancy (post dated Dec 11, 2026 vs paper from Nov 2
   - manager action: escalated: Mistral deep-check pending
 
