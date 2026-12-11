@@ -88,6 +88,13 @@ class SocialPostAgent(BaseAgent):
 
         brief = await research_brief()
         ok, issues, healthy = await final_post_gate(text, "Social Post", brief)
+        if not healthy:
+            errorbox.record_error(
+                self.name,
+                "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK",
+                heal="agli cycle dobara try karega",
+            )
+            return []
         if healthy and not ok:
             import errorbox
 

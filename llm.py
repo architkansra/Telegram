@@ -561,6 +561,26 @@ def _parse_verdict(text: str):
     return None
 
 
+async def _last_brain_sweep(messages: list, prompt: str, system: str):
+    import errorbox
+
+    for n in _VOTERS:
+        try:
+            res = await _call_brain_named(n, messages, prompt, system, 0.2, 400)
+        except Exception:
+            continue
+        if not res:
+            continue
+        parsed = _parse_verdict(final_text(res))
+        if parsed:
+            errorbox.record_event(
+                "last_brain_guard", n,
+                "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya",
+            )
+            return parsed
+    return None
+
+
 async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
     messages = [
         {"role": "system", "content": system},
@@ -576,7 +596,10 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
 
         errorbox.record_brain_fail("consensus", type(exc).__name__)
         logging.warning("consensus vote round fail: %s", type(exc).__name__)
-        return True, "", False
+        fallback = await _last_brain_sweep(messages, prompt, system)
+        if fallback:
+            return fallback[0], ("" if fallback[0] else fallback[1]), True
+        return False, "saare 13 brains down - koi voting nahi ho payi, post BLOCK", False
     votes = {}
     for name, res in zip(_VOTERS, results):
         if isinstance(res, BaseException) or not res:
@@ -585,7 +608,10 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
         if parsed:
             votes[name] = parsed
     if not votes:
-        return True, "", False
+        fallback = await _last_brain_sweep(messages, prompt, system)
+        if fallback:
+            return fallback[0], ("" if fallback[0] else fallback[1]), True
+        return False, "saare 13 brains down - koi voting nahi ho payi, post BLOCK", False
     yes = [n for n, (v, _) in votes.items() if v]
     no = [n for n, (v, _) in votes.items() if not v]
 
@@ -1141,9 +1167,15 @@ async def _gate_or_remake(content: str, work_label: str, brief: str, topic: str,
     import errorbox
 
     ok, issues, healthy = await final_post_gate(content, work_label, brief)
-    if not healthy or ok:
-        if healthy and ok:
-            errorbox.record_event("post_gate_pass", _gate_work_key(work_label), "final gate approve - post jaa sakti hai")
+    if not healthy:
+        errorbox.record_error(
+            _gate_work_key(work_label),
+            "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK",
+            heal="agli cycle dobara try karega",
+        )
+        return ""
+    if ok:
+        errorbox.record_event("post_gate_pass", _gate_work_key(work_label), "final gate approve - post jaa sakti hai")
         return content
     errorbox.record_event(
         "post_gate_remake",

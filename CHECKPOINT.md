@@ -2263,6 +2263,16 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 123 — LAST-BRAIN GUARD (user ka rule: kam se kam 1 brain sab dekhe, warna post block)
+- USER FEARS FIXED: "saare brains down par posting glitch" - ab impossible:
+- llm.py `_last_brain_sweep()`: consensus me 0 votes aaye toh 13 brains par EK-EK karke sequential sweep - jo bhi pehla jawaab de usi ka verdict final (errorbox "last_brain_guard"). Sweep bhi fail (literally 0/13 zinda) -> (False, healthy=False) = FAIL-CLOSED, pehle (True,"",False) fail-open tha.
+- llm.py `_gate_or_remake`: pehla gate unhealthy -> ab post BLOCK ("" return), pehle pass-through tha.
+- agents/social.py: pehla final gate unhealthy -> post BLOCK (return []), pehle fall-through se post nikal jata tha.
+- works.py HOLE: approved=False par bhi post ho raha tha (sirf event record hota tha) - ab dono paths (normal + dupe-regen) me "brains ne approve nahi kiya - post BLOCK" + return [].
+- New chain: 13 parallel votes -> split par debate -> 0 votes par sequential last-brain sweep -> 0/13 par POST BLOCK. Kam se kam 1 brain zinda = posting chalti rahegi.
+- Verified: no-keys smoke test -> (False, False, "saare 13 brains down - post BLOCK"). bomb_scan 15/15. syntax OK x3.
+
+
 ### Round 121 — GOD EYE autopilot round 2: _gate_or_remake fail-closed (2nd hole fixed)
 - DOOSRA SAME-TYPE HOLE PAKDA: llm.py `_gate_or_remake` double-reject ya remake-ke-baad-gate-down par bhi content wapas return karta tha jo post ho jata tha (social.py jaisa fail-open).
 - FIX: ab dono cases me "" return (post BLOCK) + errorbox "post BLOCK" note. Downstream sab safe: works.py `if not content: return []`, article.py/`_draft_till_pass` empty = retry/skip, council path ("", ok) = no post.

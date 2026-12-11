@@ -192,7 +192,12 @@ class GenericWorkAgent(BaseAgent):
             if content and not approved:
                 import errorbox
 
-                errorbox.record_event("reject", self.work.name, f"topic: {topic[:60]}")
+                errorbox.record_error(
+                    self.work.name,
+                    f"brains ne approve nahi kiya (topic: {topic[:60]}) - post BLOCK",
+                    heal="agli cycle fresh topic se regen hoga",
+                )
+                return []
         if not content:
             return []
         state = state_store.load()
@@ -225,7 +230,12 @@ class GenericWorkAgent(BaseAgent):
                     content, self.work.label, topic, big=self.work.name in BIG_BRAIN_JOBS
                 )
                 if content and not approved:
-                    errorbox.record_event("reject", self.work.name, f"dupe-regen topic: {topic[:60]}")
+                    errorbox.record_error(
+                        self.work.name,
+                        f"brains ne approve nahi kiya (dupe-regen topic: {topic[:60]}) - post BLOCK",
+                        heal="agli cycle fresh topic se regen hoga",
+                    )
+                    return []
                 if not content:
                     return []
                 fp = _content_fp(content)
