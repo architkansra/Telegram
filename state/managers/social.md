@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 23:53 IST | Aaj: 4 posted / 0 failed / 0 draft
-Errors (ledger): 2 | Events: 0 | autofix 0 / manual 0 / escalate 2
+Updated: 23:56 IST | Aaj: 4 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
 
-## Fails & wajah (2 recent)
-
-- [2026-12-11T11:03] live manager: broken - No content provided for the live post
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the empty or incomplete post from the live feed
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (1 recent)
 
 - [2026-12-11T16:20] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
