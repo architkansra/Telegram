@@ -1,9 +1,39 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 17:26 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:29 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 20 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
+
+- [2026-12-11T09:51] live manager: broken - Post shows raw Telegram embed widget code instead of actual affiliate deal content
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Delete this broken embed code post and publish proper affiliate deal content with title, description, and link
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T10:02] live manager: garbled - Published raw Telegram embed script code instead of actual affiliate deal content
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Replace with proper affiliate deal post: product name, current price, original price, discount percentage, key features, and affiliate link
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T10:10] live manager: broken - Post contains only raw Telegram embed widget code instead of actual affiliate deal content
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Delete this post entirely - it's publishing raw HTML/JS embed code instead of rendered content or deal information
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T10:20] live manager: broken - Post shows raw Telegram embed code instead of rendered content or human-readable text
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Replace with actual deal content, description, and properly rendered affiliate link or embedded post preview
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T10:23] live manager: broken - The post contains only a Telegram widget script tag with no accompanying content, making it incomplete and unusable.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post entirely and replace it with a proper, complete article.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T10:27] live manager: garbled - The post is incomplete, promotional, and lacks clear, coherent content.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed.
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:33] live manager: garbled - The post is incomplete, promotional, and lacks clear, coherent content, making it unsuitable for publication.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -23,36 +53,6 @@ Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:05] live manager: garbled - The post content is incomplete, disjointed, and lacks coherent information, making it unreadable and unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if needed.
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:15] live manager: duplicate - The social post is a link to a specific platform, suggesting it might be a duplicate or overlap of the provided post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the social post or modify it to make it unique.
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:20] live manager: duplicate - Same title and content as other live posts (Telegram links)
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live site
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:29] live manager: duplicate - Same content as telegram_channel post
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: remove this post from the live feed
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:39] live manager: broken - The post is garbled and incomplete, lacking clear structure and context.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed.
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:46] live manager: duplicate - Same title and content as the Telegram channel post
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T11:55] live manager: duplicate - content identical to other live post
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: delete this post
   - manager action: escalated: human deep-check pending
 
 
