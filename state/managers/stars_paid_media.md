@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 21:43 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 21:50 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:11] live manager: garbled - The post contains incomplete sentences and unclear formatting, making it difficult to understand the offer.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to provide a clear, complete description of the AI earning tips, include a proper call‑to‑action, and ensure all links and titles are
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:20] live manager: garbled - The post content is incomplete and poorly formatted, making it unreadable and unhelpful to readers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T16:00] live manager: duplicate - The post content is essentially a duplicate of the affiliate_deals telegram post (t.me/saanchitagents/16) and is not a distinct, original piece.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and ensure no duplicate content remains.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T16:15] live manager: garbled - The post content is incomplete, contains repeated phrases, and appears to be a broken promotional snippet rather than a coherent, unique article.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed and replace it with a properly formatted, original piece that follows the work’s guidelines.
   - manager action: escalated: human deep-check pending
 
