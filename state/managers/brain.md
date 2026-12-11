@@ -1,17 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 17:29 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 76 | Events: 0 | autofix 4 / manual 1 / escalate 5
+Updated: 17:32 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 78 | Events: 0 | autofix 4 / manual 1 / escalate 5
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T10:49] github_models: ConnectError
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T10:54] zai: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T11:01] gemini: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -42,6 +34,14 @@ Errors (ledger): 76 | Events: 0 | autofix 4 / manual 1 / escalate 5
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T11:11] groq: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T12:02] github_models: ConnectError
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T12:02] nim: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
 
