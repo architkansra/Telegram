@@ -37,21 +37,21 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Replace with actual post text/media from telegram channel saanchitagents message 13, or remove broken embed code",
+      "title": "[live:telegram_channel] Remove the post entirely and replace it with a proper, complete message that includes the intended content.",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:38:21Z"
+      "last_seen": "2026-12-11T09:48:01Z"
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Replace with proper affiliate deal description, link, and human-readable details",
+      "title": "[live:affiliate_deals] Remove the post entirely and replace it with a full, human-written article that provides value to readers.",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:40:44Z"
+      "last_seen": "2026-12-11T09:47:56Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T09:46:05Z"
+      "last_seen": "2026-12-11T09:47:50Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -73,30 +73,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with actual post text/media from the Telegram message (saanchitagents/12) so viewers see content, not script tags",
+      "title": "[live:stars_paid_media] Remove this post entirely.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:41:07Z"
+      "last_seen": "2026-12-11T09:48:00Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Provide the actual published post content for review.",
+      "title": "[live:social] Delete the post",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:40:57Z"
+      "last_seen": "2026-12-11T09:47:58Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the post and replace it with a complete, properly formatted article.",
+      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full text is available.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T09:40:37Z"
+      "last_seen": "2026-12-11T09:47:54Z"
     },
     {
       "id": "user:1796972621",
@@ -1987,14 +1987,6 @@
       "status": "open"
     },
     {
-      "id": "user:1796939590",
-      "title": "[live:stars_paid_media] Remove this post entirely.",
-      "category": "fix_order",
-      "since": "2026-12-10T21:53:10Z",
-      "last_reminded": 1796944362.078475,
-      "status": "open"
-    },
-    {
       "id": "user:1796939589",
       "title": "[live:star_subscriptions] Remove the post entirely from the live site.",
       "category": "fix_order",
@@ -2499,6 +2491,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T09:46:24Z",
+  "updated": "2026-12-11T09:48:12Z",
   "last_digest": 1796977194.7554867
 }
