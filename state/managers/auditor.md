@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 06:34 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 06:39 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 16 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T21:35] watchdog report missing: file bani hi nahi
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T22:27] watchdog report missing: file bani hi nahi
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T00:02] bomb file missing: file bani hi nahi
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: bot/watchdog dono rebuild karte hain - dono check karo
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T01:07] watchdog report missing: file bani hi nahi
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo
   - manager action: escalated: Mistral deep-check pending
 
