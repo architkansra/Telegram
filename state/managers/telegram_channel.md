@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 22:54 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 22:57 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T14:09] live manager: garbled - The post content is incoherent and appears to be a broken copy of a Telegram channel announcement, lacking clear structure and proper formatting.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed and replace it with a properly formatted, unique version if needed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T14:16] live manager: garbled - The post contains incomplete and poorly formatted text (e.g., “2 subscribers AI agents se automated earning — roz free tips”), making it unclear and unprofessional.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T16:01] live manager: garbled - The post content is incomplete and appears cut off, lacking clear structure and proper formatting.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and do not repost it.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T17:26] live manager: duplicate - The content is identical to the Telegram post at t.me/saanchitagents/16, making it a duplicate.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed.
   - manager action: escalated: human deep-check pending
 
