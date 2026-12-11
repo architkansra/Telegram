@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 13:08 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 45 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 13:12 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 46 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T06:29] live manager: broken - Post content is empty/missing — nothing published to evaluate
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish with actual social content or delete this empty slot
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T06:37] live manager: broken - Post content is completely missing/empty — nothing to evaluate.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 45 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T07:31] live manager: broken - Live post content is completely missing/empty — nothing to evaluate.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Republish this work with the actual intended post content; do not leave it blank.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T07:40] live manager: broken - Post content is completely missing from the live feed — empty publication.
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Republish with actual social content (copy, media, CTA) immediately; do not leave blank slot live.
   - manager action: escalated: Mistral deep-check pending
 
