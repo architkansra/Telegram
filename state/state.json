@@ -16,7 +16,7 @@
   },
   "last_run": {
     "article": 1796957024.2045138,
-    "social": 1796949767.190132,
+    "social": 1796960622.2588897,
     "report": 1796957024.2045138,
     "devto": 1796957024.2045138,
     "hashnode": 1796945485.9428296,
@@ -66,14 +66,14 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1796960466.156923,
+  "heartbeat": 1796960616.9225874,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-11",
     "counts": {
       "printify": 18,
       "report": 3,
-      "social": 1,
+      "social": 2,
       "telegraph": 1,
       "stars_paid_media": 1,
       "article": 1,
@@ -82,7 +82,8 @@
     },
     "posted": {
       "telegraph": 1,
-      "stars_paid_media": 1
+      "stars_paid_media": 1,
+      "social": 1
     },
     "failed": {
       "printify": 16
@@ -90,12 +91,14 @@
     "draft": {},
     "last_link": {
       "telegraph": "https://telegra.ph/Reconstructing-molecular-structures-with-AI---OpenAI-12-11",
-      "stars_paid_media": "https://t.me/saanchitagents/12"
+      "stars_paid_media": "https://t.me/saanchitagents/12",
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4ei3dc3cm22"
     },
     "last_result_ts": {
       "printify": "2026-12-11T03:34:13Z",
       "telegraph": "2026-12-11T00:49:46Z",
-      "stars_paid_media": "2026-12-11T00:54:50Z"
+      "stars_paid_media": "2026-12-11T00:54:50Z",
+      "social": "2026-12-11T03:44:34Z"
     }
   },
   "pace_mark": "2026-12-10",
