@@ -33,7 +33,7 @@
     "suggested_posts": 1796901140.601085,
     "ads_revenue": 1796927996.5045595,
     "affiliate_deals": 1796945485.9428296,
-    "printify": 1796948469.1083465,
+    "printify": 1796949165.1937077,
     "itchio": 1796927996.5045595,
     "gumroad": 1796927996.5045595,
     "apify": 1796927996.5045595,
@@ -66,21 +66,21 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1796948986.3958828,
+  "heartbeat": 1796949159.9125085,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-11",
     "counts": {
-      "printify": 2
+      "printify": 3
     },
     "posted": {},
     "failed": {
-      "printify": 2
+      "printify": 3
     },
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "printify": "2026-12-11T00:26:19Z"
+      "printify": "2026-12-11T00:36:44Z"
     }
   },
   "pace_mark": "2026-12-10",
