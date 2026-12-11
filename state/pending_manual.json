@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796951143",
+      "title": "[live:telegraph] Complete the cut-off sentence and paragraph, or remove the incomplete trailing fragment",
+      "category": "fix_order",
+      "since": "2026-12-11T01:05:43Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796951137",
+      "title": "[live:stars_paid_media] Replace with actual post content from the Telegram channel or remove the broken embed",
+      "category": "fix_order",
+      "since": "2026-12-11T01:05:37Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796947687",
       "title": "[live:stars_paid_media] Re-publish with proper Telegram widget rendering or extract native text/media from message 9",
       "category": "fix_order",
@@ -1411,6 +1427,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T00:56:06Z",
+  "updated": "2026-12-11T01:06:56Z",
   "last_digest": 1796944362.0771444
 }
