@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 09:54 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 10:00 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 32 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T23:54] live manager: broken - No live post content provided for 'social' work — the input is empty after 'This work's LIVE published post (from the web):'.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Provide the actual published post text/URL for the 'social' work so I can peek and judge against siblings.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T00:03] live manager: broken - Post content for social work is missing from input
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 32 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T04:14] live manager: broken - No live post content provided for evaluation — the 'LIVE published post' section is empty.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Provide the actual published post text/content from the live web for this social work so it can be properly judged.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T04:26] live manager: broken - Live post content is missing/empty — nothing to evaluate
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Republish with actual social post content (caption, media, hashtags, CTA)
   - manager action: escalated: Mistral deep-check pending
 
