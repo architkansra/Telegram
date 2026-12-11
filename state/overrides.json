@@ -4,5 +4,8 @@
   },
   "x": {
     "interval_seconds": 600
+  },
+  "printify": {
+    "interval_seconds": 600
   }
 }
