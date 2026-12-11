@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 05:36 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 05:42 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T22:35] live manager: garbled - Live post displays raw Telegram embed script tags as plain text instead of rendered widget or readable content
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Republish with properly rendered Telegram widget or replace with actual post text from saanchitagents/9
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T22:52] live manager: broken - Raw Telegram embed script code published instead of rendered post content — viewers see `<script async src=...>` not the actual message
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T00:04] live manager: broken - Live post displays raw Telegram widget embed code (<script> tag) instead of rendered content or native text.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Replace the raw embed code with the actual text/media from t.me/saanchitagents/9 or write a native summary for stars_paid_media viewers.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T00:08] live manager: broken - Live post displays raw Telegram embed script tag instead of rendered widget or readable content
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Re-publish with proper Telegram widget rendering or extract native text/media from message 9
   - manager action: escalated: Mistral deep-check pending
 
