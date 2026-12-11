@@ -46,12 +46,12 @@
     },
     {
       "id": "user:9a727793f79f",
-      "title": "[live:affiliate_deals] Replace with actual deal content, description, and properly rendered affiliate link or embedded post preview",
+      "title": "[live:affiliate_deals] Remove the post from the live feed.",
       "category": "fix_order",
       "since": "2026-12-11T09:16:27Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T10:20:24Z"
+      "last_seen": "2026-12-11T10:27:01Z"
     },
     {
       "id": "user:ea273f4e5b4f",
@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T10:22:12Z"
+      "last_seen": "2026-12-11T10:26:39Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -82,21 +82,21 @@
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] remove the post from the live site",
+      "title": "[live:social] Remove the incomplete post from the live feed",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T10:23:31Z"
+      "last_seen": "2026-12-11T10:27:02Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the post from the live site.",
+      "title": "[live:telegraph] Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T10:22:48Z"
+      "last_seen": "2026-12-11T10:27:00Z"
     },
     {
       "id": "user:1796972621",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T10:25:16Z",
+  "updated": "2026-12-11T10:27:16Z",
   "last_digest": 1796977194.7554867
 }
