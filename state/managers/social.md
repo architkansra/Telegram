@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 22:20 IST | Aaj: 4 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
+Updated: 22:23 IST | Aaj: 4 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (7 recent)
-
-- [2026-12-11T10:38] live manager: broken - No content provided in the live post
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the empty post from the live site
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-11T10:47] live manager: broken - post content is missing
   - wajah (escalate): unknown reason - over to human/manual deep-check
