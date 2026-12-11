@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796958798",
+      "title": "[live:telegraph] Restore the full ending: complete the word 'stochasticity' and finish the sentence/paragraph properly.",
+      "category": "fix_order",
+      "since": "2026-12-11T03:13:18Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796958788",
+      "title": "[live:stars_paid_media] Replace with actual post content or properly rendered Telegram embed preview",
+      "category": "fix_order",
+      "since": "2026-12-11T03:13:08Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796958647",
       "title": "[live:telegraph] Republish the complete article with the full final sentence and any missing sections restored",
       "category": "fix_order",
@@ -21,14 +37,6 @@
       "title": "[live:telegraph] Complete the truncated final sentence (likely 'stochasticity') and ensure full article is published; verify date (Dec 11, 2026 is in ",
       "category": "fix_order",
       "since": "2026-12-11T03:05:07Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796958296",
-      "title": "[live:stars_paid_media] Replace with actual post content or properly rendered Telegram embed",
-      "category": "fix_order",
-      "since": "2026-12-11T03:04:56Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -1763,6 +1771,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T03:10:57Z",
+  "updated": "2026-12-11T03:14:37Z",
   "last_digest": 1796955317.0555193
 }
