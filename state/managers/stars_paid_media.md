@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 19:13 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 19:15 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 38 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T12:54] live manager: garbled - The post contains incomplete sentences, odd punctuation, and unclear formatting, making it unreadable for viewers.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to provide a clear, complete description of the AI Earning Tips offer, include proper links, and remove any redundant or confusing wo
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:01] live manager: duplicate - Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4f7qrwini2j
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 38 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T13:33] live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a Telegram announcement, lacking a clear title, description, and actionable information.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and replace it with a properly formatted, complete version that includes a clear title, description, and functional
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T13:44] live manager: duplicate - The post content is essentially a duplicate of the existing Telegram post (t.me/saanchitagents/16) and offers no new information.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed and rely on the original Telegram link for the content.
   - manager action: escalated: human deep-check pending
 
