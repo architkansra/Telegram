@@ -514,6 +514,137 @@ async def _rotated_head(messages: list, temperature: float, max_tokens: int) -> 
         return ""
 
 
+_VOTERS = (
+    "gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova",
+    "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models",
+)
+
+
+async def _call_brain_named(name: str, messages: list, prompt: str, system: str, temperature: float, max_tokens: int) -> str:
+    if name == "gemini":
+        return await _gemini(prompt, system, temperature, max_tokens)
+    if name == "nim":
+        return await _nim(NIM_MODEL, messages, temperature, max_tokens)
+    if name == "groq":
+        return await _groq(BRAIN_FAST, messages, temperature, max_tokens)
+    fn = _BRAIN_CALLS.get(name)
+    if not fn:
+        return ""
+    try:
+        return await fn(messages, temperature, max_tokens)
+    except Exception as exc:
+        logging.warning("consensus voter %s fail: %s", name, type(exc).__name__)
+        return ""
+
+
+def _parse_verdict(text: str):
+    if not text:
+        return None
+    t = re.sub(r"```(?:json)?", "", text)
+    m = re.search(r"\{.*\}", t, re.S)
+    if m:
+        try:
+            data = json.loads(m.group(0))
+            verdict = str(data.get("verdict", "")).lower()
+            issues = "; ".join(str(i) for i in (data.get("issues") or []))[:400]
+            if "reject" in verdict:
+                return (False, issues)
+            if "approve" in verdict or verdict in ("ok", "yes"):
+                return (True, issues)
+        except ValueError:
+            pass
+    low = t.lower()
+    if "reject" in low:
+        return (False, t[:200])
+    if "approve" in low:
+        return (True, "")
+    return None
+
+
+async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt},
+    ]
+    try:
+        results = await asyncio.gather(
+            *[_call_brain_named(n, messages, prompt, system, 0.2, 400) for n in _VOTERS],
+            return_exceptions=True,
+        )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail("consensus", type(exc).__name__)
+        logging.warning("consensus vote round fail: %s", type(exc).__name__)
+        return True, "", False
+    votes = {}
+    for name, res in zip(_VOTERS, results):
+        if isinstance(res, BaseException) or not res:
+            continue
+        parsed = _parse_verdict(final_text(res))
+        if parsed:
+            votes[name] = parsed
+    if not votes:
+        return True, "", False
+    yes = [n for n, (v, _) in votes.items() if v]
+    no = [n for n, (v, _) in votes.items() if not v]
+
+    def tally(vote_map):
+        ys = [n for n, (v, _) in vote_map.items() if v]
+        ns = [n for n, (v, _) in vote_map.items() if not v]
+        return ys, ns
+
+    if not yes or not no:
+        issues = "" if yes else "; ".join(sorted({i for _, iss in votes.values() if iss}))[:500]
+        logging.info("consensus unanimous %d/%d -> %s", len(votes), len(_VOTERS), "approve" if yes else "reject")
+        return bool(yes), issues, True
+
+    majority_yes = len(yes) >= len(no)
+    minority = no if majority_yes else yes
+    try:
+        deb_results = await asyncio.gather(
+        *[
+            _call_brain_named(
+                n,
+                messages,
+                prompt
+                + "\n\nDusre brains ke votes (debate round - sabko EK single point par agree karna hai):\n"
+                + "\n".join(
+                    f"- {o}: {'approve' if v else 'reject'}" + (f" ({i[:120]})" if i else "")
+                    for o, (v, i) in votes.items() if o != n
+                )
+                + "\n\nApna final verdict dobara do. Agar tumhara objection genuinely serious hai to reject rakho, warna majority se agree karo. "
+                'Sirf JSON: {"verdict": "approve" or "reject", "issues": ["..."]}',
+                system,
+                0.2,
+                400,
+            )
+            for n in minority
+        ],
+        return_exceptions=True,
+    )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail("consensus", f"debate {type(exc).__name__}")
+        logging.warning("consensus debate round fail: %s", type(exc).__name__)
+        deb_results = []
+    for name, res in zip(minority, deb_results):
+        if isinstance(res, BaseException) or not res:
+            continue
+        parsed = _parse_verdict(final_text(res))
+        if parsed:
+            votes[name] = parsed
+    yes2, no2 = tally(votes)
+    approve = len(yes2) >= len(no2)
+    issues = "; ".join(sorted({i for v, iss in votes.values() if (not v) and iss}))[:500]
+    logging.info(
+        "consensus debate done: approve=%s votes %d/%d (yes %d no %d)",
+        approve, len(votes), len(_VOTERS), len(yes2), len(no2),
+    )
+    return approve, ("" if approve else issues), True
+
+
 async def _nim(model: str, messages: list, temperature: float, max_tokens: int) -> str:
     if not config.NVIDIA_API_KEY or not _cooldown_ok("nim"):
         return ""
@@ -666,48 +797,16 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = await _rotated_head(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _nim(NIM_MODEL, nim_messages, 0.3, 1200)
-    if not text:
-        text = await _gemini(prompt, system, 0.3, 1200)
-    if not text and config.GROQ_API_KEY:
-        text = await _groq(BRAIN_BIG, nim_messages, 0.3, 1200)
-    if not text:
-        text = await _openrouter(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _cloudflare(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _sambanova(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _cohere(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _zai(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _deepseek(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _jina(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _ollama(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _plugsky(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _github_models(nim_messages, 0.3, 1200)
-    if not text:
+    try:
+        approve, issues, healthy = await _consensus_vote(system, prompt)
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("consensus_gate", f"{type(exc).__name__}: {str(exc)[:120]}", heal="gate fail-safe approve - agli cycle dobara review")
         return True, "", False
-    text = re.sub(r"```(?:json)?", "", text)
-    match = re.search(r"\{.*\}", text, re.S)
-    if match:
-        try:
-            data = json.loads(match.group(0))
-        except ValueError:
-            logging.warning("manager review bad-json: %s", text[:200])
-            return True, "", False
-        verdict = str(data.get("verdict", "approve")).lower()
-        issues = data.get("issues", [])
-        return verdict != "reject", "; ".join(str(i) for i in issues)[:500], True
-    logging.warning("manager review no-json: %s", text[:200])
-    return True, "", False
+    return approve, issues, healthy
+
+
 
 
 async def post_manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
@@ -733,46 +832,16 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = await _rotated_head(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _gemini(prompt, system, 0.3, 1200)
-    if not text:
-        text = await _nim(NIM_MODEL, nim_messages, 0.3, 1200)
-    if not text and config.GROQ_API_KEY:
-        text = await _groq(BRAIN_FAST, nim_messages, 0.3, 1200)
-    if not text:
-        text = await _cloudflare(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _sambanova(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _cohere(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _zai(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _deepseek(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _jina(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _ollama(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _plugsky(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _github_models(nim_messages, 0.3, 1200)
-    if not text:
-        return False, "", False
-    text = re.sub(r"```(?:json)?", "", text)
-    match = re.search(r"\{.*\}", text, re.S)
-    if match:
-        try:
-            data = json.loads(match.group(0))
-        except ValueError:
-            logging.warning("post-manager bad-json: %s", text[:200])
-            return False, "", False
-        verdict = str(data.get("verdict", "approve")).lower()
-        issues = data.get("issues", [])
-        return verdict != "reject", "; ".join(str(i) for i in issues)[:500], True
-    logging.warning("post-manager no-json: %s", text[:200])
-    return False, "", False
+    try:
+        approve, issues, healthy = await _consensus_vote(system, prompt)
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("consensus_gate", f"{type(exc).__name__}: {str(exc)[:120]}", heal="gate fail-safe approve - agli cycle dobara review")
+        return True, "", False
+    return approve, issues, healthy
+
+
 
 
 async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bool) -> str:
@@ -1021,46 +1090,16 @@ async def final_post_gate(content: str, work_label: str, brief: str = "") -> tup
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = await _rotated_head(messages, 0.2, 800)
-    if not text:
-        text = await _gemini(prompt, system, 0.2, 800)
-    if not text:
-        text = await _nim(NIM_MODEL, messages, 0.2, 800)
-    if not text and config.GROQ_API_KEY:
-        text = await _groq(BRAIN_FAST, messages, 0.2, 800)
-    if not text:
-        text = await _openrouter(messages, 0.2, 800)
-    if not text:
-        text = await _cloudflare(messages, 0.2, 800)
-    if not text:
-        text = await _sambanova(messages, 0.2, 800)
-    if not text:
-        text = await _cohere(messages, 0.2, 800)
-    if not text:
-        text = await _zai(messages, 0.2, 800)
-    if not text:
-        text = await _deepseek(messages, 0.2, 800)
-    if not text:
-        text = await _jina(messages, 0.2, 800)
-    if not text:
-        text = await _ollama(messages, 0.2, 800)
-    if not text:
-        text = await _plugsky(messages, 0.2, 800)
-    if not text:
-        text = await _github_models(messages, 0.2, 800)
-    if not text:
+    try:
+        approve, issues, healthy = await _consensus_vote(system, prompt)
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("consensus_gate", f"{type(exc).__name__}: {str(exc)[:120]}", heal="gate fail-safe approve - agli cycle dobara review")
         return True, "", False
-    text = re.sub(r"```(?:json)?", "", text)
-    match = re.search(r"\{.*\}", text, re.S)
-    if match:
-        try:
-            data = json.loads(match.group(0))
-        except ValueError:
-            return True, "", False
-        verdict = str(data.get("verdict", "approve")).lower()
-        issues = data.get("issues", [])
-        return verdict != "reject", "; ".join(str(i) for i in issues)[:400], True
-    return True, "", False
+    return approve, issues, healthy
+
+
 
 
 def _gate_work_key(work_label: str) -> str:

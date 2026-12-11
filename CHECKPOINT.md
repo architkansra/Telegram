@@ -2264,6 +2264,30 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 118 — GOD EYE consensus: saare 13 brains har decision pe (user ka design)
+   User ka rule: jahan jahan pehle 1-3 brains decision lete the, wahan ab
+   SAARE brains vote karenge - mutual agreement 🤝 se decision. Exception:
+   EVOLVE round (independent reports) untouched.
+   Naya llm.py machinery:
+   - _VOTERS (13) + _call_brain_named() (uniform dispatch, gemini/nim/
+     groq special sigs handle) + _parse_verdict() (JSON + keyword fallback)
+   - _consensus_vote(system, prompt) -> (approve, issues, healthy):
+     Round 1: 13 brains parallel vote (temp 0.2, 400 tokens each).
+     Unanimous -> turant decision. Mixed -> DEBATE round: minority ko
+     doosron ke votes dikhakar reconsider; genuinely serious objection
+     rakho, warna majority se agree. Final tally = single agreed point.
+     Fail-safe: sab empty -> (True,"",False), exception -> errorbox +
+     fail-safe.
+   - 3 gates rewired: manager_review, post_manager_review,
+     final_post_gate - ab consensus se decide hota hai, managers usi
+     decision pe chalte hain. Purani fallback chains in gates se hata.
+   Bombs: _call_brain_named/_consensus_vote internal try + 3 gate call
+   sites try+errorbox -> bomb_scan 16/16 baseline restored.
+   NOTE cost: har gate ab ~13 calls - nim(57K/day) easily cover, par
+   cohere(1K/mo) jaise monthly-tight brains zyada tar cooldown me
+   rahenge; system auto-handle karta hai. Import test + parse test pass.
+   Pushed.
+
 ### Round 117 — EVOLVE round redesign: independent brain reports (user ka naya design)
    User ka rule: brains aapas me baat NAHI karenge. Har brain apni
    INDEPENDENT report dega; hum saari reports ke ideas dekh ke best
