@@ -2263,6 +2263,10 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 140 — APIFY PAYOUT PARKED (needs monetized Actor)
+- User explored Apify Console: Billing (free $5/$5 limit reached, period Dec 3 - Jan 2), Settings profile (placeholders fixed: fake torvalds/BillGates/tyler-corp removed, real bio/homepage/GitHub), Insights page ("no public Actors yet").
+- Deep search (official docs): payout flow = Development > Insights > Payouts tab, Billing details Edit + PayPal/bank + KYC; unlocks only with monetized public Actor. Payout cycle: invoice day 11, payment days 21-25.
+- Decision: Apify payout PARKED until EVOLVE item "Apify monetized Actor". Zero action pending on user for Apify.
 ### Round 139 — EXEC_ITCHIO API UPGRADE (itch.io now bot-driven)
 - executors.py: new exec_itchio() — itch.io API v1 (Bearer ITCHIO_API_KEY): GET /api/1/x/my-games to find target pack page (slug/title match "ai-research-pack"), POST /api/1/x/game/{id}/upload with dated .txt file of the drafted report. All call sites bomb-guarded (my-games try+errorbox, upload try+errorbox, _itchio_fallback wraps exec_draft).
 - Fail-safe chain: no key -> draft fallback; page not found -> draft fallback; upload fail -> draft fallback. Events: itchio_no_key / itchio_no_game / errors recorded.
@@ -2664,6 +2668,11 @@ Har cycle me poore system ka AAINA: master + saari sub-reports a-to-z ek saath r
    9 uniform brains (openrouter..plugsky) me 10-min window rotation,
    stateless (time-based). nim/gemini/groq pe burst load gaya, 429
    expectation 80-90% kam.
+3. **Apify monetized Actor** (Round 140) - ek useful public Actor (price
+   tracker / deal scraper) bana ke Apify Store me publish + paid pricing,
+   phir Insights -> Monetization me payout unlock. Payout abhi parked
+   (public Actor nahi, free $5 limit Dec 3-Jan 2 period me khatam - actor
+   RUN mat karna Jan 2 tak; bot ka spec-work unaffected). Status: QUEUED
 
 Priority order agreed: 1 -> 2. Printify pet-niche aur Human-Verified badge
 parked (conditions: printify live / audience hone pe).
