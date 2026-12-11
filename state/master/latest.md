@@ -1,39 +1,39 @@
-📊 MASTER REPORT — 11 Dec 2026, 21:41 IST (har 30 min) | build e643514
+📊 MASTER REPORT — 11 Dec 2026, 22:12 IST (har 30 min) | build ad836be
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (4 min pehle run)
-⚙️ Last Actions: in_progress, 49 min pehle
-🔁 Runs 24h: 22 ok / 0 fail / 7 cancel (24h)
+🤖 Bot: ALIVE (2 min pehle run)
+⚙️ Last Actions: in_progress, 29 min pehle
+🔁 Runs 24h: 21 ok / 0 fail / 8 cancel (24h)
 ⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 13 / failed 50 / draft 1 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 80 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA 🧊 | Gemini ✅ | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere ✅ | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Cloudflare, SambaNova, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brain 24h: 🔴 84 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
-⏰ Missed: wordpress (21h)
+⏰ Missed: wordpress (22h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x80, auditor x69, telegraph x40) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x84, auditor x71, devto x42) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 49 min purani - 15-min cycle miss ho raha hai
+   🔴 watchdog report 29 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 308 (/reminders se list)
-   ⚠️ overdue works: wordpress (21h)
-   ⚠️ escalations pending (human/manual): social x18, suggestion_manager x18, audit_process x16, expiry x14, auditor x12, printify x12
+   ⚠️ overdue works: wordpress (22h)
+   ⚠️ escalations pending (human/manual): auditor x20, audit_process x16, expiry x16, social x14, pages x12, suggestion_manager x11
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🧑‍💼 MANAGERS (4 works me dikkat, 5 theek):
    🔴 hashnode (5/day): 0✓/2✗
    🔴 pinterest (5/day): 0✓/1✗
-   🔴 wordpress (5/day): 0✓/0✗, 21h se run nahi
+   🔴 wordpress (5/day): 0✓/0✗, 22h se run nahi
    🔴 affiliate_deals (5/day): 0✓/1✗
    🟢 Theek: devto (6/day), telegraph (4/day), bluesky (6/day), telegram_channel (5/day), stars_paid_media (4/day)
    🔗 devto (6/day): 1✓ - https://dev.to/saanchit_kannsra_bbc5b7df/i-lost-confidence-another-goo
@@ -41,8 +41,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - auditor x18, brain x15, devto x6
-   events: manager_escalate x198, live_delete_fail x2
+💣 BOMBS 24h: 60 total - brain x15, auditor x14, stars_paid_media x7
+   events: manager_escalate x199, live_delete_fail x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -60,10 +60,7 @@ Issues: 1 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 8 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 1 fix/delete (bombs + reminders me bhi gaye)
-
-🔴 Theek-karo/hatao orders:
-- [devto]: DELETE (garbled): The post ends abruptly mid-sentence with incomplete content.
+Orders: 0 fix/delete (bombs + reminders me bhi gaye)
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -74,22 +71,22 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 21:41 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Independent reports: 2/13 | Round: 176
+Updated: 22:12 IST | Focus: BUG HUNT | Independent reports: 2/13 | Round: 167
 
-### groq
-**Most broken right now:** The **brain** module is spiking with 79 errors – it’s the single biggest source of failures and is throttling the whole pipeline.  
-**3 biggest weaknesses & hands‑free fixes**  
-1. **Brain overload / crash loops** – high error count stops downstream works. Fix: Deploy an auto‑restart watchdog that monitors `brain` health every 30 seconds, spins up a fresh container when error‑rate > 5 % and routes new tasks to a standby replica.  
-2. **Audit bottleneck** – `audit_process` (9) and `auditor` (69) errors cause “BANI” reports and block posting. Fix: Switch to a lightweight schema‑validation micro‑service that runs in parallel and auto‑rejects malformed payloads before they hit the full audit, logging only critical failures.  
-3. **Telegram channel flood** – `telegram_channel` (33) and `telegraph` (41) errors indicate rate‑limit hits. Fix: Implement a token‑bucket 
+### nim
+**Fix 1:** Brain core refactor - 84 errors show decision engine crashing on null inputs/timeout retries; add circuit-breaker + structured logging to every think() call  
+**Fix 2:** Auditor validation pipeline - 71 errors from stale schema checks on affiliate_deals/stars_paid_media; migrate to versioned contracts with auto-rollback on mismatch  
+**Fix 3:** Devto+Telegraph publish wrapper - 81 combined errors from rate-limit 429s and markdown sanitization; implement exponential backoff + pre-flight render test  
+**Most broken right now:** Brain (84 errors) - central decision engine failing silently, cascading into auditor, devto, telegraph, telegram_channel all downstream
 ### zai
-**Suggestions (priority order):**
+1. Brain system fix karo - 84 errors hai, yeh sabse zyada critical hai, decision-making system mein update lagao
+2. Auditor system repair karo - 71 errors, content quality check karne mein fail ho raha hai
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔔 PENDING MANUAL: 308 items (0 remind hone wale)
    • [fix_order] [live:bluesky] Remove the post from the live feed.
-   • [fix_order] [live:devto] Remove the incomplete post and replace it with a fully written, coherent arti
+   • [fix_order] [live:devto] Remove the incomplete post from the live site.
    • [setup] pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakt
    • [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 4
    • [fix_order] [live:telegram_channel] Rewrite the post to provide a clear, complete description of the A
