@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 15:49 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 65 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 15:51 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 64 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:16] live manager: broken - Post shows raw Telegram embed widget code and UI text ('Download Context Embed View In Channel Copy') instead of actual content
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Replace with the actual Telegram post content (text/media from saanchitagents/12) or delete this broken embed placeholder
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T09:24] live manager: broken - Post shows raw Telegram widget embed script as plain text instead of rendering the embedded post or providing readable content
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 65 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T10:10] live manager: broken - Post shows raw Telegram embed widget code instead of rendered content
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Replace with actual post content from Telegram post saanchitagents/12, not the embed code
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T10:20] live manager: broken - The post contains only a Telegram widget script tag with no accompanying content, making it incomplete and unusable.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post entirely and replace it with a proper, complete article.
   - manager action: escalated: human deep-check pending
 
