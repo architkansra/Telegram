@@ -1,19 +1,9 @@
 # 🧑‍💼 MANAGER: no_draft
 
-Updated: 12:09 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 14 | Events: 0 | autofix 10 / manual 0 / escalate 0
+Updated: 12:13 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 16 | Events: 0 | autofix 10 / manual 0 / escalate 0
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T23:35] telegram_channel: draft khali aaya - saare brains down/quota khatam?
-  - wajah (autofix): pace slow karunga (interval badha)
-  - heal: agle run me auto-retry
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-10T23:35] affiliate_deals: draft khali aaya - saare brains down/quota khatam?
-  - wajah (autofix): pace slow karunga (interval badha)
-  - heal: agle run me auto-retry
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T00:54] printify: draft khali aaya - saare brains down/quota khatam?
   - wajah (autofix): pace slow karunga (interval badha)
@@ -51,6 +41,16 @@ Errors (ledger): 14 | Events: 0 | autofix 10 / manual 0 / escalate 0
   - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T05:14] printify: draft khali aaya - saare brains down/quota khatam?
+  - wajah (autofix): pace slow karunga (interval badha)
+  - heal: agle run me auto-retry
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T06:43] stars_paid_media: draft khali aaya - saare brains down/quota khatam?
+  - wajah (autofix): pace slow karunga (interval badha)
+  - heal: agle run me auto-retry
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T06:43] printify: draft khali aaya - saare brains down/quota khatam?
   - wajah (autofix): pace slow karunga (interval badha)
   - heal: agle run me auto-retry
   - manager action: pace fix skip (interval unknown)
