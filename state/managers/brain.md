@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 09:32 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 37 | Events: 0 | autofix 5 / manual 0 / escalate 5
+Updated: 09:39 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 38 | Events: 0 | autofix 5 / manual 0 / escalate 5
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T02:17] nim: ReadTimeout
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
 - [2026-12-11T02:37] SAAARE BRAINS DOWN (nim+gemini+groq+github_models sab empty) - content generation ruk gaya
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -47,4 +43,8 @@ Errors (ledger): 37 | Events: 0 | autofix 5 / manual 0 / escalate 5
 - [2026-12-11T03:54] github_models: ConnectError
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T04:04] gemini: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
 
