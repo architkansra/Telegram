@@ -340,7 +340,7 @@ def audit() -> dict:
 
     if pending_esc:
         esc_str = ", ".join(f"{w} x{n}" for w, n in sorted(pending_esc.items(), key=lambda kv: -kv[1])[:6])
-        findings.append(("⚠️", f"escalations pending (manual/Mistral): {esc_str}"))
+        findings.append(("⚠️", f"escalations pending (human/manual): {esc_str}"))
 
     ok_count = sum(1 for s in manager_scores.values() if s == "🟢 ok")
     red_count = sum(1 for s in manager_scores.values() if s.startswith("🔴"))

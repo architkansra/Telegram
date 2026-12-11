@@ -160,8 +160,6 @@ async def notify(proposal) -> None:
 
     target = load_chat_id()
     if target is None:
-        import errorbox
-
         errorbox.record_error(
             "telegram_card",
             f"chat id registered nahi hai - proposal {proposal.id} queue me held, card kahin nahi gaya",

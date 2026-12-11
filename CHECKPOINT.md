@@ -2263,6 +2263,16 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 125 — SELF-PROMPT AUTOPILOT: 3 CRITICAL runtime bugs fixed (posting BROKEN tha!)
+- pyflakes sweep poore repo par - 3 REAL crash bugs mile (sab runtime me trigger hote):
+- BUG 1 (CRITICAL): llm.py final_post_gate -> `_hard_gate` UNDEFINED - Round 119 (ccd068d1) me function accidentally DELETE ho gaya tha par call bach gaya. Har final gate call NameError -> posting BROKEN. Original Round 97 se restore kiya (+_RAW_EMBED_MARKERS, _CUTOFF_TAILS): length<40 reject, raw embed/widget markers reject, cut-off sentence reject. Verify: 4 test cases pass.
+- BUG 2+3: _consensus_vote me 2 jagah set-comprehension me `{i for ...}` par `i` kabhi assign nahi hota (hona chahiye `iss`) - unanimous all-reject aur debate ke baad DONO paths NameError karte. Fix: `{iss for ...}` x2.
+- CLEANUP: 6 dead assignments (nim_messages/messages) removed (Mistral/X removal era ka dead code).
+- CHAIN CLEANUP: x_token_exchange.yml DELETED (X fully removed tha, ye dead workflow bacha tha). auditor.py + managers.py ke 7 "Mistral" text references -> "human/manual" (Mistral dead).
+- CONSISTENCY CHECKS: errorbox functions used-vs-defined 100% match; bot.yml secrets 43/43 mapped; config vars sab env me (RAPIDAPI_PLATFORM_URL default ke saath); 5 workflows valid YAML; pyflakes clean (sirf 2 harmless duplicate-import shadows); import smoke 19/19 modules OK; bomb_scan 0 risky targets.
+- NISHKAUSH: posting pipeline ab phir se fully functional - hard gate + consensus votes crash-free.
+
+
 ### Round 124 — BOMB TOTAL COVERAGE: 15 -> 0 risky call-targets (autopilot head-to-toe)
 - bomb_scan 15 long-standing targets ko ek-ek karke audit kiya (caller-chain + internal guards), phir har genuinely unprotected spot par bomb lagaya:
 - poke.py: watchdog section try (pehle try ke bahar tha), bot_active/dispatch_bot/dispatch_watchdog/_bot_active_inner internal try (safe-side False).

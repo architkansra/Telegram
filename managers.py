@@ -4,7 +4,7 @@ Har work ka apna manager:
 1. Apni website ke errors/fails (bomb report + errors ledger) ghoorta hai.
 2. Har fail ki wajah note karta hai - report ready rakhta hai state/managers/<work>.md.
 3. Jo fix khud ho sakta hai (rate-limit pace, transient retry) wo khud karta hai.
-4. Jo fix nahi ho sakta (key missing, setup) wo escalate karta hai - Mistral/manual.
+4. Jo fix nahi ho sakta (key missing, setup) wo escalate karta hai - human/manual.
 """
 
 import json
@@ -62,12 +62,12 @@ def _load_state() -> dict:
 def classify(detail: str) -> tuple[str, str]:
     low = detail.lower()
     if any(m in low for m in SETUP_MARKERS):
-        return "manual", "key/secret ya setup chahiye - manager fix nahi kar sakta, over to Mistral/manual"
+        return "manual", "key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual"
     if any(m in low for m in RATE_MARKERS):
         return "autofix", "pace slow karunga (interval badha)"
     if any(m in low for m in TRANSIENT_MARKERS):
         return "autofix", "transient - agle run me auto-retry hoga"
-    return "escalate", "unknown reason - over to Mistral/manual deep-check"
+    return "escalate", "unknown reason - over to human/manual deep-check"
 
 
 def _current_interval(work: str) -> int:
@@ -181,10 +181,10 @@ def _run_manager_inner(work: str, state: dict | None = None) -> dict:
         if kind == "autofix":
             action = _apply_fix(work, kind, e.get("detail", ""))
         elif kind == "manual":
-            action = "escalated: human/Mistral ko over (report me likha hai)"
-            _escalate_once(work, f"{e.get('detail', '')[:120]} -> manual/Mistral")
+            action = "escalated: human/human ko over (report me likha hai)"
+            _escalate_once(work, f"{e.get('detail', '')[:120]} -> human/manual")
         else:
-            action = "escalated: Mistral deep-check pending"
+            action = "escalated: human deep-check pending"
             _escalate_once(work, f"unknown fail: {e.get('detail', '')[:120]}")
         rows.append(
             {

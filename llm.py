@@ -621,7 +621,7 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
         return ys, ns
 
     if not yes or not no:
-        issues = "" if yes else "; ".join(sorted({i for _, iss in votes.values() if iss}))[:500]
+        issues = "" if yes else "; ".join(sorted({iss for _, iss in votes.values() if iss}))[:500]
         logging.info("consensus unanimous %d/%d -> %s", len(votes), len(_VOTERS), "approve" if yes else "reject")
         return bool(yes), issues, True
 
@@ -663,7 +663,7 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
             votes[name] = parsed
     yes2, no2 = tally(votes)
     approve = len(yes2) >= len(no2)
-    issues = "; ".join(sorted({i for v, iss in votes.values() if (not v) and iss}))[:500]
+    issues = "; ".join(sorted({iss for v, iss in votes.values() if (not v) and iss}))[:500]
     logging.info(
         "consensus debate done: approve=%s votes %d/%d (yes %d no %d)",
         approve, len(votes), len(_VOTERS), len(yes2), len(no2),
@@ -897,10 +897,6 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
     if brief:
         prompt += f"Latest research from our trend radar:\n{brief}\n"
     prompt += f"\nDraft to review:\n{draft[:3000]}"
-    nim_messages = [
-        {"role": "system", "content": system},
-        {"role": "user", "content": prompt},
-    ]
     try:
         approve, issues, healthy = await _consensus_vote(system, prompt)
     except Exception as exc:
@@ -932,10 +928,6 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
     if brief:
         prompt += f"Latest research from our trend radar:\n{brief}\n"
     prompt += f"\nFinal draft for second confirmation:\n{draft[:3000]}"
-    nim_messages = [
-        {"role": "system", "content": system},
-        {"role": "user", "content": prompt},
-    ]
     try:
         approve, issues, healthy = await _consensus_vote(system, prompt)
     except Exception as exc:
@@ -964,10 +956,6 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
     if brief:
         prompt += f"Latest research:\n{brief}\n"
     prompt += f"\nDraft to fix and finalize:\n{content[:3000]}"
-    messages = [
-        {"role": "system", "content": system},
-        {"role": "user", "content": prompt},
-    ]
     try:
         text = await _elect_rewrite(system, prompt)
     except Exception as exc:
@@ -1050,10 +1038,6 @@ async def council_fix(content: str, work_label: str, brief: str, topic: str, big
     if brief:
         prompt += f"Latest research:\n{brief}\n"
     prompt += f"\nMerged council feedback:\n{merged}\n\nDraft:\n{content[:3000]}"
-    messages = [
-        {"role": "system", "content": system},
-        {"role": "user", "content": prompt},
-    ]
     text = await _elect_rewrite(system, prompt)
     if not text:
         return content, False
@@ -1074,16 +1058,34 @@ async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, 
     if brief:
         prompt += f"Latest research:\n{brief}\n"
     prompt += f"\nDraft:\n{draft[:3000]}"
-    messages = [
-        {"role": "system", "content": system},
-        {"role": "user", "content": prompt},
-    ]
     ok, issues, healthy = await _consensus_vote(system, prompt)
     if not healthy:
         return False, "", False
     return ok, issues, True
 
 
+
+
+_RAW_EMBED_MARKERS = ("tgwidget", "telegram-widget", "widget.js", "<iframe", "<script", "{{count}}")
+_CUTOFF_TAILS = (
+    ",", ";", "(", "[", "{", " -",
+    " and", " the", " with", " for", " of", " in", " to", " a", " an", " is", " was", " or", " but",
+    " aur", " phir", " hum", " hai", " ka", " ki", " ke", " me", " par", " bhi", " jo", " ye", " vo",
+)
+
+
+def _hard_gate(content: str) -> str:
+    text = (content or "").strip()
+    if len(text) < 40:
+        return "content khali/bahut chhota hai - post karne layak nahi"
+    low = text.lower()
+    for marker in _RAW_EMBED_MARKERS:
+        if marker in low:
+            return f"raw embed/widget code content me dikh raha hai ({marker}) - reader-friendly nahi"
+    cut = text.lower()
+    if any(cut.endswith(tail) for tail in _CUTOFF_TAILS):
+        return "cut-off lagta hai - sentence adhura khatam hua, poora content remake karo"
+    return ""
 
 
 async def final_post_gate(content: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
@@ -1109,10 +1111,6 @@ async def final_post_gate(content: str, work_label: str, brief: str = "") -> tup
     if brief:
         prompt += f"Research that was used:\n{brief}\n"
     prompt += f"\nFinal content about to post:\n{content[:2500]}"
-    messages = [
-        {"role": "system", "content": system},
-        {"role": "user", "content": prompt},
-    ]
     try:
         approve, issues, healthy = await _consensus_vote(system, prompt)
     except Exception as exc:
