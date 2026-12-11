@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 11:54 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 63 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 11:57 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 64 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T04:57] live manager: broken - Post ends mid-sentence mid-word: 'the inherent stochastici' — clearly cut off before completion.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Complete the truncated final sentence and publish the full article.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T05:00] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — truncated word 'stochasticity' and no conclusion.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 63 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T06:14] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated thought.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the cut-off sentence (likely 'stochasticity' or 'stochastic nature') and ensure the full article body is published without truncation.
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T06:25] live manager: broken - Post cuts off mid-word at 'stochastici' — incomplete sentence, missing conclusion and likely several paragraphs
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Restore the full published article from source/backup and republish complete version; if unrecoverable, delete this truncated post
   - manager action: escalated: Mistral deep-check pending
 
