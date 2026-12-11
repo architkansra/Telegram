@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 04:07 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 44 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:10 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 45 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T19:40] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a newsletter link, lacking a clear, human‑written description of the work.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a properly formatted, complete description of the AI Earning Tips content.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T20:10] live manager: garbled - The post content is disjointed, contains repeated phrases, and lacks clear structure, making it unreadable and unhelpful for readers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 44 | Events: 0 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T22:26] live manager: repeat-flag 2x (garbled) - brains ke bina auto-delete
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: garbled post delete - repeat escalation
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T22:38] live manager: repeat-flag 3x (garbled) - brains ke bina auto-delete
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: garbled post delete - repeat escalation
   - manager action: escalated: human deep-check pending
