@@ -474,6 +474,46 @@ async def _plugsky(messages: list, temperature: float, max_tokens: int) -> str:
     return ""
 
 
+_ROTATION = (
+    "openrouter",
+    "cloudflare",
+    "sambanova",
+    "cohere",
+    "zai",
+    "deepseek",
+    "jina",
+    "ollama",
+    "plugsky",
+)
+
+_BRAIN_CALLS = {
+    "openrouter": _openrouter,
+    "cloudflare": _cloudflare,
+    "sambanova": _sambanova,
+    "cohere": _cohere,
+    "zai": _zai,
+    "deepseek": _deepseek,
+    "jina": _jina,
+    "ollama": _ollama,
+    "plugsky": _plugsky,
+}
+
+
+def _rotation_brain() -> str:
+    return _ROTATION[(int(time.time() // 600)) % len(_ROTATION)]
+
+
+async def _rotated_head(messages: list, temperature: float, max_tokens: int) -> str:
+    name = _rotation_brain()
+    if not _cooldown_ok(name):
+        return ""
+    try:
+        return await _BRAIN_CALLS[name](messages, temperature, max_tokens) or ""
+    except Exception as exc:
+        logging.warning("rotated head fail (%s): %s", name, type(exc).__name__)
+        return ""
+
+
 async def _nim(model: str, messages: list, temperature: float, max_tokens: int) -> str:
     if not config.NVIDIA_API_KEY or not _cooldown_ok("nim"):
         return ""
@@ -551,7 +591,9 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         {"role": "system", "content": system_line},
         {"role": "user", "content": prompt},
     ]
-    text = final_text(await _nim(NIM_MODEL, messages, 0.8, 1600))
+    text = final_text(await _rotated_head(messages, 0.8, 1600))
+    if not text:
+        text = final_text(await _nim(NIM_MODEL, messages, 0.8, 1600))
     if text:
         return text
     text = final_text(await _gemini(prompt, system_line, 0.8, 1600))
@@ -624,7 +666,9 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = await _nim(NIM_MODEL, nim_messages, 0.3, 1200)
+    text = await _rotated_head(nim_messages, 0.3, 1200)
+    if not text:
+        text = await _nim(NIM_MODEL, nim_messages, 0.3, 1200)
     if not text:
         text = await _gemini(prompt, system, 0.3, 1200)
     if not text and config.GROQ_API_KEY:
@@ -689,7 +733,9 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = await _gemini(prompt, system, 0.3, 1200)
+    text = await _rotated_head(nim_messages, 0.3, 1200)
+    if not text:
+        text = await _gemini(prompt, system, 0.3, 1200)
     if not text:
         text = await _nim(NIM_MODEL, nim_messages, 0.3, 1200)
     if not text and config.GROQ_API_KEY:
@@ -749,7 +795,9 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = final_text(await _nim(NIM_MODEL, messages, 0.4, 4000))
+    text = final_text(await _rotated_head(messages, 0.4, 4000))
+    if not text:
+        text = final_text(await _nim(NIM_MODEL, messages, 0.4, 4000))
     if not text:
         text = final_text(await _gemini(prompt, system, 0.4, 4000))
     if not text and config.GROQ_API_KEY:
@@ -834,7 +882,9 @@ async def council_fix(content: str, work_label: str, brief: str, topic: str, big
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = final_text(await _nim(NIM_MODEL, messages, 0.4, 4000))
+    text = final_text(await _rotated_head(messages, 0.4, 4000))
+    if not text:
+        text = final_text(await _nim(NIM_MODEL, messages, 0.4, 4000))
     if not text:
         text = final_text(await _gemini(prompt, system, 0.4, 4000))
     if not text and config.GROQ_API_KEY:
@@ -971,7 +1021,9 @@ async def final_post_gate(content: str, work_label: str, brief: str = "") -> tup
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    text = await _gemini(prompt, system, 0.2, 800)
+    text = await _rotated_head(messages, 0.2, 800)
+    if not text:
+        text = await _gemini(prompt, system, 0.2, 800)
     if not text:
         text = await _nim(NIM_MODEL, messages, 0.2, 800)
     if not text and config.GROQ_API_KEY:

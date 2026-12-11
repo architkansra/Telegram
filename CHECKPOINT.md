@@ -2264,6 +2264,19 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 116 — Brain Rotation (EVOLVE #3, user-approved live)
+   Throttle (429) ka permanent ilaaj: pehle chain hamesha nim -> gemini
+   -> groq se shuru hoti thi, teeno pe burst padta tha. Ab _rotated_head()
+   har 6 chain-site (brain, manager_review, post_manager_review, ceo_fix,
+   council_fix, final_post_gate) pe PEHLA call ghuma deta hai - 9 uniform
+   brains (openrouter, cloudflare, sambanova, cohere, zai, deepseek,
+   jina, ollama, plugsky) me 10-min time-window rotation, stateless
+   (koi state file nahi). Rotation head fail/cooldown ho to fixed chain
+   (nim -> gemini -> groq -> ...) pehle jaisi backup rehti hai. Council
+   pehle se full-parallel hai, untouched. Expectation: 429s 80-90% kam,
+   load 13 brains pe barabar. Syntax pass, bomb_scan 16/16, 6/6 sites
+   verified. Pushed.
+
 ### Round 115 — Teeno maray brains ka ilaaj
    1. Mistral: REMOVED (Round 114, free API dead - 402 permanent).
    2. Cloudflare 401: user ne nayi API token banaya (Global API Key galat
@@ -2447,6 +2460,11 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
    suggestion_manager -> brain -> telegraph -> social -> star_subscriptions
    auto-chain, ek topic 5 angles (brain-quota friendly). Status: QUEUED
    (user: discuss first; brains cooldown khatam hone ke baad chalu karna)
+3. **Brain Rotation** - IMPLEMENTED Round 116 (user ne chat me approve
+   kiya): _rotated_head() har chain-site pe pehla call ghumaata hai -
+   9 uniform brains (openrouter..plugsky) me 10-min window rotation,
+   stateless (time-based). nim/gemini/groq pe burst load gaya, 429
+   expectation 80-90% kam.
 
 Priority order agreed: 1 -> 2. Printify pet-niche aur Human-Verified badge
 parked (conditions: printify live / audience hone pe).
