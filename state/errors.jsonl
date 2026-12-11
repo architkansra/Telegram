@@ -1,8 +1,3 @@
-{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-11T02:44:49Z"}
-{"type": "error", "work": "no_draft", "detail": "printify: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-11T02:44:51Z"}
-{"type": "error", "work": "audit_process", "detail": "devto — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-11T02:46:02Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "live manager: broken - Raw Telegram embed script code published instead of rendered post content — viewers see widget markup, not the actual message.", "heal": "Republish with proper Telegram embed rendering (ensure widget JS loads and post displays) or replace with screenshot/text summary of the referenced post (saanchitagents/12).", "ts": "2026-12-11T02:49:03Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: broken - Post ends mid-word 'stochastici' with no conclusion — truncated mid-sentence", "heal": "Complete the truncated post or remove from live", "ts": "2026-12-11T02:49:13Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-11T02:49:16Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - Post shows raw Telegram embed widget code instead of rendered content — viewers see HTML/JS snippet, not the actual post", "heal": "Replace with the actual text/content from the referenced Telegram post (saanchitagents/12) or embed it properly so it renders for viewers", "ts": "2026-12-11T02:52:22Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word 'stochasticity' and no conclusion.", "heal": "Restore the missing ending: complete the cut-off sentence, add a concluding paragraph summarizing implications for pharma/biotech, and fix the future date (Dec 11, 2026) to today's date or a plausible past date.", "ts": "2026-12-11T02:52:33Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-11T09:51:14Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-11T09:51:14Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-11T09:51:15Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 28 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T09:54:41Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: garbled - The article ends abruptly with an incomplete sentence (“six mon”), indicating a broken or truncated post.", "heal": "Delete the post entirely and do not repost until a complete, properly formatted version is available.", "ts": "2026-12-11T09:55:06Z"}
+{"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-11T09:58:01Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 33 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T09:59:14Z"}
+{"type": "error", "work": "master", "detail": "master fail: NetworkError: httpx.ConnectError: ", "heal": "", "ts": "2026-12-11T09:59:14Z"}
