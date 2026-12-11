@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 17:24 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:26 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 16 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T11:10] live manager: garbled - The post is abruptly cut off mid-sentence and lacks a complete narrative, making it unreadable and uninformative.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the platform.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T11:18] live manager: garbled - cut‑off text
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:52] live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete information.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the incomplete post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:55] live manager: garbled - cut‑off text
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: delete
   - manager action: escalated: human deep-check pending
 
