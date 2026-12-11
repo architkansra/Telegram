@@ -1,5 +1,3 @@
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 401", "heal": "", "ts": "2026-12-11T09:51:14Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-11T09:51:14Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-11T09:51:14Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-11T09:51:15Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 28 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T09:54:41Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - The article text is abruptly cut off mid‑sentence (“six mon”), indicating a broken or incomplete post.", "heal": "Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.", "ts": "2026-12-11T15:14:59Z"}
 {"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-11T15:15:13Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 45 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:16:50Z"}
+{"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post text is incomplete and contains awkward phrasing, making it unclear and difficult to read.", "heal": "Rewrite the post to be clear, complete, and human‑friendly: remove duplicated fragments, add proper punctuation, and ensure the call‑to‑action is concise and engaging.", "ts": "2026-12-11T15:24:31Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-11T15:24:32Z"}
