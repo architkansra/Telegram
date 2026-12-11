@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 14:44 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 3 | Events: 0 | autofix 0 / manual 3 / escalate 0
+Updated: 14:52 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 4 | Events: 0 | autofix 0 / manual 4 / escalate 0
 
-## Fails & wajah (3 recent)
+## Fails & wajah (4 recent)
 
 - [2026-12-11T09:13] refresh token missing - Pinterest auto-refresh nahi ho sakta
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to Mistral/manual
@@ -19,6 +19,11 @@ For m
 - [2026-12-11T09:14] execution failed: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to Mistral/manual
+  - manager action: escalated: human/Mistral ko over (report me likha hai)
+
+- [2026-12-11T09:16] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
+  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to Mistral/manual
+  - heal: post delete/fix karo - agli cycle repost karegi
   - manager action: escalated: human/Mistral ko over (report me likha hai)
 
 
