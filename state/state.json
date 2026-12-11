@@ -15,7 +15,7 @@
     ]
   },
   "last_run": {
-    "article": 1796942475.2316291,
+    "article": 1796957024.2045138,
     "social": 1796949767.190132,
     "report": 1796953268.665603,
     "devto": 1796942475.2316291,
@@ -66,7 +66,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1796956777.5985966,
+  "heartbeat": 1796957018.762814,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-11",
@@ -75,7 +75,8 @@
       "report": 2,
       "social": 1,
       "telegraph": 1,
-      "stars_paid_media": 1
+      "stars_paid_media": 1,
+      "article": 1
     },
     "posted": {
       "telegraph": 1,
