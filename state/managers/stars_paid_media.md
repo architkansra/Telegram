@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 18:30 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 39 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 18:32 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 40 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T10:54] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a title and link, lacking clear structure or meaningful information.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if available.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T11:05] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional message, lacking clear structure and proper formatting.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 39 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T12:54] live manager: garbled - The post contains incomplete sentences, odd punctuation, and unclear formatting, making it unreadable for viewers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, complete description of the AI Earning Tips offer, include proper links, and remove any redundant or confusing wo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T13:01] live manager: duplicate - Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4f7qrwini2j
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: delete this post immediately as duplicate of live bluesky content
   - manager action: escalated: human deep-check pending
 
