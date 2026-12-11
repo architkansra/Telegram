@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 18:00 IST | Aaj: 2 posted / 0 failed / 0 draft
-Errors (ledger): 52 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 18:02 IST | Aaj: 2 posted / 0 failed / 0 draft
+Errors (ledger): 51 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T10:47] live manager: garbled - The article abruptly ends mid‑sentence (“six mon”), indicating a broken or incomplete post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Delete the post entirely.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:53] live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating a truncated or garbled post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 52 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T12:25] live manager: garbled - The post ends abruptly mid‑sentence, indicating incomplete or corrupted content.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and do not repost until a complete, properly formatted version is available.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T12:31] live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating it is incomplete and garbled.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and replace it with a complete, properly formatted version once the full text is available.
   - manager action: escalated: human deep-check pending
 
