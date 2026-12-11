@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 17:52 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:54 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T10:02] live manager: garbled - Published raw Telegram embed script code instead of actual affiliate deal content
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Replace with proper affiliate deal post: product name, current price, original price, discount percentage, key features, and affiliate link
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:10] live manager: broken - Post contains only raw Telegram embed widget code instead of actual affiliate deal content
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 21 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T12:18] live manager: garbled - The post content is disjointed and appears to be a broken or incomplete promotional message.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, complete, and human‑written description of the AI earning tips, ensuring it is not duplicated elsewhere and is fu
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T12:24] live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional message, lacking clear structure and proper formatting.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if needed.
   - manager action: escalated: human deep-check pending
 
 
