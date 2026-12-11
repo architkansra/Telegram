@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 21:03 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 21:07 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 32 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:31] live manager: garbled - The post content is incoherent and appears cut‑off, making it unreadable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live site.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:36] live manager: duplicate - Same content appears in stars_paid_media and telegram_channel posts
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T15:32] live manager: duplicate - The web post is a duplicate of the Bsky post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the Telegram link from the web post to avoid duplication.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:36] live manager: duplicate - The post is a direct copy of the original post.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the duplicate content and ensure the post is unique.
   - manager action: escalated: human deep-check pending
 
 
