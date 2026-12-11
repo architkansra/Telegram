@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 14:36 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 63 | Events: 0 | autofix 8 / manual 0 / escalate 2
+Updated: 14:45 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 63 | Events: 0 | autofix 9 / manual 0 / escalate 1
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T08:17] sambanova: HTTP 402
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T08:37] gemini: HTTP 503
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -42,6 +38,10 @@ Errors (ledger): 63 | Events: 0 | autofix 8 / manual 0 / escalate 2
   - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T09:05] jina: ReadTimeout
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-11T09:08] gemini: ReadTimeout
   - wajah (autofix): transient - agle run me auto-retry hoga
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
