@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 08:09 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 37 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 08:14 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 38 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T01:22] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete publication
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Delete this truncated post and republish the complete article
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T01:26] live manager: broken - Post ends mid-word ('stochastici') and has duplicate title header
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 37 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T02:30] live manager: broken - Post cuts off mid-sentence at "stochastici" — incomplete word, unfinished thought
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Complete the cut-off sentence: finish "inherent stochasticity" and close the paragraph with the intended explanation of how diffusion models map to mo
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T02:41] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated thought
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off sentence (likely 'stochasticity' or 'stochastic nature') and republish the full post
   - manager action: escalated: Mistral deep-check pending
 
