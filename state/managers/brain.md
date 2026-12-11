@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 12:46 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 44 | Events: 0 | autofix 5 / manual 0 / escalate 5
+Updated: 12:48 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 45 | Events: 0 | autofix 5 / manual 0 / escalate 5
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T05:06] council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T05:20] groq: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -46,5 +41,9 @@ Errors (ledger): 44 | Events: 0 | autofix 5 / manual 0 / escalate 5
 - [2026-12-11T07:11] SAAARE BRAINS DOWN (nim+gemini+groq+openrouter+github_models sab empty) - content generation ruk gaya
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: quota/key check karo - circuit breaker 5 min me auto-retry karega
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T07:17] mistral: HTTP 402
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - manager action: escalated: Mistral deep-check pending
 
