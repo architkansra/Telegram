@@ -1,31 +1,30 @@
-📊 MASTER REPORT — 12 Dec 2026, 04:15 IST (har 30 min) | build 33927d2
+📊 MASTER REPORT — 12 Dec 2026, 04:37 IST (har 30 min) | build 237d354
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (5 min pehle run)
-⚙️ Last Actions: check fail (TimeoutExpired)
-🔁 Runs 24h: check fail (TimeoutExpired)
-⏳ Queued: 0
+🤖 Bot: ALIVE (6 min pehle run)
+⚙️ Last Actions: in_progress, 6 min pehle
+🔁 Runs 24h: 13 ok / 0 fail / 16 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
-📦 Last commit: check fail (TimeoutExpired)
+📦 Last commit: 0 min pehle
 📊 Aaj: posted 17 / failed 50 / draft 1 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 92 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | OpenRouter ✅ | Cloudflare ✅ | SambaNova ✅ | Cohere ✅ | Z.ai ✅ | DeepSeek ✅ | Jina ✅ | Ollama ✅ | Plugsky ✅ | GitHub ✅
+🧠 Brain 24h: 🔴 91 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x92, auditor x89, stars_paid_media x44) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x91, auditor x87, stars_paid_media x43) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 36 min purani - 15-min cycle miss ho raha hai
-   ⚠️ pending manual kaam: 308 (/reminders se list)
-   ⚠️ escalations pending (human/manual): affiliate_deals x20, auditor x20, suggestion_manager x20, pages x20, stars_paid_media x18, expiry x16
+   ⚠️ pending manual kaam: 80 (/reminders se list)
+   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, telegram_channel x16, audit_process x16
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -39,8 +38,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x14, auditor x13, stars_paid_media x8
-   events: manager_escalate x199, live_delete x1
+💣 BOMBS 24h: 60 total - pages x14, brain x12, auditor x8
+   events: manager_escalate x194, radar_source x3, live_delete x2, live_delete_fail x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -58,7 +57,12 @@ Issues: 1 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 8 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 0 fix/delete (bombs + reminders me bhi gaye)
+Orders: 3 fix/delete (bombs + reminders me bhi gaye)
+
+🔴 Theek-karo/hatao orders:
+- [stars_paid_media]: FIX (garbled): The post contains disjointed, incomplete sentences and repeated phrases that make it unreadable.
+- [telegram_channel]: DELETE (duplicate): Same content appears on multiple platforms (Telegram, Bluesky, etc.)
+- [affiliate_deals]: FIX (duplicate): Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4fnibbww
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -69,37 +73,35 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 04:12 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Independent reports: 2/13 | Round: 169
+Updated: 04:37 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/13 | Round: 161
 
 ### nim
-**Sabse tuta hua:** 50% works fail ho rahe (8 posted, 4 failed) + auditor (89) + brain (92) bombs = core decision layer hi crash kar raha, paise wale channels (stars_paid_media 45, affiliate 23, telegram 27) saath hi band hain.
-1. **Auto-retry + circuit breaker lagao har work pe** — failed works ko 3 baar retry karo exponential backoff ke saath, 3rd fail pe auto-disable + alert, next cycle me auto-re-enable; zero manual touch.
-2. **Auditor + brain ko stateless idempotent banao** — inke bombs ka 90% duplicate/state corruption hai; har decision ko deterministic hash + versioned cache me daalo, crash pe bhi same output aaye, koi manual reset na chahiye.
-3. **Revenue channels ka health-gate banao** — stars_paid_media, affiliate_deals, telegram_channel ka live health score track karo; score < 80 pe auto-pause + fallback content queue chalao, recovery pe auto-resume — human approval kabhi n
+1. **Pre-flight validation gauntlet** - Har work post hone se pehle 5-check pipeline se guzare: JSON schema validation + broken link scanner + platform character limits + image aspect ratio + duplicate content hash. Yeh auditor (87) + brain (91) bombs 90% pakdega.
+2. **Shadow post + auto-diff** - Pehle private test channel pe post karo, rendered output ko expected template se compare karo (pixel diff for images, text diff for content). Agar mismatch > 2% to auto-reject + retry with fixed template. Telegraph (31) + devto (32) + telegram (26) formatting errors yahan marenge.
+3. **Circuit breaker + instant rollback** - Har work type ka error rate track karo (rolling 10 posts). Agar kisi ka > 5% to us work ko auto-pause + last post API se delete + Telegram alert. Stars_paid_media (43) jaise cascade failures yahan rukege.
+**Sabse badi gap abhi**: Auditor aur brain ke paas **pre-post valida
 ### zai
-1. Brain errors fix karne ke liye memory management system ko optimize karo - 92 errors ka root cause dhundho.
-2. Auditor system ko redesign karo with better error detection and self-healing capabilities.
+1. Brain Self-Validation guard implement karo jo har decision se pehle khud ko core rules se check kare - 91 brain errors fix karne ke liye.  
+2. Recursive Auditor system banao jo auditor ko bhi audit kare - 87 auditor errors aur BANI manager status ko handle karne ke liye.  
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 308 items (1 remind hone wale)
+🔔 PENDING MANUAL: 80 items (4 remind hone wale)
+   • [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo
+   • [other] Telegram channel ki DP banao/set karo
+   • [monetization] Channel subscriber-unlock monetization setup
    • [monetization] Channel/site promotion karo (audience badhao)
    • [fix_order] [live:bluesky] Remove the post from the live feed.
    • [fix_order] [live:devto] Remove the incomplete post from the live feed.
-   • [setup] pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakt
-   • [setup] pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 4
-   • [fix_order] [live:telegram_channel] Rewrite the post to provide a clear, coherent description of the A
-   +302 more (/reminders)
+   +74 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👉 TERA KAAM (ye bot fix nahi kar sakta — tumhe karna hai):
+   ☝️ PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo
+   ☝️ Telegram channel ki DP banao/set karo
+   ☝️ Channel subscriber-unlock monetization setup
    ☝️ Channel/site promotion karo (audience badhao)
    ☝️ pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakta
    ☝️ pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
    ☝️ [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo
-   ☝️ [x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo
-   ☝️ PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo
-   ☝️ Printify payout connect karo (PayPal/Payoneer)
-   ☝️ itch.io payout connect karo (PayPal/Payoneer)
-   +3 more (/reminders)
