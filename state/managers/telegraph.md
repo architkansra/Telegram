@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 03:48 IST | Aaj: 2 posted / 0 failed / 0 draft
+Updated: 03:55 IST | Aaj: 2 posted / 0 failed / 0 draft
 Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T18:31] live manager: broken - The article text cuts off mid‑sentence and is incomplete, making it unusable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post entirely and replace it with a complete, properly formatted version.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T18:56] brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 35 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T22:14] live manager: broken - The article ends abruptly mid‑sentence, indicating a truncated or incomplete post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T22:19] live manager: broken - Text is abruptly cut off mid-sentence at 'six mon' and contains repeated titles with a future date glitch.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Complete the truncated concluding paragraph and clean up duplicate header text.
   - manager action: escalated: human deep-check pending
 
