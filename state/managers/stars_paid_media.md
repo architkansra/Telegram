@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 17:10 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 17:12 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 46 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T10:10] live manager: broken - Post shows raw Telegram embed widget code instead of rendered content
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Replace with actual post content from Telegram post saanchitagents/12, not the embed code
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:20] live manager: broken - The post contains only a Telegram widget script tag with no accompanying content, making it incomplete and unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 46 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:39] live manager: garbled - sentence structure broken and repetitive
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to clear, concise language, remove duplicate phrases, and format properly for readability.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:41] live manager: duplicate - The web and Bluesky posts are identical.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the duplicate post on Bluesky.
   - manager action: escalated: human deep-check pending
 
