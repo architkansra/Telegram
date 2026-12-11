@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 17:47 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:49 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 16 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T09:48] live manager: broken - The post contains only an incomplete script tag with no visible content, making it unusable for readers.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post entirely and replace it with a proper, complete message that includes the intended content.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:03] live manager: broken - The post contains only an incomplete script tag with no actual content, making it unusable and unreadable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-11T12:16] live manager: garbled - The post content is incomplete, disjointed, and lacks clear structure, making it unreadable and unusable.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed and do not repost it.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T12:18] live manager: garbled - The post content is incoherent and appears to be a broken copy of a promotional message, lacking clear structure and context.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and do not repost it.
   - manager action: escalated: human deep-check pending
