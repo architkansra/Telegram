@@ -78,7 +78,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796988078.1535203,
       "status": "open",
-      "last_seen": "2026-12-11T11:39:22Z"
+      "last_seen": "2026-12-11T11:41:10Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -91,12 +91,12 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Rewrite the post to clear, concise language, remove duplicate phrases, and format properly for readability.",
+      "title": "[live:stars_paid_media] Remove the duplicate post on Bluesky.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T11:39:26Z"
+      "last_seen": "2026-12-11T11:41:23Z"
     },
     {
       "id": "user:5b47583b6a52",
@@ -2493,6 +2493,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T11:39:46Z",
+  "updated": "2026-12-11T11:42:24Z",
   "last_digest": 1796988078.1512086
 }
