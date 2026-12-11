@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:1796960351",
+      "title": "[live:telegraph] Complete the cut-off sentence and paragraph, or remove the post if source content is unavailable",
+      "category": "fix_order",
+      "since": "2026-12-11T03:39:11Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796960344",
+      "title": "[live:stars_paid_media] Replace the raw embed code with the actual Telegram post text/media content, or ensure the widget renders properly on the live",
+      "category": "fix_order",
+      "since": "2026-12-11T03:39:04Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796960150",
       "title": "[live:telegraph] Restore the full ending; ensure the sentence completes (e.g., 'stochasticity of molecular motion') and the article continues to its i",
       "category": "fix_order",
@@ -1827,6 +1843,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T03:36:25Z",
+  "updated": "2026-12-11T03:39:59Z",
   "last_digest": 1796955317.0555193
 }
