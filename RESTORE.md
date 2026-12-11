@@ -1,5 +1,17 @@
 # RESTORE — Importable / Unimportable Ledger
 
+## Mistral (brain) — REMOVED (Round 114, 11 Dec 2026)
+KYA: Mistral brain chain se poora removed (X jaisa). Reason: Mistral ne
+free API tier band kar diya (Dec 2026) - free account key har call pe
+HTTP 402 "You need a subscription" deti hai. Zero-cost rule ke against.
+REMOVED: llm.py _mistral() + 8 call sites + 6 gates, config.MISTRAL_API_KEY,
+bot.yml passthrough, master.py brains line, article.py dead MISTRAL_URL.
+GitHub secret MISTRAL_API_KEY delete ho sakta hai (unused).
+RECOVERY: Agar Mistral wapas free API de (console me "API is blocked"
+ka message na aaye) to _mistral() wapas add karo - pattern kisi bhi
+OpenAI-compatible brain jaisa (copy _sambanova block), URL
+https://api.mistral.ai/v1/chat/completions, model mistral-small-latest.
+
 ## Importable (repo me durable hai)
 - Poora bot code, workflows, docs — git history me
 - `state/state.json` — pending proposals, update offset, chat_id, last_run schedule,

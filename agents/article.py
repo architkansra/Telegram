@@ -8,7 +8,6 @@ import config
 from agents.base import BaseAgent
 from approvals import Proposal
 
-MISTRAL_URL = "https://api.mistral.ai/v1/chat/completions"
 
 
 class ArticleAgent(BaseAgent):

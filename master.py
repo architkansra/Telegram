@@ -42,7 +42,6 @@ def _brains_line() -> str:
             ("Gemini", config.GEMINI_API_KEY, "gemini"),
             ("Groq", config.GROQ_API_KEY, "groq"),
             ("OpenRouter", config.OPENROUTER_API_KEY, "openrouter"),
-            ("Mistral", config.MISTRAL_API_KEY, "mistral"),
             ("Cloudflare", config.CLOUDFLARE_API_KEY, "cloudflare"),
             ("SambaNova", config.SAMBANOVA_API_KEY, "sambanova"),
             ("Cohere", config.COHERE_API_KEY, "cohere"),

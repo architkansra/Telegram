@@ -200,40 +200,6 @@ async def _openrouter(messages: list, temperature: float, max_tokens: int) -> st
     return ""
 
 
-async def _mistral(messages: list, temperature: float, max_tokens: int) -> str:
-    if not config.MISTRAL_API_KEY or not _cooldown_ok("mistral"):
-        return ""
-    try:
-        async with httpx.AsyncClient(timeout=90) as client:
-            response = await client.post(
-                "https://api.mistral.ai/v1/chat/completions",
-                headers={"Authorization": f"Bearer {config.MISTRAL_API_KEY}"},
-                json={
-                    "model": "mistral-small-latest",
-                    "messages": messages,
-                    "temperature": temperature,
-                    "max_tokens": max_tokens,
-                },
-            )
-        if response.status_code == 200:
-            return _content(response.json())
-        import errorbox
-
-        errorbox.record_brain_fail("mistral", f"HTTP {response.status_code}")
-        _mark_brain_fail("mistral")
-        logging.warning(
-            "mistral brain fail (%s): %s", response.status_code, response.text[:120]
-        )
-    except Exception as exc:
-        import errorbox
-
-        errorbox.record_brain_fail("mistral", type(exc).__name__)
-        if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
-            _mark_brain_fail("mistral")
-        logging.warning("mistral brain error: %s: %s", type(exc).__name__, exc)
-    return ""
-
-
 async def _cloudflare(messages: list, temperature: float, max_tokens: int) -> str:
     if not config.CLOUDFLARE_API_KEY or not config.CLOUDFLARE_ACCOUNT_ID or not _cooldown_ok("cloudflare"):
         return ""
@@ -598,9 +564,6 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
     text = final_text(await _openrouter(messages, 0.8, 1600))
     if text:
         return text
-    text = final_text(await _mistral(messages, 0.8, 1600))
-    if text:
-        return text
     text = final_text(await _cloudflare(messages, 0.8, 1600))
     if text:
         return text
@@ -639,7 +602,7 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
 
 
 async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
         return True, "", False
     if not draft:
         return True, "", False
@@ -668,8 +631,6 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
         text = await _groq(BRAIN_BIG, nim_messages, 0.3, 1200)
     if not text:
         text = await _openrouter(nim_messages, 0.3, 1200)
-    if not text:
-        text = await _mistral(nim_messages, 0.3, 1200)
     if not text:
         text = await _cloudflare(nim_messages, 0.3, 1200)
     if not text:
@@ -706,7 +667,7 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
 
 
 async def post_manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
         return False, "", False
     if not draft:
         return False, "", False
@@ -733,8 +694,6 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
         text = await _nim(NIM_MODEL, nim_messages, 0.3, 1200)
     if not text and config.GROQ_API_KEY:
         text = await _groq(BRAIN_FAST, nim_messages, 0.3, 1200)
-    if not text:
-        text = await _mistral(nim_messages, 0.3, 1200)
     if not text:
         text = await _cloudflare(nim_messages, 0.3, 1200)
     if not text:
@@ -771,7 +730,7 @@ async def post_manager_review(draft: str, work_label: str, brief: str = "") -> t
 
 
 async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bool) -> str:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
         return ""
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system = (
@@ -797,8 +756,6 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
         text = final_text(await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high"))
     if not text:
         text = final_text(await _openrouter(messages, 0.4, 4000))
-    if not text:
-        text = final_text(await _mistral(messages, 0.4, 4000))
     if not text:
         text = final_text(await _cloudflare(messages, 0.4, 4000))
     if not text:
@@ -827,7 +784,7 @@ async def ceo_fix(content: str, work_label: str, brief: str, topic: str, big: bo
 
 
 async def council_fix(content: str, work_label: str, brief: str, topic: str, big: bool) -> tuple[str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
         return content, False
     ok1, iss1, healthy1 = await manager_review(content, work_label, brief)
     ok2, iss2, healthy2 = await post_manager_review(content, work_label, brief)
@@ -883,8 +840,6 @@ async def council_fix(content: str, work_label: str, brief: str, topic: str, big
     if not text and config.GROQ_API_KEY:
         text = final_text(await _groq(BRAIN_BIG, messages, 0.4, 4000, reasoning_effort="high"))
     if not text:
-        text = final_text(await _mistral(messages, 0.4, 4000))
-    if not text:
         text = final_text(await _cloudflare(messages, 0.4, 4000))
     if not text:
         text = final_text(await _sambanova(messages, 0.4, 4000))
@@ -934,8 +889,6 @@ async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, 
         text = await _groq(BRAIN_BIG, messages, 0.3, 1200, reasoning_effort="high")
     if not text:
         text = await _openrouter(messages, 0.3, 1200)
-    if not text:
-        text = await _mistral(messages, 0.3, 1200)
     if not text:
         text = await _cloudflare(messages, 0.3, 1200)
     if not text:
@@ -992,7 +945,7 @@ def _hard_gate(content: str) -> str:
 
 
 async def final_post_gate(content: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
         return True, "", False
     if not content:
         return False, "content khali hai - gate ne rok diya", True
@@ -1025,8 +978,6 @@ async def final_post_gate(content: str, work_label: str, brief: str = "") -> tup
         text = await _groq(BRAIN_FAST, messages, 0.2, 800)
     if not text:
         text = await _openrouter(messages, 0.2, 800)
-    if not text:
-        text = await _mistral(messages, 0.2, 800)
     if not text:
         text = await _cloudflare(messages, 0.2, 800)
     if not text:
@@ -1080,7 +1031,6 @@ async def council(question: str, system: str = "", big: bool = True) -> dict:
         _nim(NIM_MODEL, messages, 0.6, 1400),
         _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.6, 1400),
         _openrouter(messages, 0.6, 1400),
-        _mistral(messages, 0.6, 1400),
         _cloudflare(messages, 0.6, 1400),
         _sambanova(messages, 0.6, 1400),
         _cohere(messages, 0.6, 1400),
@@ -1149,7 +1099,7 @@ async def _gate_or_remake(content: str, work_label: str, brief: str, topic: str,
 async def polish_until_approved(content: str, work_label: str, topic: str, big: bool) -> tuple[str, bool]:
     from radar import research_brief
 
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.MISTRAL_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
+    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
         return content, False
     if not content:
         return content, False
