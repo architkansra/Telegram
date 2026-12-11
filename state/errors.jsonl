@@ -1,11 +1,3 @@
-{"type": "error", "work": "gumroad", "detail": "1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "heal": "payout method connect + email confirm hona chahiye - next run auto-enable try karega", "ts": "2026-12-11T07:57:20Z"}
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-11T07:58:38Z"}
-{"type": "error", "work": "pod_design_listing", "detail": "post gate dono baar reject (remake ke baad bhi): Content lacks specific research details and concrete examples from the cited sources, making it feel generic and unsubstantiated; the tone is overly p", "heal": "post cadence skip nahi hota - agli cycle fresh topic se regen hoga", "ts": "2026-12-11T07:59:44Z"}
-{"type": "error", "work": "printify", "detail": "dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): UnboundLocalError: cannot access local variable 'blueprint_id' where it is not associated with a value", "heal": "executor code check karo - approve karne se pehle pakda gaya", "ts": "2026-12-11T07:59:50Z"}
-{"type": "error", "work": "printify", "detail": "execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value", "heal": "", "ts": "2026-12-11T08:00:10Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog report missing: file bani hi nahi", "heal": "watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo", "ts": "2026-12-11T08:01:16Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: broken - truncated sentence", "heal": "Delete the incomplete post", "ts": "2026-12-11T08:01:22Z"}
-{"type": "error", "work": "social", "detail": "live manager: none - No post content provided for evaluation.", "heal": "Remove the incomplete or missing post from the live publishing system.", "ts": "2026-12-11T08:01:23Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post consists only of an incomplete script tag with no readable content.", "heal": "Remove this post entirely and replace it with a proper, complete article that follows the work’s guidelines.", "ts": "2026-12-11T08:01:23Z"}
 {"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-11T08:01:26Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "brain council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-11T08:02:56Z"}
@@ -398,3 +390,11 @@
 {"type": "error", "work": "affiliate_deals", "detail": "live manager: garbled - The post contains broken, incomplete sentences and unclear formatting.", "heal": "Rewrite the post to a clear, concise, human‑written description: remove duplicate phrases, correct punctuation, and present the newsletter link and Telegram invitation in a single, coherent paragraph. Ensure the title ac", "ts": "2026-12-11T13:20:56Z"}
 {"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-11T13:21:00Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-11T13:21:05Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 33 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T13:22:21Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - The post is cut off mid-sentence and lacks completion.", "heal": "Remove the incomplete post from the live feed.", "ts": "2026-12-11T13:22:41Z"}
+{"type": "error", "work": "stars_paid_media", "detail": "live manager: duplicate - The post content is identical to the affiliate_deals link (t.me/saanchitagents/16) and thus is a duplicate of an existing live post.", "heal": "Remove this post from the live feed.", "ts": "2026-12-11T13:23:04Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-11T13:23:05Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-11T13:23:06Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-11T13:23:06Z"}
+{"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-11T13:23:25Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-11T13:23:26Z"}
