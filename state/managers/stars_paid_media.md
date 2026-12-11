@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 23:19 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 23:21 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 39 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T15:24] live manager: garbled - The post text is incomplete and contains awkward phrasing, making it unclear and difficult to read.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to be clear, complete, and human‑friendly: remove duplicated fragments, add proper punctuation, and ensure the call‑to‑action is conc
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T15:31] live manager: garbled - The post content is disjointed and appears cut‑off, with repeated phrases and unclear structure.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 39 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T17:37] live manager: broken - The post content is garbled and incomplete, making it unreadable and unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed and do not repost it.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T17:51] live manager: duplicate|garbled - The post content is a garbled, duplicate of the Telegram link https://t.me/saanchitagents/16 and contains no clear, unique information.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed.
   - manager action: escalated: human deep-check pending
 
