@@ -11,30 +11,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Remove the post entirely and replace it with a complete, human-written article that follows the work's guidelines.",
+      "title": "[live:stars_paid_media] Replace with actual post content from saanchitagents/12 or remove broken embed",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T08:38:56Z"
+      "last_seen": "2026-12-11T08:42:45Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Remove the post entirely and replace with a complete, coherent draft before resubmission",
+      "title": "[live:social] Republish the post with the intended social content; do not leave an empty slot.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T08:38:56Z"
+      "last_seen": "2026-12-11T08:42:38Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the post from the live feed and request a full, properly formatted version before reposting.",
+      "title": "[live:telegraph] Complete the cut-off sentence (likely 'six months') or truncate cleanly at the last full sentence before the break.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T08:38:55Z"
+      "last_seen": "2026-12-11T08:42:31Z"
     },
     {
       "id": "user:1796972621",
@@ -2501,6 +2501,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T08:40:34Z",
+  "updated": "2026-12-11T08:44:28Z",
   "last_digest": 1796977194.7554867
 }
