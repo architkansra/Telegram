@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 17:24 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 17:26 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T10:27] live manager: garbled - The post is incomplete, promotional, and lacks clear, coherent content.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T10:33] live manager: garbled - The post is incomplete, promotional, and lacks clear, coherent content, making it unsuitable for publication.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 25 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T11:46] live manager: duplicate - Same title and content as the Telegram channel post
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post from the live feed
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T11:55] live manager: duplicate - content identical to other live post
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: delete this post
   - manager action: escalated: human deep-check pending
 
 
