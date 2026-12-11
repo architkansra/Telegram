@@ -2263,6 +2263,12 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 138 — ITH.IO FIRST PRODUCT LIVE (user manual setup done)
+- User completed full itch.io seller setup, guided step-by-step: billing address (Country fixed US -> India), first project "AI Research Pack - Vol. 1" (classification: Book, Downloadable, Released), report.txt upload + 630x500 cover (assets/itchio/), tags, AI generation disclosure = Yes (Text & Dialog) + honest statement, custom noun "research pack", Draft -> payout mode "Collected by itch.io, paid later" -> W-8BEN tax interview on Tax Identity (foreign TIN = PAN, India-US treaty rate claimed instead of 30% default) -> e-sign submit -> Paid $2 -> Public.
+- Product content: bot's draft "How Much Water and Electricity Does AI Use?" (90 lines) — authorship fixed from fake "By OpenAI Research & Insights" to "A Saanchit Agents Research Brief" + non-affiliation disclaimer (impersonation risk removed).
+- Pattern locked: ONE bundle page, bot adds future files via API upgrade of exec_itchio (pending) — near hands-free, unlike TeePublic (no API).
+- Payout: PayPal email entered at first payout request; tax docs emailed at year end.
+
 ### Round 137 — TEEPUBLIC BATCH MODE + APPAREL-ONLY RECIPE
 - works.py: teepublic interval 21600 -> 86400 (1 batch/day, 4 designs per batch); GenericWorkAgent.propose() teepublic special-case -> _propose_teepublic_batch(): 4 unique dupe-skipped topics ek hi proposal me (payload["topics"]), brain draft/polish SKIP (design quotes short hain, brain drain nahi), slugs history me pre-recorded, "teepublic_batch"/"teepublic_batch_empty" events.
 - executors.py: exec_teepublic() batch branch -> _exec_teepublic_batch(): har topic ka PNG render (try+errorbox guard) + _commit_binary, ONE package md (4 sections), ONE result message with all download links + "review karo" marker. Single-topic fallback path intact.
