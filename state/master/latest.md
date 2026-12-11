@@ -1,71 +1,58 @@
-📊 MASTER REPORT — 11 Dec 2026, 05:10 IST (har 30 min) | build ea82391
+📊 MASTER REPORT — 11 Dec 2026, 05:44 IST (har 30 min) | build 5c79138
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 2 min pehle
-🔁 Runs 24h: 27 ok / 2 fail / 0 cancel (24h) - 🔴 failures dekho
-⏳ Queued: 1
+🤖 Bot: ALIVE (5 min pehle run)
+⚙️ Last Actions: in_progress, 5 min pehle
+🔁 Runs 24h: 29 ok / 0 fail / 0 cancel (24h)
+⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 15 / failed 14 / draft 1 (planned ~57.5)
+📊 Aaj: posted 0 / failed 1 / draft 0 (planned ~53.5)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
 🧠 Brain 24h: 🔴 26 fail - 🔴 content ruk sakta hai
 🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | GitHub ✅ (🧊 cooldown: Gemini, Groq, GitHub)
-⚖️ Pace overrides: 2 works slowed (manager autofix)
+⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (audit_process x111, social x28, bluesky x27) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (audit_process x87, social x30, bluesky x28) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🕵️ AUDITOR: 21🟢 0⚠️ 0🔴 managers
+🕵️ AUDITOR: 20🟢 0⚠️ 0🔴 managers
    🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
-   ⚠️ pending manual kaam: 150 (/reminders se list)
-   ⚠️ escalations pending (manual/Mistral): social x20, auditor x18, gumroad x14, watchdog x14, expiry x14, star_subscriptions x13
+   ⚠️ pending manual kaam: 176 (/reminders se list)
+   🔴 bomb tracker file missing - rebuild nahi ho raha
+   ⚠️ escalations pending (manual/Mistral): auditor x20, x x20, expiry x14, watchdog x10, devto x10, telegraph x10
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🧑‍💼 MANAGERS (3 works me dikkat, 8 theek):
-   🔴 hashnode (5/day): 0✓/2✗
-   🔴 pinterest (5/day): 0✓/1✗
-   🔴 x (4/day): 0✓/10✗
-   🟢 Theek: devto (6/day), telegraph (4/day), wordpress (5/day), bluesky (6/day), telegram_channel (5/day), stars_paid_media (4/day), star_subscriptions (every 2.5d), suggested_posts (every 2.5d)
-   🔗 devto (6/day): 3✓ - https://dev.to/saanchit_kannsra_bbc5b7df/the-agentic-ai-paradox-contro
-   🔗 telegraph (4/day): 1✓ - https://telegra.ph/The-agentic-AI-paradox-Control-isnt-a-brake-its-an-
+🧑‍💼 MANAGERS (1 works me dikkat, 0 theek):
+   🔴 printify (6/day): 0✓/1✗
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - bluesky x6, social x6, brain x6
-   events: manager_escalate x200
+💣 BOMBS 24h: 60 total - auditor x7, social x5, star_subscriptions x5
+   events: manager_escalate x191, radar_source x3, post_retry x2, new_day x1, reject x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 0/12 works full process follow kar rahe hain
-Violations: 15 aaj
+Score: 1/1 works full process follow kar rahe hain
+Violations: 0 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👁️ ACCOUNT WATCHER (har account ka error/duplicate nazar):
-Accounts: 10 checked
-Issues: 2 aaj (delete/fix-repost reminders pending_manual me add)
+Accounts: 1 checked
+Issues: 0 aaj (delete/fix-repost reminders pending_manual me add)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
-Works: 10 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 5 fix/delete (bombs + reminders me bhi gaye)
-
-🔴 Theek-karo/hatao orders:
-- [bluesky]: FIX (broken): No Bluesky post content provided for evaluation — the live post field is empty.
-- [devto]: FIX (broken): Post ends abruptly mid-sentence at 'Source: EY, "The Agentic AI Paradox: Control Isn't a Brake, It'' — citation and
-- [social]: FIX (other): No live post content provided for the 'social' work — cannot evaluate without the actual published post text.
-- [star_subscriptions]: FIX (broken): Post is raw Telegram embed script code, not rendered content — viewers see code not the actual post
-- [stars_paid_media]: DELETE (broken): Post displays raw Telegram widget embed code (<script> tag) instead of rendered content or human-read
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -76,32 +63,33 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (4-brain council, har 30 min naya focus):
-Updated: 05:10 IST | Focus: DAILY TECH UPDATE - duniya ki nayi AI/tech/tools jo system ko better kar sakti hain | Brains bole: 1/4 | Round: 45
+Updated: 05:44 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Brains bole: 1/4 | Round: 50
 
-**Council Conclusion: 3 Guards, 6 Actions — Zero Manual, Zero Mistakes**
-1. **Deploy `preflight.validate()` as mandatory blocking gate in every `publish()` wrapper — schema, policy, token, idempotency all in one call, config-driven via `config/preflight/{platform}.yaml` auto-updated from platform webhooks.**  
-2. **Wire `content_audit.run(draft)` before pre-flight — fact-check (wikidata+serpapi cache), link health (HEAD+archive fallback), data freshness (source API sync), cross-work contradiction (embedding diff), asset drift (pixelmatch recapture) — all auto-fixed by originating brain via structured rewrite prompt.**  
-3. **Add `preflight_pass`, `preflight_auto_fixed`, `preflight_blocked`, `audit_pass`, `audit_auto_fixed`, `audit_quarantine` metrics to live dashboard — alert instantly if `blocked > 0` or `quarantine > 0` in any 30-min cycle.**  
-4. **Implement auto-token refresh + CDN failover + rate-limit backoff inside pre-flight Asset/Token layer — zero human token rotation, zero stale media.**  
-5. **Enforce 7-day idempotency key (hash: content+platform+account) at pre-flight entry — duplicate skip logged, no double-post ever.**  
-6. **Lock both guards into CI gate: no work merges to `live` branch without `preflight: PASS` + `audit: PASS|AUTO_FIXED` — hands-free enforcement, zero approval steps.**
+**COUNCIL CONSensus: SYSTEM CRITICAL — MASTER DEAD, AUDITOR BLOCKING PIPELINE, 22 BOMBS/0 POSTED**
+**AGREEMENTS:** Master orchestration collapse is root blocker; Auditor false-positive flood is secondary blocker; All fixes must be zero-touch, auto-healing, telemetry-driven.
+**DISAGREEMENTS:** None — single-brain input, but logic holds across all failure vectors.
+**PRIORITY ACTION LIST (6/6):**
+1. Deploy Master Auto-Heal Loop: 60s health check, 2-miss failover to Brain-2 via Redis lock, replay pending works from Audit Manager, silent Telegram log.
+2. Activate Auditor Shadow Mode + Circuit Breaker: 10-cycle parallel run, auto-promote if shadow >95% pass & prod <50%, bypass on 3 consecutive bombs with 5-cycle cooldown.
+3. Harden Component Retry Gates: Exponential backoff (2/4/8m) + per-component circuit breakers for Bluesky, Devto, Printify, Social, Stars (2 bombs each) — auto-quarantine after 3 failures/cycle.
+4. Enforce Cycle Completion Contract: Every manager must emit `cycle_complete` event; missing event = auto-restart + alert; Master aggregates, zero tolerance.
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 150 items (24 remind hone wale)
-   • [fix_order] [live:stars_paid_media] Delete this broken embed post; republish with proper formatted con
-   • [fix_order] [live:star_subscriptions] Replace with the actual Telegram post content (text, media, link
-   • [fix_order] [live:social] Supply the live post content (text or URL) for the social work so a proper r
-   • [fix_order] [live:devto] Republish the complete article with full source citation and any missing clos
-   • [fix_order] [live:bluesky] Provide the actual Bluesky post URL or full text so I can peek and judge it
-   • [other] [x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo
-   +144 more (/reminders)
+🔔 PENDING MANUAL: 176 items (50 remind hone wale)
+   • [fix_order] [live:stars_paid_media] Re-publish with proper Telegram widget rendering or extract native
+   • [fix_order] [live:star_subscriptions] Replace with actual star_subscriptions content or properly rende
+   • [fix_order] [live:social] Provide the actual published social post content (text, link, or screenshot)
+   • [fix_order] [live:devto] Republish the full article on devto with complete EY citation, all key findin
+   • [fix_order] [live:bluesky] Provide the actual Bluesky post text/content to evaluate
+   • [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo
+   +170 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👉 TERA KAAM (ye bot fix nahi kar sakta — tumhe karna hai):
-   ☝️ [x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo
    ☝️ [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo
+   ☝️ [x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo
    ☝️ x: setup/secret fail - X token nahi mila: refresh fail (400): {"error":"invalid_request","error_description":"Value passed 
    ☝️ pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
    ☝️ PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo
