@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 18:38 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 18 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 18:40 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 19 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T12:12] live manager: duplicate - The post is a duplicate of the one found on the affiliate_deals channel.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the duplicate post to avoid content overlap.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T12:16] live manager: broken - The post is truncated and incomplete, ending abruptly with “Google spokesperson stated t”
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 18 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T13:07] live manager: duplicate - The post is a duplicate of the one found on the telegram_channel.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the duplicate post to avoid confusion and maintain content integrity.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T13:10] live manager: broken - The post is truncated and incomplete, ending abruptly with "Google's Response In response to the recent resignation, a Google spokesperson stated t".
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post entirely and do not repost it. If a full article is needed, source a complete, original version from a reputable outlet and rewrite it
   - manager action: escalated: human deep-check pending
 
