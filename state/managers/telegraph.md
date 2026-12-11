@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 10:39 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 60 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 10:44 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 61 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T04:26] live manager: broken - Post cuts off mid-word at the end: 'the inherent stochastici' — incomplete sentence, likely truncated during publish.
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
-  - heal: Restore the full ending (likely 'stochasticity' plus remainder of paragraph) and republish; if source content is lost, delete this version.
-  - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-11T04:31] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — incomplete word and truncated content
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 60 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T05:00] live manager: broken - Post cuts off mid-sentence at 'the inherent stochastici' — truncated word 'stochasticity' and no conclusion.
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
   - heal: Restore the missing ending: complete the word 'stochasticity', finish the sentence, and add a proper closing paragraph summarizing implications for dr
+  - manager action: escalated: Mistral deep-check pending
+
+- [2026-12-11T05:11] live manager: broken - Post ends abruptly mid-word 'stochastici' in the middle of explaining diffusion model noise analogy
+  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+  - heal: Complete the cut-off sentence and paragraph, or add proper ending if source is truncated
   - manager action: escalated: Mistral deep-check pending
 
