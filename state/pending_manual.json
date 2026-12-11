@@ -11,30 +11,30 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace with actual post text/summary from the Telegram message (saanchitagents/12), not the embed widget code",
+      "title": "[live:stars_paid_media] Replace with actual text/content from Telegram post saanchitagents/12 or a proper summary with link.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:31:17Z"
+      "last_seen": "2026-12-11T07:40:26Z"
     },
     {
       "id": "user:5b47583b6a52",
-      "title": "[live:social] Republish this work with the actual intended post content; do not leave it blank.",
+      "title": "[live:social] Republish with actual social content (copy, media, CTA) immediately; do not leave blank slot live.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:19Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:31:10Z"
+      "last_seen": "2026-12-11T07:40:16Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the cut-off final sentence: change \"six mon\" to \"six months\" and add proper closing punctuation.",
+      "title": "[live:telegraph] Complete the truncated final sentence and republish the full post.",
       "category": "fix_order",
       "since": "2026-12-11T07:06:11Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-11T07:31:01Z"
+      "last_seen": "2026-12-11T07:40:08Z"
     },
     {
       "id": "user:1796972621",
@@ -145,14 +145,6 @@
       "title": "[live:social] Republish with actual social content or delete this empty slot",
       "category": "fix_order",
       "since": "2026-12-11T06:29:14Z",
-      "last_reminded": 0,
-      "status": "open"
-    },
-    {
-      "id": "user:1796970547",
-      "title": "[live:telegraph] Complete the truncated final sentence and republish the full post",
-      "category": "fix_order",
-      "since": "2026-12-11T06:29:07Z",
       "last_reminded": 0,
       "status": "open"
     },
@@ -2550,6 +2542,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T07:38:10Z",
+  "updated": "2026-12-11T07:42:03Z",
   "last_digest": 1796966153.550015
 }
