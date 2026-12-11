@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 05:36 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 05:42 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 26 | Events: 0 | autofix 5 / manual 0 / escalate 5
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-10T22:46] groq: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-10T22:46] SAAARE BRAINS DOWN (nim+gemini+groq+github_models sab empty) - content generation ruk gaya
   - wajah (escalate): unknown reason - over to Mistral/manual deep-check
@@ -45,6 +41,10 @@ Errors (ledger): 26 | Events: 0 | autofix 5 / manual 0 / escalate 5
   - manager action: escalated: Mistral deep-check pending
 
 - [2026-12-10T23:54] gemini: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-11T00:08] groq: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
 
