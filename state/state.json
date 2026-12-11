@@ -33,7 +33,7 @@
     "suggested_posts": 1796901140.601085,
     "ads_revenue": 1796927996.5045595,
     "affiliate_deals": 1796980180.7376306,
-    "printify": 1796990908.7617252,
+    "printify": 1796991526.547219,
     "itchio": 1796927996.5045595,
     "gumroad": 1796927996.5045595,
     "apify": 1796927996.5045595,
@@ -66,12 +66,12 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1796990903.2539546,
+  "heartbeat": 1796991521.2148905,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-11",
     "counts": {
-      "printify": 55,
+      "printify": 56,
       "report": 12,
       "social": 4,
       "telegraph": 2,
@@ -94,7 +94,7 @@
       "bluesky": 1
     },
     "failed": {
-      "printify": 44,
+      "printify": 45,
       "hashnode": 2,
       "pinterest": 1,
       "affiliate_deals": 1
@@ -111,7 +111,7 @@
       "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4f7qrwini2j"
     },
     "last_result_ts": {
-      "printify": "2026-12-11T11:59:53Z",
+      "printify": "2026-12-11T12:19:16Z",
       "telegraph": "2026-12-11T06:43:26Z",
       "stars_paid_media": "2026-12-11T00:54:50Z",
       "social": "2026-12-11T10:17:28Z",
