@@ -1,6 +1,30 @@
 {
   "items": [
     {
+      "id": "user:1796964201",
+      "title": "[live:stars_paid_media] Replace with the actual text, media, and caption from the referenced Telegram post (saanchitagents/12); do not publish widget ",
+      "category": "fix_order",
+      "since": "2026-12-11T04:43:21Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796964191",
+      "title": "[live:social] Republish the intended social post with full content; do not leave blank.",
+      "category": "fix_order",
+      "since": "2026-12-11T04:43:11Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "user:1796964184",
+      "title": "[live:telegraph] Truncate duplicate title line; complete the cut-off sentence and publish full article",
+      "category": "fix_order",
+      "since": "2026-12-11T04:43:04Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "user:1796963912",
       "title": "[live:stars_paid_media] Replace with actual post content from the Telegram channel (saanchitagents/12), not the embed script",
       "category": "fix_order",
@@ -2091,6 +2115,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T04:39:05Z",
+  "updated": "2026-12-11T04:44:10Z",
   "last_digest": 1796955317.0555193
 }
