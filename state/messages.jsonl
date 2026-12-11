@@ -1,158 +1,3 @@
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional messa", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate|broken - The post content is garbled and appears to duplicate the same message found in the othe", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - The bluesky post is a duplicate of the provided post.", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - Same content as telegram_channel post", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - The post is a duplicate of the bluesky post.", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is incomplete and poorly formatted, making it unreadable and unusable for reade", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post contains incomplete, promotional language and lacks a clear, human‑friendly description", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: sambanova: HTTP 402", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: github_models: ConnectError", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: jina: HTTP 402", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: cloudflare: HTTP 410", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: deepseek: HTTP 402", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Live post content is missing/empty — nothing to evaluate", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Live post content is empty/missing — nothing to evaluate.", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - post contains no content", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - No content provided for the live post", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - No content provided in the live post", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - post content is missing", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: duplicate - The post is a duplicate of the affiliate_deals post.", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Post content is missing or incomplete", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - No post content provided for social work — cannot evaluate missing live post", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - No content provided for the live post", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): UnboundLocalError: can", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: brains ne approve nahi kiya (topic: Reconstructing molecular structures with AI - OpenAI) - post BLOCK", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: tick crashed: NameError: name '_hard_gate' is not defined", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: Printify variants fetch fail (blueprint 6 provider 30: HTTP 404). Draft safe: drafts/printify/2026-12-11-101855-reconstr", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: Printify variants fetch fail (blueprint 6 provider 30: HTTP 404). Draft safe: drafts/printify/2026-12-11-110220-i-lost-c", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: AI agent Instinct rolls out its own app ahead of WhatsApp re): KeyError: slic", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: execution failed: slice(None, 3, None)", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: AI is about to bestow income inequality we’ve never seen bef): KeyError: slic", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: execution failed: slice(None, 3, None)", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/hashnode.md: HTTP 500", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/master/2026-12-11.md: HTTP 409", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/suggested_posts.md: HTTP 409", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/messages.jsonl: HTTP 409", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/suggested_posts.md: HTTP 409", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/live_manager/2026-12-11.md: HTTP 409", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/rapidapi.md: HTTP 409", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/apify.md: HTTP 500", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content lacks specific research details and concrete examples from the ", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content is incomplete – the design specifications table is cut off and ", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content appears incomplete and abruptly cut off mid-sentence, making it", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 27 min", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 29 min", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 33 min", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 35 min", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 36 min", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 37 min", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 40 min", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 45 min", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 47 min", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 49 min", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "consensus_gate", "detail": "unknown fail: NameError: name 'i' is not defined", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "consensus_gate", "detail": "unknown fail: NameError: name 'i' is not defined", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: affiliate_deals — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate chec", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: pinterest — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypa", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: telegram_channel — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate che", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: social — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass ", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: stars_paid_media — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate che", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: telegraph — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypa", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: bluesky — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: devto — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass d", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "telegram", "detail": "unknown fail: get_updates fail: httpx.ConnectError:  - is cycle approvals skip", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content heavily borrows phrasing and structure from the Guardian articl", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "stars_paid_content", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-11T13:04:41Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: duplicate - The post is a duplicate of the one found on the affiliate_deals channel.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - The post is truncated and incomplete, ending abruptly with “Google spokesperson stated t”", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - The post is abruptly cut off mid-sentence and lacks a complete conclusion, making it unreadable.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - The post ends abruptly with an incomplete sentence: \"Google spokesperson stated t\"", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete information.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - The post is abruptly cut off mid-sentence and lacks a complete, coherent narrative.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - cut-off text", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - The post is cut off mid-sentence and lacks a complete conclusion, making it unusable.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - Post is cut off mid-sentence and incomplete", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: duplicate - The post is a duplicate of the one found on the telegram_channel.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "hashnode", "detail": "unknown fail: dry-run executor fail (Hashnode article: Reconstructing molecular structures with AI - OpenAI): JSONDecodeError: Expecti", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "hashnode", "detail": "unknown fail: execution failed: Expecting value: line 1 column 1 (char 0)", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "refresh token missing - Pinterest auto-refresh nahi ho sakta -> human/manual", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "dry-run executor fail (Pinterest design pin: Reconstructing molecular structures with AI - OpenAI): HTTPStatusError: Cli -> human/manual", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "execution failed: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'\nFor more information che -> human/manual", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating it is incomplete and garbled.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: garbled - The post ends abruptly mid‑sentence, indicating incomplete or corrupted content.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating it is incomplete and garbled.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating incomplete or garbled content.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: garbled - The article ends abruptly mid‑sentence, indicating a broken or incomplete post.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: garbled - The post is cut off at the end and contains some garbled text.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article text cuts off abruptly mid‑sentence, leaving the content incomplete and unreadable.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article abruptly cuts off mid‑sentence (“six mon”), indicating a garbled or incomplete post.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating a truncated or garbled post.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The post ends abruptly mid-word at 'six mon' and has duplicated headline text at the start.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: live manager: duplicate - The bluesky post is identical to the content already published in the telegram_channel post, c", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: live manager: broken - Post content is missing or incomplete", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: live manager: broken - The post content is missing or incomplete, making it unusable.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: live manager: other - Unable to retrieve or verify the content of the live post for assessment.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post content is incomplete and appears to be a broken copy of a Telegram announcement, lacki", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: duplicate - The post content is identical to the bluesky post.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post content is incomplete, disjointed, and lacks clear structure, making it unreadable and ", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears to be a broken copy of a promotional message, lacking", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post text is incomplete and contains abrupt, disjointed fragments that make it unreadable.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and proper punctuat", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post content is incomplete and poorly formatted, making it unreadable and unusable for reade", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post contains unclear, fragmented sentences such as \"2 subscribers AI agents se automated ea", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: duplicate - The post content is identical to the existing affiliate_deals post (t.me/saanchitagents/16).", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: duplicate - Same content appears in affiliate_deals post (t.me/saanchitagents/16).", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post content is incomplete and nonsensical, lacking clear structure and context.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: duplicate - The post content is a duplicate of the affiliate_deals post (same title and link structure).", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post content appears incomplete and contains disjointed fragments, making it unreadable and ", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - Incomplete, promotional text with missing context", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: duplicate - The post is a direct copy of the Bluesky post.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears to be a broken or duplicate copy of the affiliate_dea", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional messa", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post contains incomplete sentences, odd punctuation, and unclear formatting, making it unrea", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: duplicate - Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: duplicate - The post content is identical to the affiliate_deals Telegram post (t.me/saanchitagents/16).", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is incomplete, disjointed, and lacks coherent information, making it unreadable", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is disjointed and appears to be a broken or incomplete promotional message.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional messa", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional messa", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate|broken - The post content is garbled and appears to duplicate the same message found in the othe", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - The bluesky post is a duplicate of the provided post.", "ts": "2026-12-11T13:08:15Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - Same content as telegram_channel post", "ts": "2026-12-11T13:08:15Z"}
 {"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - The post is a duplicate of the bluesky post.", "ts": "2026-12-11T13:08:15Z"}
 {"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is incomplete and poorly formatted, making it unreadable and unusable for reade", "ts": "2026-12-11T13:08:15Z"}
 {"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post contains incomplete, promotional language and lacks a clear, human‑friendly description", "ts": "2026-12-11T13:08:15Z"}
@@ -398,3 +243,158 @@
 {"type": "live_delete", "id": "stars_paid_media", "detail": "post pehle se gone: delete API fail: Bad Request: message to delete not found", "ts": "2026-12-11T13:12:05Z"}
 {"type": "live_delete", "id": "telegram_channel", "detail": "post pehle se gone: delete API fail: Bad Request: message to delete not found", "ts": "2026-12-11T13:12:12Z"}
 {"type": "live_delete_fail", "id": "telegraph", "detail": "t.me link nahi - auto-delete possible nahi", "ts": "2026-12-11T13:12:15Z"}
+{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - The post is truncated and incomplete, ending abruptly with “Google spokesperson stated t”", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - The post is abruptly cut off mid-sentence and lacks a complete conclusion, making it unreadable.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - The post ends abruptly with an incomplete sentence: \"Google spokesperson stated t\"", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete information.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - The post is abruptly cut off mid-sentence and lacks a complete, coherent narrative.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - cut-off text", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - The post is cut off mid-sentence and lacks a complete conclusion, making it unusable.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - Post is cut off mid-sentence and incomplete", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: duplicate - The post is a duplicate of the one found on the telegram_channel.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - The post is truncated and incomplete, ending abruptly with \"Google's Response In response to the ", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "hashnode", "detail": "unknown fail: dry-run executor fail (Hashnode article: Reconstructing molecular structures with AI - OpenAI): JSONDecodeError: Expecti", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "hashnode", "detail": "unknown fail: execution failed: Expecting value: line 1 column 1 (char 0)", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "refresh token missing - Pinterest auto-refresh nahi ho sakta -> human/manual", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "dry-run executor fail (Pinterest design pin: Reconstructing molecular structures with AI - OpenAI): HTTPStatusError: Cli -> human/manual", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "execution failed: Client error '401 Unauthorized' for url 'https://api.pinterest.com/v5/boards'\nFor more information che -> human/manual", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating it is incomplete and garbled.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating incomplete or garbled content.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: garbled - The article ends abruptly mid‑sentence, indicating a broken or incomplete post.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: garbled - The post is cut off at the end and contains some garbled text.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article text cuts off abruptly mid‑sentence, leaving the content incomplete and unreadable.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article abruptly cuts off mid‑sentence (“six mon”), indicating a garbled or incomplete post.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating a truncated or garbled post.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The post ends abruptly mid-word at 'six mon' and has duplicated headline text at the start.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: garbled - The article is abruptly cut off mid‑sentence, leaving the content incomplete and unreadable.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: garbled - The article abruptly ends mid‑sentence, indicating a broken or incomplete post.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: live manager: duplicate - The bluesky post is identical to the content already published in the telegram_channel post, c", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: live manager: broken - Post content is missing or incomplete", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: live manager: broken - The post content is missing or incomplete, making it unusable.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: live manager: other - Unable to retrieve or verify the content of the live post for assessment.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post content is incomplete, disjointed, and lacks clear structure, making it unreadable and ", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears to be a broken copy of a promotional message, lacking", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post text is incomplete and contains abrupt, disjointed fragments that make it unreadable.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and proper punctuat", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post content is incomplete and poorly formatted, making it unreadable and unusable for reade", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post contains unclear, fragmented sentences such as \"2 subscribers AI agents se automated ea", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: duplicate - The post content is identical to the existing affiliate_deals post (t.me/saanchitagents/16).", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: duplicate - Same content appears in affiliate_deals post (t.me/saanchitagents/16).", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and context.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: duplicate - Same title and content as other live post \"AI Earning Tips | Saanchit Agents\"", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post content appears incomplete and contains disjointed fragments, making it unreadable and ", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - Incomplete, promotional text with missing context", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: duplicate - The post is a direct copy of the Bluesky post.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears to be a broken or duplicate copy of the affiliate_dea", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional messa", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post contains incomplete sentences, odd punctuation, and unclear formatting, making it unrea", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: duplicate - Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: duplicate - The post content is identical to the affiliate_deals Telegram post (t.me/saanchitagents/16).", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post content appears incomplete and contains formatting issues, making it unreadable and unp", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a promotional me", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is incomplete, disjointed, and lacks coherent information, making it unreadable", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is disjointed and appears to be a broken or incomplete promotional message.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional messa", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional messa", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate|broken - The post content is garbled and appears to duplicate the same message found in the othe", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - The bluesky post is a duplicate of the provided post.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - Same content as telegram_channel post", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - The post is a duplicate of the bluesky post.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is incomplete and poorly formatted, making it unreadable and unusable for reade", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post contains incomplete, promotional language and lacks a clear, human‑friendly description", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Live post content is missing/empty — nothing to evaluate", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Live post content is empty/missing — nothing to evaluate.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - post contains no content", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - No content provided for the live post", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - No content provided in the live post", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - post content is missing", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: duplicate - The post is a duplicate of the affiliate_deals post.", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - Post content is missing or incomplete", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - No post content provided for social work — cannot evaluate missing live post", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "social", "detail": "unknown fail: live manager: broken - No content provided for the live post", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: jina: HTTP 402", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: cloudflare: HTTP 410", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: deepseek: HTTP 402", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: ollama: HTTP 402", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: sambanova: HTTP 402", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/hashnode.md: HTTP 500", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/master/2026-12-11.md: HTTP 409", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/suggested_posts.md: HTTP 409", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/messages.jsonl: HTTP 409", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/suggested_posts.md: HTTP 409", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/live_manager/2026-12-11.md: HTTP 409", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/rapidapi.md: HTTP 409", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pages", "detail": "unknown fail: commit fail state/managers/apify.md: HTTP 500", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "gumroad", "detail": "unknown fail: 1 product abhi bhi DRAFT me atke hain (How much water and electricity does AI u)", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content lacks specific research details and concrete examples from the ", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content is incomplete – the design specifications table is cut off and ", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content appears incomplete and abruptly cut off mid-sentence, making it", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "pod_design_listing", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: Reconstructing molecular structures with AI - OpenAI): UnboundLocalError: can", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: execution failed: cannot access local variable 'blueprint_id' where it is not associated with a value", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: brains ne approve nahi kiya (topic: Reconstructing molecular structures with AI - OpenAI) - post BLOCK", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: tick crashed: NameError: name '_hard_gate' is not defined", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: Printify variants fetch fail (blueprint 6 provider 30: HTTP 404). Draft safe: drafts/printify/2026-12-11-101855-reconstr", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: Printify variants fetch fail (blueprint 6 provider 30: HTTP 404). Draft safe: drafts/printify/2026-12-11-110220-i-lost-c", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: AI agent Instinct rolls out its own app ahead of WhatsApp re): KeyError: slic", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: execution failed: slice(None, 3, None)", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: dry-run executor fail (POD design listing: AI is about to bestow income inequality we’ve never seen bef): KeyError: slic", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "printify", "detail": "unknown fail: execution failed: slice(None, 3, None)", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 33 min", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 35 min", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 36 min", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 37 min", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 40 min", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 45 min", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 47 min", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 49 min", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 20 min", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 23 min", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: brain council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "consensus_gate", "detail": "unknown fail: NameError: name 'i' is not defined", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "consensus_gate", "detail": "unknown fail: NameError: name 'i' is not defined", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: affiliate_deals — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate chec", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: pinterest — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypa", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: telegram_channel — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate che", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: social — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass ", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: stars_paid_media — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate che", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: telegraph — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypa", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: bluesky — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "audit_process", "detail": "unknown fail: devto — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass d", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegram", "detail": "unknown fail: get_updates fail: httpx.ConnectError:  - is cycle approvals skip", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content heavily borrows phrasing and structure from the Guardian articl", "ts": "2026-12-11T13:12:54Z"}
+{"type": "manager_escalate", "id": "stars_paid_content", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-11T13:12:54Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-11T13:14:15Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-11T13:14:15Z"}
+{"type": "radar_source", "id": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-11T13:14:15Z"}
