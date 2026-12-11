@@ -60,7 +60,7 @@
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
       "status": "open",
-      "last_seen": "2026-12-11T15:16:54Z"
+      "last_seen": "2026-12-11T15:24:08Z"
     },
     {
       "id": "setup:brain:cloudflare: http 401",
@@ -73,12 +73,12 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Rewrite the post to provide a clear, complete, and human\u2011written description of the AI earning tips, including a proper title, concise summa",
+      "title": "[live:stars_paid_media] Rewrite the post to be clear, complete, and human\u2011friendly: remove duplicated fragments, add proper punctuation, and ensure the call\u2011to\u2011acti",
       "category": "fix_order",
       "since": "2026-12-11T07:06:40Z",
       "last_reminded": 1796977194.7601366,
       "status": "open",
-      "last_seen": "2026-12-11T14:24:55Z"
+      "last_seen": "2026-12-11T15:24:31Z"
     },
     {
       "id": "user:5b47583b6a52",
@@ -2475,6 +2475,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-11T15:18:14Z",
+  "updated": "2026-12-11T15:25:10Z",
   "last_digest": 1796990531.2343824
 }
