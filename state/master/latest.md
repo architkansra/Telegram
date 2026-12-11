@@ -1,47 +1,47 @@
-📊 MASTER REPORT — 11 Dec 2026, 12:47 IST (har 30 min) | build cb8bb39
+📊 MASTER REPORT — 11 Dec 2026, 13:18 IST (har 30 min) | build 1353110
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (1 min pehle run)
-⚙️ Last Actions: in_progress, 1 min pehle
+🤖 Bot: ALIVE (2 min pehle run)
+⚙️ Last Actions: in_progress, 2 min pehle
 🔁 Runs 24h: 29 ok / 0 fail / 0 cancel (24h)
-⏳ Queued: 2
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 6 / failed 32 / draft 0 (planned ~53.5)
+📊 Aaj: posted 6 / failed 35 / draft 0 (planned ~53.5)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 45 fail - 🔴 content ruk sakta hai
+🧠 Brain 24h: 🔴 52 fail - 🔴 content ruk sakta hai
 🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
-⏰ Missed: wordpress (12h)
+⏰ Missed: wordpress (13h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (stars_paid_media x73, telegraph x69, brain x45) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (stars_paid_media x75, telegraph x71, brain x52) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 20🟢 0⚠️ 0🔴 managers
    🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
-   ⚠️ pending manual kaam: 318 (/reminders se list)
-   ⚠️ overdue works: wordpress (12h)
-   ⚠️ escalations pending (manual/Mistral): auditor x20, suggestion_manager x20, expiry x16, pod_design_listing x12, telegraph x10, stars_paid_media x10
+   ⚠️ pending manual kaam: 317 (/reminders se list)
+   ⚠️ overdue works: wordpress (13h)
+   ⚠️ escalations pending (manual/Mistral): suggestion_manager x20, auditor x20, watchdog x14, expiry x14, pod_design_listing x12, brain x11
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🧑‍💼 MANAGERS (3 works me dikkat, 2 theek):
    🔴 hashnode (5/day): 0✓/1✗
-   🔴 wordpress (5/day): 0✓/0✗, 12h se run nahi
-   🔴 printify (6/day): 0✓/31✗
+   🔴 wordpress (5/day): 0✓/0✗, 13h se run nahi
+   🔴 printify (6/day): 0✓/34✗
    🟢 Theek: telegraph (4/day), stars_paid_media (4/day)
    🔗 telegraph (4/day): 2✓ - https://telegra.ph/Reconstructing-molecular-structures-with-AI---OpenA
    🔗 stars_paid_media (4/day): 1✓ - https://t.me/saanchitagents/12
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - telegraph x11, stars_paid_media x11, social x9
-   events: manager_escalate x200
+💣 BOMBS 24h: 60 total - brain x12, telegraph x10, stars_paid_media x10
+   events: manager_escalate x192, radar_source x3, post_retry x2, post_gate_pass x1, drafted x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -59,12 +59,7 @@ Issues: 0 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 3 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 3 fix/delete (bombs + reminders me bhi gaye)
-
-🔴 Theek-karo/hatao orders:
-- [telegraph]: FIX (broken): Post ends mid-sentence: 'six mon' cut off
-- [social]: DELETE (broken): Post content is completely missing/empty on the live web.
-- [stars_paid_media]: DELETE (garbled): Content is only a script tag with no readable post text
+Orders: 0 fix/delete (bombs + reminders me bhi gaye)
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -75,31 +70,32 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (4-brain council, har 30 min naya focus):
-Updated: 12:44 IST | Focus: DAILY TECH UPDATE - duniya ki nayi AI/tech/tools jo system ko better kar sakti hain | Brains bole: 1/4 | Round: 136
+Updated: 13:15 IST | Focus: DAILY TECH UPDATE - duniya ki nayi AI/tech/tools jo system ko better kar sakti hain | Brains bole: 1/4 | Round: 143
 
-**Agreement**  
-All agents concur that a three‑layer, fully automated guard system is required to eliminate 0 % errors: (1) a schema‑validated content pipeline, (2) an idempotent publish‑lock, and (3) a live‑compliance sandbox.  
-They also agree that these guards must integrate into the 30‑minute cycle, add < 0.5 s per job, and produce audit logs for every rejection.
-**Disagreement**  
-Only the placement of the sandbox guard was debated: *“post‑schema, pre‑API”* vs. *“immediate before API call”*. The consensus settled on the former to allow early detection of platform‑specific failures without waiting for the actual publish.
-**Clear Action List (priority order)**  
-1. Deploy a JSON‑Schema validator as a pre‑hook to the `brain` bomb and update the schema repository.  
-2. Implement an atomic publish‑hash lock in `live_manager` using Redis `SETNX` with 24‑h TTL.  
+**Council Conclusion — Single Voice, Full Agreement**
+All three guards target the exact failure surface shown in today's bombs: brain (44), telegraph (67), social (41), stars_paid_media (71), printify (35), auth cluster (audit_process 10, auditor 12, expiry 6). Zero disagreement — each guard closes a distinct pre-publish gap without manual steps.
+**Priority Action List (6 items, hands-free, implementable now):**
+1. Deploy Pre-Publish Validation Pipeline (PPVP) as mandatory async gate: Schema/Zod check → Platform mock dry-run → Idempotency key (Redis, 7d TTL) → only then execute publish.
+2. Wire Auth & Token Health Guard (ATHG) into every publisher: per-account Redis token store with 5-min proactive refresh, scope map per work-type, 10-min background /me health probe with auto-quarantine + backup-account failover.
+3. Implement Content Uniqueness & Asset Integrity Guard (CUAIG): embedding-based semantic dedup (cosine >0.92 block), asset HEAD verify (MIME/size/dimensions) before upload, commerce price/inventory sync check for Printify/Gumroad/Stars.
+4. Add weekly CI contract tests for all platform mock clients (Telegraph, Dev.to, Hashnode, Bluesky, Printify, Gumroad) to keep dry-run validation current with API changes.
+5. Instrument all three guards with structured bomb logging (work_id, stage, reason, auto-retry count) feeding master brain for pattern detection — no silent failures.
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 318 items (47 remind hone wale)
-   • [fix_order] [live:stars_paid_media] Remove the post entirely
-   • [fix_order] [live:social] Delete this empty post immediately and republish with the intended social co
-   • [fix_order] [live:telegraph] Complete the cut-off sentence (likely 'six months') and republish full ar
+🔔 PENDING MANUAL: 317 items (47 remind hone wale)
+   • [setup] brain: setup/secret fail - cloudflare: HTTP 401
+   • [fix_order] [live:stars_paid_media] Replace with the actual rendered post content from the Telegram ch
+   • [fix_order] [live:social] Republish the social post with actual content; do not leave a blank slot liv
+   • [fix_order] [live:telegraph] Complete the cut-off sentence and republish the full article.
    • [fix_order] [live:stars_paid_media] Replace with the actual text/content from the Telegram post (saanc
    • [fix_order] [live:social] Provide the actual live post content for social work so it can be evaluated.
-   • [fix_order] [live:telegraph] Complete the cut-off sentence and republish full article
-   +312 more (/reminders)
+   +311 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👉 TERA KAAM (ye bot fix nahi kar sakta — tumhe karna hai):
+   ☝️ brain: setup/secret fail - cloudflare: HTTP 401
    ☝️ [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo
    ☝️ [x] last post ka link dead/mismatch (InvalidURL) - post delete ya fix + repost karo
    ☝️ pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
@@ -107,5 +103,4 @@ Only the placement of the sandbox guard was debated: *“post‑schema, pre‑AP
    ☝️ Printify payout connect karo (PayPal/Payoneer)
    ☝️ itch.io payout connect karo (PayPal/Payoneer)
    ☝️ Apify payout connect karo (PayPal)
-   ☝️ Telegram channel ki DP banao/set karo
-   +1 more (/reminders)
+   +2 more (/reminders)
