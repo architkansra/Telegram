@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 18:23 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 14 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 18:25 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T11:05] live manager: broken - The post is truncated and incomplete, ending abruptly with "Google's Response In response to the recent resignation, a Google spokesperson stated t".
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Delete the post and do not repost until a complete, properly formatted version is available.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T11:10] live manager: garbled - The post is abruptly cut off mid-sentence and lacks a complete narrative, making it unreadable and uninformative.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 14 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T12:39] live manager: garbled - The post is abruptly cut off mid-sentence and lacks a complete, coherent narrative.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the incomplete post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T12:54] live manager: garbled - cut-off text
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Delete the post
   - manager action: escalated: human deep-check pending
 
