@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 19:21 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 37 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 19:23 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 38 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:01] live manager: duplicate - Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4f7qrwini2j
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: delete this post immediately as duplicate of live bluesky content
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:04] live manager: duplicate - The post content is identical to the affiliate_deals Telegram post (t.me/saanchitagents/16).
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 37 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T13:44] live manager: duplicate - The post content is essentially a duplicate of the existing Telegram post (t.me/saanchitagents/16) and offers no new information.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove this post from the live feed and rely on the original Telegram link for the content.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T13:52] live manager: garbled - Scraped Telegram UI boilerplate ('2 subscribers', 'View Post', 'If you have Telegram...') is dumped directly into the post text.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Strip out the Telegram UI artifacts and rewrite into a clean promo post for the AI earning channel and newsletter.
   - manager action: escalated: human deep-check pending
 
