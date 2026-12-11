@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 21:15 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 21:18 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 32 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T13:36] live manager: duplicate - Same content appears in stars_paid_media and telegram_channel posts
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T13:53] live manager: duplicate - The post is a duplicate of the Bluesky post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,6 +48,11 @@ Errors (ledger): 31 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T15:36] live manager: duplicate - The post is a direct copy of the original post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the duplicate content and ensure the post is unique.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T15:47] live manager: duplicate - The post is a duplicate of the Bluesky post.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the duplicate post and ensure the content is unique to the platform.
   - manager action: escalated: human deep-check pending
 
 
