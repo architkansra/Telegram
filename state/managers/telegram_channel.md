@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 05:04 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 05:11 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T18:16] live manager: duplicate - Identical content to affiliate_deals post https://t.me/saanchitagents/16
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite with unique value proposition specific to Telegram channel audience
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T18:57] brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T23:22] live manager: repeat-flag 2x (garbled) - brains ke bina auto-delete
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: garbled post delete - repeat escalation
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-11T23:40] brains ne approve nahi kiya (topic: Draft run of show: Responsible AI: A Transformation That Bel) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
