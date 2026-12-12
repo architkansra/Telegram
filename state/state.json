@@ -13,7 +13,9 @@
       "openai-to-explore-setting-up-global-ai-centre-of-excellence-",
       "a-statement-from-cryptography-researchers"
     ],
-    "devto": [],
+    "devto": [
+      "sustainable-ai-tools-frameworks-and-best-practices-in-2026-t"
+    ],
     "hashnode": [
       "designing-an-agent-workflow-that-never-stops"
     ],
@@ -43,7 +45,10 @@
       "7e457b05ce93054e",
       "3c6cbfbc92606d9a"
     ],
-    "devto": [],
+    "devto": [
+      "6a536f28bc90a112",
+      "95158ab458482330"
+    ],
     "hashnode": [
       "2d31937ea623606e"
     ],
@@ -63,7 +68,7 @@
     "article": 1797088836.2264638,
     "social": 1797084067.620447,
     "report": 1797088008.9312255,
-    "devto": 1797073952.544603,
+    "devto": 1797088836.2264638,
     "hashnode": 1797086101.2940483,
     "pinterest": 1797086101.2940483,
     "telegraph": 1797079898.979421,
@@ -122,7 +127,7 @@
       "stars_paid_media": 3,
       "social": 5,
       "article": 4,
-      "devto": 3,
+      "devto": 4,
       "bluesky": 3,
       "hashnode": 3,
       "pinterest": 3,
@@ -143,7 +148,8 @@
       "social": 3,
       "article": 2,
       "bluesky": 1,
-      "telegram_channel": 1
+      "telegram_channel": 1,
+      "devto": 1
     },
     "failed": {
       "hashnode": 1
@@ -153,7 +159,8 @@
     },
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4hqwlzuwa2z",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4henznyoq25"
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4henznyoq25",
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/sustainable-ai-tools-frameworks-and-best-practices-in-2026-trellis-group-36kn"
     },
     "last_result_ts": {
       "social": "2026-12-12T11:00:58Z",
@@ -161,7 +168,8 @@
       "bluesky": "2026-12-12T07:21:25Z",
       "teepublic": "2026-12-12T12:49:25Z",
       "hashnode": "2026-12-12T14:44:26Z",
-      "telegram_channel": "2026-12-12T14:47:16Z"
+      "telegram_channel": "2026-12-12T14:47:16Z",
+      "devto": "2026-12-12T15:27:51Z"
     }
   },
   "pace_mark": "2026-12-11",
@@ -182,7 +190,8 @@
     "used_by": [
       "bluesky",
       "buttondown",
-      "telegram_channel"
+      "telegram_channel",
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -207,11 +216,6 @@
     "devto": [
       {
         "topic": "Sustainable AI: Tools, frameworks and best practices in 2026 - Trellis Group",
-        "content": "# Sustainable AI: What Actually Works in 2026 (And What's Just Marketing)\n\nI've spent the last eighteen months helping three different companies move from \"we should care about AI sustainability\" to \"here's our actual carbon footprint per inference.\" The gap between those two statements is where most teams get stuck\u2014and where I've watched a lot of good intentions die in Slack threads.\n\n## The Reality Check (And Why I Stopped Trusting Vendor Calculators)\n\nFirst, the numbers that surprised me. Training a 7B parameter model from scratch in 2026 still costs roughly **28-35 MWh** depending on your hardware mix. That's the equivalent of powering 3-4 average US homes for a year. Fine-tuning that same model on domain data? **0.8-1.2 MWh**. Inference at scale\u2014say, 10M requests/day\u2014adds another **15-22 MWh/month** on H100s.\n\nThese aren't theoretical. They're from actual billing data across AWS, GCP, and a bare-metal cluster we run in Oregon.\n\nHere's the thing nobody tells you: **cloud provider sustainability dashboards lie.** Not maliciously\u2014they just use grid averages from 2022. I learned this the hard way when a client's \"carbon-neutral\" workload in us-east-1 turned out to be running on 60% coal during their peak hours. Their sustainability report looked great. The atmosphere didn't care.\n\n## Tools That Earn Their Keep (And the Ones That Waste Your Time)\n\n### CodeCarbon: The Baseline That Actually Works\n\n```python\nfrom codecarbon import EmissionsTracker\n\ntracker = EmissionsTracker(\n    project_name=\"llm-finetune\",\n    measure_power_secs=10,\n    save_to_file=True,\n    output_dir=\"./emissions\"\n)\ntracker.start()\n# your training loop\ntracker.stop()\n```\n\nIt's not perfect. The GPU power readings on cloud instances are estimated, not measured. But it gives you **order-of-magnitude visibility** within 15 minutes of setup. We use it as a CI gate: any PR that increases estimated training emissions by >15% fails.\n\n**The mistake I made:** I tried to get precise numbers. Spent two weeks calibrating against physical power meters. The variance between runs was higher than the calibration improvement. Don't do that. Use it for *relative* comparisons\u2014this PR vs. main branch, this model vs. that model\u2014and you'll be fine.\n\n### Kepler + Prometheus: The Only Way to See Production Reality\n\nIf you're running inference on Kubernetes, Kepler (Kubernetes-based Efficient Power Level Exporter) is the only thing giving you per-pod, per-GPU power draw in real time.\n\n```yaml\n# kepler-exporter deployment snippet\napiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: kepler-exporter\nspec:\n  template:\n    spec:\n      containers:\n      - name: kepler\n        image: quay.io/sustainable_computing_io/kepler:latest\n        securityContext:\n          privileged: true\n        volumeMounts:\n        - mountPath: /sys\n          name: sys\n        - mountPath: /var/lib/kepler\n          name: kepler-data\n```\n\nPair it with a Grafana dashboard showing **watts per request** and **gCO2eq per 1k tokens**. Our SLA now includes: \"P95 latency < 200ms AND < 0.5g CO2eq/1k tokens.\"\n\n**The moment it paid off:** We caught a regression where a dependency update caused a 40% increase in energy per token. Latency was fine. Throughput was fine. Only the energy metric caught it. The culprit? A new tokenizer implementation that was doing redundant padding. Fixed in an hour. Would've burned an extra 200 MWh/year unnoticed.\n\n### The Framework That Changed Our Architecture: ML CO2 Impact\n\nThe [ML CO2 Impact calculator](https://mlco2.github.io/impact/) from the Allen Institute isn't a runtime tool\u2014it's a decision-making framework. You plug in: model size, hardware, cloud region, training hours. It outputs embodied + operational carbon.\n\nWe use it **before** every model selection meeting. Last quarter it killed a proposal to train a 13B model from scratch when a fine-tuned 3B + RAG achieved 94% of the quality at 1/12th the carbon cost.\n\n**The conversation that changed:** Instead of \"which model performs better,\" the room asks \"is the marginal quality worth 12x the carbon?\" Sometimes the answer is yes. Most times it's not. Having the numbers *before* the debate shifts everything.\n\n## Practices That Actually Stick (And the Ones That Failed)\n\n### 1. Carbon-Aware Scheduling (Not Just \"Run at Night\")\n\nWe moved 60% of our batch inference to a spot fleet in **us-west-2 (Oregon)** where the grid is ~60% hydro. But the real win was implementing [Carbon Aware SDK](https://github.com/Green-Software-Foundation/carbon-aware-sdk) to shift workloads *within* the day based on real-time grid intensity.\n\n```python\nfrom carbon_aware import CarbonAwareClient\n\nclient = CarbonAwareClient()\nforecast = client.get_forecast(\"US-WEST-2\", hours=24)\noptimal_window = min(forecast, key=lambda x: x.carbon_intensity)\n\n# Schedule heavy batch jobs during that window\nschedule_batch_job(window=optimal_window)\n```\n\n**The failure first:** We tried \"run at night\" scheduling. Turns out Oregon's grid at 2 AM is sometimes *dirtier* than 2 PM because wind drops and gas peakers kick in. The SDK uses WattTime data. It knows. We don't have to guess.\n\n**Result:** 34% reduction in operational carbon for batch workloads. Zero latency impact. The SDK adds",
-        "slug": "sustainable-ai-tools-frameworks-and-best-practices-in-2026-t"
-      },
-      {
-        "topic": "Sustainable AI: Tools, frameworks and best practices in 2026 - Trellis Group",
         "content": "# Sustainable AI in 2026: What Actually Works After Two Years of Trial and Error\n\nI've spent the last 18 months helping three mid-sized companies (200-800 engineers) move from \"let's add AI everywhere\" to \"here's our sustainable AI budget and governance model.\" The Trellis Group's 2026 framework matches what I'm seeing on the ground, but there are gaps between their research and what survives contact with reality.\n\n## The Landscape Shift\n\nTwo years ago, every board asked \"what's our AI strategy?\" Now they ask \"what's our AI *cost* strategy?\" \n\nThe numbers back this up. According to Trellis's 2026 benchmarking across 147 companies, median AI spend as a percentage of engineering budget has plateaued at 12-18% \u2014 down from 24% peak in late 2024. The \"AI at any cost\" phase is over. Companies that didn't build guardrails are now cutting headcount to fund GPU bills.\n\n## The Framework That Actually Sticks\n\nTrellis proposes a four-layer model. Here's what each layer looks like in practice:\n\n### Layer 1: Measurement (Weeks 1-4)\n\n**Don't start with tools. Start with instrumentation.**\n\nEvery team I've worked with skipped this. They bought LangSmith or Helicone *after* the bill arrived. Do it first:\n\n```yaml\n# Minimal viable observability stack (what actually gets adopted)\nmetrics:\n  - tokens_per_request (input + output)\n  - cost_per_1k_tokens_by_model\n  - latency_p50_p99_by_endpoint\n  - error_rate_by_provider\n  - fallback_frequency  # how often you hit secondary models\n  \ninstrumentation:\n  - OpenTelemetry semantic conventions for GenAI\n  - Custom span attributes: model_version, prompt_template_id, user_tier\n  - Automated tagging: feature_team, environment, cost_center\n```\n\n**The hard part:** Getting engineers to tag every LLM call. We solved this with a wrapper library that *requires* `feature_team` and `prompt_template_id` at call time. No tag = no deploy. Took two sprints to enforce, but now 94% coverage.\n\n**Tool choice:** We use **Langfuse** (self-hosted) + **OpenCost** for Kubernetes workloads. Total setup: ~3 engineer-weeks. Beats Datadog's AI pricing by ~$40k/year for our volume.\n\n### Layer 2: Optimization (Weeks 5-12)\n\nTrellis lists 17 optimization techniques. In production, four deliver 80% of savings:\n\n| Technique | Median Savings | Implementation Effort | Risk Level |\n|-----------|---------------|----------------------|------------|\n| Prompt compression (llmlingua-2) | 35-55% token reduction | 2 weeks | Low \u2014 test against golden set |\n| Model routing (cascade: Haiku \u2192 Sonnet \u2192 Opus) | 60-75% cost reduction | 3 weeks | Medium \u2014 need eval harness |\n| Semantic caching (GPTCache + Redis) | 20-40% repeat query savings | 2 weeks | High \u2014 cache invalidation is hard |\n| Structured output enforcement (JSON mode + schema) | 15-30% retry reduction | 1 week | Low |\n\n**What the research doesn't tell you:** Model routing *requires* a living evaluation set. We maintain 2,400 test cases across 12 task types. Updating it is a part-time job for one engineer. If you don't have this, routing degrades silently.\n\n**Honest limitation:** Semantic caching caused a production incident when a cached response from v1.2 prompt template got served to v1.3 users. We now version cache keys by `prompt_template_hash`. Adds 15% cache miss rate but prevents silent drift.\n\n### Layer 3: Governance (Ongoing)\n\nTrellis emphasizes policy-as-code. Here's our actual policy file:\n\n```rego\n# OPA policy for AI model access (simplified)\npackage ai.governance\n\n# Cost guards\ndeny[msg] {\n  input.model == \"gpt-4o\"\n  input.estimated_cost_usd > 0.50\n  not input.approval.high_value_task\n  msg := \"GPT-4o requires high-value-task approval (>$0.50/request)\"\n}\n\n# Data guards\ndeny[msg] {\n  input.contains_pii\n  not input.model.deployment == \"private-vpc\"\n  msg := \"PII requires private deployment\"\n}\n\n# Fallback guards\ndeny[msg] {\n  input.fallback_count > 2\n  msg := \"Circuit breaker: too many fallbacks, investigate upstream\"\n}\n\n# Team quotas (monthly)\nquota_exceeded[team] {\n  team := input.team\n  monthly_spend[team] > team_budget[team]\n  team_budget[team] > 0\n}\n```\n\n**Enforcement:** Policy checks run in the wrapper library (Layer 1). Violations block the request and Slack the team lead. Zero exceptions \u2014 if you need GPT-4o, you file a lightweight RFC (template: 5 questions, 10 min to fill).\n\n**Result:** 73% reduction in \"oops I used Opus for classification\" incidents. Teams self-route to cheaper models because the friction is visible.\n\n### Layer 4: Architecture (Quarterly Reviews)\n\nThis is where most companies fail. They treat AI as a feature, not a platform capability.\n\n**Our platform team owns:**\n- Model registry (approved models, versions, deprecation dates)\n- Prompt template registry (versioned, tested, owned by feature teams)\n- Evaluation harness (runs nightly, blocks deploy on regression)\n- Cost allocation (showback by feature team, not just \"engineering\")\n\n**What Trellis misses:** The organizational boundary. Feature teams *will* bypass platform if it slowers them. We",
         "slug": "sustainable-ai-tools-frameworks-and-best-practices-in-2026-t"
       },
@@ -229,6 +233,11 @@
         "topic": "Portable Markdown \u2013 A PDF Alternative",
         "content": "# Portable Markdown: Why I Stopped Sending PDFs to Clients (and What I Use Instead)\n\nThree years ago, a client asked me to revise a contract appendix. I sent a PDF. They replied with a screenshot of the PDF, circled in red pen, photographed with their phone. That was the last PDF I sent for review.\n\n## The Problem With PDFs in 2026\n\nPDFs are write-once, read-many. Great for final delivery. Terrible for collaboration. Every edit cycle means: export \u2192 send \u2192 wait \u2192 receive annotated PDF \u2192 manually apply changes \u2192 re-export. Version control is \"final_v3_REAL_final.pdf.\"\n\nMarkdown solves this. Plain text. Diffable. Git-trackable. Renderable to HTML, PDF, DOCX, EPUB, slides\u2014whatever the recipient needs.\n\n## My Current Toolchain\n\n**Authoring:** Obsidian (local vault, sync via Syncthing). No cloud lock-in.  \n**Rendering:** Pandoc 3.2+ with `--pdf-engine=weasyprint` for HTML\u2192PDF, or `typst` for speed.  \n**Review:** GitHub/GitLab PRs for technical docs. For non-technical stakeholders: HackMD (real-time, comment threads, exports to PDF/DOCX).  \n**Publishing:** Static site via Astro + MDX for public docs. Private client portals via Netlify edge functions serving rendered HTML with auth.\n\n### Concrete Example: Last Month's SOW\n\nClient needed a Statement of Work reviewed by legal (PDF), engineering (Markdown), and procurement (DOCX).\n\n```bash\n# Single source: sow.md\npandoc sow.md -o sow.pdf --pdf-engine=weasyprint -V geometry:margin=1in\npandoc sow.md -o sow.docx --reference-doc=ref.docx\npandoc sow.md -o sow.html --standalone --css=github.css\n```\n\nThree artifacts from one file. Legal got pixel-perfect PDF. Engineers got diffable source. Procurement got editable DOCX. Zero copy-paste errors.\n\n## Where Markdown Falls Short (Honest Limitation)\n\n**Complex tables.** Pandoc's markdown tables choke on merged cells, multi-line content, precise column widths. I've spent hours fighting `colspan`/`rowspan` in HTML output only to have WeasyPrint ignore them.\n\nWorkaround: Embed raw HTML tables in Markdown for PDF/HTML targets. But then you lose DOCX fidelity. For table-heavy specs (pricing matrices, compliance matrices), I still author in Excel \u2192 export CSV \u2192 script into Markdown + HTML table fragments. It's brittle.\n\nIf your documents are >30% complex tables, Markdown isn't the answer. Use Typst directly or stick to Word/Google Docs.\n\n## The Migration Path I Recommend\n\n1. **Start with one document type** \u2014 meeting notes, changelogs, or internal RFCs\n2. **Add a render step to CI** \u2014 GitHub Action that builds PDF/HTML on every push\n3. **Share rendered links, not files** \u2014 Netlify/Vercel preview deploys give stakeholders a URL that updates on merge\n4. **Keep PDF as an export target, not a source format**\n\n## What Changed in 2024-2025\n\n- **Typst** reached 1.0 (fast, programmable, better math than LaTeX)\n- **WeasyPrint 62+** supports CSS Paged Media Module Level 3 (proper headers/footers, page numbers, TOC)\n- **GitHub now renders Mermaid, PlantUML, and GeoJSON natively** in Markdown \u2014 diagrams version with text\n- **Obsidian's Canvas** and **Excalidraw** embeddings survive Pandoc export via custom filters\n\n## One Script I Use Daily\n\n```bash\n#!/usr/bin/env bash\n# render.sh \u2014 builds all formats from vault\nset -euo pipefail\n\nVAULT=\"$HOME/docs\"\nOUT=\"$VAULT/_build\"\nmkdir -p \"$OUT\"\n\nfor md in \"$VAULT\"/**/*.md; do\n  base=$(basename \"$md\" .md)\n  dir=$(dirname \"$md\" | sed \"s|$VAULT/||\")\n  mkdir -p \"$OUT/$dir\"\n\n  # HTML (for web preview)\n  pandoc \"$md\" -o \"$OUT/$dir/$base.html\" \\\n    --standalone --css=https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css \\\n    --metadata title=\"$base\" --toc\n\n  # PDF (for legal/print)\n  pandoc \"$md\" -o \"$OUT/$dir/$base.pdf\" \\\n    --pdf-engine=weasyprint -V geometry:margin=1in --toc\ndone\n\necho \"Built to $OUT\"\n```\n\nRuns in 12 seconds for ~200 files on my M2 MacBook. Watch mode via `entr` for instant preview.\n\n## The Bottom Line\n\nMarkdown isn't a PDF replacement. It's a **source format** that *produces* PDFs (and HTML, DOCX, EPUB, slides) without locking you into one output. The productivity gain isn't format features \u2014 it's eliminating the \"which version is current?\" dance.\n\nTry it on your next internal spec. Keep the PDF for signatures. Everything else stays text.\n\n---\n\n*What's your current document workflow? I'm genuinely curious \u2014 especially if you've solved the complex-table problem better than I have.*",
         "slug": "portable-markdown-a-pdf-alternative"
+      },
+      {
+        "topic": "My Zero-Cost AI Automation Stack (Free Tiers Only)",
+        "content": "# My Zero-Cost AI Automation Stack (Free Tiers Only)\n\nRunning automation without spending money sounds like a gimmick until you actually map the free tiers. I ran my whole content pipeline for months on a stack that costs exactly zero, and here is how it fits together.\n\nThe writing layer uses free LLM APIs with generous monthly quotas. I keep two providers configured: one small model for quick jobs like titles and summaries, one bigger model for full articles. When one provider hits its rate limit mid-task, the code falls through to the next one instead of failing. That single design decision removed most of my downtime.\n\nThe publishing layer is a list of platforms with official APIs. Dev.to, Hashnode and WordPress all accept articles over REST with a personal token. Telegram has a bot API that posts to channels instantly. None of these charge anything, and all of them are explicitly allowed for API use.\n\nThe glue layer is a scheduler that runs short jobs instead of one always-on server. Each job picks a topic, writes a draft, checks it, and publishes. Short runs keep the whole thing inside free execution limits everywhere.\n\nThe part people skip is the quality gate. Every draft passes a review step where a second model votes on whether the text is complete, on-topic and readable. Rejected drafts never go live; the system just tries a fresh angle next cycle. That gate is why the output stayed consistent even when the underlying models changed.\n\nHonest limitation: free tiers throttle you at exactly the wrong moments, usually when a topic is trending and everyone is hammering the same API. The fix is not more money, it is patience plus fallbacks. Spread your runs, keep a second provider warm, and store drafts locally so nothing is lost when a limit hits.\n\nStart with two platforms, not fifteen. One place to publish, one place to store drafts. Add one platform per week once the first pair runs clean for seven days. Slow additions survive; big-bang setups die in a week.",
+        "slug": "my-zero-cost-ai-automation-stack-free-tiers-only"
       }
     ],
     "hashnode": [
@@ -286,6 +295,9 @@
     ],
     "bluesky": [
       "micro-automation-tips"
+    ],
+    "devto": [
+      "zero-cost-ai-automation-stack"
     ]
   },
   "warmup": {
