@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 11:50 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 82 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 11:54 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 83 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T00:00] audit_manager stale: file bani hi nahi
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: bot run me audit_manager run ho nahi raha - main.py wiring check karo
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T00:00] account_watcher stale: file bani hi nahi
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 82 | Events: 0 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T05:18] watchdog stale: 20 min
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: watchdog cron (2,17,32,47) check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T06:21] watchdog stale: 33 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
   - manager action: escalated: human deep-check pending
