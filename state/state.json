@@ -17,12 +17,13 @@
       "d6a06a6d139ad611"
     ],
     "social": [
-      "9e6210e44319b9f1"
+      "9e6210e44319b9f1",
+      "b032b937c8309f53"
     ]
   },
   "last_run": {
     "article": 1797059477.1184964,
-    "social": 1797062388.4012544,
+    "social": 1797073193.496043,
     "report": 1797069631.5053031,
     "devto": 1797059477.1184964,
     "hashnode": 1797068772.1231782,
@@ -73,7 +74,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797069626.1237926,
+  "heartbeat": 1797073188.0970278,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-12",
@@ -81,7 +82,7 @@
       "report": 10,
       "telegraph": 2,
       "stars_paid_media": 2,
-      "social": 3,
+      "social": 4,
       "article": 2,
       "devto": 2,
       "bluesky": 2,
@@ -100,27 +101,27 @@
       "mini_app": 1
     },
     "posted": {
-      "social": 2,
+      "social": 3,
       "article": 1,
       "bluesky": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4h4t62hap2l",
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4hqwlzuwa2z",
       "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4henznyoq25"
     },
     "last_result_ts": {
-      "social": "2026-12-12T05:01:08Z",
+      "social": "2026-12-12T11:00:58Z",
       "article": "2026-12-12T07:13:43Z",
       "bluesky": "2026-12-12T07:21:25Z"
     }
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "c2dfd52e795856b59d7129724f74d845f1e4ea98",
+  "last_commit": "db29e95e93438cd528cd6c4ceee0b20d7c089a5d",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797069617.7999666,
+  "last_master": 1797073063.587283,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
