@@ -25,7 +25,7 @@
     "article": 1797073952.544603,
     "social": 1797073193.496043,
     "report": 1797073372.0051527,
-    "devto": 1797059477.1184964,
+    "devto": 1797073952.544603,
     "hashnode": 1797068772.1231782,
     "pinterest": 1797068772.1231782,
     "telegraph": 1797058222.0335133,
@@ -84,7 +84,7 @@
       "stars_paid_media": 2,
       "social": 4,
       "article": 3,
-      "devto": 2,
+      "devto": 3,
       "bluesky": 2,
       "hashnode": 2,
       "pinterest": 2,
@@ -129,11 +129,11 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "RGNUL National Conference on AI-Driven Finance, Data Governance and Accountability 2027 | SCC Times - SCC Online",
-    "until": 0,
-    "started_by": "telegram_channel",
+    "topic": "OpenAI to explore setting up global AI Centre of Excellence in Telangana - The Hindu",
+    "until": 1797095616.9715757,
+    "started_by": "devto",
     "used_by": [
-      "telegram_channel"
+      "devto"
     ]
   },
   "topic_blocklist": {
