@@ -3735,6 +3735,27 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R191 — hf + chutes brains removed (free tier band ho gaya)
+   Deep research (Dec 2026) me dono ke free tiers mare hue mile:
+   - HuggingFace: free accounts ka monthly inference credit Oct 2026
+     me hata diya — free token pe har call 402 fail.
+   - Chutes: free tier March 2026 me officially band ("no free tier
+     at this time") — free tier pe calls nahi chal sakti.
+   Dono ko system se poora nikala (user ke secrets bhi ab kaam ke
+   nahi the is tier pe):
+   - llm.py: _hf/_chutes wrappers deleted; _ROTATION 17->15,
+     _BRAIN_CALLS 17->15, _VOTERS 21->19; manager_review guard se
+     HF_API_KEY/CHUTES_API_KEY removed.
+   - config.py: HF_API_KEY/CHUTES_API_KEY removed.
+   - bot.yml: dono env lines removed (dono blocks).
+   - suggestion_manager.py: hardcoded "21 brains" -> dynamic
+     len(_VOTERS) (fallback 19).
+   VERIFIED: py_compile OK; bomb_scan 0; grep me hf/chutes zero
+   refs; council 19/19 answers; brain chain 15/15 unique sweep.
+   RESULT: 19 brains total — 13 purane + ovh/pollinations (keyless)
+   + typhoon/modelscope/zen (roz refresh) + sarvam (one-time ₹100
+   credit). Bakwasi free-tier brains gaye, quota waste nahi hoga.
+
 ## R190 — God Eye + council + brain-chain me SAAARE brains (21)
    User: "in sabhi brains ko backup me add karo and make all these
    brains part of god eye at each stage where god eye are kept and

@@ -528,20 +528,6 @@ async def _ovh(messages: list, temperature: float, max_tokens: int) -> str:
     )
 
 
-async def _hf(messages: list, temperature: float, max_tokens: int) -> str:
-    if not config.HF_API_KEY or not _cooldown_ok("hf"):
-        return ""
-    return await _generic_brain(
-        "hf",
-        "https://router.huggingface.co/v1/chat/completions",
-        config.HF_API_KEY,
-        "meta-llama/Llama-3.3-70B-Instruct",
-        messages,
-        temperature,
-        max_tokens,
-    )
-
-
 async def _pollinations(messages: list, temperature: float, max_tokens: int) -> str:
     if not _cooldown_ok("pollinations"):
         return ""
@@ -578,20 +564,6 @@ async def _modelscope(messages: list, temperature: float, max_tokens: int) -> st
         "https://api-inference.modelscope.cn/v1/chat/completions",
         config.MODELSCOPE_API_KEY,
         "Qwen/Qwen3-30B-A3B-Instruct",
-        messages,
-        temperature,
-        max_tokens,
-    )
-
-
-async def _chutes(messages: list, temperature: float, max_tokens: int) -> str:
-    if not config.CHUTES_API_KEY or not _cooldown_ok("chutes"):
-        return ""
-    return await _generic_brain(
-        "chutes",
-        "https://llm.chutes.ai/v1/chat/completions",
-        config.CHUTES_API_KEY,
-        "deepseek-ai/DeepSeek-V4-Flash-0731-TEE",
         messages,
         temperature,
         max_tokens,
@@ -637,11 +609,9 @@ _ROTATION = (
     "ollama",
     "plugsky",
     "ovh",
-    "hf",
     "pollinations",
     "typhoon",
     "modelscope",
-    "chutes",
     "zen",
     "sarvam",
 )
@@ -657,11 +627,9 @@ _BRAIN_CALLS = {
     "ollama": _ollama,
     "plugsky": _plugsky,
     "ovh": _ovh,
-    "hf": _hf,
     "pollinations": _pollinations,
     "typhoon": _typhoon,
     "modelscope": _modelscope,
-    "chutes": _chutes,
     "zen": _zen,
     "sarvam": _sarvam,
 }
@@ -685,8 +653,8 @@ async def _rotated_head(messages: list, temperature: float, max_tokens: int) -> 
 _VOTERS = (
     "gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova",
     "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models",
-    "ovh", "hf", "pollinations", "typhoon", "modelscope",
-    "chutes", "zen", "sarvam",
+    "ovh", "pollinations", "typhoon", "modelscope",
+    "zen", "sarvam",
 )
 
 
@@ -1040,8 +1008,8 @@ async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[
             "GROQ_API_KEY", "GEMINI_API_KEY", "NVIDIA_API_KEY", "OPENROUTER_API_KEY",
             "CLOUDFLARE_API_KEY", "SAMBANOVA_API_KEY", "COHERE_API_KEY", "ZAI_API_KEY",
             "DEEPSEEK_API_KEY", "JINA_API_KEY", "OLLAMA_API_KEY", "PLUGSKY_API_KEY",
-            "GITHUB_TOKEN", "HF_API_KEY", "TYPHOON_API_KEY", "MODELSCOPE_API_KEY",
-            "CHUTES_API_KEY", "ZEN_API_KEY", "SARVAM_API_KEY",
+            "GITHUB_TOKEN", "TYPHOON_API_KEY", "MODELSCOPE_API_KEY",
+            "ZEN_API_KEY", "SARVAM_API_KEY",
         )
     ):
         return True, "", False

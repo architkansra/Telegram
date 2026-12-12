@@ -94,10 +94,16 @@ def _system_snapshot(state: dict) -> str:
 
 
 def _topic_question(key: str, snapshot: str, market_brief: str) -> str:
+    try:
+        from llm import _VOTERS
+
+        brains_count = len(_VOTERS)
+    except Exception:
+        brains_count = 19
     base = (
         f"Live system snapshot (aaj ka):\n{snapshot}\n\n"
         f"System: Telegram-governed earning machine, 21 works (blogs, devto, "
-        "hashnode, social posts, products), 21 brains, har 30-min cycle, "
+        f"hashnode, social posts, products), {brains_count} brains, har 30-min cycle, "
         "zero-approval auto-posting, bombs + managers ka network already hai. "
         "CORE RULE: sab kuch HANDS-FREE hona chahiye - jo suggestion manual "
         "kaam maange wo reject. Goal: 0% mistakes, hands-free, market me "
