@@ -320,8 +320,6 @@ class GenericWorkAgent(BaseAgent):
         import errorbox
         import state_store
 
-        from radar import trending_topics
-
         blocked_reason = work_blocked(self.work)
         if blocked_reason:
             errorbox.record_event("requirement_skip", self.work.name, blocked_reason)
@@ -336,6 +334,126 @@ class GenericWorkAgent(BaseAgent):
                 except Exception:
                     pass
             return []
+        if self.work.name == "teepublic" or self.work.kind not in PUBLIC_KINDS:
+            return await self._produce()
+        state = state_store.load()
+        slot = (state.get("ready_queue") or {}).get(self.work.name)
+        if slot and self._slot_stale(state, slot):
+            errorbox.record_event(
+                "ready_slot_stale",
+                self.work.name,
+                f"slot content purana ho chuka - discard, fresh generate: {str(slot.get('topic'))[:50]}",
+            )
+            slot = None
+        if slot:
+            return await self._publish_slot(slot)
+        proposals = await self._produce()
+        if proposals:
+            try:
+                extra = await self._produce(bake=True)
+                if extra:
+                    self._bake_next(extra)
+            except Exception as exc:
+                errorbox.record_event(
+                    "ready_bake_fail",
+                    self.work.name,
+                    f"{type(exc).__name__} - slot khali rahega, agle cycle inline path",
+                )
+        return proposals
+
+    def _slot_stale(self, state: dict, slot: dict) -> bool:
+        history = (state.get("posted_slugs") or {}).get(self.work.name, [])
+        hashes = (state.get("content_hashes") or {}).get(self.work.name, [])
+        fp = _content_fp(str(slot.get("content") or ""))
+        return str(slot.get("slug") or "") in history or fp in hashes
+
+    async def _publish_slot(self, slot: dict) -> list[Proposal]:
+        import errorbox
+        import state_store
+
+        topic = str(slot.get("topic") or "")
+        raw_content = str(slot.get("content") or "")
+        slug = str(slot.get("slug") or "")
+        state = state_store.load()
+        ready = state.get("ready_queue") or {}
+        ready.pop(self.work.name, None)
+        state["ready_queue"] = ready
+        if not raw_content or not slug:
+            state_store.save(state)
+            return await self._produce()
+        history = state.setdefault("posted_slugs", {}).setdefault(self.work.name, [])
+        hashes = state.setdefault("content_hashes", {}).setdefault(self.work.name, [])
+        fp = _content_fp(raw_content)
+        if slug in history or fp in hashes:
+            errorbox.record_event(
+                "ready_slot_dupe",
+                self.work.name,
+                f"slot content dobara aa gaya - discard, fresh generate: {topic[:50]}",
+            )
+            state_store.save(state)
+            return await self._produce()
+        history.append(slug)
+        del history[:-50]
+        if fp not in hashes:
+            hashes.append(fp)
+            del hashes[:-20]
+        state_store.save(state)
+        errorbox.record_event(
+            "ready_queue_pop",
+            self.work.name,
+            f"pre-gated content instant publish (zero brains wait): {topic[:50]}",
+        )
+        body = with_promo(self.work.kind, raw_content)
+        proposal = Proposal(
+            id="pending",
+            job=self.work.name,
+            title=f"{self.work.label}: {topic}",
+            body=body,
+            payload={"slug": slug, "content": body, "topic": topic},
+            requires_approval=False,
+        )
+        try:
+            extra = await self._produce(bake=True)
+            if extra:
+                self._bake_next(extra)
+        except Exception as exc:
+            errorbox.record_event(
+                "ready_refill_fail",
+                self.work.name,
+                f"{type(exc).__name__} - slot agle cycle inline path se bharega",
+            )
+        return [proposal]
+
+    def _bake_next(self, proposals: list) -> None:
+        import errorbox
+        import state_store
+
+        if len(proposals) != 1:
+            return
+        payload = proposals[0].payload or {}
+        raw_content = str(payload.get("raw_content") or payload.get("content") or "")
+        topic = str(payload.get("topic") or "")
+        slug = str(payload.get("slug") or "")
+        if not raw_content or not slug:
+            return
+        state = state_store.load()
+        hashes = (state.get("content_hashes") or {}).get(self.work.name, [])
+        if _content_fp(raw_content) in hashes:
+            return
+        ready = state.setdefault("ready_queue", {})
+        ready[self.work.name] = {"topic": topic, "content": raw_content, "slug": slug}
+        state_store.save(state)
+        errorbox.record_event(
+            "ready_queue_fill",
+            self.work.name,
+            f"agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): {topic[:50]}",
+        )
+
+    async def _produce(self, bake: bool = False) -> list[Proposal]:
+        import errorbox
+        import state_store
+
+        from radar import trending_topics
 
         fresh = await trending_topics(18)
         if not fresh:
@@ -552,16 +670,18 @@ class GenericWorkAgent(BaseAgent):
                 f"slug pehle use ho chuka tha: {slug[:60]} - unique suffix lagaya (overwrite nahi hoga)",
             )
             slug = f"{slug}-{uuid.uuid4().hex[:4]}"
-        if slug not in history:
-            history.append(slug)
-            del history[:-50]
-        if fp not in hashes:
-            hashes.append(fp)
-            del hashes[:-20]
+        if not bake:
+            if slug not in history:
+                history.append(slug)
+                del history[:-50]
+            if fp not in hashes:
+                hashes.append(fp)
+                del hashes[:-20]
         state_store.save(state)
         import content_bank
 
         content_bank.store(self.work.name, topic, content)
+        raw_content = content
         content = with_promo(self.work.kind, content)
         return [
             Proposal(
@@ -569,7 +689,7 @@ class GenericWorkAgent(BaseAgent):
                 job=self.work.name,
                 title=f"{self.work.label}: {topic}",
                 body=content,
-                payload={"slug": slug, "content": content, "topic": topic},
+                payload={"slug": slug, "content": content, "topic": topic, "raw_content": raw_content},
                 requires_approval=False,
             )
         ]

@@ -3486,6 +3486,33 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    down → evergreen last-resort → bank. Quota down → retry caps + skip + bank.
    "Posting kabhi nahi rukni chahiye" rule ab 3 layers se protected.
 
+## Round 179 — Ready Queue: pre-gated content, instant publish (user idea: "pehle taiyar, gates passed, bas post ka wait")
+   DATE: session R179. User ka idea: content LAST STEP tak pehle ban jaye
+   (radar + generation + gate sab pehle ho chuke), publish sirf slot se utha
+   le — jhanjat (radar fail/topic loop/gate reject) publish ko kabhi na roke.
+   IMPLEMENTED (works.py GenericWorkAgent):
+   - propose() ab 2-mode: (a) ready_queue slot filled = instant publish
+     (zero radar/brain/gate wait) + turant refill generate (bake=True) —
+     publish aur generation DECOUPLED; (b) slot empty = inline generate+
+     publish (aaj ka path) + extra generation se slot bake.
+   - _produce(bake=False) naya param: bake=True pe history/hash record SKIP
+     (record pop-pe hota hai) — warna pop dupe-guard slot ko discard karta.
+   - Guards: _slot_stale (slug/fp already used = discard), _publish_slot
+     dupe re-check, _bake_next fp-in-hashes guard (jo content abhi publish
+     hua wo slot me nahi jata), teepublic + non-PUBLIC_KINDS slot se bahar.
+   - raw_content payload me add (pre-promo) — fingerprint consistency
+     inline path ke saath.
+   DESIGN TRACE (bug fix test me pakda): pehle version me inline publish wala
+   content hi slot me bake ho raha tha = double publish. Fix: bake sirf
+   EXTRA generation se, fp-guard ke saath.
+   VERIFIED: py_compile OK; 6-cycle steady-state smoke = 6 publishes, zero
+   duplicates, ~1 gen/cycle; stale-slot discard OK; bank interplay OK;
+   19-agent dispatch OK.
+   RESULT: steady state me har cycle = instant publish (slot se) + 1 refill
+   gen. Generation fail = publish phir bhi nikla (slot se). Slot empty + gen
+   fail = bank fallback (R178). Teen layers: slot > inline > bank. "Posting
+   kabhi nahi rukni chahiye" ab poori tarah protected.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
