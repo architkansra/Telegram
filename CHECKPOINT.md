@@ -3588,6 +3588,25 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    sab stores full. Normal cycles ke bake + ye warm-up milke system Day 1 se
    warm start karega — cold start khatam.
 
+## Round 183 — Gate Bridge: reject pe usi cycle me alternate try (user idea: "beech ka bridge — miss me refill ho jaye")
+   DATE: session R183. User ka sawal: gate reject ke baad queue refill agli
+   cycle tak kyun wait kare — beech ka bridge banao. Design: turant retry
+   loop laa sakta tha (R155 topic loop), isliye BOUNDED bridge — reject pe
+   USI cycle me sirf 1 alternate attempt (state se blocked topic auto-filter
+   hota hai, naya candidate uthata hai). 2 fail = stop, agli cycle fresh.
+   IMPLEMENTED (works.py):
+   - _produce_with_bridge(bake): _produce → fail pe 1 retry (cap 1/site).
+   - Teen sites pe laga: propose() inline publish path, _publish_slot refill,
+   _publish_bank refill.
+   - Worst case per cycle: publish site 2 + refill site 2 (+30% bank roll) =
+   bounded ~5 calls; brains down me circuit breaker fail-fast (bridge bhi
+   instant empty) — quota blast impossible.
+   VERIFIED: py_compile OK; isolated bridge = 2 calls exact; full propose
+   (bank day + sab dead) = 2 calls bounded; flaky fail→pass = usi cycle me
+   publish + bake; 19-agent dispatch OK.
+   RESULT: reject-to-refill gap 1 cycle → 0 cycle (jab alternate pass kare);
+   loop protection intact (cap 1/site/cycle).
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 

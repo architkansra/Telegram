@@ -357,10 +357,10 @@ class GenericWorkAgent(BaseAgent):
                 queue = self._queue(state)
                 continue
             return await self._publish_slot(slot)
-        proposals = await self._produce()
+        proposals = await self._produce_with_bridge()
         if proposals:
             try:
-                extra = await self._produce(bake=True)
+                extra = await self._produce_with_bridge(bake=True)
                 if extra:
                     self._bake_next(extra)
                 await self._maybe_bake_bank()
@@ -416,7 +416,7 @@ class GenericWorkAgent(BaseAgent):
             requires_approval=False,
         )
         try:
-            extra = await self._produce(bake=True)
+            extra = await self._produce_with_bridge(bake=True)
             if extra:
                 self._bake_next(extra)
             await self._maybe_bake_bank()
@@ -427,6 +427,19 @@ class GenericWorkAgent(BaseAgent):
                 f"{type(exc).__name__} - slot/bank agle cycle bharenge",
             )
         return [proposal]
+
+    async def _produce_with_bridge(self, bake: bool = False) -> list[Proposal]:
+        import errorbox
+
+        proposals = await self._produce(bake=bake)
+        if proposals:
+            return proposals
+        errorbox.record_event(
+            "gate_bridge",
+            self.work.name,
+            "pehla attempt pass nahi hua - alternate topic ka turant try (cap 1/cycle)",
+        )
+        return await self._produce(bake=bake)
 
     def _queue(self, state: dict) -> list:
         raw = (state.get("ready_queue") or {}).get(self.work.name)
@@ -502,7 +515,7 @@ class GenericWorkAgent(BaseAgent):
             requires_approval=False,
         )
         try:
-            extra = await self._produce(bake=True)
+            extra = await self._produce_with_bridge(bake=True)
             if extra:
                 self._bake_next(extra)
             await self._maybe_bake_bank()
