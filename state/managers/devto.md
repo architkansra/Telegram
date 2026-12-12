@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 03:22 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 19 | Events: 2 | autofix 0 / manual 0 / escalate 10
+Updated: 03:25 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 20 | Events: 5 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T16:25] live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — clearly truncated/incomplete.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Republish the complete article with the full CodeCarbon explanation and any remaining sections.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T16:31] live manager: garbled - The post ends abruptly mid-sentence, indicating incomplete content.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 19 | Events: 2 | autofix 0 / manual 0 / escalate 10
 - [2026-12-12T20:50] live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — incomplete publication
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Republish the complete article with the full CodeCarbon explanation and any remaining sections
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T21:54] live manager: garbled - The post ends abruptly mid‑sentence, indicating incomplete or corrupted content.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Delete the post entirely and do not repost until a complete, properly formatted version is available.
   - manager action: escalated: human deep-check pending
 
