@@ -3367,6 +3367,27 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    hua (per-channel evidence notes). Conditional 5 + filtered list
    unchanged. Doc-only round, no code change.
 
+## Round 175 - TUMBLR DOWNGRADE (user ne flag kiya, deep check confirm)
+   User ka order: "bhai tumblr shayad violated hai" - CHECK HUA AUR
+   USER SAHI THA. Tumblr User Guidelines (Jan 2026 update) me 3 risk:
+   (1) "Don't create blogs with the primary purpose of affiliate
+   marketing" - earning bot ka blog is clause ke seedha daayre me
+   aata hai; (2) "Mass Registration or Automation: Don't register
+   accounts or post content automatically, systematically, or
+   programmatically"; (3) Tumblr ka ML spam scanner repetitive
+   posting accounts ko flag karke human review me bhejta hai.
+   Counter-point: official API License Agreement automation ko
+   license deta hai, isliye hard violation nahi - par strict
+   "non-violation only" filter ke hisaab se GREEN nahi reh sakta.
+   FIX: Tumblr green (#1) se CONDITIONAL (#15) me gaya, safe mode
+   likha: blog content-first (majority real articles, affiliate
+   secondary + transparent), rate low 5-10/din queue. MARKETING_
+   FINAL.md v4 = 14 green + 6 conditional = 20 channels, renumbered,
+   FAULTY-FREE ORDER update (Din 2 ab Mastodon + Threads),
+   VERIFICATION PROOF me Tumblr ka exact policy text. Lesson: user
+   ka shak sahi tha - pehli check me maine affiliate-primary clause
+   under-weight kiya tha. Doc-only round, no code change.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
