@@ -1,48 +1,47 @@
-📊 MASTER REPORT — 12 Dec 2026, 10:10 IST (har 30 min) | build 19e9050
+📊 MASTER REPORT — 12 Dec 2026, 10:38 IST (har 30 min) | build 8a734e4
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (14 min pehle run)
-⚙️ Last Actions: pending, 21 min pehle
-🔁 Runs 24h: 6 ok / 0 fail / 22 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
-⏳ Queued: 2
+🤖 Bot: ALIVE (10 min pehle run)
+⚙️ Last Actions: in_progress, 48 min pehle
+🔁 Runs 24h: 6 ok / 0 fail / 23 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 1 / failed 0 / draft 0 (planned ~48.1)
+📊 Aaj: posted 2 / failed 0 / draft 0 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 101 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brain 24h: 🔴 102 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova ✅ | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Cloudflare, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
-⏰ Missed: wordpress (9h)
+⏰ Missed: wordpress (10h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x101, auditor x84, stars_paid_media x36) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x102, auditor x81, stars_paid_media x36) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 33 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
-   ⚠️ overdue works: wordpress (9h)
-   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16, telegram_channel x13
+   ⚠️ overdue works: wordpress (10h)
+   ⚠️ escalations pending (human/manual): affiliate_deals x20, auditor x20, suggestion_manager x20, stars_paid_media x19, expiry x16, audit_process x12
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🧑‍💼 MANAGERS (1 works me dikkat, 0 theek):
-   🔴 wordpress (5/day): 0✓/0✗, 9h se run nahi
+   🔴 wordpress (5/day): 0✓/0✗, 10h se run nahi
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x15, auditor x11, no_draft x3
-   events: manager_escalate x191, campaign_start x3, radar_source x3, polish_empty x2, post_gate_remake x1
+💣 BOMBS 24h: 60 total - brain x15, auditor x10, no_draft x5
+   events: manager_escalate x185, draft_retry x4, radar_source x3, campaign_start x3, reject x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 1/3 works full process follow kar rahe hain
-Violations: 2 aaj
+Score: 1/5 works full process follow kar rahe hain
+Violations: 4 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -65,13 +64,15 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 10:10 IST | Focus: WORLD/MARKET RADAR | Independent reports: 1/13 | Round: 170
+Updated: 10:37 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 1/13 | Round: 161
 
-### nim
-1. **Brain-auditor deadlock fix**: 23 bombs combined = core loop broken. Deploy auto-retry with stricter prompt templates + fallback model swap (zero human touch).
-2. **Ride "AI creative writing weakness" wave**: Auto-generate 5-piece series "Where AI Fails & Humans Win" across blog/devto/hashnode/telegraph - template once, deploy hands-free, captures viral search intent.
-3. **TRACE Act killswitch in account_watcher**: Monitor open LLM access daily; auto-switch to licensed/fallback models if restrictions hit - prevents silent content degradation.
-**Sabse toota**: Brain-auditor deadlock (23 bombs) - intelligence failing quality gates, cascade-failing all 21 works.
+### groq
+**Sabse zyada broken right now:** `brain` module (13 bombs) – ye core decision‑engine crash ho raha hai, isliye sabhi downstream works risk me hain.  
+**Hands‑free guard suggestions (priority order):**  
+1. **Real‑time checksum & schema validator** for every payload (blog, devto, hashnode, social) before it hits the queue – auto‑reject mismatched JSON/HTML and log a “guard‑fail” bomb.  
+2. **Distributed watchdog watchdog**: a lightweight side‑car process that mirrors each work’s state in Redis and triggers an atomic “cancel‑if‑stale” flag if the work isn’t marked *ready* within 2 min of generation.  
+3. **Self‑healing fallback brain**: spin up a secondary brain instance that automatically takes over any task whose primary brain throws an exception, using the same input and a deterministic random‑seed to guarantee identical output.  
+4. **Post‑publish sandbox audit**: after a post is se
 
 ━━━━━━━━━━━━━━━━━━━━
 
