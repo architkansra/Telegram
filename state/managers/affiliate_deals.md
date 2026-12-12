@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 02:35 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 9 | autofix 0 / manual 0 / escalate 10
+Updated: 03:22 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 12 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (10 recent)
-
-- [2026-12-11T19:00] brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (9 recent)
 
 - [2026-12-11T19:49] live manager: duplicate - Same title and content as other live posts (stars_paid_media and telegram_channel)
   - wajah (escalate): unknown reason - over to human/manual deep-check
