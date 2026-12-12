@@ -96,8 +96,8 @@ def _system_snapshot(state: dict) -> str:
 def _topic_question(key: str, snapshot: str, market_brief: str) -> str:
     base = (
         f"Live system snapshot (aaj ka):\n{snapshot}\n\n"
-        "System: Telegram-governed earning machine, 21 works (blogs, devto, "
-        "hashnode, social posts, products), 4 brains, har 30-min cycle, "
+        f"System: Telegram-governed earning machine, 21 works (blogs, devto, "
+        "hashnode, social posts, products), 21 brains, har 30-min cycle, "
         "zero-approval auto-posting, bombs + managers ka network already hai. "
         "CORE RULE: sab kuch HANDS-FREE hona chahiye - jo suggestion manual "
         "kaam maange wo reject. Goal: 0% mistakes, hands-free, market me "
@@ -155,7 +155,9 @@ async def _market_brief() -> str:
 
 async def run_suggestions(state: dict) -> dict:
     import errorbox
-    from llm import council
+    from llm import council, _VOTERS
+
+    total_brains = len(_VOTERS)
 
     today = time.strftime("%Y-%m-%d", time.gmtime())
     out_dir = _report_dir()
@@ -194,7 +196,7 @@ async def run_suggestions(state: dict) -> dict:
         "# 💡 SUGGESTION MANAGER",
         "",
         f"Updated: {time.strftime('%H:%M', time.gmtime(time.time() + 19800))} IST | "
-        f"Focus: {label} | Independent reports: {len(voices)}/13 | Round: {cursor + 1}",
+        f"Focus: {label} | Independent reports: {len(voices)}/{total_brains} | Round: {cursor + 1}",
         "",
         SEP,
         "",

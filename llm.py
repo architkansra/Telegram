@@ -1010,48 +1010,40 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         text = final_text(await _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.8, max_tok))
         if text:
             return text
-    text = final_text(await _openrouter(messages, 0.8, max_tok))
-    if text:
-        return text
-    text = final_text(await _cloudflare(messages, 0.8, max_tok))
-    if text:
-        return text
-    text = final_text(await _sambanova(messages, 0.8, max_tok))
-    if text:
-        return text
-    text = final_text(await _cohere(messages, 0.8, max_tok))
-    if text:
-        return text
-    text = final_text(await _zai(messages, 0.8, max_tok))
-    if text:
-        return text
-    text = final_text(await _deepseek(messages, 0.8, max_tok))
-    if text:
-        return text
-    text = final_text(await _jina(messages, 0.8, max_tok))
-    if text:
-        return text
-    text = final_text(await _ollama(messages, 0.8, max_tok))
-    if text:
-        return text
-    text = final_text(await _plugsky(messages, 0.8, max_tok))
-    if text:
-        return text
-    text = final_text(await _github_models(messages, 0.8, max_tok))
-    if text:
-        return text
+    head = _rotation_brain()
+    for name in _ROTATION:
+        if name == head:
+            continue
+        fn = _BRAIN_CALLS.get(name)
+        if not fn:
+            continue
+        try:
+            text = final_text(await fn(messages, 0.8, max_tok))
+        except Exception:
+            continue
+        if text:
+            return text
     import errorbox
 
     errorbox.record_error(
         "brain",
-        "SAAARE BRAINS DOWN (nim+gemini+groq+openrouter+github_models sab empty) - content generation ruk gaya",
+        f"SABHII BRAINS DOWN ({len(_ROTATION)} rotation + nim+gemini+groq sab empty) - content generation ruk gaya",
         heal="quota/key check karo - circuit breaker 5 min me auto-retry karega",
     )
     return ""
 
 
 async def manager_review(draft: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
-    if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
+    if not any(
+        getattr(config, k, "")
+        for k in (
+            "GROQ_API_KEY", "GEMINI_API_KEY", "NVIDIA_API_KEY", "OPENROUTER_API_KEY",
+            "CLOUDFLARE_API_KEY", "SAMBANOVA_API_KEY", "COHERE_API_KEY", "ZAI_API_KEY",
+            "DEEPSEEK_API_KEY", "JINA_API_KEY", "OLLAMA_API_KEY", "PLUGSKY_API_KEY",
+            "GITHUB_TOKEN", "HF_API_KEY", "TYPHOON_API_KEY", "MODELSCOPE_API_KEY",
+            "CHUTES_API_KEY", "ZEN_API_KEY", "SARVAM_API_KEY",
+        )
+    ):
         return True, "", False
     if not draft:
         return True, "", False
@@ -1319,8 +1311,9 @@ def _gate_work_key(work_label: str) -> str:
 async def council(question: str, system: str = "", big: bool = True) -> dict:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system_line = system or (
-        "You are one of 13 independent brains of Saanchit Agents, an "
-        f"automated earning system with 21 works. Today is {today}. You CANNOT "
+        f"You are one of {len(_VOTERS)} independent brains of Saanchit Agents, an "
+        "automated earning system with 21 works. Today is "
+        f"{today}. You CANNOT "
         "see or discuss with other brains - give YOUR OWN independent report "
         "only: max 4 concrete suggestions, priority order, 1 line each, plus "
         "1 line on what is most broken right now. Think hard, be specific, "
@@ -1331,23 +1324,11 @@ async def council(question: str, system: str = "", big: bool = True) -> dict:
         {"role": "user", "content": question},
     ]
     results = await asyncio.gather(
-        _gemini(question, system_line, 0.6, 1400),
-        _nim(NIM_MODEL, messages, 0.6, 1400),
-        _groq(BRAIN_BIG if big else BRAIN_FAST, messages, 0.6, 1400),
-        _openrouter(messages, 0.6, 1400),
-        _cloudflare(messages, 0.6, 1400),
-        _sambanova(messages, 0.6, 1400),
-        _cohere(messages, 0.6, 1400),
-        _zai(messages, 0.6, 1400),
-        _deepseek(messages, 0.6, 1400),
-        _jina(messages, 0.6, 1400),
-        _ollama(messages, 0.6, 1400),
-        _plugsky(messages, 0.6, 1400),
-        _github_models(messages, 0.6, 1400),
+        *[_call_brain_named(n, messages, question, system_line, 0.6, 1400) for n in _VOTERS],
         return_exceptions=True,
     )
     answers = {}
-    for name, res in zip(("gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova", "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models"), results):
+    for name, res in zip(_VOTERS, results):
         if isinstance(res, BaseException) or not res:
             continue
         text = final_text(res)

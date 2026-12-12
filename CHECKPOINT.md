@@ -3735,6 +3735,39 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R190 — God Eye + council + brain-chain me SAAARE brains (21)
+   User: "in sabhi brains ko backup me add karo and make all these
+   brains part of god eye at each stage where god eye are kept and
+   as a suggestion managers wala section may bhi where they give
+   suggestion like each brain does". Audit pehle: _consensus_vote,
+   _elect_rewrite, _last_brain_sweep already _VOTERS iterate karte
+   the (auto-covered). Teen jagah hardcoded bache the, sab fix:
+   - llm.py council(): 13 hardcoded calls -> asyncio.gather over
+     _VOTERS via _call_brain_named (21 parallel reports); system
+     line ab f"one of {len(_VOTERS)} independent brains" (dynamic).
+   - llm.py brain(): 13 hardcoded fallback calls -> loop over full
+     _ROTATION (17) via _BRAIN_CALLS, rotation head skip (wo
+     _rotated_head pehle hi try kar chuka hota hai) — net coverage
+     17/17 brains. Error msg ab "SABHII BRAINS DOWN ({len(_ROTATION)}
+     rotation + nim+gemini+groq sab empty)".
+   - llm.py manager_review(): 13-key and-guard -> any() over 19 keys
+     (naye 6 user secrets incl: HF, TYPHOON, MODELSCOPE, CHUTES, ZEN,
+     SARVAM).
+   - suggestion_manager.py: "4 brains"->"21 brains" text; reports
+     count "/13"->dynamic "{len(voices)}/{total_brains}" from
+     len(_VOTERS) — har brain ki apni independent report aati hai.
+   VERIFIED: py_compile OK; bomb_scan 0; T1 council 21/21 answers;
+   T2 brain-chain 17/17 unique brains (1 rotated_head + 16 chain);
+   T3 stops-on-first-hit@3; T4 no hardcoded chain; T5 no hardcoded
+   counts; T6 council voters-loop; T7 guard new keys; T8 dynamic
+   system line — 8/8 pass.
+   NOTE: pehli test-run me T2 "16/17" dikha tha — test ne head ka
+   call count nahi kiya tha; code correct tha, expectation fix hua.
+   RESULT: God Eye ke har stage (consensus, rewrite election,
+   last-brain sweep, council) + brain() backup chain + suggestion
+   section me ab saare 21 brains hain. Koi single point of failure
+   nahi — ek brain down to baaki 20 kaam karenge.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
