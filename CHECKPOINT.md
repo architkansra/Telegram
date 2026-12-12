@@ -2263,6 +2263,41 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 155 - CHUMI ROUND: TOPIC LOOP KILL + GHOST-POST SUPPRESSION (never-stall posting)
+   Deep research (user ka order: aisa solution jo problem hamesha ke liye kaate
+   aur posting kabhi na ruke). Root mechanics confirm hue:
+   - Campaign system (R152 ke baad zinda) 6h window me SAB content works ko
+     ek hi topic deta hai. Gate reject hone pe topic kabhi block nahi hota tha
+     -> wahi topic sab works ko wapas milta raha -> "brains ne approve nahi
+     kiya" loop (devto/hashnode/pinterest/telegram_channel/affiliate_deals
+     ek hi topic pe atke the).
+   - Dec 11 ke truncated posts (purana max_tok 3500 era) live pe atke the;
+     live manager har peek cycle pe unhe dobara judge karke brain quota
+     jala raha tha (telegraph "six mon" 6+ flags, stars_paid repeat-flag 3x).
+   Fixes:
+   - works.py: state["topic_blocklist"] (24h deny-list, auto-prune) - dono
+     gate-reject points pe rejected topic block hota hai. Campaign ka topic
+     reject hote hi campaign KILL (until=0) - poisoned topic turant sab
+     works se hata. propose() selector + _campaign_topic dono ab blocked
+     topics skip karte hain.
+   - works.py NEVER-STALL guarantee: agar pura topic pool blocked/dupe ho
+     jaye to fresh-angle fallback ("<base topic> - <date> fresh take") -
+     naya slug, naya angle, posting rukti nahi (topic_pool_exhausted event).
+     Radar depth 15 -> 18.
+   - live_manager.py: ghost-post peek suppression - repeat-flag >= 2 wala
+     non-telegram post 24h ke liye peek-off (brain verdict call skip, direct
+     note entry). Telegram posts ka auto-delete pehle jaisa hi hai.
+     peek_suppress event recorded.
+   - Verify: py_compile OK (works, live_manager), bomb_scan 0 risky, 12/12
+     assertion tests PASS (block write, campaign kill, prune, selector
+     filter, pool exhaust, suppress 24h, events). Test ne ek asli bug bhi
+     pakda (missing errorbox import) - fix hua. Agle reports me dekhna hai:
+     topic_block/campaign_kill events, koi work 2 cycle tak ek hi topic pe
+     na atke, peek_suppress ghost posts pe, posted/day recovery.
+   - Manual note: purane ghost posts (telegraph/devto/bluesky ke incomplete
+     live posts) ke fix-orders pending_manual me hain - user delete kare ya
+     24h suppression se quota burn rukega, repost fresh angle se hoga.
+
 ### Round 154 — CHUMI ROUND: POSTING-DROUGHT CORE FIXES (user ne "FIX" approve kiya)
    Pehle forensics (user ka sawaal: konsi 20 works 1 May se nahi post ho rahi
    + core reason). Honest finding: system 9 Dec 2026 se live hai, 1 May ka
