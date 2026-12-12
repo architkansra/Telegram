@@ -64,7 +64,7 @@
       "category": "setup",
       "since": "2026-12-11T09:18:43Z",
       "last_reminded": 1796990531.2368257,
-      "status": "open",
+      "status": "done",
       "resolved": "auto: setup error ledger me nahi raha"
     },
     {
@@ -650,6 +650,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-12T09:11:43Z",
+  "updated": "2026-12-12T09:28:35Z",
   "last_digest": 1797063677.6845875
 }
