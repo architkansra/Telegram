@@ -323,6 +323,8 @@ class GenericWorkAgent(BaseAgent):
         import errorbox
         import state_store
 
+        if state_store.load().get("posting_pause"):
+            return []
         blocked_reason = work_blocked(self.work)
         if blocked_reason:
             errorbox.record_event("requirement_skip", self.work.name, blocked_reason)

@@ -326,5 +326,6 @@
     "telegram_channel",
     "devto"
   ],
-  "last_daily_report": "2026-12-12"
+  "last_daily_report": "2026-12-12",
+  "posting_pause": true
 }

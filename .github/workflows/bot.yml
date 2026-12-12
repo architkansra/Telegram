@@ -43,7 +43,7 @@ jobs:
         continue-on-error: true
         run: python warmup.py
         env:
-          WARMUP_BUDGET: "40"
+          WARMUP_BUDGET: "80"
           WARMUP_SLEEP: "2"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

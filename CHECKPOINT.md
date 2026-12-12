@@ -3643,6 +3643,29 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    RESULT: har I/O rasta ab protected — ek bhi unhandled crash pura
    cycle nahi gira sakta.
 
+## R186 — One-time posting pause: queue+bank full hone tak
+   User: "sari posting pause kardo pehle, bank and queue full hojaye ek hi
+   run may pass hoke fir resume, dono ko message pop up ho ki full after
+   passing all gates fir will resume".
+   - `state["posting_pause"]=true` (manual set, one-time flag) -> propose()
+     sab 19 works ke liye sabse pehle silent return [] — publish zero,
+     produce/bake bhi nahi (fill sirf warmup step se).
+   - warmup.py `_pause_check()`: har run ke ant me pause ON ho to progress
+     event (`posting_pause_fill`) ya full hone pe flag OFF + pop-up event
+     `posting_resume` ("QUEUE AUR BANK FULL - sab gates pass").
+   - `_fresh_bank_count()`: bank files minus `content_bank_used` slugs —
+     used articles "full" me nahi gine (R185 me pakda tha: 7 seeds used,
+     fresh 0 tha).
+   - Full bar: 10 eligible works queue 5/5 (50) + fresh bank 4/4 (40);
+     WARMUP_BUDGET 40->80 taaki ek run me poora fill ho sake (resumable
+     agar step cut ho).
+   VERIFIED: py_compile OK; YAML OK; bomb_scan 0; T1 pause blocks publish
+   (publish spy untouched); T2 partial -> paused + progress event; T3 all
+   full -> flag OFF + posting_resume event; T4 pause off -> propose
+   publishes; T5 pause again blocks; 19-agent dispatch OK.
+   RESULT: abhi posting PAUSED hai; warmup har 30-min cycle bharega;
+   full hone pe khud resume + Telegram report me pop-up aayega.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 

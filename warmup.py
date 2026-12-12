@@ -64,6 +64,7 @@ async def run_warmup(budget: int = BUDGET) -> dict:
         "queue_posts": summary["queue_posts"],
         "bank_posts": summary["bank_posts"],
     }
+    _pause_check(state)
     state_store.save(state)
     errorbox.record_event(
         "warmup",
@@ -71,6 +72,61 @@ async def run_warmup(budget: int = BUDGET) -> dict:
         f"top-up done: spent {summary['spent']}/{budget}, queue total {summary['queue_posts']}, bank total {summary['bank_posts']}",
     )
     return summary
+
+
+def _eligible(state: dict) -> list:
+    import works
+
+    return [
+        w for w in works.CATALOG
+        if w.name != "teepublic" and w.kind in works.PUBLIC_KINDS
+    ]
+
+
+def _fresh_bank_count(work_name: str, state: dict) -> int:
+    import content_bank
+
+    used = set((state.get("content_bank_used") or {}).get(work_name) or [])
+    try:
+        prefix = f"{work_name}__"
+        return len(
+            [
+                f
+                for f in os.listdir(content_bank.BANK_DIR)
+                if f.startswith(prefix) and f.endswith(".md") and f[len(prefix):-3] not in used
+            ]
+        )
+    except OSError:
+        return 0
+
+
+def _pause_check(state: dict) -> None:
+    import errorbox
+
+    if not state.get("posting_pause"):
+        return
+    import works
+
+    eligible = _eligible(state)
+    total = len(eligible)
+    queue_ok = sum(
+        1 for w in eligible
+        if len(works.GenericWorkAgent(None, None, w)._queue(state)) >= works.READY_QUEUE_MAX
+    )
+    bank_ok = sum(1 for w in eligible if _fresh_bank_count(w.name, state) >= BANK_CAP)
+    if queue_ok >= total and bank_ok >= total:
+        state["posting_pause"] = False
+        errorbox.record_event(
+            "posting_resume",
+            "system",
+            f"QUEUE AUR BANK FULL - queue {queue_ok}/{total}, bank fresh {bank_ok}/{total}, sab gates pass - posting resume",
+        )
+    else:
+        errorbox.record_event(
+            "posting_pause_fill",
+            "system",
+            f"posting pause - fill chal raha hai: queue {queue_ok}/{total} works full, bank fresh {bank_ok}/{total} works full",
+        )
 
 
 def main() -> None:
