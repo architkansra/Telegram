@@ -2263,6 +2263,24 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 162 - POSTING TABLE v4: har status ki APNI column (user ka final spec)
+   User ka spec: names ka column, posted ka apna, partial posted ka apna,
+   queue-to-post ka apna, not posted ka apna, fail ka apna, reason ka apna.
+   Table ab 8 columns:
+   # | WORK | POSTED | PARTIAL | QUEUE IN | NOT POSTED | FAIL | WAJAH/NOTE
+   - POSTED cell: x/target (target pura) ya "-"
+   - PARTIAL cell: x/target (0 < posted < target) ya "-"
+   - QUEUE IN cell: "~Xh" (posted 0, schedule pe, agli run pending) ya "-"
+   - NOT POSTED cell: 🔴 (posted 0 + overdue, YA token/secret expired -
+     expiry wale queue me nahi, not-posted me jaate hain) ya "-"
+   - FAIL cell: xN (aaj ke failed) ya "-"
+   - Summary line: 🟢 target-pura / 🟡 partial / ⏳ queue / 🔴 not posted /
+     ❌ fail counts
+   - Wajah column: expiry > gate reject > no_draft > dupe > topics > kharab
+     live post > queue/overdue note.
+   - Real-data render verify: pinterest ab 🔴 NOT POSTED me (token expired),
+     hashnode QUEUE me. py_compile OK, bomb_scan 0 risky.
+
 ### Round 161 - POSTING TABLE v3: proper line-bordered box table (user ka final format)
    User ne bola "line se bana do proper table" - table ab box format me:
    +---+------------------+---...+--------+---...---+ borders har row ke

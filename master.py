@@ -445,6 +445,7 @@ def _posting_table_section(state: dict) -> list:
         today = state.get("today", {})
         last_run = state.get("last_run", {})
         posted_map = today.get("posted", {}) or {}
+        failed_map = today.get("failed", {}) or {}
         now = time.time()
         cutoff = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - 24 * 3600))
         by_work = {}
@@ -477,7 +478,7 @@ def _posting_table_section(state: dict) -> list:
                 d = str(m.get("detail", ""))
                 low = d.lower()
                 if t == "gate_reject" or "gate reject" in low or "approve nahi kiya" in low:
-                    return f"QA gate reject - {d[:55]}"
+                    return f"QA gate reject - {d[:45]}"
                 if t == "no_draft" or "draft khali" in low:
                     return "draft khali - brains down/quota"
                 if t == "dupe_content":
@@ -485,56 +486,70 @@ def _posting_table_section(state: dict) -> list:
                 if t == "topic_pool_exhausted":
                     return "sab topics used/blocked - naya agle run"
                 if "live manager" in low and ("garbled" in low or "broken" in low):
-                    return f"purana post kharab - {d[:50]}"
+                    return f"purana post kharab - {d[:40]}"
             return ""
 
-        rows = []
-        green = yellow = red = 0
-        for w in works.CATALOG:
-            interval = works.effective_interval(w)
-            target = max(1, round(86400 / interval))
-            posted = posted_map.get(w.name, 0) or 0
-            last = last_run.get(w.name, 0)
-            age_h = (now - last) / 3600 if last else None
-            if posted >= target:
-                status, mark = "POSTED", "🟢"
-                green += 1
-                reason = f"last run {age_h:.1f}h pehle" if age_h is not None else ""
-            elif posted > 0:
-                status, mark = "PARTIAL", "🟡"
-                yellow += 1
-                reason = reason_for(w) or (f"last run {age_h:.1f}h pehle" if age_h is not None else "")
-            else:
-                mark = "🔴"
-                red += 1
-                reason = reason_for(w)
-                if not reason:
-                    if age_h is None:
-                        status = "NOT POSTED"
-                        reason = "kabhi run nahi hua"
-                    elif age_h < (interval / 3600) * 1.5:
-                        status = "NOT POSTED"
-                        due_in = (interval / 3600) - age_h
-                        reason = f"on schedule - agli run ~{max(0.0, due_in):.1f}h me"
-                    else:
-                        status = "NOT POSTED"
-                        reason = f"run overdue ({age_h:.1f}h) - post nahi bana"
-            rows.append((mark, w.name, status, f"{posted}/{target}", reason[:56]))
-
-        lines = ["POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):"]
-        lines.append(f"   🟢 {green} posted | 🟡 {yellow} partial | 🔴 {red} not posted")
-        widths = (3, 19, 15, 6, 56)
-        headers = ("#", "WORK", "STATUS", "X/OUT", "WAJAH / NOTE")
+        widths = (3, 19, 9, 9, 9, 11, 6, 40)
+        headers = ("#", "WORK", "POSTED", "PARTIAL", "QUEUE IN", "NOT POSTED", "FAIL", "WAJAH / NOTE")
         sep = "   +" + "+".join("-" * (wd + 2) for wd in widths) + "+"
 
         def fmt(cells):
             return "   |" + "|".join(f" {str(c):<{wd}} " for c, wd in zip(cells, widths)) + "|"
 
+        rows = []
+        n_posted = n_partial = n_queue = n_not = n_fail = 0
+        for w in works.CATALOG:
+            interval = works.effective_interval(w)
+            target = max(1, round(86400 / interval))
+            posted = posted_map.get(w.name, 0) or 0
+            failed = failed_map.get(w.name, 0) or 0
+            last = last_run.get(w.name, 0)
+            age_h = (now - last) / 3600 if last else None
+            overdue = (not last) or age_h > (interval / 3600) * 1.5
+            due_in = (interval / 3600) - age_h if age_h is not None else None
+
+            posted_cell = f"{posted}/{target}" if posted >= target and posted > 0 else "-"
+            partial_cell = f"{posted}/{target}" if 0 < posted < target else "-"
+            if posted >= target and posted > 0:
+                n_posted += 1
+            elif posted > 0:
+                n_partial += 1
+
+            queue_cell = "-"
+            not_cell = "-"
+            if w.name in expiry_map:
+                not_cell = "🔴"
+                n_not += 1
+            elif posted == 0 and not overdue:
+                queue_cell = f"~{max(0.0, due_in):.0f}h" if due_in is not None else "-"
+                n_queue += 1
+            elif posted == 0 and overdue:
+                not_cell = "🔴"
+                n_not += 1
+
+            fail_cell = f"x{failed}" if failed else "-"
+            if failed:
+                n_fail += 1
+
+            reason = reason_for(w)
+            if not reason:
+                if posted >= target and posted > 0:
+                    reason = "target pura - last run " + (f"{age_h:.1f}h pehle" if age_h is not None else "")
+                elif overdue:
+                    reason = "run overdue - post nahi ban paya"
+                elif queue_cell != "-":
+                    reason = "queue me - agli run time pe hogi"
+                else:
+                    reason = "last run " + (f"{age_h:.1f}h pehle" if age_h is not None else "kabhi nahi")
+            rows.append((w.name, posted_cell, partial_cell, queue_cell, not_cell, fail_cell, reason[:40]))
+
+        lines = ["POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):"]
+        lines.append(f"   🟢 {n_posted} target-pura | 🟡 {n_partial} partial | ⏳ {n_queue} queue me | 🔴 {n_not} not posted | ❌ {n_fail} fail")
         lines.append(sep)
         lines.append(fmt(headers))
         lines.append(sep)
-        for idx, (mark, name, status, xout, wajah) in enumerate(rows, 1):
-            lines.append(fmt((str(idx), name, f"{mark} {status}", xout, wajah)))
+        for idx, (name, p, pa, q, np_, f, reason) in enumerate(rows, 1):
+            lines.append(fmt((str(idx), name, p, pa, q, np_, f, reason)))
             lines.append(sep)
         return lines
     except Exception as exc:
