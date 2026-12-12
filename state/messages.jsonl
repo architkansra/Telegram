@@ -1,6 +1,3 @@
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Selloff Creates Opportunity in Uranium Stocks -", "ts": "2026-12-12T09:49:30Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Selloff Creates Opportunity in Uranium Stocks -", "ts": "2026-12-12T09:49:30Z"}
-{"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: AI Is Creating 2 Kinds Of Workers: One Is Getting  - 6h window, sab content works isko use karenge", "ts": "2026-12-12T09:49:32Z"}
 {"type": "last_brain_guard", "id": "gemini", "work": "gemini", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T09:50:47Z"}
 {"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: AI Is Creating 2 Kinds Of Workers: One Is Getting Richer, Ot) - post BLOCK", "ts": "2026-12-12T09:51:13Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Is Creating 2 Kinds Of Workers: One Is Getting ", "ts": "2026-12-12T09:51:13Z"}
@@ -398,3 +395,6 @@
 {"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post remake par brains down - bina voting post nahi hoga", "ts": "2026-12-12T15:34:13Z"}
 {"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/sustainable-ai-tool", "ts": "2026-12-12T15:35:21Z"}
 {"type": "live_delete_fail", "id": "devto", "work": "devto", "detail": "t.me link nahi - auto-delete possible nahi", "ts": "2026-12-12T15:35:21Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T15:46:00Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T15:46:00Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T15:46:00Z"}
