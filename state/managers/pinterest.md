@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 05:50 IST | Aaj: 0 posted / 1 failed / 0 draft
+Updated: 05:54 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 9 | Events: 0 | autofix 0 / manual 8 / escalate 1
 
 ## Fails & wajah (9 recent)
@@ -50,5 +50,3 @@ Errors (ledger): 9 | Events: 0 | autofix 0 / manual 8 / escalate 1
   - heal: post delete/fix karo - agli cycle repost karegi
   - manager action: escalated: human/human ko over (report me likha hai)
 
-
-⚠️ Aaj fails > posts - upar wale fails ki wajah yahi hai, pehla fix karo.
