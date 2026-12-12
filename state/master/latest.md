@@ -1,9 +1,9 @@
-📊 MASTER REPORT — 12 Dec 2026, 17:18 IST (har 30 min) | build 75c793b
+📊 MASTER REPORT — 12 Dec 2026, 17:49 IST (har 30 min) | build 75c793b
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🤖 Bot: ALIVE (1 min pehle run)
-⚙️ Last Actions: in_progress, 2 min pehle
+⚙️ Last Actions: in_progress, 32 min pehle
 🔁 Runs 24h: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
@@ -12,7 +12,7 @@
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
 🧠 Brain 24h: 🔴 107 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
@@ -24,7 +24,7 @@
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
    ⚠️ pending manual kaam: 79 (/reminders se list)
-   ⚠️ escalations pending (human/manual): auditor x13, suggestion_manager x12, brain x9, expiry x9, affiliate_deals x8, pages x8
+   ⚠️ escalations pending (human/manual): auditor x13, suggestion_manager x12, expiry x9, pages x8, audit_process x7, brain x5
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -46,7 +46,7 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 4   | telegraph           | 0/4     | 🔴 0 of 2      | -         | -      | kharab live post x23; gate reject x1       |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 5   | wordpress           | 0/1     | -             | ~7h       | -      | queue me - agli run time pe hogi           |
+   | 5   | wordpress           | 0/1     | -             | ~6h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 6   | bluesky             | 1/6     | 1 of 3        | -         | -      | gate reject x2; draft retry x2             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -64,7 +64,7 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 13  | affiliate_deals     | 0/5     | 🔴 0 of 2      | -         | -      | kharab live post x4; gate reject x4        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 14  | teepublic           | 0/1     | -             | ~1h       | -      | queue me - agli run time pe hogi           |
+   | 14  | teepublic           | 0/1     | -             | ~0h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 15  | itchio              | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -82,7 +82,7 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 ━━━━━━━━━━━━━━━━━━━━
 
 💣 BOMBS 24h: 60 total - brain x17, audit_process x12, no_draft x10
-   events: manager_escalate x119, radar_source x18, draft_retry x18, gate_reject x7, topic_block x7
+   events: manager_escalate x110, radar_source x24, draft_retry x18, gate_reject x7, topic_block x7
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -111,16 +111,14 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 17:18 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/13 | Round: 161
+Updated: 17:48 IST | Focus: WORLD/MARKET RADAR | Independent reports: 1/13 | Round: 177
 
-### gemini
-**Most broken right now:**
-`brain x30` runtime crashes aur `no_draft x11` draft starvation pipeline ko choke kar rahe hain, jis wajah se 45 ticks me sirf 3 posts live ho sake.
-**Top Hands-Free Suggestions (Priority Order):**
-1. **Pre-Flight Schema & Link Linter (Guard 1):** Publishing request execute hone se theek pehle automated regex/JSON validator run ho jo broken markdown, zero-length body, dead URLs aur missing affiliate/tracking tags detect hote hi auto-abort karke silent heal tick trigger kare.
-2. **Dual-Model Auto-Judge Filter (Guard 2):** Draft generate hote hi ek ultra-fast lightweight LLM checker (adversarial rule-checker) toxicity, hallucination, policy violation aur low-quality score (<8/10) pe draft ko auto-reject karke instant retry kare bina pipeline roke.
-3. **Local Minimum-Draft Reserve Buffer (Guard 3):** Har platform ke liye background me hamesha 3 verified "evergre
 ### nim
+**Most broken:** Brain component failing 30x - core decision engine down, causing cascade failures across auditor (14), audit_process (12), no_draft (11)
+1. **Fix brain bombs first** - 30 failures mean zero intelligence for 21 works, everything else is symptom
+2. **Pivot all content to "human expertise amplified by AI"** - market rejecting pure AI writing (New Atlantis), Zerodha CTO confirms human seniority crisis
+3. **Add Portable Markdown export to every blog/devto/hashnode work** - emerging standard (source #8), zero-effort differentiator for readers
+4. **Build Telangana AI hub affiliate pipeline** - OpenAI setting up Centre of Excellence (source #6), first-mover geographic advantage for Indian audience
 
 ━━━━━━━━━━━━━━━━━━━━
 
