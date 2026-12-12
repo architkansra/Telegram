@@ -2263,6 +2263,35 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 154 — CHUMI ROUND: POSTING-DROUGHT CORE FIXES (user ne "FIX" approve kiya)
+   Pehle forensics (user ka sawaal: konsi 20 works 1 May se nahi post ho rahi
+   + core reason). Honest finding: system 9 Dec 2026 se live hai, 1 May ka
+   data exist nahi karta; 3-din trend 13->16->2 posts/day collapse. Core
+   reasons: (1) brain army down 99 fails/24h (402 quota + 429 rate-limit),
+   (2) QA gate over-block (19/24h, cut-off + recycled rejects), (3)
+   state-clobber aftermath (R152 fix, live verify pending). User ne teeno
+   proposed fixes approve kiye - is round me implement:
+   - FIX 1: llm.py brain() big max_tok 3500 -> 6500 (articles cut-off ho ke
+     reject ho rahe the; 1600 fast waise hi).
+   - FIX 2: llm.py _hard_gate cut-off tune - ab last-line aware: closed code
+     block / markdown heading / list / table pe cut-off check skip; trailing
+     markdown-noise strip karke check; terminal punctuation (.।!?:\u201d) pe
+     pass; hard trunc tails (,;([{ - ...) aur word tails pe hi flag.
+   - FIX 2b: final_post_gate prompt - jab content 2500+ ho to preview note
+     jaata hai ("sirf preview hai, poora content complete hai - cut-off
+     verdict preview size se mat do") + brief 1500 pe cap. Ye bada false-
+     positive source tha: brains truncated PREVIEW ko hi adhoora samajh ke
+     reject kar rahe the.
+   - FIX 3: managers.py _escalate_once flood cap - normalized-detail dedupe
+     (whitespace/case collapse, 160-char) + per-work 12h window me max 3
+     escalate events (x396/day noise -> bounded). Exact repeat pehle hi
+     dedupe hota tha par detail thoda badalta tha to flood ho raha tha.
+   - Verify: py_compile OK; 17/17 assertion tests PASS (gate true/false
+     cases: complete sentence, exclamation, table, code block, heading,
+     hinglish pass; truncation 'the'/'and'/'...'/(/- flag; escalate cap +
+     norm). Agle reports me dekhna hai: cut-off rejects girne chahiye,
+     manager_escalate < ~50/day, posted/day wapas upar.
+
 ### Round 153 — CHUMI ROUND: MANUAL LIST UPDATE + reminder parked support
    User ne manual list ke statuses diye - uske hisaab se list + code update:
    - #2 Pinterest re-auth: PARK (abhi nahi, approval mail aate hi karenge).
