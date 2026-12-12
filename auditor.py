@@ -23,7 +23,7 @@ AUDITOR_DIR = os.path.join(config.STATE_DIR, "auditor")
 STATE_PATH = os.path.join(config.STATE_DIR, "state.json")
 
 MANAGER_FRESH_SECONDS = 90 * 60
-WATCHDOG_FRESH_SECONDS = 20 * 60
+WATCHDOG_FRESH_SECONDS = 30 * 60
 BOMB_FRESH_SECONDS = 35 * 60
 
 

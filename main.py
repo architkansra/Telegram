@@ -728,6 +728,22 @@ def register_agents(agents: list) -> None:
             approval_queue.register_executor(agent.name, agent.execute)
 
 
+def _save_cycle_state(state: dict, consumed_resend: list) -> None:
+    fresh = state_store.load()
+    for key in (
+        "heartbeat", "last_run", "last_commit", "update_offset",
+        "pending", "pending_reminders", "last_master",
+    ):
+        if key in state:
+            fresh[key] = state[key]
+    if consumed_resend:
+        used = set(consumed_resend)
+        fresh["resend_cards"] = [
+            pid for pid in fresh.get("resend_cards", []) if pid not in used
+        ]
+    state_store.save(fresh)
+
+
 async def run_once() -> None:
     global application
     import errorbox
@@ -868,17 +884,15 @@ async def run_once() -> None:
                 heal="agle run me auto-retry hoga",
             )
         state["last_run"] = last_run
-        fresh = state_store.load()
-        state["today"] = fresh.get("today", {})
         try:
-            state_store.save(state)
+            _save_cycle_state(state, resend_ids)
         except Exception as exc:
             logging.exception("mid-run state save fail")
             errorbox.record_error("state", f"mid-run state save fail: {type(exc).__name__}: {str(exc)[:120]}")
         try:
             import json as json_mod
             await executors.commit_site_file(
-                "state/state.json", json_mod.dumps(state, indent=2)
+                "state/state.json", json_mod.dumps(state_store.load(), indent=2)
             )
         except Exception as exc:
             logging.exception("mid-run state commit fail for %s", agent.name)
@@ -892,7 +906,7 @@ async def run_once() -> None:
         if proposal is not None
     ]
     try:
-        state_store.save(state)
+        _save_cycle_state(state, resend_ids)
     except Exception as exc:
         logging.exception("state save fail")
         errorbox.record_error("state", f"state save fail: {type(exc).__name__}: {str(exc)[:120]}", heal="state.json corrupt/corrupt lock - agli run pe load repair karega")
@@ -983,7 +997,7 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("earnings check fail")
         errorbox.record_error("earnings", f"check fail: {type(exc).__name__}: {str(exc)[:120]}")
-    state_store.save(state)
+    _save_cycle_state(state, resend_ids)
     for ledger_path in (errorbox.ERRORS_PATH, errorbox.MESSAGES_PATH):
         if os.path.exists(ledger_path):
             try:

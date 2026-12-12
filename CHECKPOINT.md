@@ -2263,6 +2263,44 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 152 — CHUMI ROUND: STATE-CLOBBER ROOT FIX (dupe-guard + campaign + key-expiry teeno zinda) + watchdog threshold
+   Chumi Round ka pehla deep-audit result (rule user ne is round me approve
+   kiya - CHECKPOINT STANDING TASK me full protocol). Latest reports a-to-z
+   padhe, har error root-cause level pe classify hua.
+
+   ROOT CAUSE 1 (BOT-SIDE BUG) - state.json clobber, main.py:
+   - run_once cycle-start pe state copy load karta tha, aur har tick ke baad
+     + end me wahi PURANA copy wholesale save kar deta tha (sirf 'today'
+     re-sync hota tha) -> agents ke cycle-ke-dauran likhe saare keys mit
+     jaate the: content_hashes, posted_slugs, campaign, repost_queue,
+     key_expiry, resend_cards (run ke dauran queue hue naye bhi).
+   - LIVE EVIDENCE: content_hashes = {'x': 2} sirf (hataa hua work), koi live
+     work ka fingerprint persist nahi; state.campaign hamesha None (campaign
+     system dead - R151 ka campaign-note iske bina kabhi fire nahi hota);
+     audit_process ke DUPE-CHECK false violations (social + bluesky).
+   - FIX: naya _save_cycle_state(state, consumed_resend) helper - fresh disk
+     state load karke sirf main-owned keys copy karta hai (heartbeat,
+     last_run, last_commit, update_offset, pending, pending_reminders,
+     last_master); agent-owned keys fresh ke rakhne deta hai; resend_cards
+     ka consumption ab sahi tarike se hota hai (consumed pids disk se
+     remove, run ke dauran queue hue naye SAFE).
+   - TEST: dummy state dir pe 11/11 assertions PASS (content_hashes,
+     campaign, repost_queue, key_expiry, today sab survive; main keys apply;
+     consumed resend remove, naya resend bacha).
+
+   ROOT CAUSE 2 (FALSE ALARM) - auditor watchdog stale:
+   - gh api se evidence: watchdog cron 15-min par runs ~26 min gap pe
+     (GitHub scheduler jitter), sab success. Auditor threshold 20 min tha
+     -> har cycle false "watchdog stale: 20-42 min" bomb (24h me 83 auditor
+     errors me bada hissa noise).
+   - FIX: WATCHDOG_FRESH_SECONDS 20 -> 30 min (asli observed gap ka hisaab).
+
+   - Verify: py_compile main.py + auditor.py OK, bomb_scan 0 risky,
+     merge-save test 11/11 PASS.
+   - Expected agle cycles me: DUPE-CHECK false violations GAYA, campaign
+     events (campaign_start/join) dikhne lagenge, fingerprints persist,
+     watchdog-stale noise band (sirf asli 30+ min gap pe bomb).
+
 ### Round 151 — SESSION-RESTORE ROUND: STALE OVERRIDES CLEANUP + GATE-REJECT VISIBILITY + CAMPAIGN-DUPE FIX
    Pichle session ka adhoora round poora kiya (session dono chat exports se
    restore hua, repo A-to-Z import hua, phir ye 3 fixes).
@@ -2756,8 +2794,37 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
    Pending (WAIT list): Pinterest OAuth - Pinterest team review me
       hai (2 din se, approval email aane pe 5-min flow karenge).
 
-## STANDING TASK — CHUMI ROUND
-Har cycle me poore system ka AAINA: master + saari sub-reports a-to-z ek saath read (state/master/latest.md, state/auditor, state/audit_manager, state/account_watcher, state/live_manager, state/suggestion_manager, state/reminders/latest.md, state/watchdog, state/bombs/<aaj>.md, state/errors.jsonl, state/managers/*). Naye systems/reports apne aap include honge. User ka naam: CHUMI.
+## STANDING TASK — CHUMI ROUND (user-approved rule, 12 Dec 2026)
+Har cycle me poore system ka AAINA + DEEP AUDIT — user ka naam: CHUMI.
+
+Rule (user ke shabdon me): deep audit hoga kya-kya errors hai, HAR EK KONE ka,
+HAR MICRO area ka — koi na koi na bache. Jo fix bot-side se hai wo TURANT
+shuru ho jaye. Audit round tab tak repeat karo JAB TAK saare fix ho jaye aur
+ZERO errors na bach jaye. Saath hi MANUAL WORK ki list banao (jo bot fix nahi
+kar sakta).
+
+Chumi Round protocol (har baar, latest reports ke saath):
+1. FETCH: git pull + latest reports a-to-z padho (state/master/latest.md,
+   state/auditor, state/audit_manager, state/account_watcher, state/live_manager,
+   state/suggestion_manager, state/reminders/latest.md, state/watchdog,
+   state/bombs/<aaj>.md, state/errors.jsonl, state/messages.jsonl, state/managers/*,
+   state/state.json live values). Naye systems/reports apne aap include honge.
+2. DEEP AUDIT: har report ka har error/finding root-cause level pe classify karo:
+   (a) BOT-SIDE BUG (code/state fix hum karenge, turant shuru) — root cause
+       pehle dekho (AGENTS.md rule), fix, py_compile + bomb_scan + smoke,
+       checkpoint entry, commit, push.
+   (b) FALSE ALARM (threshold/noise) — root cause confirm karke threshold/logic
+       theek karo, same verify+commit flow.
+   (c) USER-MANUAL (bot fix nahi kar sakta) — manual list me daalo.
+   (d) EXTERNAL (platform/quota — 402/429 jaisa) — wait/auto-heal, list me note.
+3. REPEAT: fix push karne ke baad agli report me wo error GAYA hona chahiye.
+   Gaya to next, nahi gaya to fix dobara deep. Loop jab tak zero fixable
+   errors bache.
+4. MANUAL LIST: har chumi round ke end me user ko saaf list do — kya manual
+   karna hai, kyu, kaise (step-by-step), priority order me.
+5. ZERO-GOAL: chumi round ka safal hone ka matlab = saare bot-side bugs fixed
+   + false alarms shut + manual list user ke paas. External/quota errors
+   (jo fix code se nahi hote) ko honest note karke exclude kiya jayega.
 
 ## EVOLVE QUEUE (user-approved ideas, discussion pending - implement NAHI karna jab tak user bole)
 
