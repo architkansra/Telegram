@@ -6,7 +6,9 @@
       "category": "expiry",
       "since": "2026-12-11T23:07:59Z",
       "last_reminded": 1797030844.343759,
-      "status": "open"
+      "status": "parked",
+      "parked": true,
+      "park_reason": "user: Pinterest approval mail ka intezaar - mail aate hi re-auth"
     },
     {
       "id": "channel_dp",
@@ -14,7 +16,9 @@
       "category": "other",
       "since": "2026-12-11T23:07:59Z",
       "last_reminded": 1797030844.343759,
-      "status": "open"
+      "status": "done",
+      "done_at": "2026-12-12T08:04:13Z",
+      "resolved": "user: DP set kar diya"
     },
     {
       "id": "subscriber_unlock",
@@ -56,7 +60,9 @@
       "category": "setup",
       "since": "2026-12-11T09:18:43Z",
       "last_reminded": 1796990531.2368257,
-      "status": "open"
+      "status": "parked",
+      "parked": true,
+      "park_reason": "user: Pinterest approval mail ka intezaar - mail aate hi re-auth"
     },
     {
       "id": "setup:pinterest:account watcher: published link dead/nahi khul raha (http 40",
@@ -64,8 +70,10 @@
       "category": "setup",
       "since": "2026-12-11T09:18:43Z",
       "last_reminded": 1796990531.2368257,
-      "status": "open",
-      "resolved": "auto: setup error ledger me nahi raha"
+      "status": "parked",
+      "resolved": "auto: setup error ledger me nahi raha",
+      "parked": true,
+      "park_reason": "user: Pinterest approval mail ka intezaar - mail aate hi re-auth"
     },
     {
       "id": "user:e3766f236564",
@@ -91,8 +99,10 @@
       "category": "other",
       "since": "2026-12-11T09:16:06Z",
       "last_reminded": 1796990531.2368257,
-      "status": "open",
-      "last_seen": "2026-12-12T00:21:42Z"
+      "status": "parked",
+      "last_seen": "2026-12-12T00:21:42Z",
+      "parked": true,
+      "park_reason": "user: Pinterest approval mail ka intezaar - mail aate hi re-auth"
     },
     {
       "id": "user:e034e9b612c8",
@@ -650,6 +660,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-12T08:03:41Z",
+  "updated": "2026-12-12T08:04:13Z",
   "last_digest": 1797052626.264536
 }

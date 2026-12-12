@@ -2263,6 +2263,26 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 153 — CHUMI ROUND: MANUAL LIST UPDATE + reminder parked support
+   User ne manual list ke statuses diye - uske hisaab se list + code update:
+   - #2 Pinterest re-auth: PARK (abhi nahi, approval mail aate hi karenge).
+     Naya parked support reminder.py me - parked item scan me wapas open nahi
+     hota (_ensure parked respect karta hai), due-digest me nahi jaata, cap 80
+     se exempt, report me alag "Park kiye hue" section me dikhta hai (koi
+     cheez chhupti nahi), aur token renew hote hi auto-resolve use done kar
+     dega. 4 pinterest items park hue (expiry + setup x2 + dead-link).
+   - #3 Channel DP: DONE (user set kar chuka) - pending_manual me done mark.
+   - #4 Subscriber-unlock monetization: list me hi rahega (open).
+   - #5 Bluesky banner: DONE (user ne apply kar diya).
+   - #6 Payouts (itch.io/Apify): LATER - user jab bole.
+   - #7 Unused secrets cleanup (MISTRAL_API_KEY, X_*): DONE (user ne delete).
+   - #1 Channel promotion: ABHI BHI #1 BLOCKER - open (user ke paas).
+   - Verify: py_compile OK, bomb_scan 0 risky, scan smoke test PASS (parked
+     4/4 survive, DP done filter hua, report me parked section sahi).
+   - Note: test env me key:pinterest item sandbox artifact hai (wahan koi
+     env keys nahi); asli bot pe PINTEREST_TOKEN secret mojood hai to wo
+     line aayegi hi nahi.
+
 ### Round 152 — CHUMI ROUND: STATE-CLOBBER ROOT FIX (dupe-guard + campaign + key-expiry teeno zinda) + watchdog threshold
    Chumi Round ka pehla deep-audit result (rule user ne is round me approve
    kiya - CHECKPOINT STANDING TASK me full protocol). Latest reports a-to-z

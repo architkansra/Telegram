@@ -134,7 +134,8 @@ def _ensure(items: list, item_id: str, title: str, category: str) -> dict:
         }
         items.append(item)
     else:
-        item["status"] = "open"
+        if not item.get("parked"):
+            item["status"] = "open"
         if title:
             item["title"] = title[:150]
     return item
@@ -332,10 +333,15 @@ def scan() -> dict:
                 continue
         kept.append(i)
     items = kept
-    if len(items) > 80:
-        items = items[:80]
+    parked_items = [i for i in items if i.get("parked")]
+    others = [i for i in items if not i.get("parked")]
+    if len(others) > 80:
+        others = others[:80]
+    items = parked_items + others
 
-    open_count = sum(1 for i in items if i.get("status") != "done")
+    open_count = sum(
+        1 for i in items if i.get("status") != "done" and not i.get("parked")
+    )
     data["items"] = items
     data["updated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     _save_pending(data)
@@ -356,7 +362,7 @@ def scan() -> dict:
     ]
     by_cat = {}
     for item in items:
-        if item.get("status") == "done":
+        if item.get("status") == "done" or item.get("parked"):
             continue
         by_cat.setdefault(item.get("category", "other"), []).append(item)
     for cat in ("key", "setup", "expiry", "approval", "payment", "monetization", "other"):
@@ -365,6 +371,11 @@ def scan() -> dict:
             lines.append(f"- [{cat}] {item['title']} (since {since}, id: {item['id']})")
     if not open_count:
         lines.append("- Kuch pending nahi ✅")
+    if parked_items:
+        lines.append("")
+        lines.append(f"Park kiye hue ({len(parked_items)}) - abhi nahi, baad me:")
+        for item in parked_items:
+            lines.append(f"- [parked] {item['title']}")
     lines.append("")
     try:
         with open(os.path.join(REMIND_DIR, "latest.md"), "w", encoding="utf-8") as handle:
@@ -383,7 +394,7 @@ def due_items(items: list) -> list:
     now = _now()
     due = []
     for item in items:
-        if item.get("status") == "done":
+        if item.get("status") == "done" or item.get("parked"):
             continue
         last = item.get("last_reminded", 0) or 0
         if now - last >= REMIND_INTERVAL:
