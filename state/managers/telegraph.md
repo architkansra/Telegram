@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 04:16 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 16 | Events: 11 | autofix 0 / manual 0 / escalate 10
+Updated: 05:03 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 15 | Events: 7 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T23:15] live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating a cut‑off and incomplete content.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and do not repost until a complete, properly formatted version is available.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T23:27] live manager: garbled - The article is abruptly cut off mid‑sentence (“six mon”), indicating a broken or incomplete post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 16 | Events: 11 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T22:14] brains ne approve nahi kiya (topic: I made Claude play chess against Claude and one of them trap) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T23:16] brains ne approve nahi kiya (topic: JD Vance to urge executives to expand profit-sharing amid AI) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
