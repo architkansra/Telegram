@@ -1,6 +1,7 @@
 import asyncio
 import hashlib
 import os
+import random
 import re
 import uuid
 from dataclasses import dataclass, field
@@ -353,6 +354,7 @@ class GenericWorkAgent(BaseAgent):
                 extra = await self._produce(bake=True)
                 if extra:
                     self._bake_next(extra)
+                await self._maybe_bake_bank()
             except Exception as exc:
                 errorbox.record_event(
                     "ready_bake_fail",
@@ -416,6 +418,7 @@ class GenericWorkAgent(BaseAgent):
             extra = await self._produce(bake=True)
             if extra:
                 self._bake_next(extra)
+            await self._maybe_bake_bank()
         except Exception as exc:
             errorbox.record_event(
                 "ready_refill_fail",
@@ -448,6 +451,83 @@ class GenericWorkAgent(BaseAgent):
             self.work.name,
             f"agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): {topic[:50]}",
         )
+
+    async def _maybe_bake_bank(self) -> None:
+        if random.random() >= 0.3:
+            return
+        try:
+            await self._bake_evergreen()
+        except Exception:
+            pass
+
+    async def _bake_evergreen(self) -> bool:
+        import content_bank
+        import errorbox
+
+        prefix = f"{self.work.name}__"
+        try:
+            existing = {
+                f[len(prefix):-3]
+                for f in os.listdir(content_bank.BANK_DIR)
+                if f.startswith(prefix) and f.endswith(".md")
+            }
+        except OSError:
+            existing = set()
+        base_pool = self.work.topics or [self.work.label]
+        pool = [t for t in base_pool if _slug_of(t) not in existing]
+        topic = random.choice(pool or base_pool)
+        content = await self._evergreen_draft(topic)
+        if not content or len(content.strip()) < 400:
+            return False
+        from llm import polish_until_approved
+
+        content, approved = await polish_until_approved(
+            content, self.work.label, topic, big=self.work.name in BIG_BRAIN_JOBS
+        )
+        if not content or not approved:
+            errorbox.record_event(
+                "bank_bake_reject",
+                self.work.name,
+                f"evergreen draft gate pass nahi hua - freezer skip: {topic[:50]}",
+            )
+            return False
+        content_bank.store(self.work.name, topic, content)
+        errorbox.record_event(
+            "bank_bake",
+            self.work.name,
+            f"freezer me fresh evergreen roti (koi date/time nahi): {topic[:50]}",
+        )
+        return True
+
+    async def _evergreen_draft(self, topic: str) -> str:
+        from llm import brain
+
+        system = (
+            f"You write EVERGREEN content for the '{self.work.label}' work of an "
+            "automated online-earning system. This article will be stored as an "
+            "emergency backup and may be published months from now. STRICT RULES: "
+            "no dates, no time references (never 'today', 'this week', 'recently', "
+            "'right now', any year), no news events, no trending references. Write "
+            "about the topic timelessly so it reads perfectly whenever it is read. "
+            "Same human practitioner voice: first-person, concrete details, specific "
+            "numbers/tools/steps, one honest limitation or trade-off. Never open "
+            "with generic AI phrasing. No emoji spam."
+        )
+        prompt = (
+            f"Topic: {topic}\n"
+            "Write complete ready-to-publish content in markdown. "
+            "Start with a title heading."
+        )
+        try:
+            return await brain(prompt, system=system, big=self.work.name in BIG_BRAIN_JOBS)
+        except Exception as exc:
+            import errorbox
+
+            errorbox.record_error(
+                self.work.name,
+                f"evergreen draft fail: {type(exc).__name__}: {str(exc)[:120]}",
+            )
+            return ""
 
     async def _produce(self, bake: bool = False) -> list[Proposal]:
         import errorbox
@@ -678,9 +758,6 @@ class GenericWorkAgent(BaseAgent):
                 hashes.append(fp)
                 del hashes[:-20]
         state_store.save(state)
-        import content_bank
-
-        content_bank.store(self.work.name, topic, content)
         raw_content = content
         content = with_promo(self.work.kind, content)
         return [

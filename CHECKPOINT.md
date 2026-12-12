@@ -3513,6 +3513,34 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    fail = bank fallback (R178). Teen layers: slot > inline > bank. "Posting
    kabhi nahi rukni chahiye" ab poori tarah protected.
 
+## Round 180 — Freezer upgrade: bank me sirf FRESH evergreen roti (user rule: "aisa nahi ki basi roti de di, freezer wali me koi date na ho")
+   DATE: session R180. User ka new design: publish ke baad ke gap me jitni
+   roti ban sake, banao — 70% ready queue me (current topics, Layer 1), 30%
+   freezer/bank me (fresh + evergreen). Aur freezer roti me KOI DATE/TIME
+   reference nahi ("today", "this week", year, news) — kyunki wo kabhi bhi
+   publish ho sakti hai.
+   CHANGES (works.py + design):
+   - PURANA HOOK HATA: publish hone pe article ki copy bank me jaana band —
+     published copy = basi roti (dates/promo ho sakte hain). Bank ab sirf
+     dedicated evergreen bakes se bharta hai.
+   - _maybe_bake_bank(): har bake cycle pe 30% roll (random < 0.3) →
+     _bake_evergreen(). Effective split ~70% queue / 30% freezer.
+   - _bake_evergreen(): work ke evergreen niche topics me se jo bank me
+     pehle se na ho, wo topic → _evergreen_draft (brain) → polish_until_approved
+     (gate pass mandatory) → content_bank.store. Reject = skip, no blocklist.
+   - _evergreen_draft(): STRICT system prompt — no dates, no time refs
+     (never today/this week/recently/any year), no news/trending refs,
+     timeless writing; same human-practitioner voice. Length guard >= 400.
+   - Bank ab self-refreshing hai: purani (seeds samet) 4-cap eviction se
+     hatengi, nayi fresh evergreen aati rahegi. Bank me 100% evergreen,
+     100% gated content hoga.
+   VERIFIED: py_compile OK; bake smoke test (fake brain/polish) = file bank
+   me aayi, evergreen prompt enforce hua; 10k roll test = 30.22% freezer /
+   69.78% queue; purana store-on-publish hook gone (source-inspected).
+   RESULT: teeno layers ab fresh content dete hain — queue = current topics,
+   freezer = timeless evergreen, dono naye bane hue. Bank ki "basi roti"
+   problem khatam.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
