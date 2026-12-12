@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 23:11 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 21 | Events: 8 | autofix 0 / manual 0 / escalate 10
+Updated: 23:32 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 20 | Events: 10 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T21:41] live manager: garbled - cut‑off at the end of the article
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: delete
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T21:54] live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating incomplete content.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 21 | Events: 8 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T16:20] brains ne approve nahi kiya (topic: In AI-powered cyberattacks, it’s all about speed - CNN) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T17:59] brains ne approve nahi kiya (topic: bigg boss malayalam season 8) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
