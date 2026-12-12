@@ -18,7 +18,7 @@
     "article": 1797044960.6890874,
     "social": 1797038561.107637,
     "report": 1797042354.225898,
-    "devto": 1797030495.7914164,
+    "devto": 1797044960.6890874,
     "hashnode": 1797032143.5782695,
     "pinterest": 1797032143.5782695,
     "telegraph": 1797036585.9297984,
@@ -76,7 +76,8 @@
       "telegraph": 1,
       "stars_paid_media": 1,
       "social": 1,
-      "article": 1
+      "article": 1,
+      "devto": 1
     },
     "posted": {
       "social": 1
