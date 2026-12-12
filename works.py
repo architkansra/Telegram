@@ -87,6 +87,46 @@ def _slug_of(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")[:60]
 
 
+TOPIC_BLOCK_SECONDS = 24 * 3600
+
+
+def _blocked_slugs(state: dict) -> set:
+    import time as time_mod
+
+    now = time_mod.time()
+    blocks = state.get("topic_blocklist") or {}
+    return {s for s, t in blocks.items() if now - float(t or 0) < TOPIC_BLOCK_SECONDS}
+
+
+def _block_topic(state_store, topic: str, why: str) -> None:
+    import time as time_mod
+
+    import errorbox
+
+    state = state_store.load()
+    now = time_mod.time()
+    blocks = {
+        s: t
+        for s, t in (state.get("topic_blocklist") or {}).items()
+        if now - float(t or 0) < TOPIC_BLOCK_SECONDS
+    }
+    slug = _slug_of(topic)
+    if slug:
+        blocks[slug] = now
+    state["topic_blocklist"] = blocks
+    camp = state.get("campaign") or {}
+    if _slug_of(str(camp.get("topic") or "")) == slug and float(camp.get("until") or 0) > now:
+        camp["until"] = 0
+        state["campaign"] = camp
+        errorbox.record_event(
+            "campaign_kill",
+            "system",
+            f"rejected topic campaign se bahar: {topic[:50]}",
+        )
+    state_store.save(state)
+    errorbox.record_event("topic_block", "system", f"24h deny-list ({why}): {topic[:50]}")
+
+
 def _content_fp(text: str) -> str:
     norm = re.sub(r"\s+", " ", (text or "").lower()).strip()
     return hashlib.sha1(norm.encode("utf-8")).hexdigest()[:16]
@@ -189,8 +229,15 @@ class GenericWorkAgent(BaseAgent):
 
         if not topic or now > float(camp.get("until") or 0):
             prev_slug = _slug_of(camp.get("topic") or "")
+            blocked = _blocked_slugs(state)
             topic = next(
-                (c for c in candidates if _slug_of(c) not in seen and _slug_of(c) != prev_slug),
+                (
+                    c
+                    for c in candidates
+                    if _slug_of(c) not in seen
+                    and _slug_of(c) != prev_slug
+                    and _slug_of(c) not in blocked
+                ),
                 "",
             )
             if not topic:
@@ -210,7 +257,7 @@ class GenericWorkAgent(BaseAgent):
             return topic
         if self.work.name in (camp.get("used_by") or []):
             return ""
-        if _slug_of(topic) in seen:
+        if _slug_of(topic) in seen or _slug_of(topic) in _blocked_slugs(state):
             return ""
         camp.setdefault("used_by", []).append(self.work.name)
         state["campaign"] = camp
@@ -225,15 +272,31 @@ class GenericWorkAgent(BaseAgent):
 
         from radar import trending_topics
 
-        fresh = await trending_topics()
+        fresh = await trending_topics(18)
         if not fresh:
             import errorbox
 
             errorbox.record_event(
                 "stale_source", self.work.name, "trending radar khali - purane fallback topics use hue"
             )
-        seen = state_store.load().get("posted_slugs", {}).get(self.work.name, [])
-        candidates = fresh or self.work.topics or [self.work.label]
+        state_snapshot = state_store.load()
+        seen = state_snapshot.get("posted_slugs", {}).get(self.work.name, [])
+        blocked = _blocked_slugs(state_snapshot)
+        pool = fresh or self.work.topics or [self.work.label]
+        open_pool = [c for c in pool if _slug_of(c) not in blocked]
+        if not open_pool:
+            import errorbox
+
+            errorbox.record_event(
+                "topic_pool_exhausted",
+                self.work.name,
+                "sab topics blocked/dupe - fresh-angle fallback (posting nahi rukegi)",
+            )
+            open_pool = [
+                f"{pool[self._index % len(pool)]} - "
+                f"{datetime.now(timezone.utc).strftime('%b %d')} fresh take"
+            ]
+        candidates = open_pool
         if self.work.name == "teepublic":
             return await self._propose_teepublic_batch(candidates, seen)
         topic = self._campaign_topic(state_store, candidates, seen)
@@ -290,6 +353,7 @@ class GenericWorkAgent(BaseAgent):
                     f"brains ne approve nahi kiya (topic: {topic[:60]}) - post BLOCK",
                     heal="agli cycle fresh topic se regen hoga",
                 )
+                _block_topic(state_store, topic, "final gate reject")
                 return []
         if not content:
             import errorbox
@@ -340,6 +404,7 @@ class GenericWorkAgent(BaseAgent):
                         f"brains ne approve nahi kiya (dupe-regen topic: {topic[:60]}) - post BLOCK",
                         heal="agli cycle fresh topic se regen hoga",
                     )
+                    _block_topic(state_store, topic, "dupe-regen gate reject")
                     return []
                 if not content:
                     import errorbox

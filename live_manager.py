@@ -181,6 +181,21 @@ def _bump_flag(url: str) -> int:
     return entry["count"]
 
 
+def _suppress_url(url: str) -> None:
+    flags = _load_flags()
+    entry = flags.get(url) or {"count": 0}
+    entry["suppress_until"] = time.time() + 24 * 3600
+    flags[url] = entry
+    _save_flags(flags)
+    import errorbox
+
+    errorbox.record_event(
+        "peek_suppress",
+        "live_manager",
+        f"ghost post 24h peek-off (brain quota bachao): {url[:60]}",
+    )
+
+
 async def _telegram_delete(url: str) -> tuple[bool, str]:
     import config
 
@@ -302,6 +317,10 @@ async def run_live_peek(state: dict) -> dict:
     problems = 0
     for work in picked:
         url = links[work]
+        flag_entry = _load_flags().get(url) or {}
+        if time.time() < float(flag_entry.get("suppress_until") or 0):
+            entries.append((work, url, "peek skip - repeat-flag ghost post, 24h suppress on"))
+            continue
         try:
             url, note, verdict = await _peek_one(work, url, sibling_links)
         except Exception as exc:
@@ -357,6 +376,11 @@ async def run_live_peek(state: dict) -> dict:
                         _remind_order(work, "repeat-flag post manual delete karo")
                     entries.append((work, url, note))
                     continue
+                if flag_count >= _FLAG_ESCALATE:
+                    try:
+                        _suppress_url(url)
+                    except Exception:
+                        pass
                 errorbox.record_error(
                     work,
                     f"live manager: {problem} - {reason}",
