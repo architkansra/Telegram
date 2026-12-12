@@ -1,19 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 03:25 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 11 | Events: 16 | autofix 0 / manual 0 / escalate 10
+Updated: 04:13 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 13 | Events: 14 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T09:49] brains ne approve nahi kiya (topic: AI Selloff Creates Opportunity in Uranium Stocks - WSJ) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T14:44] Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id="dpl_2h9pb9JYqx
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agle run me auto-retry
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T14:44] Hashnode publish FAIL (API error) - agli run me retry
 Archive: drafts/hashnode/2026-12-12-144425-designing-an-agent-workflow-that-never-stops.md
@@ -51,6 +41,16 @@ Archive: drafts/hashnode/2026-12-12-144425-designing-an-agent-workflow-that-neve
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T21:14] brains ne approve nahi kiya (topic: AI in the TMT sector: from experimentation to the question o) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T22:08] brains ne approve nahi kiya (topic: Artificial Inu price today, AI to USD live price, marketcap ) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T22:41] brains ne approve nahi kiya (topic: AI agent workflows) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
