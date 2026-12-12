@@ -1,10 +1,3 @@
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 33 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:55:47Z"}
-{"type": "error", "work": "brain", "detail": "nim: HTTP 502", "heal": "", "ts": "2026-12-11T15:57:33Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 36 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:58:51Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "live manager: duplicate - The post content is essentially a duplicate of the affiliate_deals telegram post (t.me/saanchitagents/16) and is not a distinct, original piece.", "heal": "Remove the post from the live feed and ensure no duplicate content remains.", "ts": "2026-12-11T16:00:32Z"}
-{"type": "error", "work": "telegram_channel", "detail": "live manager: garbled - The post content is incomplete and appears cut off, lacking clear structure and proper formatting.", "heal": "Remove the post from the live feed and do not repost it.", "ts": "2026-12-11T16:01:17Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 41 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T16:03:48Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: garbled - The article ends abruptly mid‑sentence, indicating a broken or incomplete post.", "heal": "Remove the post from the live feed.", "ts": "2026-12-11T16:04:36Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-11T16:04:37Z"}
 {"type": "error", "work": "devto", "detail": "live manager: garbled - The post ends abruptly mid-sentence with incomplete content.", "heal": "Remove the incomplete post and replace it with a fully written, coherent article before reposting.", "ts": "2026-12-11T16:10:32Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-11T16:11:35Z"}
@@ -397,4 +390,11 @@
 {"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-12T14:58:57Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 41 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-12T15:01:27Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-12T15:01:36Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-12T15:12:45Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-12T15:12:03Z"}
+{"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-12T15:13:26Z"}
+{"type": "error", "work": "brain", "detail": "SAAARE BRAINS DOWN (nim+gemini+groq+openrouter+github_models sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-12T15:13:26Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Portable Markdown – A PDF Alternative) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T15:15:22Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Jank is being renamed to ClojureNative) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T15:17:33Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-12T15:20:37Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-12T15:22:27Z"}
+{"type": "error", "work": "brain", "detail": "council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback", "heal": "kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo", "ts": "2026-12-12T15:27:15Z"}
