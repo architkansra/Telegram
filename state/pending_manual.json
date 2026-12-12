@@ -6,7 +6,8 @@
       "category": "setup",
       "since": "2026-12-12T13:52:40Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "done",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "expiry:PINTEREST_TOKEN",
@@ -650,6 +651,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-12T13:52:40Z",
+  "updated": "2026-12-12T13:54:30Z",
   "last_digest": 1797077023.2523432
 }
