@@ -3226,6 +3226,24 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    Verify: py_compile OK, bomb_scan 0, sort simulation PASS (6 stale
    works sabse pehle aaye).
 
+## Round 168 — SECRET TRANSPARENCY: requirement_skip ab TERA KAAM list me khud aayega
+   User ne pakda: AMAZON_PARTNER_TAG jarurat pehle clearly nahi batayi.
+   Ab har work ka required secret works.CATALOG.requires se map hota hai;
+   jab secret missing ho to bot requirement_skip event ke saath
+   reminder.add_item(category=setup) bhi karta hai - matlab agle report
+   ke TERA KAAM + /reminders me kaunsa secret daalna hai khud dikhega.
+   Dedupe reminder.add_item ke id-hash se (same missing secret = 1 item).
+   Note: gh secret list integration ko 403 deta hai (values/naam padh
+   nahi sakta) - isliye evidence-based status hi de sakte the.
+   Earning works ke required secrets: affiliate_deals ->
+   AMAZON_PARTNER_TAG (commission ke liye zaroori), itchio ->
+   ITCHIO_API_KEY, apify -> APIFY_TOKEN, gumroad surface GUMROAD_
+   ACCESS_TOKEN nahi maangta (draft/approval only). 6 starved works
+   (R167 fix) pehli baar chalenge to missing secrets pehli baar
+   surface honge - ab TERA KAAM me.
+   Verify: py_compile OK, bomb_scan 0, battery PASS (secrets-missing
+   string, reminder item add, dedupe 2->1).
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 

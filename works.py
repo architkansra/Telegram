@@ -325,6 +325,16 @@ class GenericWorkAgent(BaseAgent):
         blocked_reason = work_blocked(self.work)
         if blocked_reason:
             errorbox.record_event("requirement_skip", self.work.name, blocked_reason)
+            if blocked_reason.startswith("secrets missing"):
+                try:
+                    import reminder
+
+                    reminder.add_item(
+                        f"{self.work.name}: setup/secret fail - {blocked_reason}",
+                        category="setup",
+                    )
+                except Exception:
+                    pass
             return []
 
         fresh = await trending_topics(18)
