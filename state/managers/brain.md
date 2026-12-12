@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 20:30 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 104 | Events: 3 | autofix 5 / manual 0 / escalate 5
+Updated: 20:32 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 105 | Events: 3 | autofix 6 / manual 0 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T11:19] sambanova: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T11:19] ollama: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -44,4 +40,8 @@ Errors (ledger): 104 | Events: 3 | autofix 5 / manual 0 / escalate 5
 - [2026-12-12T14:58] deepseek: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
+
+- [2026-12-12T15:01] gemini: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
 
