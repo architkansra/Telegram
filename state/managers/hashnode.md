@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 19:48 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 3 | Events: 12 | autofix 0 / manual 0 / escalate 3
+Updated: 20:18 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 5 | Events: 19 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (3 recent)
+## Fails & wajah (5 recent)
 
 - [2026-12-11T18:50] brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -20,3 +20,15 @@ Errors (ledger): 3 | Events: 12 | autofix 0 / manual 0 / escalate 3
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
+- [2026-12-12T14:44] Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id="dpl_2h9pb9JYqx
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agle run me auto-retry
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T14:44] Hashnode publish FAIL (API error) - agli run me retry
+Archive: drafts/hashnode/2026-12-12-144425-designing-an-agent-workflow-that-never-stops.md
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+
+⚠️ Aaj fails > posts - upar wale fails ki wajah yahi hai, pehla fix karo.
