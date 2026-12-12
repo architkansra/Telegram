@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 13:43 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 23 | Events: 0 | autofix 7 / manual 0 / escalate 3
+Updated: 13:45 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 24 | Events: 0 | autofix 6 / manual 0 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T22:49] commit_site_file fail state/managers/mini_app.md: ReadTimeout: 
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
 - [2026-12-11T22:50] commit_site_file fail state/managers/brain.md: ConnectTimeout: 
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -42,6 +38,10 @@ Errors (ledger): 23 | Events: 0 | autofix 7 / manual 0 / escalate 3
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T03:31] commit fail state/managers/github_sponsors.md: HTTP 409
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T08:13] commit fail state/managers/telegram.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
