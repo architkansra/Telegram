@@ -514,6 +514,20 @@ async def _generic_brain(name: str, url: str, key: str, model: str, messages: li
     return ""
 
 
+async def _llm7(messages: list, temperature: float, max_tokens: int) -> str:
+    if not _cooldown_ok("llm7"):
+        return ""
+    return await _generic_brain(
+        "llm7",
+        "https://api.llm7.io/v1/chat/completions",
+        "",
+        "turbo",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
 async def _ovh(messages: list, temperature: float, max_tokens: int) -> str:
     if not _cooldown_ok("ovh"):
         return ""
@@ -630,6 +644,8 @@ _BRAIN_CALLS = {
     "typhoon": _typhoon,
     "modelscope": _modelscope,
     "zen": _zen,
+    "llm7": _llm7,
+    "sarvam": _sarvam,
 }
 
 
@@ -655,7 +671,7 @@ _VOTERS = (
     "zen",
 )
 
-_RESERVE_BRAIN = "sarvam"
+_RESERVE_BRAINS = ("llm7", "sarvam")
 
 
 def _reserve_needed() -> bool:
@@ -665,7 +681,7 @@ def _reserve_needed() -> bool:
 
 def _god_eye_voters() -> tuple:
     if _reserve_needed():
-        return _VOTERS + (_RESERVE_BRAIN,)
+        return _VOTERS + _RESERVE_BRAINS
     return _VOTERS
 
 
@@ -1004,19 +1020,23 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         if text:
             return text
     if _reserve_needed():
-        try:
-            text = final_text(await _sarvam(messages, 0.8, max_tok))
-        except Exception:
-            text = ""
-        if text:
-            import errorbox
+        for res_name in _RESERVE_BRAINS:
+            res_fn = _BRAIN_CALLS.get(res_name)
+            if not res_fn:
+                continue
+            try:
+                text = final_text(await res_fn(messages, 0.8, max_tok))
+            except Exception:
+                continue
+            if text:
+                import errorbox
 
-            errorbox.record_event(
-                "reserve_brain_used",
-                "sarvam",
-                "baaki rotation brains cooldown me the - sarvam reserve tank activate hua",
-            )
-            return text
+                errorbox.record_event(
+                    "reserve_brain_used",
+                    res_name,
+                    "baaki rotation brains cooldown me the - reserve tank activate hua",
+                )
+                return text
     import errorbox
 
     errorbox.record_error(

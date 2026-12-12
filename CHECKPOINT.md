@@ -3735,6 +3735,31 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R193 — SECOND reserve brain: llm7 (keyless) cooldown-time pe join
+   User: "sarvam ki tarah ek aur brain add ho jo cooldown me work
+   mare, cooldown khatam to pause, fir zarurat to fir on". Live
+   smoke test kiya: llm7.io ka "turbo" model keyless 200 OK deta
+   hai (bina key, mistral-Nemo serve hua); gpt-oss-120b/
+   qwen3.8-flash ids unavailable (400). Reserve system ab 2-brain:
+   - llm.py: _llm7 wrapper (keyless lane, model "turbo", empty key
+     -> no auth header) added; _RESERVE_BRAIN -> _RESERVE_BRAINS =
+     ("llm7", "sarvam") — order me llm7 PEHLE (free, unlimited-ish,
+     rate-limited), sarvam LAST (₹100 one-time tank bacha rahega).
+   - _god_eye_voters(): reserve ON -> _VOTERS + dono (18->20).
+   - brain(): reserve loop dono ko order me try karta hai; llm7
+     fail to sarvam fallback.
+   - llm7/sarvam _BRAIN_CALLS me wired (_call_brain_named se god
+     eye stages me pahunchne ke liye); rotation/voters se bahar —
+     normal day pe ek bhi call nahi.
+   VERIFIED: py_compile OK; bomb_scan 0; T0 reserves bahar; T1
+   normal OFF; T2 cooldown ON (20 voters); T3 council 18 no
+   reserve; T4 cooldown pe dono reports; T5 sweep 14/14 untouched;
+   T6 llm7 first-hit sarvam bacha; T7 llm7 fail -> sarvam HIT —
+   7/7 pass.
+   RESULT: cooldown window me system ab 2-layer reserve se chalta
+   hai — pehle free llm7, uske baad hi sarvam ka paisa kharcha.
+   Cooldown khatam = dono auto-pause.
+
 ## R192 — sarvam RESERVE TANK ban gaya (cooldown pe hi jaagta hai)
    User: "sarvam ko tab use karo jab brains ko cooldown ki zarurat
    hai, tab keep it pause, tab hi use in all areas". Sarvam one-time
