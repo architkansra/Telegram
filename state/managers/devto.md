@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 21:02 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 14 | Events: 13 | autofix 0 / manual 0 / escalate 10
+Updated: 21:04 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 15 | Events: 14 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T17:50] live manager: garbled - The article abruptly ends mid-sentence, indicating a broken or incomplete post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the article to include a complete conclusion, proper citations, and ensure the text is fully coherent and not truncated.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T18:16] live manager: duplicate - This post is a near-identical duplicate of the live post on NDTV with the same headline, content structure, and phrasing, differing only in minor formatting and the truncated
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 14 | Events: 13 | autofix 0 / manual 0 / escalate 10
 - [2026-12-12T03:11] brains ne approve nahi kiya (topic: External Affairs Minister attends Canada–India AI Hackathon ) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T15:33] live manager: garbled - The post is abruptly cut off mid-sentence, indicating incomplete or corrupted content.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the post from the live feed.
   - manager action: escalated: human deep-check pending
 
