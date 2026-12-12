@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 18:19 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 21 | Events: 3 | autofix 0 / manual 0 / escalate 10
+Updated: 18:26 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 22 | Events: 5 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T20:36] live manager: garbled - The article abruptly ends mid‑sentence, indicating a broken or incomplete post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T20:51] live manager: broken - The article text is abruptly cut off mid‑sentence (“six mon”), indicating a garbled or incomplete post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 21 | Events: 3 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T23:33] live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating a truncated or garbled post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the incomplete post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T12:53] brains ne approve nahi kiya (topic: OpenAI to explore setting up global AI Centre of Excellence ) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
