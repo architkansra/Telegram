@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: suggestion_manager
 
-Updated: 21:00 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 13 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 21:02 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 13 | Events: 2 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
 
