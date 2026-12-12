@@ -1,0 +1,1 @@
+batch designs: Sustainable AI: Tools, frameworks and best practices in 2026 | Claude AI Secretly Reversed Human Memory Edits: What Was It  | OpenAI to explore setting up global AI Centre of Excellence  | A Statement from Cryptography Researchers
