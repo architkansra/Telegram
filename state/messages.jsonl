@@ -1,78 +1,3 @@
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - The post is cut off mid-sentence and lacks complete information.", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - The post ends abruptly with an incomplete sentence: \"Google spokesperson stated t\".", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: brains ne approve nahi kiya (topic: External Affairs Minister attends Canada–India AI Hackathon ) - post BLOCK", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: External Affairs Minister attends Canada–India AI Hackathon ) - post BLOCK", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards' -> human/manual", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: External Affairs Minister attends Canada–India AI Hackathon ) - post BLOCK", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: garbled - The article abruptly ends mid‑sentence, indicating a broken or incomplete post.", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article text is abruptly cut off mid‑sentence (“six mon”), indicating a garbled or incomplete", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating a truncated or garbled post.", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: garbled - cut‑off at the end of the article", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating incomplete content.", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article ends abruptly mid‑sentence, indicating a truncated or incomplete post.", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - Text is abruptly cut off mid-sentence at 'six mon' and contains repeated titles with a future dat", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating a cut‑off and incomplete content.", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: garbled - The article is abruptly cut off mid‑sentence (“six mon”), indicating a broken or incomplete post", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegraph", "detail": "unknown fail: live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating a truncated or garbled post.", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: duplicate - The post content is identical to the existing affiliate_deals post (t.me/saanchitagents/16).", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post content appears incomplete and poorly formatted, lacking clear structure and context.", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post title and description are poorly formatted and contain repeated phrases, making it unre", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and meaning.", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post contains fragmented, nonsensical phrases such as \"2 subscribers AI agents se automated ", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: duplicate - Same content as affiliate_deals post (t.me/saanchitagents/16)", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: duplicate - Same content appears on multiple platforms (Telegram, Bluesky, etc.)", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: repeat-flag 2x (garbled) - brains ke bina auto-delete", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: brains ne approve nahi kiya (topic: Draft run of show: Responsible AI: A Transformation That Bel) - post BLOCK", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "detail": "unknown fail: live manager: garbled - The post content appears incomplete and disjointed, lacking clear structure and proper punctuati", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post content is incomplete and appears to be a broken or garbled copy of a title and link, l", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and proper punctuat", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post contains repeated phrases and unclear formatting, making it unreadable.", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: duplicate - Same title and content as a previous post on the same channel", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: repeat-flag 2x (garbled) - brains ke bina auto-delete", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: repeat-flag 3x (garbled) - brains ke bina auto-delete", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post contains disjointed, incomplete sentences and repeated phrases that make it unreadable.", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a promotional me", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: live manager: repeat-flag 2x (duplicate) - brains ke bina auto-delete", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "stars_paid_media", "detail": "unknown fail: brains ne approve nahi kiya (topic: The AI Avalanche Continues to Sweep Over Math - Quanta Magaz) - post BLOCK", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - The post is a duplicate of the Bluesky post.", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is incoherent and appears cut‑off, making it unreadable and unusable for reader", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - Same content as telegram post 12/13, no unique value", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - Same title and content as other live posts (stars_paid_media and telegram_channel)", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post contains incomplete sentences, odd formatting, and unclear references (e.g., \"2 subscri", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: garbled - The post content is incomplete and poorly formatted, making it unreadable and unusable for reade", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: live manager: duplicate - Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "detail": "unknown fail: brains ne approve nahi kiya (topic: Draft run of show: Responsible AI: A Transformation That Bel) - post BLOCK", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: SAAARE BRAINS DOWN (nim+gemini+groq+openrouter+github_models sab empty) - content generation ruk gaya", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: cloudflare: HTTP 410", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: jina: HTTP 402", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: deepseek: HTTP 402", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: ollama: HTTP 402", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "brain", "detail": "unknown fail: sambanova: HTTP 402", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: suggestion_manager stale: file bani hi nahi", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: main_audit stale: file bani hi nahi", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: bomb file missing: file bani hi nahi", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 21 min", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 31 min", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 40 min", "ts": "2026-12-12T09:09:34Z"}
 {"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 20 min", "ts": "2026-12-12T09:09:34Z"}
 {"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 33 min", "ts": "2026-12-12T09:09:34Z"}
 {"type": "manager_escalate", "id": "auditor", "detail": "unknown fail: watchdog stale: 42 min", "ts": "2026-12-12T09:09:34Z"}
@@ -398,3 +323,78 @@
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T13:55:55Z"}
 {"type": "post_gate_remake", "id": "social", "work": "social", "detail": "final gate reject: Content lacks specific details or references to the cited research sources; it reads as generic fill - remake", "ts": "2026-12-12T14:01:08Z"}
 {"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post remake par brains down - bina voting post nahi hoga", "ts": "2026-12-12T14:01:12Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T14:20:54Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T14:20:54Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T14:20:54Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T14:22:36Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI tools for passive income", "ts": "2026-12-12T14:23:13Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:23:13Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:23:13Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:23:23Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:23:43Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:23:44Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:23:54Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:24:14Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:24:14Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:24:24Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: Passive Income Systems: An Honest Map of What Runs (posting nahi rukegi)", "ts": "2026-12-12T14:24:45Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Passive Income Systems: An Honest Map of What Runs", "ts": "2026-12-12T14:24:45Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:24:47Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:24:57Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:25:17Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:25:18Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:25:28Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:25:48Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:25:48Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:25:59Z"}
+{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-12T14:26:20Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-12T14:26:20Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:26:22Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:26:32Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:26:53Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:27:03Z"}
+{"type": "gate_reject", "id": "buttondown", "work": "buttondown", "detail": "final gate reject (topic: So I Hired an AI Wife - The Atlantic) - post BLOCK", "ts": "2026-12-12T14:28:25Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:28:25Z"}
+{"type": "bank_bake_reject", "id": "buttondown", "work": "buttondown", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation roundup", "ts": "2026-12-12T14:29:34Z"}
+{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: Beyond patching: Protecting your business against AI-enabled) - post BLOCK", "ts": "2026-12-12T14:30:53Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Beyond patching: Protecting your business against ", "ts": "2026-12-12T14:30:53Z"}
+{"type": "bank_bake_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation guides", "ts": "2026-12-12T14:32:53Z"}
+{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: A Statement from Cryptography Researchers) - post BLOCK", "ts": "2026-12-12T14:34:24Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:34:24Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): A Statement from Cryptography Researchers", "ts": "2026-12-12T14:34:24Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Portable Markdown – A PDF Alternative", "ts": "2026-12-12T14:34:24Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Portable Markdown – A PDF Alternative", "ts": "2026-12-12T14:34:34Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 12/40, queue total 11, bank total 7", "ts": "2026-12-12T14:34:55Z"}
+{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): Designing an Agent Workflow That Never Stops", "ts": "2026-12-12T14:35:01Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T14:35:01Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T14:35:01Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T14:35:01Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: 16-year-old ‘stayed up all night’ to build an AI s - 6h window, sab content works isko use karenge", "ts": "2026-12-12T14:35:01Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T14:37:00Z"}
+{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-12T14:41:27Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 16-year-old ‘stayed up all night’ to build an AI s", "ts": "2026-12-12T14:41:27Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T14:43:00Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-12T14:44:06Z"}
+{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Designing an Agent Workflow That Never Stops", "ts": "2026-12-12T14:44:06Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-12-144406-des", "ts": "2026-12-12T14:44:08Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-12-144413-des", "ts": "2026-12-12T14:44:14Z"}
+{"type": "message", "id": "261212-144426-7d1b", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: Designing an Agent Workflow That Never Stops", "ok": true, "detail": "", "ts": "2026-12-12T14:44:27Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-12T14:44:28Z"}
+{"type": "ready_queue_pop", "id": "telegram_channel", "work": "telegram_channel", "detail": "pre-gated content instant publish (zero brains wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-12T14:44:30Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: 16-year-old ‘stayed up all night’ to build an AI s", "ts": "2026-12-12T14:44:30Z"}
+{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: 16-year-old ‘stayed up all night’ to build an AI side hustle) - post BLOCK", "ts": "2026-12-12T14:47:13Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: 16-year-old ‘stayed up all night’ to build an AI s", "ts": "2026-12-12T14:47:13Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): 16-year-old ‘stayed up all night’ to build an AI s", "ts": "2026-12-12T14:47:13Z"}
+{"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: 3 Automation Habits That Compound Like Interest", "ts": "2026-12-12T14:47:13Z"}
+{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-12T14:47:14Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/17 (auth-wall, status-only ok)", "ts": "2026-12-12T14:47:16Z"}
+{"type": "platform_ok", "id": "telegram_channel", "work": "telegram_channel", "detail": "https://t.me/saanchitagents/17", "ts": "2026-12-12T14:47:16Z"}
+{"type": "message", "id": "261212-144716-3b7b", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: 3 Automation Habits That Compound Like Interest", "ok": true, "detail": "", "ts": "2026-12-12T14:47:17Z"}
+{"type": "polish_empty", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-12T14:48:47Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI Selloff Creates Opportunity in Uranium Stocks - WSJ) - post BLOCK", "ts": "2026-12-12T14:48:50Z"}
+{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: So I Hired an AI Wife - The Atlantic) - post BLOCK", "ts": "2026-12-12T14:48:50Z"}
+{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua", "ts": "2026-12-12T14:48:50Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T14:48:50Z"}
+{"type": "manager_escalate", "id": "affiliate_deal_post", "work": "affiliate_deal_post", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T14:48:50Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T14:50:40Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10141 chars)", "ts": "2026-12-12T14:50:45Z"}
