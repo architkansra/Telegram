@@ -1,10 +1,3 @@
-{"type": "manager_escalate", "id": "account_watcher", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-12T09:05:37Z"}
-{"type": "manager_escalate", "id": "live_manager", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-12T09:05:37Z"}
-{"type": "manager_escalate", "id": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): {\"verdict\": \"reject\", \"issues\": [\"Article is incomplete — cuts off mid-", "ts": "2026-12-12T09:05:38Z"}
-{"type": "manager_escalate", "id": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake ka", "ts": "2026-12-12T09:05:38Z"}
-{"type": "manager_escalate", "id": "stars_paid_content", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content contains repeated or recycled phrasing that mirrors the source ", "ts": "2026-12-12T09:05:38Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - The article abruptly ends mid-sentence, indicating a broken or incomplete post.", "ts": "2026-12-12T09:07:45Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: duplicate - This post is a near-identical duplicate of the live post on NDTV with the same headline, conte", "ts": "2026-12-12T09:07:45Z"}
 {"type": "manager_escalate", "id": "devto", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "ts": "2026-12-12T09:07:45Z"}
 {"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete information, making it unreadable a", "ts": "2026-12-12T09:07:45Z"}
 {"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - The post is truncated and incomplete, ending abruptly after \"Google spokesperson stated t\".", "ts": "2026-12-12T09:07:45Z"}
@@ -398,3 +391,10 @@
 {"type": "teepublic_batch", "id": "teepublic", "work": "teepublic", "detail": "4 designs: Sustainable AI: Tools, frameworks and be ...", "ts": "2026-12-12T12:49:12Z"}
 {"type": "drafted", "id": "teepublic", "work": "teepublic", "detail": "TeePublic design x4", "ts": "2026-12-12T12:49:12Z"}
 {"type": "message", "id": "261212-124925-31db", "target": "6168543054", "title": "📝 Draft ready (review karo): TeePublic design x4", "ok": true, "detail": "", "ts": "2026-12-12T12:49:26Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T12:51:38Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: OpenAI to explore setting up global AI Centre of Excellence ) - post BLOCK", "ts": "2026-12-12T12:53:44Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T12:53:44Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T12:53:44Z"}
+{"type": "campaign_start", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "topic: Sustainable AI: Tools, frameworks and best practic - 6h window, sab content works isko use karenge", "ts": "2026-12-12T12:53:45Z"}
+{"type": "polish_empty", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-12T12:56:33Z"}
+{"type": "manager_escalate", "id": "stars_paid_content", "work": "stars_paid_content", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T12:56:36Z"}
