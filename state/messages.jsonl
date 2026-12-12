@@ -1,43 +1,3 @@
-{"type": "last_brain_guard", "id": "gemini", "work": "gemini", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T09:50:47Z"}
-{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: AI Is Creating 2 Kinds Of Workers: One Is Getting Richer, Ot) - post BLOCK", "ts": "2026-12-12T09:51:13Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Is Creating 2 Kinds Of Workers: One Is Getting ", "ts": "2026-12-12T09:51:13Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Is Creating 2 Kinds Of Workers: One Is Getting ", "ts": "2026-12-12T09:51:13Z"}
-{"type": "campaign_start", "id": "telegram_channel", "work": "telegram_channel", "detail": "topic: RGNUL National Conference on AI-Driven Finance, Da - 6h window, sab content works isko use karenge", "ts": "2026-12-12T09:51:15Z"}
-{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: RGNUL National Conference on AI-Driven Finance, Data Governa) - post BLOCK", "ts": "2026-12-12T09:52:14Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: RGNUL National Conference on AI-Driven Finance, Da", "ts": "2026-12-12T09:52:14Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): RGNUL National Conference on AI-Driven Finance, Da", "ts": "2026-12-12T09:52:14Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: Dario Amodei wants to destroy open LLMs through the TRACE Ac) - post BLOCK", "ts": "2026-12-12T09:53:12Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Dario Amodei wants to destroy open LLMs through th", "ts": "2026-12-12T09:53:12Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI Selloff Creates Opportunity in Uranium Stocks - WSJ) - post BLOCK", "ts": "2026-12-12T09:53:15Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T10:00:12Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10291 chars)", "ts": "2026-12-12T10:00:17Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T10:10:06Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T10:10:06Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T10:10:06Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T10:30:46Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10067 chars)", "ts": "2026-12-12T10:30:52Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T10:35:54Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T10:35:54Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T10:35:54Z"}
-{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua", "ts": "2026-12-12T10:56:04Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T10:57:38Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10021 chars)", "ts": "2026-12-12T10:57:42Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T10:59:53Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T10:59:53Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T10:59:53Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): {\"verdict\": \"reject\", \"issues\": [\"No attribution to the cited research sources —", "ts": "2026-12-12T11:00:15Z"}
-{"type": "post_gate_pass", "id": "social", "work": "social", "detail": "final gate approve", "ts": "2026-12-12T11:00:56Z"}
-{"type": "drafted", "id": "social", "work": "social", "detail": "Post to social: NDTV research confirms AI's widening wage gap — to", "ts": "2026-12-12T11:00:56Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4hqwlzuwa2z (8/8 keywords, 451 chars)", "ts": "2026-12-12T11:00:59Z"}
-{"type": "message", "id": "261212-110059-9f88", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Post to social: NDTV research confirms AI's widening wage gap — to", "ok": true, "detail": "", "ts": "2026-12-12T11:00:59Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: OpenAI to explore setting up global AI Centre of E - 6h window, sab content works isko use karenge", "ts": "2026-12-12T11:13:36Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T11:13:37Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T11:13:47Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T11:14:09Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T11:14:09Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T11:14:19Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T11:28:21Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (9717 chars)", "ts": "2026-12-12T11:28:25Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T11:29:54Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T11:29:54Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T11:29:54Z"}
@@ -398,3 +358,43 @@
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T15:46:00Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T15:46:00Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T15:46:00Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T16:02:27Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T16:02:27Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T16:02:27Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Duplicate content: The opening paragraph about 'hitting a wall' and 'repetitive work' is recycled from the author's 2023 - usi waqt remake", "ts": "2026-12-12T16:08:10Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-12T16:09:09Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: How Diplomats See the World", "ts": "2026-12-12T16:09:09Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Duplicate content: The 'Core Mental Model' section reuses the 'Interests Over Positions' framework from Fisher et al.'s  - usi waqt remake", "ts": "2026-12-12T16:13:04Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): How Diplomats See the World", "ts": "2026-12-12T16:14:06Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: External Affairs Minister Jaishankar highlights potential of) - post BLOCK", "ts": "2026-12-12T16:16:06Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): External Affairs Minister Jaishankar highlights po", "ts": "2026-12-12T16:16:06Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-12T16:17:01Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: How Diplomats See the World", "ts": "2026-12-12T16:17:01Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: How Diplomats See the World) - post BLOCK", "ts": "2026-12-12T16:18:07Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How Diplomats See the World", "ts": "2026-12-12T16:18:07Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How Diplomats See the World", "ts": "2026-12-12T16:18:07Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Earning motivation design", "ts": "2026-12-12T16:18:56Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: In AI-powered cyberattacks, it’s all about speed - - 6h window, sab content works isko use karenge", "ts": "2026-12-12T16:18:56Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: In AI-powered cyberattacks, it’s all about speed - CNN) - post BLOCK", "ts": "2026-12-12T16:20:00Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: In AI-powered cyberattacks, it’s all about speed -", "ts": "2026-12-12T16:20:00Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): In AI-powered cyberattacks, it’s all about speed -", "ts": "2026-12-12T16:20:00Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: Search smuggling: AI rigs its research to prove it - 6h window, sab content works isko use karenge", "ts": "2026-12-12T16:20:00Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:20:01Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:20:11Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:20:31Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:20:32Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:20:42Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:21:02Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:21:02Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:21:12Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:21:33Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:21:33Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:21:43Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:22:03Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:22:14Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:22:34Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:22:44Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 11/40, queue total 10, bank total 7", "ts": "2026-12-12T16:23:05Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The opening paragraph rephrases the same 'd", "ts": "2026-12-12T16:23:14Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T16:26:27Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10610 chars)", "ts": "2026-12-12T16:26:30Z"}
