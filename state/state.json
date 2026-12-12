@@ -30,7 +30,7 @@
     "telegram_channel": 1797051476.841184,
     "stars_paid_media": 1797058222.0335133,
     "star_subscriptions": 1797066822.4036257,
-    "suggested_posts": 1796901140.601085,
+    "suggested_posts": 1797066822.4036257,
     "ads_revenue": 1796927996.5045595,
     "affiliate_deals": 1797051476.841184,
     "printify": 1796992812.0855937,
@@ -84,7 +84,8 @@
       "telegram_channel": 1,
       "affiliate_deals": 1,
       "buttondown": 1,
-      "star_subscriptions": 1
+      "star_subscriptions": 1,
+      "suggested_posts": 1
     },
     "posted": {
       "social": 2,
