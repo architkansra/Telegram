@@ -1,6 +1,3 @@
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T09:43:25Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: AI Selloff Creates Opportunity in Uranium Stocks - - 6h window, sab content works isko use karenge", "ts": "2026-12-12T09:46:12Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: AI Selloff Creates Opportunity in Uranium Stocks - WSJ) - post BLOCK", "ts": "2026-12-12T09:49:30Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Selloff Creates Opportunity in Uranium Stocks -", "ts": "2026-12-12T09:49:30Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Selloff Creates Opportunity in Uranium Stocks -", "ts": "2026-12-12T09:49:30Z"}
 {"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: AI Is Creating 2 Kinds Of Workers: One Is Getting  - 6h window, sab content works isko use karenge", "ts": "2026-12-12T09:49:32Z"}
@@ -398,3 +395,6 @@
 {"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake ka", "ts": "2026-12-12T15:32:19Z"}
 {"type": "manager_escalate", "id": "stars_paid_content", "work": "stars_paid_content", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content contains repeated or recycled phrasing that mirrors the source ", "ts": "2026-12-12T15:32:19Z"}
 {"type": "live_delete_fail", "id": "devto", "work": "devto", "detail": "t.me link nahi - auto-delete possible nahi", "ts": "2026-12-12T15:33:51Z"}
+{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post remake par brains down - bina voting post nahi hoga", "ts": "2026-12-12T15:34:13Z"}
+{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/sustainable-ai-tool", "ts": "2026-12-12T15:35:21Z"}
+{"type": "live_delete_fail", "id": "devto", "work": "devto", "detail": "t.me link nahi - auto-delete possible nahi", "ts": "2026-12-12T15:35:21Z"}
