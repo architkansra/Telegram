@@ -1,9 +1,9 @@
-📊 MASTER REPORT — 12 Dec 2026, 14:58 IST (har 30 min) | build c2dfd52
+📊 MASTER REPORT — 12 Dec 2026, 15:30 IST (har 30 min) | build c2dfd52
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (15 min pehle run)
-⚙️ Last Actions: in_progress, 15 min pehle
+🤖 Bot: ALIVE (1 min pehle run)
+⚙️ Last Actions: in_progress, 46 min pehle
 🔁 Runs 24h: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
@@ -11,25 +11,25 @@
 📊 Aaj: posted 4 / failed 0 / draft 0 (planned ~55)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 98 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brain 24h: 🔴 104 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, GitHub)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x98, auditor x80, stars_paid_media x34) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x104, auditor x80, stars_paid_media x32) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
    ⚠️ pending manual kaam: 79 (/reminders se list)
-   ⚠️ escalations pending (human/manual): telegraph x13, telegram_channel x13, stars_paid_media x13, affiliate_deals x13, auditor x13, pinterest x12
+   ⚠️ escalations pending (human/manual): telegram_channel x13, stars_paid_media x13, affiliate_deals x13, auditor x13, suggestion_manager x12, telegraph x9
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🧑‍💼 MANAGERS (1 works me dikkat, 1 theek):
-   🔴 wordpress (5/day): 0✓/0✗, 14h se run nahi
+   🔴 wordpress (5/day): 0✓/0✗, 15h se run nahi
    🟢 Theek: bluesky (6/day)
    🔗 bluesky (6/day): 1✓ - https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4henznyoq2
 
@@ -40,13 +40,13 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | #   | WORK                | POSTS   | ATTEMPTED     | QUEUE IN  | FAIL   | WAJAH (HAR FAIL KA REASON)                 |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 1   | devto               | 0/6     | 🔴 0 of 2      | -         | -      | kharab live post x17; gate reject x3       |
+   | 1   | devto               | 0/6     | 🔴 0 of 2      | -         | -      | kharab live post x15; gate reject x3       |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 2   | hashnode            | 0/5     | 🔴 0 of 1      | -         | -      | gate reject x4                             |
+   | 2   | hashnode            | 0/5     | 🔴 0 of 2      | -         | -      | gate reject x7                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 3   | pinterest           | 0/5     | 🔴 0 of 1      | -         | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
+   | 3   | pinterest           | 0/5     | 🔴 0 of 2      | -         | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 4   | telegraph           | 0/4     | 🔴 0 of 2      | -         | -      | kharab live post x26; gate reject x1       |
+   | 4   | telegraph           | 0/4     | 🔴 0 of 2      | -         | -      | kharab live post x25; gate reject x1       |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 5   | wordpress           | 0/1     | -             | ~9h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -54,9 +54,9 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 7   | buttondown          | 0/1     | 🔴 0 of 1      | -         | -      | gate reject x3                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 8   | telegram_channel    | 0/5     | 🔴 0 of 1      | -         | -      | kharab live post x13; gate reject x2       |
+   | 8   | telegram_channel    | 0/5     | 🔴 0 of 2      | -         | -      | kharab live post x11; gate reject x4       |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 9   | stars_paid_media    | 0/4     | 🔴 0 of 2      | -         | -      | kharab live post x29; gate reject x2       |
+   | 9   | stars_paid_media    | 0/4     | 🔴 0 of 2      | -         | -      | kharab live post x28; gate reject x2       |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 10  | star_subscriptions  | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -64,7 +64,7 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 12  | ads_revenue         | 0/1     | 🔴 0 of 1      | -         | -      | gate reject x3; draft retry x2             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 13  | affiliate_deals     | 0/5     | 🔴 0 of 1      | -         | -      | kharab live post x5; gate reject x2        |
+   | 13  | affiliate_deals     | 0/5     | 🔴 0 of 2      | -         | -      | kharab live post x4; gate reject x4        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 14  | teepublic           | 0/1     | -             | ~3h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -78,13 +78,13 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 19  | mini_app            | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   |     | TOTAL DIN           | 1       | 1 of 21       | -         | -      | aaj ka total (sab 19 works)                |
+   |     | TOTAL DIN           | 1       | 1 of 25       | -         | -      | aaj ka total (sab 19 works)                |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x16, audit_process x10, no_draft x9
-   events: manager_escalate x170, draft_retry x14, radar_source x3, gate_reject x3, topic_block x3
+💣 BOMBS 24h: 60 total - brain x18, audit_process x10, no_draft x8
+   events: manager_escalate x150, draft_retry x14, gate_reject x7, topic_block x7, radar_source x6
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -113,16 +113,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 14:41 IST | Focus: WORLD/MARKET RADAR | Independent reports: 4/13 | Round: 184
+Updated: 15:30 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/13 | Round: 175
 
 ### nim
-1. **Brain + auditor bombs (30 total) fix karo pehle** — ye core intelligence aur quality gate hain, inke bina sab hands-free fail hoga; auto-retry + fallback logic deploy karo aaj hi
-2. **Content angle "AI writing" se "Human-AI collaboration" pe shift karo** — anti-AI sentiment badh raha hai, works ko "human-enhanced, AI-accelerated" frame karo taaki platform algorithms reject na karein
-3. **TRACE Act / open LLM compliance filter add karo** — regulatory risk hai, auto-scan karo har draft mein ki koi banned model/output pattern toh nahi use ho raha
-4. **Energy/AI infrastructure + cybersecurity topics inject karo** — market radar se ye 2 trends hot hain, blog/devto/hashnode works ke topic pool mein auto-add karo
-**Sabse toota hua: Brain (16) + Auditor (14) bombs = 30 core failures** — decision-making aur quality control dono hi crash ho rahe hain, system blind aur deaf chal raha hai
+1. **Pre-publish validation pipeline**: Har post se pehle automated checklist run kare - broken links, missing images, character limits, platform-specific formatting, duplicate check, SEO tags - fail ho to auto-reject + retry with fix, koi human review nahi.
+2. **Cross-brain consensus gate**: 4 brains hain, publish se pehle minimum 2 brains se "green signal" mangao via internal vote; agar disagreement ho to auto-escalate to master brain for tie-break, phir bhi fail to draft me wapas.
+3. **Post-publish verification + auto-rollback**: Post hone ke 5 min baad API se verify karo ki live hai, correct URL, correct content, no 404/errors; verification fail ho to auto-delete + re-queue with alert, zero manual intervention.
+**Sabse toota**: Brain system (25 bombs) + audit layer (24 combined) - core intelligence aur quality control dono fail ho rahe hain, isliye galat content post hone ka risk 
 ### groq
-**Most broken right now:** The **brain** module is spiking (16 errors) – it’s the bottleneck that’s causing cascade failures across all works.  
+**Most broken right now:** The **brain** module (25 errors) is the single biggest failure point, causing cascade bugs across all works.  
+**Hands‑free guard checklist (priority order):**  
 
 ━━━━━━━━━━━━━━━━━━━━
 
