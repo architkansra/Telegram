@@ -1,18 +1,18 @@
-📊 MASTER REPORT — 12 Dec 2026, 16:00 IST (har 30 min) | build efb0a3b
+📊 MASTER REPORT — 12 Dec 2026, 16:27 IST (har 30 min) | build db29e95
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🤖 Bot: ALIVE (1 min pehle run)
-⚙️ Last Actions: in_progress, 26 min pehle
-🔁 Runs 24h: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua
-⏳ Queued: 0
+⚙️ Last Actions: in_progress, 2 min pehle
+🔁 Runs 24h: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 4 / failed 0 / draft 0 (planned ~55)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
 🧠 Brain 24h: 🔴 104 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
@@ -24,7 +24,7 @@
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
    ⚠️ pending manual kaam: 79 (/reminders se list)
-   ⚠️ escalations pending (human/manual): telegram_channel x13, stars_paid_media x13, affiliate_deals x13, auditor x13, suggestion_manager x12, brain x9
+   ⚠️ escalations pending (human/manual): stars_paid_media x13, affiliate_deals x13, auditor x13, suggestion_manager x12, telegram_channel x9, brain x9
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -81,8 +81,8 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x18, audit_process x10, no_draft x8
-   events: manager_escalate x145, draft_retry x14, radar_source x9, gate_reject x7, topic_block x7
+💣 BOMBS 24h: 60 total - brain x17, audit_process x10, no_draft x8
+   events: manager_escalate x140, draft_retry x14, radar_source x12, gate_reject x7, topic_block x7
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -111,16 +111,12 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 16:00 IST | Focus: BUG HUNT | Independent reports: 2/13 | Round: 174
+Updated: 16:27 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 1/13 | Round: 161
 
 ### nim
-**Most broken right now:** Brain system (26 errors) — central decision-maker for all 21 works is crashing repeatedly, cascading failures downstream.
-**Top 3 fixes (priority order):**
-1. **Brain resilience layer** — wrap every brain call with retry (3x exponential backoff), structured JSON schema validation, and fallback prompt template; kills 28% of total bombs instantly.
-2. **Auditor decoupling** — auditor/audit_process (24 combined) fail because they expect exact brain output format; add intermediate adapter that normalizes brain output to fixed schema before audit runs; kills another 26% of bombs.
-3. **Pre-flight draft guard** — no_draft (9 errors) wastes cycles; add 1-line check at work start: `if not draft_exists(work_id): skip_and_alert()`; prevents 9 empty runs per day.
-### groq
-**Most broken right now:** The **brain** component is throwing 26 errors – it’s the biggest single source of failures and likely cascading into many other works.  
+1. **Pre-publish Quality Gate**: Har work ke `publish()` se pehle mandatory `validate()` step jisme content hash check, duplicate detection, broken link scan, character limit enforcement, aur required fields (title, tags, canonical URL) verify hote hain - fail hone par auto-retry with backoff, 3 baar fail toh work skip + alert.
+2. **Cross-Manager Consensus Check**: Koi bhi content live jane se pehle `audit_manager` + `account_watcher` + `live_manager` ke latest reports ka automated consensus chahiye - agar koi bhi manager "BANI" report me error flag karta hai (jaise aaj 94 bombs), toh publish block hota hai aur work `quarantine` queue me chala jata hai auto-fix ke liye.
+3. **Idempotency + Rollback Guard**: Har publish action ka unique `execution_id` + content fingerprint store hota hai. Duplicate fingerprint detect hone par (same content, same platform, 24h window) auto-skip. Failed pu
 
 ━━━━━━━━━━━━━━━━━━━━
 
