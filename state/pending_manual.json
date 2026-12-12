@@ -78,12 +78,12 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Rewrite the post to provide a coherent, complete description of the AI Earning Tips offering, ensuring proper grammar, punctuation, and a cl",
+      "title": "[live:telegram_channel] Replace embed code with actual post text/media from telegram post saanchitagents/17",
       "category": "fix_order",
       "since": "2026-12-11T09:17:06Z",
       "last_reminded": 1797077023.2531886,
       "status": "open",
-      "last_seen": "2026-12-12T00:00:54Z"
+      "last_seen": "2026-12-12T14:52:19Z"
     },
     {
       "id": "user:9a727793f79f",
@@ -651,6 +651,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-12T14:50:37Z",
+  "updated": "2026-12-12T14:52:51Z",
   "last_digest": 1797077023.2523432
 }
