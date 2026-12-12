@@ -1,20 +1,20 @@
-📊 MASTER REPORT — 12 Dec 2026, 11:09 IST (har 30 min) | build 8a734e4
+📊 MASTER REPORT — 12 Dec 2026, 11:21 IST (har 30 min) | build 7ae0db6
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (1 min pehle run)
-⚙️ Last Actions: in_progress, 79 min pehle
-🔁 Runs 24h: 6 ok / 0 fail / 23 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
-⏳ Queued: 1
+🤖 Bot: ALIVE (2 min pehle run)
+⚙️ Last Actions: in_progress, 3 min pehle
+🔁 Runs 24h: 5 ok / 0 fail / 24 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
+⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 2 / failed 0 / draft 0 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
 🧠 Brain 24h: 🔴 101 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
-⏰ Missed: wordpress (10h)
+⏰ Missed: wordpress (11h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
@@ -23,15 +23,14 @@
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 41 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
-   ⚠️ overdue works: wordpress (10h)
+   ⚠️ overdue works: wordpress (11h)
    ⚠️ escalations pending (human/manual): telegram_channel x20, stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🧑‍💼 MANAGERS (1 works me dikkat, 0 theek):
-   🔴 wordpress (5/day): 0✓/0✗, 10h se run nahi
+   🔴 wordpress (5/day): 0✓/0✗, 11h se run nahi
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -65,14 +64,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 11:09 IST | Focus: WORLD/MARKET RADAR | Independent reports: 1/13 | Round: 177
+Updated: 11:21 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 2/13 | Round: 161
 
 ### nim
-1. **Brain module ko priority #1 fix karo** — 15 bombs + cascade failures (auditor 11, audit_process 3, suggestion_manager 2) dikha rahe hain core decision engine hi toot gaya hai
-2. **Auto-retry + circuit breaker lagao transient errors pe** — devto, hashnode, telegraph, pages ke 6 bombs temporary network/API hain, exponential backoff se 80% khud solve honge bina manual touch
-3. **"AI creativity weakness" angle pe 3-work auto-pipeline banao** — news #3 + #6 (GPT-6.3) ka use karke: blog + devto + hashnode ek saath, zero-approval, "human edge" positioning se traffic pull karega
-4. **TRACE Act / open LLM regulatory watchdog bot deploy karo** — news #7 ka risk: future content bans se bachne ke liye auto-flag compliance issues in draft stage, hands-free legal shield
-**Sabse toota hua: Brain module (15 bombs) — decision engine hi fail ho raha toh poora system andha chal raha hai**
+1. **Pre-publish validator pipeline**: Har work ke post hone se pehle mandatory 3-layer check chalao - (a) schema validation (required fields, char limits, media URLs), (b) duplicate/content-hash check against last 30 days, (c) platform-specific rule engine (Dev.to tags, Hashnode canonical, Telegram markdown) - ye sab automated, zero-human, fail-fast.
+2. **Auditor-brain bomb circuit breaker**: Auditor (11 bombs) aur brain (15 bombs) sabse bade culprits hain - inke output par "confidence score" lagao; agar score < 0.95 to auto-quarantine + retry with stricter prompt, 3 retries ke baad work ko skip karke next cycle me daalo, alert bhejo.
+3. **Idempotency + rollback keys**: Har publish action ka unique idempotency key (work_id + cycle + content_hash) store karo; agar same key dobara aaye to skip; agar post hoke bhi platform error aaye (4xx/5xx) to auto-delete/revert via platform API + loc
+### zai
+1. Pre-posting content validation guard jo grammar, format aur platform-specific requirements check kare before posting.
+2. Automated cross-platform consistency checker jo sab platforms pe content quality aur brand voice maintain kare.
+3. Resource availability verification jo images, links aur APIs sabsehle post kare.
 
 ━━━━━━━━━━━━━━━━━━━━
 
