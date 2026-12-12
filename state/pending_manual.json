@@ -1,12 +1,21 @@
 {
   "items": [
     {
+      "id": "setup:brain:modelscope_kimi: http 403",
+      "title": "brain: setup/secret fail - modelscope_kimi: HTTP 403",
+      "category": "setup",
+      "since": "2026-12-12T23:35:44Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "setup:brain:modelscope: http 403",
       "title": "brain: setup/secret fail - modelscope: HTTP 403",
       "category": "setup",
       "since": "2026-12-12T22:45:51Z",
       "last_reminded": 1797115551.9657445,
-      "status": "open"
+      "status": "done",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:bluesky:brains ne approve nahi kiya (topic: claude ai secretly rever",
@@ -60,12 +69,12 @@
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Remove the incomplete post and replace it with a fully written, coherent article.",
+      "title": "[live:devto] Restore the missing remainder of the post and verify the published article has a complete ending.",
       "category": "fix_order",
       "since": "2026-12-11T10:51:10Z",
       "last_reminded": 1797077023.2531886,
       "status": "open",
-      "last_seen": "2026-12-12T22:45:23Z"
+      "last_seen": "2026-12-12T23:35:19Z"
     },
     {
       "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
@@ -641,16 +650,8 @@
       "since": "2026-12-11T04:35:01Z",
       "last_reminded": 1797052626.2653804,
       "status": "open"
-    },
-    {
-      "id": "user:1796963501",
-      "title": "[live:stars_paid_media] Replace embed code with actual post text/media or delete this broken publish",
-      "category": "fix_order",
-      "since": "2026-12-11T04:31:41Z",
-      "last_reminded": 1797052626.2653804,
-      "status": "open"
     }
   ],
-  "updated": "2026-12-12T22:45:51Z",
+  "updated": "2026-12-12T23:35:44Z",
   "last_digest": 1797115551.9650686
 }
