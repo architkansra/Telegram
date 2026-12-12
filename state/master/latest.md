@@ -1,18 +1,18 @@
-📊 MASTER REPORT — 12 Dec 2026, 17:49 IST (har 30 min) | build 75c793b
+📊 MASTER REPORT — 12 Dec 2026, 18:09 IST (har 30 min) | build b30c7b0
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🤖 Bot: ALIVE (1 min pehle run)
-⚙️ Last Actions: in_progress, 32 min pehle
-🔁 Runs 24h: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua
-⏳ Queued: 1
+⚙️ Last Actions: in_progress, 1 min pehle
+🔁 Runs 24h: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua
+⏳ Queued: 0
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 5 / failed 0 / draft 0 (planned ~55)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
 🧠 Brain 24h: 🔴 107 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
@@ -24,7 +24,7 @@
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
    ⚠️ pending manual kaam: 79 (/reminders se list)
-   ⚠️ escalations pending (human/manual): auditor x13, suggestion_manager x12, expiry x9, pages x8, audit_process x7, brain x5
+   ⚠️ escalations pending (human/manual): auditor x13, suggestion_manager x12, expiry x9, pages x8, audit_process x7, blog_article x4
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -82,7 +82,7 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 ━━━━━━━━━━━━━━━━━━━━
 
 💣 BOMBS 24h: 60 total - brain x17, audit_process x12, no_draft x10
-   events: manager_escalate x110, radar_source x24, draft_retry x18, gate_reject x7, topic_block x7
+   events: manager_escalate x108, radar_source x24, draft_retry x18, pace_override_stale x8, gate_reject x7
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -111,14 +111,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 17:48 IST | Focus: WORLD/MARKET RADAR | Independent reports: 1/13 | Round: 177
+Updated: 18:09 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 2/13 | Round: 161
 
 ### nim
-**Most broken:** Brain component failing 30x - core decision engine down, causing cascade failures across auditor (14), audit_process (12), no_draft (11)
-1. **Fix brain bombs first** - 30 failures mean zero intelligence for 21 works, everything else is symptom
-2. **Pivot all content to "human expertise amplified by AI"** - market rejecting pure AI writing (New Atlantis), Zerodha CTO confirms human seniority crisis
-3. **Add Portable Markdown export to every blog/devto/hashnode work** - emerging standard (source #8), zero-effort differentiator for readers
-4. **Build Telangana AI hub affiliate pipeline** - OpenAI setting up Centre of Excellence (source #6), first-mover geographic advantage for Indian audience
+1. **Pre-publish validation pipeline** - Har work ke publish se pehle automated gates: char limit, link alive check, image alt-text, hashtag count, platform rules. Fail fast, zero manual review.
+2. **Cross-reference fact checker** - Claims/numbers/links ko trusted APIs/cached data se auto-verify before post. Mismatch = bomb + auto-quarantine, bina human ke.
+3. **Idempotency fingerprint guard** - Content ka normalized hash banao, 7-din history se match karo. Duplicate fingerprint = auto-skip across all platforms/cycles.
+**Sabse toota:** Brain (30) + Auditor (14) = 44/103 errors core intelligence layer se - "thinking" components hallucinate/galat output dete hain jo downstream works inherit kar lete hain.
+### groq
+**Sabse zyada broken right now:** Brain‑level errors (30) are spiking – the core decision engine is dropping malformed payloads before they reach the posting modules.  
+**Hands‑free guard checklist (priority order)**  
 
 ━━━━━━━━━━━━━━━━━━━━
 
