@@ -1,4 +1,3 @@
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 30 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T16:44:01Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content appears truncated and contains disjointed fragments, making it unreadable and incomplete.", "heal": "Rewrite the post to provide a clear, complete description of the AI Earning Tips offer, including a proper title, concise summary, and functional links. Ensure the text is human‑written, free of broken sentences, and ful", "ts": "2026-12-11T16:44:50Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 35 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T16:48:39Z"}
 {"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-11T16:49:01Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T16:23:05Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — clearly truncated/incomplete.", "heal": "Republish the complete article with the full CodeCarbon explanation and any remaining sections.", "ts": "2026-12-12T16:25:49Z"}
 {"type": "error", "work": "devto", "detail": "live manager: garbled - The post ends abruptly mid-sentence, indicating incomplete content.", "heal": "Remove the post from the live feed.", "ts": "2026-12-12T16:31:24Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 31 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-12T16:33:20Z"}
