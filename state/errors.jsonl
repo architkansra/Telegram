@@ -1,16 +1,3 @@
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-11T15:05:57Z"}
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-11T15:05:57Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-11T15:05:58Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-11T15:05:58Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 35 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:07:10Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:08:31Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content is incoherent and appears cut‑off, making it unreadable and unusable.", "heal": "Remove the post from the live feed and replace it with a properly formatted, complete version if needed.", "ts": "2026-12-11T15:08:38Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 38 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:10:19Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 40 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:12:06Z"}
-{"type": "error", "work": "devto", "detail": "live manager: duplicate - The post from devto is a duplicate of the post from telegraph.", "heal": "Remove the duplicate post from devto.", "ts": "2026-12-11T15:12:31Z"}
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-11T15:13:32Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 43 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:14:45Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: broken - The article text is abruptly cut off mid‑sentence (“six mon”), indicating a broken or incomplete post.", "heal": "Remove the post from the live feed and replace it with a complete, properly formatted version once the full content is available.", "ts": "2026-12-11T15:14:59Z"}
 {"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-11T15:15:13Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 45 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:16:50Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post text is incomplete and contains awkward phrasing, making it unclear and difficult to read.", "heal": "Rewrite the post to be clear, complete, and human‑friendly: remove duplicated fragments, add proper punctuation, and ensure the call‑to‑action is concise and engaging.", "ts": "2026-12-11T15:24:31Z"}
@@ -398,3 +385,16 @@
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: OpenAI to explore setting up global AI Centre of Excellence ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T12:53:44Z"}
 {"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-12T12:56:18Z"}
 {"type": "error", "work": "stars_paid_content", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-12T12:56:33Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:43:33Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:44:04Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Sustainable AI: Tools, frameworks and best practices in 2026) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T13:46:06Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:47:09Z"}
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Claude AI Secretly Reversed Human Memory Edits: What Was It ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T13:47:42Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:48:46Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:49:49Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:50:19Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:50:50Z"}
+{"type": "error", "work": "audit_process", "detail": "buttondown — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T13:52:02Z"}
+{"type": "error", "work": "audit_process", "detail": "hashnode — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T13:52:03Z"}
+{"type": "error", "work": "audit_process", "detail": "pinterest — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T13:52:03Z"}
+{"type": "error", "work": "audit_process", "detail": "wordpress — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T13:52:03Z"}
