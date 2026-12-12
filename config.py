@@ -51,6 +51,10 @@ TYPHOON_API_KEY = os.getenv("TYPHOON_API_KEY", "")
 MODELSCOPE_API_KEY = os.getenv("MODELSCOPE_API_KEY", "")
 ZEN_API_KEY = os.getenv("ZEN_API_KEY", "")
 SARVAM_API_KEY = os.getenv("SARVAM_API_KEY", "")
+MEDIUM_TOKEN = os.getenv("MEDIUM_TOKEN", "")
+MASTODON_TOKEN = os.getenv("MASTODON_TOKEN", "")
+MASTODON_BASE = os.getenv("MASTODON_BASE", "https://mastodon.social")
+NOSTR_NSEC = os.getenv("NOSTR_NSEC", "")
 RAPIDAPI_OWNER_ID = os.getenv("RAPIDAPI_OWNER_ID", "")
 RAPIDAPI_PLATFORM_URL = os.getenv(
     "RAPIDAPI_PLATFORM_URL", "https://platformv.p.rapidapi.com/v1/apis/rapidapi-file/admin"

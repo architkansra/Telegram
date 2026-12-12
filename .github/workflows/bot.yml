@@ -92,6 +92,10 @@ jobs:
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
           RAPIDAPI_OWNER_ID: ${{ secrets.RAPIDAPI_OWNER_ID }}
           MINI_APP_URL: ${{ secrets.MINI_APP_URL }}
+          MEDIUM_TOKEN: ${{ secrets.MEDIUM_TOKEN }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          MASTODON_BASE: ${{ secrets.MASTODON_BASE }}
+          NOSTR_NSEC: ${{ secrets.NOSTR_NSEC }}
       - name: Run one bot cycle
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.mode }}" = "firedrill" ]; then

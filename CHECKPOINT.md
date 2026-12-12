@@ -3735,6 +3735,38 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R200 - HATMASTER Day-2 rollout: IndexNow + Medium + Mastodon + Nostr (22 works)
+
+**User order:** "day 2 jaro will do day 1 after you finish day 2" - 30-day FREE MARKETING MASTER PLAN ka Day-2 autopilot build (Day-1 manual user karega).
+
+**Naye 3 works (CATALOG 19 -> 22):**
+- `medium` - Medium article (MEDIUM_TOKEN, Medium API v1, markdown + tags, 17280s)
+- `mastodon` - Mastodon post (MASTODON_TOKEN + MASTODON_BASE default mastodon.social, 480-char public status, 14400s)
+- `nostr` - Nostr post (KEYLESS - nostr_lane.py naya module)
+
+**nostr_lane.py (pure stdlib, koi dependency nahi):**
+- BIP-340 schnorr signing pure python me (official BIP-340 test vectors se VERIFIED - v1/v2 exact match)
+- NIP-19 nsec bech32 decode (NIP-19 test vector se VERIFIED)
+- Minimal WebSocket client (stdlib socket+ssl) - free relays: relay.damus.io, nos.lol, relay.nostr.band
+- KEY FIX relay live-test me mila: sig event id pe sign hona chahiye, payload pe nahi (NIP-01) - fix ke baad LIVE CONFIRMED: damus + nos.lol ne real post accept kiya
+- Key source: NOSTR_NSEC env (secret) -> warna state["nostr_sk"] me generated keypair persist (zero cost)
+
+**IndexNow wire (executors.py):**
+- WordPress publish success pe `_indexnow_submit(link)`: state me 32-hex key generate/persist, key file WordPress media me `{key}.txt` upload -> keyLocation (link me key ho tabhi), `api.indexnow.org/IndexNow` POST (host+key+urlList)
+- keyLocation cache (state["indexnow_key_location"]) - re-upload nahi
+- Fail = non-blocking (event `indexnow_ping`/`indexnow_key_location_fail`, posting kabhi nahi rukti)
+
+**bot.yml:** run env block me MEDIUM_TOKEN, MASTODON_TOKEN, MASTODON_BASE, NOSTR_NSEC secrets wired.
+
+**Verify:** py_compile OK, bomb_scan 0, inline tests SAB PASS (medium/mastodon missing-key + happy-path fake dispatch, nostr live-post path + sk persist, indexnow 3 behaviors, BIP-340 vectors, frame parser, NIP-19 vector).
+
+**MANUAL WORK LIST (user, 1-time):**
+1. Medium integration token - medium.com/me/settings/security -> Integration tokens -> naya token -> GitHub Secrets me MEDIUM_TOKEN
+2. Mastodon token - mastodon.social -> Preferences -> Development -> New App (read write) -> access token -> MASTODON_TOKEN (MASTODON_BASE optional)
+3. (Optional) Nostr nsec apna ho to NOSTR_NSEC me - warna bot khud keypair banake state me rakh lega (keyless)
+
+Day-1 (user): Search Console + Bing/Yandex + sitemap, GitHub profile README, Telegram directories x11.
+
 ## R198 — WORLD-NO.1 session shuru: runs-timeout core reason fix (fill 38 min + timeout 55)
 
 **User order:** World-No.1 prompt adopt — pehle haal report, fir core reason fix.
