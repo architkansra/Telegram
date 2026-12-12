@@ -1,19 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 19:48 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 19 | Events: 12 | autofix 0 / manual 0 / escalate 10
+Updated: 20:18 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 19 | Events: 17 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T20:10] live manager: garbled - The post content appears incomplete and poorly formatted, lacking clear structure and context.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Reformat the post to include a proper title, concise description, and functional links. Ensure the text is coherent, human‑written, and free of trunca
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T21:13] live manager: garbled - The post title and description are poorly formatted and contain repeated phrases, making it unreadable and confusing for readers.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the title and description to be clear, concise, and free of repetition. Ensure the post includes a proper call‑to‑action, correct links, and a
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T21:35] live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and meaning.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +41,16 @@ Errors (ledger): 19 | Events: 12 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T09:52] brains ne approve nahi kiya (topic: RGNUL National Conference on AI-Driven Finance, Data Governa) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T14:30] brains ne approve nahi kiya (topic: Beyond patching: Protecting your business against AI-enabled) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T14:47] brains ne approve nahi kiya (topic: 16-year-old ‘stayed up all night’ to build an AI side hustle) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
