@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 19:48 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 13 | Events: 6 | autofix 0 / manual 0 / escalate 10
+Updated: 20:18 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 12 | Events: 7 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T16:55] live manager: garbled - The post content is incoherent and appears cut‑off, making it unreadable and unusable for readers.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed and replace it with a properly formatted, complete version if needed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T18:13] live manager: duplicate - Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4fnibbwws2l
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 13 | Events: 6 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T09:53] brains ne approve nahi kiya (topic: Dario Amodei wants to destroy open LLMs through the TRACE Ac) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T14:34] brains ne approve nahi kiya (topic: A Statement from Cryptography Researchers) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
