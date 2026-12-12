@@ -1,4 +1,3 @@
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:23:43Z"}
 {"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:23:44Z"}
 {"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:23:54Z"}
 {"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:24:14Z"}
@@ -398,3 +397,4 @@
 {"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post remake par brains down - bina voting post nahi hoga", "ts": "2026-12-12T18:10:55Z"}
 {"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, telegraph 0/3, wordpress 0/3, stars_paid_media 0/3, affiliate_deals 0/3 - agli run me executor errors dekho", "ts": "2026-12-12T18:12:57Z"}
 {"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, telegraph 0/3, wordpress 0/3, stars_paid_media 0/3, affiliate_deals 0/3 - agli run me executor errors dekho", "ts": "2026-12-12T18:17:05Z"}
+{"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, telegraph 0/3, wordpress 0/3, stars_paid_media 0/3, affiliate_deals 0/3 - agli run me executor errors dekho", "ts": "2026-12-12T18:19:09Z"}
