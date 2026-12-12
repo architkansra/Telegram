@@ -2263,6 +2263,33 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 156 - CHUMI ROUND: ALWAYS-NEW-TOPIC CHAIN (user ka rule: purana topic naye angle se bhi nahi, hamesha bilkul naya)
+   User ne R155 ke fresh-angle fallback ko reject kiya - uska rule: purana
+   topic kabhi wapas nahi (naye angle se bhi nahi), har post ka topic
+   bilkul naya, par posting kabhi nahi rukni chahiye. Nayi 4-layer
+   fallback chain propose() me:
+   1. Radar pool (18) - seen + blocked dono filter (pehle sirf blocked tha).
+   2. Pool khali -> radar CACHE-BYPASS refetch (trending_topics refresh=True,
+      25-min cache tod ke live sources se dobara) -> filter.
+   3. Phir bhi khali -> work ke apne evergreen topics (static, fresh for
+      work) -> filter -> evergreen_topic event.
+   4. Phir bhi khali -> _brain_topics(): ek fast brain call (big=False) se 5
+      bilkul naye topic ideas, taken-list prompt me de ke ("never repeat or
+      paraphrase") -> filter -> brain_topic_gen event.
+   5. LAST RESORT (practically kabhi nahi): evergreen + month-edition suffix
+      (naya slug) - ye sirf tab jab radar x2 + evergreen + brain sab exhaust
+      ho jayein. Zero-cost, posting guaranteed chalti rahegi.
+   - radar.py: trending_topics(limit=15, refresh=False) - refresh=True cache
+     bypass karta hai.
+   - works.py: _brain_topics() helper (JSON list parse, garbage-safe empty),
+     taken = seen|blocked filter har layer pe.
+   - Verify: py_compile OK, bomb_scan 0 risky, 9/9 tests PASS (refresh param,
+     cache hit, brain-gen parse + taken-filter + garbage-safe, new-topic
+     filter seen+blocked). Note: R155 ka "fresh take" fallback hata diya gaya
+     (user rule ke khilaf tha).
+   - Watch next reports: topic_refetch / evergreen_topic / brain_topic_gen /
+     topic_pool_exhausted events; koi bhi topic dobara use na ho.
+
 ### Round 155 - CHUMI ROUND: TOPIC LOOP KILL + GHOST-POST SUPPRESSION (never-stall posting)
    Deep research (user ka order: aisa solution jo problem hamesha ke liye kaate
    aur posting kabhi na ruke). Root mechanics confirm hue:
