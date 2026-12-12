@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 10:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 102 | Events: 0 | autofix 5 / manual 0 / escalate 5
+Updated: 10:36 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 102 | Events: 0 | autofix 6 / manual 0 / escalate 4
 
 ## Fails & wajah (10 recent)
 
@@ -42,7 +42,7 @@ Errors (ledger): 102 | Events: 0 | autofix 5 / manual 0 / escalate 5
   - wajah (autofix): transient - agle run me auto-retry hoga
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
-- [2026-12-12T04:42] ollama: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
+- [2026-12-12T04:59] plugsky: ConnectTimeout
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
