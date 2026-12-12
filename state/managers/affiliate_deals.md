@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 00:02 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 9 | autofix 0 / manual 0 / escalate 10
+Updated: 01:25 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 11 | Events: 10 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T18:13] live manager: duplicate - Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4fnibbwws2l
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Delete duplicate content from live post while preserving unique value proposition
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T18:19] live manager: duplicate - Same content as telegram post 12/13, no unique value
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 10 | Events: 9 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T14:34] brains ne approve nahi kiya (topic: A Statement from Cryptography Researchers) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T19:45] brains ne approve nahi kiya (topic: Apple Store Employees Sign Customers Up for Auto-Renewing Tr) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
