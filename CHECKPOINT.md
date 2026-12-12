@@ -3186,6 +3186,30 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    effective_interval 86400 (real state), table render + TOTAL DIN OK,
    R164 escalation battery PASS (dedupe 6->1, cap 6->3).
 
+## Round 166 — OWNER-MODE: earning chain ki rukawatein, quota economy fixes
+   User ka order: owner ban ke dekho - paisa kahan atka hai, kya karoge.
+   Earning chain: content -> post -> audience -> sale. Sabse badi rukawat
+   = brain quota khatam (9/13 cooldown, 100 fail/24h) -> content nahi
+   banta -> posting zero -> earning zero. Do quota-leaks pakde:
+   1. Dead-requirement works pura pipeline jala rahe the: pinterest token
+      expired/expired-set - propose -> draft (big brain call) -> QA chain
+      -> executor 401. Har attempt ~15+ brain calls waste. FIX:
+      works.work_blocked(work) - required config key khaali YA pending
+      manual me open expiry:<KEY> item -> propose() turant
+      "requirement_skip" event ke saath return [], ek bhi brain call nahi.
+      Token re-auth hote hi (expiry item done) khud unblock.
+   2. final_post_gate 13 voters fire karta tha (cooldown wale no-op the
+      par healthy 9 ho to 9 calls/gate). FIX: _consensus_vote ab sirf
+      healthy (non-cooldown) voters se vote, cap 6 - quota ki bachat
+      ~50%/gate, fail-closed waise hi (votes khaali -> last_brain_guard
+      sweep, reject-on-doubt intact).
+   Ye 2 fix posts-per-quota-point badhate hain - wahi earning ka asli
+   lever jab tak free-tier keys reset nahi hoti. Distribution (channel
+   2 members) aur sales (gumroad/printify 0) abhi bhi user-manual.
+   Verify: py_compile OK, bomb_scan 0, imports OK, 5-test battery PASS
+   (secrets-missing, expiry-open block, expiry-done unblock, no-requires
+   unblock, voter-cap present).
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 

@@ -1,9 +1,12 @@
 import asyncio
 import hashlib
+import os
 import re
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+
+import config
 
 from agents.base import BaseAgent
 from approvals import Proposal
@@ -81,6 +84,33 @@ BIG_BRAIN_JOBS = {"article", "itchio"}
 
 CAMPAIGN_WINDOW_S = 21600
 _CAMPAIGN_KINDS = {"article", "post", "digest", "design", "premium"}
+
+
+def work_blocked(work) -> str:
+    import json as _json
+
+    missing = [k for k in (work.requires or []) if not getattr(config, k, "")]
+    if missing:
+        return f"secrets missing: {', '.join(missing)}"
+    try:
+        path = os.path.join(config.STATE_DIR, "pending_manual.json")
+        with open(path, encoding="utf-8") as handle:
+            data = _json.load(handle)
+        items = data.get("items", []) if isinstance(data, dict) else []
+        expired = [
+            k
+            for k in (work.requires or [])
+            if any(
+                str(it.get("id", "")) == f"expiry:{k}" and it.get("status", "open") == "open"
+                for it in items
+                if isinstance(it, dict)
+            )
+        ]
+        if expired:
+            return f"token EXPIRED: {', '.join(expired)} - re-auth ka intezaar, quota bachaya"
+    except Exception:
+        pass
+    return ""
 
 
 def _slug_of(text: str) -> str:
@@ -287,9 +317,15 @@ class GenericWorkAgent(BaseAgent):
         return topic
 
     async def propose(self) -> list[Proposal]:
+        import errorbox
         import state_store
 
         from radar import trending_topics
+
+        blocked_reason = work_blocked(self.work)
+        if blocked_reason:
+            errorbox.record_event("requirement_skip", self.work.name, blocked_reason)
+            return []
 
         fresh = await trending_topics(18)
         if not fresh:

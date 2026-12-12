@@ -591,9 +591,10 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
+    voters = [n for n in _VOTERS if _cooldown_ok(n)][:6]
     try:
         results = await asyncio.gather(
-            *[_call_brain_named(n, messages, prompt, system, 0.2, 400) for n in _VOTERS],
+            *[_call_brain_named(n, messages, prompt, system, 0.2, 400) for n in voters],
             return_exceptions=True,
         )
     except Exception as exc:
@@ -606,7 +607,7 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
             return fallback[0], ("" if fallback[0] else fallback[1]), True
         return False, "saare 13 brains down - koi voting nahi ho payi, post BLOCK", False
     votes = {}
-    for name, res in zip(_VOTERS, results):
+    for name, res in zip(voters, results):
         if isinstance(res, BaseException) or not res:
             continue
         parsed = _parse_verdict(final_text(res))
@@ -627,7 +628,7 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
 
     if not yes or not no:
         issues = "" if yes else "; ".join(sorted({iss for _, iss in votes.values() if iss}))[:500]
-        logging.info("consensus unanimous %d/%d -> %s", len(votes), len(_VOTERS), "approve" if yes else "reject")
+        logging.info("consensus unanimous %d/%d -> %s", len(votes), len(voters), "approve" if yes else "reject")
         return bool(yes), issues, True
 
     majority_yes = len(yes) >= len(no)
