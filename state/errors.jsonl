@@ -397,4 +397,4 @@
 {"type": "error", "work": "devto", "detail": "live manager: garbled - The post is abruptly cut off mid-sentence, indicating incomplete or corrupted content.", "heal": "Remove the post from the live feed.", "ts": "2026-12-12T15:33:51Z"}
 {"type": "error", "work": "devto", "detail": "live manager: garbled - post cut off mid-sentence", "heal": "delete", "ts": "2026-12-12T15:35:21Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "sab brains empty - is round koi independent report nahi bani", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-12T15:35:25Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-12T15:38:40Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/buttondown.md: HTTP 409", "heal": "", "ts": "2026-12-12T15:38:45Z"}
