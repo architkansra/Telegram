@@ -185,6 +185,7 @@ async def _brain_topics(work: Work, taken: set) -> list:
 
 
 MAX_DRAFT_TRIES = 3
+READY_QUEUE_MAX = 5
 
 
 async def _draft_till_pass(work: Work, topic: str, tries: int = MAX_DRAFT_TRIES) -> str:
@@ -337,16 +338,24 @@ class GenericWorkAgent(BaseAgent):
             return []
         if self.work.name == "teepublic" or self.work.kind not in PUBLIC_KINDS:
             return await self._produce()
+        if datetime.now(timezone.utc).timetuple().tm_yday % 2 == 0:
+            bank_result = await self._publish_bank()
+            if bank_result:
+                return bank_result
         state = state_store.load()
-        slot = (state.get("ready_queue") or {}).get(self.work.name)
-        if slot and self._slot_stale(state, slot):
-            errorbox.record_event(
-                "ready_slot_stale",
-                self.work.name,
-                f"slot content purana ho chuka - discard, fresh generate: {str(slot.get('topic'))[:50]}",
-            )
-            slot = None
-        if slot:
+        queue = self._queue(state)
+        while queue:
+            slot = queue[0]
+            if self._slot_stale(state, slot):
+                errorbox.record_event(
+                    "ready_slot_stale",
+                    self.work.name,
+                    f"slot content purana ho chuka - discard, fresh generate: {str(slot.get('topic'))[:50]}",
+                )
+                self._queue_drop()
+                state = state_store.load()
+                queue = self._queue(state)
+                continue
             return await self._publish_slot(slot)
         proposals = await self._produce()
         if proposals:
@@ -363,6 +372,80 @@ class GenericWorkAgent(BaseAgent):
                 )
         return proposals
 
+    async def _publish_bank(self) -> list[Proposal] | None:
+        import content_bank
+        import errorbox
+        import state_store
+
+        state = state_store.load()
+        seen = (state.get("posted_slugs") or {}).get(self.work.name, [])
+        blocked = _blocked_slugs(state)
+        topic, body = content_bank.pop(self.work.name, list(set(seen) | blocked))
+        if not body:
+            return None
+        slug = _slug_of(topic)
+        fresh = state_store.load()
+        history = fresh.setdefault("posted_slugs", {}).setdefault(self.work.name, [])
+        hashes = fresh.setdefault("content_hashes", {}).setdefault(self.work.name, [])
+        fp = _content_fp(body)
+        if slug in history or fp in hashes:
+            errorbox.record_event(
+                "bank_publish_dupe",
+                self.work.name,
+                f"bank roti abhi-abhi publish ho chuki thi - discard: {topic[:50]}",
+            )
+            return None
+        history.append(slug)
+        del history[:-50]
+        if fp not in hashes:
+            hashes.append(fp)
+            del hashes[:-20]
+        state_store.save(fresh)
+        errorbox.record_event(
+            "bank_publish",
+            self.work.name,
+            f"bank day - freezer roti publish (bank clear hoti rahegi): {topic[:50]}",
+        )
+        body_p = with_promo(self.work.kind, body)
+        proposal = Proposal(
+            id="pending",
+            job=self.work.name,
+            title=f"{self.work.label}: {topic}",
+            body=body_p,
+            payload={"slug": slug, "content": body_p, "topic": topic},
+            requires_approval=False,
+        )
+        try:
+            extra = await self._produce(bake=True)
+            if extra:
+                self._bake_next(extra)
+            await self._maybe_bake_bank()
+        except Exception as exc:
+            errorbox.record_event(
+                "bank_refill_fail",
+                self.work.name,
+                f"{type(exc).__name__} - slot/bank agle cycle bharenge",
+            )
+        return [proposal]
+
+    def _queue(self, state: dict) -> list:
+        raw = (state.get("ready_queue") or {}).get(self.work.name)
+        if isinstance(raw, list):
+            return [s for s in raw if isinstance(s, dict)]
+        if isinstance(raw, dict):
+            return [raw]
+        return []
+
+    def _queue_drop(self) -> None:
+        import state_store
+
+        state = state_store.load()
+        queue = self._queue(state)
+        if queue:
+            queue.pop(0)
+        state.setdefault("ready_queue", {})[self.work.name] = queue
+        state_store.save(state)
+
     def _slot_stale(self, state: dict, slot: dict) -> bool:
         history = (state.get("posted_slugs") or {}).get(self.work.name, [])
         hashes = (state.get("content_hashes") or {}).get(self.work.name, [])
@@ -377,11 +460,15 @@ class GenericWorkAgent(BaseAgent):
         raw_content = str(slot.get("content") or "")
         slug = str(slot.get("slug") or "")
         state = state_store.load()
-        ready = state.get("ready_queue") or {}
-        ready.pop(self.work.name, None)
-        state["ready_queue"] = ready
+        ready = state.setdefault("ready_queue", {})
+        queue = self._queue(state)
+        for i, item in enumerate(queue):
+            if item.get("slug") == slug and item.get("topic") == topic:
+                queue.pop(i)
+                break
+        ready[self.work.name] = queue
+        state_store.save(state)
         if not raw_content or not slug:
-            state_store.save(state)
             return await self._produce()
         history = state.setdefault("posted_slugs", {}).setdefault(self.work.name, [])
         hashes = state.setdefault("content_hashes", {}).setdefault(self.work.name, [])
@@ -444,7 +531,11 @@ class GenericWorkAgent(BaseAgent):
         if _content_fp(raw_content) in hashes:
             return
         ready = state.setdefault("ready_queue", {})
-        ready[self.work.name] = {"topic": topic, "content": raw_content, "slug": slug}
+        queue = self._queue(state)
+        if len(queue) >= READY_QUEUE_MAX:
+            return
+        queue.append({"topic": topic, "content": raw_content, "slug": slug})
+        ready[self.work.name] = queue
         state_store.save(state)
         errorbox.record_event(
             "ready_queue_fill",

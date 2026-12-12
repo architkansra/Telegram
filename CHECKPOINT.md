@@ -3541,6 +3541,31 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    freezer = timeless evergreen, dono naye bane hue. Bank ki "basi roti"
    problem khatam.
 
+## Round 181 — Bank Day: har 2nd day freezer se publish, queue grow (user design: "bank bas na mare, queue layer badhta rahega")
+   DATE: session R181. User ka feature: har 2nd day bank wali posts publish
+   hon — bank clear-hoti rahegi (roti basi nahi hogi), aur us din queue
+   consume nahi hoti sirf bake hoti hai = queue layer har 2nd day badhti hai.
+   IMPLEMENTED:
+   - content_bank.pop(work, taken, keep_floor=1): eligible bank files me se
+     oldest uthata hai, us slug ko content_bank_used me mark karta hai, FILE
+     DELETE karta hai (serve-and-clear). FLOOR: eligible <= 1 ho to pop nahi
+     (aakhri roti Layer 3 emergency ke liye hamesha bachi rahegi).
+   - works.py Bank Day routing: propose() me UTC day-of-year % 2 == 0 →
+     _publish_bank() pehle try hota hai; bank khali/floor/dupe = normal flow.
+   - _publish_bank(): bank roti utha ke publish (history/hash bookkeeping ke
+     saath), dupe guard (abhi-abhi publish hua bank content discard), phir
+     normal bake: slot refill + 30% evergreen bank bake.
+   - QUEUE AB MULTI-SLOT (R179 single slot se upgrade): ready_queue[work] ab
+     LIST hai (FIFO, READY_QUEUE_MAX=5 cap). _queue() normalizer purane
+     single-dict state ko bhi handle karta hai (migration-free). Normal day:
+     queue front se publish (-1) + bake append (+1) = net 0. Bank day: bank
+     se publish (queue 0 consume) + bake append (+1) = queue +1 BADHTI HAI.
+   VERIFIED: py_compile OK; bank day publish + file clear + queue growth
+   (1→2) OK; floor protection OK; cap-5 OK; 19-agent dispatch OK.
+   MATH: har 2nd day queue +1 = mahine me ~15 extra buffered posts per work.
+   Bank drain (1/bank-day) vs refill (30% of bakes) self-balancing — bank
+   khali hote hi bank days normal flow pe fall back kar dete hain.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
