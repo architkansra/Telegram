@@ -3666,6 +3666,30 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    RESULT: abhi posting PAUSED hai; warmup har 30-min cycle bharega;
    full hone pe khud resume + Telegram report me pop-up aayega.
 
+## R187 — Pause-fill continuous: ek run me poora bharo
+   User: "runs mat karo na continuously karo if possible" — R186 ka
+   budget-80 fill har run me ~10-11 items hi bana pa raha tha (produce
+   fails), to fill 5-8 cycles leta. Ab pause ke dauraan fill CONTINUOUS:
+   - run_warmup: posting_pause ON ho to budget unlimited (10^9) + 45-min
+     deadline (PAUSE_FILL_MINUTES, job timeout 50 se andar) + multi-pass
+     outer loop — jab tak _all_full() ya deadline, fail hue works agli
+     pass me dobara try hote hain.
+   - `_all_full()`: har eligible work queue 5/5 + fresh bank 4/4 (used
+     excluded). Full hote hi exit -> _pause_check resume + pop-up.
+   - Non-pause runs bilkul pehle jaise (budget-bound, single pass).
+   - concurrency group pehle se tha (cancel-in-progress: false) — lambi
+     continuous run pe agli scheduled run queue me, overlap nahi.
+   TEST-BUG NOTE: pehle test me content_bank.store arg order ulta
+   bheja tha (work, content, slug) vs real (work, topic, content) ->
+   bank kabhi nahi likha -> infinite loop dikha. REAL code ka order
+   verify kiya — sahi hai. Test fix -> sab pass.
+   VERIFIED: py_compile OK; bomb_scan 0; T1 budget-0 ke bawajood fill
+   chala (pause ignores budget); T2 dono works 5/5 queue; T3 fresh bank
+   4/4; T4 all-full exit; T5 posting_resume pop-up; T6 pause flag OFF;
+   T7 teepublic skipped; T8 event me 'pause fill' tag.
+   RESULT: pause ke dauraan ek hi run (45 min tak) me poora fill — baar
+   baar runs ka intezar khatam.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 

@@ -5,6 +5,7 @@ import time
 BUDGET = int(os.getenv("WARMUP_BUDGET", "40"))
 SLEEP_S = float(os.getenv("WARMUP_SLEEP", "2"))
 BANK_CAP = 4
+PAUSE_FILL_MINUTES = float(os.getenv("PAUSE_FILL_MINUTES", "45"))
 
 
 def _bank_count(work_name: str) -> int:
@@ -28,35 +29,52 @@ async def run_warmup(budget: int = BUDGET) -> dict:
     import state_store
     import works
 
+    state = state_store.load()
+    paused = bool(state.get("posting_pause"))
+    effective_budget = 10**9 if paused else budget
+    deadline = time.time() + PAUSE_FILL_MINUTES * 60 if paused else None
     summary = {"queue_posts": 0, "bank_posts": 0, "spent": 0, "works_skipped": []}
-    for work in works.CATALOG:
-        if summary["spent"] >= budget:
-            break
-        if work.name == "teepublic" or work.kind not in works.PUBLIC_KINDS:
-            continue
-        agent = works.GenericWorkAgent(None, None, work)
-        queue_len = len(agent._queue(state_store.load()))
-        while queue_len < works.READY_QUEUE_MAX and summary["spent"] < budget:
-            extra = await agent._produce(bake=True)
-            if not extra:
-                summary["works_skipped"].append(work.name)
+    while True:
+        for work in works.CATALOG:
+            if summary["spent"] >= effective_budget:
                 break
-            agent._bake_next(extra)
-            summary["spent"] += 1
+            if deadline and time.time() > deadline:
+                break
+            if work.name == "teepublic" or work.kind not in works.PUBLIC_KINDS:
+                continue
+            agent = works.GenericWorkAgent(None, None, work)
             queue_len = len(agent._queue(state_store.load()))
-            await asyncio.sleep(SLEEP_S)
-        bank_count = _bank_count(work.name)
-        for _ in range(BANK_CAP * 2):
-            if bank_count >= BANK_CAP or summary["spent"] >= budget:
-                break
-            ok = await agent._bake_evergreen()
-            summary["spent"] += 1
-            if not ok:
-                break
+            while queue_len < works.READY_QUEUE_MAX and summary["spent"] < effective_budget:
+                if deadline and time.time() > deadline:
+                    break
+                extra = await agent._produce(bake=True)
+                if not extra:
+                    summary["works_skipped"].append(work.name)
+                    break
+                agent._bake_next(extra)
+                summary["spent"] += 1
+                queue_len = len(agent._queue(state_store.load()))
+                await asyncio.sleep(SLEEP_S)
             bank_count = _bank_count(work.name)
-            await asyncio.sleep(SLEEP_S)
-        summary["queue_posts"] += queue_len
-        summary["bank_posts"] += bank_count
+            for _ in range(BANK_CAP * 2):
+                if bank_count >= BANK_CAP or summary["spent"] >= effective_budget:
+                    break
+                if deadline and time.time() > deadline:
+                    break
+                ok = await agent._bake_evergreen()
+                summary["spent"] += 1
+                if not ok:
+                    break
+                bank_count = _bank_count(work.name)
+                await asyncio.sleep(SLEEP_S)
+            summary["queue_posts"] += queue_len
+            summary["bank_posts"] += bank_count
+        if not paused:
+            break
+        if deadline and time.time() > deadline:
+            break
+        if _all_full(state_store.load()):
+            break
     state = state_store.load()
     state["warmup"] = {
         "last_run": time.strftime("%Y-%m-%d %H:%M"),
@@ -69,9 +87,21 @@ async def run_warmup(budget: int = BUDGET) -> dict:
     errorbox.record_event(
         "warmup",
         "system",
-        f"top-up done: spent {summary['spent']}/{budget}, queue total {summary['queue_posts']}, bank total {summary['bank_posts']}",
+        f"top-up done: spent {summary['spent']}/{budget}{' (pause fill)' if paused else ''}, queue total {summary['queue_posts']}, bank total {summary['bank_posts']}",
     )
     return summary
+
+
+def _all_full(state: dict) -> bool:
+    import works
+
+    for work in _eligible(state):
+        agent = works.GenericWorkAgent(None, None, work)
+        if len(agent._queue(state)) < works.READY_QUEUE_MAX:
+            return False
+        if _fresh_bank_count(work.name, state) < BANK_CAP:
+            return False
+    return True
 
 
 def _eligible(state: dict) -> list:
