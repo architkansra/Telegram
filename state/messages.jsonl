@@ -1,6 +1,3 @@
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete information, making it unreadable a", "ts": "2026-12-12T09:09:34Z"}
-{"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - The post is truncated and incomplete, ending abruptly after \"Google spokesperson stated t\".", "ts": "2026-12-12T09:09:34Z"}
 {"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: broken - Post includes dev.to UI chrome (navigation, reactions, share buttons) and cuts off mid-sentence a", "ts": "2026-12-12T09:09:34Z"}
 {"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete information.", "ts": "2026-12-12T09:09:34Z"}
 {"type": "manager_escalate", "id": "devto", "detail": "unknown fail: live manager: garbled - The post is cut off mid-sentence and lacks complete information.", "ts": "2026-12-12T09:09:34Z"}
@@ -398,3 +395,6 @@
 {"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): {\"verdict\": \"reject\", \"issues\": [\"Article is incomplete — cuts off mid-", "ts": "2026-12-12T13:53:03Z"}
 {"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake ka", "ts": "2026-12-12T13:53:03Z"}
 {"type": "manager_escalate", "id": "stars_paid_content", "work": "stars_paid_content", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content contains repeated or recycled phrasing that mirrors the source ", "ts": "2026-12-12T13:53:03Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T13:55:55Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T13:55:55Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T13:55:55Z"}
