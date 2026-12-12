@@ -3690,6 +3690,37 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    RESULT: pause ke dauraan ek hi run (45 min tak) me poora fill — baar
    baar runs ka intezar khatam.
 
+## R188 — 10 naye FREE token brains (quota khatam pe system nahi ruke)
+   Deep research (Dec 2026 trackers + LIVE catalog probes) ke baad 10 naye
+   OpenAI-compatible free providers llm.py me wire kiye:
+   1. ovh (OVHcloud AI Endpoints) - KEYLESS anonymous chalta hai (2 RPM,
+      busy hone pe 429 -> cooldown), gpt-oss-120b; 2. hf (HuggingFace
+      Router) - Llama-3.3-70B, HF token; 3. pollinations - KEYLESS legacy
+      lane, gpt-oss-20b; 4. llm7 - key required (401 bina key, live
+      probe se pakda), Qwen3.8-Flash; 5. typhoon (OpenTyphoon) - free
+      research API 200 RPM; 6. modelscope - Qwen3-30B; 7. chutes -
+      DeepSeek-V4-Flash; 8. sparklite (iFlytek) - free 'lite'; 9. zen
+      (OpenCode Zen) - deepseek-v4-flash-free; 10. sarvam - sarvam-m.
+   - `_generic_brain()` shared helper (OpenAI shape, 90s timeout,
+     errorbox.record_brain_fail + cooldown/timeout marks) - 10 thin
+     wrappers usi pe; file me 1x logic, 10x config.
+   - _ROTATION 9->19, _BRAIN_CALLS 9->19, _VOTERS 13->23.
+   - config.py: 10 naye env keys (OVH_AI_KEY, HF_API_KEY,
+     POLLINATIONS_API_KEY, LLM7_API_KEY, TYPHOON_API_KEY,
+     MODELSCOPE_API_KEY, CHUTES_API_KEY, SPARKLITE_API_KEY, ZEN_API_KEY,
+     SARVAM_API_KEY); bot.yml dono env blocks me wired (YAML OK).
+   - Research-skip (card/billing mandatory nikla): Cerebras ($5 trial +
+     card), Scaleway, Together, SiliconFlow (real-name barrier).
+   LIVE SMOKE: pollinations ne asli jawab diya ("BRAIN OK") bina key;
+   ovh 429 (anonymous rush - wiring valid, kabhi-kabhi pass); llm7 gpt-
+   oss-120b 400 tha -> Qwen3.8-Flash + key-required fix.
+   VERIFIED: py_compile OK; bomb_scan 0; T1-T9 (19 brains, 19 rotation,
+   23 voters, keyless run empty-key, key-required skip, endpoints, key-
+   set runs, llm7 fix) sab OK.
+   RESULT: brains 13 -> 23. Ab ek provider ka quota khatam = 9 naye free
+   raste + 13 purane; 3 raste (ovh, pollinations, llm7) aise bhi bina
+   key ke try hote hain.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 

@@ -479,6 +479,181 @@ async def _plugsky(messages: list, temperature: float, max_tokens: int) -> str:
     return ""
 
 
+async def _generic_brain(name: str, url: str, key: str, model: str, messages: list, temperature: float, max_tokens: int) -> str:
+    try:
+        headers = {"Content-Type": "application/json"}
+        if key:
+            headers["Authorization"] = f"Bearer {key}"
+        async with httpx.AsyncClient(timeout=90) as client:
+            response = await client.post(
+                url,
+                headers=headers,
+                json={
+                    "model": model,
+                    "messages": messages,
+                    "temperature": temperature,
+                    "max_tokens": max_tokens,
+                },
+            )
+        if response.status_code == 200:
+            return _content(response.json())
+        import errorbox
+
+        errorbox.record_brain_fail(name, f"HTTP {response.status_code}")
+        _mark_brain_fail(name)
+        logging.warning(
+            "%s brain fail (%s): %s", name, response.status_code, response.text[:120]
+        )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_brain_fail(name, type(exc).__name__)
+        if isinstance(exc, (httpx.TimeoutException, httpx.ConnectError)):
+            _mark_brain_timeout(name)
+        logging.warning("%s brain error: %s: %s", name, type(exc).__name__, exc)
+    return ""
+
+
+async def _ovh(messages: list, temperature: float, max_tokens: int) -> str:
+    if not _cooldown_ok("ovh"):
+        return ""
+    return await _generic_brain(
+        "ovh",
+        "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
+        config.OVH_AI_KEY,
+        "gpt-oss-120b",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _hf(messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.HF_API_KEY or not _cooldown_ok("hf"):
+        return ""
+    return await _generic_brain(
+        "hf",
+        "https://router.huggingface.co/v1/chat/completions",
+        config.HF_API_KEY,
+        "meta-llama/Llama-3.3-70B-Instruct",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _pollinations(messages: list, temperature: float, max_tokens: int) -> str:
+    if not _cooldown_ok("pollinations"):
+        return ""
+    return await _generic_brain(
+        "pollinations",
+        "https://text.pollinations.ai/openai/chat/completions",
+        config.POLLINATIONS_API_KEY,
+        "gpt-oss-20b",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _llm7(messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.LLM7_API_KEY or not _cooldown_ok("llm7"):
+        return ""
+    return await _generic_brain(
+        "llm7",
+        "https://api.llm7.io/v1/chat/completions",
+        config.LLM7_API_KEY,
+        "Qwen3.8-Flash",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _typhoon(messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.TYPHOON_API_KEY or not _cooldown_ok("typhoon"):
+        return ""
+    return await _generic_brain(
+        "typhoon",
+        "https://api.opentyphoon.ai/v1/chat/completions",
+        config.TYPHOON_API_KEY,
+        "typhoon-v2.1-12b-instruct",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _modelscope(messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.MODELSCOPE_API_KEY or not _cooldown_ok("modelscope"):
+        return ""
+    return await _generic_brain(
+        "modelscope",
+        "https://api-inference.modelscope.cn/v1/chat/completions",
+        config.MODELSCOPE_API_KEY,
+        "Qwen/Qwen3-30B-A3B-Instruct",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _chutes(messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.CHUTES_API_KEY or not _cooldown_ok("chutes"):
+        return ""
+    return await _generic_brain(
+        "chutes",
+        "https://llm.chutes.ai/v1/chat/completions",
+        config.CHUTES_API_KEY,
+        "deepseek-ai/DeepSeek-V4-Flash-0731-TEE",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _sparklite(messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.SPARKLITE_API_KEY or not _cooldown_ok("sparklite"):
+        return ""
+    return await _generic_brain(
+        "sparklite",
+        "https://spark-api-open.xf-yun.com/v1/chat/completions",
+        config.SPARKLITE_API_KEY,
+        "lite",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _zen(messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.ZEN_API_KEY or not _cooldown_ok("zen"):
+        return ""
+    return await _generic_brain(
+        "zen",
+        "https://opencode.ai/zen/v1/chat/completions",
+        config.ZEN_API_KEY,
+        "deepseek-v4-flash-free",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _sarvam(messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.SARVAM_API_KEY or not _cooldown_ok("sarvam"):
+        return ""
+    return await _generic_brain(
+        "sarvam",
+        "https://api.sarvam.ai/v1/chat/completions",
+        config.SARVAM_API_KEY,
+        "sarvam-m",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
 _ROTATION = (
     "openrouter",
     "cloudflare",
@@ -489,6 +664,16 @@ _ROTATION = (
     "jina",
     "ollama",
     "plugsky",
+    "ovh",
+    "hf",
+    "pollinations",
+    "llm7",
+    "typhoon",
+    "modelscope",
+    "chutes",
+    "sparklite",
+    "zen",
+    "sarvam",
 )
 
 _BRAIN_CALLS = {
@@ -501,6 +686,16 @@ _BRAIN_CALLS = {
     "jina": _jina,
     "ollama": _ollama,
     "plugsky": _plugsky,
+    "ovh": _ovh,
+    "hf": _hf,
+    "pollinations": _pollinations,
+    "llm7": _llm7,
+    "typhoon": _typhoon,
+    "modelscope": _modelscope,
+    "chutes": _chutes,
+    "sparklite": _sparklite,
+    "zen": _zen,
+    "sarvam": _sarvam,
 }
 
 
@@ -522,6 +717,8 @@ async def _rotated_head(messages: list, temperature: float, max_tokens: int) -> 
 _VOTERS = (
     "gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova",
     "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models",
+    "ovh", "hf", "pollinations", "llm7", "typhoon", "modelscope",
+    "chutes", "sparklite", "zen", "sarvam",
 )
 
 
