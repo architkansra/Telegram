@@ -17,7 +17,7 @@
   "last_run": {
     "article": 1797030495.7914164,
     "social": 1797027645.2794836,
-    "report": 1797031252.8394115,
+    "report": 1797035065.5075715,
     "devto": 1797030495.7914164,
     "hashnode": 1797032143.5782695,
     "pinterest": 1797032143.5782695,
@@ -67,80 +67,27 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797032138.0924,
+  "heartbeat": 1797035060.2092876,
   "pending_reminders": {},
   "today": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "counts": {
-      "printify": 58,
-      "report": 23,
-      "social": 8,
-      "telegraph": 4,
-      "stars_paid_media": 4,
-      "article": 6,
-      "devto": 6,
-      "bluesky": 6,
-      "hashnode": 5,
-      "pinterest": 5,
-      "telegram_channel": 5,
-      "affiliate_deals": 5,
-      "teepublic": 1,
-      "wordpress": 1
+      "report": 1
     },
-    "posted": {
-      "telegraph": 2,
-      "stars_paid_media": 1,
-      "social": 6,
-      "article": 3,
-      "telegram_channel": 1,
-      "devto": 1,
-      "bluesky": 2,
-      "report": 2
-    },
-    "failed": {
-      "printify": 46,
-      "hashnode": 2,
-      "pinterest": 1,
-      "affiliate_deals": 1
-    },
-    "draft": {
-      "teepublic": 1
-    },
-    "last_link": {
-      "telegraph": "https://telegra.ph/Reconstructing-molecular-structures-with-AI---OpenAI-12-11-2",
-      "stars_paid_media": "https://t.me/saanchitagents/12",
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4ggpb6itc22",
-      "pinterest": "https://api.pinterest.com/v5/boards'",
-      "telegram_channel": "https://t.me/saanchitagents/13",
-      "affiliate_deals": "https://t.me/saanchitagents/16",
-      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/i-lost-confidence-another-google-engineer-resigns-as-company-breaks-ai-promise-ndtv-4ana",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4fnibbwws2l"
-    },
-    "last_result_ts": {
-      "printify": "2026-12-11T12:41:54Z",
-      "telegraph": "2026-12-11T06:43:26Z",
-      "stars_paid_media": "2026-12-11T00:54:50Z",
-      "social": "2026-12-11T22:25:14Z",
-      "hashnode": "2026-12-11T09:12:19Z",
-      "article": "2026-12-11T23:09:48Z",
-      "pinterest": "2026-12-11T09:14:09Z",
-      "telegram_channel": "2026-12-11T09:14:17Z",
-      "affiliate_deals": "2026-12-11T09:14:45Z",
-      "devto": "2026-12-11T10:47:59Z",
-      "bluesky": "2026-12-11T14:53:56Z",
-      "teepublic": "2026-12-11T12:48:59Z",
-      "report": "2026-12-11T18:14:41Z"
-    }
+    "posted": {},
+    "failed": {},
+    "draft": {},
+    "last_link": {}
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "237d35472d5c8ca9a6538f17a27e2c38a8339680",
+  "last_commit": "fe68025d1b1631694174165d8c696af59eac33bc",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797030480.4501288,
+  "last_master": 1797033299.8913405,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
     "printify": 0
   },
-  "daily_circle_mark": "2026-12-11"
+  "daily_circle_mark": "2026-12-12"
 }
