@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: telegram
 
-Updated: 21:23 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 2 | Events: 1 | autofix 1 / manual 0 / escalate 1
+Updated: 21:25 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 3 | Events: 1 | autofix 1 / manual 0 / escalate 2
 
-## Fails & wajah (2 recent)
+## Fails & wajah (3 recent)
 
 - [2026-12-11T17:04] get_updates fail: httpx.ConnectError:  - is cycle approvals skip
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -14,4 +14,9 @@ Errors (ledger): 2 | Events: 1 | autofix 1 / manual 0 / escalate 1
   - wajah (autofix): transient - agle run me auto-retry hoga
   - heal: agle run me auto-retry
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-12T15:55] get_updates fail: httpx.ConnectError:  - is cycle approvals skip
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agle run me auto-retry
+  - manager action: escalated: human deep-check pending
 
