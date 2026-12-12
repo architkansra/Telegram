@@ -1,55 +1,3 @@
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T11:51:52Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T11:51:52Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T11:51:52Z"}
-{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "6 pending items remind kiye", "ts": "2026-12-12T12:03:43Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T12:18:39Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T12:18:39Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T12:18:39Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T12:19:00Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (9815 chars)", "ts": "2026-12-12T12:19:04Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T12:39:16Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10049 chars)", "ts": "2026-12-12T12:39:23Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T12:42:28Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T12:42:28Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T12:42:28Z"}
-{"type": "teepublic_batch", "id": "teepublic", "work": "teepublic", "detail": "4 designs: Sustainable AI: Tools, frameworks and be ...", "ts": "2026-12-12T12:49:12Z"}
-{"type": "drafted", "id": "teepublic", "work": "teepublic", "detail": "TeePublic design x4", "ts": "2026-12-12T12:49:12Z"}
-{"type": "message", "id": "261212-124925-31db", "target": "6168543054", "title": "📝 Draft ready (review karo): TeePublic design x4", "ok": true, "detail": "", "ts": "2026-12-12T12:49:26Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T12:51:38Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: OpenAI to explore setting up global AI Centre of Excellence ) - post BLOCK", "ts": "2026-12-12T12:53:44Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T12:53:44Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T12:53:44Z"}
-{"type": "campaign_start", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "topic: Sustainable AI: Tools, frameworks and best practic - 6h window, sab content works isko use karenge", "ts": "2026-12-12T12:53:45Z"}
-{"type": "polish_empty", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-12T12:56:33Z"}
-{"type": "manager_escalate", "id": "stars_paid_content", "work": "stars_paid_content", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T12:56:36Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T13:09:24Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (9526 chars)", "ts": "2026-12-12T13:09:27Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T13:10:50Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T13:10:50Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T13:10:50Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T13:28:41Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T13:28:41Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T13:28:41Z"}
-{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:28:41Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-12T13:31:50Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:31:50Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-12T13:33:23Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:33:23Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-12T13:35:44Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Claude AI Secretly Reversed Human Memory Edits: Wh", "ts": "2026-12-12T13:35:44Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-12T13:38:46Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): A Statement from Cryptography Researchers", "ts": "2026-12-12T13:38:46Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-12T13:39:55Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Portable Markdown – A PDF Alternative", "ts": "2026-12-12T13:39:55Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-12T13:42:30Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:42:30Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:42:30Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:42:40Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Designing an Agent Workflow That Never Stops (posting nahi rukegi)", "ts": "2026-12-12T13:43:00Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Designing an Agent Workflow That Never Stops", "ts": "2026-12-12T13:43:00Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:43:02Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:43:12Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:43:33Z"}
 {"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:43:34Z"}
 {"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:43:44Z"}
 {"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:44:04Z"}
@@ -398,3 +346,55 @@
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T16:31:28Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T16:31:28Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T16:31:28Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T16:53:21Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T16:53:21Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T16:53:21Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI tools for passive income", "ts": "2026-12-12T16:59:06Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T16:59:06Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Search smuggling: AI rigs its research to prove its point) - post BLOCK", "ts": "2026-12-12T17:00:18Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T17:00:18Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T17:00:18Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T17:02:00Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-12T17:03:01Z"}
+{"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: Detecting unreported random number generation in s - 6h window, sab content works isko use karenge", "ts": "2026-12-12T17:03:01Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Detecting unreported random number generation in s", "ts": "2026-12-12T17:03:01Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Detecting unreported random number generation in s", "ts": "2026-12-12T17:03:12Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: Detecting unreported random number generation in scientific ) - post BLOCK", "ts": "2026-12-12T17:03:34Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Detecting unreported random number generation in s", "ts": "2026-12-12T17:03:34Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Detecting unreported random number generation in s", "ts": "2026-12-12T17:03:34Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: borussia dortmund vs fc augsburg standings - 6h window, sab content works isko use karenge", "ts": "2026-12-12T17:03:34Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:03:34Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:03:44Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:04:04Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:04:05Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:04:15Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:04:35Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:04:35Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:04:45Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:05:07Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:05:07Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:05:17Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:05:37Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:05:37Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:05:47Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:06:08Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:06:18Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:06:38Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: borussia dortmund vs fc augsburg standings", "ts": "2026-12-12T17:06:49Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 10/40, queue total 10, bank total 7", "ts": "2026-12-12T17:07:09Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T17:07:15Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T17:07:15Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T17:07:16Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): {\"verdict\": \"reject\", \"issues\": [\"Draft references a preprint about hidden RNG c", "ts": "2026-12-12T17:07:38Z"}
+{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T17:10:55Z"}
+{"type": "post_gate_remake", "id": "social", "work": "social", "detail": "final gate reject: {\"verdict\": \"reject\", \"issues\": [\"Process miss: generic filler with no connection to the 8 provided  - remake", "ts": "2026-12-12T17:10:55Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI Selloff Creates Opportunity in Uranium Stocks - WSJ) - post BLOCK", "ts": "2026-12-12T17:12:09Z"}
+{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: So I Hired an AI Wife - The Atlantic) - post BLOCK", "ts": "2026-12-12T17:12:09Z"}
+{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua", "ts": "2026-12-12T17:12:09Z"}
+{"type": "manager_escalate", "id": "stars_paid_content", "work": "stars_paid_content", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T17:12:09Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T17:12:09Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T17:12:09Z"}
+{"type": "manager_escalate", "id": "affiliate_deal_post", "work": "affiliate_deal_post", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T17:12:09Z"}
+{"type": "live_delete_fail", "id": "devto", "work": "devto", "detail": "t.me link nahi - auto-delete possible nahi", "ts": "2026-12-12T17:13:48Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T17:14:30Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10515 chars)", "ts": "2026-12-12T17:14:34Z"}
