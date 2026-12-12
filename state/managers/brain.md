@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 13:52 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 99 | Events: 0 | autofix 4 / manual 0 / escalate 6
+Updated: 13:54 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 100 | Events: 0 | autofix 4 / manual 0 / escalate 6
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T03:11] groq: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-12T03:11] SAAARE BRAINS DOWN (nim+gemini+groq+openrouter+github_models sab empty) - content generation ruk gaya
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -45,4 +41,8 @@ Errors (ledger): 99 | Events: 0 | autofix 4 / manual 0 / escalate 6
 - [2026-12-12T05:09] sambanova: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
+
+- [2026-12-12T08:23] gemini: HTTP 503
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
