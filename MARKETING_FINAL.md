@@ -1,86 +1,70 @@
-# FINAL AUTOPILOT MARKETING LIST — 22 channels (ToS-safe, hands-free)
+# FINAL AUTOPILOT MARKETING LIST v2 — 20 channels (policy-checked)
 
 Filter rule: (1) platform ki official API ya official tool, (2) ToS automation
-allow kare, (3) ongoing manual na maange. Baaki 100+ channels isse bahar.
+allow kare, (3) ongoing manual na maange. Har channel ki CURRENT policy check
+ki gayi hai (2025-26 updates) — v1 se Reddit aur Medium FILTERED OUT, 5
+channels CONDITIONAL me chale gaye.
 
 Legend: KEY = ek baar account/API key dena hai, fir bot hamesha khud chalayega.
 BUILD = bot me poster feature banana hai (devto pattern).
+CONDITIONAL = official API hai, par public posting se pehle platform ka
+approval/review chahiye (one-time manual step).
 
-## A. Content cross-posting
-
-| # | Channel | Type | Kya karna hai |
-|---|---------|------|----------------|
-| 1 | Medium | KEY + BUILD | FREE API key, bot poster |
-| 2 | Reddit | KEY + BUILD | OAuth app (free), bot poster |
-| 3 | Pinterest | KEY (already in bot) | Sirf re-auth jab approval mail aaye |
-| 4 | Tumblr | KEY + BUILD | API key, bot poster |
-| 5 | Mastodon | KEY + BUILD | Account + key, bot poster |
-| 6 | Telegram Discussion Group | 1TIME setup | Channel se linked group banao |
-
-## B. Meta family (ek app = teeno channels)
+## A. FULLY GREEN — total autopilot (15 channels)
 
 | # | Channel | Type | Kya karna hai |
 |---|---------|------|----------------|
-| 7 | Threads | KEY + BUILD | Meta app banao, Threads API on |
-| 8 | Instagram | KEY + BUILD | Wahi Meta app, business account |
-| 9 | Facebook Page | KEY + BUILD | Wahi Meta app, page publish permission |
+| 1 | Tumblr | KEY + BUILD | API key, bot poster |
+| 2 | Mastodon | KEY + BUILD | Account + key, bot poster |
+| 3 | Threads | KEY + BUILD | Meta app banao — apna profile pe NO app review, 250 posts/din |
+| 4 | Telegram Discussion Group | 1TIME setup | Channel se linked group banao |
+| 5 | Pixelfed | KEY + BUILD | Account + token (open API) |
+| 6 | Nostr | KEY + BUILD | Key pair, koi permission nahi chahiye |
+| 7 | MINDS | KEY + BUILD | API key |
+| 8 | Odysee | KEY + BUILD | API key (Arweave pe shift 2024) |
+| 9 | Dailymotion | KEY + BUILD | Official upload API, free |
+| 10 | Podcast (RSS.com route) | BUILD | TTS-audio feature (articles -> audio -> RSS) |
+| 11 | RSS relay | 1TIME setup | WP pe Blog2Social/Jetpack — 15+ networks |
+| 12 | Sender (email) | 1TIME setup | 2500 subs free + automation |
+| 13 | GitHub profile README | 1TIME setup | Channel + storefront link |
+| 14 | Telegram directories x11 | 1TIME setup | Har site pe channel submit |
+| 15 | Search Console + Bing Webmaster | 1TIME setup | Sitemap submit — SEO base |
 
-## C. Video / audio autopilot
+## B. CONDITIONAL — API allowed, par approval ke baad hi public posting
 
-| # | Channel | Type | Kya karna hai |
-|---|---------|------|----------------|
-| 10 | YouTube Shorts | KEY + BUILD | Google Cloud app, upload API |
-| 11 | Odysee | KEY + BUILD | LBRY wallet/key |
-| 12 | Dailymotion | KEY + BUILD | API key |
-| 13 | Vimeo | KEY + BUILD | App + token |
-| 14 | Podcast (RSS.com route) | BUILD | Bot me TTS-audio feature (articles -> audio -> RSS) |
-
-## D. Open protocols / communities
-
-| # | Channel | Type | Kya karna hai |
-|---|---------|------|----------------|
-| 15 | Pixelfed | KEY + BUILD | Account + token |
-| 16 | Nostr | KEY + BUILD | Key pair (koi permission nahi chahiye) |
-| 17 | MINDS | KEY + BUILD | API key |
-
-## E. RSS relay (ek setup = 15+ networks)
-
-| # | Channel | Type | Kya karna hai |
-|---|---------|------|----------------|
-| 18 | Blog2Social ya Jetpack Publicize (WordPress pe) | 1TIME setup | WP pe plugin activate — WP posts auto 15+ jagah |
-
-## F. Email
-
-| # | Channel | Type | Kya karna hai |
-|---|---------|------|----------------|
-| 19 | Sender (2500 subs free + automation) | 1TIME setup | Signup, opt-in audience import |
-
-## G. Permanent listings (1TIME, fir kabhi haath nahi)
-
-| # | Channel | Type | Kya karna hai |
-|---|---------|------|----------------|
-| 20 | GitHub profile README | 1TIME setup | Profile README me channel + storefront link |
-| 21 | Telegram directories x11 (50-60 wali list) | 1TIME setup | Har site pe channel submit |
-| 22 | Search Console + Bing Webmaster | 1TIME setup | Storefront/WP ka sitemap submit — SEO base |
+| # | Channel | Kya rok raha hai (updated policy) |
+|---|---------|-----------------------------------|
+| 16 | Pinterest | Trial access me pins SANDBOX hain (sirf khud ko dikhte hain); public pins ke liye Standard approval = video demo + review |
+| 17 | Instagram | Meta App Review + business verification + screencast chahiye |
+| 18 | Facebook Page | Meta App Review chahiye (page publish permission) |
+| 19 | YouTube Shorts | Unverified API project = uploads PRIVATE rehte hain jab tak project audit pass na ho; inauthentic content policy (July 2025) mass-AI content pakadti hai; AI disclosure zaroori |
+| 20 | Vimeo | Free plan pe API upload access = support ticket + approval |
 
 ## FAULTY-FREE ORDER (pehle kya, baad me kya)
 
-1. Pehla din: #20 GitHub README + #21 Telegram directories + #6 group + #22
+1. Pehla din: #13 GitHub README + #14 Telegram directories + #4 group + #15
    Search Console — inme bot ki zarurat nahi, 1 ghante me audience base ready.
-2. Dusre din: #1 Medium + #4 Tumblr + #5 Mastodon keys — bot poster works
-   bana ke chalu karunga (devto pattern).
-3. Teesre din: #2 Reddit + Meta app (#7-9) + #19 Sender.
-4. Baad me: video (#10-13) + podcast (#14) + baki protocols (#15-17).
+2. Dusre din: #1 Tumblr + #2 Mastodon keys — bot poster works bana ke chalu
+   karunga (devto pattern). #3 Threads bhi isi din (sirf Meta app banana hai).
+3. Teesre din: #5-#9 (Pixelfed, Nostr, MINDS, Odysee, Dailymotion) keys +
+   #11 RSS relay + #12 Sender.
+4. Baad me: #10 podcast + B section ke conditional (#16-#20) — approval
+   milte hi bot poster ready karta jaunga.
 
 ## FILTERED OUT (reason ke saath, dobara mat uthana)
 
+- Medium — Jan 2025 se naye integration tokens BAND, API "no longer
+  supported, no new integrations" (naya account token nahi le sakta)
+- Reddit — Nov 2025 Responsible Builder Policy: self-service API access
+  band, har naye OAuth client ke liye manual approval ticket (silent
+  rejection risk); free tier sirf NON-COMMERCIAL — earning bot = commercial
+  = separate paid contract, warna violation
 - Quora — ToS bot ban
 - Substack — official posting API nahi
 - LinkedIn (direct bot + newsletter) — partner approval ke bina violation
 - FB Groups — Groups API band (2024)
 - WhatsApp Channel, HN, HackerNoon, Rumble, Snap, SlideShare/Speaker Deck/
   Google Sites, Mix/Digg/Slashdot-type aggregators, Bing Places/JustDial/
-  Sulekha/Mappls — allowed par hands-free NAHI (manual) — "total autopilot"
-  me nahi
+  Sulekha/Mappls — allowed par hands-free NAHI (manual)
 - ThereIsAnAIForThat, Toolify, TopAI.tools, BetaList — paid (zero-cost rule)
 - TikTok — India me banned

@@ -3315,6 +3315,32 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    Bot-side isme koi code change nahi - doc-only round. Push standard
    loop se (messages.jsonl checkout + rebase + ls-remote sync check).
 
+## Round 173 - POLICY RE-CHECK: har channel ki current ToS (user order)
+   User ka order: "deep check updated policies and violations and hands
+   free options" - 22-channel list ko 2025-26 ke platform policy updates
+   ke against dobara verify kiya. 2 bade badlav pakde:
+   1. MEDIUM FILTERED OUT - Jan 1, 2025 se naye integration tokens band;
+      API "no longer supported, no new integrations" (naya account token
+      nahi le sakta; docs repo 2023 me archived).
+   2. REDDIT FILTERED OUT - Nov 2025 Responsible Builder Policy: self-
+      service API access band, har naye OAuth client ke liye manual
+      approval ticket (silent rejection risk); free tier sirf NON-
+      COMMERCIAL - earning bot = commercial = paid contract chahiye,
+      warna violation. (Public access Oct 2026 se close, March 2027
+      tak remaining bhi.)
+   5 channels CONDITIONAL me gaye: Pinterest (Trial = sandbox pins,
+      sirf khud ko dikhte hain; Standard approval chahiye), Instagram
+      (Meta App Review + business verification), FB Page (App Review),
+      YouTube Shorts (unverified project = uploads PRIVATE lock jab tak
+      audit; inauthentic content policy July 2025 mass-AI pakadti hai;
+      AI disclosure), Vimeo (free tier pe upload access = ticket).
+   GOOD NEWS: Threads GREEN confirm - apna profile pe NO app review,
+      250 posts/din, 60-day token refresh bas.
+   RESULT: MARKETING_FINAL.md v2 = 20 channels (15 fully green + 5
+   conditional), renumbered, FAULTY-FREE ORDER update (Din 2 ab Tumblr
+   + Mastodon + Threads; Medium/Reddit hat gaye), FILTERED OUT me
+   Medium/Reddit reasons ke saath added. Doc-only round, no code.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
