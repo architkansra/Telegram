@@ -425,17 +425,32 @@ class GenericWorkAgent(BaseAgent):
                 )
                 return []
         content = await _draft_till_pass(self.work, topic)
+        from_bank = False
+        if not content:
+            import content_bank
+
+            bank_topic, bank_content = content_bank.pick(self.work.name, list(taken))
+            if bank_content:
+                topic, content = bank_topic, bank_content
+                from_bank = True
+                import errorbox
+
+                errorbox.record_event(
+                    "emergency_bank",
+                    self.work.name,
+                    f"brains down - emergency bank se post: {topic[:50]} (posting nahi rukegi)",
+                )
         if not content:
             import errorbox
 
             errorbox.record_error(
                 "no_draft",
-                f"{self.work.name}: draft khali aaya - saare brains down/quota khatam?",
+                f"{self.work.name}: draft khali aaya aur bank khali - saare brains down/quota khatam?",
                 heal="agle run me auto-retry",
             )
             return []
-        approved = False
-        if content:
+        approved = True
+        if not from_bank:
             from llm import polish_until_approved
 
             content, approved = await polish_until_approved(
@@ -544,6 +559,9 @@ class GenericWorkAgent(BaseAgent):
             hashes.append(fp)
             del hashes[:-20]
         state_store.save(state)
+        import content_bank
+
+        content_bank.store(self.work.name, topic, content)
         content = with_promo(self.work.kind, content)
         return [
             Proposal(

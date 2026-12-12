@@ -3457,6 +3457,35 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    PROOF me R177 quotes. 124-queue ab FULLY classified — har channel ka
    verdict ya proof likha hua hai. Doc-only round, no code.
 
+## Round 178 — Resilience layer complete: Emergency Content Bank (user order: "jo jo tum kartay jo tumne kaha woh kardo")
+   DATE: session R178. Owner reality-check discussion ke baad user ne 4-point
+   resilience plan approve kiya. Audit: 3 pehle se live the — topic cooldown
+   (R155, works.py TOPIC_BLOCK_SECONDS + _block_topic), retry caps
+   (MAX_DRAFT_TRIES=3 + dupe-regen cap 5), stuck detector (live_manager.py
+   flag-escalation + auto-delete + 30-din suppress). MISSING tha sirf: Emergency
+   Content Bank.
+   IMPLEMENTED:
+   - content_bank.py (naya): store(work, topic, content) — har successful
+     publish se pehle draft bank/bank me copy (per work max 4, oldest evict);
+     pick(work, taken) — brains down hone pe bank se ready-to-publish article
+     (title + body), taken-slugs + state content_bank_used (last 10) dedupe ke
+     saath.
+   - bank/ (naya): 7 seed evergreen articles (devto, hashnode, telegraph,
+     wordpress, telegram_channel, bluesky, buttondown) — complete, evergreen,
+     human-voice, ~1700-2200 chars each.
+   - works.py wiring: (1) draft khali aaye to _draft_till_pass ke baad bank
+     pick → emergency_bank event → bank post propose hota hai (polish skip,
+     pre-approved maana) — posting kabhi nahi rukegi; (2) final content store
+     hook — bank auto-refill successful posts se (pre-promo copy).
+   VERIFIED: py_compile OK; store/pick/used-dedupe/taken-filter unit smoke OK;
+    7/7 seed picks OK; build_work_agents dispatch OK (19 agents).
+   GUARDRAILS: bank pick sirf tab jab generation fail ho (gate-reject pe nahi —
+   fresh angle pehle); design/deal/spec kinds pe bank nahi (sirf content
+   kinds); store len>=200 filter (adhoore drafts bank me nahi).
+   RESULT: ab failure chain = draft fail → bank → posting continue. Radar
+   down → evergreen last-resort → bank. Quota down → retry caps + skip + bank.
+   "Posting kabhi nahi rukni chahiye" rule ab 3 layers se protected.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
