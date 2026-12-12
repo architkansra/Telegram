@@ -1,4 +1,3 @@
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: garbled - The article abruptly ends mid-sentence, indicating a broken or incomplete post.", "ts": "2026-12-12T15:30:33Z"}
 {"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: duplicate - This post is a near-identical duplicate of the live post on NDTV with the same headline, conte", "ts": "2026-12-12T15:30:33Z"}
 {"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "ts": "2026-12-12T15:30:33Z"}
 {"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "ts": "2026-12-12T15:30:33Z"}
@@ -398,3 +397,4 @@
 {"type": "manager_escalate", "id": "telegram_channel_post", "work": "telegram_channel_post", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T20:43:22Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T20:45:27Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10607 chars)", "ts": "2026-12-12T20:45:31Z"}
+{"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor errors dekho", "ts": "2026-12-12T20:45:40Z"}
