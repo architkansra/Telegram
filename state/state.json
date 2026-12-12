@@ -19,7 +19,9 @@
     ],
     "wordpress": [],
     "buttondown": [],
-    "telegram_channel": [],
+    "telegram_channel": [
+      "3-automation-habits-that-compound-like-interest"
+    ],
     "telegraph": [],
     "bluesky": []
   },
@@ -47,7 +49,10 @@
     ],
     "wordpress": [],
     "buttondown": [],
-    "telegram_channel": [],
+    "telegram_channel": [
+      "7ad5529ee725d055",
+      "a035ab5cddaf7c13"
+    ],
     "telegraph": []
   },
   "last_run": {
@@ -63,7 +68,7 @@
     "x": 1796946372.9155042,
     "tumblr": 1796927996.5045595,
     "buttondown": 1797066822.4036257,
-    "telegram_channel": 1797068772.1231782,
+    "telegram_channel": 1797086101.2940483,
     "stars_paid_media": 1797079898.979421,
     "star_subscriptions": 1797066822.4036257,
     "suggested_posts": 1797066822.4036257,
@@ -117,7 +122,7 @@
       "bluesky": 3,
       "hashnode": 3,
       "pinterest": 3,
-      "telegram_channel": 2,
+      "telegram_channel": 3,
       "affiliate_deals": 2,
       "buttondown": 1,
       "star_subscriptions": 1,
@@ -133,7 +138,8 @@
     "posted": {
       "social": 3,
       "article": 1,
-      "bluesky": 1
+      "bluesky": 1,
+      "telegram_channel": 1
     },
     "failed": {
       "hashnode": 1
@@ -143,14 +149,16 @@
     },
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4hqwlzuwa2z",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4henznyoq25"
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4henznyoq25",
+      "telegram_channel": "https://t.me/saanchitagents/17"
     },
     "last_result_ts": {
       "social": "2026-12-12T11:00:58Z",
       "article": "2026-12-12T07:13:43Z",
       "bluesky": "2026-12-12T07:21:25Z",
       "teepublic": "2026-12-12T12:49:25Z",
-      "hashnode": "2026-12-12T14:44:26Z"
+      "hashnode": "2026-12-12T14:44:26Z",
+      "telegram_channel": "2026-12-12T14:47:16Z"
     }
   },
   "pace_mark": "2026-12-11",
@@ -166,10 +174,11 @@
   "daily_circle_mark": "2026-12-12",
   "campaign": {
     "topic": "16-year-old \u2018stayed up all night\u2019 to build an AI side hustle\u2014it brought in $23,000 in one day - CNBC",
-    "until": 1797107701.79624,
+    "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode"
+      "hashnode",
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
@@ -185,7 +194,8 @@
     "claude-ai-secretly-reversed-human-memory-edits-what-was-it-t": 1797083262.6514237,
     "so-i-hired-an-ai-wife-the-atlantic": 1797085705.183307,
     "beyond-patching-protecting-your-business-against-ai-enabled-": 1797085853.4408298,
-    "a-statement-from-cryptography-researchers": 1797086064.5724
+    "a-statement-from-cryptography-researchers": 1797086064.5724,
+    "16-year-old-stayed-up-all-night-to-build-an-ai-side-hustle-i": 1797086833.68834
   },
   "ready_queue": {
     "devto": [
@@ -236,13 +246,7 @@
         "slug": "the-evergreen-weekly-automation-ideas-that-do-not-expire"
       }
     ],
-    "telegram_channel": [
-      {
-        "topic": "3 Automation Habits That Compound Like Interest",
-        "content": "# 3 Automation Habits That Compound Like Interest\n\nAutomation fails when it is treated as a one-time project. It works when it is treated like a set of small habits that stack. Here are the three habits that made the biggest difference in my own setup.\n\nHabit one: give every repeated task a home. A task that lives in your head gets forgotten; a task written down with a trigger and an owner gets done. Whether you use a scheduler, a bot or a simple checklist file, the point is the same: the system remembers so you do not have to. My rule is simple, if I do something manually twice, it gets a written trigger the same day.\n\nHabit two: log every failure with a reason. A failed post with no reason is a mystery you will solve with guessing. A failed post with \"draft was empty, provider rate-limited\" is a five-minute fix. The habit costs one line per event and pays back the first time you diagnose anything. Every skip, retry and reject in my system writes one line to a log, and that log is the most valuable file I own.\n\nHabit three: review weekly, repair immediately. Automation rots quietly. A link dies, an API changes a response format, a platform updates its rules. A fixed weekly session where you read the log and fix the top issue keeps the machine healthy. The trap is skipping the review because everything looks fine. The week you skip it is the week three things break together.\n\nThe compounding effect is real. Each automated task saves minutes daily, but the real gain is attention: every task the machine owns is attention you get back for decisions only you can make. Start with one habit this week, add the next when the first feels boring. Boring is the sign it is working.",
-        "slug": "3-automation-habits-that-compound-like-interest"
-      }
-    ],
+    "telegram_channel": [],
     "telegraph": [
       {
         "topic": "Passive Income Systems: An Honest Map of What Runs Itself",
