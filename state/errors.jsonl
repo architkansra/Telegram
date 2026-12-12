@@ -1,4 +1,3 @@
-{"type": "error", "work": "telegram_channel", "detail": "live manager: duplicate - The post is a duplicate of the affiliate_deals post.", "heal": "Remove the duplicate content and keep the original post.", "ts": "2026-12-11T15:26:51Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content is disjointed and appears cut‑off, with repeated phrases and unclear structure.", "heal": "Rewrite the post to provide a clear, concise description of the AI earning tips, remove duplicate wording, and ensure proper formatting and links.", "ts": "2026-12-11T15:31:07Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: garbled - The post content appears incomplete and poorly formatted, lacking clear structure and proper punctuation.", "heal": "Rewrite the post to provide a clear, complete description of the AI earning tips, include proper links, and ensure the title and body are coherent and human‑written.", "ts": "2026-12-11T15:31:36Z"}
 {"type": "error", "work": "affiliate_deals", "detail": "live manager: duplicate - The web post is a duplicate of the Bsky post.", "heal": "Remove the Telegram link from the web post to avoid duplication.", "ts": "2026-12-11T15:32:19Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 32 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-12T14:00:38Z"}
 {"type": "error", "work": "social", "detail": "social post remake par brains down - bina voting post nahi hoga", "heal": "agli cycle dobara try karega", "ts": "2026-12-12T14:01:09Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-12T14:03:45Z"}
+{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-12T14:46:49Z"}
