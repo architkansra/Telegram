@@ -1,15 +1,3 @@
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-11T16:14:47Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-11T16:14:47Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-11T16:14:47Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-11T16:14:48Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content is incomplete, contains repeated phrases, and appears to be a broken promotional snippet rather than a coherent, unique article.", "heal": "Remove this post from the live feed and replace it with a properly formatted, original piece that follows the work’s guidelines.", "ts": "2026-12-11T16:15:12Z"}
-{"type": "error", "work": "social", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-11T16:20:39Z"}
-{"type": "error", "work": "devto", "detail": "live manager: broken - The post is abruptly cut off mid-sentence and lacks complete information, making it unusable for readers.", "heal": "Remove the incomplete post from the live feed.", "ts": "2026-12-11T16:22:51Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "live manager: duplicate|garbled - The post content is a duplicate of the affiliate_deals telegram link and is garbled, lacking clear structure or unique value.", "heal": "Remove this post from the live feed and ensure the original affiliate_deals content remains as the sole source.", "ts": "2026-12-11T16:23:46Z"}
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-11T16:25:36Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a promotional message, lacking clear structure and proper formatting.", "heal": "Remove the post from the live feed and replace it with a properly formatted, complete version if needed.", "ts": "2026-12-11T16:30:45Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 24 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T16:38:00Z"}
-{"type": "error", "work": "devto", "detail": "live manager: broken - The post is cut off mid-sentence and lacks completion.", "heal": "Remove the incomplete post from the live site.", "ts": "2026-12-11T16:38:19Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 29 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T16:42:42Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 30 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T16:44:01Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content appears truncated and contains disjointed fragments, making it unreadable and incomplete.", "heal": "Rewrite the post to provide a clear, complete description of the AI Earning Tips offer, including a proper title, concise summary, and functional links. Ensure the text is human‑written, free of broken sentences, and ful", "ts": "2026-12-11T16:44:50Z"}
@@ -397,4 +385,16 @@
 {"type": "error", "work": "suggestion_manager", "detail": "sab brains empty - is round koi independent report nahi bani", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-12T15:35:25Z"}
 {"type": "error", "work": "pages", "detail": "commit fail state/managers/buttondown.md: HTTP 409", "heal": "", "ts": "2026-12-12T15:38:45Z"}
 {"type": "error", "work": "telegram", "detail": "get_updates fail: httpx.ConnectError:  - is cycle approvals skip", "heal": "agle run me auto-retry", "ts": "2026-12-12T15:55:51Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-12T16:04:40Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-12T16:02:57Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-12T16:06:37Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The opening paragraph rephrases the same 'drowning in solved problems' theme from the original dev.to article 'How I Reduc - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T16:09:09Z"}
+{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-12T16:15:59Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: External Affairs Minister Jaishankar highlights potential of) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T16:16:06Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: How Diplomats See the World) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T16:18:07Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: In AI-powered cyberattacks, it’s all about speed - CNN) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T16:20:00Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T16:20:31Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T16:21:32Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T16:22:03Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T16:22:34Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T16:23:05Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — clearly truncated/incomplete.", "heal": "Republish the complete article with the full CodeCarbon explanation and any remaining sections.", "ts": "2026-12-12T16:25:49Z"}
