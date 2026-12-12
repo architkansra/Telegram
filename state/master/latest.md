@@ -1,32 +1,30 @@
-📊 MASTER REPORT — 12 Dec 2026, 14:26 IST (har 30 min) | build 42ecb4f
+📊 MASTER REPORT — 12 Dec 2026, 14:58 IST (har 30 min) | build c2dfd52
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 33 min pehle
-🔁 Runs 24h: 2 ok / 0 fail / 27 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
-⏳ Queued: 2
+🤖 Bot: ALIVE (15 min pehle run)
+⚙️ Last Actions: in_progress, 15 min pehle
+🔁 Runs 24h: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 4 / failed 0 / draft 0 (planned ~48.1)
+📊 Aaj: posted 4 / failed 0 / draft 0 (planned ~55)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 100 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, GitHub)
+🧠 Brain 24h: 🔴 98 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
-⏰ Missed: wordpress (14h)
+⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x100, auditor x83, stars_paid_media x36) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x98, auditor x80, stars_paid_media x34) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 33 min purani - 15-min cycle miss ho raha hai
-   ⚠️ pending manual kaam: 80 (/reminders se list)
-   ⚠️ overdue works: wordpress (14h)
-   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16, brain x12
+   ⚠️ pending manual kaam: 79 (/reminders se list)
+   ⚠️ escalations pending (human/manual): telegraph x13, telegram_channel x13, stars_paid_media x13, affiliate_deals x13, auditor x13, pinterest x12
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -37,14 +35,62 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x16, auditor x12, pages x4
-   events: manager_escalate x199, pace_override_stale x1
+POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
+   🟢 0 target-pura | ⏳ 2 queue me | 🔴 16 attempt-fail | ❌ 0 fail
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | #   | WORK                | POSTS   | ATTEMPTED     | QUEUE IN  | FAIL   | WAJAH (HAR FAIL KA REASON)                 |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 1   | devto               | 0/6     | 🔴 0 of 2      | -         | -      | kharab live post x17; gate reject x3       |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 2   | hashnode            | 0/5     | 🔴 0 of 1      | -         | -      | gate reject x4                             |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 3   | pinterest           | 0/5     | 🔴 0 of 1      | -         | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 4   | telegraph           | 0/4     | 🔴 0 of 2      | -         | -      | kharab live post x26; gate reject x1       |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 5   | wordpress           | 0/1     | -             | ~9h       | -      | queue me - agli run time pe hogi           |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 6   | bluesky             | 1/6     | 1 of 2        | -         | -      | gate reject x2                             |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 7   | buttondown          | 0/1     | 🔴 0 of 1      | -         | -      | gate reject x3                             |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 8   | telegram_channel    | 0/5     | 🔴 0 of 1      | -         | -      | kharab live post x13; gate reject x2       |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 9   | stars_paid_media    | 0/4     | 🔴 0 of 2      | -         | -      | kharab live post x29; gate reject x2       |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 10  | star_subscriptions  | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x2                             |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 11  | suggested_posts     | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x2                             |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 12  | ads_revenue         | 0/1     | 🔴 0 of 1      | -         | -      | gate reject x3; draft retry x2             |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 13  | affiliate_deals     | 0/5     | 🔴 0 of 1      | -         | -      | kharab live post x5; gate reject x2        |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 14  | teepublic           | 0/1     | -             | ~3h       | -      | queue me - agli run time pe hogi           |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 15  | itchio              | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x2                             |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 16  | apify               | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x2                             |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 17  | rapidapi            | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x2                             |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 18  | github_sponsors     | 0/1     | 🔴 0 of 1      | -         | -      | gate reject x3                             |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 19  | mini_app            | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x2                             |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   |     | TOTAL DIN           | 1       | 1 of 21       | -         | -      | aaj ka total (sab 19 works)                |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+
+━━━━━━━━━━━━━━━━━━━━
+
+💣 BOMBS 24h: 60 total - brain x16, audit_process x10, no_draft x9
+   events: manager_escalate x170, draft_retry x14, radar_source x3, gate_reject x3, topic_block x3
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 1/5 works full process follow kar rahe hain
-Violations: 4 aaj
+Score: 3/11 works full process follow kar rahe hain
+Violations: 8 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -67,27 +113,27 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 14:26 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Independent reports: 5/13 | Round: 176
+Updated: 14:41 IST | Focus: WORLD/MARKET RADAR | Independent reports: 4/13 | Round: 184
 
-### gemini
-**Most Broken Right Now:**
-Brain (16 bombs) aur Auditor (14 bombs) exception loop mein phanse hain, jisse evaluation stage choke ho rahi hai aur 25 ticks mein 21 works ke samne sirf 3 posts live hue.
-**Top 4 Hands-Free Fixes (Priority Order):**
-1. **Brain Crash Isolation:** Brain evaluation parser me hard try-catch + lightweight deterministic fallback rule lagao taaki LLM output parse fail hone par tick drop na ho aur 16 brain bombs khatam hon.
-2. **Auditor Circuit Breaker:** Auditor aur audit_process ko async background worker banao with 5-second hard timeout taaki audit crashes posting cadence (3/21 throughput) ko block na karein.
-3. **Auto-Replenish Draft Pipeline:** Jab draft count < 2 ho, system autonomously background pre-generation tick trigger kare taaki `no_draft` aur platform stalls bina manual trigger ke solve ho sakein.
-4. **Platform Bomb Auto-Backoff:** DevTo, Hashnode, aur
+### nim
+1. **Brain + auditor bombs (30 total) fix karo pehle** — ye core intelligence aur quality gate hain, inke bina sab hands-free fail hoga; auto-retry + fallback logic deploy karo aaj hi
+2. **Content angle "AI writing" se "Human-AI collaboration" pe shift karo** — anti-AI sentiment badh raha hai, works ko "human-enhanced, AI-accelerated" frame karo taaki platform algorithms reject na karein
+3. **TRACE Act / open LLM compliance filter add karo** — regulatory risk hai, auto-scan karo har draft mein ki koi banned model/output pattern toh nahi use ho raha
+4. **Energy/AI infrastructure + cybersecurity topics inject karo** — market radar se ye 2 trends hot hain, blog/devto/hashnode works ke topic pool mein auto-add karo
+**Sabse toota hua: Brain (16) + Auditor (14) bombs = 30 core failures** — decision-making aur quality control dono hi crash ho rahe hain, system blind aur deaf chal raha hai
+### groq
+**Most broken right now:** The **brain** module is spiking (16 errors) – it’s the bottleneck that’s causing cascade failures across all works.  
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 80 items (0 remind hone wale)
+🔔 PENDING MANUAL: 79 items (0 remind hone wale)
    • [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo
    • [other] Telegram channel ki DP banao/set karo
    • [monetization] Channel subscriber-unlock monetization setup
    • [monetization] Channel/site promotion karo (audience badhao)
    • [fix_order] [live:bluesky] Remove the post from the live feed.
    • [fix_order] [live:devto] Remove the incomplete post and replace it with a fully written, properly sour
-   +74 more (/reminders)
+   +73 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -97,5 +143,4 @@ Brain (16 bombs) aur Auditor (14 bombs) exception loop mein phanse hain, jisse e
    ☝️ Channel subscriber-unlock monetization setup
    ☝️ Channel/site promotion karo (audience badhao)
    ☝️ pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakta
-   ☝️ pinterest: setup/secret fail - account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
    ☝️ [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo
