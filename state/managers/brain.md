@@ -1,17 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 15:26 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 102 | Events: 3 | autofix 6 / manual 0 / escalate 4
+Updated: 15:28 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 104 | Events: 3 | autofix 6 / manual 0 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T05:09] ollama: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T05:09] sambanova: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T08:23] gemini: HTTP 503
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -43,6 +35,14 @@ Errors (ledger): 102 | Events: 3 | autofix 6 / manual 0 / escalate 4
   - manager action: pace fix skip (interval unknown)
 
 - [2026-12-12T09:54] github_models: ConnectError
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T09:58] cloudflare: HTTP 410
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T09:58] jina: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
