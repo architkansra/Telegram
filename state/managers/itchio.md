@@ -1,6 +1,12 @@
 # 🧑‍💼 MANAGER: itchio
 
-Updated: 03:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 0 | Events: 12 | autofix 0 / manual 0 / escalate 0
+Updated: 04:13 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 9 | autofix 0 / manual 0 / escalate 1
 
-## Koi fail nahi ✅
+## Fails & wajah (1 recent)
+
+- [2026-12-12T22:31] brains ne approve nahi kiya (topic: Ask HN: What are your favorite niche books?) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
