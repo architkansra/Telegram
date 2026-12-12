@@ -2263,6 +2263,16 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 161 - POSTING TABLE v3: proper line-bordered box table (user ka final format)
+   User ne bola "line se bana do proper table" - table ab box format me:
+   +---+------------------+---...+--------+---...---+ borders har row ke
+   beech, columns: # | WORK | STATUS | X/OUT | WAJAH / NOTE.
+   - Rows structured tuples se bante hain (string-split parsing hata diya -
+     wo pehle attempt me toota tha, verify ne pakda).
+   - STATUS cell me mark saath: "🔴 NOT POSTED" / "🟡 PARTIAL" / "🟢 POSTED".
+   - Summary line upar wali same. Real-data render verify (19 rows, borders
+     aligned). py_compile OK, bomb_scan 0 risky.
+
 ### Round 160 - POSTING TABLE v2: full column format (user ka final spec)
    User ka spec: table me sab 19 ka naam, GREEN posted / RED not posted,
    kuch PARTIAL ("some posted"), "kitne me se kitne" (X/OUT), aur not-posted

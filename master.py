@@ -519,12 +519,23 @@ def _posting_table_section(state: dict) -> list:
                     else:
                         status = "NOT POSTED"
                         reason = f"run overdue ({age_h:.1f}h) - post nahi bana"
-            rows.append(f"{mark} {w.name:<19} {status:<11} {posted}/{target:<4} {reason[:70]}")
+            rows.append((mark, w.name, status, f"{posted}/{target}", reason[:56]))
 
         lines = ["POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):"]
         lines.append(f"   🟢 {green} posted | 🟡 {yellow} partial | 🔴 {red} not posted")
-        lines.append(f"   {'WORK':<21}{'STATUS':<12}{'X/OUT':<6}WAJAH / NOTE")
-        lines.extend(f"   {r}" for r in rows)
+        widths = (3, 19, 15, 6, 56)
+        headers = ("#", "WORK", "STATUS", "X/OUT", "WAJAH / NOTE")
+        sep = "   +" + "+".join("-" * (wd + 2) for wd in widths) + "+"
+
+        def fmt(cells):
+            return "   |" + "|".join(f" {str(c):<{wd}} " for c, wd in zip(cells, widths)) + "|"
+
+        lines.append(sep)
+        lines.append(fmt(headers))
+        lines.append(sep)
+        for idx, (mark, name, status, xout, wajah) in enumerate(rows, 1):
+            lines.append(fmt((str(idx), name, f"{mark} {status}", xout, wajah)))
+            lines.append(sep)
         return lines
     except Exception as exc:
         return [f"Posting table fail: {type(exc).__name__}: {str(exc)[:80]}"]
