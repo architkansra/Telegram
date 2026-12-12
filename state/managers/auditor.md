@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 10:09 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 83 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 10:11 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 84 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T00:00] watchdog report missing: file bani hi nahi
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T00:00] audit_manager stale: file bani hi nahi
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 83 | Events: 0 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T03:06] watchdog stale: 40 min
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: watchdog cron (2,17,32,47) check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T04:40] watchdog stale: 32 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
   - manager action: escalated: human deep-check pending
