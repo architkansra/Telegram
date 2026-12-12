@@ -38,7 +38,7 @@
     "gumroad": 1796927996.5045595,
     "apify": 1797066822.4036257,
     "rapidapi": 1797066822.4036257,
-    "github_sponsors": 1796927996.5045595,
+    "github_sponsors": 1797066822.4036257,
     "mini_app": 1796927996.5045595,
     "teepublic": 1796993325.6375437
   },
@@ -89,7 +89,8 @@
       "ads_revenue": 1,
       "itchio": 1,
       "apify": 1,
-      "rapidapi": 1
+      "rapidapi": 1,
+      "github_sponsors": 1
     },
     "posted": {
       "social": 2,
@@ -129,6 +130,7 @@
   },
   "topic_blocklist": {
     "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797066941.7054687,
-    "how-will-juniors-become-seniors-zerodha-cto-kailash-nadh-on-": 1797067222.6582468
+    "how-will-juniors-become-seniors-zerodha-cto-kailash-nadh-on-": 1797067222.6582468,
+    "this-week-in-ai-why-neuralese-has-microsoft-worried-forbes-i": 1797067527.9337916
   }
 }
