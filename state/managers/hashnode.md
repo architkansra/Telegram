@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 23:11 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 8 | Events: 10 | autofix 0 / manual 0 / escalate 8
+Updated: 23:32 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 9 | Events: 14 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (8 recent)
+## Fails & wajah (9 recent)
 
 - [2026-12-11T18:50] brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -41,6 +41,11 @@ Archive: drafts/hashnode/2026-12-12-144425-designing-an-agent-workflow-that-neve
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T17:00] brains ne approve nahi kiya (topic: Search smuggling: AI rigs its research to prove its point) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T17:50] brains ne approve nahi kiya (topic: borussia dortmund vs fc augsburg standings) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
