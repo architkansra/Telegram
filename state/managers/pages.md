@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 02:23 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 26 | Events: 1 | autofix 2 / manual 0 / escalate 8
+Updated: 02:25 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 26 | Events: 3 | autofix 2 / manual 0 / escalate 8
 
 ## Fails & wajah (10 recent)
 
