@@ -1,15 +1,3 @@
-{"type": "manager_escalate", "id": "stars_paid_content", "work": "stars_paid_content", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content contains repeated or recycled phrasing that mirrors the source ", "ts": "2026-12-12T13:53:03Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T13:55:55Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T13:55:55Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T13:55:55Z"}
-{"type": "post_gate_remake", "id": "social", "work": "social", "detail": "final gate reject: Content lacks specific details or references to the cited research sources; it reads as generic fill - remake", "ts": "2026-12-12T14:01:08Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post remake par brains down - bina voting post nahi hoga", "ts": "2026-12-12T14:01:12Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T14:20:54Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T14:20:54Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T14:20:54Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T14:22:36Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI tools for passive income", "ts": "2026-12-12T14:23:13Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:23:13Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:23:13Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:23:23Z"}
 {"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:23:43Z"}
@@ -398,3 +386,15 @@
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T18:10:19Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T18:10:19Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T18:10:19Z"}
+{"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, telegraph 0/3, wordpress 0/3, stars_paid_media 0/3, affiliate_deals 0/3 - agli run me executor errors dekho", "ts": "2026-12-12T18:10:48Z"}
+{"type": "manager_escalate", "id": "expiry", "work": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-12T18:10:55Z"}
+{"type": "manager_escalate", "id": "radar", "work": "radar", "detail": "unknown fail: source github fail: ", "ts": "2026-12-12T18:10:55Z"}
+{"type": "manager_escalate", "id": "master", "work": "master", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-12T18:10:55Z"}
+{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-12T18:10:55Z"}
+{"type": "manager_escalate", "id": "account_watcher", "work": "account_watcher", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-12T18:10:55Z"}
+{"type": "manager_escalate", "id": "live_manager", "work": "live_manager", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-12T18:10:55Z"}
+{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): {\"verdict\": \"reject\", \"issues\": [\"Article is incomplete — cuts off mid-", "ts": "2026-12-12T18:10:55Z"}
+{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake ka", "ts": "2026-12-12T18:10:55Z"}
+{"type": "manager_escalate", "id": "telegram", "work": "telegram", "detail": "unknown fail: get_updates fail: httpx.ConnectError:  - is cycle approvals skip", "ts": "2026-12-12T18:10:55Z"}
+{"type": "manager_escalate", "id": "stars_paid_content", "work": "stars_paid_content", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content contains repeated or recycled phrasing that mirrors the source ", "ts": "2026-12-12T18:10:55Z"}
+{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post remake par brains down - bina voting post nahi hoga", "ts": "2026-12-12T18:10:55Z"}
