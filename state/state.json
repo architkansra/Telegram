@@ -66,12 +66,15 @@
     "article": [
       "f7b74394355ab196",
       "7fcda8f8476782cf"
+    ],
+    "report": [
+      "eecfdacd457f5c88"
     ]
   },
   "last_run": {
     "article": 1797088836.2264638,
     "social": 1797095235.746721,
-    "report": 1797092591.5447304,
+    "report": 1797096269.8300378,
     "devto": 1797088836.2264638,
     "hashnode": 1797086101.2940483,
     "pinterest": 1797086101.2940483,
@@ -121,12 +124,12 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797095230.3915358,
+  "heartbeat": 1797096264.4719071,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-12",
     "counts": {
-      "report": 16,
+      "report": 17,
       "telegraph": 3,
       "stars_paid_media": 3,
       "social": 6,
@@ -153,7 +156,8 @@
       "article": 2,
       "bluesky": 2,
       "telegram_channel": 1,
-      "devto": 1
+      "devto": 1,
+      "report": 1
     },
     "failed": {
       "hashnode": 1
@@ -173,14 +177,15 @@
       "teepublic": "2026-12-12T12:49:25Z",
       "hashnode": "2026-12-12T14:44:26Z",
       "telegram_channel": "2026-12-12T14:47:16Z",
-      "devto": "2026-12-12T15:27:51Z"
+      "devto": "2026-12-12T15:27:51Z",
+      "report": "2026-12-12T17:24:29Z"
     }
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "a2b063c48f79bbdea094ff857da715c47f62c9e7",
+  "last_commit": "12c98e89314b667159e599b70451e486659c786a",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797087046.6157906,
+  "last_master": 1797095674.653924,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
@@ -316,6 +321,8 @@
     "bank_posts": 7
   },
   "repost_queue": [
-    "telegram_channel"
-  ]
+    "telegram_channel",
+    "devto"
+  ],
+  "last_daily_report": "2026-12-12"
 }
