@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 05:50 IST | Aaj: 0 posted / 2 failed / 0 draft
+Updated: 05:54 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
@@ -10,5 +10,3 @@ Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
-
-⚠️ Aaj fails > posts - upar wale fails ki wajah yahi hai, pehla fix karo.
