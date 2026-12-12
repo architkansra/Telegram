@@ -1,1 +1,11 @@
-{"wordpress": {"interval_seconds": 86400}}
+{
+  "wordpress": {
+    "interval_seconds": 86400
+  },
+  "x": {
+    "interval_seconds": 600
+  },
+  "printify": {
+    "interval_seconds": 600
+  }
+}
