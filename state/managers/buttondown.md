@@ -1,6 +1,12 @@
 # 🧑‍💼 MANAGER: buttondown
 
-Updated: 14:41 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 0 | Events: 0 | autofix 0 / manual 0 / escalate 0
+Updated: 14:57 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 2 | autofix 0 / manual 0 / escalate 1
 
-## Koi fail nahi ✅
+## Fails & wajah (1 recent)
+
+- [2026-12-12T09:15] brains ne approve nahi kiya (topic: Why We Will Not Publish AI Writing - The New Atlantis) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
