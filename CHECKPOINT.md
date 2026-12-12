@@ -3388,6 +3388,39 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    ka shak sahi tha - pehli check me maine affiliate-primary clause
    under-weight kiya tha. Doc-only round, no code change.
 
+## Round 176 - FULL WEIGH: har channel ka exact policy text (user order)
+   User ka order: "pehle puri tarah weigh nahi kiye the, sab hi weigh
+   karo pehle" - v4 ke 18 channels ko ek-ek karke unke ACTUAL ToS
+   text ke against weigh kiya. 3 badlav:
+   1. MINDS FILTERED OUT - minds.com ToS: "You may not farm, automate
+      ... or spam the site in order to gain Minds tokens"; Content
+      Policy: "Commercially-motivated spam, that typically aims to
+      drive traffic from Minds over to another website" (hamara exact
+      use-case) + "Spam may result in an immediate ban if determined
+      to be malicious or by use of a bot". Earning bot = seedha ban.
+   2. PIXELFED FILTERED OUT - flagship pe "No commercial accounts
+      allowed, pixelfed.com is for people only"; instances me
+      commercial advertising (direct/indirect paisa) ban; photo-only
+      format articles ke liye fit nahi.
+   3. MASTODON green -> CONDITIONAL - Dec 2026 case: mastodon.social
+      ne bot-flagged + disclosed AI account permanently suspend kiya
+      ("We do not permit generative AI accounts on mastodon.social");
+      mas.to pe bot flag + unlisted rule; kuch instances affiliate
+      pura ban. AI-friendly instance + bot flag = condition.
+   GREEN CONFIRMED with guardrails (bot design me fix, no manual):
+      Threads (Meta spam policy = high-frequency ban; low rate unique
+      = safe), Podcast (Apple rule 1.11: AI disclosure MANDATORY in
+      content+metadata - bot khud likhega; Spotify AI allowed, voice
+      cloning ban), Odysee (low-effort AI reach-limit, unique = safe),
+      Dailymotion ("bots without quality" = spam; quality via official
+      API), Nostr, TG group/dirs, Jetpack relay, Sender (opt-in),
+      GitHub README, Search/Bing.
+   RESULT: MARKETING_FINAL.md v5 = 18 channels (11 green + 7
+   conditional), renumbered, FAULTY-FREE ORDER update, FILTERED OUT me
+   MINDS/Pixelfed exact quotes ke saath, VERIFICATION PROOF v5.
+   Round 176 is the FULL-WEIGH baseline - ab koi channel bina exact
+   policy text padhe list me nahi jayega. Doc-only round, no code.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 

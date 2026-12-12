@@ -1,63 +1,73 @@
-# FINAL AUTOPILOT MARKETING LIST v4 — 20 channels (deep policy-verified)
+# FINAL AUTOPILOT MARKETING LIST v5 — 18 channels (FULLY WEIGHED)
 
 Filter rule: (1) platform ki official API ya official tool, (2) ToS automation
-allow kare, (3) ongoing manual na maange. v4 change: TUMBLR green se CONDITIONAL
-me gaya — user ne flag kiya, deep check ne confirm kiya (neeche reason).
+allow kare, (3) ongoing manual na maange, (4) earning bot ke use-case ke against
+koi ban-clause na ho. v5 = HAR channel ka exact policy text weigh kiya gaya
+(user ka order: "sab hi weigh karo pehle"). Changes: MINDS + Pixelfed FILTERED
+OUT, Mastodon green se CONDITIONAL me gaya, har green channel ka guardrail
+likha gaya.
 
 Legend: KEY = ek baar account/API key dena hai, fir bot hamesha khud chalayega.
 BUILD = bot me poster feature banana hai (devto pattern).
 CONDITIONAL = official API hai, par pehla approval/review chahiye YA strict
 guardrails ke bina violation-risk hai.
+GUARDRAIL = bot design me fix hoga (rate/content/disclosure) — koi manual kaam
+nahi, par rule todna = violation.
 
-## A. FULLY GREEN — total autopilot (14 channels)
+## A. FULLY GREEN — total autopilot (11 channels, guardrails ke saath)
 
-| # | Channel | Type | Kya karna hai |
-|---|---------|------|----------------|
-| 1 | Mastodon | KEY + BUILD | Account + key, bot poster (open API) |
-| 2 | Threads | KEY + BUILD | Meta app banao — apna profile pe NO app review, 250 posts/din |
-| 3 | Telegram Discussion Group | 1TIME setup | Channel se linked group banao |
-| 4 | Pixelfed | KEY + BUILD | Account + token (official API docs live) |
-| 5 | Nostr | KEY + BUILD | Key pair, koi permission nahi chahiye |
-| 6 | MINDS | KEY + BUILD | API key (developers.minds.com live) |
-| 7 | Odysee | KEY + BUILD | API/SDK live (Arweave pe shift 2024) |
-| 8 | Dailymotion | KEY + BUILD | Official upload API, free |
-| 9 | Podcast (RSS.com route) | BUILD | TTS-audio feature (articles -> audio -> RSS) |
-| 10 | RSS relay | 1TIME setup | Jetpack Social free = unlimited auto-shares, 8 networks |
-| 11 | Sender (email) | 1TIME setup | 2500 subs, 15k emails/month, unlimited workflows |
-| 12 | GitHub profile README | 1TIME setup | Channel + storefront link |
-| 13 | Telegram directories x11 | 1TIME setup | Har site pe channel submit |
-| 14 | Search Console + Bing Webmaster | 1TIME setup | Sitemap submit — SEO base |
+| # | Channel | Type | Guardrail (bot design me fix) |
+|---|---------|------|-------------------------------|
+| 1 | Threads | KEY + BUILD | Meta spam policy "very high frequencies" (manual ya automatic) rokti hai — bot low rate (1-2/din) + har baar UNIQUE article bhejega; real profile = authentic |
+| 2 | Telegram Discussion Group | 1TIME setup | — |
+| 3 | Nostr | KEY + BUILD | Open protocol; relay apne rules rakh sakta hai |
+| 4 | Odysee | KEY + BUILD | Guideline: "low-effort, repetitive, or deceptive AI output" ka reach limit hota hai, mass spam remove — har upload unique article pe, moderate rate |
+| 5 | Dailymotion | KEY + BUILD | Spam rule: "bots without worrying about quality" — quality unique content, official upload API, moderate rate |
+| 6 | Podcast (RSS.com route) | BUILD | Apple/Spotify: AI TTS ALLOWED par AI disclosure MANDATORY (episode description + show notes me "AI-voiced episode" line — bot khud likhega); voice cloning kabhi nahi |
+| 7 | RSS relay | 1TIME setup | Jetpack Social free unlimited; destination networks ke spam rules lagu |
+| 8 | Sender (email) | 1TIME setup | Opt-in subscribers only (CAN-SPAM/GDPR) — unsubscribe link har email me |
+| 9 | GitHub profile README | 1TIME setup | — |
+| 10 | Telegram directories x11 | 1TIME setup | — |
+| 11 | Search Console + Bing Webmaster | 1TIME setup | — |
 
-## B. CONDITIONAL — API allowed, par approval/guardrails ke baad hi
+## B. CONDITIONAL — approval/instance-choice ke baad hi
 
-| # | Channel | Kya rok raha hai (updated policy) |
-|---|---------|-----------------------------------|
-| 15 | Tumblr | User Guidelines (Jan 2026 update) me: (a) "Don't create blogs with the primary purpose of affiliate marketing" — earning blog iska seedha target hai; (b) "Don't post content automatically, systematically, or programmatically"; (c) ML spam scanner repetitive posting flag karta hai. SAFE MODE: blog CONTENT-FIRST hona chahiye (majority real articles, affiliate links secondary + transparent), rate low (5-10/din queue). Bina ye guardrails ke risk hai — strict rule ke hisaab se ab trusted nahi |
-| 16 | Pinterest | Trial access me pins SANDBOX hain (sirf khud ko dikhte hain); public pins ke liye Standard approval = video demo + review |
-| 17 | Instagram | Meta App Review + business verification + screencast chahiye |
-| 18 | Facebook Page | Meta App Review chahiye (page publish permission) |
-| 19 | YouTube Shorts | Unverified API project = uploads PRIVATE rehte hain jab tak project audit pass na ho; inauthentic content policy (July 2025) mass-AI content pakadti hai; AI disclosure zaroori |
-| 20 | Vimeo | Free plan pe API upload access = support ticket + approval |
+| # | Channel | Kya rok raha hai (exact policy) |
+|---|---------|--------------------------------|
+| 12 | Mastodon | Instance-dependent: mastodon.social ne disclosed AI account SUSPEND kiya ("We do not permit generative AI accounts on mastodon.social"); kuch instances commercial/affiliate pura ban karte hain, kuch bot-flag + unlisted maangte hain. Zarurat: AI-friendly instance dhundhna + bot flag ON + AI disclosure. Protocol khud open hai, par flagship hostile |
+| 13 | Tumblr | User Guidelines (Jan 2026): (a) "Don't create blogs with the primary purpose of affiliate marketing"; (b) "Don't post content automatically, systematically, or programmatically"; (c) ML spam scanner. SAFE MODE: content-first blog (majority real articles, affiliate secondary), rate 5-10/din |
+| 14 | Pinterest | Trial = sandbox pins (sirf khud ko dikhte hain); public ke liye Standard approval (video demo + review) |
+| 15 | Instagram | Meta App Review + business verification + screencast |
+| 16 | Facebook Page | Meta App Review |
+| 17 | YouTube Shorts | Unverified project = uploads PRIVATE lock jab tak audit; inauthentic content policy (July 2025); AI disclosure |
+| 18 | Vimeo | Free tier pe upload access = support ticket |
 
 ## FAULTY-FREE ORDER (pehle kya, baad me kya)
 
-1. Pehla din: #12 GitHub README + #13 Telegram directories + #3 group + #14
-   Search Console — inme bot ki zarurat nahi, 1 ghante me audience base ready.
-2. Dusre din: #1 Mastodon + #2 Threads keys — bot poster works bana ke chalu
-   karunga (devto pattern).
-3. Teesre din: #4-#8 (Pixelfed, Nostr, MINDS, Odysee, Dailymotion) keys +
-   #10 RSS relay + #11 Sender.
-4. Baad me: #9 podcast + B section ke conditional (#15-#20) — Tumblr sirf
-   content-first guardrails ke saath, approval wale approval ke baad.
+1. Pehla din: #9 GitHub README + #10 TG directories + #2 group + #11 Search
+   Console — bot ki zarurat nahi, 1 ghante me audience base ready.
+2. Dusre din: #1 Threads — Meta app banao, bot poster main banaunga.
+3. Teesre din: #3 Nostr + #4 Odysee + #5 Dailymotion keys + #7 RSS relay +
+   #8 Sender.
+4. Baad me: #6 podcast (TTS feature + disclosure) + conditional (#12-#18) —
+   approval milte hi poster ready.
 
 ## FILTERED OUT (reason ke saath, dobara mat uthana)
 
+- MINDS — ToS: "You may not farm, automate... or spam the site in order to
+  gain Minds tokens"; Content Policy: "Commercially-motivated spam, that
+  typically aims to drive traffic from Minds over to another website"
+  (hamara exact use-case) + "Spam may result in an immediate ban if
+  determined to be malicious or by use of a bot" — earning bot = seedha ban
+- Pixelfed — flagship pe "No government or commercial accounts allowed,
+  pixelfed.com is for people only"; instances me "commercial advertising
+  (direct ya indirect paisa kamana)" ban; photo-only format bhi articles
+  ke liye fit nahi
 - Medium — Jan 2025 se naye integration tokens BAND, API "no longer
   supported, no new integrations" (naya account token nahi le sakta)
 - Reddit — Nov 2025 Responsible Builder Policy: self-service API access
-  band, har naye OAuth client ke liye manual approval ticket (silent
-  rejection risk); free tier sirf NON-COMMERCIAL — earning bot = commercial
-  = separate paid contract, warna violation
+  band, manual approval ticket; free tier sirf NON-COMMERCIAL — earning
+  bot = commercial = paid contract, warna violation
 - Quora — ToS bot ban
 - Substack — official posting API nahi
 - LinkedIn (direct bot + newsletter) — partner approval ke bina violation
@@ -68,31 +78,35 @@ guardrails ke bina violation-risk hai.
 - ThereIsAnAIForThat, Toolify, TopAI.tools, BetaList — paid (zero-cost rule)
 - TikTok — India me banned
 
-## VERIFICATION PROOF (v3 + v4 deep check)
+## VERIFICATION PROOF (v3-v5 deep weigh)
 
-- Mastodon/Pixelfed — dono open-source; Pixelfed ka official API docs live
-  (developers.pixelfed.org), Mastodon-compatible publish endpoint.
-- Threads — apna profile pe NO app review (Meta docs); 250 posts/din; 5
-  unique links max per post; token 60-din refresh.
-- MINDS — developers.minds.com + api.minds.com live, open-source.
-- Odysee — API/SDK live (OdyseeTeam/odysee-api), community auto-uploaders
-  chal rahe hain.
-- Podcast — RSS.com ka Nov 2025 "Free" plan: unlimited episodes, unlimited
-  audio, Apple/Spotify/Amazon auto-distribution. Watch item: kisi user ne
-  report kiya ki 2nd episode se pehle card maang sakte hain (charge nahi
-  karte) — agar aisa ho to Spotify for Creators free fallback hai.
-- RSS relay — Jetpack Social Free: UNLIMITED auto-shares (limits hata
-  di), 8 networks (FB, Instagram, Threads, Bluesky, LinkedIn, Mastodon,
-  Nextdoor, Tumblr); Blog2Social Free: 12-14 networks.
-- Sender — Free Forever: 2500 subs, 15,000 emails/month, UNLIMITED
-  automation workflows, API included, no credit card.
-- Tumblr (downgraded v4) — tumblr.com/policy/en/user-guidelines:
-  "Don't create blogs with the primary purpose of affiliate marketing";
-  "Mass Registration or Automation: Don't register accounts or post
-  content automatically, systematically, or programmatically". Tumblr
-  ka official API automation license deta hai, par affiliate-primary
-  blog clause + ML spam scanner ka risk strict filter me fail.
-- Reddit (filtered) — Nov 2025 Responsible Builder Policy: pre-approval
-  ticket, free tier non-commercial only, commercial = paid contract.
-- Medium (filtered) — Jan 2025 se naye integration tokens band, API no
-  longer supported.
+- Threads — Meta Spam policy (transparency.meta.com/policies/community-
+  standards/spam): high-frequency posting (manual ya automatic) ban; lower
+  frequency pe bhi "repetitive content / inauthenticity" indicators pe
+  restriction. Bot = real profile + unique articles + low rate = safe.
+  Inauthentic Behavior policy fake accounts/networks target karta hai —
+  hamara nahi.
+- Podcast — Apple Podcasts Content Requirements (rule 1.11/3.1): AI
+  generated audio ke liye disclosure MANDATORY in content + metadata per
+  episode; Spotify: AI content allowed (3 tiers), unconsented voice
+  cloning prohibited. Bot disclosure khud likhega = compliant.
+- Odysee — Community Guidelines: "Bulk uploads of near-identical or
+  auto-generated material that add no unique value" = spam; AI reach-
+  limiting sirf deceptive/low-effort pe. Unique articles = safe.
+- Dailymotion — spam rules: "Automatically generated by computers (bots)
+  without worrying about quality" = spam category; official upload API
+  docs live; monetization = partner application (baad me).
+- Mastodon — mastodon.social case (Dec 2026): disclosed bot-flagged AI
+  account permanently suspended, "We do not permit generative AI accounts
+  on mastodon.social". mas.to rule: bot flag + unlisted (ya <1 post/hour).
+  mindly.social: affiliate/referral-link-only accounts ban. Instance
+  choice = make or break. CONDITIONAL.
+- MINDS — minds.com/p/terms section 3 + content-policy: upar quoted.
+- Pixelfed — pixelfed.com homepage + bachgau instance terms: upar quoted.
+- Tumblr — tumblr.com/policy/en/user-guidelines: affiliate-primary blog +
+  automation clause (Round 175 me detail).
+- RSS relay — Jetpack Social Free unlimited auto-shares, 8 networks;
+  Blog2Social Free 12-14 networks.
+- Sender — Free Forever: 2500 subs, 15k emails/month, unlimited workflows,
+  API included.
+- Reddit/Medium — Round 173 me detail ke saath filtered.
