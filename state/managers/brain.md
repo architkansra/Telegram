@@ -1,17 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 16:48 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 105 | Events: 3 | autofix 5 / manual 0 / escalate 5
+Updated: 16:49 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 107 | Events: 3 | autofix 3 / manual 0 / escalate 7
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T09:38] groq: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-12T09:38] zai: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-12T09:49] plugsky: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -44,5 +36,13 @@ Errors (ledger): 105 | Events: 3 | autofix 5 / manual 0 / escalate 5
 - [2026-12-12T11:13] SAAARE BRAINS DOWN (nim+gemini+groq+openrouter+github_models sab empty) - content generation ruk gaya
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: quota/key check karo - circuit breaker 5 min me auto-retry karega
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T11:19] sambanova: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T11:19] ollama: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
