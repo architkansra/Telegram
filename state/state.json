@@ -29,7 +29,7 @@
     "buttondown": 1797066822.4036257,
     "telegram_channel": 1797051476.841184,
     "stars_paid_media": 1797058222.0335133,
-    "star_subscriptions": 1796901140.601085,
+    "star_subscriptions": 1797066822.4036257,
     "suggested_posts": 1796901140.601085,
     "ads_revenue": 1796927996.5045595,
     "affiliate_deals": 1797051476.841184,
@@ -83,7 +83,8 @@
       "pinterest": 1,
       "telegram_channel": 1,
       "affiliate_deals": 1,
-      "buttondown": 1
+      "buttondown": 1,
+      "star_subscriptions": 1
     },
     "posted": {
       "social": 2,
@@ -114,11 +115,11 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "Why We Will Not Publish AI Writing - The New Atlantis",
-    "until": 0,
-    "started_by": "buttondown",
+    "topic": "\u2018How will juniors become seniors?\u2019: Zerodha CTO Kailash Nadh on AI, jobs and the future of software - Moneycontrol.com",
+    "until": 1797088543.2103457,
+    "started_by": "star_subscriptions",
     "used_by": [
-      "buttondown"
+      "star_subscriptions"
     ]
   },
   "topic_blocklist": {
