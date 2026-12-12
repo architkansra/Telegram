@@ -1,3 +1,4 @@
+{"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-11T17:37:15Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "sab brains empty - is round koi independent report nahi bani", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-11T17:37:15Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 33 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T17:38:31Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 34 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T17:39:03Z"}
@@ -397,4 +398,3 @@
 {"type": "error", "work": "devto", "detail": "live manager: broken - The post is cut off mid-sentence and lacks completion.", "heal": "Remove the incomplete post from the live site.", "ts": "2026-12-12T18:05:32Z"}
 {"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-12T18:05:35Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — article is incomplete/truncated", "heal": "Republish the complete article with full CodeCarbon section and any remaining content (tools, frameworks, best practices, conclusion)", "ts": "2026-12-12T18:08:17Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-12T18:12:38Z"}
