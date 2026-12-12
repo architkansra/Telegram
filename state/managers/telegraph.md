@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 02:18 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 19 | Events: 9 | autofix 0 / manual 0 / escalate 10
+Updated: 02:21 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 19 | Events: 6 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
 
