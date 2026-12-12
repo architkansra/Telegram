@@ -47,7 +47,7 @@
     "tumblr": 1796927996.5045595,
     "buttondown": 1797066822.4036257,
     "telegram_channel": 1797068772.1231782,
-    "stars_paid_media": 1797058222.0335133,
+    "stars_paid_media": 1797079898.979421,
     "star_subscriptions": 1797066822.4036257,
     "suggested_posts": 1797066822.4036257,
     "ads_revenue": 1797066822.4036257,
@@ -93,7 +93,7 @@
     "counts": {
       "report": 12,
       "telegraph": 3,
-      "stars_paid_media": 2,
+      "stars_paid_media": 3,
       "social": 4,
       "article": 3,
       "devto": 3,
@@ -145,13 +145,11 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "OpenAI to explore setting up global AI Centre of Excellence in Telangana - The Hindu",
-    "until": 0,
-    "started_by": "devto",
+    "topic": "Sustainable AI: Tools, frameworks and best practices in 2026 - Trellis Group",
+    "until": 1797101625.5423858,
+    "started_by": "stars_paid_media",
     "used_by": [
-      "devto",
-      "bluesky",
-      "telegraph"
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
