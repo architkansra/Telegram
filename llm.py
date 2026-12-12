@@ -556,20 +556,6 @@ async def _pollinations(messages: list, temperature: float, max_tokens: int) -> 
     )
 
 
-async def _llm7(messages: list, temperature: float, max_tokens: int) -> str:
-    if not config.LLM7_API_KEY or not _cooldown_ok("llm7"):
-        return ""
-    return await _generic_brain(
-        "llm7",
-        "https://api.llm7.io/v1/chat/completions",
-        config.LLM7_API_KEY,
-        "Qwen3.8-Flash",
-        messages,
-        temperature,
-        max_tokens,
-    )
-
-
 async def _typhoon(messages: list, temperature: float, max_tokens: int) -> str:
     if not config.TYPHOON_API_KEY or not _cooldown_ok("typhoon"):
         return ""
@@ -606,20 +592,6 @@ async def _chutes(messages: list, temperature: float, max_tokens: int) -> str:
         "https://llm.chutes.ai/v1/chat/completions",
         config.CHUTES_API_KEY,
         "deepseek-ai/DeepSeek-V4-Flash-0731-TEE",
-        messages,
-        temperature,
-        max_tokens,
-    )
-
-
-async def _sparklite(messages: list, temperature: float, max_tokens: int) -> str:
-    if not config.SPARKLITE_API_KEY or not _cooldown_ok("sparklite"):
-        return ""
-    return await _generic_brain(
-        "sparklite",
-        "https://spark-api-open.xf-yun.com/v1/chat/completions",
-        config.SPARKLITE_API_KEY,
-        "lite",
         messages,
         temperature,
         max_tokens,
@@ -667,11 +639,9 @@ _ROTATION = (
     "ovh",
     "hf",
     "pollinations",
-    "llm7",
     "typhoon",
     "modelscope",
     "chutes",
-    "sparklite",
     "zen",
     "sarvam",
 )
@@ -689,11 +659,9 @@ _BRAIN_CALLS = {
     "ovh": _ovh,
     "hf": _hf,
     "pollinations": _pollinations,
-    "llm7": _llm7,
     "typhoon": _typhoon,
     "modelscope": _modelscope,
     "chutes": _chutes,
-    "sparklite": _sparklite,
     "zen": _zen,
     "sarvam": _sarvam,
 }
@@ -717,8 +685,8 @@ async def _rotated_head(messages: list, temperature: float, max_tokens: int) -> 
 _VOTERS = (
     "gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova",
     "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models",
-    "ovh", "hf", "pollinations", "llm7", "typhoon", "modelscope",
-    "chutes", "sparklite", "zen", "sarvam",
+    "ovh", "hf", "pollinations", "typhoon", "modelscope",
+    "chutes", "zen", "sarvam",
 )
 
 

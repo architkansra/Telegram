@@ -3721,6 +3721,20 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    raste + 13 purane; 3 raste (ovh, pollinations, llm7) aise bhi bina
    key ke try hote hain.
 
+## R189 — llm7 + sparklite brains removed (user keys nahi dalega)
+   User ne 8 secrets dal diye (hf, typhoon, modelscope, chutes, zen,
+   sarvam + keyless ovh/pollinations already chalu) — llm7 aur Spark
+   Lite (xfyun) skip kiye, unhe system se poora nikala:
+   - llm.py: _llm7/_sparklite wrappers deleted; _BRAIN_CALLS 19->17,
+     _ROTATION 19->17, _VOTERS 23->21.
+   - config.py: LLM7_API_KEY/SPARKLITE_API_KEY removed.
+   - bot.yml: dono env lines removed (dono blocks se), YAML OK.
+   VERIFIED: py_compile OK; bomb_scan 0; T1-T5 counts + removal checks;
+   T7 chutes URL routing; grep me llm7/sparklite zero references.
+   RESULT: brains 21 total (13 purane + 8 naye free). User ke added
+   secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
+   modelscope, chutes, zen, sarvam agle cycle se join).
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 

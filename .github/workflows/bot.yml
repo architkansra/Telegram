@@ -86,11 +86,9 @@ jobs:
           OVH_AI_KEY: ${{ secrets.OVH_AI_KEY }}
           HF_API_KEY: ${{ secrets.HF_API_KEY }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
-          LLM7_API_KEY: ${{ secrets.LLM7_API_KEY }}
           TYPHOON_API_KEY: ${{ secrets.TYPHOON_API_KEY }}
           MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
           CHUTES_API_KEY: ${{ secrets.CHUTES_API_KEY }}
-          SPARKLITE_API_KEY: ${{ secrets.SPARKLITE_API_KEY }}
           ZEN_API_KEY: ${{ secrets.ZEN_API_KEY }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
@@ -145,11 +143,9 @@ jobs:
           OVH_AI_KEY: ${{ secrets.OVH_AI_KEY }}
           HF_API_KEY: ${{ secrets.HF_API_KEY }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
-          LLM7_API_KEY: ${{ secrets.LLM7_API_KEY }}
           TYPHOON_API_KEY: ${{ secrets.TYPHOON_API_KEY }}
           MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
           CHUTES_API_KEY: ${{ secrets.CHUTES_API_KEY }}
-          SPARKLITE_API_KEY: ${{ secrets.SPARKLITE_API_KEY }}
           ZEN_API_KEY: ${{ secrets.ZEN_API_KEY }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
