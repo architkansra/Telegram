@@ -3160,6 +3160,32 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    (norm-digits, same-detail dedupe 6->1, cap 6->3, fingerprint seed,
    proc_age, work+id keys).
 
+## Round 165 — DEEP AUDIT: sab reports (Dec 10-12) A to Z, har error ka root cause, 10-pass battery
+   User ka order: jitni bhi reports bani, sab A to Z dekho, har error fix,
+   audit x10 jab tak zero. Report history se digit-normalized error lines
+   nikali - 12 distinct red + 25 warn patterns. Bot-fixable 3 naye root
+   cause mile (R164 ke 6 pehle ho chuke the):
+   1. managers section (master.py) base interval use karta tha - wordpress
+      override 86400 ke bawajood "5/day" + "14h se run nahi" false red x13.
+      FIX: cadence + overdue dono works.effective_interval(w) se.
+   2. _all_works ledger ke har purane error-source ko manager bana deta
+      tha - x (x12) aur tumblr (x7) jaise dead works hamesha red. FIX:
+      ledger-only name sirf tab jab 72h me fresh error ho.
+   3. "manager X: report me N errors, ledger me N" lazy warn x10 -
+      same-second race: report mtime ke baad usi second me naye errors
+      actual count me aa jate the. FIX: auditor count ab mtime - 1.0s
+      tolerance se.
+   History ke baaki red: pinterest (token expired - manual), live fix
+   orders (manual/reminder), watchdog stale/missing (R164 fix), hashnode
+   gate rejects (R155-156 topic fixes), affiliate_deals dupe (R152 campaign
+   + fingerprint seed), master/suggestion/bomb one-offs (Dec-10 startup).
+   External: brain x100 quota (402/429) - cooldown rotation auto-heal.
+   AUDIT BATTERY 10/10 PASS: 28 py py_compile, bomb_scan 0, 6 state JSON
+   valid, 3 workflow YAML valid, 19 modules import OK, 19/19 works,
+   koi interval > 86400 nahi, x/tumblr _all_works se gaye, wordpress
+   effective_interval 86400 (real state), table render + TOTAL DIN OK,
+   R164 escalation battery PASS (dedupe 6->1, cap 6->3).
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 

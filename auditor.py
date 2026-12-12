@@ -87,7 +87,7 @@ def _ledger_error_counts_until(until_epoch: float | None) -> dict:
     for e in errorbox.load_errors(400):
         if until_epoch is not None:
             try:
-                if errorbox._parse_utc(e.get("ts", "")) > until_epoch:
+                if errorbox._parse_utc(e.get("ts", "")) > until_epoch - 1.0:
                     continue
             except Exception:
                 pass

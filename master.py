@@ -287,13 +287,14 @@ def _managers_section(state: dict) -> list:
             posted = posted_map.get(w.name, 0) or 0
             failed = failed_map.get(w.name, 0) or 0
             last = last_run.get(w.name, 0)
-            overdue = (not last) or (now - last > w.interval_seconds * 1.5)
+            eff_interval = works.effective_interval(w)
+            overdue = (not last) or (now - last > eff_interval * 1.5)
             if failed or overdue:
                 age = f", {int((now - last) / 3600)}h se run nahi" if last else ", kabhi nahi chala"
-                bad.append(("🔴", f"{w.name} ({cadence(w.interval_seconds)}): {posted}✓/{failed}✗{age if overdue else ''}"))
+                bad.append(("🔴", f"{w.name} ({cadence(eff_interval)}): {posted}✓/{failed}✗{age if overdue else ''}"))
             elif posted:
                 link = links.get(w.name, "")
-                good.append(f"{w.name} ({cadence(w.interval_seconds)}): {posted}✓" + (f" - {link[:70]}" if link else ""))
+                good.append(f"{w.name} ({cadence(eff_interval)}): {posted}✓" + (f" - {link[:70]}" if link else ""))
         lines = []
         if bad:
             lines.append(f"🧑‍💼 MANAGERS ({len(bad)} works me dikkat, {len(good)} theek):")

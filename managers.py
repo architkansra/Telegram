@@ -270,9 +270,12 @@ def _all_works() -> list:
             f"works catalog unavailable - dynamic managers only: {type(exc).__name__}: {str(exc)[:100]}",
             heal="works.py import error dekho",
         )
+    fresh_cutoff = time.strftime(
+        "%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 72 * 3600)
+    )
     for e in errorbox.load_errors(400):
         w = e.get("work", "")
-        if w and w not in names:
+        if w and w not in names and str(e.get("ts", "")) >= fresh_cutoff:
             names.append(w)
     return names
 
