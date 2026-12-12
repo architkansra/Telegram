@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 03:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 12 | Events: 17 | autofix 0 / manual 1 / escalate 9
+Updated: 04:13 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 12 | Events: 10 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T23:26] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
-  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
-  - heal: post delete/fix karo - agli cycle repost karegi
-  - manager action: escalated: human/human ko over (report me likha hai)
 
 - [2026-12-12T05:03] brains ne approve nahi kiya (topic: External Affairs Minister attends Canada–India AI Hackathon ) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 12 | Events: 17 | autofix 0 / manual 1 / escalate 9
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T21:29] brains ne approve nahi kiya (topic: TableTop-Beamer: Atmospheric projection mapping for tabletop) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T22:11] brains ne approve nahi kiya (topic: When Life Happens and the Creativity Stops [devjournal]) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
