@@ -2263,6 +2263,30 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 151 — SESSION-RESTORE ROUND: STALE OVERRIDES CLEANUP + GATE-REJECT VISIBILITY + CAMPAIGN-DUPE FIX
+   Pichle session ka adhoora round poora kiya (session dono chat exports se
+   restore hua, repo A-to-Z import hua, phir ye 3 fixes).
+   1. master.py pace overrides line ab overrides.json ko works.CATALOG ke
+      naam ke against filter karti hai - printify/x stale entries count se
+      bahar (pehle "3 works slowed" dikhta tha, asli 1 hai). Stale mile to
+      pace_override_stale event bhi record hota hai (visibility, file ko
+      code nahi chhoorta - zero-loss).
+   2. works.py dono gate-reject points pe (initial polish reject + dupe-regen
+      reject) ab gate_reject event bhi record hota hai record_error ke saath
+      - QA chain ka quality signal events ledger me milega (social.py ke
+      "reject" event jaisa pattern).
+   3. live_manager.py peek prompt ab campaign-aware hai: _campaign_note()
+      active 6h campaign (state.campaign, used_by me work ho) me bata deta
+      hai ki same topic DIFFERENT works pe planned amplification hai, NOT
+      duplicate - duplicate sirf tab jab same work identical content dobara
+      post kare. Campaign off/na ho to note khali (fail-safe try).
+   - Live state verify: overrides.json me abhi bhi x + printify residue tha
+     (is round se master report unhe count nahi karega), campaign state
+     None (note fail-safe confirm).
+   - Verification: py_compile 3/3 OK, bomb_scan 0 risky, import smoke OK,
+     override count 1 (sirf wordpress), stale [printify, x] correctly
+     excluded.
+
 ### Round 150 — 4-SIDED BOMBS: HAR I/O SITE PE CHAAR WALLS, 0 UNGUARDED
 - User: "har jagah 4-sided bombs — har square pe 4 screws". Matlab har I/O call-site pe: (1) local try, (2) errorbox record, (3) caller try, (4) cycle-level guard.
 - R1 SCAN: 32 lexical-unguarded sites bache the (executors 22, radar 5, article 3, social 1, suggestion 1).

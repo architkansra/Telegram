@@ -206,8 +206,19 @@ def _bot_section() -> list:
         pace_count = 0
         try:
             with open(os.path.join(config.STATE_DIR, "overrides.json"), encoding="utf-8") as handle:
-                pace_count = sum(1 for v in json.load(handle).values() if isinstance(v, dict) and "interval_seconds" in v)
-        except (OSError, ValueError):
+                overrides = json.load(handle)
+            import works
+
+            live_names = {w.name for w in works.CATALOG}
+            pace_count = sum(
+                1
+                for name, v in overrides.items()
+                if name in live_names and isinstance(v, dict) and "interval_seconds" in v
+            )
+            stale = sorted(n for n, v in overrides.items() if n not in live_names and isinstance(v, dict) and "interval_seconds" in v)
+            if stale:
+                errorbox.record_event("pace_override_stale", "master", f"stale overrides CATALOG se bahar: {', '.join(stale)}")
+        except Exception:
             pass
         return [
             f"🤖 Bot: {alive}",

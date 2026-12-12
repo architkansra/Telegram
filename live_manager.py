@@ -214,6 +214,27 @@ def _remind_order(work: str, order: str) -> None:
         pass
 
 
+def _campaign_note(work: str) -> str:
+    try:
+        import state_store
+
+        camp = (state_store.load().get("campaign") or {})
+        topic = str(camp.get("topic") or "")
+        if not topic or time.time() > float(camp.get("until") or 0):
+            return ""
+        if work not in (camp.get("used_by") or []):
+            return ""
+        return (
+            "\n\nCAMPAIGN NOTE: This post is part of an intentional 6-hour "
+            f"cross-post campaign on the topic '{topic[:60]}' across multiple "
+            "works. Same topic on DIFFERENT works is planned amplification, "
+            "NOT duplicate. Flag duplicate ONLY if this same work posted "
+            "identical content twice."
+        )
+    except Exception:
+        return ""
+
+
 async def _peek_one(work: str, url: str, sibling_links: list) -> tuple[str, str, dict]:
     try:
         async with httpx.AsyncClient(
@@ -234,7 +255,7 @@ async def _peek_one(work: str, url: str, sibling_links: list) -> tuple[str, str,
         f"Work/account: {work}\n"
         f"This work's LIVE published post (from the web):\n{live_text}\n\n"
         f"Other works' live posts today (check duplicate/overlap against these):\n{siblings}\n\n"
-        f"Peek inside and judge. Think harder before deciding.",
+        f"Peek inside and judge. Think harder before deciding.{_campaign_note(work)}",
     )
     if not verdict:
         return url, "⚠️ brains busy - is round check skip, agli round dobara", {}

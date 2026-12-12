@@ -280,6 +280,11 @@ class GenericWorkAgent(BaseAgent):
             if content and not approved:
                 import errorbox
 
+                errorbox.record_event(
+                    "gate_reject",
+                    self.work.name,
+                    f"final gate reject (topic: {topic[:60]}) - post BLOCK",
+                )
                 errorbox.record_error(
                     self.work.name,
                     f"brains ne approve nahi kiya (topic: {topic[:60]}) - post BLOCK",
@@ -325,6 +330,11 @@ class GenericWorkAgent(BaseAgent):
                     content, self.work.label, topic, big=self.work.name in BIG_BRAIN_JOBS
                 )
                 if content and not approved:
+                    errorbox.record_event(
+                        "gate_reject",
+                        self.work.name,
+                        f"dupe-regen gate reject (topic: {topic[:60]}) - post BLOCK",
+                    )
                     errorbox.record_error(
                         self.work.name,
                         f"brains ne approve nahi kiya (dupe-regen topic: {topic[:60]}) - post BLOCK",
