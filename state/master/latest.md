@@ -1,9 +1,9 @@
-📊 MASTER REPORT — 12 Dec 2026, 06:16 IST (har 30 min) | build 8b27047
+📊 MASTER REPORT — 12 Dec 2026, 06:48 IST (har 30 min) | build 8b27047
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 2 min pehle
+🤖 Bot: ALIVE (1 min pehle run)
+⚙️ Last Actions: in_progress, 34 min pehle
 🔁 Runs 24h: 11 ok / 0 fail / 18 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
 ⏳ Queued: 3
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
@@ -11,20 +11,21 @@
 📊 Aaj: posted 0 / failed 0 / draft 0 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 95 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brain 24h: 🔴 94 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x95, auditor x84, stars_paid_media x39) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x94, auditor x85, stars_paid_media x38) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report 34 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
-   ⚠️ escalations pending (human/manual): telegram_channel x20, stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, brain x14
+   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, telegram_channel x17, brain x14
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -32,7 +33,7 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x16, auditor x8, telegram_channel x5
+💣 BOMBS 24h: 60 total - brain x15, auditor x9, stars_paid_media x4
    events: manager_escalate x200
 
 ━━━━━━━━━━━━━━━━━━━━
@@ -60,16 +61,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 06:16 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/13 | Round: 161
+Updated: 06:48 IST | Focus: HANDS-FREE MONEY MAKING | Independent reports: 2/13 | Round: 173
 
 ### nim
-**3 Hands-Free Pre-Post Guards:**
-1. **Content Integrity Gate** — Har post se pehle: schema validation (required fields, char limits, hashtag count), broken-link check (HEAD request), image hash dedupe vs last 30 days, profanity/brand-safety regex — fail fast, auto-quarantine, zero human.
-2. **Platform Compliance Shim** — Per-platform adapter jo real-time API rules fetch karta (rate limits, media specs, policy keywords) aur post ko transform/validate karta *before* publish call; mismatch = auto-rewrite via LLM prompt template + re-validate loop (max 2 retries) then drop.
-3. **Idempotency & State Lock** — Redis-based distributed lock per (work_id, platform, content_hash) + TTL; duplicate detection across all 21 works; credential health probe (token expiry < 6h = auto-refresh via stored refresh_token) — any fail = work marked `BLOCKED` with structured bomb, next cycle picks up.
-**Sabse
-### groq
-**Most broken right now:** The **auditor** service is spiking (7 errors) – it’s the biggest leak that lets bad content slip through.  
+**Priority suggestions:**
+1. Auditor ke 8 bombs fix karo - sabse bada error source hai, pipeline rukwa raha hai
+2. Zero works in 3 ticks matlab trigger chain broken - master→live_manager→workers ka flow check karo
+3. Telegram governance commands add karo (pause/resume/status) taaki manual SSH na karna pade
+4. Retry-with-backoff + dead-letter queue har worker mein daalo taaki transient failures auto-recover ho
+**Most broken right now:** Auditor 8 bombs + 0 works posted in 3 ticks = core execution pipeline jammed hai
+---
 
 ━━━━━━━━━━━━━━━━━━━━
 
