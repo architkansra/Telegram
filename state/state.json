@@ -26,7 +26,7 @@
     "bluesky": 1797059477.1184964,
     "x": 1796946372.9155042,
     "tumblr": 1796927996.5045595,
-    "buttondown": 1796901140.601085,
+    "buttondown": 1797066822.4036257,
     "telegram_channel": 1797051476.841184,
     "stars_paid_media": 1797058222.0335133,
     "star_subscriptions": 1796901140.601085,
@@ -67,7 +67,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797065983.9524515,
+  "heartbeat": 1797066817.045082,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-12",
@@ -82,7 +82,8 @@
       "hashnode": 1,
       "pinterest": 1,
       "telegram_channel": 1,
-      "affiliate_deals": 1
+      "affiliate_deals": 1,
+      "buttondown": 1
     },
     "posted": {
       "social": 2,
@@ -111,5 +112,16 @@
     "buttondown_subs": 0,
     "printify": 0
   },
-  "daily_circle_mark": "2026-12-12"
+  "daily_circle_mark": "2026-12-12",
+  "campaign": {
+    "topic": "Why We Will Not Publish AI Writing - The New Atlantis",
+    "until": 0,
+    "started_by": "buttondown",
+    "used_by": [
+      "buttondown"
+    ]
+  },
+  "topic_blocklist": {
+    "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797066941.7054687
+  }
 }
