@@ -1,21 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 21:30 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 107 | Events: 3 | autofix 2 / manual 0 / escalate 8
+Updated: 21:53 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 105 | Events: 3 | autofix 5 / manual 0 / escalate 5
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T14:58] cloudflare: HTTP 410
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T14:58] jina: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T14:58] deepseek: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T15:01] gemini: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -46,4 +34,16 @@ Errors (ledger): 107 | Events: 3 | autofix 2 / manual 0 / escalate 8
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo
   - manager action: escalated: human deep-check pending
+
+- [2026-12-12T16:02] gemini: HTTP 503
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-12T16:06] zai: ReadTimeout
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-12T16:15] gemini: ReadTimeout
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
