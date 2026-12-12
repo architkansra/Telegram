@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 21:04 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 15 | Events: 14 | autofix 0 / manual 0 / escalate 10
+Updated: 21:05 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 15 | Events: 15 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T18:16] live manager: duplicate - This post is a near-identical duplicate of the live post on NDTV with the same headline, content structure, and phrasing, differing only in minor formatting and the truncated
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: delete
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T19:07] brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 15 | Events: 14 | autofix 0 / manual 0 / escalate 10
 - [2026-12-12T15:33] live manager: garbled - The post is abruptly cut off mid-sentence, indicating incomplete or corrupted content.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the post from the live feed.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T15:35] live manager: garbled - post cut off mid-sentence
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: delete
   - manager action: escalated: human deep-check pending
 
