@@ -2289,6 +2289,11 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
      (devto "0 of 2" + reasons, wordpress queue ~10h, pinterest token
      EXPIRED). 7-column format v4 ke 8-column ko replace karta hai -
      PARTIAL + NOT POSTED columns ATTEMPTED me merge (user ka order).
+   - R163 addendum (user ka dobara order): POSTS cell ab "posted/target"
+     (din ka total ke saath, jaise "0/6"), aur table ke neeche TOTAL DIN
+     row - din bhar ke total posts, attempted (posted of attempts) aur
+     fails (xN) numbering ke saath. py_compile OK, bomb_scan 0, render
+     verify OK.
 
 ### Round 162 - POSTING TABLE v4: har status ki APNI column (user ka final spec)
    User ka spec: names ka column, posted ka apna, partial posted ka apna,

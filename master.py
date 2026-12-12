@@ -531,7 +531,7 @@ def _posting_table_section(state: dict) -> list:
             overdue = (not last) or age_h > (interval / 3600) * 1.5
             due_in = (interval / 3600) - age_h if age_h is not None else None
 
-            posts_cell = str(posted)
+            posts_cell = f"{posted}/{target}"
             if posted >= target and posted > 0:
                 n_posted += 1
             if failed:
@@ -566,6 +566,12 @@ def _posting_table_section(state: dict) -> list:
                     reason = "theek chal raha hai"
             rows.append((w.name, posts_cell, attempted_cell, queue_cell, fail_cell, reason[:42]))
 
+        total_posted = sum(posted_map.get(w.name, 0) or 0 for w in works.CATALOG)
+        total_attempts = sum(counts_map.get(w.name, 0) or 0 for w in works.CATALOG)
+        total_failed = sum(failed_map.get(w.name, 0) or 0 for w in works.CATALOG)
+        total_attempted = f"{total_posted} of {total_attempts}" if total_attempts else "-"
+        total_fail_cell = f"x{total_failed}" if total_failed else "-"
+
         lines = ["POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):"]
         lines.append(f"   🟢 {n_posted} target-pura | ⏳ {n_queue} queue me | 🔴 {n_not} attempt-fail | ❌ {n_fail} fail")
         lines.append(sep)
@@ -574,6 +580,8 @@ def _posting_table_section(state: dict) -> list:
         for idx, (name, p, at, q, f, reason) in enumerate(rows, 1):
             lines.append(fmt((str(idx), name, p, at, q, f, reason)))
             lines.append(sep)
+        lines.append(fmt(("", "TOTAL DIN", str(total_posted), total_attempted, "-", total_fail_cell, "aaj ka total (sab 19 works)")))
+        lines.append(sep)
         return lines
     except Exception as exc:
         return [f"Posting table fail: {type(exc).__name__}: {str(exc)[:80]}"]
