@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 05:34 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 38 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 05:37 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 39 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T20:58] live manager: garbled - Title appears garbled and incomplete
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post title and description to be clear, complete, and human‑friendly, ensuring it accurately reflects the content and avoids duplicated or
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T21:13] live manager: duplicate|broken - The post content is a garbled, promotional snippet that duplicates the same message found in the Bluesky post and lacks coherent structure.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 38 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T23:54] live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a promotional message.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a clear, complete, and human‑written description of the AI earning tips, including a proper title, concise summary, and fu
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T00:06] live manager: repeat-flag 2x (duplicate) - brains ke bina auto-delete
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: garbled post delete - repeat escalation
   - manager action: escalated: human deep-check pending
 
