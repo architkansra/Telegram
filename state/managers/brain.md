@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 15:30 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 104 | Events: 3 | autofix 6 / manual 0 / escalate 4
+Updated: 15:32 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 104 | Events: 3 | autofix 5 / manual 0 / escalate 5
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T08:23] gemini: HTTP 503
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
 - [2026-12-12T09:15] council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -43,6 +39,10 @@ Errors (ledger): 104 | Events: 3 | autofix 6 / manual 0 / escalate 4
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T09:58] jina: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T10:01] deepseek: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
