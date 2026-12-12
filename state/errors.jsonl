@@ -1,4 +1,3 @@
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 35 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T14:14:49Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-11T14:14:54Z"}
 {"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-11T14:14:54Z"}
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-11T14:14:54Z"}
@@ -391,10 +390,11 @@
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-12T03:14:06Z"}
 {"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-12T03:30:50Z"}
 {"type": "error", "work": "pages", "detail": "commit fail state/managers/github_sponsors.md: HTTP 409", "heal": "", "ts": "2026-12-12T03:31:44Z"}
-{"type": "error", "work": "social", "detail": "3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: IBM banning communications about HashiCorp incident", "heal": "agle cycle me fresh topic + fresh draft auto-try hoga", "ts": "2026-12-12T04:25:00Z"}
-{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Article is incomplete – the last prototype description is cut off and the piece ends abruptly without a conclusion or call to action.; The narrative c - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T04:31:10Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-12T04:37:33Z"}
-{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: External Affairs Minister attends Canada–India AI Hackathon ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T04:38:10Z"}
-{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: External Affairs Minister attends Canada–India AI Hackathon ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T04:39:05Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 32 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-12T04:40:21Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-12T04:42:30Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-12T04:59:43Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: External Affairs Minister attends Canada–India AI Hackathon ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T05:03:02Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: External Affairs Minister attends Canada–India AI Hackathon ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T05:03:42Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T05:05:14Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T05:06:46Z"}
+{"type": "error", "work": "audit_process", "detail": "affiliate_deals — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T05:07:50Z"}
+{"type": "error", "work": "audit_process", "detail": "social — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha", "heal": "works.propose dupe-check hamesha chalna chahiye - code check karo", "ts": "2026-12-12T05:07:50Z"}
+{"type": "error", "work": "audit_process", "detail": "telegram_channel — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T05:07:50Z"}
