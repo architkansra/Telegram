@@ -1,4 +1,3 @@
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 29 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T18:24:51Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-11T18:29:08Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 35 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T18:31:34Z"}
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-11T18:31:40Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: Littlewick: the pixel town that lives behind my windows [lin) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T20:40:53Z"}
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T20:43:15Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — incomplete content", "heal": "Republish the complete article with full CodeCarbon explanation and remaining sections (tools, frameworks, best practices) intact", "ts": "2026-12-12T20:44:54Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — incomplete publication", "heal": "Republish the complete article with the full CodeCarbon explanation and any remaining sections", "ts": "2026-12-12T20:50:15Z"}
