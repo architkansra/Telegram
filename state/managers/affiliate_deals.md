@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 03:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 15 | autofix 0 / manual 0 / escalate 9
+Updated: 04:13 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 13 | autofix 0 / manual 0 / escalate 9
 
 ## Fails & wajah (9 recent)
-
-- [2026-12-11T19:49] live manager: duplicate - Same title and content as other live posts (stars_paid_media and telegram_channel)
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T20:52] live manager: garbled - The post contains incomplete sentences, odd formatting, and unclear references (e.g., "2 subscribers" and abrupt line breaks).
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -46,6 +41,11 @@ Errors (ledger): 9 | Events: 15 | autofix 0 / manual 0 / escalate 9
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T20:40] brains ne approve nahi kiya (topic: Littlewick: the pixel town that lives behind my windows [lin) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T22:29] brains ne approve nahi kiya (topic: Best AI tools deals) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
