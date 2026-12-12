@@ -1,9 +1,14 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 10:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 10:36 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 22 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
+
+- [2026-12-11T19:28] live manager: duplicate - The post content is identical to the existing affiliate_deals post (t.me/saanchitagents/16).
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove this post from the live feed.
+  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T20:10] live manager: garbled - The post content appears incomplete and poorly formatted, lacking clear structure and context.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -48,10 +53,5 @@ Errors (ledger): 23 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-12T00:00] live manager: garbled - The post content appears incomplete and disjointed, lacking clear structure and proper punctuation.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Rewrite the post to provide a coherent, complete description of the AI Earning Tips offering, ensuring proper grammar, punctuation, and a clear call‑t
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T04:38] brains ne approve nahi kiya (topic: External Affairs Minister attends Canada–India AI Hackathon ) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
