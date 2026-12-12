@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: telegraph_article
 
-Updated: 05:06 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 3 | Events: 2 | autofix 0 / manual 0 / escalate 3
+Updated: 05:08 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 3 | Events: 4 | autofix 0 / manual 0 / escalate 3
 
 ## Fails & wajah (3 recent)
 
