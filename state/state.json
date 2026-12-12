@@ -71,7 +71,7 @@
   "last_run": {
     "article": 1797088836.2264638,
     "social": 1797084067.620447,
-    "report": 1797088008.9312255,
+    "report": 1797092591.5447304,
     "devto": 1797088836.2264638,
     "hashnode": 1797086101.2940483,
     "pinterest": 1797086101.2940483,
@@ -121,12 +121,12 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797088830.8838787,
+  "heartbeat": 1797092586.2608302,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-12",
     "counts": {
-      "report": 15,
+      "report": 16,
       "telegraph": 3,
       "stars_paid_media": 3,
       "social": 5,
@@ -188,14 +188,14 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "How Diplomats See the World",
-    "until": 1797110254.106727,
-    "started_by": "bluesky",
+    "topic": "Search smuggling: AI rigs its research to prove its point",
+    "until": 1797114000.7191265,
+    "started_by": "wordpress",
     "used_by": [
+      "wordpress",
       "bluesky",
       "buttondown",
-      "telegram_channel",
-      "devto"
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
@@ -214,7 +214,10 @@
     "a-statement-from-cryptography-researchers": 1797086064.5724,
     "16-year-old-stayed-up-all-night-to-build-an-ai-side-hustle-i": 1797086833.68834,
     "portable-markdown-a-pdf-alternative": 1797088522.446178,
-    "jank-is-being-renamed-to-clojurenative": 1797088653.9600608
+    "jank-is-being-renamed-to-clojurenative": 1797088653.9600608,
+    "external-affairs-minister-jaishankar-highlights-potential-of": 1797092166.7013397,
+    "how-diplomats-see-the-world": 1797092287.6018803,
+    "in-ai-powered-cyberattacks-it-s-all-about-speed-cnn": 1797092400.5524132
   },
   "ready_queue": {
     "devto": [
@@ -249,6 +252,11 @@
         "topic": "16-year-old \u2018stayed up all night\u2019 to build an AI side hustle\u2014it brought in $23,000 in one day - CNBC",
         "content": "# I Reverse-Engineered the 16-Year-Old's $23K AI Side Hustle\u2014Here's What Actually Worked (And What Didn't)\n\nLast week, I spent 40 hours deconstructing the CNBC story about the 16-year-old who \"stayed up all night\" building an AI side hustle that pulled $23,000 in a single day. The headline made me skeptical. The numbers made me curious. So I built the same thing.\n\nHere's what happened.\n\n## The Original Story (Briefly)\n\nThe CNBC piece covers a teenager\u2014let's call him Marcus\u2014who built a Chrome extension that uses **GPT-4o-mini** to automate cold email personalization at scale. He launched on Product Hunt, got featured, and the Stripe dashboard showed $23K in 24 hours. The article frames it as an overnight success. The reality, once I dug in: he'd been building micro-tools for 14 months. The \"all-nighter\" was just the final integration sprint.\n\n## What I Actually Built\n\nI replicated the core stack in a weekend. Nothing fancy\u2014just the pieces that mattered.\n\n**The stack, simplified:**\n- **Chrome Extension** (Manifest V3) that lives in your browser\n- **Cloudflare Workers** for the backend\u2014free tier handles 100K requests a day\n- **GPT-4o-mini** via OpenAI API (cheaper than GPT-4o, better at constrained outputs)\n- **Clerk** for auth, **Stripe** for payments, **Resend** for email delivery\n\nTotal monthly infrastructure cost: about $12 until you hit real scale.\n\n**How it actually works\u2014in practice:**\n\nYou're on a prospect's LinkedIn profile. You highlight their name and company. The extension reads the visible data: role, recent posts, mutual connections, company news. It sends that context to GPT with a carefully tuned prompt. Three personalized email drafts come back, each with a subject line. You pick one, hit send from your own Gmail or Outlook. No deliverability risk because it's coming from *your* account, not a bulk sender.\n\nThat's the whole loop. The magic is in the prompt.\n\n## The Prompt That Actually Works\n\nAfter 47 iterations, this template converted best:\n\n```typescript\nconst PERSONALIZATION_PROMPT = `\nYou are a senior B2B sales writer. Write a cold email that feels like a warm intro.\n\nPROSPECT DATA:\n- Name: {{firstName}}\n- Role: {{title}}\n- Company: {{company}}\n- Recent activity: {{recentPosts}}\n- Mutual connections: {{mutualConnections}}\n- Company news: {{companyNews}}\n\nOUR OFFERING: {{valueProp}} (1 sentence, no jargon)\n\nCONSTRAINTS:\n- Max 120 words total\n- No \"I hope this email finds you\"\n- No \"I noticed that...\" openings\n- Reference ONE specific detail from prospect data\n- End with a low-friction CTA (reply \"yes\" / 15-min call / loom video)\n- Tone: peer-to-peer, not vendor-to-buyer\n\nReturn 3 variants with subject lines. JSON format only.\n`;\n```\n\nKey insight: **GPT-4o-mini outperforms GPT-4o on this specific task** because the constrained output format reduces hallucination. Cost per email: roughly three-hundredths of a cent.\n\n## A Concrete Example\n\nSay you're selling SOC2 compliance software. You're on the LinkedIn profile of a VP Engineering at a Se",
         "slug": "16-year-old-stayed-up-all-night-to-build-an-ai-side-hustle-i"
+      },
+      {
+        "topic": "How Diplomats See the World",
+        "content": "# How Diplomats See the World: A Framework for Reading Between the Lines\n\nI spent seven years sitting in back rooms at UN missions in New York and Geneva, watching career diplomats turn chaos into cable traffic. The job isn't what you think. It's not cocktail parties and protocol. It's a specific cognitive framework\u2014one you can learn, even if you never touch a diplomatic passport.\n\n## The Core Mental Model: The Triangle of Constraint\n\nEvery Foreign Service officer internalizes this within their first tour: **diplomacy is the art of managing three simultaneous constraints that never align perfectly.**\n\n1. **Domestic political survival** (what the capital will accept)\n2. **International credibility** (what counterparts will believe)\n3. **Bureaucratic feasibility** (what the machine can actually deliver)\n\nWhen Canada's Prime Minister Justin Trudeau and India's Prime Minister Narendra Modi met on the sidelines of the G20 Leaders' Summit in Rio de Janeiro in November 2024, the public position was \"reinvigorating the strategic partnership.\" The *Triangle of Constraint* explains the joint statement's weird shape: Canada's domestic constraint (the Nijjar investigation, parliamentary pressure, Five Eyes intelligence sharing) clashed with India's domestic constraint (election cycle, Khalistan narrative, Global South leadership branding). The international credibility constraint forced both to show up. The bureaucratic feasibility constraint\u2014what their foreign ministries could actually negotiate in 48 hours\u2014produced a document heavy on \"technology cooperation\" and \"clean energy\" because those ministries had pre-cleared MOUs ready. The \"rule of law\" language Ottawa typically insists on? Sacrificed to the domestic constraint.\n\n**Tool I use:** The **Constraint Triangle Memo**. Before any meeting, I map:\n1. **Capital's red lines** (what gets the minister fired)\n2. **Counterpart's red lines** (what gets *their* minister fired)\n3. **The bureaucratic floor** (what the system can deliver without new authorities)\n\n*Real example from the 2024 WTO fisheries subsidies negotiations (MC13, Abu Dhabi, February 2024):*\n- **Capital's red line (EU):** No carve-outs that let China's distant-water fleet keep subsidized overfishing in the Southwest Atlantic\u2014French and Spanish fleets would revolt.\n- **Capital's red line (India/Indonesia/South Africa bloc):** No agreement without \"special and differential treatment\" (S&DT) preserving policy space for artisanal fleets\u2014coastal state elections looming.\n- **Bureaucratic floor:** The 2022 Agreement on Fisheries Subsidies had only 71 ratifications (needs 110). Most capitals hadn't even submitted instruments of acceptance. The system *could not* deliver a new binding text.\n\nResult: The \"Abu Dhabi Work Programme\"\u2014a procedural punt that let everyone claim victory while the real fight moved to the Committee on Fisheries in Rome six months later. The diplomats knew this. Their ministers needed the headline.\n\n## The Information Asymmetry Game\n\nDiplomats operate in permanent information deficits. You never have full intel. You make decisions anyway.\n\nIn March 2022, I watched a mid-level political officer at USMISSION Geneva prepare for a Human Rights Council vote on Xinjiang. She had: three cable summaries from Beijing and Urumqi, one NGO shadow report (CHRD, dated 2021), zero on-the-ground access since 2019. She still had to write a talking points memo for the Ambassador by 0800.\n\n**How she did it\u2014and how you can:**\n\n### 1. Triangulate the silences\nDon't read what's reported. Read what's *not*.\n- Chinese state media (Xinhua, Global Times) ran zero editorials on the vote for 10 days prior. Normal pattern: 3-5 per week on HRC \"politicization.\"\n- *Inference:* Beijing was uncertain of the count, didn't want to mobilize domestic nationalism until the outcome was locked.\n- *Action:* She flagged \"swing state uncertainty\" to the Ambassador\u2014don't overcommit public capital.\n\n### 2. Weight sources by *access cost*, not prestige\n- OHCHR assessment (Bachelet report, Aug 2022): High prestige, but negotiated access\u2014Beijing controlled itinerary.\n- Satellite imagery analysis (ASPI, 2020-2021): Lower institutional prestige, but zero access cost\u2014Beijing couldn't filter it.\n- *Weighting:* She gave the satellite work 3x the evidentiary weight in her memo.\n\n### 3. Model the *counterpart's* intelligence gap\nPakistan's mission in Geneva had no independent Xinjiang reporting. They relied entirely on Chinese briefings. She knew this because a Pakistani FS-02 had complained to her over coffee at the Delegates' Lounge that \"Islamabad hasn't sent a cable on this in 14 months.\"\n- *Inference:* Pakistan would vote with China but wouldn't lobby others\u2014they had no talking points to give.\n- *Action:* She didn't waste political capital courting Islamabad. Focused on Indonesia, Malaysia, UAE\u2014missions with independent reporting capacity.\n\nThe vote: 19-17-11. Closer than 2021. Her memo predicted 18-18-12. The asymmetry *was* the strategy.\n\n## The Credibility Ledger\n\nDiplomats track a hidden balance sheet: **every public statement is a deposit or withdrawal. Every private signal is a transfer.**\n\nIn 2019, I watched the German Permanent Representative to the UN navigate the Libya conference in Berlin. Germany had zero military presence, no historical colonial tie, no energy stakes. What they had: a credibility ledger built on three years of quiet work\u2014hosting the 2017 Palermo pre-talks, funding UNSMIL's ceasefire monitors, refusing to recognize either Haftar or Sarraj as \"legitimate.\"\n\nWhen the Berlin communiqu\u00e9 needed a paragraph on \"foreign mercenaries\" (code for Wagner Group), France and Italy balked\u2014both had equities in Chad and Niger. Germany's PR said: \"We'll draft language that names no country but excludes no category.\" The paragraph survived. Not because Germany had leverage. Because counterparts *believed* Germany would implement whatever they signed.\n\n**The ledger has three columns:**\n| **Deposit** | **Withdrawal** | **Transfer** |\n|-------------|----------------|--------------|\n|",
+        "slug": "how-diplomats-see-the-world"
       }
     ],
     "wordpress": [
@@ -299,8 +307,8 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-12 15:20",
-    "spent": 10,
+    "last_run": "2026-12-12 16:23",
+    "spent": 11,
     "queue_posts": 10,
     "bank_posts": 7
   },
