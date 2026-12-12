@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 01:25 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 17 | Events: 7 | autofix 0 / manual 0 / escalate 10
+Updated: 01:28 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 18 | Events: 8 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T00:19] live manager: broken - The post ends abruptly with an incomplete sentence: "Google spokesperson stated t".
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the incomplete post and replace it with a fully written, properly sourced article before reposting.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T03:11] brains ne approve nahi kiya (topic: External Affairs Minister attends Canada–India AI Hackathon ) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 17 | Events: 7 | autofix 0 / manual 0 / escalate 10
 - [2026-12-12T18:08] live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — article is incomplete/truncated
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Republish the complete article with full CodeCarbon section and any remaining content (tools, frameworks, best practices, conclusion)
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T19:57] live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete content, making it unreadable.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Delete the post and request a full, properly formatted version.
   - manager action: escalated: human deep-check pending
 
