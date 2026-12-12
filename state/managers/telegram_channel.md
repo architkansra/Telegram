@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 20:23 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 19 | Events: 17 | autofix 0 / manual 0 / escalate 10
+Updated: 20:25 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 19 | Events: 18 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T22:02] live manager: garbled - The post contains fragmented, nonsensical phrases such as "2 subscribers AI agents se automated earning — roz free tips, tools deals, automation guides aur premium content."
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to provide a clear, coherent description of the AI earning tips, remove unrelated fragments, and ensure proper formatting and punctua
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T22:56] live manager: duplicate - Same content as affiliate_deals post (t.me/saanchitagents/16)
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 19 | Events: 17 | autofix 0 / manual 0 / escalate 10
 - [2026-12-12T14:52] live manager: garbled - Published content is raw Telegram widget embed code instead of rendered post content
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Replace embed code with actual post text/media from telegram post saanchitagents/17
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T14:54] live manager: repeat-flag 2x (broken) - brains ke bina auto-delete
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: garbled post delete - repeat escalation
   - manager action: escalated: human deep-check pending
 
