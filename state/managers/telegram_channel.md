@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 20:21 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 18 | Events: 17 | autofix 0 / manual 0 / escalate 10
+Updated: 20:23 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 19 | Events: 17 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T21:35] live manager: garbled - The post content is incomplete and poorly formatted, lacking clear structure and meaning.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T22:02] live manager: garbled - The post contains fragmented, nonsensical phrases such as "2 subscribers AI agents se automated earning — roz free tips, tools deals, automation guides aur premium content."
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 18 | Events: 17 | autofix 0 / manual 0 / escalate 10
 - [2026-12-12T14:47] brains ne approve nahi kiya (topic: 16-year-old ‘stayed up all night’ to build an AI side hustle) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T14:52] live manager: garbled - Published content is raw Telegram widget embed code instead of rendered post content
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Replace embed code with actual post text/media from telegram post saanchitagents/17
   - manager action: escalated: human deep-check pending
 
