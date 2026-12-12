@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 01:45 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 02:13 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 11 | Events: 8 | autofix 0 / manual 3 / escalate 7
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T18:51] brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T20:03] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
@@ -51,6 +46,11 @@ Errors (ledger): 11 | Events: 8 | autofix 0 / manual 3 / escalate 7
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T19:41] brains ne approve nahi kiya (topic: AI upends mathematics as machines tackle problems once reser) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T20:23] brains ne approve nahi kiya (topic: Apple Store subscription trial sign-ups) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
