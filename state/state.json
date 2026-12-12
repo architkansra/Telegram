@@ -65,14 +65,16 @@
     "telegraph": [],
     "article": [
       "f7b74394355ab196",
-      "7fcda8f8476782cf"
+      "7fcda8f8476782cf",
+      "b55c4e336b28b26e",
+      "5f73905edd1da360"
     ],
     "report": [
       "eecfdacd457f5c88"
     ]
   },
   "last_run": {
-    "article": 1797088836.2264638,
+    "article": 1797104793.0714312,
     "social": 1797095235.746721,
     "report": 1797099890.9103644,
     "devto": 1797088836.2264638,
@@ -133,7 +135,7 @@
       "telegraph": 4,
       "stars_paid_media": 4,
       "social": 6,
-      "article": 4,
+      "article": 5,
       "devto": 4,
       "bluesky": 4,
       "hashnode": 3,
@@ -154,7 +156,7 @@
     },
     "posted": {
       "social": 3,
-      "article": 2,
+      "article": 3,
       "bluesky": 2,
       "telegram_channel": 1,
       "devto": 1,
@@ -173,7 +175,7 @@
     },
     "last_result_ts": {
       "social": "2026-12-12T11:00:58Z",
-      "article": "2026-12-12T15:27:16Z",
+      "article": "2026-12-12T19:55:04Z",
       "bluesky": "2026-12-12T15:30:28Z",
       "teepublic": "2026-12-12T12:49:25Z",
       "hashnode": "2026-12-12T14:44:26Z",
