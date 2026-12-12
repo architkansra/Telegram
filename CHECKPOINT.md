@@ -3735,6 +3735,30 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R194 — THIRD reserve brain: Kilo gateway (keyless, solid free)
+   User: "ek solid key do jiske tokens generous limit ke ho plus
+   refresh, cooldown ke liye backup". Research: Cerebras ka no-card
+   1M tokens/day tier July 21 2026 me khatam (ab card + $5 trial) —
+   skip. Standing no-card tiers (Google/Groq/OpenRouter/Cloudflare/
+   Cohere/SambaNova/NIM) sab already humare paas keys hain. Naya
+   solid option MILA aur LIVE TEST kiya: Kilo gateway (Kilo Code/
+   Anaconda) — api.kilo.ai/api/gateway/v1, model "kilo-auto/free"
+   keyless 200 OK deta hai (Meta muse-ember-1.1:free serve hua);
+   ~200 req/hour per IP, HAR GHANTE refresh, koi signup nahi.
+   - llm.py: _kilo wrapper (keyless, model kilo-auto/free) added;
+     _RESERVE_BRAINS = ("kilo", "llm7", "sarvam") — order: kilo
+     (free, hourly refresh) -> llm7 (free turbo lane) -> sarvam
+     (₹100 tank, sabse last).
+   - _BRAIN_CALLS me "kilo" wired (god eye stages ke liye).
+   VERIFIED: py_compile OK; bomb_scan 0; T1 normal OFF; T2 cooldown
+   ON (21 voters); T3 all-fail sweep+reserves; T4 kilo FIRST hit,
+   llm7+sarvam bache; T5 normal sweep 14/14 untouched — 5/5 pass.
+   NOTE: kilo cold-start slow ho sakta hai (30s+ first call) — 90s
+   generic timeout handle karta hai; timeout pe 30-min cooldown.
+   RESULT: reserve system ab 3-layer — cooldown me pehle Kilo
+   (unlimited-ish hourly), fir llm7, fir sarvam. Paisa sirf last
+   layer me lagta hai.
+
 ## R193 — SECOND reserve brain: llm7 (keyless) cooldown-time pe join
    User: "sarvam ki tarah ek aur brain add ho jo cooldown me work
    mare, cooldown khatam to pause, fir zarurat to fir on". Live

@@ -514,6 +514,20 @@ async def _generic_brain(name: str, url: str, key: str, model: str, messages: li
     return ""
 
 
+async def _kilo(messages: list, temperature: float, max_tokens: int) -> str:
+    if not _cooldown_ok("kilo"):
+        return ""
+    return await _generic_brain(
+        "kilo",
+        "https://api.kilo.ai/api/gateway/v1/chat/completions",
+        "",
+        "kilo-auto/free",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
 async def _llm7(messages: list, temperature: float, max_tokens: int) -> str:
     if not _cooldown_ok("llm7"):
         return ""
@@ -646,6 +660,7 @@ _BRAIN_CALLS = {
     "zen": _zen,
     "llm7": _llm7,
     "sarvam": _sarvam,
+    "kilo": _kilo,
 }
 
 
@@ -671,7 +686,7 @@ _VOTERS = (
     "zen",
 )
 
-_RESERVE_BRAINS = ("llm7", "sarvam")
+_RESERVE_BRAINS = ("kilo", "llm7", "sarvam")
 
 
 def _reserve_needed() -> bool:
