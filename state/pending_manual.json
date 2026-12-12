@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "id": "setup:bluesky:brains ne approve nahi kiya (topic: claude ai secretly rever",
+      "title": "bluesky: setup/secret fail - brains ne approve nahi kiya (topic: Claude AI Secretly Reversed Human Memory Edits: What Was It ) - ",
+      "category": "setup",
+      "since": "2026-12-12T13:52:40Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "expiry:PINTEREST_TOKEN",
       "title": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo",
       "category": "expiry",
@@ -640,16 +648,8 @@
       "since": "2026-12-11T04:31:29Z",
       "last_reminded": 1797052626.2653804,
       "status": "open"
-    },
-    {
-      "id": "user:1796963482",
-      "title": "[live:telegraph] Complete the cut-off sentence and restore full article ending",
-      "category": "fix_order",
-      "since": "2026-12-11T04:31:22Z",
-      "last_reminded": 1797052626.2653804,
-      "status": "open"
     }
   ],
-  "updated": "2026-12-12T13:26:21Z",
+  "updated": "2026-12-12T13:52:40Z",
   "last_digest": 1797077023.2523432
 }
