@@ -1,5 +1,3 @@
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-11T14:14:55Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T14:16:47Z"}
 {"type": "error", "work": "audit_process", "detail": "affiliate_deals — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha", "heal": "works.propose dupe-check hamesha chalna chahiye - code check karo", "ts": "2026-12-11T14:16:49Z"}
 {"type": "error", "work": "audit_process", "detail": "pinterest — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha", "heal": "works.propose dupe-check hamesha chalna chahiye - code check karo", "ts": "2026-12-11T14:16:49Z"}
 {"type": "error", "work": "audit_process", "detail": "telegram_channel — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha", "heal": "works.propose dupe-check hamesha chalna chahiye - code check karo", "ts": "2026-12-11T14:16:49Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-12T05:09:31Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 20 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-12T05:18:20Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 33 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-12T06:21:58Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T06:53:45Z"}
+{"type": "error", "work": "stars_paid_content", "detail": "post gate dono baar reject (remake ke baad bhi): Content contains repeated or recycled phrasing that mirrors the source editorial without sufficient transformation, risking plagiarism; the narrative  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T06:55:51Z"}
