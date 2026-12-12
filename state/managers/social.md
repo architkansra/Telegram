@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 07:52 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 07:55 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
