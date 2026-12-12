@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 21:30 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 20 | Events: 13 | autofix 0 / manual 0 / escalate 10
+Updated: 21:53 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 21 | Events: 8 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T21:04] live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating a truncated or garbled post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the incomplete post and replace it with a fully rendered, complete version once the source text is available.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T21:41] live manager: garbled - cut‑off at the end of the article
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 20 | Events: 13 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T13:46] brains ne approve nahi kiya (topic: Sustainable AI: Tools, frameworks and best practices in 2026) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T16:20] brains ne approve nahi kiya (topic: In AI-powered cyberattacks, it’s all about speed - CNN) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
