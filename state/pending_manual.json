@@ -52,12 +52,12 @@
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Republish the complete article with the full CodeCarbon explanation and any remaining sections.",
+      "title": "[live:devto] Remove the post from the live feed.",
       "category": "fix_order",
       "since": "2026-12-11T10:51:10Z",
       "last_reminded": 1797077023.2531886,
       "status": "open",
-      "last_seen": "2026-12-12T16:25:49Z"
+      "last_seen": "2026-12-12T16:31:24Z"
     },
     {
       "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
@@ -651,6 +651,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-12T16:29:22Z",
+  "updated": "2026-12-12T16:32:06Z",
   "last_digest": 1797077023.2523432
 }
