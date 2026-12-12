@@ -70,7 +70,7 @@
   },
   "last_run": {
     "article": 1797088836.2264638,
-    "social": 1797084067.620447,
+    "social": 1797095235.746721,
     "report": 1797092591.5447304,
     "devto": 1797088836.2264638,
     "hashnode": 1797086101.2940483,
@@ -121,7 +121,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797092586.2608302,
+  "heartbeat": 1797095230.3915358,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-12",
@@ -129,7 +129,7 @@
       "report": 16,
       "telegraph": 3,
       "stars_paid_media": 3,
-      "social": 5,
+      "social": 6,
       "article": 4,
       "devto": 4,
       "bluesky": 4,
@@ -188,10 +188,11 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "Search smuggling: AI rigs its research to prove its point",
-    "until": 1797114000.7191265,
-    "started_by": "wordpress",
+    "topic": "borussia dortmund vs fc augsburg standings",
+    "until": 1797116614.336389,
+    "started_by": "telegraph",
     "used_by": [
+      "telegraph",
       "wordpress",
       "bluesky",
       "buttondown",
@@ -217,7 +218,9 @@
     "jank-is-being-renamed-to-clojurenative": 1797088653.9600608,
     "external-affairs-minister-jaishankar-highlights-potential-of": 1797092166.7013397,
     "how-diplomats-see-the-world": 1797092287.6018803,
-    "in-ai-powered-cyberattacks-it-s-all-about-speed-cnn": 1797092400.5524132
+    "in-ai-powered-cyberattacks-it-s-all-about-speed-cnn": 1797092400.5524132,
+    "search-smuggling-ai-rigs-its-research-to-prove-its-point": 1797094818.7701817,
+    "detecting-unreported-random-number-generation-in-scientific-": 1797095014.1902547
   },
   "ready_queue": {
     "devto": [
@@ -307,8 +310,8 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-12 16:23",
-    "spent": 11,
+    "last_run": "2026-12-12 17:07",
+    "spent": 10,
     "queue_posts": 10,
     "bank_posts": 7
   },
