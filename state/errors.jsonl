@@ -1,42 +1,3 @@
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 35 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T18:31:34Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-11T18:31:40Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-11T18:31:40Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: broken - The article text cuts off mid‑sentence and is incomplete, making it unusable.", "heal": "Remove the post entirely and replace it with a complete, properly formatted version.", "ts": "2026-12-11T18:31:59Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 38 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T18:34:42Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 42 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T18:38:18Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a promotional message, lacking clear structure and proper formatting.", "heal": "Remove the post from the live feed and replace it with a properly formatted, complete version if needed.", "ts": "2026-12-11T18:38:44Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-11T18:50:14Z"}
-{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-11T18:51:47Z"}
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-11T18:56:21Z"}
-{"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-11T18:56:23Z"}
-{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-11T18:57:30Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-11T18:58:38Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-11T19:00:28Z"}
-{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-11T19:00:47Z"}
-{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-11T19:03:12Z"}
-{"type": "error", "work": "brain", "detail": "SAAARE BRAINS DOWN (nim+gemini+groq+openrouter+github_models sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-11T19:04:33Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-11T19:07:18Z"}
-{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-11T19:08:56Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 23 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T19:10:03Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 26 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T19:13:12Z"}
-{"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-11T19:18:02Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 33 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T19:20:35Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 39 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T19:25:45Z"}
-{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-11T19:28:11Z"}
-{"type": "error", "work": "telegram_channel", "detail": "live manager: duplicate - The post content is identical to the existing affiliate_deals post (t.me/saanchitagents/16).", "heal": "Remove this post from the live feed.", "ts": "2026-12-11T19:28:18Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 43 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T19:29:54Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: garbled - The article abruptly ends mid‑sentence (“six mon”), indicating a broken or incomplete post.", "heal": "Remove the post from the live feed and replace it with a complete, properly formatted version once the source text is verified.", "ts": "2026-12-11T19:30:09Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-11T19:30:10Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 45 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T19:32:05Z"}
-{"type": "error", "work": "suggestion_manager", "detail": "sab brains empty - is round koi independent report nahi bani", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-11T19:32:59Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-11T19:39:01Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-11T19:39:01Z"}
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-11T19:39:01Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-11T19:39:01Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-11T19:40:30Z"}
-{"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post content is incoherent and appears to be a broken or garbled copy of a newsletter link, lacking a clear, human‑written description of the work.", "heal": "Remove the post from the live feed and replace it with a properly formatted, complete description of the AI Earning Tips content.", "ts": "2026-12-11T19:40:30Z"}
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-11T19:42:25Z"}
-{"type": "error", "work": "pages", "detail": "commit fail state/managers/stars_paid_media.md: HTTP 500", "heal": "", "ts": "2026-12-11T19:47:57Z"}
 {"type": "error", "work": "pages", "detail": "commit fail state/managers/suggested_posts.md: HTTP 500", "heal": "", "ts": "2026-12-11T19:48:02Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - The article ends abruptly mid‑sentence (“six mon”), indicating it is incomplete and garbled.", "heal": "Remove the post from the live feed and replace it with a complete, properly formatted version once the full text is available.", "ts": "2026-12-11T19:49:22Z"}
 {"type": "error", "work": "affiliate_deals", "detail": "live manager: duplicate - Same title and content as other live posts (stars_paid_media and telegram_channel)", "heal": "Remove this post from the live feed", "ts": "2026-12-11T19:49:53Z"}
@@ -398,3 +359,42 @@
 {"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — incomplete content", "heal": "Republish the complete article with full CodeCarbon explanation and remaining sections (tools, frameworks, best practices) intact", "ts": "2026-12-12T20:44:54Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — incomplete publication", "heal": "Republish the complete article with the full CodeCarbon explanation and any remaining sections", "ts": "2026-12-12T20:50:15Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 44 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-12T21:00:31Z"}
+{"type": "error", "work": "brain", "detail": "hf: HTTP 402", "heal": "", "ts": "2026-12-12T21:12:04Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-12T21:12:04Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-12T21:13:35Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-12T21:13:38Z"}
+{"type": "error", "work": "dev_to_article", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-12T21:13:38Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI in the TMT sector: from experimentation to the question o) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T21:14:10Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T21:14:41Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T21:15:11Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T21:15:42Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T21:16:12Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T21:16:43Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T21:17:13Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T21:18:06Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-12T21:18:36Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-12T21:18:37Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-12T21:18:37Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T21:19:08Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-12T21:19:18Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-12T21:19:19Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Show HN: Building a peer to peer \"internet\") - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T21:24:46Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-12T21:28:52Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-12T21:29:46Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: TableTop-Beamer: Atmospheric projection mapping for tabletop) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T21:29:54Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-12T21:34:55Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery,) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T21:40:32Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-12T21:44:04Z"}
+{"type": "error", "work": "itch_io_product", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-12T21:49:44Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-12T21:52:51Z"}
+{"type": "error", "work": "auditor", "detail": "bomb file stale: 47 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-12T21:54:04Z"}
+{"type": "error", "work": "audit_process", "detail": "apify — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T21:54:05Z"}
+{"type": "error", "work": "audit_process", "detail": "itchio — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T21:54:05Z"}
+{"type": "error", "work": "audit_process", "detail": "mini_app — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T21:54:05Z"}
+{"type": "error", "work": "audit_process", "detail": "rapidapi — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T21:54:05Z"}
+{"type": "error", "work": "audit_process", "detail": "star_subscriptions — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T21:54:05Z"}
+{"type": "error", "work": "audit_process", "detail": "suggested_posts — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T21:54:05Z"}
+{"type": "error", "work": "devto", "detail": "live manager: garbled - The post ends abruptly mid‑sentence, indicating incomplete or corrupted content.", "heal": "Delete the post entirely and do not repost until a complete, properly formatted version is available.", "ts": "2026-12-12T21:54:21Z"}
+{"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-12T21:54:24Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-12T21:55:03Z"}
+{"type": "error", "work": "auditor", "detail": "bomb file stale: 48 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-12T21:55:09Z"}
