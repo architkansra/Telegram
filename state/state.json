@@ -40,7 +40,7 @@
     "devto": 1797073952.544603,
     "hashnode": 1797068772.1231782,
     "pinterest": 1797068772.1231782,
-    "telegraph": 1797058222.0335133,
+    "telegraph": 1797079898.979421,
     "wordpress": 1797014502.194304,
     "bluesky": 1797073952.544603,
     "x": 1796946372.9155042,
@@ -86,13 +86,13 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797079747.3203068,
+  "heartbeat": 1797079893.6847546,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-12",
     "counts": {
       "report": 12,
-      "telegraph": 2,
+      "telegraph": 3,
       "stars_paid_media": 2,
       "social": 4,
       "article": 3,
@@ -146,11 +146,12 @@
   "daily_circle_mark": "2026-12-12",
   "campaign": {
     "topic": "OpenAI to explore setting up global AI Centre of Excellence in Telangana - The Hindu",
-    "until": 1797095616.9715757,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "bluesky"
+      "bluesky",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -160,6 +161,7 @@
     "ai-selloff-creates-opportunity-in-uranium-stocks-wsj": 1797068970.9519103,
     "ai-is-creating-2-kinds-of-workers-one-is-getting-richer-othe": 1797069073.9453254,
     "rgnul-national-conference-on-ai-driven-finance-data-governan": 1797069134.3443246,
-    "dario-amodei-wants-to-destroy-open-llms-through-the-trace-ac": 1797069192.5212169
+    "dario-amodei-wants-to-destroy-open-llms-through-the-trace-ac": 1797069192.5212169,
+    "openai-to-explore-setting-up-global-ai-centre-of-excellence-": 1797080024.0693398
   }
 }
