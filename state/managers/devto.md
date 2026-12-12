@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 08:37 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 08:42 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 27 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T16:50] live manager: broken - The post ends abruptly with "Google's Response In response to the recent resignation, a Google spokesperson stated t" indicating incomplete content.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Complete the missing section with a proper conclusion, ensuring the article ends with a full sentence and a clear closing paragraph. Remove any unfini
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T17:50] live manager: garbled - The article abruptly ends mid-sentence, indicating a broken or incomplete post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 26 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-12T00:19] live manager: broken - The post ends abruptly with an incomplete sentence: "Google spokesperson stated t".
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Remove the incomplete post and replace it with a fully written, properly sourced article before reposting.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T03:11] brains ne approve nahi kiya (topic: External Affairs Minister attends Canada–India AI Hackathon ) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
