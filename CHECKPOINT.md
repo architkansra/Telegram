@@ -2263,6 +2263,38 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 158 - CHUMI ROUND FULL AUDIT: "HAR EK SCREW" - 4 screws mile, 4 fix
+   User ka order: pura deep audit, har wheel/bolt/screw. Audit battery:
+   24 py files compile OK, bomb_scan 0 risky, state JSONs valid, workflow
+   YAMLs valid, 23 modules import OK, 19/19 works executor-covered
+   (3 checklist works DRAFT_EXECUTOR fallback se - by design), R154-157
+   fixes HEAD pe intact confirm. Audit ne 4 asli screws pakde:
+   SCREW 1 (reminder parked marks gayab): R153 me marks string 'True' pe
+   lage the + _auto_resolve parked items ko bhi resolve kar deta tha (setup
+   error ledger se rotate out -> auto-done -> file se drop -> error wapas ->
+   fresh OPEN item). channel_dp done item bhi har scan pe re-open hota tha
+   (line 198 done-items drop -> seed re-add -> open). Fixes: _ensure me done
+   items re-open nahi hote (approval category chhod ke), _auto_resolve
+   parked skip karta hai (expiry: chhod ke - token renewal pe complete
+   honge), scan start pe done drop hata diya, done items 3 din baad prune
+   (seed_ids kabhi nahi). Saare 4 pinterest items parked + channel_dp done
+   Boolean parked:true ke saath RE-APPLY kiye.
+   SCREW 2 (stale overrides): overrides.json me hata chuke works ke keys
+   (x, printify) pade the - clean kar diye (R151 ka master filter sirf count
+   pe tha, file saaf nahi hoti thi).
+   SCREW 3 (wordpress false "Missed 13h"): auditor._overdue_works +
+   watchdog.missed_line BASE interval use karte the, runtime override
+   (wordpress 86400) ignore - false alarms. works.effective_interval()
+   helper banaya (override >=60s ho to wahi, warna base); teeno jagah
+   (AgentWorker, auditor, watchdog) ab ek hi helper se.
+   SCREW 4 (report health note): brain fails 100/24h, 9/13 brains cooldown -
+   ye external free-tier quota hai, code se fix nahi hota (rotation +
+   cooldowns auto-heal). Aaj 4 posted / 0 failed, planned ~48.1 abhi purane
+   cadence ka - R157 deploy ke baad badhega.
+   - Verify: py_compile OK (5 files), bomb_scan 0 risky, 9/9 assertion
+     tests PASS (effective interval overdue/missed, parked survive
+     auto-resolve, done na khule, approval re-open, parked _ensure safe).
+
 ### Round 157 - CADENCE UPGRADE: 9 long-interval works ab DAILY (user ka order)
    User ne bola: hafay me ek bar wale + 2.5-din wale sab roz chalen.
    works.py CATALOG intervals 86400 (24h) kiye:

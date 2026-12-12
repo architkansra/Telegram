@@ -75,7 +75,7 @@ def missed_line(state: dict) -> str:
         now = time.time()
         missed = []
         for work in works.CATALOG:
-            interval = work.interval_seconds or 0
+            interval = works.effective_interval(work) or 0
             if interval <= 0:
                 continue
             last = last_run.get(work.name, 0)

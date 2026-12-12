@@ -120,7 +120,7 @@ def _overdue_works(state: dict) -> list:
         now = time.time()
         out = []
         for w in works.CATALOG:
-            interval = w.interval_seconds or 0
+            interval = works.effective_interval(w) or 0
             if interval <= 0:
                 continue
             last = last_run.get(w.name, 0)

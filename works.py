@@ -216,26 +216,24 @@ async def make_ai_draft(work: Work, topic: str) -> str:
         return ""
 
 
+def effective_interval(work: Work) -> int:
+    try:
+        import settings as settings_mod
+
+        override = settings_mod.Settings().get(work.name, "interval_seconds")
+        if isinstance(override, int) and override >= 60:
+            return override
+    except Exception:
+        pass
+    return work.interval_seconds
+
+
 class GenericWorkAgent(BaseAgent):
     def __init__(self, queue, notifier, work: Work) -> None:
-        super().__init__(queue, notifier, work.interval_seconds)
+        super().__init__(queue, notifier, effective_interval(work))
         self.name = work.name
         self.work = work
         self._index = 0
-        try:
-            import settings as settings_mod
-
-            override = settings_mod.Settings().get(work.name, "interval_seconds")
-            if isinstance(override, int) and override >= 60:
-                self.interval_seconds = override
-        except Exception as exc:
-            import errorbox
-
-            errorbox.record_error(
-                work.name,
-                f"interval override read fail: {type(exc).__name__}: {str(exc)[:100]}",
-                heal="overrides.json check karo - pace fix/settings dobara likh denge",
-            )
 
     def _campaign_topic(self, state_store, candidates: list, seen: list) -> str:
         import time as time_mod

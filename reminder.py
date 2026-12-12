@@ -134,6 +134,8 @@ def _ensure(items: list, item_id: str, title: str, category: str) -> dict:
         }
         items.append(item)
     else:
+        if item.get("status") == "done" and category != "approval":
+            return item
         if not item.get("parked"):
             item["status"] = "open"
         if title:
@@ -148,6 +150,8 @@ def _auto_resolve(items: list, state: dict) -> int:
         if item.get("status") == "done":
             continue
         item_id = item.get("id", "")
+        if item.get("parked") and not item_id.startswith("expiry:"):
+            continue
         try:
             if item_id.startswith("key:"):
                 _, work, key = item_id.split(":", 2)
@@ -195,7 +199,7 @@ def _auto_resolve(items: list, state: dict) -> int:
 
 def scan() -> dict:
     data = _load_pending()
-    items = [i for i in data.get("items", []) if i.get("status") != "done"]
+    items = list(data.get("items", []))
     found = 0
 
     state = _load_state()
@@ -316,6 +320,7 @@ def scan() -> dict:
 
     seed_ids = {s["id"] for s in SEED_ITEMS}
     order_cutoff = time.time() - 3 * 86400
+    done_cutoff = time.time() - 3 * 86400
     kept = []
     for i in items:
         if (
@@ -330,6 +335,15 @@ def scan() -> dict:
             except (ValueError, TypeError):
                 since_ts = None
             if since_ts and since_ts < order_cutoff:
+                continue
+        if i.get("status") == "done" and i.get("id") not in seed_ids:
+            try:
+                done_ts = _dt.fromisoformat(
+                    str(i.get("done_at", "")).replace("Z", "+00:00")
+                ).timestamp()
+            except (ValueError, TypeError):
+                done_ts = None
+            if done_ts and done_ts < done_cutoff:
                 continue
         kept.append(i)
     items = kept
