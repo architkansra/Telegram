@@ -2263,6 +2263,22 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 157 - CADENCE UPGRADE: 9 long-interval works ab DAILY (user ka order)
+   User ne bola: hafay me ek bar wale + 2.5-din wale sab roz chalen.
+   works.py CATALOG intervals 86400 (24h) kiye:
+   - 604800 (7 din) -> 86400: ads_revenue, apify, rapidapi, github_sponsors,
+     mini_app
+   - 216000 (2.5 din) -> 86400: buttondown, star_subscriptions,
+     suggested_posts, itchio
+   Ab 10/19 works daily cadence pe (teepublic pehle se daily tha), baaki 9
+   pehle se sub-daily hain. Auditor/master ka missed-check interval ko
+   runtime pe padhta hai to code deploy hote hi cadence live.
+   - Verify: py_compile OK, bomb_scan 0 risky, assertion test: koi work
+     24h se lamba nahi, 10/19 daily confirm.
+   - Watch: planned/day badhega (~48 se zyada), brain quota pressure
+     badhega - R154-156 fixes isko support karenge. Manager autofix kisi
+     work ko slow kare to overrides.json me dikhega.
+
 ### Round 156 - CHUMI ROUND: ALWAYS-NEW-TOPIC CHAIN (user ka rule: purana topic naye angle se bhi nahi, hamesha bilkul naya)
    User ne R155 ke fresh-angle fallback ko reject kiya - uska rule: purana
    topic kabhi wapas nahi (naye angle se bhi nahi), har post ka topic
