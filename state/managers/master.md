@@ -1,11 +1,12 @@
 # 🧑‍💼 MANAGER: master
 
-Updated: 21:03 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 1 | Events: 0 | autofix 1 / manual 0 / escalate 0
+Updated: 05:32 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
 
-- [2026-12-11T09:59] master fail: NetworkError: httpx.ConnectError: 
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
+- [2026-12-12T00:00] audit manager: aaj ki report missing - manager nahi chal raha
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agle cycle pe report khud ban jayegi
+  - manager action: escalated: human deep-check pending
 
