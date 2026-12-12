@@ -1,20 +1,20 @@
-📊 MASTER REPORT — 12 Dec 2026, 13:03 IST (har 30 min) | build 68dc8fb
+📊 MASTER REPORT — 12 Dec 2026, 13:36 IST (har 30 min) | build 68dc8fb
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 2 min pehle
+⚙️ Last Actions: in_progress, 34 min pehle
 🔁 Runs 24h: 3 ok / 0 fail / 26 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
-⏳ Queued: 2
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 4 / failed 0 / draft 0 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
 🧠 Brain 24h: 🔴 99 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
-⏰ Missed: wordpress (12h)
+⏰ Missed: wordpress (13h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
@@ -23,14 +23,15 @@
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report 34 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
-   ⚠️ overdue works: wordpress (12h)
-   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, telegram_channel x18, expiry x16
+   ⚠️ overdue works: wordpress (13h)
+   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, telegram_channel x16, expiry x16
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🧑‍💼 MANAGERS (1 works me dikkat, 1 theek):
-   🔴 wordpress (5/day): 0✓/0✗, 12h se run nahi
+   🔴 wordpress (5/day): 0✓/0✗, 13h se run nahi
    🟢 Theek: bluesky (6/day)
    🔗 bluesky (6/day): 1✓ - https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4henznyoq2
 
@@ -66,16 +67,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 13:03 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 2/13 | Round: 161
+Updated: 13:35 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/13 | Round: 175
 
+### gemini
+**What is most broken right now:**
+Core `brain` (15 bombs) aur `auditor` (13 bombs) crash loop me hain, jiski wajah se generation aur verification stage par hi tick choke ho raha hai aur 25 ticks me sirf 3 posts live ho paaye.
+**Hands-free Pre-Post Guards (Priority Order):**
+1. **Deterministic Regex & Token Pre-Flight Linter:** API dispatch se theek pehle ek zero-LLM regex gate lagao jo empty strings, hallucinated placeholders (`[Insert Link]`, `TODO`, `undefined`), aur broken formatting ko auto-reject karke silently abort kare.
+2. **Automated Headless Link & Affiliate Validator:** Draft ready hote hi asynchronous background worker sabhi target URLs aur affiliate tags ko 200 OK ke liye ping karega; agar link broken ya redirected to 404 mila toh post auto-quarantine ho jayegi.
+3. **Emergency Pre-Baked Fallback Buffer (Self-Healing on Brain Bomb):** Jab bhi `brain` ya `no_draft` error tr
 ### nim
-1. **Pre-publish validation gate** - Har work ko `post` action se pehle automated quality checks (content completeness, platform format, SEO tags, media validity) pass karna mandatory; fail = auto-skip + telegram alert, koi manual review nahi.
-2. **Idempotent dry-run simulation** - Real API call se pehle exact payload ka sandbox/staging me dry-run; auth, rate-limit, schema errors yahan pakde jayenge (devto/telegraph/hashnode/pinterest/telegram bombs yahan ruk jayenge).
-3. **Per-work circuit breaker + auto-backoff** - Agar kisi work type ka validation/simulation 2 baar fail ho to us work type ko us cycle ke liye pause kar do, next cycle me exponential backoff ke saath auto-retry; cascade failure rokega.
-**Sabse toota abhi:** **Koi pre-publish validation gate nahi** - works generate hote hi direct post hote hain; auditor (13) + brain (15) = 28 bombs prove karte hain ki quality checks po
-### zai
-1. Content Quality Verification Guard: Auto grammar check, fact verification & brand tone matching before posting har content.  
-2. Account Health Monitoring Guard: Auto verification of credentials, API limits & platform requirements har 30-min cycle pe.  
 
 ━━━━━━━━━━━━━━━━━━━━
 
