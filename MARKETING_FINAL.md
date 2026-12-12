@@ -1,4 +1,4 @@
-# FINAL AUTOPILOT MARKETING LIST v5 — 18 channels (FULLY WEIGHED)
+# FINAL AUTOPILOT MARKETING LIST v6 — 18 channels (FULLY WEIGHED + LATE WEIGH)
 
 Filter rule: (1) platform ki official API ya official tool, (2) ToS automation
 allow kare, (3) ongoing manual na maange, (4) earning bot ke use-case ke against
@@ -6,6 +6,11 @@ koi ban-clause na ho. v5 = HAR channel ka exact policy text weigh kiya gaya
 (user ka order: "sab hi weigh karo pehle"). Changes: MINDS + Pixelfed FILTERED
 OUT, Mastodon green se CONDITIONAL me gaya, har green channel ka guardrail
 likha gaya.
+v6 (Round 177, user order: "or koi jo check nahi kiya dekho") = 124-queue ke
+saare bache hue channels bhi weigh ho gaye — Flipboard CONDITIONAL, Rumble
+CONDITIONAL (ToS caution), daily.dev FILTERED OUT, Wakelet hands-free nahi,
+RSS hub tools / email alternatives / listings / press / GBP / podcast backups
+classify ho gaye (section C). Main numbering 1-18 waisa hi hai.
 
 Legend: KEY = ek baar account/API key dena hai, fir bot hamesha khud chalayega.
 BUILD = bot me poster feature banana hai (devto pattern).
@@ -42,6 +47,23 @@ nahi, par rule todna = violation.
 | 17 | YouTube Shorts | Unverified project = uploads PRIVATE lock jab tak audit; inauthentic content policy (July 2025); AI disclosure |
 | 18 | Vimeo | Free tier pe upload access = support ticket |
 
+## C. WEIGHED LATE — Round 177 (124-queue ke bache hue channels)
+
+| Channel | Verdict | Exact basis |
+|---------|---------|-------------|
+| Flipboard | CONDITIONAL / 1TIME | Official RSS Publisher Platform (editors.flipboard.com): apna RSS feed submit karo → team review → feed automated magazine ban jata hai. Rules: "Publishers and creators must own and operate the RSS feeds" (hamara apna feed = OK) + 6-month inactivity pe feed REMOVE. Ek baar approval = ongoing autopilot |
+| Rumble | CONDITIONAL (caution) | Simple Upload API hai (40-char token, no OAuth, token email bd@rumble.com se milta hai; full API ~$1000/mo tiers) PAR ToS me "Prohibition on Automated Software Without Permission" clause + AI-training license grant mandatory. Token mil jaye to bhi automation permission ke bina risk — priority LOW |
+| daily.dev | FILTERED OUT | Public API v1 sirf Plus (PAID) subscribers ke liye + read-focused (feed/bookmarks) — article POST karne ka endpoint hi nahi. Zero-cost rule fail |
+| Wakelet | Hands-free NAHI | Curation tool hai, publishing channel nahi; free tier me autopilot posting API nahi; ToS me org/commercial use paid plans me. Dobara mat uthana |
+| RSS hub tools (dlvr.it, Buffer, IFTTT, Make.com, Zapier, PostRSS, RSS.app, Publer, Metricool, Typefully, Zoho Social, Nuelink, Recurpost, RSSGround) | MULTIPLIER, naya channel NAHI | Ye khud kuch publish nahi karte — existing channels pe relay karte hain. Free tiers me monthly quota / limited sources / per-network caps. Jetpack + Blog2Social free relay already list me (#7); aur paid/quota tools zero-cost rule se bahar |
+| Email alternatives (Brevo, MailerLite, EmailOctopus, Mailchimp, Benchmark, Zoho Campaigns, etc.) | BACKUP ONLY | Sabke free tiers hain par limits lower ya barabar; Sender (#8) already green with unlimited workflows + API. Agar Sender kabhi fail ho tab #1 backup = Brevo/MailerLite. Abhi koi kaam nahi |
+| Product/AI/startup directories (free wale) | GREEN / 1TIME | Ek baar submit, review pass, fir kabhi haath nahi — bot ki zarurat nahi. GitHub README (#9) pehle hai kyunki wahi canonical link deta hai; directories uske BAAD |
+| Bio links (Linktree, Bio.link, Beacons, about.me, Gravatar, Ko-fi) | GREEN / 1TIME | Profile + link, 5 minute ka kaam, zero violation risk. Din 1 me GitHub README ke saath kar sakte ho |
+| Press releases (PRLog, OpenPR, PRFree, 1888 Press, PR.com, IssueWire) | BAAD ME / low value | Free tiers = 1 release/week ya manual review queue; syndication reach chhoti. Violation nahi, par Din 1-3 me fayda nahi — baad me dekhenge |
+| India listings (Google Business Profile, JustDial, Sulekha, Mappls, Bing Places) | Hands-free NAHI (abhi) | GBP me address/postcard verification + category setup manual; JustDial/Sulekha/Mappls dashboard manual. Jab tak products ya physical presence na ho, skip |
+| Podcast backups (Buzzsprout, Podbean) | SKIP | Buzzsprout free = 2 hrs/month + 90 din baad episodes DELETE; Podbean free = 5 hrs TOTAL. RSS.com (#6) unlimited episodes free — backup ki zarurat nahi |
+| Meta Business Suite | SKIP | Ye API nahi, manual scheduling dashboard hai. Meta channels (#15/#16) ka rasta wahi App Review hai |
+
 ## FAULTY-FREE ORDER (pehle kya, baad me kya)
 
 1. Pehla din: #9 GitHub README + #10 TG directories + #2 group + #11 Search
@@ -77,6 +99,8 @@ nahi, par rule todna = violation.
   Sulekha/Mappls — allowed par hands-free NAHI (manual)
 - ThereIsAnAIForThat, Toolify, TopAI.tools, BetaList — paid (zero-cost rule)
 - TikTok — India me banned
+- daily.dev — Public API v1 sirf Plus (paid) subscribers, read-only access,
+  posting endpoint nahi (Round 177)
 
 ## VERIFICATION PROOF (v3-v5 deep weigh)
 
@@ -110,3 +134,10 @@ nahi, par rule todna = violation.
 - Sender — Free Forever: 2500 subs, 15k emails/month, unlimited workflows,
   API included.
 - Reddit/Medium — Round 173 me detail ke saath filtered.
+- Flipboard — RSS Guidelines + Publisher Platform: feed submit → review,
+  "Publishers and creators must own and operate the RSS feeds", 6-month
+  inactivity removal (Round 177).
+- Rumble — Simple Upload API docs (token via bd@rumble.com) + ToS automation
+  prohibition + AI-training license grant (Round 177).
+- daily.dev — docs.daily.dev/public-api: "Public API v1 for Plus subscribers"
+  (Round 177).
