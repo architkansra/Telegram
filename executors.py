@@ -619,8 +619,17 @@ async def exec_affiliate(proposal: Proposal) -> str:
             heal="agle cycle me fresh deal topic se regen hoga - draft generator ko Amazon link mandatory hai",
         )
         return _archived("Deal BLOCK: content me Amazon affiliate link nahi tha (earning-zero post nahi bheja).", path)
+    tag = config.AMAZON_PARTNER_TAG
+    tagged = []
     for link in deal_links[:5]:
-        errorbox.record_event("affiliate", "amazon", link[:150])
+        if "tag=" in link:
+            tagged.append(link)
+        else:
+            tagged.append(link + ("&" if "?" in link else "?") + f"tag={tag}")
+    for link, fixed in zip(deal_links[:5], tagged):
+        if fixed != link:
+            content = content.replace(link, fixed)
+        errorbox.record_event("affiliate", "amazon", fixed[:150])
     result = await _send_channel(content)
     link_note = f" {len(deal_links)} Amazon links tracked."
     path = await _archive(proposal)

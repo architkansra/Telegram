@@ -3244,6 +3244,19 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    Verify: py_compile OK, bomb_scan 0, battery PASS (secrets-missing
    string, reminder item add, dedupe 2->1).
 
+## Round 169 — AFFILIATE TAG GUARANTEE: exec_affiliate ab har Amazon link me tag force-jodta hai
+   User ne tracking ID diya (saanchitagent-21). Repo secret main daal
+   nahi sakta (integration restriction) - user ko Settings > Secrets >
+   New repository secret > AMAZON_PARTNER_TAG = tracking ID bheja.
+   Owner-eye bug: exec_affiliate tag ko sirf VALIDATE karta tha, links
+   me APPEND nahi karta tha - brain agar bina-tag link de to commission
+   0 hota, chahe tag set ho. FIX: har amazon link (max 5) ko normalize
+   - tag= missing to ?/& ke saath jodo, already-tagged link ko re-touch
+   mat karo (existing tag respect - draft galat tag de to wahi jaye,
+   replace nahi). Content pre-send rewrite hota hai.
+   Verify: py_compile OK, bomb_scan 0, tag-append battery PASS
+   (plain link ?tag, existing-query &tag, already-tagged untouched).
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
