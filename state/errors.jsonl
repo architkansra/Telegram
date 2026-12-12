@@ -397,4 +397,4 @@
 {"type": "error", "work": "audit_process", "detail": "hashnode — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T13:52:03Z"}
 {"type": "error", "work": "audit_process", "detail": "pinterest — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T13:52:03Z"}
 {"type": "error", "work": "audit_process", "detail": "wordpress — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T13:52:03Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-12T13:54:43Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/devto.md: HTTP 409", "heal": "", "ts": "2026-12-12T13:54:48Z"}
