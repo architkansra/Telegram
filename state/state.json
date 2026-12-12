@@ -26,7 +26,7 @@
     "report": 1797065989.2907436,
     "devto": 1797059477.1184964,
     "hashnode": 1797068772.1231782,
-    "pinterest": 1797051476.841184,
+    "pinterest": 1797068772.1231782,
     "telegraph": 1797058222.0335133,
     "wordpress": 1797014502.194304,
     "bluesky": 1797059477.1184964,
@@ -86,7 +86,7 @@
       "devto": 2,
       "bluesky": 2,
       "hashnode": 2,
-      "pinterest": 1,
+      "pinterest": 2,
       "telegram_channel": 1,
       "affiliate_deals": 1,
       "buttondown": 1,
@@ -128,17 +128,18 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "AI Selloff Creates Opportunity in Uranium Stocks - WSJ",
+    "topic": "AI Is Creating 2 Kinds Of Workers: One Is Getting Richer, Other Falls Behind - NDTV",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "pinterest",
     "used_by": [
-      "hashnode"
+      "pinterest"
     ]
   },
   "topic_blocklist": {
     "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797066941.7054687,
     "how-will-juniors-become-seniors-zerodha-cto-kailash-nadh-on-": 1797067222.6582468,
     "this-week-in-ai-why-neuralese-has-microsoft-worried-forbes-i": 1797067527.9337916,
-    "ai-selloff-creates-opportunity-in-uranium-stocks-wsj": 1797068970.9519103
+    "ai-selloff-creates-opportunity-in-uranium-stocks-wsj": 1797068970.9519103,
+    "ai-is-creating-2-kinds-of-workers-one-is-getting-richer-othe": 1797069073.9453254
   }
 }
