@@ -3566,6 +3566,28 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    Bank drain (1/bank-day) vs refill (30% of bakes) self-balancing — bank
    khali hote hi bank days normal flow pe fall back kar dete hain.
 
+## Round 182 — Warm-up filler: one-time pre-fill script (user order: "queue pehle bhar dete hai, system heat up na ho")
+   DATE: session R182. User ka design: shuruat me stores ek baar bhar do
+   (gates pass karke) taki system cold-start ke bajaye WARM-START ho — pehle
+   din se full buffer.
+   IMPLEMENTED: warmup.py (naya):
+   - run_warmup(budget): har content work (teepublic + non-PUBLIC_KINDS
+   skip) ke liye queue ko READY_QUEUE_MAX=5 tak bharta hai (_produce(bake=True)
+   + _bake_next — publish ZERO), phir bank ko BANK_CAP=4 tak (_bake_evergreen
+   — gate pass mandatory).
+   - Budget guard: WARMUP_BUDGET env (default 40) — 30-min short runs me fit;
+   WARMUP_SLEEP (default 2s) rate-limit safety.
+   - Resumable: har run jitni jagah hai bharta hai, budget khatam to agla
+   run agla work uthata hai. Idempotent — jitni baar chalao safe.
+   - Bank loop me attempt cap (BANK_CAP*2) — same-slug overwrite par infinite
+   loop se bachav (test me pakda tha).
+   - state['warmup'] me last run record + errorbox event.
+   VERIFIED: py_compile OK; 3-run test (budget 20+20+40) = 22 queue posts + 12
+   bank posts across works; budget kabhi cross nahi hua; resume behaviour OK.
+   USAGE: bot machine pe `python3 warmup.py` (ya CI me ek step) — 2-3 runs me
+   sab stores full. Normal cycles ke bake + ye warm-up milke system Day 1 se
+   warm start karega — cold start khatam.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
