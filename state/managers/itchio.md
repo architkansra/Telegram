@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: itchio
 
-Updated: 02:13 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 0 | Events: 6 | autofix 0 / manual 0 / escalate 0
+Updated: 02:15 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 0 | Events: 4 | autofix 0 / manual 0 / escalate 0
 
 ## Koi fail nahi ✅
