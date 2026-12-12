@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 21:30 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 10 | autofix 0 / manual 5 / escalate 3
+Updated: 21:53 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 10 | autofix 0 / manual 5 / escalate 4
 
-## Fails & wajah (8 recent)
+## Fails & wajah (9 recent)
 
 - [2026-12-11T16:51] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
@@ -41,6 +41,11 @@ Errors (ledger): 8 | Events: 10 | autofix 0 / manual 5 / escalate 3
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T09:51] brains ne approve nahi kiya (topic: AI Is Creating 2 Kinds Of Workers: One Is Getting Richer, Ot) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T16:18] brains ne approve nahi kiya (topic: How Diplomats See the World) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
