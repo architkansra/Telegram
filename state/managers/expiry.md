@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: expiry
 
-Updated: 20:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 1 | autofix 0 / manual 0 / escalate 7
+Updated: 20:27 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 1 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (7 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-11T16:25] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -36,6 +36,11 @@ Errors (ledger): 7 | Events: 1 | autofix 0 / manual 0 / escalate 7
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T09:54] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: naya token banao
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T14:57] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: naya token banao
   - manager action: escalated: human deep-check pending
