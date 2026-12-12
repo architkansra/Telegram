@@ -6,7 +6,8 @@
       "category": "setup",
       "since": "2026-12-12T23:35:44Z",
       "last_reminded": 0,
-      "status": "open"
+      "status": "done",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:brain:modelscope: http 403",
@@ -69,12 +70,12 @@
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Restore the missing remainder of the post and verify the published article has a complete ending.",
+      "title": "[live:devto] delete",
       "category": "fix_order",
       "since": "2026-12-11T10:51:10Z",
       "last_reminded": 1797077023.2531886,
       "status": "open",
-      "last_seen": "2026-12-12T23:35:19Z"
+      "last_seen": "2026-12-12T23:37:45Z"
     },
     {
       "id": "setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta",
@@ -652,6 +653,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-12T23:35:44Z",
+  "updated": "2026-12-12T23:38:38Z",
   "last_digest": 1797115551.9650686
 }
