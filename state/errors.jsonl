@@ -1,7 +1,3 @@
-{"type": "error", "work": "affiliate_deals", "detail": "live manager: duplicate - The post is a duplicate of the Bluesky post.", "heal": "Remove the duplicate post and ensure the content is unique to the platform.", "ts": "2026-12-11T15:47:45Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-11T15:47:48Z"}
-{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-11T15:48:42Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 27 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:49:59Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "sab brains empty - is round koi independent report nahi bani", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-11T15:53:04Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 31 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:54:20Z"}
 {"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-11T15:54:30Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "telegram_channel", "detail": "live manager: garbled - Published content is raw Telegram widget embed code instead of rendered post content", "heal": "Replace embed code with actual post text/media from telegram post saanchitagents/17", "ts": "2026-12-12T14:52:19Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-12T14:54:32Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-12T14:57:11Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-12T14:57:39Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-12T14:58:56Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-12T14:58:56Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-12T14:58:57Z"}
