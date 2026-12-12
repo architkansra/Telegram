@@ -3735,6 +3735,25 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R198 — WORLD-NO.1 session shuru: runs-timeout core reason fix (fill 38 min + timeout 55)
+
+**User order:** World-No.1 prompt adopt — pehle haal report, fir core reason fix.
+
+**Haal audit (live):**
+- posting_pause: True; warmup spent 61, queue_posts 65, bank_posts 43 — fill chal raha hai (bot live, managers notes commit kar rahe)
+- ready_queue: 10 items / 7 works (telegram_channel 0)
+- earnings: gumroad 0, buttondown_subs 0, printify 0 — EARNING ZERO, ye agla battle
+
+**CORE REASON (runs mar rahe the):**
+- Last 4 bot runs sab ~50-52 min pe CANCELLED — pause-fill deadline 45 min + run timeout 50 min = pipeline ke liye sirf 5 min bache, run timeout se mar jaata
+
+**Fix:**
+- warmup.py PAUSE_FILL_MINUTES 45 -> 38
+- bot.yml timeout-minutes 50 -> 55
+- Result: fill ke baad 17-min buffer — posting/gates/earning works ab poora chalenge, cancel khatam
+
+py_compile OK, bomb_scan 0. SYNC CONFIRMED (ad8136dda).
+
 ## R197 — Kimi K3.1 Pro free lane: modelscope_kimi brain (21 voters, 16 rotation)
 
 **User order:** "skip jo unlimited hai — kimi family ka kuch aisa hai?"
