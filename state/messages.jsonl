@@ -1,70 +1,3 @@
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-12T15:13:26Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: Portable Markdown – A PDF Alternative - 6h window, sab content works isko use karenge", "ts": "2026-12-12T15:13:26Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Portable Markdown – A PDF Alternative) - post BLOCK", "ts": "2026-12-12T15:15:22Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Portable Markdown – A PDF Alternative", "ts": "2026-12-12T15:15:22Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Portable Markdown – A PDF Alternative", "ts": "2026-12-12T15:15:22Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-12T15:16:18Z"}
-{"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: Jank is being renamed to ClojureNative - 6h window, sab content works isko use karenge", "ts": "2026-12-12T15:16:18Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Jank is being renamed to ClojureNative", "ts": "2026-12-12T15:16:18Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Jank is being renamed to ClojureNative", "ts": "2026-12-12T15:16:28Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Jank is being renamed to ClojureNative", "ts": "2026-12-12T15:16:49Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Jank is being renamed to ClojureNative", "ts": "2026-12-12T15:16:49Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Jank is being renamed to ClojureNative", "ts": "2026-12-12T15:16:59Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Jank is being renamed to ClojureNative", "ts": "2026-12-12T15:17:21Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Jank is being renamed to ClojureNative", "ts": "2026-12-12T15:17:21Z"}
-{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: Jank is being renamed to ClojureNative) - post BLOCK", "ts": "2026-12-12T15:17:33Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Jank is being renamed to ClojureNative", "ts": "2026-12-12T15:17:33Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Jank is being renamed to ClojureNative", "ts": "2026-12-12T15:17:33Z"}
-{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: How Diplomats See the World - 6h window, sab content works isko use karenge", "ts": "2026-12-12T15:17:34Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: How Diplomats See the World", "ts": "2026-12-12T15:17:34Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: How Diplomats See the World", "ts": "2026-12-12T15:17:44Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: How Diplomats See the World", "ts": "2026-12-12T15:18:04Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: How Diplomats See the World", "ts": "2026-12-12T15:18:04Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: How Diplomats See the World", "ts": "2026-12-12T15:18:15Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: How Diplomats See the World", "ts": "2026-12-12T15:18:58Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: How Diplomats See the World", "ts": "2026-12-12T15:18:58Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: How Diplomats See the World", "ts": "2026-12-12T15:19:08Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: How Diplomats See the World", "ts": "2026-12-12T15:19:29Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: How Diplomats See the World", "ts": "2026-12-12T15:19:39Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: How Diplomats See the World", "ts": "2026-12-12T15:19:59Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: How Diplomats See the World", "ts": "2026-12-12T15:20:09Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 10/40, queue total 10, bank total 7", "ts": "2026-12-12T15:20:30Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T15:20:36Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T15:20:36Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T15:20:36Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T15:22:41Z"}
-{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: valencia vs barcelona", "ts": "2026-12-12T15:27:15Z"}
-{"type": "message", "id": "261212-152716-cdb2", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Publish article: valencia vs barcelona", "ok": true, "detail": "", "ts": "2026-12-12T15:27:17Z"}
-{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T15:27:18Z"}
-{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: How Diplomats See the World", "ts": "2026-12-12T15:27:18Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: How Diplomats See the World", "ts": "2026-12-12T15:27:19Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: How Diplomats See the World", "ts": "2026-12-12T15:27:29Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: My Zero-Cost AI Automation Stack (Free Tiers Only) (posting nahi rukegi)", "ts": "2026-12-12T15:27:50Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-12T15:27:50Z"}
-{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Sustainable AI: Tools, frameworks and best practices in 2026 - Trellis Group", "ts": "2026-12-12T15:27:50Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/sustainable-ai-tools-frameworks-and-best-practices-in-2026-trellis-group-36kn (8/8 keywords, 6930 chars)", "ts": "2026-12-12T15:27:51Z"}
-{"type": "platform_ok", "id": "devto", "work": "devto", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/sustainable-ai-tools-frameworks-and-best-practices-in-2026-", "ts": "2026-12-12T15:27:51Z"}
-{"type": "message", "id": "261212-152751-958b", "target": "6168543054", "title": "✅ Manager approved + auto-posted: dev.to article: Sustainable AI: Tools, frameworks and best practices in 2026 - Trellis", "ok": true, "detail": "", "ts": "2026-12-12T15:27:52Z"}
-{"type": "ready_queue_pop", "id": "bluesky", "work": "bluesky", "detail": "pre-gated content instant publish (zero brains wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-12T15:27:54Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: How Diplomats See the World", "ts": "2026-12-12T15:27:54Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: How Diplomats See the World", "ts": "2026-12-12T15:28:04Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-12T15:28:24Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T15:28:24Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Search smuggling: AI rigs its research to prove it", "ts": "2026-12-12T15:28:35Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-12T15:28:55Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Detecting unreported random number generation in s", "ts": "2026-12-12T15:28:55Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Detecting unreported random number generation in s", "ts": "2026-12-12T15:29:05Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-12T15:29:25Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: valencia vs barcelona", "ts": "2026-12-12T15:29:26Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: valencia vs barcelona", "ts": "2026-12-12T15:29:36Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-12T15:29:56Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: india women&apos;s national cricket team", "ts": "2026-12-12T15:29:56Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: india women&apos;s national cricket team", "ts": "2026-12-12T15:30:06Z"}
-{"type": "gate_bridge_stop", "id": "bluesky", "work": "bluesky", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-12T15:30:26Z"}
-{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: Micro-Automation Tips: Small Scripts, Big Hours Saved", "ts": "2026-12-12T15:30:26Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4i7yj75f22c (8/8 keywords, 550 chars)", "ts": "2026-12-12T15:30:29Z"}
-{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4i7yj75f22c", "ts": "2026-12-12T15:30:29Z"}
-{"type": "message", "id": "261212-153029-694d", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: Micro-Automation Tips: Small Scripts, Big Hours Saved", "ok": true, "detail": "", "ts": "2026-12-12T15:30:29Z"}
 {"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: garbled - The article abruptly ends mid-sentence, indicating a broken or incomplete post.", "ts": "2026-12-12T15:30:33Z"}
 {"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: duplicate - This post is a near-identical duplicate of the live post on NDTV with the same headline, conte", "ts": "2026-12-12T15:30:33Z"}
 {"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK", "ts": "2026-12-12T15:30:33Z"}
@@ -397,4 +330,71 @@
 {"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post gate dono baar reject: Duplicate or recycled-feeling content: The phrase 'search smuggling' and the concept ", "ts": "2026-12-12T20:08:29Z"}
 {"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor errors dekho", "ts": "2026-12-12T20:09:52Z"}
 {"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor errors dekho", "ts": "2026-12-12T20:11:24Z"}
-{"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor errors dekho", "ts": "2026-12-12T20:13:29Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T20:18:28Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T20:18:28Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T20:18:28Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T20:19:21Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-12T20:19:42Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: Journalism should leverage AI amid massive changes - 6h window, sab content works isko use karenge", "ts": "2026-12-12T20:19:42Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Journalism should leverage AI amid massive changes in news c) - post BLOCK", "ts": "2026-12-12T20:20:48Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Journalism should leverage AI amid massive changes", "ts": "2026-12-12T20:20:48Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Journalism should leverage AI amid massive changes", "ts": "2026-12-12T20:20:48Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-12T20:21:47Z"}
+{"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: Apple Store subscription trial sign-ups - 6h window, sab content works isko use karenge", "ts": "2026-12-12T20:21:47Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: Apple Store subscription trial sign-ups) - post BLOCK", "ts": "2026-12-12T20:23:04Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Apple Store subscription trial sign-ups", "ts": "2026-12-12T20:23:04Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Apple Store subscription trial sign-ups", "ts": "2026-12-12T20:23:04Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-12T20:24:07Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Show HN: I built a retro game console for my kids - 6h window, sab content works isko use karenge", "ts": "2026-12-12T20:24:07Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Show HN: I built a retro game console for my kids) - post BLOCK", "ts": "2026-12-12T20:25:03Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Show HN: I built a retro game console for my kids", "ts": "2026-12-12T20:25:03Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Show HN: I built a retro game console for my kids", "ts": "2026-12-12T20:25:03Z"}
+{"type": "bank_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI workflows", "ts": "2026-12-12T20:25:49Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: kabhi khushi kabhie gham - 6h window, sab content works isko use karenge", "ts": "2026-12-12T20:25:49Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: kabhi khushi kabhie gham) - post BLOCK", "ts": "2026-12-12T20:26:59Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: kabhi khushi kabhie gham", "ts": "2026-12-12T20:26:59Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): kabhi khushi kabhie gham", "ts": "2026-12-12T20:26:59Z"}
+{"type": "bank_bake_reject", "id": "wordpress", "work": "wordpress", "detail": "evergreen draft gate pass nahi hua - freezer skip: Agent pipelines", "ts": "2026-12-12T20:28:03Z"}
+{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: My two DEV badges won’t stop fighting 🥺 Which one  - 6h window, sab content works isko use karenge", "ts": "2026-12-12T20:28:03Z"}
+{"type": "polish_empty", "id": "bluesky", "work": "bluesky", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-12T20:28:41Z"}
+{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-12T20:30:08Z"}
+{"type": "bank_bake", "id": "bluesky", "work": "bluesky", "detail": "freezer me fresh evergreen roti (koi date/time nahi): AI agents", "ts": "2026-12-12T20:30:08Z"}
+{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T20:30:56Z"}
+{"type": "bank_bake_reject", "id": "bluesky", "work": "bluesky", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation tips", "ts": "2026-12-12T20:31:17Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: My two DEV badges won’t stop fighting 🥺 Which one ", "ts": "2026-12-12T20:31:17Z"}
+{"type": "gate_reject", "id": "buttondown", "work": "buttondown", "detail": "final gate reject (topic: My two DEV badges won’t stop fighting 🥺 Which one is YOUR fa) - post BLOCK", "ts": "2026-12-12T20:32:19Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: My two DEV badges won’t stop fighting 🥺 Which one ", "ts": "2026-12-12T20:32:19Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): My two DEV badges won’t stop fighting 🥺 Which one ", "ts": "2026-12-12T20:32:19Z"}
+{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T20:33:11Z"}
+{"type": "bank_bake_reject", "id": "buttondown", "work": "buttondown", "detail": "evergreen draft gate pass nahi hua - freezer skip: Creator tools update", "ts": "2026-12-12T20:34:08Z"}
+{"type": "campaign_start", "id": "telegram_channel", "work": "telegram_channel", "detail": "topic: Apple's free on-device model as a Strands agent ba - 6h window, sab content works isko use karenge", "ts": "2026-12-12T20:34:08Z"}
+{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: Apple's free on-device model as a Strands agent backend: CLI) - post BLOCK", "ts": "2026-12-12T20:36:00Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Apple's free on-device model as a Strands agent ba", "ts": "2026-12-12T20:36:00Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Apple's free on-device model as a Strands agent ba", "ts": "2026-12-12T20:36:00Z"}
+{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T20:38:54Z"}
+{"type": "bank_bake_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation guides", "ts": "2026-12-12T20:39:59Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T20:39:59Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T20:39:59Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T20:39:59Z"}
+{"type": "topic_refetch", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-12T20:40:00Z"}
+{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: Littlewick: the pixel town that lives behind my windows [lin) - post BLOCK", "ts": "2026-12-12T20:40:53Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Littlewick: the pixel town that lives behind my wi", "ts": "2026-12-12T20:40:53Z"}
+{"type": "bank_bake_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation gear picks", "ts": "2026-12-12T20:41:44Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: When Life Happens and the Creativity Stops [devjou", "ts": "2026-12-12T20:42:44Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: When Life Happens and the Creativity Stops [devjou", "ts": "2026-12-12T20:42:55Z"}
+{"type": "posting_pause_fill", "id": "system", "work": "system", "detail": "posting pause - fill chal raha hai: queue 1/10 works full, bank fresh 0/10 works full", "ts": "2026-12-12T20:43:15Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 11/80, queue total 10, bank total 8", "ts": "2026-12-12T20:43:15Z"}
+{"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor errors dekho", "ts": "2026-12-12T20:43:15Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI Selloff Creates Opportunity in Uranium Stocks - WSJ) - post BLOCK", "ts": "2026-12-12T20:43:22Z"}
+{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: kabhi khushi kabhie gham) - post BLOCK", "ts": "2026-12-12T20:43:22Z"}
+{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: So I Hired an AI Wife - The Atlantic) - post BLOCK", "ts": "2026-12-12T20:43:22Z"}
+{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: My two DEV badges won’t stop fighting 🥺 Which one is YOUR fa) - post BLOCK", "ts": "2026-12-12T20:43:22Z"}
+{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua", "ts": "2026-12-12T20:43:22Z"}
+{"type": "manager_escalate", "id": "stars_paid_content", "work": "stars_paid_content", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T20:43:22Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T20:43:22Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T20:43:22Z"}
+{"type": "manager_escalate", "id": "affiliate_deal_post", "work": "affiliate_deal_post", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T20:43:22Z"}
+{"type": "manager_escalate", "id": "bluesky_post", "work": "bluesky_post", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T20:43:22Z"}
+{"type": "manager_escalate", "id": "telegram_channel_post", "work": "telegram_channel_post", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T20:43:22Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T20:45:27Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10607 chars)", "ts": "2026-12-12T20:45:31Z"}
