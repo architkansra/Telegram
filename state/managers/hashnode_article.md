@@ -1,12 +1,12 @@
 # 🧑‍💼 MANAGER: hashnode_article
 
-Updated: 07:35 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 10:09 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
 
-- [2026-12-11T13:59] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
+- [2026-12-12T04:31] post gate dono baar reject (remake ke baad bhi): Article is incomplete – the last prototype description is cut off and the piece ends abruptly without a conclusion or call to action.; The narrative c 
   - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle dobara try karega
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
