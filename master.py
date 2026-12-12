@@ -469,52 +469,62 @@ def _posting_table_section(state: dict) -> list:
         except Exception:
             pass
 
-        lines = ["POSTING STATUS TABLE (har work: posted ya nahi + wajah):"]
-        posted_n = 0
-        not_posted_n = 0
+        def reason_for(w) -> str:
+            if w.name in expiry_map:
+                return f"token EXPIRED ({expiry_map[w.name]}) - manual re-auth"
+            for m in by_work.get(w.name, []):
+                t = str(m.get("type", ""))
+                d = str(m.get("detail", ""))
+                low = d.lower()
+                if t == "gate_reject" or "gate reject" in low or "approve nahi kiya" in low:
+                    return f"QA gate reject - {d[:55]}"
+                if t == "no_draft" or "draft khali" in low:
+                    return "draft khali - brains down/quota"
+                if t == "dupe_content":
+                    return "dupe-regen - fresh content nahi bana"
+                if t == "topic_pool_exhausted":
+                    return "sab topics used/blocked - naya agle run"
+                if "live manager" in low and ("garbled" in low or "broken" in low):
+                    return f"purana post kharab - {d[:50]}"
+            return ""
+
+        rows = []
+        green = yellow = red = 0
         for w in works.CATALOG:
             interval = works.effective_interval(w)
+            target = max(1, round(86400 / interval))
             posted = posted_map.get(w.name, 0) or 0
             last = last_run.get(w.name, 0)
             age_h = (now - last) / 3600 if last else None
-            if posted:
-                posted_n += 1
-                lines.append(f"   {w.name}: POSTED aaj x{posted}" + (f" (last run {age_h:.1f}h pehle)" if age_h is not None else ""))
-                continue
-            reason = ""
-            if w.name in expiry_map:
-                reason = f"token/secret EXPIRED ({expiry_map[w.name]}) - manual re-auth chahiye"
+            if posted >= target:
+                status, mark = "POSTED", "🟢"
+                green += 1
+                reason = f"last run {age_h:.1f}h pehle" if age_h is not None else ""
+            elif posted > 0:
+                status, mark = "PARTIAL", "🟡"
+                yellow += 1
+                reason = reason_for(w) or (f"last run {age_h:.1f}h pehle" if age_h is not None else "")
             else:
-                for m in by_work.get(w.name, []):
-                    t = str(m.get("type", ""))
-                    d = str(m.get("detail", ""))
-                    low = d.lower()
-                    if t == "gate_reject" or "gate reject" in low or "approve nahi kiya" in low:
-                        reason = f"QA gate reject - {d[:70]}"
-                        break
-                    if t == "no_draft" or "draft khali" in low:
-                        reason = "draft khali - brains down/quota (auto-retry chalu)"
-                        break
-                    if t == "dupe_content":
-                        reason = "dupe-regen - fresh content nahi ban raha tha"
-                        break
-                    if t == "topic_pool_exhausted":
-                        reason = "sab topics used/blocked - naya topic agle run"
-                        break
-                    if "live manager" in low and ("garbled" in low or "broken" in low):
-                        reason = f"purana post live pe kharab - {d[:60]}"
-                        break
-            if not reason:
-                if age_h is None:
-                    reason = "kabhi run nahi hua"
-                elif age_h < (interval / 3600) * 1.5:
-                    due_in = (interval / 3600) - age_h
-                    reason = f"on schedule - agli run ~{max(0.0, due_in):.1f}h me (issue nahi)"
-                else:
-                    reason = f"run overdue ({age_h:.1f}h) - post nahi ban paya (draft/gate/cycle busy)"
-            not_posted_n += 1
-            lines.append(f"   {w.name}: NOT POSTED aaj - {reason}")
-        lines.insert(1, f"   Summary: aaj {posted_n} works me POSTED, {not_posted_n} me nahi")
+                mark = "🔴"
+                red += 1
+                reason = reason_for(w)
+                if not reason:
+                    if age_h is None:
+                        status = "NOT POSTED"
+                        reason = "kabhi run nahi hua"
+                    elif age_h < (interval / 3600) * 1.5:
+                        status = "NOT POSTED"
+                        due_in = (interval / 3600) - age_h
+                        reason = f"on schedule - agli run ~{max(0.0, due_in):.1f}h me"
+                    else:
+                        status = "NOT POSTED"
+                        reason = f"run overdue ({age_h:.1f}h) - post nahi bana"
+            rows.append(f"{mark} {w.name:<19} {status:<11} {posted}/{target:<4} {reason[:70]}")
+
+        lines = ["POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):"]
+        lines.append(f"   🟢 {green} posted | 🟡 {yellow} partial | 🔴 {red} not posted")
+        lines.append(f"   {'WORK':<21}{'STATUS':<12}{'X/OUT':<6}WAJAH / NOTE")
+        lines.extend(f"   {r}" for r in rows)
         return lines
     except Exception as exc:
         return [f"Posting table fail: {type(exc).__name__}: {str(exc)[:80]}"]

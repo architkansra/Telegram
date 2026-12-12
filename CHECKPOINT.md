@@ -2263,6 +2263,21 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 160 - POSTING TABLE v2: full column format (user ka final spec)
+   User ka spec: table me sab 19 ka naam, GREEN posted / RED not posted,
+   kuch PARTIAL ("some posted"), "kitne me se kitne" (X/OUT), aur not-posted
+   ki wajah apne column me. master.py _posting_table_section rewrite:
+   - Row format: mark + work (19 pad) + STATUS (POSTED/PARTIAL/NOT POSTED)
+     + X/target + WAJAH/NOTE column
+   - Target per work = max(1, round(86400/interval)) - effective interval se
+   - 🟢 POSTED (posted >= target), 🟡 PARTIAL (0 < posted < target),
+     🔴 NOT POSTED (0) - upar summary line: green/yellow/red counts
+   - Wajah column: token expired > gate reject > no_draft > dupe > topics
+     exhausted > kharab live post > on-schedule/overdue note
+   - Real data render verify: 19 rows, bluesky 🟡 1/6, pinterest 🔴 token
+     wajah, baaki on-schedule/overdue notes. NameError pakda (Work
+     annotation) - fix. py_compile OK, bomb_scan 0 risky.
+
 ### Round 159 - MASTER REPORT me ready-made POSTING STATUS TABLE
    User ka order: har report me table jo har work ka posted/not-posted
    aur not-posted ki WAJAH read ke saath dikhaye. master.py me naya
