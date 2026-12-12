@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: watchdog
 
-Updated: 00:02 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 2 | Events: 2 | autofix 0 / manual 0 / escalate 2
+Updated: 01:25 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 2 | autofix 0 / manual 0 / escalate 4
 
-## Fails & wajah (2 recent)
+## Fails & wajah (4 recent)
 
 - [2026-12-12T00:00] audit manager: aaj ki report missing - manager nahi chal raha
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -11,6 +11,16 @@ Errors (ledger): 2 | Events: 2 | autofix 0 / manual 0 / escalate 2
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T10:54] GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: fail run ka log dekho - workflow error fix karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T18:38] GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: fail run ka log dekho - workflow error fix karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T19:04] GitHub Actions 24h me failed runs: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: fail run ka log dekho - workflow error fix karo
   - manager action: escalated: human deep-check pending
