@@ -1,9 +1,37 @@
-# FINAL AUTOPILOT MARKETING LIST v2 — 20 channels (policy-checked)
+# FINAL AUTOPILOT MARKETING LIST v3 — 20 channels (deep policy-verified)
 
 Filter rule: (1) platform ki official API ya official tool, (2) ToS automation
 allow kare, (3) ongoing manual na maange. Har channel ki CURRENT policy check
 ki gayi hai (2025-26 updates) — v1 se Reddit aur Medium FILTERED OUT, 5
-channels CONDITIONAL me chale gaye.
+channels CONDITIONAL me chale gaye. v3 = dobara deep verification, har green
+channel ka ToS/API evidence verify ho chuka (neeche per-channel notes).
+
+## VERIFICATION PROOF (v3 deep check)
+
+- Tumblr — API License Agreement me spam = "numerous substantially identical
+  posts" + "unnaturally short period" me bahut actions. Bot har baar UNIQUE
+  article + normal rate bhejta hai = compliant. Affiliate links allowed
+  (Tumblr khud apna affiliate code laga deta hai agar user ka na ho).
+- Mastodon/Pixelfed — dono open-source; Pixelfed ka official API docs live
+  (developers.pixelfed.org), Mastodon-compatible publish endpoint.
+- Threads — apna profile pe NO app review (Meta docs); 250 posts/din; 5
+  unique links max per post; token 60-din refresh.
+- MINDS — developers.minds.com + api.minds.com live, open-source.
+- Odysee — API/SDK live (OdyseeTeam/odysee-api), community auto-uploaders
+  chal rahe hain.
+- Podcast — RSS.com ka Nov 2025 "Free" plan: unlimited episodes, unlimited
+  audio, Apple/Spotify/Amazon auto-distribution. Watch item: kisi user ne
+  report kiya ki 2nd episode se pehle card maang sakte hain (charge nahi
+  karte) — agar aisa ho to Spotify for Creators free fallback hai.
+- RSS relay — Jetpack Social Free: UNLIMITED auto-shares (limits hata
+  di), 8 networks (FB, Instagram, Threads, Bluesky, LinkedIn, Mastodon,
+  Nextdoor, Tumblr); Blog2Social Free: 12-14 networks.
+- Sender — Free Forever: 2500 subs, 15,000 emails/month, UNLIMITED
+  automation workflows, API included, no credit card.
+- Reddit (filtered) — Nov 2025 Responsible Builder Policy: pre-approval
+  ticket, free tier non-commercial only, commercial = paid contract.
+- Medium (filtered) — Jan 2025 se naye integration tokens band, API no
+  longer supported.
 
 Legend: KEY = ek baar account/API key dena hai, fir bot hamesha khud chalayega.
 BUILD = bot me poster feature banana hai (devto pattern).

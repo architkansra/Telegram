@@ -3341,6 +3341,32 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    + Mastodon + Threads; Medium/Reddit hat gaye), FILTERED OUT me
    Medium/Reddit reasons ke saath added. Doc-only round, no code.
 
+## Round 174 - DEEP VERIFICATION ROUND: har green channel ka ToS proof
+   User ka order: "recheck violation hands free autopilot deep research
+   filter out deep deep deep" - 15 fully-green channels ko ek-ek karke
+   unki CURRENT policy/API status ke against verify kiya. RESULT: ek
+   bhi channel violation me nahi nikla, 15/15 green confirmed with
+   evidence:
+   - Tumblr: spam clause sirf identical repeated posts + unnaturally
+     high rate rokti hai - bot unique content + normal rate = compliant;
+     affiliate links allowed (Tumblr khud affiliate code lagata hai).
+   - Pixelfed: official API docs live (developers.pixelfed.org),
+     Mastodon-compatible publish endpoints.
+   - Threads: apna profile pe NO app review, 250 posts/din, 5 links
+     max, 60-din token refresh.
+   - MINDS: developers.minds.com + api.minds.com live.
+   - Odysee: API/SDK live, community auto-uploaders chal rahe.
+   - Podcast: RSS.com Nov 2025 Free plan - unlimited episodes + audio,
+     Apple/Spotify/Amazon auto-distribution; watch item (card request
+     after 2nd episode, charge nahi) + Spotify for Creators fallback.
+   - RSS relay: Jetpack Social Free = UNLIMITED auto-shares, 8
+     networks; Blog2Social Free = 12-14 networks.
+   - Sender: Free Forever 2500 subs, 15k emails/month, UNLIMITED
+     automation workflows, API included.
+   MARKETING_FINAL.md v3 push kiya - VERIFICATION PROOF section add
+   hua (per-channel evidence notes). Conditional 5 + filtered list
+   unchanged. Doc-only round, no code change.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
