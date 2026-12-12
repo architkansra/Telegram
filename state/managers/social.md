@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 04:16 IST | Aaj: 3 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 3 | autofix 0 / manual 0 / escalate 4
+Updated: 05:03 IST | Aaj: 3 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 6 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (4 recent)
+## Fails & wajah (5 recent)
 
 - [2026-12-12T08:01] 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: A Statement from Cryptography Researchers
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -23,5 +23,10 @@ Errors (ledger): 4 | Events: 3 | autofix 0 / manual 0 / escalate 4
 - [2026-12-12T20:08] social post gate dono baar reject: Duplicate or recycled-feeling content: The phrase 'search smuggling' and the concept of algorithmic bias are repeated fr
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic auto-try karegi
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T23:33] 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: como 1907 vs bologna fc standings
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agle cycle me fresh topic + fresh draft auto-try hoga
   - manager action: escalated: human deep-check pending
 
