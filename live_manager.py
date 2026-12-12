@@ -181,10 +181,11 @@ def _bump_flag(url: str) -> int:
     return entry["count"]
 
 
-def _suppress_url(url: str) -> None:
+def _suppress_url(url: str, flag_count: int = 0) -> None:
     flags = _load_flags()
-    entry = flags.get(url) or {"count": 0}
-    entry["suppress_until"] = time.time() + 24 * 3600
+    entry = flags.get(url) or {"count": flag_count}
+    days = 30 if flag_count >= 4 else 1
+    entry["suppress_until"] = time.time() + days * 24 * 3600
     flags[url] = entry
     _save_flags(flags)
     import errorbox
@@ -379,14 +380,22 @@ async def run_live_peek(state: dict) -> dict:
                     continue
                 if flag_count >= _FLAG_ESCALATE:
                     try:
-                        _suppress_url(url)
+                        _suppress_url(url, flag_count)
                     except Exception:
                         pass
-                errorbox.record_error(
-                    work,
-                    f"live manager: {problem} - {reason}",
-                    heal=order or ("post theek karo / delete karke fresh angle se repost karo"),
-                )
+                if flag_count <= _FLAG_ESCALATE:
+                    errorbox.record_error(
+                        work,
+                        f"live manager: {problem} - {reason}",
+                        heal=order or ("post theek karo / delete karke fresh angle se repost karo"),
+                    )
+                if flag_count == 4:
+                    errorbox.record_event(
+                        "live_long_suppress",
+                        work,
+                        f"repeat garbled post 30 din ke liye suppress - {str(url)[:80]}",
+                    )
+                    _remind_order(work, "purana kharab post khud delete nahi ho paya - manual delete karo")
                 orders += 1
                 if v == "delete":
                     try:

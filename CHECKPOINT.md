@@ -3257,6 +3257,26 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    Verify: py_compile OK, bomb_scan 0, tag-append battery PASS
    (plain link ?tag, existing-query &tag, already-tagged untouched).
 
+## Round 170 — CHUMI 2: kharab-live-post ka hamesha-ka loop khatam + draft retry time-waste
+   Table se sabse bada rokne wala: "kharab live post x15-x28" - Dec-11 ke
+   kata hue posts har peek pe flag hote rahe. Jad: non-t.me posts (devto,
+   telegraph wale) ke liye sirf 24h suppression thi - har 24h me FIR flag
+   FIR suppress, hamesha ka loop, har cycle me brain peek call bhi jalti.
+   FIX (live_manager):
+   - _suppress_url ab flag_count leta hai: count 4 tak 24h, count >= 4
+     par 30-din long suppress (practically permanent).
+   - generic error sirf count 1-2 pe (first crossing), count 3+ silent
+     suppress - per-URL lifetime errors ~4 pe cap.
+   - count == 4 par ek baar live_long_suppress event + fix_order reminder
+     (purana kharab post khud delete nahi hua - manual delete ka item).
+   FIX (works): _draft_till_pass retry sleep 30/60s -> 10/20s - 50-min run
+   me cycle ka time bachaya (brains cooldown me the to retry waise bhi
+   no-op HTTP hota).
+   Test-lesson: FLAGS_PATH relative path hai, config.STATE_DIR nahi -
+   sandbox test ne real .flags.json likh diya tha; mock.patch se dobara
+   kiya, real file delete. T1 flag2=24h, T2 flag4=30din, T3 flag3=24h -
+   PASS. py_compile OK, bomb_scan 0, imports OK.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
