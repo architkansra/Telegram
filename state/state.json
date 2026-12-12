@@ -16,7 +16,7 @@
   },
   "last_run": {
     "article": 1797030495.7914164,
-    "social": 1797027645.2794836,
+    "social": 1797038561.107637,
     "report": 1797035065.5075715,
     "devto": 1797030495.7914164,
     "hashnode": 1797032143.5782695,
@@ -67,25 +67,33 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797036580.428549,
+  "heartbeat": 1797038555.522677,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-12",
     "counts": {
       "report": 1,
       "telegraph": 1,
-      "stars_paid_media": 1
+      "stars_paid_media": 1,
+      "social": 1
     },
-    "posted": {},
+    "posted": {
+      "social": 1
+    },
     "failed": {},
     "draft": {},
-    "last_link": {}
+    "last_link": {
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4gqo2yddv2j"
+    },
+    "last_result_ts": {
+      "social": "2026-12-12T01:23:32Z"
+    }
   },
   "pace_mark": "2026-12-11",
   "last_commit": "8b2704777fb853ea20d3653d0a80cc335a1d9c26",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797036387.1547105,
+  "last_master": 1797038304.068952,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
