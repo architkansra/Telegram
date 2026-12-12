@@ -6,6 +6,12 @@
       "topic-c",
       "topic-d",
       "topic-a-dec-10-update"
+    ],
+    "teepublic": [
+      "sustainable-ai-tools-frameworks-and-best-practices-in-2026-t",
+      "claude-ai-secretly-reversed-human-memory-edits-what-was-it-t",
+      "openai-to-explore-setting-up-global-ai-centre-of-excellence-",
+      "a-statement-from-cryptography-researchers"
     ]
   },
   "content_hashes": {
@@ -19,6 +25,12 @@
     "social": [
       "9e6210e44319b9f1",
       "b032b937c8309f53"
+    ],
+    "teepublic": [
+      "e64e1e88cae73b58",
+      "48cd8700962f8491",
+      "7e457b05ce93054e",
+      "3c6cbfbc92606d9a"
     ]
   },
   "last_run": {
@@ -47,7 +59,7 @@
     "rapidapi": 1797066822.4036257,
     "github_sponsors": 1797066822.4036257,
     "mini_app": 1797066822.4036257,
-    "teepublic": 1796993325.6375437
+    "teepublic": 1797079752.614886
   },
   "firedrill_done": [
     "ads_revenue",
@@ -74,7 +86,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797077031.5234463,
+  "heartbeat": 1797079747.3203068,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-12",
@@ -98,7 +110,8 @@
       "apify": 1,
       "rapidapi": 1,
       "github_sponsors": 1,
-      "mini_app": 1
+      "mini_app": 1,
+      "teepublic": 1
     },
     "posted": {
       "social": 3,
@@ -106,7 +119,9 @@
       "bluesky": 1
     },
     "failed": {},
-    "draft": {},
+    "draft": {
+      "teepublic": 1
+    },
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4hqwlzuwa2z",
       "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4henznyoq25"
@@ -114,14 +129,15 @@
     "last_result_ts": {
       "social": "2026-12-12T11:00:58Z",
       "article": "2026-12-12T07:13:43Z",
-      "bluesky": "2026-12-12T07:21:25Z"
+      "bluesky": "2026-12-12T07:21:25Z",
+      "teepublic": "2026-12-12T12:49:25Z"
     }
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "75c793bae03d53860bf1879cc61823526fa0be8c",
+  "last_commit": "b30c7b001a8e443ce5410e2f169e4b5fb2b6739c",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797076115.3258228,
+  "last_master": 1797079163.6938188,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
