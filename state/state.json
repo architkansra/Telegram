@@ -53,10 +53,14 @@
       "7ad5529ee725d055",
       "a035ab5cddaf7c13"
     ],
-    "telegraph": []
+    "telegraph": [],
+    "article": [
+      "f7b74394355ab196",
+      "7fcda8f8476782cf"
+    ]
   },
   "last_run": {
-    "article": 1797073952.544603,
+    "article": 1797088836.2264638,
     "social": 1797084067.620447,
     "report": 1797088008.9312255,
     "devto": 1797073952.544603,
@@ -108,7 +112,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797088003.6081555,
+  "heartbeat": 1797088830.8838787,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-12",
@@ -117,7 +121,7 @@
       "telegraph": 3,
       "stars_paid_media": 3,
       "social": 5,
-      "article": 3,
+      "article": 4,
       "devto": 3,
       "bluesky": 3,
       "hashnode": 3,
@@ -137,7 +141,7 @@
     },
     "posted": {
       "social": 3,
-      "article": 1,
+      "article": 2,
       "bluesky": 1,
       "telegram_channel": 1
     },
@@ -153,7 +157,7 @@
     },
     "last_result_ts": {
       "social": "2026-12-12T11:00:58Z",
-      "article": "2026-12-12T07:13:43Z",
+      "article": "2026-12-12T15:27:16Z",
       "bluesky": "2026-12-12T07:21:25Z",
       "teepublic": "2026-12-12T12:49:25Z",
       "hashnode": "2026-12-12T14:44:26Z",
@@ -172,11 +176,12 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "16-year-old \u2018stayed up all night\u2019 to build an AI side hustle\u2014it brought in $23,000 in one day - CNBC",
-    "until": 0,
-    "started_by": "hashnode",
+    "topic": "How Diplomats See the World",
+    "until": 1797110254.106727,
+    "started_by": "bluesky",
     "used_by": [
-      "hashnode",
+      "bluesky",
+      "buttondown",
       "telegram_channel"
     ]
   },
@@ -194,7 +199,9 @@
     "so-i-hired-an-ai-wife-the-atlantic": 1797085705.183307,
     "beyond-patching-protecting-your-business-against-ai-enabled-": 1797085853.4408298,
     "a-statement-from-cryptography-researchers": 1797086064.5724,
-    "16-year-old-stayed-up-all-night-to-build-an-ai-side-hustle-i": 1797086833.68834
+    "16-year-old-stayed-up-all-night-to-build-an-ai-side-hustle-i": 1797086833.68834,
+    "portable-markdown-a-pdf-alternative": 1797088522.446178,
+    "jank-is-being-renamed-to-clojurenative": 1797088653.9600608
   },
   "ready_queue": {
     "devto": [
@@ -282,9 +289,9 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-12 14:34",
-    "spent": 12,
-    "queue_posts": 11,
+    "last_run": "2026-12-12 15:20",
+    "spent": 10,
+    "queue_posts": 10,
     "bank_posts": 7
   },
   "repost_queue": [
