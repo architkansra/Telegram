@@ -12,6 +12,12 @@
     "x": [
       "d9970060b9817aca",
       "433dc4162d52b3b8"
+    ],
+    "bluesky": [
+      "d6a06a6d139ad611"
+    ],
+    "social": [
+      "9e6210e44319b9f1"
     ]
   },
   "last_run": {
@@ -19,7 +25,7 @@
     "social": 1797062388.4012544,
     "report": 1797065989.2907436,
     "devto": 1797059477.1184964,
-    "hashnode": 1797051476.841184,
+    "hashnode": 1797068772.1231782,
     "pinterest": 1797051476.841184,
     "telegraph": 1797058222.0335133,
     "wordpress": 1797014502.194304,
@@ -67,7 +73,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797066817.045082,
+  "heartbeat": 1797068766.75238,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-12",
@@ -79,7 +85,7 @@
       "article": 2,
       "devto": 2,
       "bluesky": 2,
-      "hashnode": 1,
+      "hashnode": 2,
       "pinterest": 1,
       "telegram_channel": 1,
       "affiliate_deals": 1,
@@ -111,10 +117,10 @@
     }
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "42ecb4f3561e89fe3ccfd3d50d3eb4033bcacb5f",
+  "last_commit": "c2dfd52e795856b59d7129724f74d845f1e4ea98",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797065771.0165613,
+  "last_master": 1797067723.3780036,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
@@ -122,16 +128,17 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "\u2018How will juniors become seniors?\u2019: Zerodha CTO Kailash Nadh on AI, jobs and the future of software - Moneycontrol.com",
+    "topic": "AI Selloff Creates Opportunity in Uranium Stocks - WSJ",
     "until": 0,
-    "started_by": "star_subscriptions",
+    "started_by": "hashnode",
     "used_by": [
-      "star_subscriptions"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
     "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797066941.7054687,
     "how-will-juniors-become-seniors-zerodha-cto-kailash-nadh-on-": 1797067222.6582468,
-    "this-week-in-ai-why-neuralese-has-microsoft-worried-forbes-i": 1797067527.9337916
+    "this-week-in-ai-why-neuralese-has-microsoft-worried-forbes-i": 1797067527.9337916,
+    "ai-selloff-creates-opportunity-in-uranium-stocks-wsj": 1797068970.9519103
   }
 }
