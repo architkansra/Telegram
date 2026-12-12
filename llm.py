@@ -684,7 +684,7 @@ _VOTERS = (
     "gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova",
     "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models",
     "ovh", "pollinations", "typhoon", "modelscope",
-    "zen", "llm7",
+    "zen", "llm7", "kilo",
 )
 
 _RESERVE_BRAINS = ("kilo", "sarvam")
@@ -697,7 +697,7 @@ def _reserve_needed() -> bool:
 
 def _god_eye_voters() -> tuple:
     if _reserve_needed():
-        return _VOTERS + _RESERVE_BRAINS
+        return _VOTERS + tuple(n for n in _RESERVE_BRAINS if n not in _VOTERS)
     return _VOTERS
 
 

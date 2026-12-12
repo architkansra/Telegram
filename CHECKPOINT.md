@@ -3735,6 +3735,28 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R196 — kilo God Eye + suggestion frame me HAMESHA (20 brains), reserve dedupe fix
+
+**User order:** "kilo ko bhi god eye frame and suggestion frame may daldo"
+
+**llm.py:**
+- "kilo" _VOTERS me add (19 -> 20) — ab kilo council / _consensus_vote / _elect_rewrite / _last_brain_sweep / suggestion_manager sab jagah HAMESHA votes, sirf cooldown window me nahi
+- _god_eye_voters() dedupe fix: `return _VOTERS + tuple(n for n in _RESERVE_BRAINS if n not in _VOTERS)` — pehle sarvam + kilo dono append hote the emergency me, ab kilo duplicate nahi hota (reserve ON = 21 voters: 20 + sarvam), normal = 20
+- kilo _ROTATION se bahar hi hai — brain chain me backup-first role unchanged (reserve loop pehla hit kilo, phir sarvam)
+
+**suggestion_manager.py:**
+- _topic_question fallback `brains_count = 19` -> 20 (dynamic len(_VOTERS) already auto-20 hota; fallback sirf llm import fail pe chalta hai)
+
+**Verified (inline tests 28/28 PASS):**
+- len(_VOTERS)==20, kilo in VOTERS, kilo NOT in _ROTATION, sarvam dono se bahar, no dups
+- normal _god_eye_voters() == 20 (kilo included, sarvam nahi)
+- reserve ON (2 live rotation) -> 21 voters, kilo EXACTLY once, sarvam appended, no dups
+- council normal = 20 answers incl kilo; council cooldown = 21 answers (kilo 1x, sarvam 1x)
+- brain() normal: head -> pehla live rotation brain, kilo/sarvam untouched
+- brain() cooldown: sweep fail -> reserve order kilo pehla hit; kilo fail -> sarvam HIT
+
+**Note:** council() system line `len(_VOTERS)` ab 20 dikhata hai (auto). py_compile OK, bomb_scan 0.
+
 ## R195 — llm7 wapas NORMAL brain, reserves sirf kilo + sarvam
    User: "Kilo ko 1st preference rakho, ₹100 budget (sarvam) ko
    second, bas ye do as backup; third (llm7) remove karke wahan

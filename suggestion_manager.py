@@ -99,7 +99,7 @@ def _topic_question(key: str, snapshot: str, market_brief: str) -> str:
 
         brains_count = len(_VOTERS)
     except Exception:
-        brains_count = 19
+        brains_count = 20
     base = (
         f"Live system snapshot (aaj ka):\n{snapshot}\n\n"
         f"System: Telegram-governed earning machine, 21 works (blogs, devto, "
