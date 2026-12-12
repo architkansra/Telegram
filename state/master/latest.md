@@ -1,32 +1,31 @@
-📊 MASTER REPORT — 12 Dec 2026, 08:29 IST (har 30 min) | build d789c89
+📊 MASTER REPORT — 12 Dec 2026, 09:00 IST (har 30 min) | build 7d59b9b
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (1 min pehle run)
-⚙️ Last Actions: in_progress, 33 min pehle
-🔁 Runs 24h: 9 ok / 0 fail / 20 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
+🤖 Bot: ALIVE (2 min pehle run)
+⚙️ Last Actions: in_progress, 14 min pehle
+🔁 Runs 24h: 8 ok / 0 fail / 21 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 1 / failed 0 / draft 0 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 97 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brain 24h: 🔴 102 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | OpenRouter ✅ | Cloudflare ✅ | SambaNova ✅ | Cohere ✅ | Z.ai 🧊 | DeepSeek ✅ | Jina ✅ | Ollama ✅ | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: Z.ai, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: wordpress (8h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x97, auditor x86, stars_paid_media x38) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x102, auditor x85, stars_paid_media x37) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 33 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
    ⚠️ overdue works: wordpress (8h)
-   ⚠️ escalations pending (human/manual): telegram_channel x20, stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, telegraph x15
+   ⚠️ escalations pending (human/manual): telegram_channel x20, stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -35,14 +34,14 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x17, auditor x10, telegram_channel x4
+💣 BOMBS 24h: 60 total - brain x19, auditor x11, telegraph x3
    events: manager_escalate x200
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 1/2 works full process follow kar rahe hain
-Violations: 1 aaj
+Score: 1/3 works full process follow kar rahe hain
+Violations: 2 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -65,16 +64,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 08:29 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Independent reports: 2/13 | Round: 176
+Updated: 09:00 IST | Focus: HANDS-FREE MONEY MAKING | Independent reports: 2/13 | Round: 166
 
 ### nim
-**Most broken right now:** Auditor khud 9 bombs de raha hai - quality gate hi fail ho gaya, koi bhi error catch nahi kar pa raha.
-**Top 4 suggestions (priority order):**
-1. **Auditor ko self-healing watchdog do** - har bomb ke baad auto-restart + circuit breaker + fallback dummy audit jo "PASS" de taaki pipeline na ruke, zero manual intervention.
-2. **Brain ke 5 bombs ka root cause: context overflow** - implement sliding window memory + auto-summarization har 3 ticks pe, purana context drop karo, naya rakho, hands-free.
-3. **Throughput 1/6 ticks = 16% utilization** - parallel work queue banao: 21 works ko 3 batches me baanto (7 each), har batch alag brain thread pe, async post karo, cadence 30-min se 10-min karo.
-4. **Telegram + channel bombs = notification blackhole** - dead letter queue banao: failed messages auto-retry 3x with exponential backoff, fir silent log + alert master br
+1. **Affiliate Link Injection Engine** — har publish ke baad scanner chalao jo keywords match kare (tools, hosting, courses) → auto-insert tracked affiliate links (Amazon Associates, Impact, ShareASale) → disclosure line bhi auto-add kare. **Pehla step:** `affiliate_map.json` banao (keyword → {network, link_template, disclosure_text}) + post-publish GitHub Action jo content scan kare aur PR bana de link-injected version ka.
+2. **Content-to-Digital-Product Pipeline** — top-performing articles (views > 500, age > 30 din) ko auto-bundle karke PDF/EPUB banao → Gumroad/Leanpub API se draft product banao → price $0-5 → auto-publish. **Pehla step:** `selector.yml` likho (metrics thresholds, bundle rules) + GitHub Action jo weekly chale, Pandoc se PDF banaye, `gumroad-cli` se draft create kare.
+3. **Sponsored Post Auto-Matcher** — sponsor marketplaces (GetReviewed, Adsy, Collaborator) ke API s
 ### groq
+**Most broken right now:** `brain` component is spiking with 11 errors – it’s the bottleneck that’s stopping the whole pipeline from staying hands‑free.
+**Priority suggestions (1‑line each):**  
+1️⃣ Fix the `brain` crash loop (add retry‑wrapper & detailed logging).  
 
 ━━━━━━━━━━━━━━━━━━━━
 
