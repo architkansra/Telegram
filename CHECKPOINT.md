@@ -3735,6 +3735,27 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R197 — Kimi K3.1 Pro free lane: modelscope_kimi brain (21 voters, 16 rotation)
+
+**User order:** "skip jo unlimited hai — kimi family ka kuch aisa hai?"
+
+**Research:**
+- Kimi K3.1 Pro = latest flagship (`kimi-k3.1-pro`, 23 Oct 2026, 2.8T params, 1M context)
+- NIM pe K2.6 REMOVED (TheRouter.ai), Cloudflare pe K2.7-code Workers Paid ($5/mo) required - free 403 (5035). Dono free lanes dead.
+- ModelScope free API-Inference catalogue (LIVE checked, keyless /v1/models 200): `moonshotai/Kimi-K3.1-Pro` listed among 42 free models. Keyless chat call -> 401 auth (model valid, sirf key chahiye).
+- Existing MODELSCOPE_API_KEY reuse - koi naya secret nahi.
+
+**llm.py:**
+- `_modelscope_kimi` wrapper added (same endpoint api-inference.modelscope.cn, model `moonshotai/Kimi-K3.1-Pro`, cooldown name "modelscope_kimi")
+- _ROTATION 15 -> 16 (modelscope_kimi added), _VOTERS 20 -> 21, _BRAIN_CALLS +1 (19 entries)
+- Reserves unchanged: ("kilo", "sarvam"); reserve ON god eye = 22 (dedupe holds)
+
+**suggestion_manager.py:** fallback 20 -> 21
+
+**Verified:** py_compile OK, bomb_scan 0, inline tests 20/20 PASS (counts, god eye normal 21 / reserve 22, council 21 answers incl kimi, brain chain head->cloudflare normal, kilo-first reserve HIT cooldown me).
+
+**Limits note:** ModelScope free ~2000 req/day total, per-model cap ~500/day, quota 16:30 UTC reset; ToS evaluation-use grey (bot pehle se modelscope use kar raha hai - same status). Failure -> cooldown, harmless.
+
 ## R196 — kilo God Eye + suggestion frame me HAMESHA (20 brains), reserve dedupe fix
 
 **User order:** "kilo ko bhi god eye frame and suggestion frame may daldo"

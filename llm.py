@@ -598,6 +598,20 @@ async def _modelscope(messages: list, temperature: float, max_tokens: int) -> st
     )
 
 
+async def _modelscope_kimi(messages: list, temperature: float, max_tokens: int) -> str:
+    if not config.MODELSCOPE_API_KEY or not _cooldown_ok("modelscope_kimi"):
+        return ""
+    return await _generic_brain(
+        "modelscope_kimi",
+        "https://api-inference.modelscope.cn/v1/chat/completions",
+        config.MODELSCOPE_API_KEY,
+        "moonshotai/Kimi-K3.1-Pro",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
 async def _zen(messages: list, temperature: float, max_tokens: int) -> str:
     if not config.ZEN_API_KEY or not _cooldown_ok("zen"):
         return ""
@@ -640,6 +654,7 @@ _ROTATION = (
     "pollinations",
     "typhoon",
     "modelscope",
+    "modelscope_kimi",
     "zen",
     "llm7",
 )
@@ -658,6 +673,7 @@ _BRAIN_CALLS = {
     "pollinations": _pollinations,
     "typhoon": _typhoon,
     "modelscope": _modelscope,
+    "modelscope_kimi": _modelscope_kimi,
     "zen": _zen,
     "llm7": _llm7,
     "sarvam": _sarvam,
@@ -683,7 +699,7 @@ async def _rotated_head(messages: list, temperature: float, max_tokens: int) -> 
 _VOTERS = (
     "gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova",
     "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models",
-    "ovh", "pollinations", "typhoon", "modelscope",
+    "ovh", "pollinations", "typhoon", "modelscope", "modelscope_kimi",
     "zen", "llm7", "kilo",
 )
 
