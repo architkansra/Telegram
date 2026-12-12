@@ -2,9 +2,6 @@
   "wordpress": {
     "interval_seconds": 86400
   },
-  "affiliate_deals": {
-    "interval_seconds": 900
-  },
   "x": {
     "interval_seconds": 600
   },
