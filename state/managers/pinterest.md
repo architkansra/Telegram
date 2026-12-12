@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 23:11 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 10 | autofix 0 / manual 4 / escalate 5
+Updated: 23:32 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 10 | Events: 13 | autofix 0 / manual 4 / escalate 6
 
-## Fails & wajah (9 recent)
+## Fails & wajah (10 recent)
 
 - [2026-12-11T18:21] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
@@ -46,6 +46,11 @@ Errors (ledger): 9 | Events: 10 | autofix 0 / manual 4 / escalate 5
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T17:03] brains ne approve nahi kiya (topic: Detecting unreported random number generation in scientific ) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T17:55] brains ne approve nahi kiya (topic: Semiconductor and AI Revolution - Press Information Bureau) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
