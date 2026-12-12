@@ -191,9 +191,9 @@ def _score_topics(buckets: dict[str, list[str]]) -> list[str]:
     return ordered[:15]
 
 
-async def trending_topics(limit: int = 15) -> list[str]:
+async def trending_topics(limit: int = 15, refresh: bool = False) -> list[str]:
     now = datetime.now(timezone.utc).timestamp()
-    if _RADAR_CACHE["topics"] and now - _RADAR_CACHE["at"] < CACHE_TTL:
+    if not refresh and _RADAR_CACHE["topics"] and now - _RADAR_CACHE["at"] < CACHE_TTL:
         return _RADAR_CACHE["topics"][:limit]
     buckets: dict[str, list[str]] = {}
     try:

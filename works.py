@@ -132,6 +132,27 @@ def _content_fp(text: str) -> str:
     return hashlib.sha1(norm.encode("utf-8")).hexdigest()[:16]
 
 
+async def _brain_topics(work: Work, taken: set) -> list:
+    import json as json_mod
+
+    import llm
+
+    examples = sorted(taken)[:12] if taken else []
+    prompt = (
+        f"Work: {work.label}. Give 5 brand-new, specific, never-published topic "
+        "ideas for this work's niche (AI earning, automation, digital products). "
+        f"Never repeat or paraphrase these existing topics: {examples}. "
+        "Respond with ONLY a JSON list of 5 strings."
+    )
+    text = await llm.brain(prompt, big=False)
+    try:
+        start, end = text.find("["), text.rfind("]")
+        items = json_mod.loads(text[start : end + 1])
+        return [str(i)[:80] for i in items if str(i).strip()][:5]
+    except Exception:
+        return []
+
+
 MAX_DRAFT_TRIES = 3
 
 
@@ -282,19 +303,55 @@ class GenericWorkAgent(BaseAgent):
         state_snapshot = state_store.load()
         seen = state_snapshot.get("posted_slugs", {}).get(self.work.name, [])
         blocked = _blocked_slugs(state_snapshot)
+        taken = set(seen) | blocked
         pool = fresh or self.work.topics or [self.work.label]
-        open_pool = [c for c in pool if _slug_of(c) not in blocked]
+        open_pool = [c for c in pool if _slug_of(c) not in taken]
+        if not open_pool:
+            import radar as radar_mod
+
+            refetch = await radar_mod.trending_topics(18, refresh=True)
+            open_pool = [c for c in refetch if _slug_of(c) not in taken]
+            if open_pool:
+                import errorbox
+
+                errorbox.record_event(
+                    "topic_refetch",
+                    self.work.name,
+                    "radar cache-bypass se bilkul naye topics liye",
+                )
+        if not open_pool and self.work.topics:
+            open_pool = [c for c in self.work.topics if _slug_of(c) not in taken]
+            if open_pool:
+                import errorbox
+
+                errorbox.record_event(
+                    "evergreen_topic",
+                    self.work.name,
+                    f"work ke evergreen topics me se naya: {open_pool[0][:50]}",
+                )
+        if not open_pool:
+            generated = await _brain_topics(self.work, taken)
+            open_pool = [t for t in generated if _slug_of(t) not in taken]
+            if open_pool:
+                import errorbox
+
+                errorbox.record_event(
+                    "brain_topic_gen",
+                    self.work.name,
+                    f"brain ne bilkul naye topics bane: {open_pool[0][:50]}",
+                )
         if not open_pool:
             import errorbox
 
             errorbox.record_event(
                 "topic_pool_exhausted",
                 self.work.name,
-                "sab topics blocked/dupe - fresh-angle fallback (posting nahi rukegi)",
+                "charo sources se naya nahi mila - evergreen month-edition last resort (posting nahi rukegi)",
             )
+            base_pool = self.work.topics or [self.work.label]
             open_pool = [
-                f"{pool[self._index % len(pool)]} - "
-                f"{datetime.now(timezone.utc).strftime('%b %d')} fresh take"
+                f"{base_pool[self._index % len(base_pool)]} - "
+                f"{datetime.now(timezone.utc).strftime('%b %Y')} edition"
             ]
         candidates = open_pool
         if self.work.name == "teepublic":
