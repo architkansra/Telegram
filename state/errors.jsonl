@@ -1,4 +1,3 @@
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 34 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T17:39:03Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T17:41:49Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 41 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T17:46:27Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 45 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T17:50:26Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "runs", "detail": "telegram init fail: TimedOut: Timed out", "heal": "token/network check karo - agli run auto-retry", "ts": "2026-12-12T18:16:05Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-12T18:18:32Z"}
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-12T18:18:32Z"}
+{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-12T18:38:52Z"}
