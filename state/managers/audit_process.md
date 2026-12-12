@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: audit_process
 
-Updated: 05:03 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 29 | Events: 0 | autofix 10 / manual 0 / escalate 0
+Updated: 05:06 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 30 | Events: 0 | autofix 10 / manual 0 / escalate 0
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T13:52] wordpress — process violation [DRAFT]: draft khali aaya - saare brains down/quota
-  - wajah (autofix): pace slow karunga (interval badha)
-  - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-12T14:49] telegraph — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
@@ -51,6 +46,11 @@ Errors (ledger): 29 | Events: 0 | autofix 10 / manual 0 / escalate 0
   - manager action: pace fix skip (interval unknown)
 
 - [2026-12-12T21:54] suggested_posts — process violation [DRAFT]: draft khali aaya - saare brains down/quota
+  - wajah (autofix): pace slow karunga (interval badha)
+  - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-12T23:34] bluesky — process violation [DRAFT]: draft khali aaya - saare brains down/quota
   - wajah (autofix): pace slow karunga (interval badha)
   - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
   - manager action: pace fix skip (interval unknown)
