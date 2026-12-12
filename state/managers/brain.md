@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 20:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 101 | Events: 3 | autofix 5 / manual 0 / escalate 5
+Updated: 20:27 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 102 | Events: 3 | autofix 6 / manual 0 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T09:58] jina: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T10:01] deepseek: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -43,6 +39,10 @@ Errors (ledger): 101 | Events: 3 | autofix 5 / manual 0 / escalate 5
   - manager action: pace fix skip (interval unknown)
 
 - [2026-12-12T14:48] zai: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-12T14:57] plugsky: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
 
