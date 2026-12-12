@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 01:45 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 20 | Events: 8 | autofix 0 / manual 0 / escalate 10
+Updated: 02:13 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 19 | Events: 9 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T21:54] live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating incomplete content.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Complete the truncated paragraph and ensure the article ends with a proper conclusion or summary. Remove any unfinished fragments and verify that all 
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T22:14] live manager: broken - The article ends abruptly mid‑sentence, indicating a truncated or incomplete post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 20 | Events: 8 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T17:59] brains ne approve nahi kiya (topic: bigg boss malayalam season 8) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T20:25] brains ne approve nahi kiya (topic: Show HN: I built a retro game console for my kids) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
