@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 03:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 17 | Events: 16 | autofix 0 / manual 0 / escalate 10
+Updated: 04:13 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 17 | Events: 11 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T22:19] live manager: broken - Text is abruptly cut off mid-sentence at 'six mon' and contains repeated titles with a future date glitch.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Complete the truncated concluding paragraph and clean up duplicate header text.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T23:15] live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating a cut‑off and incomplete content.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 17 | Events: 16 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T21:40] brains ne approve nahi kiya (topic: MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery,) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T22:14] brains ne approve nahi kiya (topic: I made Claude play chess against Claude and one of them trap) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
