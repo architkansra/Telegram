@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 14:22 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 14:24 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 15 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
