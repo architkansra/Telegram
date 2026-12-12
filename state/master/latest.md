@@ -1,31 +1,32 @@
-📊 MASTER REPORT — 12 Dec 2026, 09:39 IST (har 30 min) | build 19e9050
+📊 MASTER REPORT — 12 Dec 2026, 10:10 IST (har 30 min) | build 19e9050
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (1 min pehle run)
-⚙️ Last Actions: in_progress, 1 min pehle
-🔁 Runs 24h: 7 ok / 0 fail / 22 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
-⏳ Queued: 1
+🤖 Bot: ALIVE (14 min pehle run)
+⚙️ Last Actions: pending, 21 min pehle
+🔁 Runs 24h: 6 ok / 0 fail / 22 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
+⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 1 / failed 0 / draft 0 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 102 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, GitHub)
+🧠 Brain 24h: 🔴 101 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: wordpress (9h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x102, auditor x85, stars_paid_media x37) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x101, auditor x84, stars_paid_media x36) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report 33 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
    ⚠️ overdue works: wordpress (9h)
-   ⚠️ escalations pending (human/manual): telegram_channel x20, stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16
+   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16, telegram_channel x13
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -34,8 +35,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x18, auditor x11, telegraph x3
-   events: manager_escalate x200
+💣 BOMBS 24h: 60 total - brain x15, auditor x11, no_draft x3
+   events: manager_escalate x191, campaign_start x3, radar_source x3, polish_empty x2, post_gate_remake x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -64,16 +65,13 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 09:38 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/13 | Round: 161
+Updated: 10:10 IST | Focus: WORLD/MARKET RADAR | Independent reports: 1/13 | Round: 170
 
 ### nim
-**3 Concrete Hands-Free Guards (Priority Order):**
-1. **Pre-Publish Content Validator** — Har work ke `publish()` se pehle mandatory schema check: required fields (title, body, tags, canonical_url), char limits per platform, forbidden regex (spam triggers, broken markdown, empty code blocks), duplicate hash check against last 500 posts — fail fast, log bomb, skip post, zero human.
-2. **Credential & Quota Gate** — Har platform adapter mein `can_publish()` method: live token validity (expiry > 30 min), daily/hourly quota remaining > 1, rate-limit headroom (last 5 min calls < 80% limit), 2FA/device challenge absent — agar koi false, work requeue with exponential backoff, bomb logged, no post attempt.
-3. **Idempotency + Rollback Ledger** — Har publish attempt ko unique `work_id + attempt_hash` se log karo (append-only SQLite/Redis). Agar same hash dobara aaye (retry/crash), skip duplicate
-### groq
-**Most broken right now:** The **brain** module is spiking (12 bombs) – it’s the biggest source of silent failures and likely letting bad content slip through.  
-**Priority‑ordered hands‑free guards (max 4, 1 line each):**  
+1. **Brain-auditor deadlock fix**: 23 bombs combined = core loop broken. Deploy auto-retry with stricter prompt templates + fallback model swap (zero human touch).
+2. **Ride "AI creative writing weakness" wave**: Auto-generate 5-piece series "Where AI Fails & Humans Win" across blog/devto/hashnode/telegraph - template once, deploy hands-free, captures viral search intent.
+3. **TRACE Act killswitch in account_watcher**: Monitor open LLM access daily; auto-switch to licensed/fallback models if restrictions hit - prevents silent content degradation.
+**Sabse toota**: Brain-auditor deadlock (23 bombs) - intelligence failing quality gates, cascade-failing all 21 works.
 
 ━━━━━━━━━━━━━━━━━━━━
 
