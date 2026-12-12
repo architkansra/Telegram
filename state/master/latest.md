@@ -1,32 +1,31 @@
-📊 MASTER REPORT — 12 Dec 2026, 13:36 IST (har 30 min) | build 68dc8fb
+📊 MASTER REPORT — 12 Dec 2026, 13:54 IST (har 30 min) | build 42ecb4f
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 34 min pehle
-🔁 Runs 24h: 3 ok / 0 fail / 26 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
+🤖 Bot: ALIVE (1 min pehle run)
+⚙️ Last Actions: in_progress, 1 min pehle
+🔁 Runs 24h: 2 ok / 0 fail / 27 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 4 / failed 0 / draft 0 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 99 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, GitHub)
-⚖️ Pace overrides: 3 works slowed (manager autofix)
+🧠 Brain 24h: 🔴 100 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, GitHub)
+⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: wordpress (13h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x99, auditor x83, stars_paid_media x36) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x100, auditor x83, stars_paid_media x36) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 34 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
    ⚠️ overdue works: wordpress (13h)
-   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, telegram_channel x16, expiry x16
+   ⚠️ escalations pending (human/manual): stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16, telegram_channel x13
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -38,7 +37,7 @@
 ━━━━━━━━━━━━━━━━━━━━
 
 💣 BOMBS 24h: 60 total - brain x16, auditor x13, audit_process x4
-   events: manager_escalate x200
+   events: manager_escalate x199, pace_override_stale x1
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -67,16 +66,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 13:35 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/13 | Round: 175
+Updated: 13:54 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/13 | Round: 161
 
-### gemini
-**What is most broken right now:**
-Core `brain` (15 bombs) aur `auditor` (13 bombs) crash loop me hain, jiski wajah se generation aur verification stage par hi tick choke ho raha hai aur 25 ticks me sirf 3 posts live ho paaye.
-**Hands-free Pre-Post Guards (Priority Order):**
-1. **Deterministic Regex & Token Pre-Flight Linter:** API dispatch se theek pehle ek zero-LLM regex gate lagao jo empty strings, hallucinated placeholders (`[Insert Link]`, `TODO`, `undefined`), aur broken formatting ko auto-reject karke silently abort kare.
-2. **Automated Headless Link & Affiliate Validator:** Draft ready hote hi asynchronous background worker sabhi target URLs aur affiliate tags ko 200 OK ke liye ping karega; agar link broken ya redirected to 404 mila toh post auto-quarantine ho jayegi.
-3. **Emergency Pre-Baked Fallback Buffer (Self-Healing on Brain Bomb):** Jab bhi `brain` ya `no_draft` error tr
 ### nim
+1. **Pre-post validator bot** - har work post hone se pehle auto-run kare: grammar check, broken link scan, required fields (title, tags, images), character limits, duplicate detection - fail kare toh queue me wapas daal de, zero human touch
+2. **Quality score gate** - har generated content ko ML model se score kare (readability, SEO, engagement predictors), threshold neeche ho toh auto-reject + brain ko feedback bhej de retrain ke liye, koi manual review nahi
+3. **Cross-work conflict checker** - naye content ko last 50 posted works se compare kare: duplicate topics, contradictory claims, same images, keyword cannibalization - conflict mila toh auto-hold + suggestion_manager ko naya brief bhej de
+**Sabse toota:** auditor (13 bombs) + brain (15 bombs) = content generation + validation pipeline dono fail ho rahe hain, galat content post hone se pehle pakda nahi ja raha
+### groq
+**Most broken right now:** The **brain** module is spiking (15 errors) – it’s the core decision engine, so any glitch propagates to all works.
+**Hands‑free guard suggestions (priority order)**  
 
 ━━━━━━━━━━━━━━━━━━━━
 
