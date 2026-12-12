@@ -1,8 +1,6 @@
 {"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: sab brains empty - is round koi independent report nahi bani", "ts": "2026-12-12T09:05:37Z"}
 {"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-12T09:05:37Z"}
 {"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: sab brains empty - is round koi independent report nahi bani", "ts": "2026-12-12T09:05:37Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-12T09:05:37Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "detail": "unknown fail: sab brains empty - is round koi independent report nahi bani", "ts": "2026-12-12T09:05:37Z"}
 {"type": "manager_escalate", "id": "blog_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T09:05:37Z"}
 {"type": "manager_escalate", "id": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content appears incomplete – the article ends abruptly without a conclu", "ts": "2026-12-12T09:05:37Z"}
 {"type": "manager_escalate", "id": "dev_to_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-12T09:05:37Z"}
@@ -398,3 +396,5 @@
 {"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T11:14:09Z"}
 {"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T11:14:09Z"}
 {"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: OpenAI to explore setting up global AI Centre of E", "ts": "2026-12-12T11:14:19Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T11:28:21Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (9717 chars)", "ts": "2026-12-12T11:28:25Z"}
