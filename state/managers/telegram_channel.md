@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 03:25 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 15 | Events: 18 | autofix 0 / manual 0 / escalate 10
+Updated: 04:13 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 15 | Events: 11 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T23:04] live manager: duplicate - Same content appears on multiple platforms (Telegram, Bluesky, etc.)
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the duplicate Telegram post to avoid redundancy.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T23:22] live manager: repeat-flag 2x (garbled) - brains ke bina auto-delete
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 15 | Events: 18 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T20:36] brains ne approve nahi kiya (topic: Apple's free on-device model as a Strands agent backend: CLI) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T22:25] brains ne approve nahi kiya (topic: patna khan sir accident) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
