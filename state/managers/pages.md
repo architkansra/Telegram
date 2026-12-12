@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 00:02 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 26 | Events: 3 | autofix 3 / manual 0 / escalate 7
+Updated: 01:25 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 27 | Events: 3 | autofix 2 / manual 0 / escalate 8
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T22:53] commit_site_file fail state/managers/suggestion_manager.md: ConnectTimeout: 
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
 - [2026-12-11T22:57] commit_site_file fail state/live_manager/2026-12-11.md: ConnectTimeout: 
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -42,6 +38,10 @@ Errors (ledger): 26 | Events: 3 | autofix 3 / manual 0 / escalate 7
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T15:38] commit fail state/managers/buttondown.md: HTTP 409
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T19:55] commit fail state/state.json: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
