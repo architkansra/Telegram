@@ -1,4 +1,3 @@
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T16:02:27Z"}
 {"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Duplicate content: The opening paragraph about 'hitting a wall' and 'repetitive work' is recycled from the author's 2023 - usi waqt remake", "ts": "2026-12-12T16:08:10Z"}
 {"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-12T16:09:09Z"}
 {"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: How Diplomats See the World", "ts": "2026-12-12T16:09:09Z"}
@@ -398,3 +397,4 @@
 {"type": "manager_escalate", "id": "stars_paid_content", "work": "stars_paid_content", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content contains repeated or recycled phrasing that mirrors the source ", "ts": "2026-12-12T20:59:24Z"}
 {"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post remake par brains down - bina voting post nahi hoga", "ts": "2026-12-12T20:59:24Z"}
 {"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor errors dekho", "ts": "2026-12-12T21:01:14Z"}
+{"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor errors dekho", "ts": "2026-12-12T21:03:16Z"}
