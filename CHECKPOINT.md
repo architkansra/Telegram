@@ -3298,6 +3298,23 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    content har 15-min ban raha, audience bina badhe sale nahi banegi.
    Verify: override read 900 OK, py_compile OK, bomb_scan 0.
 
+## Round 172 - FINAL NUMBERED MARKETING LIST (MARKETING_FINAL.md)
+   User ka order: "ye final ki nayi list bana do na numbering" - 124
+   channels ki deep ToS study (filter: hands-free, platform-allowed,
+   non-violation) ke baad FINAL 22-channel numbered list bana ke
+   MARKETING_FINAL.md me save kiya. Sections A-G: A. cross-posting
+   (#1-6: Medium, Reddit, Pinterest, Tumblr, Mastodon, TG discussion
+   group), B. Meta family (#7-9: Threads, Instagram, FB Page - ek app
+   teeno), C. video/audio (#10-14: YT Shorts, Odysee, Dailymotion,
+   Vimeo, TTS-podcast RSS), D. protocols (#15-17: Pixelfed, Nostr,
+   MINDS), E. RSS relay (#18), F. email (#19 Sender), G. permanent
+   listings (#20-22: GitHub README, TG directories x11, Search/Bing
+   Console). FAULTY-FREE ORDER 4-din ka rollout plan. FILTERED OUT
+   section with reasons (Quora bot ban, Substack no API, LinkedIn
+   partner approval, FB Groups API dead 2024, paid tools, TikTok).
+   Bot-side isme koi code change nahi - doc-only round. Push standard
+   loop se (messages.jsonl checkout + rebase + ls-remote sync check).
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
