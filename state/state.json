@@ -33,7 +33,7 @@
     "x": 1796946372.9155042,
     "tumblr": 1796927996.5045595,
     "buttondown": 1797066822.4036257,
-    "telegram_channel": 1797051476.841184,
+    "telegram_channel": 1797068772.1231782,
     "stars_paid_media": 1797058222.0335133,
     "star_subscriptions": 1797066822.4036257,
     "suggested_posts": 1797066822.4036257,
@@ -87,7 +87,7 @@
       "bluesky": 2,
       "hashnode": 2,
       "pinterest": 2,
-      "telegram_channel": 1,
+      "telegram_channel": 2,
       "affiliate_deals": 1,
       "buttondown": 1,
       "star_subscriptions": 1,
@@ -128,11 +128,11 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "AI Is Creating 2 Kinds Of Workers: One Is Getting Richer, Other Falls Behind - NDTV",
+    "topic": "RGNUL National Conference on AI-Driven Finance, Data Governance and Accountability 2027 | SCC Times - SCC Online",
     "until": 0,
-    "started_by": "pinterest",
+    "started_by": "telegram_channel",
     "used_by": [
-      "pinterest"
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
@@ -140,6 +140,7 @@
     "how-will-juniors-become-seniors-zerodha-cto-kailash-nadh-on-": 1797067222.6582468,
     "this-week-in-ai-why-neuralese-has-microsoft-worried-forbes-i": 1797067527.9337916,
     "ai-selloff-creates-opportunity-in-uranium-stocks-wsj": 1797068970.9519103,
-    "ai-is-creating-2-kinds-of-workers-one-is-getting-richer-othe": 1797069073.9453254
+    "ai-is-creating-2-kinds-of-workers-one-is-getting-richer-othe": 1797069073.9453254,
+    "rgnul-national-conference-on-ai-driven-finance-data-governan": 1797069134.3443246
   }
 }
