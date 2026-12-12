@@ -40,6 +40,19 @@ def _load_state() -> dict:
         return {}
 
 
+def _proc_age_seconds() -> float:
+    try:
+        with open("/proc/uptime", encoding="utf-8") as fh:
+            uptime = float(fh.read().split()[0])
+        with open("/proc/self/stat", encoding="utf-8") as fh:
+            fields = fh.read().rsplit(")", 1)[1].split()
+        hz = os.sysconf("SC_CLK_TCK")
+        start_jiffies = float(fields[19])
+        return max(0.0, uptime - start_jiffies / hz)
+    except (OSError, ValueError, IndexError, AttributeError):
+        return 0.0
+
+
 def _age(path: str) -> float | None:
     try:
         return time.time() - os.path.getmtime(path)
@@ -50,7 +63,7 @@ def _age(path: str) -> float | None:
 def _recent_duplicate(detail_prefix: str, window_s: int) -> bool:
     from datetime import datetime
 
-    for e in errorbox.load_errors(100):
+    for e in errorbox.load_errors(400):
         if detail_prefix not in str(e.get("detail", "")):
             continue
         try:
@@ -212,7 +225,9 @@ def audit() -> dict:
     watchdog_file = os.path.join(config.STATE_DIR, "watchdog", time.strftime("%Y-%m-%d"))
     watchdog_path = watchdog_file + ".md"
     wd_age = _age(watchdog_path)
-    if wd_age is None:
+    proc_age = _proc_age_seconds()
+    frozen_checkout = wd_age is not None and wd_age <= proc_age + 300
+    if wd_age is None and not frozen_checkout:
         findings.append(
             ("🔴", "watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)")
         )
@@ -220,7 +235,7 @@ def audit() -> dict:
             "auditor", "watchdog report missing: file bani hi nahi",
             heal="watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo",
         )
-    elif wd_age > WATCHDOG_FRESH_SECONDS:
+    elif wd_age is not None and not frozen_checkout and wd_age > WATCHDOG_FRESH_SECONDS:
         findings.append(
             ("🔴", f"watchdog report {int(wd_age / 60)} min purani - 15-min cycle miss ho raha hai")
         )

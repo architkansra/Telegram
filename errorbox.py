@@ -256,7 +256,7 @@ def record_message(tracker: str, target: str, title: str, ok: bool, detail: str 
 
 
 def record_event(kind: str, work: str, detail: str = "") -> None:
-    _append(MESSAGES_PATH, {"type": kind, "id": work, "detail": str(detail)[:200]})
+    _append(MESSAGES_PATH, {"type": kind, "id": work, "work": work, "detail": str(detail)[:200]})
 
 
 def load_messages(limit: int = 40) -> list:

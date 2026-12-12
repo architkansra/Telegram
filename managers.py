@@ -143,7 +143,9 @@ _ESCALATE_MAX_PER_WINDOW = 3
 
 
 def _norm_detail(text: str) -> str:
-    return " ".join((text or "").lower().split())
+    import re
+
+    return " ".join(re.sub(r"\d+", "N", (text or "").lower()).split())
 
 
 def _escalate_once(work: str, detail: str) -> None:

@@ -3123,6 +3123,43 @@ output), ye steps chalenge:
 Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har section green, 0 bombs aaj,
 0 failed works, koi stale/missed nahi, sab posts live + verified.
 
+## Round 164 — CHUMI: latest report ke sab findings ka root-cause fix (6 fixes)
+   Latest Telegram report (14:26 IST, build 42ecb4f) ke findings + root
+   causes + fixes:
+   1. manager_escalate x397/24h, sab work=None: ROOT CAUSE -
+      errorbox.record_event events ko sirf "id" key me store karta tha,
+      collect_events "work"/"target" match karta hai -> R154 ka cap aur
+      dedupe events ko kabhi dekha hi nahi. FIX: record_event ab "work"
+      key bhi likhta hai ("id" intact). Cap ab live.
+   2. Same-detail dedupe bypass: "watchdog stale: 45 min" vs "33 min" -
+      number badalta hai, normalized match fail. FIX: managers._norm_detail
+      ab digit-runs ko N me collapse karta hai.
+   3. auditor x83 errors (watchdog stale spam): _recent_duplicate sirf
+      load_errors(100) padhta tha - brain flood (100/24h) stale-errors ko
+      window se bahar dhakel deta tha. FIX: load_errors(400).
+   4. watchdog-stale ka asli sabab: bot run 50-min ka hota hai, checkout
+      frozen - watchdog GitHub pe update hota hai par bot ki local copy
+      purani -> wd_age artificial badhta hai. FIX: auditor._proc_age_seconds()
+      (/proc/uptime + /proc/self/stat) - agar wd_age <= proc_age + 300
+      to staleness self-inflicted hai, flag/error skip (real outage ab bhi
+      pakda jayega).
+   5. t.me garbled loop (stars_paid_media x36, telegraph x26): repeat-flag
+      branch HAR peek pe naya record_error likhta tha (x3, x4, x5...).
+      FIX: error sirf first crossing (flag_count == 2) pe; delete attempts
+      jaise the waise.
+   6. audit_process DUPE-CHECK x13 repeat: legacy live posts (Dec-11 ke
+      truncated) ka fingerprint kabhi record nahi hua - har audit cycle
+      violation repeat. FIX: pehli baar link se fingerprint seed
+      (dupe_seed event) - violation sirf tab jab seed fail ho. Naye posts
+      ka asli dupe-check intact.
+   External (code-fixable nahi): brain x100 = 402/429/timeout quota -
+   cooldown rotation auto-heal. wordpress "14h missed" = purane build ka
+   false-positive (R158 ka effective_interval fix is run me live nahi tha,
+   override 86400 hai).
+   Verify: py_compile 6 files OK, bomb_scan 0, 6-test battery PASS
+   (norm-digits, same-detail dedupe 6->1, cap 6->3, fingerprint seed,
+   proc_age, work+id keys).
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 

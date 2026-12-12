@@ -162,12 +162,24 @@ def run_process_audit(state: dict) -> dict:
             else:
                 steps.append("draft ✅")
             if last_links.get(work) and not hashes.get(work):
-                _violate(
-                    work, "DUPE-CHECK",
-                    "post live hai par content fingerprint record nahi hua - duplicate check bypass dikha",
-                    heal="works.propose dupe-check hamesha chalna chahiye - code check karo",
-                )
-                steps.append("dupe-check ❌")
+                seeded = False
+                try:
+                    from works import record_fingerprint
+
+                    seeded = record_fingerprint(work, str(last_links.get(work) or ""))
+                    if seeded:
+                        errorbox.record_event("dupe_seed", work, "legacy live post ka fingerprint seed kiya")
+                except Exception:
+                    seeded = False
+                if not seeded:
+                    _violate(
+                        work, "DUPE-CHECK",
+                        "post live hai par content fingerprint record nahi hua - duplicate check bypass dikha",
+                        heal="works.propose dupe-check hamesha chalna chahiye - code check karo",
+                    )
+                    steps.append("dupe-check ❌")
+                else:
+                    steps.append("dupe-check ✅ (legacy post ka fingerprint seed ho gaya)")
             else:
                 steps.append("dupe-check ✅")
             if any(work in d for d in dupe_details):

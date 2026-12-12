@@ -344,11 +344,12 @@ async def run_live_peek(state: dict) -> dict:
                     pass
                 if flag_count >= _FLAG_ESCALATE and "t.me/" in url:
                     orders += 1
-                    errorbox.record_error(
-                        work,
-                        f"live manager: repeat-flag {flag_count}x ({problem}) - brains ke bina auto-delete",
-                        heal="garbled post delete - repeat escalation",
-                    )
+                    if flag_count == _FLAG_ESCALATE:
+                        errorbox.record_error(
+                            work,
+                            f"live manager: repeat-flag {flag_count}x ({problem}) - brains ke bina auto-delete",
+                            heal="garbled post delete - repeat escalation",
+                        )
                     try:
                         ok_del, del_note = await _telegram_delete(url)
                         already_gone = "not found" in del_note.lower()
