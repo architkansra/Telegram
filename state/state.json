@@ -30,7 +30,7 @@
     "pinterest": 1797068772.1231782,
     "telegraph": 1797058222.0335133,
     "wordpress": 1797014502.194304,
-    "bluesky": 1797059477.1184964,
+    "bluesky": 1797073952.544603,
     "x": 1796946372.9155042,
     "tumblr": 1796927996.5045595,
     "buttondown": 1797066822.4036257,
@@ -85,7 +85,7 @@
       "social": 4,
       "article": 3,
       "devto": 3,
-      "bluesky": 2,
+      "bluesky": 3,
       "hashnode": 2,
       "pinterest": 2,
       "telegram_channel": 2,
@@ -133,7 +133,8 @@
     "until": 1797095616.9715757,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "bluesky"
     ]
   },
   "topic_blocklist": {
