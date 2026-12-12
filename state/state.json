@@ -23,7 +23,7 @@
     "pinterest": 1797051476.841184,
     "telegraph": 1797058222.0335133,
     "wordpress": 1797014502.194304,
-    "bluesky": 1797044960.6890874,
+    "bluesky": 1797059477.1184964,
     "x": 1796946372.9155042,
     "tumblr": 1796927996.5045595,
     "buttondown": 1796901140.601085,
@@ -78,7 +78,7 @@
       "social": 2,
       "article": 2,
       "devto": 2,
-      "bluesky": 1,
+      "bluesky": 2,
       "hashnode": 1,
       "pinterest": 1,
       "telegram_channel": 1,
@@ -86,16 +86,19 @@
     },
     "posted": {
       "social": 2,
-      "article": 1
+      "article": 1,
+      "bluesky": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4h4t62hap2l"
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4h4t62hap2l",
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4henznyoq25"
     },
     "last_result_ts": {
       "social": "2026-12-12T05:01:08Z",
-      "article": "2026-12-12T07:13:43Z"
+      "article": "2026-12-12T07:13:43Z",
+      "bluesky": "2026-12-12T07:21:25Z"
     }
   },
   "pace_mark": "2026-12-11",
