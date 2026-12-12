@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 05:54 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 95 | Events: 0 | autofix 4 / manual 0 / escalate 6
+Updated: 05:56 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 95 | Events: 0 | autofix 3 / manual 0 / escalate 7
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T23:09] plugsky: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-11T23:09] SAAARE BRAINS DOWN (nim+gemini+groq+openrouter+github_models sab empty) - content generation ruk gaya
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -45,4 +41,8 @@ Errors (ledger): 95 | Events: 0 | autofix 4 / manual 0 / escalate 6
 - [2026-12-12T00:05] cohere: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
+
+- [2026-12-12T00:25] github_models: ConnectError
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
 
