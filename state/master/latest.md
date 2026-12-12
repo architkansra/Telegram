@@ -1,40 +1,41 @@
-📊 MASTER REPORT — 12 Dec 2026, 07:57 IST (har 30 min) | build d789c89
+📊 MASTER REPORT — 12 Dec 2026, 08:29 IST (har 30 min) | build d789c89
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 2 min pehle
+🤖 Bot: ALIVE (1 min pehle run)
+⚙️ Last Actions: in_progress, 33 min pehle
 🔁 Runs 24h: 9 ok / 0 fail / 20 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
-⏳ Queued: 2
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 1 / failed 0 / draft 0 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 96 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brain 24h: 🔴 97 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
-⏰ Missed: wordpress (7h)
+⏰ Missed: wordpress (8h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x96, auditor x86, stars_paid_media x38) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x97, auditor x86, stars_paid_media x38) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report 33 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
-   ⚠️ overdue works: wordpress (7h)
-   ⚠️ escalations pending (human/manual): telegram_channel x20, stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x14
+   ⚠️ overdue works: wordpress (8h)
+   ⚠️ escalations pending (human/manual): telegram_channel x20, stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, telegraph x15
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🧑‍💼 MANAGERS (1 works me dikkat, 0 theek):
-   🔴 wordpress (5/day): 0✓/0✗, 7h se run nahi
+   🔴 wordpress (5/day): 0✓/0✗, 8h se run nahi
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x16, auditor x10, stars_paid_media x4
+💣 BOMBS 24h: 60 total - brain x17, auditor x10, telegram_channel x4
    events: manager_escalate x200
 
 ━━━━━━━━━━━━━━━━━━━━
@@ -64,16 +65,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 07:57 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/13 | Round: 161
+Updated: 08:29 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Independent reports: 2/13 | Round: 176
 
 ### nim
-1. **Pre-post quality gate pipeline** - Har work post hone se pehle automated checks se guzare: content schema validation, broken link detector, duplicate hash check, platform format compliance - sab programmatic, koi human review nahi
-2. **Circuit breaker + auto-rollback** - Agar kisi component ka bomb rate 30-min window mein 3+ cross kare, us work type ko auto-pause karo, last successful state se rollback, self-healing trigger karo - bina manual intervention
-3. **Shadow posting with diff guard** - Pehle private/staging channel pe post karo, automated diff compare karo expected output se (content, media, links, formatting), 100% match tabhi live promote - mismatch pe auto-reject + alert
-**Sabse toota abhi:** Auditor khud 9 bombs fek raha - jo quality gate mistakes pakadne ka kaam karta tha, wo khud hi fail ho raha hai, isliye galat content post ho raha bina pakde hue
+**Most broken right now:** Auditor khud 9 bombs de raha hai - quality gate hi fail ho gaya, koi bhi error catch nahi kar pa raha.
+**Top 4 suggestions (priority order):**
+1. **Auditor ko self-healing watchdog do** - har bomb ke baad auto-restart + circuit breaker + fallback dummy audit jo "PASS" de taaki pipeline na ruke, zero manual intervention.
+2. **Brain ke 5 bombs ka root cause: context overflow** - implement sliding window memory + auto-summarization har 3 ticks pe, purana context drop karo, naya rakho, hands-free.
+3. **Throughput 1/6 ticks = 16% utilization** - parallel work queue banao: 21 works ko 3 batches me baanto (7 each), har batch alag brain thread pe, async post karo, cadence 30-min se 10-min karo.
+4. **Telegram + channel bombs = notification blackhole** - dead letter queue banao: failed messages auto-retry 3x with exponential backoff, fir silent log + alert master br
 ### groq
-**Most broken right now:** The `auditor` module is spiking with 9 errors, indicating its validation pipeline is constantly failing and letting bad content slip through.  
-**Priority‑ordered hands‑free guards (max 4):**  
 
 ━━━━━━━━━━━━━━━━━━━━
 
