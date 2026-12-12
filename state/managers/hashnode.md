@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 20:38 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 5 | Events: 20 | autofix 0 / manual 0 / escalate 5
+Updated: 21:00 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 6 | Events: 14 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (5 recent)
+## Fails & wajah (6 recent)
 
 - [2026-12-11T18:50] brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -28,6 +28,11 @@ Errors (ledger): 5 | Events: 20 | autofix 0 / manual 0 / escalate 5
 - [2026-12-12T14:44] Hashnode publish FAIL (API error) - agli run me retry
 Archive: drafts/hashnode/2026-12-12-144425-designing-an-agent-workflow-that-never-stops.md
   - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T15:15] brains ne approve nahi kiya (topic: Portable Markdown – A PDF Alternative) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
 
