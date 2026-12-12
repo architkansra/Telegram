@@ -26,6 +26,8 @@ def main() -> None:
     out_dir = os.path.join("state", "research")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, f"free_marketing_{stamp}.md")
+    if os.path.exists(out_path):
+        return
     header = (
         f"# FREE MARKETING MASTER PLAN — Kimi K3.1 Pro research ({stamp} UTC)\n\n"
         f"Brain: `{MODEL}` via ModelScope free API-Inference. Haal: "
