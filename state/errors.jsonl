@@ -1,3 +1,4 @@
+{"type": "error", "work": "devto", "detail": "live manager: broken - Post is cut off mid-sentence and incomplete", "heal": "Delete the post", "ts": "2026-12-11T15:02:33Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 34 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-11T15:05:51Z"}
 {"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-11T15:05:57Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-11T15:05:57Z"}
@@ -397,4 +398,3 @@
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-12T11:19:15Z"}
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-12T11:19:15Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "sab brains empty - is round koi independent report nahi bani", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-12T11:19:20Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-12T11:46:35Z"}
