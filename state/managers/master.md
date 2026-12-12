@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: master
 
-Updated: 02:27 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 1 | Events: 5 | autofix 0 / manual 0 / escalate 1
+Updated: 02:29 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 4 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
 
