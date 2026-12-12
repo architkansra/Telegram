@@ -3607,6 +3607,28 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    RESULT: reject-to-refill gap 1 cycle → 0 cycle (jab alternate pass kare);
    loop protection intact (cap 1/site/cycle).
 
+## R184 — Bridge multi-attempt: retry till pass ya queue full
+   User: "fail hone pe aise hi bridges banate raho jab tak pass hoke queue me
+   na jata, jaise que bhar jaye stop" — R183 ka cap-1 bridge upgrade.
+   - `_produce_with_bridge` ab loop 1..BRIDGE_MAX (env, default 5) tak:
+     fail pe turant fresh topic se next attempt (rejects auto 24h
+     `_block_topic` cooldown me chale jaate hain, isliye wahi topic loop
+     impossible); pass hote hi wahi cycle me publish/bake.
+   - Bake sites (`_publish_bank` refill + `_maybe_bake_bank`) pe extra
+     guard: `_queue_full()` (queue >= READY_QUEUE_MAX=5) ho to bridge 0
+     produce calls karta hai — queue bharne ke baad quota bachaya.
+   - Events: `gate_bridge` (attempt fail), `gate_bridge_pass` (attempt
+     N pe pass), `gate_bridge_stop` (5/5 fail — agli cycle fresh).
+   - Quota guards intact: worst case publish site 2x5 + bake 2x5 = 20
+     calls/cycle sirf tab jab sab attempts fail hon; brains down pe
+     circuit breaker fail-fast (attempt 1 pe hi empty) — blast impossible.
+   VERIFIED: py_compile OK; TEST1 (fail,fail,pass) = attempt 3 pe pass;
+   TEST2 (5/5 fail) = cap pe stop, gate_bridge_stop event; TEST3 (queue
+   full + bake) = 0 produce calls; TEST4 (queue khali + bake) = attempts
+   chale; 19-agent dispatch OK.
+   RESULT: fail→pass gap ab 1-5 attempt tak usi cycle me (pehle 1 cycle
+   wait); queue-full pe bake side quota zero.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 

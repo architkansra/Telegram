@@ -186,6 +186,7 @@ async def _brain_topics(work: Work, taken: set) -> list:
 
 MAX_DRAFT_TRIES = 3
 READY_QUEUE_MAX = 5
+BRIDGE_MAX = int(os.getenv("BRIDGE_MAX", "5"))
 
 
 async def _draft_till_pass(work: Work, topic: str, tries: int = MAX_DRAFT_TRIES) -> str:
@@ -428,18 +429,40 @@ class GenericWorkAgent(BaseAgent):
             )
         return [proposal]
 
+    def _queue_full(self) -> bool:
+        import state_store
+
+        return len(self._queue(state_store.load())) >= READY_QUEUE_MAX
+
     async def _produce_with_bridge(self, bake: bool = False) -> list[Proposal]:
         import errorbox
 
-        proposals = await self._produce(bake=bake)
-        if proposals:
-            return proposals
+        for attempt in range(1, BRIDGE_MAX + 1):
+            if bake and self._queue_full():
+                if attempt == 1:
+                    return []
+                break
+            proposals = await self._produce(bake=bake)
+            if proposals:
+                if attempt > 1:
+                    errorbox.record_event(
+                        "gate_bridge_pass",
+                        self.work.name,
+                        f"attempt {attempt}/{BRIDGE_MAX} pe pass - queue ka rasta khul gaya",
+                    )
+                return proposals
+            if attempt < BRIDGE_MAX:
+                errorbox.record_event(
+                    "gate_bridge",
+                    self.work.name,
+                    f"attempt {attempt}/{BRIDGE_MAX} fail - next candidate turant try (fresh topic, reject cooldown me)",
+                )
         errorbox.record_event(
-            "gate_bridge",
+            "gate_bridge_stop",
             self.work.name,
-            "pehla attempt pass nahi hua - alternate topic ka turant try (cap 1/cycle)",
+            f"{BRIDGE_MAX} attempts me pass nahi hua - agli cycle fresh (quota bachaya)",
         )
-        return await self._produce(bake=bake)
+        return []
 
     def _queue(self, state: dict) -> list:
         raw = (state.get("ready_queue") or {}).get(self.work.name)
