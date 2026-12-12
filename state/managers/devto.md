@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 21:53 IST | Aaj: 1 posted / 0 failed / 0 draft
+Updated: 21:56 IST | Aaj: 1 posted / 0 failed / 0 draft
 Errors (ledger): 14 | Events: 15 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T19:07] brains ne approve nahi kiya (topic: AI is about to bestow income inequality we’ve never seen bef) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T19:55] live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete information, making it unreadable and unusable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 14 | Events: 15 | autofix 0 / manual 0 / escalate 10
 - [2026-12-12T15:35] live manager: garbled - post cut off mid-sentence
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: delete
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T16:25] live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — clearly truncated/incomplete.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Republish the complete article with the full CodeCarbon explanation and any remaining sections.
   - manager action: escalated: human deep-check pending
 
