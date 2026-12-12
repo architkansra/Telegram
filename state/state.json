@@ -34,7 +34,7 @@
     "ads_revenue": 1797066822.4036257,
     "affiliate_deals": 1797051476.841184,
     "printify": 1796992812.0855937,
-    "itchio": 1796927996.5045595,
+    "itchio": 1797066822.4036257,
     "gumroad": 1796927996.5045595,
     "apify": 1796927996.5045595,
     "rapidapi": 1796927996.5045595,
@@ -86,7 +86,8 @@
       "buttondown": 1,
       "star_subscriptions": 1,
       "suggested_posts": 1,
-      "ads_revenue": 1
+      "ads_revenue": 1,
+      "itchio": 1
     },
     "posted": {
       "social": 2,
