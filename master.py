@@ -438,6 +438,88 @@ def _suggestion_section() -> list:
         return [f"💡 Suggestion section fail: {type(exc).__name__}: {str(exc)[:80]}"]
 
 
+def _posting_table_section(state: dict) -> list:
+    try:
+        import works
+
+        today = state.get("today", {})
+        last_run = state.get("last_run", {})
+        posted_map = today.get("posted", {}) or {}
+        now = time.time()
+        cutoff = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - 24 * 3600))
+        by_work = {}
+        for m in errorbox.load_messages(400):
+            if m.get("ts", "") < cutoff:
+                continue
+            w = m.get("work") or m.get("target") or ""
+            if w:
+                by_work.setdefault(w, []).append(m)
+        expiry_map = {}
+        try:
+            pending_path = os.path.join(config.STATE_DIR, "pending_manual.json")
+            with open(pending_path, encoding="utf-8") as handle:
+                pending = json.load(handle).get("items", [])
+            for it in pending:
+                iid = str(it.get("id", ""))
+                if iid.startswith("expiry:") and it.get("status") != "done":
+                    key = iid.split(":", 1)[1]
+                    for w in works.CATALOG:
+                        if key in (w.requires or []):
+                            expiry_map[w.name] = key
+        except Exception:
+            pass
+
+        lines = ["POSTING STATUS TABLE (har work: posted ya nahi + wajah):"]
+        posted_n = 0
+        not_posted_n = 0
+        for w in works.CATALOG:
+            interval = works.effective_interval(w)
+            posted = posted_map.get(w.name, 0) or 0
+            last = last_run.get(w.name, 0)
+            age_h = (now - last) / 3600 if last else None
+            if posted:
+                posted_n += 1
+                lines.append(f"   {w.name}: POSTED aaj x{posted}" + (f" (last run {age_h:.1f}h pehle)" if age_h is not None else ""))
+                continue
+            reason = ""
+            if w.name in expiry_map:
+                reason = f"token/secret EXPIRED ({expiry_map[w.name]}) - manual re-auth chahiye"
+            else:
+                for m in by_work.get(w.name, []):
+                    t = str(m.get("type", ""))
+                    d = str(m.get("detail", ""))
+                    low = d.lower()
+                    if t == "gate_reject" or "gate reject" in low or "approve nahi kiya" in low:
+                        reason = f"QA gate reject - {d[:70]}"
+                        break
+                    if t == "no_draft" or "draft khali" in low:
+                        reason = "draft khali - brains down/quota (auto-retry chalu)"
+                        break
+                    if t == "dupe_content":
+                        reason = "dupe-regen - fresh content nahi ban raha tha"
+                        break
+                    if t == "topic_pool_exhausted":
+                        reason = "sab topics used/blocked - naya topic agle run"
+                        break
+                    if "live manager" in low and ("garbled" in low or "broken" in low):
+                        reason = f"purana post live pe kharab - {d[:60]}"
+                        break
+            if not reason:
+                if age_h is None:
+                    reason = "kabhi run nahi hua"
+                elif age_h < (interval / 3600) * 1.5:
+                    due_in = (interval / 3600) - age_h
+                    reason = f"on schedule - agli run ~{max(0.0, due_in):.1f}h me (issue nahi)"
+                else:
+                    reason = f"run overdue ({age_h:.1f}h) - post nahi ban paya (draft/gate/cycle busy)"
+            not_posted_n += 1
+            lines.append(f"   {w.name}: NOT POSTED aaj - {reason}")
+        lines.insert(1, f"   Summary: aaj {posted_n} works me POSTED, {not_posted_n} me nahi")
+        return lines
+    except Exception as exc:
+        return [f"Posting table fail: {type(exc).__name__}: {str(exc)[:80]}"]
+
+
 def build_report() -> str:
     state = _load_state()
     manual_items = []
@@ -454,6 +536,8 @@ def build_report() -> str:
     lines.extend(_auditor_section())
     lines.extend(["", SEP, ""])
     lines.extend(_managers_section(state))
+    lines.extend(["", SEP, ""])
+    lines.extend(_posting_table_section(state))
     lines.extend(["", SEP, ""])
     lines.extend(_bombs_section())
     lines.extend(["", SEP, ""])

@@ -2263,6 +2263,25 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 159 - MASTER REPORT me ready-made POSTING STATUS TABLE
+   User ka order: har report me table jo har work ka posted/not-posted
+   aur not-posted ki WAJAH read ke saath dikhaye. master.py me naya
+   _posting_table_section() - build_report me managers section ke baad:
+   - Har work ke liye: POSTED aaj xN (last run age) YA NOT POSTED aaj -
+     <wajah>
+   - Wajah priority order: (1) expiry item se token/secret EXPIRED (work
+     ke requires se key match), (2) 24h messages se QA gate reject / no_draft
+     (brains down/quota) / dupe-regen / topic_pool_exhausted / live-manager
+     garbled-broken, (3) on schedule (agli run ~Xh me - issue nahi),
+     (4) run overdue (post nahi ban paya).
+   - Summary line upar: "aaj N works me POSTED, M me nahi".
+   - effective_interval() use hota hai (R158) to override/cadence sahi.
+   - Real data se verify: 19 rows aaye, bluesky POSTED x1, pinterest
+     token-expired wajah dikh rahi, long-interval works overdue label ke
+     saath. py_compile OK, bomb_scan 0 risky.
+   - Watch: agli master report (30 min me) me table aayega - issue aur wajah
+     ek nazar me.
+
 ### Round 158 - CHUMI ROUND FULL AUDIT: "HAR EK SCREW" - 4 screws mile, 4 fix
    User ka order: pura deep audit, har wheel/bolt/screw. Audit battery:
    24 py files compile OK, bomb_scan 0 risky, state JSONs valid, workflow
