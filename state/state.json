@@ -76,7 +76,7 @@
   "last_run": {
     "article": 1797104793.0714312,
     "social": 1797106062.1319494,
-    "report": 1797104793.0714312,
+    "report": 1797108527.330317,
     "devto": 1797104793.0714312,
     "hashnode": 1797104793.0714312,
     "pinterest": 1797104793.0714312,
@@ -126,12 +126,12 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797106056.8484106,
+  "heartbeat": 1797108522.0177042,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-12",
     "counts": {
-      "report": 19,
+      "report": 20,
       "telegraph": 4,
       "stars_paid_media": 4,
       "social": 7,
@@ -185,10 +185,10 @@
     }
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "6639f3499d09a01dd4e03581f260d89812b143cf",
+  "last_commit": "56cdb76c1295bf05d880fded7fba6784f9d2d35f",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797105475.0584376,
+  "last_master": 1797108331.9411767,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
@@ -196,14 +196,10 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "Apple Store Employees Sign Customers Up for Auto-Renewing Trial Without Consent",
+    "topic": "Apple's free on-device model as a Strands agent backend: CLI, Python and Rust [llm]",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "telegram_channel",
     "used_by": [
-      "telegraph",
-      "wordpress",
-      "bluesky",
-      "buttondown",
       "telegram_channel"
     ]
   },
@@ -234,7 +230,14 @@
     "bigg-boss-malayalam-season-8": 1797098373.504355,
     "m-laga-cf-vs-fc-barcelona-lineups": 1797103864.7910645,
     "ai-upends-mathematics-as-machines-tackle-problems-once-reser": 1797104500.6298227,
-    "apple-store-employees-sign-customers-up-for-auto-renewing-tr": 1797104734.6632688
+    "apple-store-employees-sign-customers-up-for-auto-renewing-tr": 1797104734.6632688,
+    "journalism-should-leverage-ai-amid-massive-changes-in-news-c": 1797106848.1993084,
+    "apple-store-subscription-trial-sign-ups": 1797106984.452033,
+    "show-hn-i-built-a-retro-game-console-for-my-kids": 1797107103.2992206,
+    "kabhi-khushi-kabhie-gham": 1797107219.1083195,
+    "my-two-dev-badges-won-t-stop-fighting-which-one-is-your-favo": 1797107539.3833299,
+    "apple-s-free-on-device-model-as-a-strands-agent-backend-cli-": 1797107760.1078544,
+    "littlewick-the-pixel-town-that-lives-behind-my-windows-linux": 1797108053.1079717
   },
   "ready_queue": {
     "devto": [
@@ -324,7 +327,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-12 19:46",
+    "last_run": "2026-12-12 20:43",
     "spent": 11,
     "queue_posts": 10,
     "bank_posts": 8
