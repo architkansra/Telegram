@@ -1,10 +1,10 @@
-📊 MASTER REPORT — 12 Dec 2026, 16:58 IST (har 30 min) | build db29e95
+📊 MASTER REPORT — 12 Dec 2026, 17:18 IST (har 30 min) | build 75c793b
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 32 min pehle
-🔁 Runs 24h: 0 ok / 0 fail / 26 cancel (24h) - 🔴 koi run success nahi hua
+🤖 Bot: ALIVE (1 min pehle run)
+⚙️ Last Actions: in_progress, 2 min pehle
+🔁 Runs 24h: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
@@ -12,7 +12,7 @@
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
 🧠 Brain 24h: 🔴 107 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
@@ -24,7 +24,7 @@
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
    ⚠️ pending manual kaam: 79 (/reminders se list)
-   ⚠️ escalations pending (human/manual): affiliate_deals x13, auditor x13, suggestion_manager x12, brain x9, expiry x9, pages x8
+   ⚠️ escalations pending (human/manual): auditor x13, suggestion_manager x12, brain x9, expiry x9, affiliate_deals x8, pages x8
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -82,7 +82,7 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 ━━━━━━━━━━━━━━━━━━━━
 
 💣 BOMBS 24h: 60 total - brain x17, audit_process x12, no_draft x10
-   events: manager_escalate x124, draft_retry x18, radar_source x15, gate_reject x7, topic_block x7
+   events: manager_escalate x119, radar_source x18, draft_retry x18, gate_reject x7, topic_block x7
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -111,14 +111,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 16:58 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Independent reports: 1/13 | Round: 176
+Updated: 17:18 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/13 | Round: 161
 
-### zai
-Most broken: brain components (30 failures) - system ka decision-making center hi fail ho raha hai.
-1. Brain redundancy system implement karo - ek brain fail hone par dusra automatically leke aaye, self-healing mechanism bhi add karo.
-2. Audit system ko queue-based banao with automatic retry mechanism - circuit breaker pattern laga ke system ko continue rakhne do.
-3. Content pipeline ko optimize karo - "no_draft" errors fix karne ke liye automatic draft generation system add karo.
-4. Manager synchronization ko improve karo - heartbeat mechanism implement karo jo managers ki regular status check kare.
+### gemini
+**Most broken right now:**
+`brain x30` runtime crashes aur `no_draft x11` draft starvation pipeline ko choke kar rahe hain, jis wajah se 45 ticks me sirf 3 posts live ho sake.
+**Top Hands-Free Suggestions (Priority Order):**
+1. **Pre-Flight Schema & Link Linter (Guard 1):** Publishing request execute hone se theek pehle automated regex/JSON validator run ho jo broken markdown, zero-length body, dead URLs aur missing affiliate/tracking tags detect hote hi auto-abort karke silent heal tick trigger kare.
+2. **Dual-Model Auto-Judge Filter (Guard 2):** Draft generate hote hi ek ultra-fast lightweight LLM checker (adversarial rule-checker) toxicity, hallucination, policy violation aur low-quality score (<8/10) pe draft ko auto-reject karke instant retry kare bina pipeline roke.
+3. **Local Minimum-Draft Reserve Buffer (Guard 3):** Har platform ke liye background me hamesha 3 verified "evergre
+### nim
 
 ━━━━━━━━━━━━━━━━━━━━
 
