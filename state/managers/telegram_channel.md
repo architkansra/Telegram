@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 20:38 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 19 | Events: 18 | autofix 0 / manual 0 / escalate 10
+Updated: 21:00 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 18 | Events: 11 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
 
