@@ -2263,6 +2263,33 @@ Round 97 (EVOLVE - user ne 5 zero-mistake upgrades approve kiye, sab done):
       transitive chain ab documented. Koi naya bomb ki zarurat nahi,
       koi pending bot-fix nahi bacha.
 
+### Round 163 - POSTING TABLE v5: total posts + ATTEMPTED (kitne me se kitne) + per-fail reasons
+   User ka spec: ek column total posts today, PARTIAL ki jagah ATTEMPTED
+   to post (kitne attempts me se kitne, red jab 0 posted), FAIL me kitne
+   fail, WAJAH me HAR EK fail ka reason.
+   Table ab 7 columns:
+   # | WORK | POSTS | ATTEMPTED | QUEUE IN | FAIL | WAJAH (HAR FAIL KA REASON)
+   - POSTS cell: aaj ke total posted (plain number).
+   - ATTEMPTED cell: "0 of N" red ke saath jab attempts > 0 par posted 0;
+     "y of N" jab kuch posted; "-" jab aaj koi attempt hi nahi.
+   - Data source: state_store today.counts[work] = attempts (har run),
+     today.posted/failed buckets record_result() se.
+   - QUEUE IN: sirf tab jab posted 0 + attempts 0 + schedule pe (~Xh).
+   - FAIL cell: xN (aaj ke failed).
+   - WAJAH ab merged ledger: errorbox.load_messages(400) +
+     errorbox.load_errors(400), 24h cutoff - pehle sirf messages tha, isliye
+     "brains ne approve nahi kiya" jaise errors.jsonl wale reasons table me
+     nahi dikhte the. Per-category grouping counts ke saath:
+     "kharab live post x19; gate reject x2" style, max 2 + "+N more".
+   - Priority: token EXPIRED (pending_manual expiry item) > grouped
+     categories > fallback notes (run due tha par nahi hua / queue me /
+     theek chal raha hai).
+   - Summary line: target-pura | queue me | attempt-fail | fail counts.
+   - Verify: py_compile OK, bomb_scan 0 risky, real-data render OK
+     (devto "0 of 2" + reasons, wordpress queue ~10h, pinterest token
+     EXPIRED). 7-column format v4 ke 8-column ko replace karta hai -
+     PARTIAL + NOT POSTED columns ATTEMPTED me merge (user ka order).
+
 ### Round 162 - POSTING TABLE v4: har status ki APNI column (user ka final spec)
    User ka spec: names ka column, posted ka apna, partial posted ka apna,
    queue-to-post ka apna, not posted ka apna, fail ka apna, reason ka apna.

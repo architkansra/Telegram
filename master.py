@@ -446,6 +446,7 @@ def _posting_table_section(state: dict) -> list:
         last_run = state.get("last_run", {})
         posted_map = today.get("posted", {}) or {}
         failed_map = today.get("failed", {}) or {}
+        counts_map = today.get("counts", {}) or {}
         now = time.time()
         cutoff = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - 24 * 3600))
         by_work = {}
@@ -455,6 +456,12 @@ def _posting_table_section(state: dict) -> list:
             w = m.get("work") or m.get("target") or ""
             if w:
                 by_work.setdefault(w, []).append(m)
+        for e in errorbox.load_errors(400):
+            if e.get("ts", "") < cutoff:
+                continue
+            w = e.get("work") or ""
+            if w:
+                by_work.setdefault(w, []).append(e)
         expiry_map = {}
         try:
             pending_path = os.path.join(config.STATE_DIR, "pending_manual.json")
@@ -470,86 +477,102 @@ def _posting_table_section(state: dict) -> list:
         except Exception:
             pass
 
-        def reason_for(w) -> str:
-            if w.name in expiry_map:
-                return f"token EXPIRED ({expiry_map[w.name]}) - manual re-auth"
-            for m in by_work.get(w.name, []):
-                t = str(m.get("type", ""))
-                d = str(m.get("detail", ""))
-                low = d.lower()
-                if t == "gate_reject" or "gate reject" in low or "approve nahi kiya" in low:
-                    return f"QA gate reject - {d[:45]}"
-                if t == "no_draft" or "draft khali" in low:
-                    return "draft khali - brains down/quota"
-                if t == "dupe_content":
-                    return "dupe-regen - fresh content nahi bana"
-                if t == "topic_pool_exhausted":
-                    return "sab topics used/blocked - naya agle run"
-                if "live manager" in low and ("garbled" in low or "broken" in low):
-                    return f"purana post kharab - {d[:40]}"
+        def reason_text(d) -> str:
+            t = str(d.get("type", ""))
+            det = str(d.get("detail", ""))
+            low = det.lower()
+            if t == "gate_reject" or "gate reject" in low or "approve nahi kiya" in low:
+                return "gate reject"
+            if t == "no_draft" or "draft khali" in low:
+                return "no draft (brains down/quota)"
+            if t == "dupe_content" or "dupe-regen" in low:
+                return "dupe-regen"
+            if t == "topic_pool_exhausted" or "topic" in low and "block" in low:
+                return "topics khatam"
+            if "live manager" in low and ("garbled" in low or "broken" in low):
+                return "kharab live post"
+            if t == "draft_retry":
+                return "draft retry"
             return ""
 
-        widths = (3, 19, 9, 9, 9, 11, 6, 40)
-        headers = ("#", "WORK", "POSTED", "PARTIAL", "QUEUE IN", "NOT POSTED", "FAIL", "WAJAH / NOTE")
+        def reasons_for(w) -> str:
+            if w.name in expiry_map:
+                return f"token EXPIRED ({expiry_map[w.name]}) - manual re-auth"
+            grouped = {}
+            for m in by_work.get(w.name, []):
+                cat = reason_text(m)
+                if cat:
+                    grouped[cat] = grouped.get(cat, 0) + 1
+            if not grouped:
+                return ""
+            parts = [f"{k} x{v}" for k, v in sorted(grouped.items(), key=lambda kv: -kv[1])]
+            out = "; ".join(parts[:2])
+            if len(parts) > 2:
+                out += f" +{len(parts) - 2} more"
+            return out
+
+        widths = (3, 19, 7, 13, 9, 6, 42)
+        headers = ("#", "WORK", "POSTS", "ATTEMPTED", "QUEUE IN", "FAIL", "WAJAH (HAR FAIL KA REASON)")
         sep = "   +" + "+".join("-" * (wd + 2) for wd in widths) + "+"
 
         def fmt(cells):
             return "   |" + "|".join(f" {str(c):<{wd}} " for c, wd in zip(cells, widths)) + "|"
 
         rows = []
-        n_posted = n_partial = n_queue = n_not = n_fail = 0
+        n_posted = n_queue = n_not = n_fail = 0
         for w in works.CATALOG:
             interval = works.effective_interval(w)
             target = max(1, round(86400 / interval))
             posted = posted_map.get(w.name, 0) or 0
             failed = failed_map.get(w.name, 0) or 0
+            attempts = counts_map.get(w.name, 0) or 0
             last = last_run.get(w.name, 0)
             age_h = (now - last) / 3600 if last else None
             overdue = (not last) or age_h > (interval / 3600) * 1.5
             due_in = (interval / 3600) - age_h if age_h is not None else None
 
-            posted_cell = f"{posted}/{target}" if posted >= target and posted > 0 else "-"
-            partial_cell = f"{posted}/{target}" if 0 < posted < target else "-"
+            posts_cell = str(posted)
             if posted >= target and posted > 0:
                 n_posted += 1
-            elif posted > 0:
-                n_partial += 1
-
-            queue_cell = "-"
-            not_cell = "-"
-            if w.name in expiry_map:
-                not_cell = "🔴"
-                n_not += 1
-            elif posted == 0 and not overdue:
-                queue_cell = f"~{max(0.0, due_in):.0f}h" if due_in is not None else "-"
-                n_queue += 1
-            elif posted == 0 and overdue:
-                not_cell = "🔴"
-                n_not += 1
-
-            fail_cell = f"x{failed}" if failed else "-"
             if failed:
                 n_fail += 1
 
-            reason = reason_for(w)
+            if attempts > 0 and posted == 0:
+                attempted_cell = f"🔴 0 of {attempts}"
+                n_not += 1
+            elif attempts > 0:
+                attempted_cell = f"{posted} of {attempts}"
+            else:
+                attempted_cell = "-"
+
+            queue_cell = "-"
+            if posted == 0 and attempts == 0 and not overdue:
+                queue_cell = f"~{max(0.0, due_in):.0f}h" if due_in is not None else "-"
+                n_queue += 1
+
+            fail_cell = f"x{failed}" if failed else "-"
+
+            reason = reasons_for(w)
             if not reason:
                 if posted >= target and posted > 0:
-                    reason = "target pura - last run " + (f"{age_h:.1f}h pehle" if age_h is not None else "")
+                    reason = "sab target ke hisaab se posted"
+                elif failed:
+                    reason = "run fail - upar wajah dekho"
                 elif overdue:
-                    reason = "run overdue - post nahi ban paya"
+                    reason = "run due tha par nahi hua - cycle busy"
                 elif queue_cell != "-":
                     reason = "queue me - agli run time pe hogi"
                 else:
-                    reason = "last run " + (f"{age_h:.1f}h pehle" if age_h is not None else "kabhi nahi")
-            rows.append((w.name, posted_cell, partial_cell, queue_cell, not_cell, fail_cell, reason[:40]))
+                    reason = "theek chal raha hai"
+            rows.append((w.name, posts_cell, attempted_cell, queue_cell, fail_cell, reason[:42]))
 
         lines = ["POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):"]
-        lines.append(f"   🟢 {n_posted} target-pura | 🟡 {n_partial} partial | ⏳ {n_queue} queue me | 🔴 {n_not} not posted | ❌ {n_fail} fail")
+        lines.append(f"   🟢 {n_posted} target-pura | ⏳ {n_queue} queue me | 🔴 {n_not} attempt-fail | ❌ {n_fail} fail")
         lines.append(sep)
         lines.append(fmt(headers))
         lines.append(sep)
-        for idx, (name, p, pa, q, np_, f, reason) in enumerate(rows, 1):
-            lines.append(fmt((str(idx), name, p, pa, q, np_, f, reason)))
+        for idx, (name, p, at, q, f, reason) in enumerate(rows, 1):
+            lines.append(fmt((str(idx), name, p, at, q, f, reason)))
             lines.append(sep)
         return lines
     except Exception as exc:
