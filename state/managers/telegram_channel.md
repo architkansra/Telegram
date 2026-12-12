@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 01:45 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 17 | Events: 10 | autofix 0 / manual 0 / escalate 10
+Updated: 02:13 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 17 | Events: 12 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T22:56] live manager: duplicate - Same content as affiliate_deals post (t.me/saanchitagents/16)
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T23:04] live manager: duplicate - Same content appears on multiple platforms (Telegram, Bluesky, etc.)
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 17 | Events: 10 | autofix 0 / manual 0 / escalate 10
 - [2026-12-12T14:54] live manager: repeat-flag 2x (broken) - brains ke bina auto-delete
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: garbled post delete - repeat escalation
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T20:36] brains ne approve nahi kiya (topic: Apple's free on-device model as a Strands agent backend: CLI) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
