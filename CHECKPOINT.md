@@ -3210,6 +3210,22 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    (secrets-missing, expiry-open block, expiry-done unblock, no-requires
    unblock, voter-cap present).
 
+## Round 167 — OWNER-MODE 2: tick-loop starvation ka qatl - earning works 38.7h se bhooke the
+   Owner-eye finding: gumroad, apify, rapidapi, github_sponsors, itchio,
+   mini_app (sab earning/checklist works, CATALOG ke END me) 38.7h se
+   run hi nahi - 72h me 0 errors matlab fail bhi nahi, SCHEDULE hi nahi.
+   ROOT CAUSE: main cycle agents ko CATALOG order me tick karta hai,
+   har tick brain-heavy (draft + QA = minutes), run 50-min pe mar jata
+   hai -> list ka tail kabhi turn nahi pata. Sab 6 ka last_run EXACT
+   same age = ek hi firedrill/initial run ke baad bhooke pade.
+   FIX: main.py agent loop ab overdue-ness se sort hota hai
+   ((now - last_run) - interval, descending) - sabse zyada due work
+   pehle chalega. Run jitna bhi kata ho, bhooke works ko priority.
+   Ye direct earning lever hai - gumroad/itchio/affiliate surfaces wapas
+   cycle me aa gaye.
+   Verify: py_compile OK, bomb_scan 0, sort simulation PASS (6 stale
+   works sabse pehle aaye).
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 

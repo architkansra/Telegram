@@ -870,6 +870,11 @@ async def run_once() -> None:
 
     last_run = state.get("last_run", {})
     now = time.time()
+    agents = sorted(
+        agents,
+        key=lambda a: (now - last_run.get(a.name, 0)) - a.interval_seconds,
+        reverse=True,
+    )
     for agent in agents:
         if now - last_run.get(agent.name, 0) < agent.interval_seconds:
             continue
