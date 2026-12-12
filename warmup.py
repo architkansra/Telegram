@@ -5,7 +5,7 @@ import time
 BUDGET = int(os.getenv("WARMUP_BUDGET", "40"))
 SLEEP_S = float(os.getenv("WARMUP_SLEEP", "2"))
 BANK_CAP = 4
-PAUSE_FILL_MINUTES = float(os.getenv("PAUSE_FILL_MINUTES", "45"))
+PAUSE_FILL_MINUTES = float(os.getenv("PAUSE_FILL_MINUTES", "38"))
 
 
 def _bank_count(work_name: str) -> int:
