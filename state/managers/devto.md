@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 01:28 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 18 | Events: 8 | autofix 0 / manual 0 / escalate 10
+Updated: 01:32 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 19 | Events: 9 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T03:11] brains ne approve nahi kiya (topic: External Affairs Minister attends Canada–India AI Hackathon ) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T15:33] live manager: garbled - The post is abruptly cut off mid-sentence, indicating incomplete or corrupted content.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 18 | Events: 8 | autofix 0 / manual 0 / escalate 10
 - [2026-12-12T19:57] live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete content, making it unreadable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Delete the post and request a full, properly formatted version.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T20:01] live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete content.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Remove the incomplete post from the live site.
   - manager action: escalated: human deep-check pending
 
