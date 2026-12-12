@@ -1,10 +1,10 @@
-📊 MASTER REPORT — 12 Dec 2026, 09:31 IST (har 30 min) | build 7d59b9b
+📊 MASTER REPORT — 12 Dec 2026, 09:39 IST (har 30 min) | build 19e9050
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🤖 Bot: ALIVE (1 min pehle run)
-⚙️ Last Actions: in_progress, 45 min pehle
-🔁 Runs 24h: 8 ok / 0 fail / 21 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
+⚙️ Last Actions: in_progress, 1 min pehle
+🔁 Runs 24h: 7 ok / 0 fail / 22 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
@@ -12,7 +12,7 @@
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
 🧠 Brain 24h: 🔴 102 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq 🧊 | OpenRouter ✅ | Cloudflare ✅ | SambaNova ✅ | Cohere ✅ | Z.ai ✅ | DeepSeek ✅ | Jina ✅ | Ollama ✅ | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: Groq, GitHub)
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: wordpress (9h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
@@ -23,7 +23,6 @@
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 45 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
    ⚠️ overdue works: wordpress (9h)
    ⚠️ escalations pending (human/manual): telegram_channel x20, stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16
@@ -65,16 +64,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 09:31 IST | Focus: WORLD/MARKET RADAR | Independent reports: 2/13 | Round: 184
+Updated: 09:38 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/13 | Round: 161
 
 ### nim
-1. **Brain bombs auto-fix**: Deploy self-healing watchdog that restarts brain process on crash + logs root cause to audit trail — zero manual debug.
-2. **Content pivot: "AI beats humans at creative writing but fails at X"**: Auto-generate 5-piece series (blog/Dev.to/Hashnode/Telegram/Thread) from news #5 — high CTR, evergreen, fully template-driven.
-3. **Agentic AI healthcare/enterprise funnel**: Spin TCS + NVIDIA + EAM news (#3,4,6) into "Agentic AI for regulated industries" product landing + 3 SEO posts — affiliate-ready, hands-free via existing product work.
-4. **TRACE Act threat monitor**: Add automated RSS watch on open-LLM regulation (news #7) → auto-draft "compliance-safe AI stack" posts when triggers fire — future-proofs revenue.
-**Most broken**: Brain x12 bombs — core intelligence crashing every cycle, cascading failures to auditor, devto, telegraph, stars_paid_media; no posts 
-### zai
-1. Brain errors fix karne ki highest priority de - 12/40 errors brain se aaye hai, system ka core intelligence thik ho to sab kuch better hoga.
+**3 Concrete Hands-Free Guards (Priority Order):**
+1. **Pre-Publish Content Validator** — Har work ke `publish()` se pehle mandatory schema check: required fields (title, body, tags, canonical_url), char limits per platform, forbidden regex (spam triggers, broken markdown, empty code blocks), duplicate hash check against last 500 posts — fail fast, log bomb, skip post, zero human.
+2. **Credential & Quota Gate** — Har platform adapter mein `can_publish()` method: live token validity (expiry > 30 min), daily/hourly quota remaining > 1, rate-limit headroom (last 5 min calls < 80% limit), 2FA/device challenge absent — agar koi false, work requeue with exponential backoff, bomb logged, no post attempt.
+3. **Idempotency + Rollback Ledger** — Har publish attempt ko unique `work_id + attempt_hash` se log karo (append-only SQLite/Redis). Agar same hash dobara aaye (retry/crash), skip duplicate
+### groq
+**Most broken right now:** The **brain** module is spiking (12 bombs) – it’s the biggest source of silent failures and likely letting bad content slip through.  
+**Priority‑ordered hands‑free guards (max 4, 1 line each):**  
 
 ━━━━━━━━━━━━━━━━━━━━
 
