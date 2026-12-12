@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-12
 
-Updated: 23:45 IST | Pending manual: 78 | Naye scan me: 6
+Updated: 23:49 IST | Pending manual: 78 | Naye scan me: 6
 
 - [setup] pinterest: setup/secret fail - refresh token missing - Pinterest auto-refresh nahi ho sakta (since 2026-12-11, id: setup:pinterest:refresh token missing - pinterest auto-refresh nahi ho sakta)
 - [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo (since 2026-12-11, id: expiry:PINTEREST_TOKEN)
