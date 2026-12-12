@@ -1,10 +1,10 @@
-📊 MASTER REPORT — 12 Dec 2026, 07:50 IST (har 30 min) | build b5c7427
+📊 MASTER REPORT — 12 Dec 2026, 07:57 IST (har 30 min) | build d789c89
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (1 min pehle run)
-⚙️ Last Actions: in_progress, 46 min pehle
-🔁 Runs 24h: 10 ok / 0 fail / 19 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
+🤖 Bot: ALIVE (2 min pehle run)
+⚙️ Last Actions: in_progress, 2 min pehle
+🔁 Runs 24h: 9 ok / 0 fail / 20 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
 ⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
@@ -12,7 +12,7 @@
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
 🧠 Brain 24h: 🔴 96 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini ✅ | Groq ✅ | OpenRouter ✅ | Cloudflare ✅ | SambaNova ✅ | Cohere ✅ | Z.ai 🧊 | DeepSeek ✅ | Jina ✅ | Ollama ✅ | Plugsky ✅ | GitHub 🧊 (🧊 cooldown: Z.ai, GitHub)
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: wordpress (7h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
@@ -23,7 +23,6 @@
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 46 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
    ⚠️ overdue works: wordpress (7h)
    ⚠️ escalations pending (human/manual): telegram_channel x20, stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x14
@@ -65,16 +64,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 07:50 IST | Focus: HEAD-TO-TOE SYSTEM SCAN | Independent reports: 2/13 | Round: 183
+Updated: 07:57 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/13 | Round: 161
 
 ### nim
-**Top 3 Weaknesses + Hands-Free Fixes:**
-1. **Auditor = #1 bomb factory (9/25 errors)** — auditor khud fail ho raha hai jo dusre pakadna chahiye. **Fix:** Auditor ko "self-audit" wrapper do — har audit run se pehle apna health check kare, agar fail to auto-restart + fallback to last-known-good rules; bhi fail to `audit_manager` ko alert bhej ke `master` se circuit-breaker trigger karwao — zero manual.
-2. **Brain 4 bombs + 1 work in 5 ticks = throughput dead** — core decision engine stuck/looping, cadence tod diya. **Fix:** Brain ko "tick budget" do (max 30s/tick), timeout pe auto-skip + structured retry queue; har cycle ke baad `brain_health` metric `master` ko push karo — agar 2 consecutive ticks >80% budget to `master` auto-spawn fresh brain instance purana kill karke — hands-free failover.
-3. **Telegram stack fragmented (telegram + telegram_channel + telegraph_article = 3 bombs)** 
+1. **Pre-post quality gate pipeline** - Har work post hone se pehle automated checks se guzare: content schema validation, broken link detector, duplicate hash check, platform format compliance - sab programmatic, koi human review nahi
+2. **Circuit breaker + auto-rollback** - Agar kisi component ka bomb rate 30-min window mein 3+ cross kare, us work type ko auto-pause karo, last successful state se rollback, self-healing trigger karo - bina manual intervention
+3. **Shadow posting with diff guard** - Pehle private/staging channel pe post karo, automated diff compare karo expected output se (content, media, links, formatting), 100% match tabhi live promote - mismatch pe auto-reject + alert
+**Sabse toota abhi:** Auditor khud 9 bombs fek raha - jo quality gate mistakes pakadne ka kaam karta tha, wo khud hi fail ho raha hai, isliye galat content post ho raha bina pakde hue
 ### groq
-**Most broken right now:** The **audit_manager** is constantly flagging “BANI” (0‑min old) – it’s not catching stale data, so downstream works keep running on outdated info.  
-**3 biggest weaknesses & hands‑free fixes**
+**Most broken right now:** The `auditor` module is spiking with 9 errors, indicating its validation pipeline is constantly failing and letting bad content slip through.  
+**Priority‑ordered hands‑free guards (max 4):**  
 
 ━━━━━━━━━━━━━━━━━━━━
 
