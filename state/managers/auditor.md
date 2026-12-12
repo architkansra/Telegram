@@ -1,44 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 05:29 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 80 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 05:32 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 84 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T21:07] watchdog stale: 39 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T21:13] watchdog stale: 44 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T21:43] watchdog stale: 24 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T21:50] watchdog stale: 31 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T21:54] watchdog stale: 34 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T21:56] watchdog stale: 36 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T21:57] watchdog stale: 38 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T22:01] watchdog stale: 41 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +18,40 @@ Errors (ledger): 80 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-11T23:21] watchdog stale: 20 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T00:00] watchdog report missing: file bani hi nahi
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T00:00] audit_manager stale: file bani hi nahi
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot run me audit_manager run ho nahi raha - main.py wiring check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T00:00] account_watcher stale: file bani hi nahi
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot run me account_watcher run ho nahi raha - main.py wiring check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T00:00] live_manager stale: file bani hi nahi
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot run me live_manager run ho nahi raha - main.py wiring check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T00:00] suggestion_manager stale: file bani hi nahi
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot run me suggestion_manager run ho nahi raha - main.py wiring check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T00:00] main_audit stale: file bani hi nahi
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot run me main_audit run ho nahi raha - main.py wiring check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T00:00] bomb file missing: file bani hi nahi
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot/watchdog dono rebuild karte hain - dono check karo
   - manager action: escalated: human deep-check pending
 
