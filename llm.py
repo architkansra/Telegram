@@ -613,7 +613,6 @@ _ROTATION = (
     "typhoon",
     "modelscope",
     "zen",
-    "sarvam",
 )
 
 _BRAIN_CALLS = {
@@ -631,7 +630,6 @@ _BRAIN_CALLS = {
     "typhoon": _typhoon,
     "modelscope": _modelscope,
     "zen": _zen,
-    "sarvam": _sarvam,
 }
 
 
@@ -654,8 +652,21 @@ _VOTERS = (
     "gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova",
     "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models",
     "ovh", "pollinations", "typhoon", "modelscope",
-    "zen", "sarvam",
+    "zen",
 )
+
+_RESERVE_BRAIN = "sarvam"
+
+
+def _reserve_needed() -> bool:
+    live = sum(1 for n in _ROTATION if _cooldown_ok(n))
+    return live <= 2
+
+
+def _god_eye_voters() -> tuple:
+    if _reserve_needed():
+        return _VOTERS + (_RESERVE_BRAIN,)
+    return _VOTERS
 
 
 async def _call_brain_named(name: str, messages: list, prompt: str, system: str, temperature: float, max_tokens: int) -> str:
@@ -702,7 +713,7 @@ def _parse_verdict(text: str):
 async def _last_brain_sweep(messages: list, prompt: str, system: str):
     import errorbox
 
-    for n in _VOTERS:
+    for n in _god_eye_voters():
         try:
             res = await _call_brain_named(n, messages, prompt, system, 0.2, 400)
         except Exception:
@@ -724,7 +735,7 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    voters = [n for n in _VOTERS if _cooldown_ok(n)][:6]
+    voters = [n for n in _god_eye_voters() if _cooldown_ok(n)][:6]
     try:
         results = await asyncio.gather(
             *[_call_brain_named(n, messages, prompt, system, 0.2, 400) for n in voters],
@@ -738,7 +749,7 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
         fallback = await _last_brain_sweep(messages, prompt, system)
         if fallback:
             return fallback[0], ("" if fallback[0] else fallback[1]), True
-        return False, "saare 13 brains down - koi voting nahi ho payi, post BLOCK", False
+        return False, f"saare {len(_VOTERS)} brains down - koi voting nahi ho payi, post BLOCK", False
     votes = {}
     for name, res in zip(voters, results):
         if isinstance(res, BaseException) or not res:
@@ -750,7 +761,7 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
         fallback = await _last_brain_sweep(messages, prompt, system)
         if fallback:
             return fallback[0], ("" if fallback[0] else fallback[1]), True
-        return False, "saare 13 brains down - koi voting nahi ho payi, post BLOCK", False
+        return False, f"saare {len(_VOTERS)} brains down - koi voting nahi ho payi, post BLOCK", False
     yes = [n for n, (v, _) in votes.items() if v]
     no = [n for n, (v, _) in votes.items() if not v]
 
@@ -815,9 +826,10 @@ async def _elect_rewrite(system: str, prompt: str) -> str:
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
+    voters = _god_eye_voters()
     try:
         results = await asyncio.gather(
-            *[_call_brain_named(n, messages, prompt, system, 0.4, 3500) for n in _VOTERS],
+            *[_call_brain_named(n, messages, prompt, system, 0.4, 3500) for n in voters],
             return_exceptions=True,
         )
     except Exception as exc:
@@ -826,7 +838,7 @@ async def _elect_rewrite(system: str, prompt: str) -> str:
         errorbox.record_brain_fail("rewrite_election", type(exc).__name__)
         return ""
     candidates = {}
-    for name, res in zip(_VOTERS, results):
+    for name, res in zip(voters, results):
         if isinstance(res, BaseException) or not res:
             continue
         text = final_text(res)
@@ -837,7 +849,7 @@ async def _elect_rewrite(system: str, prompt: str) -> str:
         return ""
     if len(candidates) == 1:
         return next(iter(candidates.values()))
-    ordered = [n for n in _VOTERS if n in candidates]
+    ordered = [n for n in voters if n in candidates]
     menu = "\n\n".join(
         f"CANDIDATE {i + 1} (by {n}):\n{candidates[n][:1200]}"
         for i, n in enumerate(ordered)
@@ -852,11 +864,11 @@ async def _elect_rewrite(system: str, prompt: str) -> str:
                      {"role": "user", "content": prompt + f"\n\n{len(ordered)} brains ne rewrite candidates banaye:\n\n{menu}\n\nKaunsa candidate best public-worthy rewrite hai? Sirf JSON: {{\"pick\": <candidate number>}}"}],
                     prompt, system, 0.1, 60,
                 )
-                for n in _VOTERS
+                for n in voters
             ],
             return_exceptions=True,
         )
-        for name, res in zip(_VOTERS, pick_results):
+        for name, res in zip(voters, pick_results):
             if isinstance(res, BaseException) or not res:
                 continue
             m = re.search(r"\{[^}]*\"pick\"[^}]*\}", final_text(res))
@@ -882,7 +894,7 @@ async def _elect_rewrite(system: str, prompt: str) -> str:
         for p in votes.values():
             counts[p] = counts.get(p, 0) + 1
         winner = max(counts.items(), key=lambda kv: kv[1])[0]
-        logging.info("rewrite election: %d/%d brains voted, winner candidate %d", len(votes), len(_VOTERS), winner)
+        logging.info("rewrite election: %d/%d brains voted, winner candidate %d", len(votes), len(voters), winner)
         return candidates[ordered[winner - 1]]
     logging.info("rewrite election: koi valid vote nahi - strongest brain ka candidate")
     return candidates[ordered[0]]
@@ -990,6 +1002,20 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         except Exception:
             continue
         if text:
+            return text
+    if _reserve_needed():
+        try:
+            text = final_text(await _sarvam(messages, 0.8, max_tok))
+        except Exception:
+            text = ""
+        if text:
+            import errorbox
+
+            errorbox.record_event(
+                "reserve_brain_used",
+                "sarvam",
+                "baaki rotation brains cooldown me the - sarvam reserve tank activate hua",
+            )
             return text
     import errorbox
 
@@ -1291,12 +1317,13 @@ async def council(question: str, system: str = "", big: bool = True) -> dict:
         {"role": "system", "content": system_line},
         {"role": "user", "content": question},
     ]
+    voters = _god_eye_voters()
     results = await asyncio.gather(
-        *[_call_brain_named(n, messages, question, system_line, 0.6, 1400) for n in _VOTERS],
+        *[_call_brain_named(n, messages, question, system_line, 0.6, 1400) for n in voters],
         return_exceptions=True,
     )
     answers = {}
-    for name, res in zip(_VOTERS, results):
+    for name, res in zip(voters, results):
         if isinstance(res, BaseException) or not res:
             continue
         text = final_text(res)

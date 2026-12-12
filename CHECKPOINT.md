@@ -3735,6 +3735,29 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R192 — sarvam RESERVE TANK ban gaya (cooldown pe hi jaagta hai)
+   User: "sarvam ko tab use karo jab brains ko cooldown ki zarurat
+   hai, tab keep it pause, tab hi use in all areas". Sarvam one-time
+   ₹100 credit hai (refresh nahi hota), isliye usko emergency reserve
+   banaya — roz ke kaam me ab ek bhi sarvam call nahi jaati:
+   - llm.py: sarvam _ROTATION (15->14) aur _VOTERS (19->18) se
+     bahar; naya _RESERVE_BRAIN = "sarvam".
+   - _reserve_needed(): rotation me 2 ya usse kam brains live hon
+     (baaki cooldown me) to reserve ON.
+   - _god_eye_voters(): reserve ON hone pe _VOTERS + sarvam (18->19)
+     — council, consensus vote, rewrite election, last-brain sweep
+     SAB me reserve automatically join karta hai.
+   - brain(): poora rotation sweep fail + reserve needed -> _sarvam
+     try, pass to event "reserve_brain_used" + content return.
+   - consensus error msg ab dynamic len(_VOTERS).
+   VERIFIED: py_compile OK; bomb_scan 0; T1 normal reserve OFF;
+   T2 cooldown reserve ON; T3 council 18 answers no sarvam;
+   T4 cooldown me sarvam report aayi; T5 brain sweep 14/14 no
+   sarvam; T6 brain cooldown pe sarvam HIT — 6/6 pass.
+   RESULT: ₹100 ka tank sirf emergency me kharcha hoga — normal
+   din me roz-refresh wale brains (typhoon/modelscope/zen/ovh/
+   pollinations) kaam karenge.
+
 ## R191 — hf + chutes brains removed (free tier band ho gaya)
    Deep research (Dec 2026) me dono ke free tiers mare hue mile:
    - HuggingFace: free accounts ka monthly inference credit Oct 2026
