@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: dev_to_article
 
-Updated: 05:03 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 5 | autofix 0 / manual 0 / escalate 5
+Updated: 05:06 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 2 | autofix 0 / manual 0 / escalate 5
 
 ## Fails & wajah (5 recent)
 
