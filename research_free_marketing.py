@@ -26,7 +26,7 @@ def main() -> None:
     out_dir = os.path.join("state", "research")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, f"free_marketing_{stamp}.md")
-    if os.path.exists(out_path):
+    if os.path.exists(out_path) and "JAWAB DE CHUKA" in open(out_path, encoding="utf-8").read():
         return
     header = (
         f"# FREE MARKETING MASTER PLAN — Kimi K3.1 Pro research ({stamp} UTC)\n\n"
@@ -36,6 +36,8 @@ def main() -> None:
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(header + "MODELSCOPE_API_KEY secret nahi mila - research run fail.\n")
         return
+    kimi_status = "kimi 403 (Alibaba bind chahiye)"
+    text = ""
     try:
         r = httpx.post(
             URL,
@@ -49,16 +51,25 @@ def main() -> None:
             },
             timeout=420,
         )
-        if r.status_code != 200:
+        if r.status_code == 200:
+            text = r.json()["choices"][0]["message"]["content"]
+            kimi_status = "KIMI K3.1 PRO JAWAB DE CHUKA ✅"
+    except Exception:
+        pass
+    if not text:
+        import asyncio
+
+        import llm
+
+        try:
+            text = asyncio.run(llm.brain(PROMPT, big=True))
+            kimi_status = f"KIMI fail ({kimi_status}) - 21-BRAIN ARMY NE KIYA ✅"
+        except Exception as exc:
             with open(out_path, "w", encoding="utf-8") as f:
-                f.write(header + f"Kimi ne {r.status_code} diya - {r.text[:500]}\n")
+                f.write(header + f"sab brains fail - {type(exc).__name__}: {exc} ({kimi_status})\n")
             return
-        text = r.json()["choices"][0]["message"]["content"]
-        with open(out_path, "w", encoding="utf-8") as f:
-            f.write(header + "KIMI K3.1 PRO JAWAB DE CHUKA ✅\n\n" + text + "\n")
-    except Exception as exc:
-        with open(out_path, "w", encoding="utf-8") as f:
-            f.write(header + f"research crash - {type(exc).__name__}: {exc}\n")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(header + kimi_status + "\n\n" + text + "\n")
 
 
 if __name__ == "__main__":
