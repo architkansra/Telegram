@@ -58,7 +58,7 @@
   "last_run": {
     "article": 1797073952.544603,
     "social": 1797084067.620447,
-    "report": 1797084350.6881263,
+    "report": 1797088008.9312255,
     "devto": 1797073952.544603,
     "hashnode": 1797086101.2940483,
     "pinterest": 1797086101.2940483,
@@ -108,12 +108,12 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797086095.9706607,
+  "heartbeat": 1797088003.6081555,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-12",
     "counts": {
-      "report": 14,
+      "report": 15,
       "telegraph": 3,
       "stars_paid_media": 3,
       "social": 5,
@@ -149,8 +149,7 @@
     },
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4hqwlzuwa2z",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4henznyoq25",
-      "telegram_channel": "https://t.me/saanchitagents/17"
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4henznyoq25"
     },
     "last_result_ts": {
       "social": "2026-12-12T11:00:58Z",
@@ -162,10 +161,10 @@
     }
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "5a9579d03d5c486d710b9cd40934e3363b59c3e0",
+  "last_commit": "a2b063c48f79bbdea094ff857da715c47f62c9e7",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797083568.1157932,
+  "last_master": 1797087046.6157906,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
@@ -287,5 +286,8 @@
     "spent": 12,
     "queue_posts": 11,
     "bank_posts": 7
-  }
+  },
+  "repost_queue": [
+    "telegram_channel"
+  ]
 }
