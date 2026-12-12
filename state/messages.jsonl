@@ -1,56 +1,3 @@
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Passive Income Systems: An Honest Map of What Runs", "ts": "2026-12-12T14:24:45Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:24:47Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:24:57Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:25:17Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:25:18Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:25:28Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:25:48Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:25:48Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:25:59Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-12T14:26:20Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-12T14:26:20Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:26:22Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:26:32Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:26:53Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:27:03Z"}
-{"type": "gate_reject", "id": "buttondown", "work": "buttondown", "detail": "final gate reject (topic: So I Hired an AI Wife - The Atlantic) - post BLOCK", "ts": "2026-12-12T14:28:25Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): So I Hired an AI Wife - The Atlantic", "ts": "2026-12-12T14:28:25Z"}
-{"type": "bank_bake_reject", "id": "buttondown", "work": "buttondown", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation roundup", "ts": "2026-12-12T14:29:34Z"}
-{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: Beyond patching: Protecting your business against AI-enabled) - post BLOCK", "ts": "2026-12-12T14:30:53Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Beyond patching: Protecting your business against ", "ts": "2026-12-12T14:30:53Z"}
-{"type": "bank_bake_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation guides", "ts": "2026-12-12T14:32:53Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: A Statement from Cryptography Researchers) - post BLOCK", "ts": "2026-12-12T14:34:24Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: A Statement from Cryptography Researchers", "ts": "2026-12-12T14:34:24Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): A Statement from Cryptography Researchers", "ts": "2026-12-12T14:34:24Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Portable Markdown – A PDF Alternative", "ts": "2026-12-12T14:34:24Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Portable Markdown – A PDF Alternative", "ts": "2026-12-12T14:34:34Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 12/40, queue total 11, bank total 7", "ts": "2026-12-12T14:34:55Z"}
-{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): Designing an Agent Workflow That Never Stops", "ts": "2026-12-12T14:35:01Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T14:35:01Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T14:35:01Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T14:35:01Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: 16-year-old ‘stayed up all night’ to build an AI s - 6h window, sab content works isko use karenge", "ts": "2026-12-12T14:35:01Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T14:37:00Z"}
-{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-12T14:41:27Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 16-year-old ‘stayed up all night’ to build an AI s", "ts": "2026-12-12T14:41:27Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T14:43:00Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-12T14:44:06Z"}
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Designing an Agent Workflow That Never Stops", "ts": "2026-12-12T14:44:06Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-12-144406-des", "ts": "2026-12-12T14:44:08Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-12-144413-des", "ts": "2026-12-12T14:44:14Z"}
-{"type": "message", "id": "261212-144426-7d1b", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: Designing an Agent Workflow That Never Stops", "ok": true, "detail": "", "ts": "2026-12-12T14:44:27Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-12T14:44:28Z"}
-{"type": "ready_queue_pop", "id": "telegram_channel", "work": "telegram_channel", "detail": "pre-gated content instant publish (zero brains wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-12T14:44:30Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: 16-year-old ‘stayed up all night’ to build an AI s", "ts": "2026-12-12T14:44:30Z"}
-{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: 16-year-old ‘stayed up all night’ to build an AI side hustle) - post BLOCK", "ts": "2026-12-12T14:47:13Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: 16-year-old ‘stayed up all night’ to build an AI s", "ts": "2026-12-12T14:47:13Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): 16-year-old ‘stayed up all night’ to build an AI s", "ts": "2026-12-12T14:47:13Z"}
-{"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: 3 Automation Habits That Compound Like Interest", "ts": "2026-12-12T14:47:13Z"}
-{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-12T14:47:14Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/17 (auth-wall, status-only ok)", "ts": "2026-12-12T14:47:16Z"}
-{"type": "platform_ok", "id": "telegram_channel", "work": "telegram_channel", "detail": "https://t.me/saanchitagents/17", "ts": "2026-12-12T14:47:16Z"}
-{"type": "message", "id": "261212-144716-3b7b", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: 3 Automation Habits That Compound Like Interest", "ok": true, "detail": "", "ts": "2026-12-12T14:47:17Z"}
-{"type": "polish_empty", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-12T14:48:47Z"}
 {"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI Selloff Creates Opportunity in Uranium Stocks - WSJ) - post BLOCK", "ts": "2026-12-12T14:48:50Z"}
 {"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: So I Hired an AI Wife - The Atlantic) - post BLOCK", "ts": "2026-12-12T14:48:50Z"}
 {"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua", "ts": "2026-12-12T14:48:50Z"}
@@ -398,3 +345,56 @@
 {"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, telegraph 0/3, wordpress 0/3, stars_paid_media 0/3, affiliate_deals 0/3 - agli run me executor errors dekho", "ts": "2026-12-12T18:26:45Z"}
 {"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, telegraph 0/3, wordpress 0/3, stars_paid_media 0/3, affiliate_deals 0/3 - agli run me executor errors dekho", "ts": "2026-12-12T18:28:25Z"}
 {"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, telegraph 0/3, wordpress 0/3, stars_paid_media 0/3, affiliate_deals 0/3 - agli run me executor errors dekho", "ts": "2026-12-12T18:30:34Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T19:26:54Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T19:26:54Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T19:26:54Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-12T19:28:38Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: málaga cf vs fc barcelona lineups", "ts": "2026-12-12T19:28:38Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: málaga cf vs fc barcelona lineups) - post BLOCK", "ts": "2026-12-12T19:31:04Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: málaga cf vs fc barcelona lineups", "ts": "2026-12-12T19:31:04Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): málaga cf vs fc barcelona lineups", "ts": "2026-12-12T19:31:04Z"}
+{"type": "last_brain_guard", "id": "gemini", "work": "gemini", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T19:33:22Z"}
+{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-12T19:34:31Z"}
+{"type": "bank_bake", "id": "hashnode", "work": "hashnode", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Developer productivity with AI", "ts": "2026-12-12T19:34:31Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-12T19:36:46Z"}
+{"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: AI upends mathematics as machines tackle problems  - 6h window, sab content works isko use karenge", "ts": "2026-12-12T19:36:46Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T19:39:57Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: AI upends mathematics as machines tackle problems once reser) - post BLOCK", "ts": "2026-12-12T19:41:40Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI upends mathematics as machines tackle problems ", "ts": "2026-12-12T19:41:40Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI upends mathematics as machines tackle problems ", "ts": "2026-12-12T19:41:40Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Apple Store Employees Sign Customers Up for Auto-R - 6h window, sab content works isko use karenge", "ts": "2026-12-12T19:41:40Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:41:40Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:41:51Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:42:12Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:42:12Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:42:22Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:42:42Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:42:42Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:42:52Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:43:13Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:43:13Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:43:23Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:43:43Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:43:43Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:43:53Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:44:15Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:44:25Z"}
+{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: Apple Store Employees Sign Customers Up for Auto-Renewing Tr) - post BLOCK", "ts": "2026-12-12T19:45:34Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:45:34Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Apple Store Employees Sign Customers Up for Auto-R", "ts": "2026-12-12T19:45:34Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: alavés vs real madrid", "ts": "2026-12-12T19:45:34Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: alavés vs real madrid", "ts": "2026-12-12T19:45:45Z"}
+{"type": "posting_pause_fill", "id": "system", "work": "system", "detail": "posting pause - fill chal raha hai: queue 1/10 works full, bank fresh 0/10 works full", "ts": "2026-12-12T19:46:27Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 11/80, queue total 10, bank total 8", "ts": "2026-12-12T19:46:27Z"}
+{"type": "pace_behind", "id": "2026-12-12", "work": "2026-12-12", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor errors dekho", "ts": "2026-12-12T19:46:27Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-12T19:46:37Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T19:46:37Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-12T19:46:37Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-12T19:49:26Z"}
+{"type": "post_gate_remake", "id": "blog_article", "work": "blog_article", "detail": "final gate reject: Duplicate/recycled-feeling content: The 'notification that started it all' setup with Slack channels and coffee is gener - usi waqt remake", "ts": "2026-12-12T19:53:09Z"}
+{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: My two DEV badges won’t stop fighting 🥺 Which one is YOUR favourite? [discuss]", "ts": "2026-12-12T19:55:03Z"}
+{"type": "message", "id": "261212-195504-6061", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Publish article: My two DEV badges won’t stop fighting 🥺 Which one is YOUR favourite? ", "ok": true, "detail": "", "ts": "2026-12-12T19:55:05Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The opening paragraph rephrases the same 'd", "ts": "2026-12-12T19:55:19Z"}
+{"type": "live_delete_fail", "id": "devto", "work": "devto", "detail": "t.me link nahi - auto-delete possible nahi", "ts": "2026-12-12T19:57:09Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T19:57:51Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10400 chars)", "ts": "2026-12-12T19:57:54Z"}
