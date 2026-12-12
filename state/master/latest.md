@@ -1,9 +1,9 @@
-📊 MASTER REPORT — 12 Dec 2026, 10:38 IST (har 30 min) | build 8a734e4
+📊 MASTER REPORT — 12 Dec 2026, 11:09 IST (har 30 min) | build 8a734e4
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (10 min pehle run)
-⚙️ Last Actions: in_progress, 48 min pehle
+🤖 Bot: ALIVE (1 min pehle run)
+⚙️ Last Actions: in_progress, 79 min pehle
 🔁 Runs 24h: 6 ok / 0 fail / 23 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
@@ -11,21 +11,22 @@
 📊 Aaj: posted 2 / failed 0 / draft 0 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 102 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova ✅ | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: NVIDIA, Gemini, Cloudflare, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brain 24h: 🔴 101 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: wordpress (10h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x102, auditor x81, stars_paid_media x36) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x101, auditor x82, stars_paid_media x36) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report 41 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
    ⚠️ overdue works: wordpress (10h)
-   ⚠️ escalations pending (human/manual): affiliate_deals x20, auditor x20, suggestion_manager x20, stars_paid_media x19, expiry x16, audit_process x12
+   ⚠️ escalations pending (human/manual): telegram_channel x20, stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -34,8 +35,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x15, auditor x10, no_draft x5
-   events: manager_escalate x185, draft_retry x4, radar_source x3, campaign_start x3, reject x1
+💣 BOMBS 24h: 60 total - brain x17, auditor x11, audit_process x5
+   events: manager_escalate x200
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -64,15 +65,14 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 10:37 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 1/13 | Round: 161
+Updated: 11:09 IST | Focus: WORLD/MARKET RADAR | Independent reports: 1/13 | Round: 177
 
-### groq
-**Sabse zyada broken right now:** `brain` module (13 bombs) – ye core decision‑engine crash ho raha hai, isliye sabhi downstream works risk me hain.  
-**Hands‑free guard suggestions (priority order):**  
-1. **Real‑time checksum & schema validator** for every payload (blog, devto, hashnode, social) before it hits the queue – auto‑reject mismatched JSON/HTML and log a “guard‑fail” bomb.  
-2. **Distributed watchdog watchdog**: a lightweight side‑car process that mirrors each work’s state in Redis and triggers an atomic “cancel‑if‑stale” flag if the work isn’t marked *ready* within 2 min of generation.  
-3. **Self‑healing fallback brain**: spin up a secondary brain instance that automatically takes over any task whose primary brain throws an exception, using the same input and a deterministic random‑seed to guarantee identical output.  
-4. **Post‑publish sandbox audit**: after a post is se
+### nim
+1. **Brain module ko priority #1 fix karo** — 15 bombs + cascade failures (auditor 11, audit_process 3, suggestion_manager 2) dikha rahe hain core decision engine hi toot gaya hai
+2. **Auto-retry + circuit breaker lagao transient errors pe** — devto, hashnode, telegraph, pages ke 6 bombs temporary network/API hain, exponential backoff se 80% khud solve honge bina manual touch
+3. **"AI creativity weakness" angle pe 3-work auto-pipeline banao** — news #3 + #6 (GPT-6.3) ka use karke: blog + devto + hashnode ek saath, zero-approval, "human edge" positioning se traffic pull karega
+4. **TRACE Act / open LLM regulatory watchdog bot deploy karo** — news #7 ka risk: future content bans se bachne ke liye auto-flag compliance issues in draft stage, hands-free legal shield
+**Sabse toota hua: Brain module (15 bombs) — decision engine hi fail ho raha toh poora system andha chal raha hai**
 
 ━━━━━━━━━━━━━━━━━━━━
 
