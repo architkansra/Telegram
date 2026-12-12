@@ -1,5 +1,6 @@
 name: kimi research
 on:
+  workflow_dispatch:
   schedule:
     - cron: "23,53 * * * *"
 permissions:
