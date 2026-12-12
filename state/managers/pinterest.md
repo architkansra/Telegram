@@ -1,19 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 02:35 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 11 | Events: 8 | autofix 0 / manual 3 / escalate 7
+Updated: 03:22 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 12 | Events: 17 | autofix 0 / manual 1 / escalate 9
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T20:03] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
-  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
-  - heal: post delete/fix karo - agli cycle repost karegi
-  - manager action: escalated: human/human ko over (report me likha hai)
-
-- [2026-12-11T21:57] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
-  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
-  - heal: post delete/fix karo - agli cycle repost karegi
-  - manager action: escalated: human/human ko over (report me likha hai)
 
 - [2026-12-11T23:26] account watcher: published link dead/nahi khul raha (HTTP 401): https://api.pinterest.com/v5/boards'
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
@@ -51,6 +41,16 @@ Errors (ledger): 11 | Events: 8 | autofix 0 / manual 3 / escalate 7
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T20:23] brains ne approve nahi kiya (topic: Apple Store subscription trial sign-ups) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T21:24] brains ne approve nahi kiya (topic: Show HN: Building a peer to peer "internet") - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T21:29] brains ne approve nahi kiya (topic: TableTop-Beamer: Atmospheric projection mapping for tabletop) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
