@@ -1,5 +1,3 @@
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:43:44Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:44:04Z"}
 {"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:44:04Z"}
 {"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Sustainable AI: Tools, frameworks and best practic", "ts": "2026-12-12T13:44:15Z"}
 {"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Sustainable AI: Tools, frameworks and best practices in 2026) - post BLOCK", "ts": "2026-12-12T13:46:06Z"}
@@ -398,3 +396,5 @@
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-12T17:14:30Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10515 chars)", "ts": "2026-12-12T17:14:34Z"}
 {"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/sustainable-ai-tool", "ts": "2026-12-12T17:18:52Z"}
+{"type": "drafted", "id": "report", "work": "report", "detail": "Daily Report", "ts": "2026-12-12T17:24:29Z"}
+{"type": "message", "id": "261212-172429-b0a7", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Daily Report", "ok": true, "detail": "", "ts": "2026-12-12T17:24:30Z"}
