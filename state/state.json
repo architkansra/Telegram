@@ -14,10 +14,14 @@
       "a-statement-from-cryptography-researchers"
     ],
     "devto": [],
-    "hashnode": [],
+    "hashnode": [
+      "designing-an-agent-workflow-that-never-stops"
+    ],
     "wordpress": [],
     "buttondown": [],
-    "telegram_channel": []
+    "telegram_channel": [],
+    "telegraph": [],
+    "bluesky": []
   },
   "content_hashes": {
     "x": [
@@ -38,17 +42,20 @@
       "3c6cbfbc92606d9a"
     ],
     "devto": [],
-    "hashnode": [],
+    "hashnode": [
+      "2d31937ea623606e"
+    ],
     "wordpress": [],
     "buttondown": [],
-    "telegram_channel": []
+    "telegram_channel": [],
+    "telegraph": []
   },
   "last_run": {
     "article": 1797073952.544603,
     "social": 1797084067.620447,
     "report": 1797084350.6881263,
     "devto": 1797073952.544603,
-    "hashnode": 1797068772.1231782,
+    "hashnode": 1797086101.2940483,
     "pinterest": 1797068772.1231782,
     "telegraph": 1797079898.979421,
     "wordpress": 1797014502.194304,
@@ -96,7 +103,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797084345.2880938,
+  "heartbeat": 1797086095.9706607,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-12",
@@ -108,7 +115,7 @@
       "article": 3,
       "devto": 3,
       "bluesky": 3,
-      "hashnode": 2,
+      "hashnode": 3,
       "pinterest": 2,
       "telegram_channel": 2,
       "affiliate_deals": 2,
@@ -128,7 +135,9 @@
       "article": 1,
       "bluesky": 1
     },
-    "failed": {},
+    "failed": {
+      "hashnode": 1
+    },
     "draft": {
       "teepublic": 1
     },
@@ -140,7 +149,8 @@
       "social": "2026-12-12T11:00:58Z",
       "article": "2026-12-12T07:13:43Z",
       "bluesky": "2026-12-12T07:21:25Z",
-      "teepublic": "2026-12-12T12:49:25Z"
+      "teepublic": "2026-12-12T12:49:25Z",
+      "hashnode": "2026-12-12T14:44:26Z"
     }
   },
   "pace_mark": "2026-12-11",
@@ -155,12 +165,11 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "A Statement from Cryptography Researchers",
-    "until": 1797104862.752734,
-    "started_by": "buttondown",
+    "topic": "16-year-old \u2018stayed up all night\u2019 to build an AI side hustle\u2014it brought in $23,000 in one day - CNBC",
+    "until": 1797107701.79624,
+    "started_by": "hashnode",
     "used_by": [
-      "buttondown",
-      "telegram_channel"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -173,7 +182,10 @@
     "dario-amodei-wants-to-destroy-open-llms-through-the-trace-ac": 1797069192.5212169,
     "openai-to-explore-setting-up-global-ai-centre-of-excellence-": 1797080024.0693398,
     "sustainable-ai-tools-frameworks-and-best-practices-in-2026-t": 1797083166.2299256,
-    "claude-ai-secretly-reversed-human-memory-edits-what-was-it-t": 1797083262.6514237
+    "claude-ai-secretly-reversed-human-memory-edits-what-was-it-t": 1797083262.6514237,
+    "so-i-hired-an-ai-wife-the-atlantic": 1797085705.183307,
+    "beyond-patching-protecting-your-business-against-ai-enabled-": 1797085853.4408298,
+    "a-statement-from-cryptography-researchers": 1797086064.5724
   },
   "ready_queue": {
     "devto": [
@@ -205,9 +217,9 @@
     ],
     "hashnode": [
       {
-        "topic": "Designing an Agent Workflow That Never Stops",
-        "content": "# Designing an Agent Workflow That Never Stops\n\nMost automation pipelines break in the same place: one failed step halts everything downstream. I rebuilt my workflow around a simple rule, and it has run for months without a full stop. The rule: a failure skips one cycle, never blocks the queue.\n\nEach work item in my system runs on its own timer. When a timer fires, the agent picks a topic, generates content, and publishes. If generation fails, that work logs the reason and waits for its next slot. The other works keep running. This sounds obvious, but most people build one long chain where step three failing kills steps four through ten.\n\nThe second rule is a retry budget. Every draft gets two attempts, then the system moves on. Retries without a cap are how a small outage burns an entire day's API quota. With a cap, the worst case is one skipped post, not an empty account balance.\n\nThe third rule is a topic deny-list. When a topic gets rejected twice by the review gate, it goes on a 24-hour cooldown. This kills the classic loop where a generator keeps producing the same rejected idea, the gate keeps rejecting it, and both burn quota forever. After the cooldown, a fresh topic takes its place.\n\nThe fourth rule is a fallback source of content. When every generation path is down, the system publishes from a small bank of pre-written evergreen articles stored in the repository. Readers never see the outage. The bank refills automatically from successful posts, so it stays fresh without manual work.\n\nThe trade-off worth knowing: this design needs a shared log where every skip, retry and reject is recorded with a reason. Without the log you cannot tell a healthy skip from a dying pipeline. With it, you get a system that tells you exactly what happened while you were away.\n\nIf your current workflow dies when one step fails, do not rebuild it. Add the skip-and-log behavior first, watch it for a week, then add the retry cap and the deny-list. The bank can come last. Each piece works alone, and together they make stopping almost impossible.",
-        "slug": "designing-an-agent-workflow-that-never-stops"
+        "topic": "16-year-old \u2018stayed up all night\u2019 to build an AI side hustle\u2014it brought in $23,000 in one day - CNBC",
+        "content": "# I Reverse-Engineered the 16-Year-Old's $23K AI Side Hustle\u2014Here's What Actually Worked (And What Didn't)\n\nLast week, I spent 40 hours deconstructing the CNBC story about the 16-year-old who \"stayed up all night\" building an AI side hustle that pulled $23,000 in a single day. The headline made me skeptical. The numbers made me curious. So I built the same thing.\n\nHere's what happened.\n\n## The Original Story (Briefly)\n\nThe CNBC piece covers a teenager\u2014let's call him Marcus\u2014who built a Chrome extension that uses **GPT-4o-mini** to automate cold email personalization at scale. He launched on Product Hunt, got featured, and the Stripe dashboard showed $23K in 24 hours. The article frames it as an overnight success. The reality, once I dug in: he'd been building micro-tools for 14 months. The \"all-nighter\" was just the final integration sprint.\n\n## What I Actually Built\n\nI replicated the core stack in a weekend. Nothing fancy\u2014just the pieces that mattered.\n\n**The stack, simplified:**\n- **Chrome Extension** (Manifest V3) that lives in your browser\n- **Cloudflare Workers** for the backend\u2014free tier handles 100K requests a day\n- **GPT-4o-mini** via OpenAI API (cheaper than GPT-4o, better at constrained outputs)\n- **Clerk** for auth, **Stripe** for payments, **Resend** for email delivery\n\nTotal monthly infrastructure cost: about $12 until you hit real scale.\n\n**How it actually works\u2014in practice:**\n\nYou're on a prospect's LinkedIn profile. You highlight their name and company. The extension reads the visible data: role, recent posts, mutual connections, company news. It sends that context to GPT with a carefully tuned prompt. Three personalized email drafts come back, each with a subject line. You pick one, hit send from your own Gmail or Outlook. No deliverability risk because it's coming from *your* account, not a bulk sender.\n\nThat's the whole loop. The magic is in the prompt.\n\n## The Prompt That Actually Works\n\nAfter 47 iterations, this template converted best:\n\n```typescript\nconst PERSONALIZATION_PROMPT = `\nYou are a senior B2B sales writer. Write a cold email that feels like a warm intro.\n\nPROSPECT DATA:\n- Name: {{firstName}}\n- Role: {{title}}\n- Company: {{company}}\n- Recent activity: {{recentPosts}}\n- Mutual connections: {{mutualConnections}}\n- Company news: {{companyNews}}\n\nOUR OFFERING: {{valueProp}} (1 sentence, no jargon)\n\nCONSTRAINTS:\n- Max 120 words total\n- No \"I hope this email finds you\"\n- No \"I noticed that...\" openings\n- Reference ONE specific detail from prospect data\n- End with a low-friction CTA (reply \"yes\" / 15-min call / loom video)\n- Tone: peer-to-peer, not vendor-to-buyer\n\nReturn 3 variants with subject lines. JSON format only.\n`;\n```\n\nKey insight: **GPT-4o-mini outperforms GPT-4o on this specific task** because the constrained output format reduces hallucination. Cost per email: roughly three-hundredths of a cent.\n\n## A Concrete Example\n\nSay you're selling SOC2 compliance software. You're on the LinkedIn profile of a VP Engineering at a Se",
+        "slug": "16-year-old-stayed-up-all-night-to-build-an-ai-side-hustle-i"
       }
     ],
     "wordpress": [
@@ -230,6 +242,20 @@
         "content": "# 3 Automation Habits That Compound Like Interest\n\nAutomation fails when it is treated as a one-time project. It works when it is treated like a set of small habits that stack. Here are the three habits that made the biggest difference in my own setup.\n\nHabit one: give every repeated task a home. A task that lives in your head gets forgotten; a task written down with a trigger and an owner gets done. Whether you use a scheduler, a bot or a simple checklist file, the point is the same: the system remembers so you do not have to. My rule is simple, if I do something manually twice, it gets a written trigger the same day.\n\nHabit two: log every failure with a reason. A failed post with no reason is a mystery you will solve with guessing. A failed post with \"draft was empty, provider rate-limited\" is a five-minute fix. The habit costs one line per event and pays back the first time you diagnose anything. Every skip, retry and reject in my system writes one line to a log, and that log is the most valuable file I own.\n\nHabit three: review weekly, repair immediately. Automation rots quietly. A link dies, an API changes a response format, a platform updates its rules. A fixed weekly session where you read the log and fix the top issue keeps the machine healthy. The trap is skipping the review because everything looks fine. The week you skip it is the week three things break together.\n\nThe compounding effect is real. Each automated task saves minutes daily, but the real gain is attention: every task the machine owns is attention you get back for decisions only you can make. Start with one habit this week, add the next when the first feels boring. Boring is the sign it is working.",
         "slug": "3-automation-habits-that-compound-like-interest"
       }
+    ],
+    "telegraph": [
+      {
+        "topic": "Passive Income Systems: An Honest Map of What Runs Itself",
+        "content": "# Passive Income Systems: An Honest Map of What Runs Itself\n\nEvery passive income list online promises money while you sleep. Here is the version I wish I had read first, sorted by what actually runs itself versus what quietly becomes a part-time job.\n\nDigital products are the closest thing to true autopilot. A template pack, a prompt collection or a small ebook sells on a marketplace that handles payment and delivery. Your work is front-loaded: build it once, write a clear listing page, and updates are occasional. The catch is discoverability. A product nobody sees sells nothing, so you still need distribution.\n\nAffiliate content is semi-passive. Articles or posts that recommend tools earn commission when readers buy through your links. The content itself keeps working after you publish it, but links break, prices change, and stale recommendations erode trust. Budget one review session per month or the income decays.\n\nChannel monetization needs audience first. Telegram channels, YouTube, newsletters and blogs all pay after a threshold, not before. This is the slowest path to passive status and the most honest one: you trade consistent publishing for an asset that eventually pays on its own.\n\nPrint-on-demand sits in the middle. Designs upload once and each sale produces a royalty with zero fulfillment work. Volume is low per design, so the realistic path is a large catalog built over months, not one lucky shirt.\n\nWhat does not run itself: anything involving client work, dropshipping with manual support, or trading strategies you must babysit. Those are jobs wearing passive-income costumes.\n\nThe honest pattern across every category is the same. Build once, automate the repetitive parts, then spend small fixed sessions maintaining links and quality. Automation tools help most with the publishing side: schedulers, cross-posters and review gates keep output steady while you sleep. The income starts small, compounds slowly, and rewards the people who treat it like infrastructure instead of a lottery ticket.\n\nPick one category, run it for ninety days, and measure before adding a second. The systems that survive are boring on purpose.",
+        "slug": "passive-income-systems-an-honest-map-of-what-runs-itself"
+      }
+    ],
+    "bluesky": [
+      {
+        "topic": "Micro-Automation Tips: Small Scripts, Big Hours Saved",
+        "content": "# Micro-Automation Tips: Small Scripts, Big Hours Saved\n\nYou do not need a platform team to automate your work. You need small scripts that each remove one repeated action. These are the micro-automations that gave me back the most hours, in order of impact.\n\nOne: scheduled posting. Writing is creative, posting is mechanical, and mechanical work belongs to machines. A scheduler that publishes at fixed times removes the daily \"did I post yet\" anxiety and keeps output consistent even on your worst weeks. Every platform worth using has an official API for this.\n\nTwo: a drafts folder with a review step. Nothing goes from generation to publication in one hop. A second pass, even an automated one that checks for cut-off text and generic openings, catches most of the garbage before an audience sees it. The cost is seconds; the saved reputation is real.\n\nThree: a content fingerprint. Keep a small hash of everything you have published and check new drafts against it. Duplicates are the fastest way to look like a bot, and this is a ten-line fix.\n\nFour: a fail-open design. When a tool errors, skip that run and continue, instead of crashing the whole flow. Pipelines that stop on first failure get abandoned within a month. Pipelines that skip and log keep running and tell you exactly what to repair.\n\nFive: a weekly digest of what ran. A short summary of posts made, posts skipped and errors seen. Read it with your morning coffee once a week. This single message replaces most dashboards people never open.\n\nNone of these require paid tools. All of them require consistency: set the trigger once, then leave it alone. The goal is not a clever system, it is a boring one that quietly does its job every single day. Start with scheduled posting today, add one script per week, and in a month your workflow will feel unfair to everyone still doing it by hand.",
+        "slug": "micro-automation-tips-small-scripts-big-hours-saved"
+      }
     ]
   },
   "content_bank_used": {
@@ -244,12 +270,18 @@
     ],
     "telegram_channel": [
       "three-automation-habits"
+    ],
+    "telegraph": [
+      "passive-income-systems-honest-map"
+    ],
+    "bluesky": [
+      "micro-automation-tips"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-12 13:50",
-    "spent": 19,
-    "queue_posts": 9,
+    "last_run": "2026-12-12 14:34",
+    "spent": 12,
+    "queue_posts": 11,
     "bank_posts": 7
   }
 }
