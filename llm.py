@@ -641,6 +641,7 @@ _ROTATION = (
     "typhoon",
     "modelscope",
     "zen",
+    "llm7",
 )
 
 _BRAIN_CALLS = {
@@ -683,10 +684,10 @@ _VOTERS = (
     "gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova",
     "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models",
     "ovh", "pollinations", "typhoon", "modelscope",
-    "zen",
+    "zen", "llm7",
 )
 
-_RESERVE_BRAINS = ("kilo", "llm7", "sarvam")
+_RESERVE_BRAINS = ("kilo", "sarvam")
 
 
 def _reserve_needed() -> bool:

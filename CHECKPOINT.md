@@ -3735,6 +3735,26 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R195 — llm7 wapas NORMAL brain, reserves sirf kilo + sarvam
+   User: "Kilo ko 1st preference rakho, ₹100 budget (sarvam) ko
+   second, bas ye do as backup; third (llm7) remove karke wahan
+   shift karo jahan wo pehle tha". Matlab:
+   - llm7 backup list se bahar, NORMAL rotation brain ban gaya
+     (R188 jaisi position) — keyless turbo lane free me chalta hai,
+     roz ka kaam me contribute karega.
+   - _ROTATION 14->15 (llm7 added), _VOTERS 18->19 (llm7 added).
+   - _RESERVE_BRAINS = ("kilo", "sarvam") — kilo 1st (free, hourly
+     refresh), sarvam 2nd (₹100 tank). llm7/sarvam/kilo _BRAIN_CALLS
+     me wired rahe (god eye access ke liye), par kilo/sarvam
+     rotation/voters se bahar — normal day pe zero calls.
+   VERIFIED: py_compile OK; bomb_scan 0; T1 placement check; T2
+   normal 19 voters no reserves; T3 brain sweep 15/15 incl llm7,
+   reserves untouched; T4 cooldown pe kilo FIRST hit; T5 kilo fail
+   -> sarvam HIT; T6 council normal 19 / cooldown 21 (kilo+sarvam
+   join) — 6/6 pass.
+   RESULT: roz 19 brains kaam karenge (ab llm7 bhi free me), aur
+   backup sirf 2-layer: Kilo (pehla) -> sarvam (paisa, aakhri).
+
 ## R194 — THIRD reserve brain: Kilo gateway (keyless, solid free)
    User: "ek solid key do jiske tokens generous limit ke ho plus
    refresh, cooldown ke liye backup". Research: Cerebras ka no-card
