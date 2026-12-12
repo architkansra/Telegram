@@ -338,7 +338,11 @@ class GenericWorkAgent(BaseAgent):
                     pass
             return []
         if self.work.name == "teepublic" or self.work.kind not in PUBLIC_KINDS:
-            return await self._produce()
+            try:
+                return await self._produce()
+            except Exception as exc:
+                errorbox.record_event("produce_crash", self.work.name, f"{type(exc).__name__} - is cycle me skip, agli cycle fresh")
+                return []
         if datetime.now(timezone.utc).timetuple().tm_yday % 2 == 0:
             bank_result = await self._publish_bank()
             if bank_result:
@@ -358,7 +362,11 @@ class GenericWorkAgent(BaseAgent):
                 queue = self._queue(state)
                 continue
             return await self._publish_slot(slot)
-        proposals = await self._produce_with_bridge()
+        try:
+            proposals = await self._produce_with_bridge()
+        except Exception as exc:
+            errorbox.record_event("bridge_crash", self.work.name, f"{type(exc).__name__} - bridge gir gaya, agli cycle fresh")
+            proposals = []
         if proposals:
             try:
                 extra = await self._produce_with_bridge(bake=True)
@@ -442,7 +450,10 @@ class GenericWorkAgent(BaseAgent):
                 if attempt == 1:
                     return []
                 break
-            proposals = await self._produce(bake=bake)
+            try:
+                proposals = await self._produce(bake=bake)
+            except Exception:
+                proposals = []
             if proposals:
                 if attempt > 1:
                     errorbox.record_event(
@@ -505,7 +516,11 @@ class GenericWorkAgent(BaseAgent):
         ready[self.work.name] = queue
         state_store.save(state)
         if not raw_content or not slug:
-            return await self._produce()
+            try:
+                return await self._produce()
+            except Exception as exc:
+                errorbox.record_event("produce_crash", self.work.name, f"{type(exc).__name__} - slot gir gaya, agli cycle fresh")
+                return []
         history = state.setdefault("posted_slugs", {}).setdefault(self.work.name, [])
         hashes = state.setdefault("content_hashes", {}).setdefault(self.work.name, [])
         fp = _content_fp(raw_content)
@@ -516,7 +531,11 @@ class GenericWorkAgent(BaseAgent):
                 f"slot content dobara aa gaya - discard, fresh generate: {topic[:50]}",
             )
             state_store.save(state)
-            return await self._produce()
+            try:
+                return await self._produce()
+            except Exception as exc:
+                errorbox.record_event("produce_crash", self.work.name, f"{type(exc).__name__} - slot gir gaya, agli cycle fresh")
+                return []
         history.append(slug)
         del history[:-50]
         if fp not in hashes:

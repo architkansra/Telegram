@@ -74,8 +74,14 @@ async def run_warmup(budget: int = BUDGET) -> dict:
 
 
 def main() -> None:
-    summary = asyncio.run(run_warmup())
-    print(f"warmup done: {summary}")
+    try:
+        summary = asyncio.run(run_warmup())
+        print(f"warmup done: {summary}")
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error("warmup", f"{type(exc).__name__}: {str(exc)[:120]}")
+        print(f"warmup fail: {type(exc).__name__} - agli cycle dobara try karega")
 
 
 if __name__ == "__main__":

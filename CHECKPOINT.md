@@ -3629,6 +3629,20 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    RESULT: fail→pass gap ab 1-5 attempt tak usi cycle me (pehle 1 cycle
    wait); queue-full pe bake side quota zero.
 
+## R185 — Bomb audit: 3 risky call-targets -> 0
+   bomb_scan.py run: naye R182-R184 code me 3 bomb mile (warmup.py main
+   call, works.py _produce x4 call sites, _produce_with_bridge x1).
+   - Saare unprotected I/O call sites try-shielded: propose teepublic/
+     non-PUBLIC path, bridge call, bridge loop ka _produce (crash =
+     attempt fail, next attempt), _publish_slot ke dono fallback paths.
+   - warmup.py main() crash pe errorbox.record_error + Hinglish print
+     (continue-on-error workflow step kabhi red nahi karega).
+   VERIFIED: py_compile OK; bomb_scan = 0 risky call-targets (exit 0);
+   bridge T1-T3 regression OK; crash-shield T4/T5 OK (crash -> shielded
+   -> gate_bridge_stop, loop impossible); 19-agent dispatch OK.
+   RESULT: har I/O rasta ab protected — ek bhi unhandled crash pura
+   cycle nahi gira sakta.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
