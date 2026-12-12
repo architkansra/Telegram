@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: audit_process
 
-Updated: 12:51 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 14 | Events: 0 | autofix 6 / manual 0 / escalate 4
+Updated: 12:53 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 13 | Events: 0 | autofix 6 / manual 0 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T17:09] telegraph — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: works.propose dupe-check hamesha chalna chahiye - code check karo
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T17:31] bluesky — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -54,4 +49,9 @@ Errors (ledger): 14 | Events: 0 | autofix 6 / manual 0 / escalate 4
   - wajah (autofix): pace slow karunga (interval badha)
   - heal: agle cycle me pura process follow hoga - audit manager dekh raha hai
   - manager action: pace fix skip (interval unknown)
+
+- [2026-12-12T07:22] bluesky — process violation [DUPE-CHECK]: post live hai par content fingerprint record nahi hua - duplicate check bypass dikha
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: works.propose dupe-check hamesha chalna chahiye - code check karo
+  - manager action: escalated: human deep-check pending
 
