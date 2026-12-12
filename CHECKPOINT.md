@@ -3277,6 +3277,27 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    kiya, real file delete. T1 flag2=24h, T2 flag4=30din, T3 flag3=24h -
    PASS. py_compile OK, bomb_scan 0, imports OK.
 
+## Round 171 — AFFILIATE 15-MIN CADENCE (user ka order) + marketing ka record
+   User ka order: affiliate_deals 12h nahi, har 15 min chale; marketing
+   bhi dekho. FIX: state/overrides.json me affiliate_deals
+   interval_seconds = 900 - effective_interval verify (15.0 min real
+   state). Ab din me ~96 attempts possible.
+   Guardrails jo pehle se is cadence pe bacha rahe: work_blocked
+   (secret khaali ho to 0 quota waste), dupe-check (same content 2 baar
+   nahi), topic blocklist (reject topic 24h), final gate (fail-closed),
+   live manager (garbled/dup flag + suppress).
+   HONEST WARNING user ko: 15-min = zyada brain quota kharch (har attempt
+   draft + QA = 5-7 calls); radar topics din me khatam ho sakte hain -
+   phir evergreen fallback chalega. Agar quota pressure zyada dikhe to
+   1-2h cadence sweet spot hai - ek word me badal jayega.
+   MARKETING: MARKETING_QUEUE.md me 124 free channels ka plan pehle se
+   hai (BOT/RSS/1TIME). Sabse tez zero-cost wins: #20 GitHub profile
+   README me channel link (1TIME), #19 Telegram discussion group
+   (1TIME), #5 Hacker News Show HN launch (1TIME), #4 Reddit
+   r/SideProject (BOT). Ye audience ka asli multiplier hai - bot-side
+   content har 15-min ban raha, audience bina badhe sale nahi banegi.
+   Verify: override read 900 OK, py_compile OK, bomb_scan 0.
+
 ## STANDING PLAN — EVOLVE ROUND (Round 2 of the cycle)
 Naam: EVOLVE ROUND - 4-brain council ki suggestions par baithak.
 
