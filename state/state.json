@@ -23,7 +23,7 @@
     "pinterest": 1797032143.5782695,
     "telegraph": 1797036585.9297984,
     "wordpress": 1797014502.194304,
-    "bluesky": 1797030495.7914164,
+    "bluesky": 1797044960.6890874,
     "x": 1796946372.9155042,
     "tumblr": 1796927996.5045595,
     "buttondown": 1796901140.601085,
@@ -77,7 +77,8 @@
       "stars_paid_media": 1,
       "social": 1,
       "article": 1,
-      "devto": 1
+      "devto": 1,
+      "bluesky": 1
     },
     "posted": {
       "social": 1
