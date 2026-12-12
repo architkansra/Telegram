@@ -25,7 +25,9 @@
       "3-automation-habits-that-compound-like-interest"
     ],
     "telegraph": [],
-    "bluesky": []
+    "bluesky": [
+      "micro-automation-tips-small-scripts-big-hours-saved"
+    ]
   },
   "content_hashes": {
     "x": [
@@ -33,7 +35,9 @@
       "433dc4162d52b3b8"
     ],
     "bluesky": [
-      "d6a06a6d139ad611"
+      "d6a06a6d139ad611",
+      "733bd8ba0bb027bf",
+      "7db32a5a37823272"
     ],
     "social": [
       "9e6210e44319b9f1",
@@ -73,7 +77,7 @@
     "pinterest": 1797086101.2940483,
     "telegraph": 1797079898.979421,
     "wordpress": 1797014502.194304,
-    "bluesky": 1797073952.544603,
+    "bluesky": 1797088836.2264638,
     "x": 1796946372.9155042,
     "tumblr": 1796927996.5045595,
     "buttondown": 1797066822.4036257,
@@ -128,7 +132,7 @@
       "social": 5,
       "article": 4,
       "devto": 4,
-      "bluesky": 3,
+      "bluesky": 4,
       "hashnode": 3,
       "pinterest": 3,
       "telegram_channel": 3,
@@ -147,7 +151,7 @@
     "posted": {
       "social": 3,
       "article": 2,
-      "bluesky": 1,
+      "bluesky": 2,
       "telegram_channel": 1,
       "devto": 1
     },
@@ -159,13 +163,13 @@
     },
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4hqwlzuwa2z",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4henznyoq25",
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4i7yj75f22c",
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/sustainable-ai-tools-frameworks-and-best-practices-in-2026-trellis-group-36kn"
     },
     "last_result_ts": {
       "social": "2026-12-12T11:00:58Z",
       "article": "2026-12-12T15:27:16Z",
-      "bluesky": "2026-12-12T07:21:25Z",
+      "bluesky": "2026-12-12T15:30:28Z",
       "teepublic": "2026-12-12T12:49:25Z",
       "hashnode": "2026-12-12T14:44:26Z",
       "telegram_channel": "2026-12-12T14:47:16Z",
@@ -269,13 +273,7 @@
         "slug": "passive-income-systems-an-honest-map-of-what-runs-itself"
       }
     ],
-    "bluesky": [
-      {
-        "topic": "Micro-Automation Tips: Small Scripts, Big Hours Saved",
-        "content": "# Micro-Automation Tips: Small Scripts, Big Hours Saved\n\nYou do not need a platform team to automate your work. You need small scripts that each remove one repeated action. These are the micro-automations that gave me back the most hours, in order of impact.\n\nOne: scheduled posting. Writing is creative, posting is mechanical, and mechanical work belongs to machines. A scheduler that publishes at fixed times removes the daily \"did I post yet\" anxiety and keeps output consistent even on your worst weeks. Every platform worth using has an official API for this.\n\nTwo: a drafts folder with a review step. Nothing goes from generation to publication in one hop. A second pass, even an automated one that checks for cut-off text and generic openings, catches most of the garbage before an audience sees it. The cost is seconds; the saved reputation is real.\n\nThree: a content fingerprint. Keep a small hash of everything you have published and check new drafts against it. Duplicates are the fastest way to look like a bot, and this is a ten-line fix.\n\nFour: a fail-open design. When a tool errors, skip that run and continue, instead of crashing the whole flow. Pipelines that stop on first failure get abandoned within a month. Pipelines that skip and log keep running and tell you exactly what to repair.\n\nFive: a weekly digest of what ran. A short summary of posts made, posts skipped and errors seen. Read it with your morning coffee once a week. This single message replaces most dashboards people never open.\n\nNone of these require paid tools. All of them require consistency: set the trigger once, then leave it alone. The goal is not a clever system, it is a boring one that quietly does its job every single day. Start with scheduled posting today, add one script per week, and in a month your workflow will feel unfair to everyone still doing it by hand.",
-        "slug": "micro-automation-tips-small-scripts-big-hours-saved"
-      }
-    ]
+    "bluesky": []
   },
   "content_bank_used": {
     "hashnode": [
