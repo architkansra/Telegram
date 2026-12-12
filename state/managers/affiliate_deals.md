@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 04:16 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 11 | autofix 0 / manual 0 / escalate 9
+Updated: 05:03 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 7 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (9 recent)
-
-- [2026-12-11T20:52] live manager: garbled - The post contains incomplete sentences, odd formatting, and unclear references (e.g., "2 subscribers" and abrupt line breaks).
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to be clear, complete, and human‑friendly, removing garbled text and ensuring it reads as a proper announcement with a concise call‑t
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (8 recent)
 
 - [2026-12-11T22:19] live manager: garbled - The post content is incomplete and poorly formatted, making it unreadable and unusable for readers.
   - wajah (escalate): unknown reason - over to human/manual deep-check
