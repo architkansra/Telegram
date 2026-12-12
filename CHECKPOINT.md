@@ -3739,6 +3739,8 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
 
 **User order:** World-No.1 prompt adopt — pehle haal report, fir core reason fix.
 
+**PROMPT KA OFFICIAL NAAM: HATMASTER** — World-No.1 session soul prompt ka naam, user ne rakha. Har naye session me "HATMASTER follow kar" + prompt paste = full mode.
+
 **Haal audit (live):**
 - posting_pause: True; warmup spent 61, queue_posts 65, bank_posts 43 — fill chal raha hai (bot live, managers notes commit kar rahe)
 - ready_queue: 10 items / 7 works (telegram_channel 0)
