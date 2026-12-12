@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 06:16 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 06:25 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 39 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T21:13] live manager: duplicate|broken - The post content is a garbled, promotional snippet that duplicates the same message found in the Bluesky post and lacks coherent structure.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed and replace it with a properly formatted, original article that follows the work’s guidelines.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T21:21] live manager: garbled - The post content is incomplete and appears to be a broken or garbled copy of a title and link, lacking any substantive information.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +48,10 @@ Errors (ledger): 39 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-12T00:06] live manager: repeat-flag 2x (duplicate) - brains ke bina auto-delete
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: garbled post delete - repeat escalation
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-12T00:55] brains ne approve nahi kiya (topic: The AI Avalanche Continues to Sweep Over Math - Quanta Magaz) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
