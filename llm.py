@@ -819,7 +819,7 @@ async def _github_models(messages: list, temperature: float, max_tokens: int) ->
 
 
 async def brain(prompt: str, system: str = "", big: bool = False) -> str:
-    max_tok = 3500 if big else 1600
+    max_tok = 6500 if big else 1600
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     system_line = system or (
         "You are the AI brain of Saanchit Agents, an automated earning system. "
@@ -1073,11 +1073,22 @@ async def _ceo_critique(draft: str, work_label: str, brief: str) -> tuple[bool, 
 
 
 _RAW_EMBED_MARKERS = ("tgwidget", "telegram-widget", "widget.js", "<iframe", "<script", "{{count}}")
-_CUTOFF_TAILS = (
-    ",", ";", "(", "[", "{", " -",
+_HARD_TRUNC_TAILS = (",", ";", "(", "[", "{", " -", "…", "...")
+_WORD_TAILS = (
     " and", " the", " with", " for", " of", " in", " to", " a", " an", " is", " was", " or", " but",
     " aur", " phir", " hum", " hai", " ka", " ki", " ke", " me", " par", " bhi", " jo", " ye", " vo",
 )
+_SENTENCE_ENDS = (".", "!", "?", "\u0964", ":", "\u201d")
+_TAIL_NOISE = " \t\r\n*_`>\"')]}”’"
+
+
+def _tail_line(text: str) -> str:
+    if text.lower().endswith("```"):
+        return ""
+    last_line = text.rsplit("\n", 1)[-1].lstrip()
+    if last_line.startswith(("|", "#", "-", "*", ">")) or (len(last_line) > 2 and last_line[0].isdigit() and last_line[1] == "."):
+        return ""
+    return last_line.rstrip(_TAIL_NOISE)
 
 
 def _hard_gate(content: str) -> str:
@@ -1088,9 +1099,12 @@ def _hard_gate(content: str) -> str:
     for marker in _RAW_EMBED_MARKERS:
         if marker in low:
             return f"raw embed/widget code content me dikh raha hai ({marker}) - reader-friendly nahi"
-    cut = text.lower()
-    if any(cut.endswith(tail) for tail in _CUTOFF_TAILS):
-        return "cut-off lagta hai - sentence adhura khatam hua, poora content remake karo"
+    tail = _tail_line(text)
+    if tail and len(tail) >= 40:
+        if any(tail.lower().endswith(t) for t in _HARD_TRUNC_TAILS):
+            return "cut-off lagta hai - sentence adhura khatam hua, poora content remake karo"
+        if tail[-1] not in _SENTENCE_ENDS and any(tail.lower().endswith(t) for t in _WORD_TAILS):
+            return "cut-off lagta hai - sentence adhura khatam hua, poora content remake karo"
     return ""
 
 
@@ -1115,8 +1129,11 @@ async def final_post_gate(content: str, work_label: str, brief: str = "") -> tup
     )
     prompt = f"Work: {work_label}\n"
     if brief:
-        prompt += f"Research that was used:\n{brief}\n"
-    prompt += f"\nFinal content about to post:\n{content[:2500]}"
+        prompt += f"Research that was used:\n{brief[:1500]}\n"
+    if len(content) > 2500:
+        prompt += f"\nFinal content about to post (sirf preview hai, poora content lamba aur complete hai - preview ke size se cut-off verdict mat do, sirf excerpt ki quality judge karo):\n{content[:2500]}"
+    else:
+        prompt += f"\nFinal content about to post:\n{content}"
     try:
         approve, issues, healthy = await _consensus_vote(system, prompt)
     except Exception as exc:

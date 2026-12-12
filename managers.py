@@ -138,16 +138,26 @@ def collect_events(work: str) -> list:
     return out
 
 
+_ESCALATE_WINDOW_SECONDS = 12 * 3600
+_ESCALATE_MAX_PER_WINDOW = 3
+
+
+def _norm_detail(text: str) -> str:
+    return " ".join((text or "").lower().split())
+
+
 def _escalate_once(work: str, detail: str) -> None:
     try:
-        cutoff = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 12 * 3600))
+        cutoff = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - _ESCALATE_WINDOW_SECONDS))
+        seen = 0
         for ev in collect_events(work):
-            if (
-                ev.get("type") == "manager_escalate"
-                and ev.get("detail", "")[:120] == detail[:120]
-                and ev.get("ts", "") >= cutoff
-            ):
+            if ev.get("type") != "manager_escalate" or ev.get("ts", "") < cutoff:
+                continue
+            seen += 1
+            if _norm_detail(ev.get("detail", ""))[:160] == _norm_detail(detail)[:160]:
                 return
+        if seen >= _ESCALATE_MAX_PER_WINDOW:
+            return
     except Exception:
         pass
     errorbox.record_event("manager_escalate", work, detail)
