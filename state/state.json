@@ -31,7 +31,7 @@
     "stars_paid_media": 1797058222.0335133,
     "star_subscriptions": 1797066822.4036257,
     "suggested_posts": 1797066822.4036257,
-    "ads_revenue": 1796927996.5045595,
+    "ads_revenue": 1797066822.4036257,
     "affiliate_deals": 1797051476.841184,
     "printify": 1796992812.0855937,
     "itchio": 1796927996.5045595,
@@ -85,7 +85,8 @@
       "affiliate_deals": 1,
       "buttondown": 1,
       "star_subscriptions": 1,
-      "suggested_posts": 1
+      "suggested_posts": 1,
+      "ads_revenue": 1
     },
     "posted": {
       "social": 2,
@@ -117,13 +118,14 @@
   "daily_circle_mark": "2026-12-12",
   "campaign": {
     "topic": "\u2018How will juniors become seniors?\u2019: Zerodha CTO Kailash Nadh on AI, jobs and the future of software - Moneycontrol.com",
-    "until": 1797088543.2103457,
+    "until": 0,
     "started_by": "star_subscriptions",
     "used_by": [
       "star_subscriptions"
     ]
   },
   "topic_blocklist": {
-    "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797066941.7054687
+    "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797066941.7054687,
+    "how-will-juniors-become-seniors-zerodha-cto-kailash-nadh-on-": 1797067222.6582468
   }
 }
