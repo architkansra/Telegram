@@ -1,9 +1,9 @@
-📊 MASTER REPORT — 12 Dec 2026, 11:21 IST (har 30 min) | build 7ae0db6
+📊 MASTER REPORT — 12 Dec 2026, 11:53 IST (har 30 min) | build 7ae0db6
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 3 min pehle
+⚙️ Last Actions: in_progress, 35 min pehle
 🔁 Runs 24h: 5 ok / 0 fail / 24 cancel (24h) - ℹ️ cancels = 50-min timeout restarts (poke cycle, normal)
 ⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
@@ -11,18 +11,19 @@
 📊 Aaj: posted 2 / failed 0 / draft 0 (planned ~48.1)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 101 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky, GitHub)
+🧠 Brain 24h: 🔴 100 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub 🧊 (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky, GitHub)
 ⚖️ Pace overrides: 3 works slowed (manager autofix)
 ⏰ Missed: wordpress (11h)
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x101, auditor x82, stars_paid_media x36) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x100, auditor x83, stars_paid_media x36) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report 35 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 80 (/reminders se list)
    ⚠️ overdue works: wordpress (11h)
    ⚠️ escalations pending (human/manual): telegram_channel x20, stars_paid_media x20, affiliate_deals x20, auditor x20, suggestion_manager x20, expiry x16
@@ -34,8 +35,8 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x17, auditor x11, audit_process x5
-   events: manager_escalate x200
+💣 BOMBS 24h: 60 total - brain x17, auditor x12, audit_process x5
+   events: manager_escalate x197, radar_source x3
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -64,16 +65,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 11:21 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 2/13 | Round: 161
+Updated: 11:53 IST | Focus: DAILY TECH UPDATE - duniya ki nayi AI/tech/tools jo system ko better kar sakti hain | Independent reports: 2/13 | Round: 178
 
 ### nim
-1. **Pre-publish validator pipeline**: Har work ke post hone se pehle mandatory 3-layer check chalao - (a) schema validation (required fields, char limits, media URLs), (b) duplicate/content-hash check against last 30 days, (c) platform-specific rule engine (Dev.to tags, Hashnode canonical, Telegram markdown) - ye sab automated, zero-human, fail-fast.
-2. **Auditor-brain bomb circuit breaker**: Auditor (11 bombs) aur brain (15 bombs) sabse bade culprits hain - inke output par "confidence score" lagao; agar score < 0.95 to auto-quarantine + retry with stricter prompt, 3 retries ke baad work ko skip karke next cycle me daalo, alert bhejo.
-3. **Idempotency + rollback keys**: Har publish action ka unique idempotency key (work_id + cycle + content_hash) store karo; agar same key dobara aaye to skip; agar post hoke bhi platform error aaye (4xx/5xx) to auto-delete/revert via platform API + loc
-### zai
-1. Pre-posting content validation guard jo grammar, format aur platform-specific requirements check kare before posting.
-2. Automated cross-platform consistency checker jo sab platforms pe content quality aur brand voice maintain kare.
-3. Resource availability verification jo images, links aur APIs sabsehle post kare.
+1. **Pre-Publish Quality Gate** — Automated scorecard (readability ≥ 60, originality ≥ 85%, zero broken links, platform-format valid) runs AFTER auditor, BEFORE any API call; hard-blocks post if any metric fails, auto-retries brain once with stricter prompt.
+2. **Brain Output Sanitizer + 3-Retry Loop** — Regex/ML cleaner strips hallucination markers, fixes truncation, enforces JSON schema, re-feeds brain up to 3× before escalating to bomb; kills 15 brain bombs at source.
+3. **Suggestion→Work Feasibility Filter** — Every suggestion auto-scored for API quota, duplicate-check, platform-rule compliance, asset readiness; only ≥ 90 score becomes work; stops bad suggestions at suggestion_manager (2 bombs today).
+**Most broken:** Brain→Auditor pipeline producing 27/52 errors while only 1 work posted in 17 ticks — content factory broken, not distribution.
+### groq
+**Most broken right now:** `brain` module is spitting the highest number of bombs (15) – it’s the weakest link in the content‑generation pipeline.  
+**Priority‑ordered hands‑free fixes (max 4):**  
 
 ━━━━━━━━━━━━━━━━━━━━
 
