@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 20:32 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 8 | autofix 0 / manual 0 / escalate 8
+Updated: 20:35 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 11 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (8 recent)
-
-- [2026-12-13T01:55] brains ne approve nahi kiya (topic: cavaliers vs warriors) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (7 recent)
 
 - [2026-12-13T02:57] brains ne approve nahi kiya (topic: OpenAI to finalise AI and data centre roadmap in Telangana -) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
