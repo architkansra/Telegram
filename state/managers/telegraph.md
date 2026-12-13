@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 05:13 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 14 | Events: 7 | autofix 0 / manual 0 / escalate 10
+Updated: 06:00 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 12 | Events: 6 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T23:27] live manager: garbled - The article is abruptly cut off mid‑sentence (“six mon”), indicating a broken or incomplete post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T23:33] live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating a truncated or garbled post.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 14 | Events: 7 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T23:16] brains ne approve nahi kiya (topic: JD Vance to urge executives to expand profit-sharing amid AI) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T00:01] brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
