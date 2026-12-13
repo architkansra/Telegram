@@ -91,7 +91,7 @@
     "star_subscriptions": 1797066822.4036257,
     "suggested_posts": 1797066822.4036257,
     "ads_revenue": 1797066822.4036257,
-    "affiliate_deals": 1797104793.0714312,
+    "affiliate_deals": 1797122123.5068092,
     "printify": 1796992812.0855937,
     "itchio": 1797066822.4036257,
     "gumroad": 1796927996.5045595,
@@ -143,7 +143,8 @@
       "report": 1,
       "hashnode": 1,
       "pinterest": 1,
-      "telegram_channel": 1
+      "telegram_channel": 1,
+      "affiliate_deals": 1
     },
     "posted": {},
     "failed": {},
