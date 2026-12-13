@@ -99,7 +99,8 @@
     "rapidapi": 1797066822.4036257,
     "github_sponsors": 1797066822.4036257,
     "mini_app": 1797066822.4036257,
-    "teepublic": 1797079752.614886
+    "teepublic": 1797079752.614886,
+    "mastodon": 1797121376.1465213
   },
   "firedrill_done": [
     "ads_revenue",
@@ -126,63 +127,17 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797118285.9611135,
+  "heartbeat": 1797121370.831465,
   "pending_reminders": {},
   "today": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "counts": {
-      "report": 22,
-      "telegraph": 4,
-      "stars_paid_media": 4,
-      "social": 8,
-      "article": 5,
-      "devto": 5,
-      "bluesky": 5,
-      "hashnode": 4,
-      "pinterest": 4,
-      "telegram_channel": 4,
-      "affiliate_deals": 4,
-      "buttondown": 1,
-      "star_subscriptions": 1,
-      "suggested_posts": 1,
-      "ads_revenue": 1,
-      "itchio": 1,
-      "apify": 1,
-      "rapidapi": 1,
-      "github_sponsors": 1,
-      "mini_app": 1,
-      "teepublic": 1,
-      "wordpress": 1
+      "mastodon": 1
     },
-    "posted": {
-      "social": 3,
-      "article": 3,
-      "bluesky": 2,
-      "telegram_channel": 1,
-      "devto": 1,
-      "report": 1
-    },
-    "failed": {
-      "hashnode": 1
-    },
-    "draft": {
-      "teepublic": 1
-    },
-    "last_link": {
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4hqwlzuwa2z",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4i7yj75f22c",
-      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/sustainable-ai-tools-frameworks-and-best-practices-in-2026-trellis-group-36kn"
-    },
-    "last_result_ts": {
-      "social": "2026-12-12T11:00:58Z",
-      "article": "2026-12-12T19:55:04Z",
-      "bluesky": "2026-12-12T15:30:28Z",
-      "teepublic": "2026-12-12T12:49:25Z",
-      "hashnode": "2026-12-12T14:44:26Z",
-      "telegram_channel": "2026-12-12T14:47:16Z",
-      "devto": "2026-12-12T15:27:51Z",
-      "report": "2026-12-12T17:24:29Z"
-    }
+    "posted": {},
+    "failed": {},
+    "draft": {},
+    "last_link": {}
   },
   "pace_mark": "2026-12-11",
   "last_commit": "56cdb76c1295bf05d880fded7fba6784f9d2d35f",
@@ -196,17 +151,11 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "When Life Happens and the Creativity Stops [devjournal]",
-    "until": 1797132594.3797643,
-    "started_by": "telegraph",
+    "topic": "cristiano ronaldo al nassr",
+    "until": 0,
+    "started_by": "hashnode",
     "used_by": [
-      "telegraph",
-      "wordpress",
-      "bluesky",
-      "buttondown",
-      "telegram_channel",
-      "hashnode",
-      "pinterest"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -251,7 +200,11 @@
     "getting-chatgpt-and-other-ai-chatbots-to-be-emotionally-calm": 1797117244.0713828,
     "jd-vance-to-urge-executives-to-expand-profit-sharing-amid-ai": 1797117372.0965035,
     "ask-hn-what-are-your-favorite-niche-books": 1797117509.7216976,
-    "where-we-live-and-where-we-don-t": 1797117717.2819407
+    "where-we-live-and-where-we-don-t": 1797117717.2819407,
+    "i-found-re-used-images-in-alzheimer-s-papers": 1797119573.308986,
+    "when-life-happens-and-the-creativity-stops-devjournal": 1797120509.388928,
+    "pakistan-vs-west-indies": 1797120680.6603544,
+    "cristiano-ronaldo-al-nassr": 1797121370.1092308
   },
   "ready_queue": {
     "devto": [
@@ -341,10 +294,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-12 23:31",
-    "spent": 7,
-    "queue_posts": 10,
-    "bank_posts": 7
+    "last_run": "2026-12-13 00:22",
+    "spent": 15,
+    "queue_posts": 17,
+    "bank_posts": 10
   },
   "repost_queue": [
     "telegram_channel",
