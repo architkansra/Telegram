@@ -1,8 +1,3 @@
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-13T03:42:10Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-13T03:42:12Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-13T03:42:12Z"}
-{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T03:42:13Z"}
-{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:42:44Z"}
 {"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T03:43:05Z"}
 {"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:43:35Z"}
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-13T03:45:09Z"}
@@ -397,4 +392,9 @@
 {"type": "error", "work": "pages", "detail": "commit_site_file fail state/managers/medium_article.md: RemoteProtocolError: Server disconnected without sending a response.", "heal": "", "ts": "2026-12-13T20:02:49Z"}
 {"type": "error", "work": "pages", "detail": "commit fail state/auditor/2026-12-13.md: HTTP 409", "heal": "", "ts": "2026-12-13T20:06:58Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 52 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-13T20:14:17Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-13T20:32:39Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete content: The draft cuts off mid-sentence at 'Draft Agent' with no continuation, making the output unusable.; Process miss: The 'Research Ag - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T20:25:27Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-13T20:26:42Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Amazon removes AI toys after outcry over safety - Mashable) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T20:26:42Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T20:31:23Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: When will AI start improving itself recursively? - The Econo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T20:36:08Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: What is neuralese? Why Microsoft is worried about how AI age) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T20:38:31Z"}
