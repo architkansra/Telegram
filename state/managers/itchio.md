@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: itchio
 
-Updated: 15:27 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 8 | autofix 0 / manual 0 / escalate 6
+Updated: 16:09 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 11 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (6 recent)
+## Fails & wajah (7 recent)
 
 - [2026-12-12T22:31] brains ne approve nahi kiya (topic: Ask HN: What are your favorite niche books?) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -31,6 +31,11 @@ Errors (ledger): 6 | Events: 8 | autofix 0 / manual 0 / escalate 6
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T09:31] brains ne approve nahi kiya (topic: The Keynote Had Me at Hello [ai]) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T10:33] brains ne approve nahi kiya (topic: Indian IT sector eyes opportunity in cyber threat remediatio) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
