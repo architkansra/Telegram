@@ -474,7 +474,7 @@
       "title": "[live:stars_paid_media] Replace with actual post content or delete this broken embed",
       "category": "fix_order",
       "since": "2026-12-11T05:11:16Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -482,7 +482,7 @@
       "title": "[live:social] Provide the actual published post content for review, or delete if truly blank on the live URL",
       "category": "fix_order",
       "since": "2026-12-11T05:11:11Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -490,7 +490,7 @@
       "title": "[live:telegraph] Complete the cut-off sentence and paragraph, or add proper ending if source is truncated",
       "category": "fix_order",
       "since": "2026-12-11T05:11:05Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -498,7 +498,7 @@
       "title": "[live:stars_paid_media] Replace with the actual text/content from the Telegram message saanchitagents/12, or remove the broken embed code entirely",
       "category": "fix_order",
       "since": "2026-12-11T05:00:50Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -506,7 +506,7 @@
       "title": "[live:social] Republish with actual social post content.",
       "category": "fix_order",
       "since": "2026-12-11T05:00:19Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -514,7 +514,7 @@
       "title": "[live:telegraph] Restore the missing ending: complete the word 'stochasticity', finish the sentence, and add a proper closing paragraph summarizing im",
       "category": "fix_order",
       "since": "2026-12-11T05:00:15Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -522,7 +522,7 @@
       "title": "[live:social] Delete this empty post slot",
       "category": "fix_order",
       "since": "2026-12-11T04:57:20Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -530,7 +530,7 @@
       "title": "[live:telegraph] Complete the truncated final sentence and publish the full article.",
       "category": "fix_order",
       "since": "2026-12-11T04:57:15Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -538,7 +538,7 @@
       "title": "[live:stars_paid_media] Replace with actual post content or properly rendered embed",
       "category": "fix_order",
       "since": "2026-12-11T04:53:57Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -546,7 +546,7 @@
       "title": "[live:social] Provide the actual live post content from the web for proper evaluation",
       "category": "fix_order",
       "since": "2026-12-11T04:53:52Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -554,7 +554,7 @@
       "title": "[live:telegraph] Complete the cut-off sentence (likely 'stochasticity') and remove the duplicated title line at the top",
       "category": "fix_order",
       "since": "2026-12-11T04:53:45Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -562,7 +562,7 @@
       "title": "[live:stars_paid_media] Delete the raw embed script post and publish properly formatted post content",
       "category": "fix_order",
       "since": "2026-12-11T04:49:14Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -570,7 +570,7 @@
       "title": "[live:telegraph] Complete the cut-off sentence and publish full article",
       "category": "fix_order",
       "since": "2026-12-11T04:48:59Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -578,7 +578,7 @@
       "title": "[live:stars_paid_media] Replace with the actual text/media from Telegram post saanchitagents/12; remove embed code and UI artifacts.",
       "category": "fix_order",
       "since": "2026-12-11T04:46:19Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -586,7 +586,7 @@
       "title": "[live:social] Delete this empty post immediately and republish with proper social content",
       "category": "fix_order",
       "since": "2026-12-11T04:46:09Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -594,7 +594,7 @@
       "title": "[live:telegraph] Complete the cut-off sentence and restore full article text",
       "category": "fix_order",
       "since": "2026-12-11T04:46:03Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -602,7 +602,7 @@
       "title": "[live:stars_paid_media] Replace with the actual text, media, and caption from the referenced Telegram post (saanchitagents/12); do not publish widget ",
       "category": "fix_order",
       "since": "2026-12-11T04:43:21Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -610,7 +610,7 @@
       "title": "[live:social] Republish the intended social post with full content; do not leave blank.",
       "category": "fix_order",
       "since": "2026-12-11T04:43:11Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -618,7 +618,7 @@
       "title": "[live:telegraph] Truncate duplicate title line; complete the cut-off sentence and publish full article",
       "category": "fix_order",
       "since": "2026-12-11T04:43:04Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -626,7 +626,7 @@
       "title": "[live:stars_paid_media] Replace with actual post content from the Telegram channel (saanchitagents/12), not the embed script",
       "category": "fix_order",
       "since": "2026-12-11T04:38:32Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -634,7 +634,7 @@
       "title": "[live:social] Delete this empty post slot; do not publish without content",
       "category": "fix_order",
       "since": "2026-12-11T04:38:21Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -642,7 +642,7 @@
       "title": "[live:telegraph] Complete the truncated ending (likely \"stochasticity\") and republish the full article",
       "category": "fix_order",
       "since": "2026-12-11T04:37:59Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     },
     {
@@ -650,10 +650,10 @@
       "title": "[live:stars_paid_media] Delete this broken embed-only publication; replace with actual post content or proper Telegram embed that renders.",
       "category": "fix_order",
       "since": "2026-12-11T04:35:14Z",
-      "last_reminded": 1797052626.2653804,
+      "last_reminded": 1797139147.415256,
       "status": "open"
     }
   ],
-  "updated": "2026-12-13T05:17:17Z",
-  "last_digest": 1797128264.7577245
+  "updated": "2026-12-13T05:19:07Z",
+  "last_digest": 1797139147.414519
 }
