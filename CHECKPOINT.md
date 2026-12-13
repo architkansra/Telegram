@@ -3735,6 +3735,12 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R212 (2026-12-13) — telegram-store.com LIVE (auto-indexed)
+
+- #10 telegram-store.com: user completed OAuth connect -> channel auto-indexed at /catalog/channels/saanchitagents (Technologies, English, description from channel). LIVE.
+- Final directory tally: 3 LIVE (telegramhub, tgstat, telegram-store), 2 AUTO (telemetry, telemetr), 3 submitted/in-review, 1 skipped (telegramindex), 1 retry-later (telegramgroups.co maintenance).
+- DAY 1 fully complete.
+
 ## R211 (2026-12-13) — DAY 1 COMPLETE — SEO + Directories done
 
 - #10 telegram-store.com: SKIPPED (Telegram OAuth confirm bug on mobile Chrome; retry later via Telegram Desktop or email contact page).
