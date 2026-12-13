@@ -1,8 +1,3 @@
-{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: 13 december 2026 ko kya hai) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T01:58:08Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-13T02:01:36Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 503", "heal": "", "ts": "2026-12-13T02:04:57Z"}
-{"type": "error", "work": "bluesky_post", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-13T02:05:01Z"}
-{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: indonesia vs cambodia) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T02:05:40Z"}
 {"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T02:07:48Z"}
 {"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T02:10:32Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-13T02:10:43Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-13T15:03:49Z"}
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-13T15:03:50Z"}
 {"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-13T15:05:19Z"}
+{"type": "error", "work": "audit_process", "detail": "medium — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-13T15:16:46Z"}
+{"type": "error", "work": "audit_process", "detail": "pinterest — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-13T15:16:46Z"}
+{"type": "error", "work": "audit_process", "detail": "telegraph — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-13T15:16:46Z"}
+{"type": "error", "work": "audit_process", "detail": "wordpress — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-13T15:16:46Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-13T15:16:54Z"}
