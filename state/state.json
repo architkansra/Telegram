@@ -67,14 +67,16 @@
       "f7b74394355ab196",
       "7fcda8f8476782cf",
       "b55c4e336b28b26e",
-      "5f73905edd1da360"
+      "5f73905edd1da360",
+      "92d95a261dd904f5",
+      "d3b8e7dee681ce3c"
     ],
     "report": [
       "eecfdacd457f5c88"
     ]
   },
   "last_run": {
-    "article": 1797138362.313237,
+    "article": 1797155139.4307976,
     "social": 1797142386.078283,
     "report": 1797155139.4307976,
     "devto": 1797138362.313237,
@@ -137,7 +139,7 @@
       "mastodon": 2,
       "nostr": 2,
       "medium": 2,
-      "article": 2,
+      "article": 3,
       "devto": 2,
       "bluesky": 2,
       "report": 8,
@@ -149,10 +151,15 @@
       "stars_paid_media": 2,
       "social": 2
     },
-    "posted": {},
+    "posted": {
+      "article": 1
+    },
     "failed": {},
     "draft": {},
-    "last_link": {}
+    "last_link": {},
+    "last_result_ts": {
+      "article": "2026-12-13T09:49:00Z"
+    }
   },
   "pace_mark": "2026-12-11",
   "last_commit": "72fb5f3acc43628c03029ab0dc1f70977be17e2e",
