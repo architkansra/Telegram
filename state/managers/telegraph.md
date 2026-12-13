@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 15:27 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 12 | autofix 0 / manual 0 / escalate 10
+Updated: 16:09 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 9 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (10 recent)
-
-- [2026-12-12T21:40] brains ne approve nahi kiya (topic: MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery,) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (9 recent)
 
 - [2026-12-12T22:14] brains ne approve nahi kiya (topic: I made Claude play chess against Claude and one of them trap) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
