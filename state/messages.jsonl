@@ -1,7 +1,3 @@
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: The ADK Hello World on Gemma 4, From a 4 GB Laptop", "ts": "2026-12-13T03:01:45Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: The ADK Hello World on Gemma 4, From a 4 GB Laptop", "ts": "2026-12-13T03:02:05Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: The ADK Hello World on Gemma 4, From a 4 GB Laptop", "ts": "2026-12-13T03:02:15Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: The ADK Hello World on Gemma 4, From a 4 GB Laptop", "ts": "2026-12-13T03:02:36Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: The ADK Hello World on Gemma 4, From a 4 GB Laptop", "ts": "2026-12-13T03:02:36Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: The ADK Hello World on Gemma 4, From a 4 GB Laptop", "ts": "2026-12-13T03:02:46Z"}
 {"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: The ADK Hello World on Gemma 4, From a 4 GB Laptop GPU [gemm) - post BLOCK", "ts": "2026-12-13T03:03:24Z"}
@@ -398,3 +394,7 @@
 {"type": "manager_escalate", "id": "account_watcher", "work": "account_watcher", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-13T04:10:46Z"}
 {"type": "manager_escalate", "id": "live_manager", "work": "live_manager", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-13T04:10:46Z"}
 {"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): {\n  \"verdict\": \"reject\",\n  \"issues\": [\n    \"Incomplete content: The exc", "ts": "2026-12-13T04:10:46Z"}
+{"type": "manager_escalate", "id": "medium", "work": "medium", "detail": "unknown fail: brains ne approve nahi kiya (topic: indonesia vs cambodia) - post BLOCK", "ts": "2026-12-13T04:14:08Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T04:15:42Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T04:15:42Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T04:15:42Z"}
