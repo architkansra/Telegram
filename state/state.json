@@ -27,7 +27,8 @@
     "telegraph": [],
     "bluesky": [
       "micro-automation-tips-small-scripts-big-hours-saved"
-    ]
+    ],
+    "itchio": []
   },
   "content_hashes": {
     "x": [
@@ -74,7 +75,8 @@
     ],
     "report": [
       "eecfdacd457f5c88"
-    ]
+    ],
+    "itchio": []
   },
   "last_run": {
     "article": 1797155139.4307976,
@@ -105,7 +107,7 @@
     "teepublic": 1797079752.614886,
     "mastodon": 1797155139.4307976,
     "nostr": 1797155139.4307976,
-    "medium": 1797138826.6158617
+    "medium": 1797158396.272847
   },
   "firedrill_done": [
     "ads_revenue",
@@ -132,14 +134,14 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797155134.1289346,
+  "heartbeat": 1797158395.378251,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
     "counts": {
       "mastodon": 3,
       "nostr": 3,
-      "medium": 2,
+      "medium": 3,
       "article": 3,
       "devto": 3,
       "bluesky": 3,
@@ -196,14 +198,14 @@
       "telegraph",
       "wordpress",
       "bluesky",
-      "medium"
+      "medium",
+      "mastodon",
+      "nostr",
+      "buttondown",
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
-    "ai-selloff-creates-opportunity-in-uranium-stocks-wsj": 1797068970.9519103,
-    "ai-is-creating-2-kinds-of-workers-one-is-getting-richer-othe": 1797069073.9453254,
-    "rgnul-national-conference-on-ai-driven-finance-data-governan": 1797069134.3443246,
-    "dario-amodei-wants-to-destroy-open-llms-through-the-trace-ac": 1797069192.5212169,
     "openai-to-explore-setting-up-global-ai-centre-of-excellence-": 1797080024.0693398,
     "sustainable-ai-tools-frameworks-and-best-practices-in-2026-t": 1797083166.2299256,
     "claude-ai-secretly-reversed-human-memory-edits-what-was-it-t": 1797083262.6514237,
@@ -274,7 +276,11 @@
     "the-extended-riemann-hypothesis": 1797153983.9642732,
     "today-match-score-live": 1797154164.1335952,
     "the-keynote-had-me-at-hello-ai": 1797154302.251815,
-    "trending-tool-idroid-open-an-app-you-re-in-ios": 1797154620.260001
+    "trending-tool-idroid-open-an-app-you-re-in-ios": 1797154620.260001,
+    "anthony-albanese-tells-ai-business-leaders-they-must-be-a-so": 1797157228.269013,
+    "space-tech-beyond-rockets-ai-beyond-language-models-mela-ven": 1797157568.7400937,
+    "indian-it-sector-eyes-opportunity-in-cyber-threat-remediatio": 1797158010.5709476,
+    "ai-literacy-human-judgement-key-to-preparing-india-s-future-": 1797158333.0008676
   },
   "ready_queue": {
     "devto": [
@@ -338,7 +344,14 @@
         "slug": "passive-income-systems-an-honest-map-of-what-runs-itself"
       }
     ],
-    "bluesky": []
+    "bluesky": [],
+    "itchio": [
+      {
+        "topic": "AI literacy, human judgement key to preparing India\u2019s future workforce, say experts at ET Skill Conclave 2.. - ET Government",
+        "content": "# The Human Judgment Matrix: Workforce Evaluation & Training Kit for AI\u2011Assisted Engineering\n\nI built this toolkit after six months auditing code reviews and architectural decisions in two teams in Bengaluru and Pune.\n\nIndustry talks often praise \u201cAI literacy\u201d and \u201chuman judgment\u201d in theory. Leaders claim workers will simply \u201cmove up the stack\u201d while LLMs handle boilerplate. In practice, giving junior and mid\u2011level developers tools like Claude\u202f3.7\u202fSonnet or Cursor without a verification protocol produces rubber\u2011stamped PRs, logic drift, and security oversights\u2014especially risky as Indian IT focuses on cyber\u2011threat remediation and system modernization.\n\nThis itch.io download provides the scoring rubrics, audit worksheets, and training exercises I use to teach **evaluative judgment**\u2014the skill to catch subtle, dangerous model errors.\n\n---\n\n### What\u2019s in the Download\n\nThe `.zip` file (14\u202fMB) includes:\n\n1. **Judgment Verification Rubric (PDF & Markdown)** \u2013 5\u2011tier scoring for code, architecture, and remediation plans created with AI assistance.  \n2. **12 Deconstructed PR Teardowns (Annotated JSON & Diffs)** \u2013 Sanitized pull requests where AI\u2011generated code passed tests but introduced debt, race conditions, or logic flaws.  \n3. **30\u2011Minute Threat Remediation Exercise (Facilitator Guide)** \u2013 Tabletop simulation for teams to spot automated hallucinations during production incidents.  \n4. **Self\u2011Assessment Scoring Sheet (Spreadsheet, `.xlsx` & `.ods`)** \u2013 Auto\u2011calculating matrix tracking the shift from *Prompt Operators* to *Critical Evaluators*.\n\n---\n\n### Core Framework: The 4\u2011Layer Human Judgment Rubric\n\nMost upskilling programs stop at \u201cprompting,\u201d a skill that changes with each model update. Judgment endures.\n\n```\n[Level\u202f0: Syntactic Acceptance]   \u2013 Rubber\u2011stamps output that builds and passes local tests.\n[Level\u202f1: Boundary Probe]         \u2013 Checks edge cases, off\u2011by\u2011one bounds, type coercion.\n[Level\u202f2: Contextual Integration] \u2013 Evaluates stateful effects, service dependencies, concurrency.\n[Level\u202f3: Adversarial Verification] \u2013 Audits silent failures, vector injection, authorization leaks.\n```\n\n#### Layer Breakdown\n\n| Score | Classification            | Observed Behavior                                              | Action Required                         |\n|------:|---------------------------|----------------------------------------------------------------|----------------------------------------|\n| **0** | Passive Acceptance        | Accepts diff in <\u202f3\u202fmin; cannot explain edge cases in stand\u2011up. | Pair\u2011review; audit prompt history.      |\n| **1** | Surface Verification      | Renames variables, runs standard tests; misses multi\u2011tenant bugs. | Retrain on invariant testing.          |\n| **2** | Systemic Critique         | Traces data flow through unmocked APIs; spots hidden N+1 queries. | Ready for autonomous PR review.        |\n| **3** | Adversarial Interrogation | Breaks LLM assumptions, injects poisoned context, builds validation suites that trigger hallucinations. | Eligible for architecture sign\u2011offs.   |\n\n---\n\n### Running the Weekly 30\u2011Minute Calibration Session\n\nTreat this as a live exercise, not a reading assignment. Use the following cadence each Tuesday morning:\n\n1. **Pull a Blind Diff (5\u202fmin)** \u2013 Choose one of the 12 scenarios or a sanitized diff from your own closed PRs. Keep the author\u2019s identity hidden.  \n2. **Silent Review & Redlining (10\u202fmin)** \u2013 Engineers review independently, without LLM assistance, and flag at least one assumption that fails outside the container.  \n3. **Interrogation Round (10\u202fmin)** \u2013 Vote on whether the PR would survive production traffic. The most junior engineer explains the failure vector first.  \n4. **Log the Diagnostic (5\u202fmin)** \u2013 Record catches in the provided spreadsheet to identify who spots structural weaknesses versus superficial issues.\n\n---\n\n### Trade\u2011off\n\n**Expect a 15\u202f%\u201320\u202f% drop in sprint velocity for the first three weeks.**  \nIf you measure productivity by PR merge count or lines of code, the toolkit will feel like friction. As engineers stop copy\u2011pasting AI output and start interrogating context pipelines, dependency trees, and security surfaces, delivery slows initially.\n\nAround week six, hot\u2011fix deployments decline, context rot stops accumulating, and mid\u2011level developers move from \u201cline\u2011cook\u201d tasks to genuine systems\u2011engineering responsibilities.\n\n---\n\n### File Details & Compatibility\n\n* **Formats:** Markdown (`.md`), printable PDF, OpenDocument Spreadsheet (`.ods`), Microsoft Excel (`.xlsx`).  \n* **License:** Creative Commons Attribution\u2011ShareAlike\u202f4.0 (CC\u202fBY\u2011SA\u202f4.0). Free to adapt, modify, and use internally without commercial fees.  \n* **Requirements:** Any plain\u2011text editor, spreadsheet viewer, and a team ready for honest code\u2011quality conversations.",
+        "slug": "ai-literacy-human-judgement-key-to-preparing-india-s-future-"
+      }
+    ]
   },
   "content_bank_used": {
     "hashnode": [
@@ -364,10 +377,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 09:45",
-    "spent": 46,
-    "queue_posts": 39,
-    "bank_posts": 30
+    "last_run": "2026-12-13 10:39",
+    "spent": 40,
+    "queue_posts": 32,
+    "bank_posts": 24
   },
   "repost_queue": [
     "telegram_channel",
