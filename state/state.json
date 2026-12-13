@@ -83,7 +83,7 @@
   },
   "last_run": {
     "article": 1797170783.6236658,
-    "social": 1797168477.1144176,
+    "social": 1797179353.8795178,
     "report": 1797175805.7852063,
     "devto": 1797170783.6236658,
     "hashnode": 1797177467.7600977,
@@ -137,7 +137,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797177462.3138084,
+  "heartbeat": 1797179348.1982343,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -155,7 +155,7 @@
       "affiliate_deals": 4,
       "telegraph": 3,
       "stars_paid_media": 3,
-      "social": 4,
+      "social": 5,
       "buttondown": 1,
       "star_subscriptions": 1,
       "suggested_posts": 1,
@@ -182,10 +182,10 @@
     }
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "35741d6410c725a3900cd00f565377396c9726b0",
+  "last_commit": "151a4cc328e739fbc2fa6853a9f9ff2bf37e7544",
   "update_offset": 965743895,
   "pending": [],
-  "last_master": 1797174329.84671,
+  "last_master": 1797177584.495495,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
