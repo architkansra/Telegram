@@ -1,4 +1,3 @@
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: Automation merch quote", "ts": "2026-12-13T03:05:30Z"}
 {"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Automation merch quote", "ts": "2026-12-13T03:05:30Z"}
 {"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Automation merch quote", "ts": "2026-12-13T03:05:40Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T03:06:00Z"}
@@ -398,3 +397,4 @@
 {"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "ts": "2026-12-13T05:11:54Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-13T05:13:29Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10566 chars)", "ts": "2026-12-13T05:13:33Z"}
+{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "23 pending items remind kiye", "ts": "2026-12-13T05:19:07Z"}
