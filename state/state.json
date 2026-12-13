@@ -99,7 +99,7 @@
     "itchio": 1797155139.4307976,
     "gumroad": 1796927996.5045595,
     "apify": 1797155139.4307976,
-    "rapidapi": 1797066822.4036257,
+    "rapidapi": 1797155139.4307976,
     "github_sponsors": 1797066822.4036257,
     "mini_app": 1797066822.4036257,
     "teepublic": 1797079752.614886,
@@ -156,7 +156,8 @@
       "suggested_posts": 1,
       "ads_revenue": 1,
       "itchio": 1,
-      "apify": 1
+      "apify": 1,
+      "rapidapi": 1
     },
     "posted": {
       "article": 1,
