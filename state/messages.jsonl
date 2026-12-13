@@ -1,51 +1,3 @@
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/80 (pause fill), queue total 7, bank total 0", "ts": "2026-12-13T15:02:22Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: India’s $814 Billion Comeback Faces a Test Beyond AI in 2027) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: The ADK Hello World on Gemma 4, From a 4 GB Laptop GPU [gemm) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: OpenAI's proof of the Extended Riemann Hypothesis passes lea) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: cambodia vs indonesia) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: eBay removes AI chatbot toys from its marketplace - Mashable) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: cavaliers vs warriors) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: OpenAI to finalise AI and data centre roadmap in Telangana -) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: Passive income systems) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: 13 december 2026 ko kya hai) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: Finance, AI, health: Test your business creativity with Edit) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: rohit sharma anniversary) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "medium", "work": "medium", "detail": "unknown fail: brains ne approve nahi kiya (topic: indonesia vs cambodia) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "manager_escalate", "id": "medium", "work": "medium", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-13T15:05:25Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10573 chars)", "ts": "2026-12-13T15:05:29Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T15:09:37Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T15:09:37Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T15:09:37Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T15:38:36Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T15:38:37Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T15:38:37Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI tools for passive income", "ts": "2026-12-13T15:45:07Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: U.S. tech giants issue warning about AI cryptograp - 6h window, sab content works isko use karenge", "ts": "2026-12-13T15:45:07Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:45:25Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:45:48Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:46:34Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:46:51Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:48:12Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:49:27Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:50:03Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:51:43Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:52:04Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:52:04Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:52:14Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:52:34Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:52:35Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:52:45Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:53:05Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:53:05Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:53:15Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:53:36Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:53:36Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:53:46Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:54:07Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:54:07Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:54:17Z"}
 {"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:54:37Z"}
@@ -398,3 +350,51 @@
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/4, hashnode 0/3, pinterest 0/3, telegraph 0/3, wordpress 0/3, bluesky 0/4, nostr 0/4, telegram_channel 0/3, stars_paid_media 0/3, affiliate_deals 0/3 - agli run me", "ts": "2026-12-13T19:10:12Z"}
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/4, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/4, nostr 0/4, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T19:12:35Z"}
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/4, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/4, nostr 0/4, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T19:15:03Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T19:23:53Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T19:23:53Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T19:23:53Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-13T19:25:10Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:26:39Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-13T19:26:39Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:27:01Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Amazon removes AI toys after outcry over safety - ", "ts": "2026-12-13T19:27:01Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:27:23Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Amazon removes AI toys after outcry over safety - ", "ts": "2026-12-13T19:27:23Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:28:33Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:28:34Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:28:34Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Amazon removes AI toys after outcry over safety - ", "ts": "2026-12-13T19:28:34Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:28:58Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Amazon removes AI toys after outcry over safety - ", "ts": "2026-12-13T19:28:58Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:29:31Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:30:21Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:31:24Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Amazon removes AI toys after outcry over safety - ", "ts": "2026-12-13T19:31:24Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:31:48Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Amazon removes AI toys after outcry over safety - ", "ts": "2026-12-13T19:31:48Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:33:27Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:34:57Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:36:08Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Amazon removes AI toys after outcry over safety - ", "ts": "2026-12-13T19:36:08Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:37:49Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Amazon removes AI toys after outcry over safety - ", "ts": "2026-12-13T19:37:49Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:38:46Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:39:34Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:39:45Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Amazon removes AI toys after outcry over safety - ", "ts": "2026-12-13T19:39:45Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:40:46Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Amazon removes AI toys after outcry over safety - ", "ts": "2026-12-13T19:40:46Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-13T19:41:58Z"}
+{"type": "posting_pause_fill", "id": "system", "work": "system", "detail": "posting pause - fill chal raha hai: queue 1/13 works full, bank fresh 0/13 works full", "ts": "2026-12-13T19:41:58Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 5/80 (pause fill), queue total 9, bank total 0", "ts": "2026-12-13T19:41:58Z"}
+{"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/4, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/4, nostr 0/4, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T19:41:59Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T19:42:04Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T19:42:04Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T19:42:04Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Content contains potentially misleading or unverified claims about Microsoft’s c", "ts": "2026-12-13T19:42:24Z"}
+{"type": "post_gate_remake", "id": "social", "work": "social", "detail": "final gate reject: Content lacks specific details or citations from the provided research sources; it reads as a generi - remake", "ts": "2026-12-13T19:43:25Z"}
+{"type": "drafted", "id": "social", "work": "social", "detail": "Post to social: Microsoft researchers caught AI agents dropping En", "ts": "2026-12-13T19:43:46Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4l6mguonb2n (8/8 keywords, 572 chars)", "ts": "2026-12-13T19:43:49Z"}
+{"type": "message", "id": "261213-194349-e037", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Post to social: Microsoft researchers caught AI agents dropping En", "ok": true, "detail": "", "ts": "2026-12-13T19:43:49Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-13T19:45:37Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (11024 chars)", "ts": "2026-12-13T19:45:41Z"}
