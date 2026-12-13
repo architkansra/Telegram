@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 06:03 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 124 | Events: 3 | autofix 4 / manual 1 / escalate 5
+Updated: 06:05 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 125 | Events: 3 | autofix 3 / manual 1 / escalate 6
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T23:13] plugsky: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-12T23:14] SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -43,6 +39,10 @@ Errors (ledger): 124 | Events: 3 | autofix 4 / manual 1 / escalate 5
   - manager action: pace fix skip (interval unknown)
 
 - [2026-12-13T00:28] pollinations: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T00:34] sambanova: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
