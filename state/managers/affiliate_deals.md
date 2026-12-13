@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 10:49 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 8 | autofix 0 / manual 0 / escalate 7
+Updated: 11:30 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 7 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (7 recent)
-
-- [2026-12-12T14:34] brains ne approve nahi kiya (topic: A Statement from Cryptography Researchers) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-12T19:45] brains ne approve nahi kiya (topic: Apple Store Employees Sign Customers Up for Auto-Renewing Tr) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
