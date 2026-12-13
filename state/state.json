@@ -76,7 +76,7 @@
   "last_run": {
     "article": 1797138362.313237,
     "social": 1797142386.078283,
-    "report": 1797145091.3540454,
+    "report": 1797148853.0516498,
     "devto": 1797138362.313237,
     "hashnode": 1797141593.2525206,
     "pinterest": 1797141593.2525206,
@@ -129,7 +129,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797145086.0726209,
+  "heartbeat": 1797148847.5639572,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -140,7 +140,7 @@
       "article": 2,
       "devto": 2,
       "bluesky": 2,
-      "report": 6,
+      "report": 7,
       "hashnode": 2,
       "pinterest": 2,
       "telegram_channel": 2,
@@ -155,10 +155,10 @@
     "last_link": {}
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "0b0aecb38b20c2593cee2720ecba627a905d33a3",
+  "last_commit": "72fb5f3acc43628c03029ab0dc1f70977be17e2e",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797141794.8356652,
+  "last_master": 1797148651.2259436,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
@@ -250,7 +250,10 @@
     "guru-tegh-bahadur-shaheedi-diwas-2026": 1797140818.0077047,
     "trail-blazers-vs-hawks": 1797141142.0644906,
     "ai-in-healthcare-needs-proper-regulation-the-astana-times": 1797141462.2837803,
-    "finance-ai-health-test-your-business-creativity-with-edition": 1797145085.4204686
+    "finance-ai-health-test-your-business-creativity-with-edition": 1797145085.4204686,
+    "neurips-2026-10-papers-worth-your-time-and-what-the-conferen": 1797147452.2656236,
+    "the-ceo-is-busy-his-ai-double-could-be-taking-the-meeting-in": 1797147639.1089413,
+    "beyond-trade-deal-ai-and-high-tech-core-to-india-us-ties-env": 1797147987.5671344
   },
   "ready_queue": {
     "devto": [
@@ -340,8 +343,8 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 06:58",
-    "spent": 4,
+    "last_run": "2026-12-13 07:55",
+    "spent": 5,
     "queue_posts": 9,
     "bank_posts": 4
   },
