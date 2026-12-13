@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 01:45 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 174 | Events: 3 | autofix 7 / manual 1 / escalate 2
+Updated: 02:08 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 171 | Events: 3 | autofix 7 / manual 1 / escalate 2
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T18:28] ollama: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T18:28] jina: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -44,4 +40,9 @@ Errors (ledger): 174 | Events: 3 | autofix 7 / manual 1 / escalate 2
 - [2026-12-13T19:25] llm7: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
+
+- [2026-12-13T20:26] SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: quota/key check karo - circuit breaker 5 min me auto-retry karega
+  - manager action: escalated: human deep-check pending
 
