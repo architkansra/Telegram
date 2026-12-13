@@ -81,7 +81,7 @@
   "last_run": {
     "article": 1797155139.4307976,
     "social": 1797155139.4307976,
-    "report": 1797158847.8094234,
+    "report": 1797162557.5457892,
     "devto": 1797155139.4307976,
     "hashnode": 1797158964.6965747,
     "pinterest": 1797158964.6965747,
@@ -134,7 +134,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797158959.2687833,
+  "heartbeat": 1797162552.2050219,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -145,7 +145,7 @@
       "article": 3,
       "devto": 3,
       "bluesky": 3,
-      "report": 9,
+      "report": 10,
       "hashnode": 3,
       "pinterest": 3,
       "telegram_channel": 3,
@@ -178,10 +178,10 @@
     }
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "2eab8ba12708e3ac1ed00d652069dd8dad9bba2e",
+  "last_commit": "2ed46998f9c7857f75dd685f85a16189760930e1",
   "update_offset": 965743895,
   "pending": [],
-  "last_master": 1797158575.2818496,
+  "last_master": 1797162072.319982,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
@@ -280,7 +280,10 @@
     "anthony-albanese-tells-ai-business-leaders-they-must-be-a-so": 1797157228.269013,
     "space-tech-beyond-rockets-ai-beyond-language-models-mela-ven": 1797157568.7400937,
     "indian-it-sector-eyes-opportunity-in-cyber-threat-remediatio": 1797158010.5709476,
-    "ai-literacy-human-judgement-key-to-preparing-india-s-future-": 1797158333.0008676
+    "ai-literacy-human-judgement-key-to-preparing-india-s-future-": 1797158333.0008676,
+    "mumbai-city-vs-east-bengal": 1797160710.6386502,
+    "patients-want-a-physician-in-the-loop-on-ai-eye-diagnoses-bu": 1797160899.2333698,
+    "rohit-sharma-anniversary": 1797161888.95528
   },
   "ready_queue": {
     "devto": [
@@ -377,10 +380,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 10:39",
-    "spent": 40,
-    "queue_posts": 32,
-    "bank_posts": 24
+    "last_run": "2026-12-13 11:38",
+    "spent": 5,
+    "queue_posts": 9,
+    "bank_posts": 5
   },
   "repost_queue": [
     "telegram_channel",
