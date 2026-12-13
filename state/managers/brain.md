@@ -1,26 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 11:44 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 150 | Events: 3 | autofix 4 / manual 1 / escalate 5
+Updated: 12:28 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 151 | Events: 3 | autofix 5 / manual 1 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T05:52] pollinations: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T05:52] llm7: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-13T05:52] SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: quota/key check karo - circuit breaker 5 min me auto-retry karega
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T05:56] deepseek: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T05:57] cohere: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -38,11 +21,28 @@ Errors (ledger): 150 | Events: 3 | autofix 4 / manual 1 / escalate 5
   - wajah (autofix): transient - agle run me auto-retry hoga
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
-- [2026-12-13T06:14] typhoon: HTTP 400
+- [2026-12-13T06:22] zai: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-13T06:22] typhoon: HTTP 400
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
-- [2026-12-13T06:14] pollinations: HTTP 503
+- [2026-12-13T06:23] sarvam: HTTP 400
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T06:32] ovh: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-13T06:53] pollinations: HTTP 503
   - wajah (autofix): transient - agle run me auto-retry hoga
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-13T06:58] council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo
+  - manager action: escalated: human deep-check pending
 
