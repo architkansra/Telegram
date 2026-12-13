@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 14:31 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 8 | autofix 0 / manual 0 / escalate 6
+Updated: 15:22 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 6 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (6 recent)
-
-- [2026-12-12T20:40] brains ne approve nahi kiya (topic: Littlewick: the pixel town that lives behind my windows [lin) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (5 recent)
 
 - [2026-12-12T22:29] brains ne approve nahi kiya (topic: Best AI tools deals) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -30,7 +25,7 @@ Errors (ledger): 6 | Events: 8 | autofix 0 / manual 0 / escalate 6
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
-- [2026-12-13T08:38] brains ne approve nahi kiya (topic: 'India Needs a World AI Mission' - Analytics India Magazine) - post BLOCK
+- [2026-12-13T09:37] brains ne approve nahi kiya (topic: trending tool: iDroid — Open an app. You're in iOS.) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
