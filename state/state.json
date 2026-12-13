@@ -74,7 +74,7 @@
     ]
   },
   "last_run": {
-    "article": 1797104793.0714312,
+    "article": 1797121376.1465213,
     "social": 1797118291.239916,
     "report": 1797118291.239916,
     "devto": 1797104793.0714312,
@@ -136,7 +136,8 @@
     "counts": {
       "mastodon": 1,
       "nostr": 1,
-      "medium": 1
+      "medium": 1,
+      "article": 1
     },
     "posted": {},
     "failed": {},
