@@ -1,19 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 05:13 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 13 | Events: 10 | autofix 0 / manual 0 / escalate 10
+Updated: 06:00 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 15 | Events: 9 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T14:44] Hashnode publish FAIL (API error) - agli run me retry
-Archive: drafts/hashnode/2026-12-12-144425-designing-an-agent-workflow-that-never-stops.md
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T15:15] brains ne approve nahi kiya (topic: Portable Markdown – A PDF Alternative) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T16:16] brains ne approve nahi kiya (topic: External Affairs Minister Jaishankar highlights potential of) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -55,5 +45,13 @@ Archive: drafts/hashnode/2026-12-12-144425-designing-an-agent-workflow-that-neve
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
+- [2026-12-12T23:52] brains ne approve nahi kiya (topic: I found re-used images in Alzheimer's papers) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
 
-⚠️ Aaj fails > posts - upar wale fails ki wajah yahi hai, pehla fix karo.
+- [2026-12-13T00:22] brains ne approve nahi kiya (topic: cristiano ronaldo al nassr) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
