@@ -1,25 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 00:48 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 174 | Events: 3 | autofix 5 / manual 1 / escalate 4
+Updated: 01:13 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 177 | Events: 3 | autofix 7 / manual 1 / escalate 2
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T17:51] cloudflare: HTTP 410
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T17:51] ovh: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-13T17:51] sambanova: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T18:23] kilo: ReadTimeout
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
 - [2026-12-13T18:28] ollama: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -42,6 +26,22 @@ Errors (ledger): 174 | Events: 3 | autofix 5 / manual 1 / escalate 4
   - manager action: pace fix skip (interval unknown)
 
 - [2026-12-13T19:09] groq: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-13T19:23] zai: ReadTimeout
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-13T19:25] nim: ReadTimeout
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-13T19:25] cohere: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-13T19:25] llm7: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
 
