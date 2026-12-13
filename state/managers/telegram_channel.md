@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 21:37 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 8 | autofix 0 / manual 0 / escalate 5
+Updated: 21:40 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 8 | autofix 0 / manual 0 / escalate 4
 
-## Fails & wajah (5 recent)
-
-- [2026-12-13T02:15] brains ne approve nahi kiya (topic: I made Claude play chess against Claude and one of them trap) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (4 recent)
 
 - [2026-12-13T04:06] brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
