@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 13:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 30 | Events: 2 | autofix 0 / manual 0 / escalate 10
+Updated: 13:27 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 31 | Events: 2 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T03:15] bomb file stale: 41 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: bot/watchdog dono rebuild karte hain - dono check karo
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T03:16] bomb file stale: 42 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 30 | Events: 2 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T07:00] bomb file stale: 43 min
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot/watchdog dono rebuild karte hain - dono check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T07:56] bomb file stale: 42 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: bot/watchdog dono rebuild karte hain - dono check karo
   - manager action: escalated: human deep-check pending
