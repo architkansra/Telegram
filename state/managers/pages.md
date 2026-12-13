@@ -1,17 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 20:08 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 2 | autofix 2 / manual 0 / escalate 2
+Updated: 20:32 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 2 | Events: 2 | autofix 0 / manual 0 / escalate 2
 
-## Fails & wajah (4 recent)
-
-- [2026-12-13T01:26] commit fail state/managers/expiry.md: HTTP 503
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
-
-- [2026-12-13T01:28] commit fail state/managers/telegraph_article.md: HTTP 503
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
+## Fails & wajah (2 recent)
 
 - [2026-12-13T04:08] commit fail state/managers/stars_paid_content.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
