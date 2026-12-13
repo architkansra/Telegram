@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: dev_to_article
 
-Updated: 07:59 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 4 | autofix 0 / manual 0 / escalate 7
+Updated: 08:43 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 0 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (7 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-12T07:20] post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -36,6 +36,11 @@ Errors (ledger): 7 | Events: 4 | autofix 0 / manual 0 / escalate 7
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T00:50] remake ke baad final gate down - bina voting post nahi hoga - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle dobara try karega
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T02:39] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle dobara try karega
   - manager action: escalated: human deep-check pending
