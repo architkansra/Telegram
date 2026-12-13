@@ -99,7 +99,8 @@
       "category": "setup",
       "since": "2026-12-11T09:18:43Z",
       "last_reminded": 1797077023.2531886,
-      "status": "open"
+      "status": "done",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "setup:pinterest:account watcher: published link dead/nahi khul raha (http 40",
@@ -653,6 +654,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-13T01:24:53Z",
+  "updated": "2026-12-13T01:27:00Z",
   "last_digest": 1797115551.9650686
 }
