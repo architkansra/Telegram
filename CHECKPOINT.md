@@ -3735,6 +3735,22 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R202 - HUMANIZER ab blader/humanizer skill pe (80k stars, MIT, 26 patterns)
+
+**User order:** "humanizer is a repo on github - check, use that repo for humanizer."
+
+**Repo:** blader/humanizer (github.com/blader/humanizer, 80k+ stars, MIT, v4.1.0) - "Agent skill that removes signs of AI-generated writing from text"
+
+**Vendored:**
+- skills/humanizer/SKILL.md (full skill, 33KB, 25+ patterns, before/after examples) + LICENSE (MIT, Siqi Chen)
+- skills/humanizer/DISTILLED.md (13KB) - saare 26 patterns ke Watch-for + Problem rules, free-tier brains ke liye condensed (sandbox live-test me 33KB system pe pollinations 413 aaya tha, distilled 13KB pass)
+
+**llm.py `_humanizer_system()` priority:** DISTILLED.md -> SKILL.md -> purane HUMANIZER_SYSTEM fallback. Cache module-level. Embedded-mode line appended (sirf final text return).
+
+**Live demo (distilled, asli wordpress draft):** "A content pipeline can fail when topics run dry, drafts arrive unfinished, or publishing depends on someone pressing a button. This setup handles all three, in the order I'd build it again." - title intact, 1965 -> 1800 chars.
+
+**Verify:** py_compile OK, bomb_scan 0, tests pass (skill load/cache/fallback/embedded-mode prompt, fail-open, truncation guard, <200 skip).
+
 ## R201 - HUMANIZER pass: saari bot writing insaan jaisi (fail-open, quota-safe)
 
 **User order:** "rep name humanizer use this repo as a medium so all the writing sound human in our all posts, try this result as demo here first then let's try."

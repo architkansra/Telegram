@@ -34,6 +34,32 @@ HUMANIZER_SYSTEM = (
     "6) Same language as input. Return ONLY the rewritten content, nothing else."
 )
 
+_HUMANIZER_SKILL_CACHE = ""
+
+
+def _humanizer_system() -> str:
+    global _HUMANIZER_SKILL_CACHE
+    if _HUMANIZER_SKILL_CACHE:
+        return _HUMANIZER_SKILL_CACHE
+    import os
+
+    base = os.path.dirname(os.path.abspath(__file__))
+    for name in ("DISTILLED.md", "SKILL.md"):
+        try:
+            path = os.path.join(base, "skills", "humanizer", name)
+            with open(path, encoding="utf-8") as handle:
+                skill = handle.read()
+            _HUMANIZER_SKILL_CACHE = (
+                skill
+                + "\n\nEMBEDDED MODE: Return ONLY the final rewritten text - no tells list, "
+                "no commentary, no markdown fences."
+            )
+            return _HUMANIZER_SKILL_CACHE
+        except Exception:
+            continue
+    _HUMANIZER_SKILL_CACHE = HUMANIZER_SYSTEM
+    return _HUMANIZER_SKILL_CACHE
+
 
 async def humanize(content: str, big: bool = False) -> str:
     import errorbox
@@ -42,9 +68,11 @@ async def humanize(content: str, big: bool = False) -> str:
         return content
     try:
         out = await brain(
-            "Humanize this content. Keep all facts/numbers/links/markdown exact:\n\n"
+            "Humanize this content using the skill above. Keep all facts, numbers, "
+            "links and markdown structure exact. Return ONLY the final rewritten "
+            "text, nothing else:\n\n"
             + content[:6000],
-            system=HUMANIZER_SYSTEM,
+            system=_humanizer_system(),
             big=big,
         )
     except Exception as exc:
