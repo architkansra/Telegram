@@ -102,7 +102,7 @@
     "github_sponsors": 1797066822.4036257,
     "mini_app": 1797066822.4036257,
     "teepublic": 1797079752.614886,
-    "mastodon": 1797138362.313237,
+    "mastodon": 1797155139.4307976,
     "nostr": 1797138362.313237,
     "medium": 1797138826.6158617
   },
@@ -136,7 +136,7 @@
   "today": {
     "date": "2026-12-13",
     "counts": {
-      "mastodon": 2,
+      "mastodon": 3,
       "nostr": 2,
       "medium": 2,
       "article": 3,
