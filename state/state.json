@@ -75,7 +75,7 @@
   },
   "last_run": {
     "article": 1797121376.1465213,
-    "social": 1797118291.239916,
+    "social": 1797131532.0128202,
     "report": 1797125612.5838246,
     "devto": 1797121376.1465213,
     "hashnode": 1797122123.5068092,
@@ -129,7 +129,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797128135.1843727,
+  "heartbeat": 1797131526.6121833,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -146,7 +146,8 @@
       "telegram_channel": 1,
       "affiliate_deals": 1,
       "telegraph": 1,
-      "stars_paid_media": 1
+      "stars_paid_media": 1,
+      "social": 1
     },
     "posted": {},
     "failed": {},
@@ -165,14 +166,20 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "I made Claude play chess against Claude and one of them trapped its own king [discuss]",
-    "until": 0,
-    "started_by": "mastodon",
+    "topic": "Automation merch quote",
+    "until": 1797152605.1626172,
+    "started_by": "pinterest",
     "used_by": [
+      "pinterest",
+      "telegraph",
+      "wordpress",
+      "bluesky",
+      "medium",
       "mastodon",
       "nostr",
       "buttondown",
-      "telegram_channel"
+      "telegram_channel",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -229,7 +236,13 @@
     "cavaliers-vs-warriors": 1797126950.7730038,
     "13-december-2026-ko-kya-hai": 1797127088.2096305,
     "indonesia-vs-cambodia": 1797127540.2370355,
-    "i-made-claude-play-chess-against-claude-and-one-of-them-trap": 1797128134.490271
+    "i-made-claude-play-chess-against-claude-and-one-of-them-trap": 1797128134.490271,
+    "india-s-814-billion-comeback-faces-a-test-beyond-ai-in-2027-": 1797129735.8068552,
+    "cambodia-vs-indonesia": 1797130414.9618871,
+    "openai-to-finalise-ai-and-data-centre-roadmap-in-telangana-e": 1797130677.0888207,
+    "the-adk-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu-gemma": 1797131004.496098,
+    "best-ai-tools-deals": 1797131341.4147215,
+    "passive-income-systems": 1797131525.8925197
   },
   "ready_queue": {
     "devto": [
@@ -319,10 +332,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 02:15",
-    "spent": 10,
-    "queue_posts": 10,
-    "bank_posts": 7
+    "last_run": "2026-12-13 03:12",
+    "spent": 29,
+    "queue_posts": 28,
+    "bank_posts": 17
   },
   "repost_queue": [
     "telegram_channel",
