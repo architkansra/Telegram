@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: newsletter_issue
 
-Updated: 09:46 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 09:48 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 1 | Events: 1 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
