@@ -1,10 +1,10 @@
-📊 MASTER REPORT — 14 Dec 2026, 03:02 IST (har 30 min) | build 137de60
+📊 MASTER REPORT — 14 Dec 2026, 03:32 IST (har 30 min) | build 137de60
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 18 min pehle
-🔁 Runs 24h: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua
+🤖 Bot: ALIVE (1 min pehle run)
+⚙️ Last Actions: in_progress, 49 min pehle
+🔁 Runs 24h: 0 ok / 0 fail / 24 cancel (24h) - 🔴 koi run success nahi hua
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
@@ -12,19 +12,19 @@
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
 🧠 Brain 24h: sab theek ✅
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky)
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky ✅ | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 397 errors (brain x168, no_draft x75, auditor x29) - auto-heal/repost cycle me
+🧯 Error budget (24h): 397 errors (brain x167, no_draft x75, auditor x29) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
    ⚠️ pending manual kaam: 14 (/reminders se list)
-   ⚠️ escalations pending (human/manual): telegram_channel x3, affiliate_deals x3, pages x3, itchio x3, brain x3, dev_to_article x3
+   ⚠️ escalations pending (human/manual): dev_to_article x3, hashnode x3, pinterest x3, telegraph x3, wordpress x3, telegraph_article x2
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -43,7 +43,7 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 3   | pinterest           | 0/5     | 🔴 0 of 5      | -         | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 4   | telegraph           | 0/4     | 🔴 0 of 3      | -         | -      | draft retry x10; gate reject x7            |
+   | 4   | telegraph           | 0/4     | 🔴 0 of 4      | -         | -      | draft retry x10; gate reject x7            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 5   | wordpress           | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x10; gate reject x7            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -57,9 +57,9 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 10  | buttondown          | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x6; gate reject x2             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 11  | telegram_channel    | 0/5     | 🔴 0 of 5      | -         | -      | gate reject x6; draft retry x6             |
+   | 11  | telegram_channel    | 0/5     | 🔴 0 of 5      | -         | -      | draft retry x6; gate reject x3             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 12  | stars_paid_media    | 0/4     | 🔴 0 of 3      | -         | -      | theek chal raha hai                        |
+   | 12  | stars_paid_media    | 0/4     | 🔴 0 of 4      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 13  | star_subscriptions  | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -67,11 +67,11 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 15  | ads_revenue         | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 16  | affiliate_deals     | 0/5     | 🔴 0 of 5      | -         | -      | gate reject x6; draft retry x6             |
+   | 16  | affiliate_deals     | 0/5     | 🔴 0 of 5      | -         | -      | draft retry x6; gate reject x3             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 17  | teepublic           | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 18  | itchio              | 0/1     | 🔴 0 of 1      | -         | -      | gate reject x6; draft retry x6             |
+   | 18  | itchio              | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x6; gate reject x3             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 19  | apify               | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -81,13 +81,13 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 22  | mini_app            | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   |     | TOTAL DIN           | 0       | 0 of 62       | -         | -      | aaj ka total (sab 19 works)                |
+   |     | TOTAL DIN           | 0       | 0 of 64       | -         | -      | aaj ka total (sab 19 works)                |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
 
 ━━━━━━━━━━━━━━━━━━━━
 
 💣 BOMBS 24h: koi error nahi (24h) ✅
-   events: manager_escalate x57, pace_behind x36, reserve_fail x27, radar_source x15, draft_retry x12
+   events: pace_behind x55, manager_escalate x33, reserve_fail x27, radar_source x18, draft_retry x12
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -116,16 +116,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 03:01 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 5/21 | Round: 161
+Updated: 03:32 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 2/21 | Round: 182
 
-### nim
-1. **Pre-flight validator pipeline** — har work ka output pehle schema lint + platform rule-engine (char limit, banned words, required fields, markdown sanity) se guzarta hai, fail hua toh auto-retry/quarantine bina kisi human ke
-2. **Cross-brain fingerprint dedup** — content hash + semantic embedding (last 50 posts/platform) se near-duplicate catch hota hai, duplicate mila toh auto-rewrite trigger ya skip
-3. **Dry-run API simulate** — real platform endpoint pe `dry_run=true` call maarte hain pehle, 4xx/validation error aaya toh post block + auto-fix loop chalta hai
-**Sabse badi gap:** koi unified pre-post guard layer nahi — brains ke outputs direct poster pe jaate hain bina ek common validation gate ke
-### groq
-**Top 4 hands‑free guard ideas (priority order)**  
-1. **Content‑level semantic checksum** – run every draft through a language‑model‑based validator that flags unlikely or nonsensical sentences before posting.  
+### plugsky
+1. **Smart contract auto-audit** – Deploy real-time Solidity checks on *every* post (blogs/devto) pre-publish to auto-detect typos, wrong links, or banned tags before hitting Telegram.  
+2. **AI trend guard** – Run a lightweight LLM (e.g., fine-tuned Llama 3) on *each* draft to verify content aligns with current market trends (e.g., "no outdated crypto terms") before auto-posting.  
+3. **Zero-approval kill switch** – Auto-pause *all* 21 brains if any single post fails 2+ consecutive quality checks (e.g., plagiarism score >90% or engagement metrics drop >20%).  
+**Most broken right now:** Manager reports are stuck at **30 mins for master** while others show "BANI" (0 mins) – this delay breaks the hands-free rhythm since master controls critical syncs.
+### pollinations
+1. **Pre-post validation gate:** Har draft ko auto-check karo—required format/length, broken links, duplicate content, missing claims/disclosures, platform rules; koi check fail ho to auto-hold, post nahi.  
+2. **Risk-based publish guard:** Unverified stats, risky claims, unusually high similarity, ya sudden account/content changes detect karke affected work ko auto-quarantine karo; clean works cycle chala sakte hain.  
 
 ━━━━━━━━━━━━━━━━━━━━
 
