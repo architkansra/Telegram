@@ -1,31 +1,30 @@
-📊 MASTER REPORT — 13 Dec 2026, 22:00 IST (har 30 min) | build 151a4cc
+📊 MASTER REPORT — 13 Dec 2026, 22:31 IST (har 30 min) | build 459f1ae
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🤖 Bot: ALIVE (1 min pehle run)
-⚙️ Last Actions: in_progress, 53 min pehle
+⚙️ Last Actions: in_progress, 28 min pehle
 🔁 Runs 24h: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 4 / failed 0 / draft 0 (planned ~72)
+📊 Aaj: posted 5 / failed 0 / draft 0 (planned ~72)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 171 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky ✅ | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama)
+🧠 Brain 24h: 🔴 169 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x171, no_draft x74, auditor x29) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x169, no_draft x85, auditor x27) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 53 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 75 (/reminders se list)
-   ⚠️ escalations pending (human/manual): nostr x3, telegram_channel x3, affiliate_deals x3, itchio x3, brain x3, dev_to_article x3
+   ⚠️ escalations pending (human/manual): hashnode x3, pinterest x3, telegraph x3, wordpress x3, mastodon x3, nostr x3
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -40,25 +39,25 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 1   | devto               | 0/6     | 🔴 0 of 4      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 2   | hashnode            | 0/5     | 🔴 0 of 4      | -         | -      | draft retry x16; gate reject x15           |
+   | 2   | hashnode            | 0/5     | 🔴 0 of 4      | -         | -      | draft retry x16; gate reject x9            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 3   | pinterest           | 0/5     | 🔴 0 of 4      | -         | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 4   | telegraph           | 0/4     | 🔴 0 of 3      | -         | -      | draft retry x16; gate reject x14           |
+   | 4   | telegraph           | 0/4     | 🔴 0 of 3      | -         | -      | draft retry x16; gate reject x12           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 5   | wordpress           | 0/1     | -             | ~3h       | -      | draft retry x18; gate reject x10           |
+   | 5   | wordpress           | 0/1     | -             | ~3h       | -      | draft retry x16; gate reject x10           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 6   | bluesky             | 0/6     | 🔴 0 of 4      | -         | -      | draft retry x18; gate reject x6            |
+   | 6   | bluesky             | 0/6     | 🔴 0 of 4      | -         | -      | draft retry x14; gate reject x6            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 7   | medium              | 0/5     | 🔴 0 of 4      | -         | -      | draft retry x18; gate reject x5            |
+   | 7   | medium              | 0/5     | 🔴 0 of 4      | -         | -      | draft retry x14; gate reject x5            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 8   | mastodon            | 0/6     | 🔴 0 of 4      | -         | -      | draft retry x18; gate reject x6            |
+   | 8   | mastodon            | 0/6     | 🔴 0 of 4      | -         | -      | draft retry x14; gate reject x9            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 9   | nostr               | 0/6     | 🔴 0 of 4      | -         | -      | draft retry x16; gate reject x6            |
+   | 9   | nostr               | 0/6     | 🔴 0 of 4      | -         | -      | draft retry x14; gate reject x9            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 10  | buttondown          | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x16; gate reject x5            |
+   | 10  | buttondown          | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x14; gate reject x4            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 11  | telegram_channel    | 0/5     | 🔴 0 of 4      | -         | -      | draft retry x12; gate reject x7            |
+   | 11  | telegram_channel    | 0/5     | 🔴 0 of 4      | -         | -      | draft retry x10; gate reject x10           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 12  | stars_paid_media    | 0/4     | 🔴 0 of 3      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -68,11 +67,11 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 15  | ads_revenue         | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 16  | affiliate_deals     | 0/5     | 🔴 0 of 4      | -         | -      | draft retry x12; gate reject x8            |
+   | 16  | affiliate_deals     | 0/5     | 🔴 0 of 4      | -         | -      | draft retry x10; gate reject x10           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 17  | teepublic           | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 18  | itchio              | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x12; gate reject x10           |
+   | 18  | itchio              | 0/1     | 🔴 0 of 1      | -         | -      | gate reject x13; draft retry x10           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 19  | apify               | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -87,8 +86,8 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x25, no_draft x12, audit_process x8
-   events: draft_retry x70, manager_escalate x67, radar_source x24, campaign_join x9, pace_override_stale x5
+💣 BOMBS 24h: 60 total - brain x28, no_draft x14, audit_process x8
+   events: draft_retry x84, manager_escalate x61, radar_source x20, campaign_join x9, pace_override_stale x4
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -117,13 +116,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 22:00 IST | Focus: DAILY TECH UPDATE - duniya ki nayi AI/tech/tools jo system ko better kar sakti hain | Independent reports: 1/21 | Round: 178
+Updated: 22:31 IST | Focus: WORLD/MARKET RADAR | Independent reports: 3/21 | Round: 163
 
-### plugsky
-1. Affiliate_deals x4 ka auto-validation: Deal expiry check + link test *pehle* post karo (400 total bombs mein se 7 expiry + 6 itchio/pinterest ka link break hoga)  
-2. Blog_article x1 + no_draft x74 ka pre-check: Draft existence + word count >500 check *before* publish (74+1 draft fail hoga)  
-3. Wordpress x4 + wordpress_post x2 ka template lock: Post type-specific HTML/CSS validation (4+2=6 errors aayenge)  
-**Most broken**: Brain x171 (171 errors) - manual suggestion review lag raha hai, har 30-min cycle mein 5-6 brain fails ho rahe hain (watchdog/manager reports BANI 31 min purani = auto-fail ho raha hai)
+### nim
+1. **Brain system theek karo** — 169 bombs matlab core decision engine fail ho raha, pehle ye fix karo warna sab kaam ruk jayega
+2. **No_draft pipeline automate karo** — 85 bombs content generation me, template-based auto-draft + fallback content source jodo hands-free
+3. **MediaTek WiFi vulnerability pe tech-security article series chalao** — trending security news, high SEO + affiliate potential, brain ko ye topic priority do
+4. **Manager reporting BANI jhooth bol rahe** — real-time bomb dashboard banao jo managers ko force kare true status dikhane ko
+**Sabse toota:** Brain (169 bombs) + no_draft (85) = 254 bombs sirf 2 sources se — core intelligence aur content pipeline dono mare pade hain, managers bhi jhooth bol rahe hain
+### groq
+**Top 4 hands‑free fixes (priority order)**  
 
 ━━━━━━━━━━━━━━━━━━━━
 
