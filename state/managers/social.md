@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 12:41 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 3 | autofix 0 / manual 0 / escalate 4
+Updated: 13:25 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 3 | Events: 3 | autofix 0 / manual 0 / escalate 3
 
-## Fails & wajah (4 recent)
-
-- [2026-12-12T17:12] social post remake par brains down - bina voting post nahi hoga
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle dobara try karega
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (3 recent)
 
 - [2026-12-12T20:08] social post gate dono baar reject: Duplicate or recycled-feeling content: The phrase 'search smuggling' and the concept of algorithmic bias are repeated fr
   - wajah (escalate): unknown reason - over to human/manual deep-check
