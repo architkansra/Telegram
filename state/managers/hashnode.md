@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 23:20 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 12 | autofix 0 / manual 0 / escalate 5
+Updated: 23:22 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 13 | autofix 0 / manual 0 / escalate 4
 
-## Fails & wajah (5 recent)
-
-- [2026-12-13T03:03] brains ne approve nahi kiya (topic: The ADK Hello World on Gemma 4, From a 4 GB Laptop GPU [gemm) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (4 recent)
 
 - [2026-12-13T05:29] brains ne approve nahi kiya (topic: OpenAI's proof of the Extended Riemann Hypothesis passes lea) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
