@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 01:45 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 10 | autofix 0 / manual 0 / escalate 5
+Updated: 02:08 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 8 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (5 recent)
+## Fails & wajah (6 recent)
 
 - [2026-12-13T03:59] brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -26,6 +26,11 @@ Errors (ledger): 5 | Events: 10 | autofix 0 / manual 0 / escalate 5
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T12:06] brains ne approve nahi kiya (topic: Can AI Replace Human Creativity? WPP COO Devika Bulchandani ) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T20:36] brains ne approve nahi kiya (topic: When will AI start improving itself recursively? - The Econo) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
