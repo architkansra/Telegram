@@ -72,7 +72,9 @@
       "b55c4e336b28b26e",
       "5f73905edd1da360",
       "92d95a261dd904f5",
-      "d3b8e7dee681ce3c"
+      "d3b8e7dee681ce3c",
+      "9da671bffa4f2c77",
+      "f957287fa431a5f0"
     ],
     "report": [
       "eecfdacd457f5c88"
@@ -80,7 +82,7 @@
     "itchio": []
   },
   "last_run": {
-    "article": 1797155139.4307976,
+    "article": 1797170783.6236658,
     "social": 1797168477.1144176,
     "report": 1797168477.1144176,
     "devto": 1797155139.4307976,
@@ -135,7 +137,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797168471.6332433,
+  "heartbeat": 1797170778.1447957,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -143,7 +145,7 @@
       "mastodon": 3,
       "nostr": 3,
       "medium": 3,
-      "article": 3,
+      "article": 4,
       "devto": 3,
       "bluesky": 3,
       "report": 11,
@@ -166,7 +168,7 @@
       "teepublic": 1
     },
     "posted": {
-      "article": 1,
+      "article": 2,
       "social": 2
     },
     "failed": {},
@@ -175,7 +177,7 @@
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4kjszbkxg2u"
     },
     "last_result_ts": {
-      "article": "2026-12-13T09:49:00Z",
+      "article": "2026-12-13T14:15:05Z",
       "social": "2026-12-13T13:31:41Z"
     }
   },
@@ -385,10 +387,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 13:27",
-    "spent": 23,
+    "last_run": "2026-12-13 14:06",
+    "spent": 22,
     "queue_posts": 21,
-    "bank_posts": 13
+    "bank_posts": 0
   },
   "repost_queue": [
     "telegram_channel",
