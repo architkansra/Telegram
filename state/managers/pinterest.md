@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 15:22 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 13 | Events: 12 | autofix 0 / manual 0 / escalate 10
+Updated: 15:24 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 13 | Events: 11 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
 
