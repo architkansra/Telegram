@@ -20,6 +20,42 @@ GITHUB_MODELS_URL = "https://models.inference.ai.azure.com/chat/completions"
 GITHUB_MODEL = "gpt-4o-mini"
 MAX_REVIEW_ROUNDS = 3
 
+HUMANIZER_SYSTEM = (
+    "You are the HUMANIZER of Saanchit Agents. You rewrite AI-generated content so it "
+    "reads 100% human-written. Rules: "
+    "1) Vary sentence length hard - short punches next to longer thoughts. "
+    "2) Kill AI tells: 'In today's', 'In the realm of', 'delve', 'landscape', 'moreover', "
+    "'furthermore', 'it's important to note', 'game-changer', 'unlock', 'leverage' (as verb), "
+    "'robust', 'seamless', 'harness', 'tapestry', 'navigate the world of'. "
+    "3) Add one specific honest imperfection - a doubt, a trade-off, a thing that annoyed you. "
+    "4) Use first person where natural, concrete numbers/names, no emoji spam, no bullet-point "
+    "walls - prose that breathes. "
+    "5) Keep every fact, number, link and the markdown structure EXACTLY as-is. "
+    "6) Same language as input. Return ONLY the rewritten content, nothing else."
+)
+
+
+async def humanize(content: str, big: bool = False) -> str:
+    import errorbox
+
+    if not content or len(content.strip()) < 200:
+        return content
+    try:
+        out = await brain(
+            "Humanize this content. Keep all facts/numbers/links/markdown exact:\n\n"
+            + content[:6000],
+            system=HUMANIZER_SYSTEM,
+            big=big,
+        )
+    except Exception as exc:
+        errorbox.record_event("humanize_fail", "humanizer", f"{type(exc).__name__}: {str(exc)[:100]} - original draft gaya")
+        return content
+    if not out or len(out.strip()) < max(200, int(len(content) * 0.5)):
+        errorbox.record_event("humanize_skip", "humanizer", "output chhota/cut hua - original draft gaya")
+        return content
+    errorbox.record_event("humanize_pass", "humanizer", f"draft humanize ho gaya ({len(content)} -> {len(out)} chars)")
+    return out
+
 _BRAIN_COOLDOWN: dict = {}
 _BRAIN_COOLDOWN_S = 300
 _BRAIN_TIMEOUT_COOLDOWN_S = 1800

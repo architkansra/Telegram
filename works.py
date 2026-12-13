@@ -243,7 +243,7 @@ async def make_ai_draft(work: Work, topic: str) -> str:
         "than competing content on the same topic."
     )
     try:
-        return await brain(prompt, system=system, big=big)
+        content = await brain(prompt, system=system, big=big)
     except Exception as exc:
         import errorbox
 
@@ -253,6 +253,9 @@ async def make_ai_draft(work: Work, topic: str) -> str:
             heal="agle attempt/run me dobara",
         )
         return ""
+    from llm import humanize
+
+    return await humanize(content, big=big)
 
 
 def effective_interval(work: Work) -> int:

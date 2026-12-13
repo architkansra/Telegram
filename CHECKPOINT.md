@@ -3735,6 +3735,20 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R201 - HUMANIZER pass: saari bot writing insaan jaisi (fail-open, quota-safe)
+
+**User order:** "rep name humanizer use this repo as a medium so all the writing sound human in our all posts, try this result as demo here first then let's try."
+
+**Demo (live, repo ke asli wordpress draft pe):** keyless brain se humanize - "I built this setup to fix all three, in the order I'd do it again" jaisi first-person baat, AI-tell words khatam. User-approved approach.
+
+**Wiring:**
+- llm.py: HUMANIZER_SYSTEM (6 rules - sentence-length variation, AI-tell kill list, ek honest imperfection, first-person, facts/links/markdown exact, same language) + `async def humanize(content, big)` 
+- works.py make_ai_draft: draft generate hone ke baad humanize() pass (posts ke liye big=False, articles ke liye big=True)
+- Guards: <200 chars skip (chhoti posts direct), brain fail -> original fail-open (posting nahi rukti), output original ka 50% se chhota -> truncation, original gaya
+- Events: humanize_pass / humanize_fail / humanize_skip
+
+**Verify:** py_compile OK, bomb_scan 0, 4 unit tests pass (normal/fail-open/truncation/skip) + live demo pehle se confirmed.
+
 ## R200 - HATMASTER Day-2 rollout: IndexNow + Medium + Mastodon + Nostr (22 works)
 
 **User order:** "day 2 jaro will do day 1 after you finish day 2" - 30-day FREE MARKETING MASTER PLAN ka Day-2 autopilot build (Day-1 manual user karega).
