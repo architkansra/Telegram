@@ -3735,6 +3735,13 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R210 (2026-12-13) — Directories #7-#8
+
+- #6 telegramindex.com: SKIPPED by user.
+- #7 telemetryapp.io: AUTO-INDEX (OSINT search engine, no submit needed - public channels auto-indexed).
+- #8 tgstat.com: SUBMITTED - "channel will appear in TGStat within 10 minutes". Biggest directory, highest value listing.
+- Next: #9 telemetr.io, #10 telegram-store.com, #11 adminhub.tools. Retry later: #1 telegramgroups.co (maintenance).
+
 ## R209 (2026-12-13) — Directories #4+#5 done
 
 - #4 tgmania.com: submitted for review (24h auto-review). Free basic listing confirmed.
