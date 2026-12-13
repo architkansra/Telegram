@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: mastodon
 
-Updated: 06:00 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 1 | Events: 3 | autofix 0 / manual 0 / escalate 1
+Updated: 06:03 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 4 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
 
