@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 05:13 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 7 | autofix 0 / manual 0 / escalate 8
+Updated: 06:00 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 5 | autofix 0 / manual 0 / escalate 8
 
 ## Fails & wajah (8 recent)
-
-- [2026-12-11T22:19] live manager: garbled - The post content is incomplete and poorly formatted, making it unreadable and unusable for readers.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed and replace it with a properly formatted, complete version if available.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T23:06] live manager: duplicate - Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4fnibbwws2l
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -41,6 +36,11 @@ Errors (ledger): 8 | Events: 7 | autofix 0 / manual 0 / escalate 8
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T22:29] brains ne approve nahi kiya (topic: Best AI tools deals) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T00:14] brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
