@@ -93,7 +93,7 @@
     "stars_paid_media": 1797155139.4307976,
     "star_subscriptions": 1797155139.4307976,
     "suggested_posts": 1797155139.4307976,
-    "ads_revenue": 1797066822.4036257,
+    "ads_revenue": 1797155139.4307976,
     "affiliate_deals": 1797141593.2525206,
     "printify": 1796992812.0855937,
     "itchio": 1797066822.4036257,
@@ -153,7 +153,8 @@
       "social": 3,
       "buttondown": 1,
       "star_subscriptions": 1,
-      "suggested_posts": 1
+      "suggested_posts": 1,
+      "ads_revenue": 1
     },
     "posted": {
       "article": 1,
