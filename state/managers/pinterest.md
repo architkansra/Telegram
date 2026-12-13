@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 18:14 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 11 | Events: 12 | autofix 0 / manual 0 / escalate 10
+Updated: 19:01 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 12 | Events: 14 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T01:52] brains ne approve nahi kiya (topic: bigg boss malayalam season 8 winner) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T02:53] brains ne approve nahi kiya (topic: cambodia vs indonesia) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 11 | Events: 12 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T12:28] brains ne approve nahi kiya (topic: పాకిస్తాన్ సూపర్ లీగ్) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T13:12] brains ne approve nahi kiya (topic: Indian enterprises understand AI skills, but governance rema) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
