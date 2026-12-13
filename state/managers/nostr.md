@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: nostr
 
-Updated: 18:04 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 9 | autofix 0 / manual 0 / escalate 4
+Updated: 18:07 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 3 | Events: 9 | autofix 0 / manual 0 / escalate 3
 
-## Fails & wajah (4 recent)
-
-- [2026-12-13T00:10] brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (3 recent)
 
 - [2026-12-13T03:43] brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
