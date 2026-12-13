@@ -709,7 +709,7 @@ async def _sarvam(messages: list, temperature: float, max_tokens: int) -> str:
         "sarvam",
         "https://api.sarvam.ai/v1/chat/completions",
         config.SARVAM_API_KEY,
-        "sarvam-m",
+        "sarvam-105b",
         messages,
         temperature,
         max_tokens,

@@ -3773,6 +3773,9 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
 
 **R219 ADDENDUM (same din) — RESERVE TANK FIRE-FIX:**
 User ne poochha "fill me backup system nahi chala rahe brain ka?" — sach: reserve WIRED tha par KABHI fire nahi hua (reserve_brain_used = 0 ever). 2 wajah: (1) SARVAM_API_KEY GitHub secret me hi nahi — sarvam tank khali, (2) kilo rotation + reserve dono me tha — rotation me fail → cooldown → reserve loop me _kilo cooldown check se khud reject. 7x "SABHII BRAINS DOWN" aaj (last 16:39 UTC) isi se. Fix: _kilo(force=True) reserve bypass + reserve_fail event (ab silent fail nahi). Verified: sab brains cooldown pe bhi kilo se output aaya.
+
+**R219b-2 (same din) — SARVAM 400 FIX:**
+User bola "sarvam key hai already" — sahi tha. `gh secret list` 403 de raha tha (App permission nahi), maine silent-fail ko "key missing" samajh liya — GALTI. errors.jsonl me `sarvam: HTTP 400` 7x aaj (last 16:58 UTC) = key kaam kar rahi hai, request reject ho rahi. Research: Sarvam /v1 endpoint pe purana `sarvam-m` model hat gaya — ab `sarvam-105b` (128K ctx, max 8192 output) hai. Fix: llm.py:712 "sarvam-m" -> "sarvam-105b". Messages content plain string hai (Sarvam array reject karta hai — humara safe). Lesson: secret list permission fail = khamosh khaali output; kabhi bhi "key missing" kaha to errors.jsonl se API-call evidence ke saath hi kaho.
 ## R218 (2026-12-13) — MANUAL PENDING A-TO-Z READY (deduplicated)
 
 - User: "a-to-z sabhi manual pending list ready kardo". Raw ledger me 75 open items the — par 64 of them DUPLICATE fix_orders the (telegraph x22, stars_paid_media x22, social x20 — har audit cycle wahi order dobara likh raha tha).
