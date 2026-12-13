@@ -1,22 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 18:02 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 161 | Events: 3 | autofix 3 / manual 1 / escalate 6
+Updated: 18:04 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 162 | Events: 3 | autofix 2 / manual 1 / escalate 7
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T12:00] llm7: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-13T12:04] SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: quota/key check karo - circuit breaker 5 min me auto-retry karega
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T12:06] cohere: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-13T12:11] pollinations: HTTP 413
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -45,4 +32,16 @@ Errors (ledger): 161 | Events: 3 | autofix 3 / manual 1 / escalate 6
 - [2026-12-13T12:29] ovh: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
+
+- [2026-12-13T12:34] cloudflare: HTTP 410
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T12:34] gemini: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-13T12:34] sambanova: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
 
