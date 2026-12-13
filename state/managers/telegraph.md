@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 16:25 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 17:08 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 9 | Events: 9 | autofix 0 / manual 0 / escalate 9
 
 ## Fails & wajah (9 recent)
-
-- [2026-12-12T22:14] brains ne approve nahi kiya (topic: I made Claude play chess against Claude and one of them trap) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T23:16] brains ne approve nahi kiya (topic: JD Vance to urge executives to expand profit-sharing amid AI) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -46,6 +41,11 @@ Errors (ledger): 9 | Events: 9 | autofix 0 / manual 0 / escalate 9
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T09:32] brains ne approve nahi kiya (topic: భారత్ వర్సెస్ శ్రీలంక) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T11:21] brains ne approve nahi kiya (topic: Patients want a physician in the loop on AI eye diagnoses, B) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
