@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 06:09 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 15 | Events: 7 | autofix 0 / manual 0 / escalate 10
+Updated: 06:52 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 16 | Events: 7 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T16:16] brains ne approve nahi kiya (topic: External Affairs Minister Jaishankar highlights potential of) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T17:00] brains ne approve nahi kiya (topic: Search smuggling: AI rigs its research to prove its point) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 15 | Events: 7 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T00:22] brains ne approve nahi kiya (topic: cristiano ronaldo al nassr) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T00:54] brains ne approve nahi kiya (topic: The Warning Signs Flashing Red About America’s Unprecedented) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
