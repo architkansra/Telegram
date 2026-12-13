@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 14:31 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 14 | autofix 0 / manual 0 / escalate 10
+Updated: 15:22 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 13 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (10 recent)
+## Fails & wajah (9 recent)
 
 - [2026-12-12T21:14] brains ne approve nahi kiya (topic: AI in the TMT sector: from experimentation to the question o) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -46,11 +46,6 @@ Errors (ledger): 10 | Events: 14 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T05:29] brains ne approve nahi kiya (topic: OpenAI's proof of the Extended Riemann Hypothesis passes lea) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T08:21] brains ne approve nahi kiya (topic: Students should not depend completely on AI: IISc professor ) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
