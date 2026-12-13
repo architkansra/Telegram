@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 07:05 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 3 | autofix 2 / manual 0 / escalate 8
+Updated: 07:45 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 3 | autofix 2 / manual 0 / escalate 7
 
-## Fails & wajah (10 recent)
-
-- [2026-12-11T23:44] commit_site_file fail state/managers/telegraph.md: RemoteProtocolError: Server disconnected without sending a response.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (9 recent)
 
 - [2026-12-12T00:58] commit fail state/managers/account_watcher.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
