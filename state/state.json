@@ -43,7 +43,8 @@
     "social": [
       "9e6210e44319b9f1",
       "b032b937c8309f53",
-      "e28bbb220fc25bfc"
+      "e28bbb220fc25bfc",
+      "87b0c4a064a0f1d4"
     ],
     "teepublic": [
       "e64e1e88cae73b58",
@@ -80,7 +81,7 @@
   },
   "last_run": {
     "article": 1797155139.4307976,
-    "social": 1797155139.4307976,
+    "social": 1797168477.1144176,
     "report": 1797162557.5457892,
     "devto": 1797155139.4307976,
     "hashnode": 1797158964.6965747,
@@ -134,7 +135,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797162552.2050219,
+  "heartbeat": 1797168471.6332433,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -152,7 +153,7 @@
       "affiliate_deals": 3,
       "telegraph": 2,
       "stars_paid_media": 2,
-      "social": 3,
+      "social": 4,
       "buttondown": 1,
       "star_subscriptions": 1,
       "suggested_posts": 1,
@@ -165,16 +166,16 @@
     },
     "posted": {
       "article": 1,
-      "social": 1
+      "social": 2
     },
     "failed": {},
     "draft": {},
     "last_link": {
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4k5jou3vr2l"
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4kjszbkxg2u"
     },
     "last_result_ts": {
       "article": "2026-12-13T09:49:00Z",
-      "social": "2026-12-13T09:51:43Z"
+      "social": "2026-12-13T13:31:41Z"
     }
   },
   "pace_mark": "2026-12-11",
@@ -206,7 +207,6 @@
     ]
   },
   "topic_blocklist": {
-    "openai-to-explore-setting-up-global-ai-centre-of-excellence-": 1797080024.0693398,
     "sustainable-ai-tools-frameworks-and-best-practices-in-2026-t": 1797083166.2299256,
     "claude-ai-secretly-reversed-human-memory-edits-what-was-it-t": 1797083262.6514237,
     "so-i-hired-an-ai-wife-the-atlantic": 1797085705.183307,
@@ -283,7 +283,11 @@
     "ai-literacy-human-judgement-key-to-preparing-india-s-future-": 1797158333.0008676,
     "mumbai-city-vs-east-bengal": 1797160710.6386502,
     "patients-want-a-physician-in-the-loop-on-ai-eye-diagnoses-bu": 1797160899.2333698,
-    "rohit-sharma-anniversary": 1797161888.95528
+    "rohit-sharma-anniversary": 1797161888.95528,
+    "how-ai-deepfakes-are-being-used-against-arab-women-al-jazeer": 1797166956.366723,
+    "indian-enterprises-understand-ai-skills-but-governance-remai": 1797167554.9717348,
+    "eliminate-surveys-using-ai-oura-shows-us-how-forbes": 1797167885.7461023,
+    "britain-s-burnham-heads-to-g20-with-ambitious-ai-aims-reuter": 1797168348.753132
   },
   "ready_queue": {
     "devto": [
@@ -380,10 +384,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 11:38",
-    "spent": 5,
-    "queue_posts": 9,
-    "bank_posts": 5
+    "last_run": "2026-12-13 13:27",
+    "spent": 23,
+    "queue_posts": 21,
+    "bank_posts": 13
   },
   "repost_queue": [
     "telegram_channel",
