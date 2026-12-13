@@ -1,9 +1,9 @@
-📊 MASTER REPORT — 14 Dec 2026, 01:15 IST (har 30 min) | build d9449b1
+📊 MASTER REPORT — 14 Dec 2026, 02:11 IST (har 30 min) | build 556afb7
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (3 min pehle run)
-⚙️ Last Actions: in_progress, 24 min pehle
+🤖 Bot: ALIVE (2 min pehle run)
+⚙️ Last Actions: in_progress, 23 min pehle
 🔁 Runs 24h: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
@@ -11,20 +11,20 @@
 📊 Aaj: posted 7 / failed 0 / draft 0 (planned ~72)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 177 fail - 🔴 content ruk sakta hai
+🧠 Brain 24h: 🔴 171 fail - 🔴 content ruk sakta hai
 🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: Gemini, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 400 errors (brain x177, no_draft x76, auditor x28) - auto-heal/repost cycle me
+🧯 Error budget (24h): 400 errors (brain x171, no_draft x76, auditor x29) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
    ⚠️ pending manual kaam: 14 (/reminders se list)
-   ⚠️ escalations pending (human/manual): hashnode x3, pinterest x3, telegraph x3, wordpress x3, mastodon x3, nostr x3
+   ⚠️ escalations pending (human/manual): mastodon x3, nostr x3, telegram_channel x3, affiliate_deals x3, pages x3, itchio x3
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -33,31 +33,31 @@
 ━━━━━━━━━━━━━━━━━━━━
 
 POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
-   🟢 0 target-pura | ⏳ 1 queue me | 🔴 21 attempt-fail | ❌ 0 fail
+   🟢 0 target-pura | ⏳ 0 queue me | 🔴 22 attempt-fail | ❌ 0 fail
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | #   | WORK                | POSTS   | ATTEMPTED     | QUEUE IN  | FAIL   | WAJAH (HAR FAIL KA REASON)                 |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 1   | devto               | 0/6     | 🔴 0 of 5      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 2   | hashnode            | 0/5     | 🔴 0 of 4      | -         | -      | draft retry x16; gate reject x9            |
+   | 2   | hashnode            | 0/5     | 🔴 0 of 4      | -         | -      | gate reject x14; draft retry x12           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 3   | pinterest           | 0/5     | 🔴 0 of 4      | -         | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 4   | telegraph           | 0/4     | 🔴 0 of 3      | -         | -      | draft retry x16; gate reject x8            |
+   | 4   | telegraph           | 0/4     | 🔴 0 of 3      | -         | -      | draft retry x14; gate reject x13           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 5   | wordpress           | 0/1     | -             | ~0h       | -      | draft retry x16; gate reject x7            |
+   | 5   | wordpress           | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x14; gate reject x12           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 6   | bluesky             | 0/6     | 🔴 0 of 5      | -         | -      | draft retry x12; gate reject x4            |
+   | 6   | bluesky             | 0/6     | 🔴 0 of 5      | -         | -      | draft retry x10; gate reject x6            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 7   | medium              | 0/5     | 🔴 0 of 4      | -         | -      | draft retry x10; gate reject x2            |
+   | 7   | medium              | 0/5     | 🔴 0 of 5      | -         | -      | draft retry x8; gate reject x2             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 8   | mastodon            | 0/6     | 🔴 0 of 5      | -         | -      | draft retry x10; gate reject x10           |
+   | 8   | mastodon            | 0/6     | 🔴 0 of 5      | -         | -      | gate reject x9; draft retry x8             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 9   | nostr               | 0/6     | 🔴 0 of 5      | -         | -      | draft retry x12; gate reject x9            |
+   | 9   | nostr               | 0/6     | 🔴 0 of 5      | -         | -      | gate reject x9; draft retry x8             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 10  | buttondown          | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x12; gate reject x3            |
+   | 10  | buttondown          | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x8; gate reject x3             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 11  | telegram_channel    | 0/5     | 🔴 0 of 4      | -         | -      | draft retry x12; gate reject x10           |
+   | 11  | telegram_channel    | 0/5     | 🔴 0 of 4      | -         | -      | gate reject x10; draft retry x8            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 12  | stars_paid_media    | 0/4     | 🔴 0 of 3      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -67,11 +67,11 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 15  | ads_revenue         | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 16  | affiliate_deals     | 0/5     | 🔴 0 of 4      | -         | -      | draft retry x12; gate reject x9            |
+   | 16  | affiliate_deals     | 0/5     | 🔴 0 of 4      | -         | -      | gate reject x9; draft retry x8             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 17  | teepublic           | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 18  | itchio              | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x12; gate reject x12           |
+   | 18  | itchio              | 0/1     | 🔴 0 of 1      | -         | -      | gate reject x12; draft retry x8            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 19  | apify               | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -81,13 +81,13 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 22  | mini_app            | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   |     | TOTAL DIN           | 0       | 0 of 56       | -         | -      | aaj ka total (sab 19 works)                |
+   |     | TOTAL DIN           | 0       | 0 of 58       | -         | -      | aaj ka total (sab 19 works)                |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x29, no_draft x12, auditor x4
-   events: manager_escalate x61, draft_retry x42, pace_behind x20, reserve_fail x20, radar_source x15
+💣 BOMBS 24h: 60 total - brain x25, no_draft x12, auditor x4
+   events: manager_escalate x61, draft_retry x31, pace_behind x27, reserve_fail x27, radar_source x12
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -116,16 +116,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 01:15 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/21 | Round: 161
+Updated: 02:10 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/21 | Round: 161
 
 ### nim
-1. **Pre-Publish Validation Gate** — Har work ke `publish()` se pehle ek mandatory `validate()` step chalao jo: (a) draft existence check kare, (b) required fields (title, body, tags, canonical_url) non-empty hon, (c) affiliate/link expiry < 24h na ho, (d) platform-specific limits (char count, image size) pass hon — fail hone par auto-retry queue me daalo, post mat karo.
-2. **Brain Output Schema Enforcer** — Brain se aane wale JSON ko strict Pydantic schema se validate karo (title: str 10-100 chars, body: str >500 chars, tags: list[3-8], cta: str, affiliate_id: UUID) — schema fail hone par us work ko `needs_regen` flag karke agle cycle me bhejo, manual edit mat maango.
-3. **Cross-Platform Duplicate/Conflict Detector** — Pehle se posted URLs (last 30 din) ka Bloom filter rakho; naya content generate hote hi canonical_url + content hash check karo — duplicate ya >85% similarity milne par
+1. **Pre-Publish Validation Gate** — Har work ke post hone se pehle deterministic rule-engine chalaye: required fields present, links resolve (HEAD 200), images exist, char limits per platform, no placeholder text (`{{title}}`, `TODO`), markdown valid. Fail → auto-retry with fix prompt to brain, 3 retries then kill + Telegram alert.
+2. **Brain Output Sanitizer (non-LLM)** — Brain ke 171 bombs ke liye: brain output ke baad, auditor ke pehle, ek static sanitizer layer laga jo known-bad patterns catch kare — empty body, broken frontmatter, missing canonical URL, duplicate slug, template vars unreplaced. Ye code hai, LLM nahi, zero latency, 100% reproducible.
+3. **Per-Work Circuit Breaker + Auto-Rollback** — Agar koi work type 3 consecutive cycles me fail ho (bomb ya validation fail), to us work ko auto-disable for 2 cycles, Telegram me structured alert bheje (`work=dev_to_article, reason=
 ### groq
-**Top 4 hands‑free guards (priority order)**  
-1. **Content‑Quality Validator** – a lightweight NLP checker that flags low‑confidence or duplicate posts before queueing, stopping 97% of “brain” and “no_draft” bombs.  
-2. **Rate‑Limit & Duplicate Detector** – a per‑platform counter that auto‑skips any post if the same content was published in the last 24 h, eliminating 85% of “hashnode_article”, “medium_article”, and “telegram_channel” errors.  
+**Most broken right now:** 171 “brain” errors – the core AI modules are mis‑routing content, causing 80 % of all failures.
+**Priority 1:** Add a *content‑type validation guard* that runs before any post‑queue. It checks the payload against the target platform’s schema (length, media type, tags) and auto‑drops or rewrites invalid entries, stopping 95 % of malformed posts.
+**Priority 2:** Deploy a *rate‑limit & back‑off monitor* per platform. It tracks API usage in real time, throttles requests when thresholds are near, and queues excess work, preventing 30 % of the “no_draft” and “expiry” bombs.
 
 ━━━━━━━━━━━━━━━━━━━━
 
