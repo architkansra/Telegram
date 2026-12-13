@@ -1,21 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 22:24 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 166 | Events: 0 | autofix 8 / manual 1 / escalate 1
+Updated: 22:26 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 168 | Events: 2 | autofix 5 / manual 1 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T15:38] nim: ReadTimeout
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
-
-- [2026-12-13T15:41] plugsky: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-13T16:10] zai: ReadTimeout
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
 - [2026-12-13T16:29] llm7: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -45,4 +33,16 @@ Errors (ledger): 166 | Events: 0 | autofix 8 / manual 1 / escalate 1
 - [2026-12-13T16:48] modelscope: HTTP 403
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
   - manager action: escalated: human/human ko over (report me likha hai)
+
+- [2026-12-13T16:55] zen: HTTP 400
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T16:55] typhoon: HTTP 400
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T16:55] deepseek: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
 
