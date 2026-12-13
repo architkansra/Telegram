@@ -35,6 +35,12 @@ def check_expiries(state: dict) -> None:
             record_error("expiry", f"{key} EXPIRED ({ts}) - re-auth karo warna kaam ruk jayega", heal="naya token banao")
         elif left < 48 * 3600:
             record_error("expiry", f"{key} {int(left // 3600)}h me expire hoga ({ts})", heal="naya token banao")
+        elif left < 30 * 86400:
+            record_error(
+                "expiry",
+                f"{key} {int(left // 86400)} din me expire hoga ({ts}) - pehle se plan karo",
+                heal="AMAR (long-life/refresh-token) version lagao ya re-auth schedule karo",
+            )
 
 
 async def check_links(links) -> None:

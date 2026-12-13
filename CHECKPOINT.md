@@ -3735,6 +3735,14 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R215 (2026-12-13) — HANDS-FREE PERMANENCE PACKAGE (baar-baar setup ka khatma)
+
+- Problem class: manual kaam owner ko yaad rakhna padta tha (Pinterest re-auth, keys, directory retries) + token expiry ki warning 48h pe aati thi (bahut der se).
+- 1. NEW MANUAL_ONCE.md (repo root): owner ka master manual list — OPEN items (Pinterest re-auth, MEDIUM_TOKEN, MASTODON_TOKEN, telegramgroups retry, digital product, Day-3 Meta app + Sender, Day-4 video) + DONE history (GSC/Bing/README/group/directories/amazon tag) + AMAR vs NASHVAR table + naye raste ka 4-sawal filter + FILTERED-OUT list (dobara research band).
+- 2. 30-din early expiry warning: errorbox.check_expiries + reminder expiry scan me <30*86400 tier — "X din me expire hoga - pehle se plan karo" (heal: AMAR/refresh-token version lagao). 48h urgent tier waisa hi.
+- 3. find-skills search (oauth token refresh, secrets rotation): koi trusted fit nahi mila — skip, in-repo expiry watch hi sahi tool (honest verdict).
+- Logic tests pass (EXPIRED / 48h / 30-din / theek-hai tiers). Bot ke existing pending_manual.json + reminders pe structure bana — duplicate nahi.
+
 ## R214 (2026-12-13) — WARMUP-TIMEOUT FIX (26 cancels ka asli root cause)
 
 - Janch: bot.yml ke saare runs ~55m20s pe CANCEL (24h me 26 cancel, 0 ok) — timeout-minutes: 55 hit ho raha tha. Jab posting_pause ON, warmup PAUSE_FILL_MINUTES=38 tak spin karta hai (unlimited budget), fir main cycle ~17min + state-commit step kabhi nahi pahunchta = fill ki mehnat bhi cancel.
