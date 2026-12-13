@@ -200,7 +200,7 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "India AI Fest 2027 Logo Unveiled, Sets the Stage for a National AI Platform - DD News",
+    "topic": "AI Can't Make Your Hardest Calls: 4 Ways Leaders Can Own Them - Forbes",
     "until": 0,
     "started_by": "hashnode",
     "used_by": [
@@ -209,9 +209,6 @@
     ]
   },
   "topic_blocklist": {
-    "getting-chatgpt-and-other-ai-chatbots-to-be-emotionally-calm": 1797117244.0713828,
-    "jd-vance-to-urge-executives-to-expand-profit-sharing-amid-ai": 1797117372.0965035,
-    "ask-hn-what-are-your-favorite-niche-books": 1797117509.7216976,
     "where-we-live-and-where-we-don-t": 1797117717.2819407,
     "i-found-re-used-images-in-alzheimer-s-papers": 1797119573.308986,
     "when-life-happens-and-the-creativity-stops-devjournal": 1797120509.388928,
@@ -267,7 +264,8 @@
     "what-is-neuralese-why-microsoft-is-worried-about-how-ai-agen": 1797194311.842234,
     "billionaire-meta-ai-chief-taunts-mercor-as-google-pauses-wor": 1797196985.1943536,
     "ask-hn-what-are-you-optimistic-about": 1797197395.8217485,
-    "india-ai-fest-2027-logo-unveiled-sets-the-stage-for-a-nation": 1797200637.3316705
+    "india-ai-fest-2027-logo-unveiled-sets-the-stage-for-a-nation": 1797200637.3316705,
+    "ai-can-t-make-your-hardest-calls-4-ways-leaders-can-own-them": 1797204020.738577
   },
   "ready_queue": {
     "devto": [
@@ -364,8 +362,8 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 22:23",
-    "spent": 2,
+    "last_run": "2026-12-13 23:20",
+    "spent": 1,
     "queue_posts": 7,
     "bank_posts": 3
   },
