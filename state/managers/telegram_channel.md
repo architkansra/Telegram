@@ -1,27 +1,6 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 02:40 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 3 | autofix 0 / manual 0 / escalate 4
+Updated: 03:00 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 0 | Events: 3 | autofix 0 / manual 0 / escalate 0
 
-## Fails & wajah (4 recent)
-
-- [2026-12-13T04:06] brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T05:52] brains ne approve nahi kiya (topic: trail blazers vs hawks) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T09:20] brains ne approve nahi kiya (topic: Students should not depend completely on AI: IISc professor ) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T10:38] brains ne approve nahi kiya (topic: AI literacy, human judgement key to preparing India’s future) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
+## Koi fail nahi ✅
