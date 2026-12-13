@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 05:13 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 13 | Events: 7 | autofix 0 / manual 0 / escalate 10
+Updated: 06:00 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 13 | Events: 6 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T23:22] live manager: repeat-flag 2x (garbled) - brains ke bina auto-delete
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: garbled post delete - repeat escalation
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-11T23:40] brains ne approve nahi kiya (topic: Draft run of show: Responsible AI: A Transformation That Bel) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 13 | Events: 7 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-12T22:25] brains ne approve nahi kiya (topic: patna khan sir accident) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T00:12] brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
