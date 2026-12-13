@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 14:31 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 12 | Events: 9 | autofix 0 / manual 0 / escalate 10
+Updated: 15:22 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 13 | Events: 12 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T22:11] brains ne approve nahi kiya (topic: When Life Happens and the Creativity Stops [devjournal]) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T23:14] brains ne approve nahi kiya (topic: Getting ChatGPT And Other AI Chatbots To Be Emotionally Calm) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 12 | Events: 9 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T07:37] brains ne approve nahi kiya (topic: NeurIPS 2026: 10 Papers Worth Your Time (and What the Confer) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T09:16] brains ne approve nahi kiya (topic: AI can speed up stroke diagnosis, reduce treatment delays: E) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
