@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 22:01 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 13 | autofix 0 / manual 0 / escalate 6
+Updated: 22:24 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 17 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (6 recent)
-
-- [2026-12-13T02:42] brains ne approve nahi kiya (topic: India’s $814 Billion Comeback Faces a Test Beyond AI in 2027) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (5 recent)
 
 - [2026-12-13T03:03] brains ne approve nahi kiya (topic: The ADK Hello World on Gemma 4, From a 4 GB Laptop GPU [gemm) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
