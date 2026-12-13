@@ -1,6 +1,6 @@
 # 🧑‍💼 MANAGER: setup
 
-Updated: 02:38 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 02:40 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 14 | Events: 2 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
