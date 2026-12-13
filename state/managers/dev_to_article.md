@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: dev_to_article
 
-Updated: 11:44 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 4 | autofix 0 / manual 0 / escalate 7
+Updated: 12:28 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 4 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (7 recent)
-
-- [2026-12-12T16:09] post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The opening paragraph rephrases the same 'drowning in solved problems' theme from the original dev.to article 'How I Reduc 
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-12T16:59] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
