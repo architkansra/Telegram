@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 08:52 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 135 | Events: 3 | autofix 5 / manual 1 / escalate 4
+Updated: 08:55 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 136 | Events: 3 | autofix 5 / manual 1 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T02:45] llm7: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-13T02:57] kilo: ReadTimeout
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -43,6 +39,10 @@ Errors (ledger): 135 | Events: 3 | autofix 5 / manual 1 / escalate 4
   - manager action: pace fix skip (interval unknown)
 
 - [2026-12-13T03:21] kilo: HTTP 504
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-13T03:23] cohere: HTTP 502
   - wajah (autofix): transient - agle run me auto-retry hoga
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
