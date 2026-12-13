@@ -1,19 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 08:43 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 08:46 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 27 | Events: 3 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T00:31] live_manager stale: file bani hi nahi
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: bot run me live_manager run ho nahi raha - main.py wiring check karo
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T00:31] suggestion_manager stale: file bani hi nahi
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: bot run me suggestion_manager run ho nahi raha - main.py wiring check karo
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T00:31] main_audit stale: file bani hi nahi
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +43,15 @@ Errors (ledger): 28 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-13T02:26] watchdog stale: 49 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T03:15] bomb file stale: 41 min
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot/watchdog dono rebuild karte hain - dono check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T03:16] bomb file stale: 42 min
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot/watchdog dono rebuild karte hain - dono check karo
   - manager action: escalated: human deep-check pending
 
