@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 09:40 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 141 | Events: 3 | autofix 3 / manual 2 / escalate 5
+Updated: 09:44 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 142 | Events: 3 | autofix 4 / manual 2 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T03:48] pollinations: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T03:48] modelscope_kimi: HTTP 403
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
@@ -45,4 +41,8 @@ Errors (ledger): 141 | Events: 3 | autofix 3 / manual 2 / escalate 5
 - [2026-12-13T04:02] cohere: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
+
+- [2026-12-13T04:13] kilo: ReadTimeout
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
