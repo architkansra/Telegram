@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: dev_to_article
 
-Updated: 22:01 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 4 | autofix 0 / manual 0 / escalate 6
+Updated: 22:24 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 1 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (6 recent)
-
-- [2026-12-13T02:39] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle dobara try karega
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (5 recent)
 
 - [2026-12-13T07:19] post gate dono baar reject (remake ke baad bhi): Duplicate phrasing: The statement 'When I stopped anthropomorphizing the tool and started treating it like a build step that requires clean inputs and 
   - wajah (escalate): unknown reason - over to human/manual deep-check
