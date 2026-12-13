@@ -590,8 +590,8 @@ async def _generic_brain(name: str, url: str, key: str, model: str, messages: li
     return ""
 
 
-async def _kilo(messages: list, temperature: float, max_tokens: int) -> str:
-    if not _cooldown_ok("kilo"):
+async def _kilo(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
+    if not force and not _cooldown_ok("kilo"):
         return ""
     return await _generic_brain(
         "kilo",
@@ -1129,11 +1129,14 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
             return text
     if _reserve_needed():
         for res_name in _RESERVE_BRAINS:
-            res_fn = _BRAIN_CALLS.get(res_name)
-            if not res_fn:
-                continue
             try:
-                text = final_text(await res_fn(messages, 0.8, max_tok))
+                if res_name == "kilo":
+                    text = final_text(await _kilo(messages, 0.8, max_tok, force=True))
+                else:
+                    res_fn = _BRAIN_CALLS.get(res_name)
+                    if not res_fn:
+                        continue
+                    text = final_text(await res_fn(messages, 0.8, max_tok))
             except Exception:
                 continue
             if text:
@@ -1145,6 +1148,13 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
                     "baaki rotation brains cooldown me the - reserve tank activate hua",
                 )
                 return text
+        import errorbox
+
+        errorbox.record_event(
+            "reserve_fail",
+            "kilo+sarvam",
+            "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo",
+        )
     import errorbox
 
     errorbox.record_error(
