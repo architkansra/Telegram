@@ -105,7 +105,7 @@
     "rapidapi": 1797155139.4307976,
     "github_sponsors": 1797155139.4307976,
     "mini_app": 1797155139.4307976,
-    "teepublic": 1797079752.614886,
+    "teepublic": 1797168477.1144176,
     "mastodon": 1797155139.4307976,
     "nostr": 1797155139.4307976,
     "medium": 1797158396.272847
@@ -162,7 +162,8 @@
       "apify": 1,
       "rapidapi": 1,
       "github_sponsors": 1,
-      "mini_app": 1
+      "mini_app": 1,
+      "teepublic": 1
     },
     "posted": {
       "article": 1,
