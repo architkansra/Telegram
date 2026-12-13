@@ -75,7 +75,7 @@
   },
   "last_run": {
     "article": 1797138362.313237,
-    "social": 1797131532.0128202,
+    "social": 1797142386.078283,
     "report": 1797138939.5168748,
     "devto": 1797138362.313237,
     "hashnode": 1797141593.2525206,
@@ -129,7 +129,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797141587.9085157,
+  "heartbeat": 1797142380.7332807,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -147,7 +147,7 @@
       "affiliate_deals": 2,
       "telegraph": 1,
       "stars_paid_media": 1,
-      "social": 1
+      "social": 2
     },
     "posted": {},
     "failed": {},
@@ -155,10 +155,10 @@
     "last_link": {}
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "6e6e5f0aa36fbe79ff3c3f88d546a764a6fd5086",
+  "last_commit": "0b0aecb38b20c2593cee2720ecba627a905d33a3",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797138813.6829073,
+  "last_master": 1797141794.8356652,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
