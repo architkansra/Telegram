@@ -3735,6 +3735,17 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R214 (2026-12-13) — WARMUP-TIMEOUT FIX (26 cancels ka asli root cause)
+
+- Janch: bot.yml ke saare runs ~55m20s pe CANCEL (24h me 26 cancel, 0 ok) — timeout-minutes: 55 hit ho raha tha. Jab posting_pause ON, warmup PAUSE_FILL_MINUTES=38 tak spin karta hai (unlimited budget), fir main cycle ~17min + state-commit step kabhi nahi pahunchta = fill ki mehnat bhi cancel.
+- warmup.py fix:
+  1. PAUSE_FILL_MINUTES 38 -> 20 (default) — warmup + main cycle ab 55min me fit.
+  2. Idle-break: paused loop me ek poore pass me spent==before to break — brains cooldown pe bekaar spin band.
+  3. _bank_count() ab sirf FRESH bank files ginta hai (pehle used bhi ginta tha — all-used bank wale works ka refill hamesha skip, pause kabhi nahi uthta). _fresh_bank_count reuse.
+- Effect: har 30-min cycle ab complete hoga (warmup fill -> cycle -> state commit), queue+bank har run me bharenge, pause uthne layak bhara hua milega.
+- State at fix time: queue 8 works/11 drafts (devto 5, hashnode 2, wordpress/buttondown/telegraph/itchio 1 each, telegram_channel+bluesky 0), bank fresh 0 (7 used-archive files), posting_pause ON.
+- R213 (brain quota cooldown) iske saath milke fill resume karega — agle 2-3 cycle me "QUEUE AUR BANK FULL" + posting resume expected.
+
 ## R213 (2026-12-13) — BRAIN-CHAIN FIX (posting-failure core repair)
 
 - Root cause of "aaj posting kyun nahi hui": 400 error events in state/errors.jsonl — brain x165 (sambanova/ollama/pollinations/jina/deepseek HTTP 402 quota-dead; gemini/ovh/plugsky 429; cloudflare 410 gone; typhoon 400 dead), no_draft x66, auditor x35, setup x16 (MEDIUM_TOKEN/MASTODON_TOKEN missing), pinterest x11 (token expired). Result: sirf 2 posts (article 1, social 1) vs ~72 planned.
