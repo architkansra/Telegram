@@ -1,16 +1,3 @@
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Search smuggling: AI rigs its research to prove its point) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T17:00:18Z"}
-{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Detecting unreported random number generation in scientific ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T17:03:34Z"}
-{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T17:04:04Z"}
-{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T17:05:07Z"}
-{"type": "error", "work": "social", "detail": "social post remake par brains down - bina voting post nahi hoga", "heal": "agli cycle dobara try karega", "ts": "2026-12-12T17:12:05Z"}
-{"type": "error", "work": "audit_process", "detail": "affiliate_deals — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T17:13:15Z"}
-{"type": "error", "work": "audit_process", "detail": "telegram_channel — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T17:13:15Z"}
-{"type": "error", "work": "devto", "detail": "live manager: garbled - The post is abruptly cut off mid‑sentence and code snippet, making it unreadable and unusable.", "heal": "Remove the incomplete post from the live feed.", "ts": "2026-12-12T17:13:48Z"}
-{"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — incomplete/truncated content visible to readers", "heal": "Complete the cut-off sentence and any missing sections, or remove the incomplete post until fully published", "ts": "2026-12-12T17:18:52Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 42 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-12T17:34:55Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-12T17:37:12Z"}
-{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-12T17:37:12Z"}
-{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-12T17:37:29Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-12T17:46:49Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: borussia dortmund vs fc augsburg standings) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T17:50:47Z"}
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Semiconductor and AI Revolution - Press Information Bureau) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T17:55:04Z"}
@@ -397,4 +384,17 @@
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-13T07:10:24Z"}
 {"type": "error", "work": "brain", "detail": "kilo: HTTP 502", "heal": "", "ts": "2026-12-13T07:10:38Z"}
 {"type": "error", "work": "pages", "detail": "commit fail state/reminders/latest.md: HTTP 409", "heal": "", "ts": "2026-12-13T07:11:04Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 26 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-13T07:36:37Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-13T07:17:39Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate phrasing: The statement 'When I stopped anthropomorphizing the tool and started treating it like a build step that requires clean inputs and - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T07:19:03Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The excerpt includes precise performance claims—60–70% lower latency, 85–90% accuracy, and 10–15%/25–35% fairness results—but cites no studies, system - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T07:24:33Z"}
+{"type": "error", "work": "hashnode_article", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-13T07:34:24Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-13T07:36:38Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-13T07:36:38Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: NeurIPS 2026: 10 Papers Worth Your Time (and What the Confer) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T07:37:32Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-13T07:39:07Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: The CEO is busy. His AI double could be taking the meeting -) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T07:40:39Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-13T07:46:26Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Beyond Trade Deal, AI And High-Tech Core To India-US Ties: E) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T07:46:27Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-13T07:53:13Z"}
+{"type": "error", "work": "wordpress_post", "detail": "remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-13T07:55:06Z"}
+{"type": "error", "work": "auditor", "detail": "bomb file stale: 42 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-13T07:56:29Z"}
