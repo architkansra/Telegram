@@ -91,7 +91,7 @@
     "buttondown": 1797155139.4307976,
     "telegram_channel": 1797141593.2525206,
     "stars_paid_media": 1797155139.4307976,
-    "star_subscriptions": 1797066822.4036257,
+    "star_subscriptions": 1797155139.4307976,
     "suggested_posts": 1797066822.4036257,
     "ads_revenue": 1797066822.4036257,
     "affiliate_deals": 1797141593.2525206,
@@ -151,7 +151,8 @@
       "telegraph": 2,
       "stars_paid_media": 2,
       "social": 3,
-      "buttondown": 1
+      "buttondown": 1,
+      "star_subscriptions": 1
     },
     "posted": {
       "article": 1,
