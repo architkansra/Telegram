@@ -1,99 +1,101 @@
-📊 MASTER REPORT — 13 Dec 2026, 05:05 IST (har 30 min) | build 90d9628
+📊 MASTER REPORT — 13 Dec 2026, 06:02 IST (har 30 min) | build 00db5de
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (4 min pehle run)
-⚙️ Last Actions: in_progress, 47 min pehle
+🤖 Bot: ALIVE (10 min pehle run)
+⚙️ Last Actions: in_progress, 48 min pehle
 🔁 Runs 24h: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua
 ⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 11 / failed 1 / draft 1 (planned ~55)
+📊 Aaj: posted 0 / failed 0 / draft 0 (planned ~72)
 💰 Earnings: gumroad: 0, buttondown_subs: 0, printify: 0
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 105 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky)
+🧠 Brain 24h: 🔴 109 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 2 members
 📧 Newsletter: 0 subscribers
-🧯 Error budget (24h): 333 errors (brain x105, no_draft x38, audit_process x28) - auto-heal/repost cycle me
+🧯 Error budget (24h): 344 errors (brain x109, no_draft x36, audit_process x26) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🕵️ AUDITOR: 19🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 47 min purani - 15-min cycle miss ho raha hai
-   ⚠️ pending manual kaam: 77 (/reminders se list)
-   🔴 bomb tracker 47 min purani - rebuild nahi ho raha
-   ⚠️ escalations pending (human/manual): pinterest x3, telegraph x3, wordpress x3, bluesky x3, buttondown x3, telegram_channel x3
+🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
+   ⚠️ pending manual kaam: 76 (/reminders se list)
+   🔴 bomb tracker file missing - rebuild nahi ho raha
+   ⚠️ escalations pending (human/manual): bluesky x3, devto x3, hashnode x3, pinterest x3, telegraph x3, wordpress x3
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🧑‍💼 MANAGERS (1 works me dikkat, 3 theek):
-   🔴 hashnode (5/day): 0✓/1✗
-   🟢 Theek: devto (6/day), bluesky (6/day), telegram_channel (5/day)
-   🔗 devto (6/day): 1✓ - https://dev.to/saanchit_kannsra_bbc5b7df/sustainable-ai-tools-framewor
-   🔗 bluesky (6/day): 2✓ - https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4i7yj75f22
+🧑‍💼 MANAGERS: sab 22 works theek ✅
 
 ━━━━━━━━━━━━━━━━━━━━
 
 POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
-   🟢 0 target-pura | ⏳ 0 queue me | 🔴 16 attempt-fail | ❌ 1 fail
+   🟢 0 target-pura | ⏳ 17 queue me | 🔴 5 attempt-fail | ❌ 0 fail
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | #   | WORK                | POSTS   | ATTEMPTED     | QUEUE IN  | FAIL   | WAJAH (HAR FAIL KA REASON)                 |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 1   | devto               | 1/6     | 1 of 5        | -         | -      | kharab live post x19; gate reject x1       |
+   | 1   | devto               | 0/6     | 🔴 0 of 1      | -         | -      | kharab live post x22; gate reject x1       |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 2   | hashnode            | 0/5     | 🔴 0 of 4      | -         | x1     | gate reject x15; draft retry x12           |
+   | 2   | hashnode            | 0/5     | -             | ~0h       | -      | gate reject x20                            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 3   | pinterest           | 0/5     | 🔴 0 of 4      | -         | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
+   | 3   | pinterest           | 0/5     | -             | ~0h       | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 4   | telegraph           | 0/4     | 🔴 0 of 4      | -         | -      | draft retry x12; gate reject x11 +1 more   |
+   | 4   | telegraph           | 0/4     | -             | ~1h       | -      | gate reject x14; kharab live post x5 +1 mo |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 5   | wordpress           | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x14; gate reject x9            |
+   | 5   | wordpress           | 0/1     | -             | ~19h      | -      | gate reject x12; draft retry x4            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 6   | bluesky             | 2/6     | 2 of 5        | -         | -      | draft retry x14; gate reject x8            |
+   | 6   | bluesky             | 0/6     | 🔴 0 of 1      | -         | -      | gate reject x12; draft retry x4            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 7   | buttondown          | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x14; gate reject x8            |
+   | 7   | medium              | 0/5     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 8   | telegram_channel    | 1/5     | 1 of 4        | -         | -      | draft retry x12; gate reject x9 +1 more    |
+   | 8   | mastodon            | 0/6     | 🔴 0 of 1      | -         | -      | gate reject x3                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 9   | stars_paid_media    | 0/4     | 🔴 0 of 4      | -         | -      | kharab live post x7; gate reject x1        |
+   | 9   | nostr               | 0/6     | 🔴 0 of 1      | -         | -      | gate reject x3                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 10  | star_subscriptions  | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 10  | buttondown          | 0/1     | -             | ~9h       | -      | gate reject x13; draft retry x4            |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 11  | suggested_posts     | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 11  | telegram_channel    | 0/5     | -             | ~0h       | -      | gate reject x10; kharab live post x5 +1 mo |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 12  | ads_revenue         | 0/1     | 🔴 0 of 1      | -         | -      | gate reject x3                             |
+   | 12  | stars_paid_media    | 0/4     | -             | ~1h       | -      | kharab live post x5; gate reject x1        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 13  | affiliate_deals     | 0/5     | 🔴 0 of 4      | -         | -      | draft retry x13; gate reject x8 +1 more    |
+   | 13  | star_subscriptions  | 0/1     | -             | ~9h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 14  | teepublic           | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 14  | suggested_posts     | 0/1     | -             | ~9h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 15  | itchio              | 0/1     | 🔴 0 of 1      | -         | -      | draft retry x10; gate reject x3            |
+   | 15  | ads_revenue         | 0/1     | -             | ~9h       | -      | gate reject x3                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 16  | apify               | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 16  | affiliate_deals     | 0/5     | -             | ~0h       | -      | gate reject x9; draft retry x3 +1 more     |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 17  | rapidapi            | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 17  | teepublic           | 0/1     | -             | ~12h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 18  | github_sponsors     | 0/1     | 🔴 0 of 1      | -         | -      | gate reject x3                             |
+   | 18  | itchio              | 0/1     | -             | ~9h       | -      | gate reject x7                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 19  | mini_app            | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 19  | apify               | 0/1     | -             | ~9h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   |     | TOTAL DIN           | 4       | 4 of 45       | -         | x1     | aaj ka total (sab 19 works)                |
+   | 20  | rapidapi            | 0/1     | -             | ~9h       | -      | queue me - agli run time pe hogi           |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 21  | github_sponsors     | 0/1     | -             | ~9h       | -      | gate reject x3                             |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   | 22  | mini_app            | 0/1     | -             | ~9h       | -      | queue me - agli run time pe hogi           |
+   +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
+   |     | TOTAL DIN           | 0       | 0 of 5        | -         | -      | aaj ka total (sab 19 works)                |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x24, audit_process x6, auditor x4
-   events: manager_escalate x66, radar_source x30, bank_bake_reject x14, gate_reject x14, topic_block x14
+💣 BOMBS 24h: 60 total - brain x17, auditor x9, pinterest x2
+   events: manager_escalate x79, reserve_brain_used x22, bank_bake_reject x14, gate_reject x13, topic_block x13
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 6/20 works full process follow kar rahe hain
-Violations: 14 aaj
+Score: 12/12 works full process follow kar rahe hain
+Violations: 0 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -105,10 +107,7 @@ Issues: 0 aaj (delete/fix-repost reminders pending_manual me add)
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
 Works: 3 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 1 fix/delete (bombs + reminders me bhi gaye)
-
-🔴 Theek-karo/hatao orders:
-- [devto]: FIX (broken): The post is cut off mid-word at “within 15 minu” and ends before the section or article is complete.
+Orders: 0 fix/delete (bombs + reminders me bhi gaye)
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -119,31 +118,33 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 05:05 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/21 | Round: 161
+Updated: 06:02 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 2/21 | Round: 161
 
-### nim
-**Most broken right now:** BRAIN (103 bombs) - content generation engine failing massively, producing unpostable garbage that cascades into no_draft (36), auditor (24), audit_process (26) failures.
-**3 Hands-Free Guards (priority order):**
-1. **Pre-flight Quality Gate** - har work ke post attempt se pehle mandatory automated quality score (readability >60, no placeholder text, valid links, platform-specific formatting) - score <70 = auto-reject + brain re-trigger, zero human touch
-2. **Per-Work Circuit Breaker** - har work ka independent failure counter (rolling 10 cycles); 3 consecutive bombs = auto-pause that work + alert master + fallback template activate; auto-resume jab next cycle pass kare
-3. **Content Schema Validator** - JSON schema per platform (devto frontmatter, hashnode tags, telegraph nodes, telegram markdown) - validation runs BEFORE queue insert, invalid = instant rej
 ### zai
-**Most broken right now**: brain component (103 errors)
+1. Pre-post validation system lagaye jo content post hone se pehle check kare format, platform rules, aur quality standards ko
+2. Automated error recovery protocol jo errors ko real-time detect kare aur automatically fix kare ya fallback options activate kare
+3. Cross-component verification system jo manager reports aur component health ko regularly verify kare
+4. Performance anomaly detection jo unusual patterns ko identify kare aur preventive action le
+Most broken right now: Auditor component jo 7 errors se suffering hai aur master component jo report nahi bana raha hai, yeh system ki stability ko directly affect kar raha hai.
+### kilo
+1. Pre-publish quality gate: validate payload, links, tags, duplicate fingerprint before any post; invalid auto-reject.  
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 76 items (4 remind hone wale)
+🔔 PENDING MANUAL: 76 items (6 remind hone wale)
+   • [key] medium: secret MEDIUM_TOKEN missing - add karo
+   • [key] mastodon: secret MASTODON_TOKEN missing - add karo
    • [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo
    • [other] Telegram channel ki DP banao/set karo
    • [monetization] Channel subscriber-unlock monetization setup
    • [monetization] Channel/site promotion karo (audience badhao)
-   • [fix_order] [live:bluesky] Remove the post from the live feed.
-   • [fix_order] [live:devto] Restore the missing remainder of the post and verify the published article ha
    +70 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👉 TERA KAAM (ye bot fix nahi kar sakta — tumhe karna hai):
+   ☝️ medium: secret MEDIUM_TOKEN missing - add karo
+   ☝️ mastodon: secret MASTODON_TOKEN missing - add karo
    ☝️ PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo
    ☝️ Telegram channel ki DP banao/set karo
    ☝️ Channel subscriber-unlock monetization setup
