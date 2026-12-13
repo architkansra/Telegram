@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: medium
 
-Updated: 23:53 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 1 | Events: 9 | autofix 0 / manual 0 / escalate 1
+Updated: 00:16 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 8 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
 
