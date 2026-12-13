@@ -1,29 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 10:49 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 11 | autofix 0 / manual 0 / escalate 9
+Updated: 11:30 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 7 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (9 recent)
-
-- [2026-12-12T14:30] brains ne approve nahi kiya (topic: Beyond patching: Protecting your business against AI-enabled) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T14:47] brains ne approve nahi kiya (topic: 16-year-old ‘stayed up all night’ to build an AI side hustle) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T14:52] live manager: garbled - Published content is raw Telegram widget embed code instead of rendered post content
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Replace embed code with actual post text/media from telegram post saanchitagents/17
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T14:54] live manager: repeat-flag 2x (broken) - brains ke bina auto-delete
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: garbled post delete - repeat escalation
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-12T20:36] brains ne approve nahi kiya (topic: Apple's free on-device model as a Strands agent backend: CLI) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -46,6 +26,11 @@ Errors (ledger): 9 | Events: 11 | autofix 0 / manual 0 / escalate 9
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T04:06] brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T05:52] brains ne approve nahi kiya (topic: trail blazers vs hawks) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
