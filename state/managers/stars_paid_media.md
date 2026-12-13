@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 06:05 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 3 | autofix 0 / manual 0 / escalate 4
+Updated: 06:07 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 3 | Events: 3 | autofix 0 / manual 0 / escalate 3
 
-## Fails & wajah (4 recent)
-
-- [2026-12-11T23:03] live manager: garbled - The post contains disjointed, incomplete sentences and repeated phrases that make it unreadable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to a clear, concise description: e.g., "Download AI Earning Tips – a free, hands‑free system for automated earnings using AI agents. 
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (3 recent)
 
 - [2026-12-11T23:54] live manager: garbled - The post content is incoherent and appears to be a broken or incomplete copy of a promotional message.
   - wajah (escalate): unknown reason - over to human/manual deep-check
