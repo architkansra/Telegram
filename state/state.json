@@ -200,18 +200,14 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "What is neuralese? Why Microsoft is worried about how AI agents communicate - CNBC",
+    "topic": "Ask HN: What are you optimistic about?",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "pinterest",
     "used_by": [
-      "wordpress"
+      "pinterest"
     ]
   },
   "topic_blocklist": {
-    "littlewick-the-pixel-town-that-lives-behind-my-windows-linux": 1797108053.1079717,
-    "ai-in-the-tmt-sector-from-experimentation-to-the-question-of": 1797110050.9726462,
-    "show-hn-building-a-peer-to-peer-internet": 1797110686.6682773,
-    "tabletop-beamer-atmospheric-projection-mapping-for-tabletop-": 1797110994.305287,
     "mediatek-ap-driver-wpa2-wpa3-auth-bypass-sae-key-recovery-pr": 1797111632.302845,
     "getting-chatgpt-and-other-ai-chatbots-to-be-emotionally-calm": 1797117244.0713828,
     "jd-vance-to-urge-executives-to-expand-profit-sharing-amid-ai": 1797117372.0965035,
@@ -268,7 +264,9 @@
     "u-s-tech-giants-issue-warning-about-ai-cryptography-threat-m": 1797187040.9927368,
     "amazon-removes-ai-toys-after-outcry-over-safety-mashable": 1797193602.3578954,
     "when-will-ai-start-improving-itself-recursively-the-economis": 1797194168.6647801,
-    "what-is-neuralese-why-microsoft-is-worried-about-how-ai-agen": 1797194311.842234
+    "what-is-neuralese-why-microsoft-is-worried-about-how-ai-agen": 1797194311.842234,
+    "billionaire-meta-ai-chief-taunts-mercor-as-google-pauses-wor": 1797196985.1943536,
+    "ask-hn-what-are-you-optimistic-about": 1797197395.8217485
   },
   "ready_queue": {
     "devto": [
@@ -365,10 +363,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 20:38",
+    "last_run": "2026-12-13 21:29",
     "spent": 4,
-    "queue_posts": 9,
-    "bank_posts": 0
+    "queue_posts": 7,
+    "bank_posts": 2
   },
   "repost_queue": [
     "telegram_channel",

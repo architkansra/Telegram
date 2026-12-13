@@ -1,4 +1,7 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:43:35Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-13T03:45:09Z"}
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-13T03:45:09Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-13T03:46:12Z"}
@@ -397,4 +400,9 @@
 {"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T20:31:23Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: When will AI start improving itself recursively? - The Econo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T20:36:08Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: What is neuralese? Why Microsoft is worried about how AI age) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T20:38:31Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-13T21:24:39Z"}
+=======
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Billionaire Meta AI Chief Taunts Mercor As Google Pauses Wor) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T21:23:05Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Ask HN: What are you optimistic about?) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T21:29:55Z"}
+>>>>>>> Stashed changes

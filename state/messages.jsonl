@@ -1,24 +1,3 @@
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:49:49Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:49:59Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:50:19Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:50:29Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:50:50Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:51:00Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:51:20Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:51:30Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:51:51Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:52:01Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:52:21Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:52:32Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:52:52Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:53:02Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:53:27Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Ask HN: What are you optimistic about?", "ts": "2026-12-13T16:53:37Z"}
-{"type": "posting_pause_fill", "id": "system", "work": "system", "detail": "posting pause - fill chal raha hai: queue 1/13 works full, bank fresh 0/13 works full", "ts": "2026-12-13T16:53:57Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 30/80 (pause fill), queue total 31, bank total 0", "ts": "2026-12-13T16:53:57Z"}
-{"type": "manager_escalate", "id": "mastodon", "work": "mastodon", "detail": "unknown fail: brains ne approve nahi kiya (topic: The extended Riemann hypothesis) - post BLOCK", "ts": "2026-12-13T16:54:05Z"}
-{"type": "manager_escalate", "id": "mastodon", "work": "mastodon", "detail": "unknown fail: brains ne approve nahi kiya (topic: How Diplomats See the World) - post BLOCK", "ts": "2026-12-13T16:54:05Z"}
-{"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T16:54:05Z"}
 {"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI in Healthcare Needs Proper Regulation - The Astana Times) - post BLOCK", "ts": "2026-12-13T16:54:05Z"}
 {"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: today match score live) - post BLOCK", "ts": "2026-12-13T16:54:05Z"}
 {"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T16:54:05Z"}
@@ -398,3 +377,24 @@
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T21:03:59Z"}
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T21:06:03Z"}
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T21:08:42Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T21:14:14Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T21:14:14Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T21:14:14Z"}
+{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-13T21:15:42Z"}
+{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): AI tools for passive income", "ts": "2026-12-13T21:15:42Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The excerpt cuts off mid-word and mid-section at “My actual revie,” so the preview itself is incomplete and not usable a - usi waqt remake", "ts": "2026-12-13T21:17:58Z"}
+{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Freelancing with AI agents", "ts": "2026-12-13T21:18:39Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-13T21:20:10Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: Billionaire Meta AI Chief Taunts Mercor As Google  - 6h window, sab content works isko use karenge", "ts": "2026-12-13T21:20:10Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6035 -> 3160 chars)", "ts": "2026-12-13T21:21:25Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Billionaire Meta AI Chief Taunts Mercor As Google Pauses Wor) - post BLOCK", "ts": "2026-12-13T21:23:05Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Billionaire Meta AI Chief Taunts Mercor As Google ", "ts": "2026-12-13T21:23:05Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Billionaire Meta AI Chief Taunts Mercor As Google ", "ts": "2026-12-13T21:23:05Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-13T21:25:59Z"}
+{"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: Ask HN: What are you optimistic about? - 6h window, sab content works isko use karenge", "ts": "2026-12-13T21:25:59Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2801 -> 2316 chars)", "ts": "2026-12-13T21:28:33Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: Ask HN: What are you optimistic about?) - post BLOCK", "ts": "2026-12-13T21:29:55Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Ask HN: What are you optimistic about?", "ts": "2026-12-13T21:29:55Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Ask HN: What are you optimistic about?", "ts": "2026-12-13T21:29:55Z"}
+{"type": "posting_pause_fill", "id": "system", "work": "system", "detail": "posting pause - fill chal raha hai: queue 1/13 works full, bank fresh 0/13 works full", "ts": "2026-12-13T21:29:55Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 4/80 (pause fill), queue total 7, bank total 2", "ts": "2026-12-13T21:29:55Z"}
