@@ -76,7 +76,7 @@
   "last_run": {
     "article": 1797121376.1465213,
     "social": 1797131532.0128202,
-    "report": 1797131532.0128202,
+    "report": 1797135244.501642,
     "devto": 1797121376.1465213,
     "hashnode": 1797122123.5068092,
     "pinterest": 1797122123.5068092,
@@ -129,7 +129,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797131526.6121833,
+  "heartbeat": 1797135239.1435585,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -140,7 +140,7 @@
       "article": 1,
       "devto": 1,
       "bluesky": 1,
-      "report": 3,
+      "report": 4,
       "hashnode": 1,
       "pinterest": 1,
       "telegram_channel": 1,
@@ -155,10 +155,10 @@
     "last_link": {}
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "6cc23dcd88950ba40b7baf295abee841b7036ab4",
+  "last_commit": "22aa4ef7868786d920d6cf5fc39245d051e1a2a0",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797125100.2222779,
+  "last_master": 1797135030.9367192,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
@@ -242,7 +242,8 @@
     "openai-to-finalise-ai-and-data-centre-roadmap-in-telangana-e": 1797130677.0888207,
     "the-adk-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu-gemma": 1797131004.496098,
     "best-ai-tools-deals": 1797131341.4147215,
-    "passive-income-systems": 1797131525.8925197
+    "passive-income-systems": 1797131525.8925197,
+    "the-world-s-hardest-math-class-has-a-brutal-new-problem-and-": 1797134889.8385131
   },
   "ready_queue": {
     "devto": [
@@ -332,10 +333,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 03:12",
-    "spent": 29,
-    "queue_posts": 28,
-    "bank_posts": 17
+    "last_run": "2026-12-13 04:08",
+    "spent": 51,
+    "queue_posts": 40,
+    "bank_posts": 32
   },
   "repost_queue": [
     "telegram_channel",
