@@ -86,7 +86,7 @@
     "itchio": []
   },
   "last_run": {
-    "article": 1797185299.1089785,
+    "article": 1797200645.0546818,
     "social": 1797190924.7797692,
     "report": 1797198879.6911345,
     "devto": 1797185299.1089785,
@@ -141,7 +141,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797199119.8712678,
+  "heartbeat": 1797200639.5801933,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -149,7 +149,7 @@
       "mastodon": 5,
       "nostr": 5,
       "medium": 5,
-      "article": 5,
+      "article": 6,
       "devto": 5,
       "bluesky": 5,
       "report": 19,
