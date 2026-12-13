@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: no_draft
 
-Updated: 06:07 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 40 | Events: 0 | autofix 10 / manual 0 / escalate 0
+Updated: 06:52 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 38 | Events: 0 | autofix 10 / manual 0 / escalate 0
 
 ## Fails & wajah (10 recent)
 
