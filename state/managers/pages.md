@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 08:49 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 3 | autofix 2 / manual 0 / escalate 4
+Updated: 08:52 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 3 | autofix 2 / manual 0 / escalate 3
 
-## Fails & wajah (6 recent)
-
-- [2026-12-12T08:50] commit fail state/suggestion_manager/2026-12-12.md: HTTP 409
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (5 recent)
 
 - [2026-12-12T13:54] commit fail state/managers/devto.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
