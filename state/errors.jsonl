@@ -1,4 +1,3 @@
-{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: Littlewick: the pixel town that lives behind my windows [lin) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T20:40:53Z"}
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T20:43:15Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — incomplete content", "heal": "Republish the complete article with full CodeCarbon explanation and remaining sections (tools, frameworks, best practices) intact", "ts": "2026-12-12T20:44:54Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — incomplete publication", "heal": "Republish the complete article with the full CodeCarbon explanation and any remaining sections", "ts": "2026-12-12T20:50:15Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-13T08:50:55Z"}
 {"type": "error", "work": "auditor", "detail": "bomb file stale: 41 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-13T08:51:02Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 53 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-13T09:03:02Z"}
+{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 26 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-13T09:19:32Z"}
