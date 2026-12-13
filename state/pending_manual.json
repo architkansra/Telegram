@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "key:medium:MEDIUM_TOKEN",
+      "title": "medium: secret MEDIUM_TOKEN missing - add karo",
+      "category": "key",
+      "since": "2026-12-13T00:32:50Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "key:mastodon:MASTODON_TOKEN",
+      "title": "mastodon: secret MASTODON_TOKEN missing - add karo",
+      "category": "key",
+      "since": "2026-12-13T00:32:50Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "setup:brain:modelscope_kimi: http 403",
       "title": "brain: setup/secret fail - modelscope_kimi: HTTP 403",
       "category": "setup",
@@ -635,24 +651,8 @@
       "since": "2026-12-11T04:35:14Z",
       "last_reminded": 1797052626.2653804,
       "status": "open"
-    },
-    {
-      "id": "user:1796963709",
-      "title": "[live:social] Supply the actual live post text or URL immediately so I can audit it against quality standards.",
-      "category": "fix_order",
-      "since": "2026-12-11T04:35:09Z",
-      "last_reminded": 1797052626.2653804,
-      "status": "open"
-    },
-    {
-      "id": "user:1796963701",
-      "title": "[live:telegraph] Restore the full ending; the sentence should complete 'stochasticity' and continue with the rest of the article",
-      "category": "fix_order",
-      "since": "2026-12-11T04:35:01Z",
-      "last_reminded": 1797052626.2653804,
-      "status": "open"
     }
   ],
-  "updated": "2026-12-12T23:42:46Z",
+  "updated": "2026-12-13T00:32:50Z",
   "last_digest": 1797115551.9650686
 }
