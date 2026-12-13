@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 08:55 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 9 | autofix 0 / manual 0 / escalate 7
+Updated: 09:38 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 7 | autofix 0 / manual 0 / escalate 7
 
 ## Fails & wajah (7 recent)
-
-- [2026-12-12T09:53] brains ne approve nahi kiya (topic: Dario Amodei wants to destroy open LLMs through the TRACE Ac) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T14:34] brains ne approve nahi kiya (topic: A Statement from Cryptography Researchers) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -36,6 +31,11 @@ Errors (ledger): 7 | Events: 9 | autofix 0 / manual 0 / escalate 7
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T03:09] brains ne approve nahi kiya (topic: Best AI tools deals) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T04:08] brains ne approve nahi kiya (topic: The World’s Hardest Math Class Has a Brutal New Problem—and ) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
