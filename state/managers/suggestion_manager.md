@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: suggestion_manager
 
-Updated: 11:41 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 2 | autofix 0 / manual 0 / escalate 7
+Updated: 11:44 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 2 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (7 recent)
-
-- [2026-12-12T15:35] sab brains empty - is round koi independent report nahi bani
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: circuit breaker 5 min me auto-retry karega
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-12T17:37] council down (sab brains empty) - is round suggestion nahi bana
   - wajah (escalate): unknown reason - over to human/manual deep-check
