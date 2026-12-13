@@ -255,8 +255,13 @@ def scan() -> dict:
                 left = errorbox._parse_utc(ts) - now
             except Exception:
                 continue
-            if left < 48 * 3600:
-                label = "EXPIRED" if left < 0 else f"{int(left // 3600)}h me expire"
+            if left < 30 * 86400:
+                if left < 0:
+                    label = "EXPIRED"
+                elif left < 48 * 3600:
+                    label = f"{int(left // 3600)}h me expire"
+                else:
+                    label = f"{int(left // 86400)} din me expire - pehle se plan karo"
                 _ensure(
                     items,
                     f"expiry:{key}",
