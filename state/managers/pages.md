@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 12:39 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 3 | autofix 2 / manual 0 / escalate 2
+Updated: 12:41 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 3 | autofix 2 / manual 0 / escalate 3
 
-## Fails & wajah (4 recent)
+## Fails & wajah (5 recent)
 
 - [2026-12-12T19:55] commit fail state/state.json: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -18,6 +18,10 @@ Errors (ledger): 4 | Events: 3 | autofix 2 / manual 0 / escalate 2
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
 - [2026-12-13T04:08] commit fail state/managers/stars_paid_content.md: HTTP 409
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T07:11] commit fail state/reminders/latest.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
