@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 08:55 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 7 | autofix 0 / manual 0 / escalate 6
+Updated: 09:38 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 9 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (6 recent)
+## Fails & wajah (7 recent)
 
 - [2026-12-12T15:17] brains ne approve nahi kiya (topic: Jank is being renamed to ClojureNative) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -31,6 +31,11 @@ Errors (ledger): 6 | Events: 7 | autofix 0 / manual 0 / escalate 6
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T01:58] brains ne approve nahi kiya (topic: 13 december 2026 ko kya hai) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T03:47] brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
