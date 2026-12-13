@@ -3735,6 +3735,12 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R209 (2026-12-13) — Directories #4+#5 done
+
+- #4 tgmania.com: submitted for review (24h auto-review). Free basic listing confirmed.
+- #5 telegramhub.app: LIVE listing! Flow: join @TGHubDiscover -> bot verification code -> membership verified -> auto-publish. Category AI & Tech, tags AI/earning/automation/tech/deals.
+- Score: #1 paused(maintenance), #2 in-review, #3 submitted, #4 in-review, #5 LIVE. Next: #6 telegramindex.com, #7 telemetryapp.io, #8 tgstat.com, #9 telemetr.io, #10 telegram-store.com, #11 adminhub.tools.
+
 ## R208 (2026-12-13) — Directories progress
 
 - #1 telegramgroups.co: submissions paused (site maintenance) - retry later.
