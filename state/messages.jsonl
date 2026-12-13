@@ -1,9 +1,3 @@
-{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T17:50:09Z"}
-{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: rohit sharma anniversary) - post BLOCK", "ts": "2026-12-13T17:50:09Z"}
-{"type": "manager_escalate", "id": "medium", "work": "medium", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T17:50:09Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-13T17:52:26Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10566 chars)", "ts": "2026-12-13T17:52:30Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T17:56:53Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T17:56:53Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T17:56:53Z"}
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/4, hashnode 0/3, pinterest 0/3, telegraph 0/3, wordpress 0/3, bluesky 0/4, nostr 0/4, telegram_channel 0/3, stars_paid_media 0/3, affiliate_deals 0/3 - agli run me", "ts": "2026-12-13T18:00:30Z"}
@@ -398,3 +392,9 @@
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T23:45:00Z"}
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T23:47:07Z"}
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T23:48:53Z"}
+{"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T23:50:44Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T23:51:35Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T23:51:35Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T23:51:35Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-13T23:52:42Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10496 chars)", "ts": "2026-12-13T23:52:46Z"}
