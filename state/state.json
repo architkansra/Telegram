@@ -98,7 +98,7 @@
     "printify": 1796992812.0855937,
     "itchio": 1797155139.4307976,
     "gumroad": 1796927996.5045595,
-    "apify": 1797066822.4036257,
+    "apify": 1797155139.4307976,
     "rapidapi": 1797066822.4036257,
     "github_sponsors": 1797066822.4036257,
     "mini_app": 1797066822.4036257,
@@ -155,7 +155,8 @@
       "star_subscriptions": 1,
       "suggested_posts": 1,
       "ads_revenue": 1,
-      "itchio": 1
+      "itchio": 1,
+      "apify": 1
     },
     "posted": {
       "article": 1,
