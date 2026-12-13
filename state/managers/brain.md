@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 18:04 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 162 | Events: 3 | autofix 2 / manual 1 / escalate 7
+Updated: 18:07 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 163 | Events: 3 | autofix 3 / manual 1 / escalate 6
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T12:11] pollinations: HTTP 413
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T12:16] deepseek: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -44,4 +40,8 @@ Errors (ledger): 162 | Events: 3 | autofix 2 / manual 1 / escalate 7
 - [2026-12-13T12:34] sambanova: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
+
+- [2026-12-13T12:37] kilo: ReadTimeout
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
