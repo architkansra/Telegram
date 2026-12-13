@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 22:24 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 17 | autofix 0 / manual 0 / escalate 5
+Updated: 22:26 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 15 | autofix 0 / manual 0 / escalate 5
 
 ## Fails & wajah (5 recent)
 
