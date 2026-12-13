@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 08:55 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 14 | Events: 10 | autofix 0 / manual 0 / escalate 10
+Updated: 09:38 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 14 | Events: 8 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T19:41] brains ne approve nahi kiya (topic: AI upends mathematics as machines tackle problems once reser) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T20:23] brains ne approve nahi kiya (topic: Apple Store subscription trial sign-ups) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 14 | Events: 10 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T02:53] brains ne approve nahi kiya (topic: cambodia vs indonesia) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T03:52] brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
