@@ -1,26 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 23:20 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 168 | Events: 3 | autofix 3 / manual 1 / escalate 6
+Updated: 23:22 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 171 | Events: 3 | autofix 2 / manual 1 / escalate 7
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T16:36] zai: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-13T16:37] plugsky: ConnectTimeout
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
-
-- [2026-12-13T16:37] pollinations: HTTP 503
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
-
-- [2026-12-13T16:39] SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: quota/key check karo - circuit breaker 5 min me auto-retry karega
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T16:48] modelscope: HTTP 403
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
@@ -43,6 +26,22 @@ Errors (ledger): 168 | Events: 3 | autofix 3 / manual 1 / escalate 6
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T17:37] pollinations: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T17:51] gemini: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-13T17:51] cloudflare: HTTP 410
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T17:51] ovh: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-13T17:51] sambanova: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
