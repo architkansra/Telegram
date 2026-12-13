@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 08:49 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 134 | Events: 3 | autofix 4 / manual 2 / escalate 4
+Updated: 08:52 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 135 | Events: 3 | autofix 5 / manual 1 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T02:38] modelscope_kimi: HTTP 403
-  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
-  - manager action: escalated: human/human ko over (report me likha hai)
 
 - [2026-12-13T02:45] llm7: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -45,4 +41,8 @@ Errors (ledger): 134 | Events: 3 | autofix 4 / manual 2 / escalate 4
 - [2026-12-13T03:15] ovh: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
+
+- [2026-12-13T03:21] kilo: HTTP 504
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
