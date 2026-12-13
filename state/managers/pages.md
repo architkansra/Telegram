@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 09:38 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 3 | autofix 2 / manual 0 / escalate 3
+Updated: 09:40 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 2 / manual 0 / escalate 4
 
-## Fails & wajah (5 recent)
+## Fails & wajah (6 recent)
 
 - [2026-12-12T13:54] commit fail state/managers/devto.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -24,4 +24,8 @@ Errors (ledger): 5 | Events: 3 | autofix 2 / manual 0 / escalate 3
 - [2026-12-13T01:28] commit fail state/managers/telegraph_article.md: HTTP 503
   - wajah (autofix): transient - agle run me auto-retry hoga
   - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-13T04:08] commit fail state/managers/stars_paid_content.md: HTTP 409
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
 
