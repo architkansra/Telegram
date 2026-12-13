@@ -1,29 +1,9 @@
 # 🧑‍💼 MANAGER: stars_paid_media
 
-Updated: 05:13 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 3 | autofix 0 / manual 0 / escalate 8
+Updated: 06:00 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 3 | autofix 0 / manual 0 / escalate 4
 
-## Fails & wajah (8 recent)
-
-- [2026-12-11T21:47] live manager: garbled - The post contains repeated phrases and unclear formatting, making it unreadable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to remove duplicate text, correct punctuation, and present a clear, concise description of the AI earning tips, including proper link
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T22:13] live manager: duplicate - Same title and content as a previous post on the same channel
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove this post from the live feed
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T22:26] live manager: repeat-flag 2x (garbled) - brains ke bina auto-delete
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: garbled post delete - repeat escalation
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-11T22:38] live manager: repeat-flag 3x (garbled) - brains ke bina auto-delete
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: garbled post delete - repeat escalation
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (4 recent)
 
 - [2026-12-11T23:03] live manager: garbled - The post contains disjointed, incomplete sentences and repeated phrases that make it unreadable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
