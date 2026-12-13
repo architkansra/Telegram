@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 12:41 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 11 | autofix 0 / manual 0 / escalate 10
+Updated: 13:25 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 11 | Events: 11 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T17:59] brains ne approve nahi kiya (topic: bigg boss malayalam season 8) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T20:25] brains ne approve nahi kiya (topic: Show HN: I built a retro game console for my kids) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 10 | Events: 11 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T03:59] brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T07:40] brains ne approve nahi kiya (topic: The CEO is busy. His AI double could be taking the meeting -) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
