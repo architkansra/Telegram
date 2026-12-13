@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 14:18 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 9 | autofix 0 / manual 0 / escalate 10
+Updated: 14:21 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 10 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (10 recent)
-
-- [2026-12-12T20:25] brains ne approve nahi kiya (topic: Show HN: I built a retro game console for my kids) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (9 recent)
 
 - [2026-12-12T21:40] brains ne approve nahi kiya (topic: MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery,) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
