@@ -1,6 +1,3 @@
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:49:50Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:50:11Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:50:21Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:50:41Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:50:52Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:51:13Z"}
@@ -398,3 +395,6 @@
 {"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T06:58:14Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-13T07:00:46Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (11000 chars)", "ts": "2026-12-13T07:00:49Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T07:04:59Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T07:04:59Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T07:04:59Z"}
