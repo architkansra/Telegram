@@ -1,42 +1,3 @@
-{"type": "error", "work": "no_draft", "detail": "star_subscriptions: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T09:17:13Z"}
-{"type": "error", "work": "no_draft", "detail": "suggested_posts: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T09:18:45Z"}
-{"type": "error", "work": "ads_revenue", "detail": "brains ne approve nahi kiya (topic: ‘How will juniors become seniors?’: Zerodha CTO Kailash Nadh) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T09:20:22Z"}
-{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T09:22:17Z"}
-{"type": "error", "work": "no_draft", "detail": "apify: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T09:23:50Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-12T09:25:22Z"}
-{"type": "error", "work": "no_draft", "detail": "rapidapi: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T09:25:24Z"}
-{"type": "error", "work": "github_sponsors", "detail": "brains ne approve nahi kiya (topic: This Week in AI: Why ‘neuralese’ has Microsoft worried - For) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T09:25:27Z"}
-{"type": "error", "work": "no_draft", "detail": "mini_app: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T09:27:21Z"}
-{"type": "error", "work": "audit_process", "detail": "apify — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T09:28:27Z"}
-{"type": "error", "work": "audit_process", "detail": "itchio — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T09:28:27Z"}
-{"type": "error", "work": "audit_process", "detail": "mini_app — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T09:28:27Z"}
-{"type": "error", "work": "audit_process", "detail": "rapidapi — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T09:28:27Z"}
-{"type": "error", "work": "audit_process", "detail": "star_subscriptions — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T09:28:27Z"}
-{"type": "error", "work": "audit_process", "detail": "suggested_posts — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T09:28:27Z"}
-{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-12T09:28:35Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-12T09:38:35Z"}
-{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-12T09:38:36Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-12T09:49:18Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI Selloff Creates Opportunity in Uranium Stocks - WSJ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T09:49:30Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-12T09:51:00Z"}
-{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: AI Is Creating 2 Kinds Of Workers: One Is Getting Richer, Ot) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T09:51:13Z"}
-{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: RGNUL National Conference on AI-Driven Finance, Data Governa) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T09:52:14Z"}
-{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: Dario Amodei wants to destroy open LLMs through the TRACE Ac) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T09:53:12Z"}
-{"type": "error", "work": "brain", "detail": "github_models: ConnectError", "heal": "", "ts": "2026-12-12T09:54:25Z"}
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-12T09:54:57Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-12T09:58:02Z"}
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-12T09:58:03Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-12T10:01:45Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-12T10:54:50Z"}
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-12T11:13:32Z"}
-{"type": "error", "work": "brain", "detail": "SAAARE BRAINS DOWN (nim+gemini+groq+openrouter+github_models sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-12T11:13:35Z"}
-{"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T11:14:07Z"}
-{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T11:14:39Z"}
-{"type": "error", "work": "audit_process", "detail": "bluesky — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T11:15:49Z"}
-{"type": "error", "work": "audit_process", "detail": "devto — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T11:15:49Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-12T11:19:15Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-12T11:19:15Z"}
-{"type": "error", "work": "suggestion_manager", "detail": "sab brains empty - is round koi independent report nahi bani", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-12T11:19:20Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: OpenAI to explore setting up global AI Centre of Excellence ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T12:53:44Z"}
 {"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-12T12:56:18Z"}
 {"type": "error", "work": "stars_paid_content", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-12T12:56:33Z"}
@@ -396,5 +357,44 @@
 {"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-13T03:16:14Z"}
 {"type": "error", "work": "brain", "detail": "kilo: HTTP 504", "heal": "", "ts": "2026-12-13T03:21:52Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 502", "heal": "", "ts": "2026-12-13T03:23:53Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-13T03:42:47Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 26 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-13T04:08:53Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-13T03:33:45Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-13T03:39:20Z"}
+{"type": "error", "work": "brain", "detail": "council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback", "heal": "kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo", "ts": "2026-12-13T03:39:22Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-13T03:42:10Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-13T03:42:12Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-13T03:42:12Z"}
+{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T03:42:13Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:42:44Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T03:43:05Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:43:35Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-13T03:45:09Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-13T03:45:09Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-13T03:46:12Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T03:47:18Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-13T03:48:35Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-13T03:48:36Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-13T03:48:37Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:49:39Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-13T03:52:26Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-13T03:52:27Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T03:52:29Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:53:30Z"}
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T03:53:49Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:54:20Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:56:25Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:56:56Z"}
+{"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T03:57:35Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-13T03:59:23Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-13T03:59:25Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T03:59:25Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-13T03:59:25Z"}
+{"type": "error", "work": "brain", "detail": "sarvam: HTTP 400", "heal": "", "ts": "2026-12-13T03:59:57Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T04:00:28Z"}
+{"type": "error", "work": "mastodon_post", "detail": "remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-13T04:02:31Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-13T04:02:43Z"}
+{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T04:06:27Z"}
+{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: The World’s Hardest Math Class Has a Brutal New Problem—and ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T04:08:09Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-13T04:08:10Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/stars_paid_content.md: HTTP 409", "heal": "", "ts": "2026-12-13T04:08:58Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 40 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-13T04:09:41Z"}
+{"type": "error", "work": "auditor", "detail": "bomb file stale: 40 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-13T04:09:41Z"}
