@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 11:44 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 9 | autofix 0 / manual 0 / escalate 6
+Updated: 12:28 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 10 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (6 recent)
+## Fails & wajah (7 recent)
 
 - [2026-12-12T20:26] brains ne approve nahi kiya (topic: kabhi khushi kabhie gham) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -31,6 +31,11 @@ Errors (ledger): 6 | Events: 9 | autofix 0 / manual 0 / escalate 6
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T03:47] brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T06:58] brains ne approve nahi kiya (topic: Finance, AI, health: Test your business creativity with Edit) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
