@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: watchdog
 
-Updated: 19:01 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 3 | Events: 0 | autofix 0 / manual 0 / escalate 3
+Updated: 19:04 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 3 | Events: 2 | autofix 0 / manual 0 / escalate 3
 
 ## Fails & wajah (3 recent)
 
