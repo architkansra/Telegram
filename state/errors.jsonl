@@ -1,16 +1,3 @@
-{"type": "error", "work": "stars_paid_content", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-12T12:56:33Z"}
-{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:43:33Z"}
-{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:44:04Z"}
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Sustainable AI: Tools, frameworks and best practices in 2026) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T13:46:06Z"}
-{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:47:09Z"}
-{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Claude AI Secretly Reversed Human Memory Edits: What Was It ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-12T13:47:42Z"}
-{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:48:46Z"}
-{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:49:49Z"}
-{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:50:19Z"}
-{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-12T13:50:50Z"}
-{"type": "error", "work": "audit_process", "detail": "buttondown — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T13:52:02Z"}
-{"type": "error", "work": "audit_process", "detail": "hashnode — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T13:52:03Z"}
-{"type": "error", "work": "audit_process", "detail": "pinterest — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T13:52:03Z"}
 {"type": "error", "work": "audit_process", "detail": "wordpress — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-12T13:52:03Z"}
 {"type": "error", "work": "pages", "detail": "commit fail state/managers/devto.md: HTTP 409", "heal": "", "ts": "2026-12-12T13:54:48Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 32 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-12T14:00:38Z"}
@@ -397,4 +384,17 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 40 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-13T04:09:41Z"}
 {"type": "error", "work": "auditor", "detail": "bomb file stale: 40 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-13T04:09:41Z"}
 {"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-13T04:13:49Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 26 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-13T04:34:37Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 503", "heal": "", "ts": "2026-12-13T04:26:16Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-13T04:30:46Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-13T04:30:46Z"}
+{"type": "error", "work": "hashnode_article", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-13T04:43:12Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: eBay removes AI chatbot toys from its marketplace - Mashable) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T04:57:20Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate content: Reuses identical phrasing from The Atlantic's 'I Hired an AI Wife' (e.g., 'No proof of ERH was produced, claimed, or implied' mirro - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T05:05:56Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-13T05:05:56Z"}
+{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-13T05:05:56Z"}
+{"type": "error", "work": "blog_article", "detail": "remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-13T05:11:43Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 47 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-13T05:13:15Z"}
+{"type": "error", "work": "auditor", "detail": "bomb file stale: 47 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-13T05:13:15Z"}
+{"type": "error", "work": "audit_process", "detail": "affiliate_deals — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-13T05:13:17Z"}
+{"type": "error", "work": "audit_process", "detail": "telegram_channel — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-13T05:13:17Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-13T05:13:26Z"}
