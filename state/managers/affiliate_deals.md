@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 06:05 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 5 | autofix 0 / manual 0 / escalate 8
+Updated: 06:07 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 5 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (8 recent)
-
-- [2026-12-11T23:06] live manager: duplicate - Identical content to bluesky post https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4fnibbwws2l
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Delete duplicate content from live post while preserving unique value in newsletter link
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (7 recent)
 
 - [2026-12-11T23:41] brains ne approve nahi kiya (topic: Draft run of show: Responsible AI: A Transformation That Bel) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
