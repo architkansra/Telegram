@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 17:21 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 8 | autofix 0 / manual 0 / escalate 7
+Updated: 18:02 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 11 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (7 recent)
-
-- [2026-12-12T23:18] brains ne approve nahi kiya (topic: Ask HN: What are your favorite niche books?) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-13T01:17] brains ne approve nahi kiya (topic: ctet paper 2 exam date 2026) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
