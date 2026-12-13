@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 07:59 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 3 | autofix 0 / manual 0 / escalate 5
+Updated: 08:43 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 1 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (5 recent)
+## Fails & wajah (6 recent)
 
 - [2026-12-12T08:01] 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: A Statement from Cryptography Researchers
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -28,5 +28,10 @@ Errors (ledger): 5 | Events: 3 | autofix 0 / manual 0 / escalate 5
 - [2026-12-12T23:33] 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: como 1907 vs bologna fc standings
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agle cycle me fresh topic + fresh draft auto-try hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T03:13] social post gate dono baar reject: Missing citation for the Fortune study (source not referenced in the post), which could be seen as incomplete or unverif
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic auto-try karegi
   - manager action: escalated: human deep-check pending
 
