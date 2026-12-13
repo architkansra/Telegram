@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 21:37 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 169 | Events: 3 | autofix 5 / manual 1 / escalate 4
+Updated: 21:40 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 170 | Events: 3 | autofix 6 / manual 1 / escalate 3
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T14:41] cloudflare: HTTP 410
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T14:41] sambanova: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -44,4 +40,8 @@ Errors (ledger): 169 | Events: 3 | autofix 5 / manual 1 / escalate 4
 - [2026-12-13T15:41] plugsky: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
+
+- [2026-12-13T16:10] zai: ReadTimeout
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
 
