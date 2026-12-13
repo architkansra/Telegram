@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: setup
 
-Updated: 09:51 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 2 | autofix 0 / manual 0 / escalate 6
+Updated: 10:41 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 2 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (6 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-13T00:22] missing key MEDIUM_TOKEN for work medium
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -31,6 +31,16 @@ Errors (ledger): 6 | Events: 2 | autofix 0 / manual 0 / escalate 6
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T03:16] missing key MASTODON_TOKEN for work mastodon
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: GitHub secrets me add karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T05:05] missing key MEDIUM_TOKEN for work medium
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: GitHub secrets me add karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T05:05] missing key MASTODON_TOKEN for work mastodon
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: GitHub secrets me add karo
   - manager action: escalated: human deep-check pending
