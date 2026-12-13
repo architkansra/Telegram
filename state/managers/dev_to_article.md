@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: dev_to_article
 
-Updated: 22:55 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 3 | autofix 0 / manual 0 / escalate 5
+Updated: 23:20 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 4 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (5 recent)
+## Fails & wajah (6 recent)
 
 - [2026-12-13T07:19] post gate dono baar reject (remake ke baad bhi): Duplicate phrasing: The statement 'When I stopped anthropomorphizing the tool and started treating it like a build step that requires clean inputs and 
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -28,5 +28,10 @@ Errors (ledger): 5 | Events: 3 | autofix 0 / manual 0 / escalate 5
 - [2026-12-13T14:51] post gate dono baar reject (remake ke baad bhi): The draft is incomplete: it ends mid-sentence after “or turn,” so it is not publishable.; The research brief lists eight sources, but the draft contai 
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T17:37] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle dobara try karega
   - manager action: escalated: human deep-check pending
 
