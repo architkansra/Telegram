@@ -1,29 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 13:36 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 5 | autofix 0 / manual 0 / escalate 10
+Updated: 14:18 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 4 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (10 recent)
-
-- [2026-12-12T18:05] live manager: broken - The post is cut off mid-sentence and lacks completion.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the incomplete post from the live site.
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T18:08] live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — article is incomplete/truncated
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Republish the complete article with full CodeCarbon section and any remaining content (tools, frameworks, best practices, conclusion)
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T19:57] live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete content, making it unreadable.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Delete the post and request a full, properly formatted version.
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T20:01] live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete content.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the incomplete post from the live site.
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-12T20:44] live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — incomplete content
   - wajah (escalate): unknown reason - over to human/manual deep-check
