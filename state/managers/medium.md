@@ -1,6 +1,12 @@
 # 🧑‍💼 MANAGER: medium
 
-Updated: 07:05 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 0 | Events: 3 | autofix 0 / manual 0 / escalate 0
+Updated: 07:45 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 3 | autofix 0 / manual 0 / escalate 1
 
-## Koi fail nahi ✅
+## Fails & wajah (1 recent)
+
+- [2026-12-13T02:05] brains ne approve nahi kiya (topic: indonesia vs cambodia) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
