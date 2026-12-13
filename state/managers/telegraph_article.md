@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph_article
 
-Updated: 08:43 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 3 | Events: 0 | autofix 0 / manual 0 / escalate 3
+Updated: 08:46 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 2 | Events: 3 | autofix 0 / manual 0 / escalate 2
 
-## Fails & wajah (3 recent)
-
-- [2026-12-12T06:53] post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (2 recent)
 
 - [2026-12-12T22:17] remake ke baad final gate down - bina voting post nahi hoga - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
