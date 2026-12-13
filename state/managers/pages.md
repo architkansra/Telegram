@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 01:35 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 3 | autofix 0 / manual 0 / escalate 4
+Updated: 01:38 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 3 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (4 recent)
+## Fails & wajah (5 recent)
 
 - [2026-12-13T04:08] commit fail state/managers/stars_paid_content.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -18,6 +18,10 @@ Errors (ledger): 4 | Events: 3 | autofix 0 / manual 0 / escalate 4
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T20:02] commit_site_file fail state/managers/medium_article.md: RemoteProtocolError: Server disconnected without sending a response.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T20:06] commit fail state/auditor/2026-12-13.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
