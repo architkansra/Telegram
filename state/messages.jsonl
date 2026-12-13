@@ -1,6 +1,3 @@
-{"type": "manager_escalate", "id": "itchio", "work": "itchio", "detail": "unknown fail: brains ne approve nahi kiya (topic: Ask HN: What are your favorite niche books?) - post BLOCK", "ts": "2026-12-13T11:38:16Z"}
-{"type": "manager_escalate", "id": "itchio", "work": "itchio", "detail": "unknown fail: brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK", "ts": "2026-12-13T11:38:16Z"}
-{"type": "manager_escalate", "id": "itchio", "work": "itchio", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T11:38:16Z"}
 {"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: zen: HTTP 400", "ts": "2026-12-13T11:38:16Z"}
 {"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: typhoon: HTTP 400", "ts": "2026-12-13T11:38:16Z"}
 {"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "modelscope: HTTP 403 -> human/manual", "ts": "2026-12-13T11:38:16Z"}
@@ -398,3 +395,6 @@
 {"type": "manager_escalate", "id": "medium", "work": "medium", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T15:02:30Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-13T15:05:25Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10573 chars)", "ts": "2026-12-13T15:05:29Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T15:09:37Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T15:09:37Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T15:09:37Z"}
