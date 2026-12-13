@@ -1,47 +1,48 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 17:21 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 163 | Events: 3 | autofix 5 / manual 1 / escalate 4
+Updated: 18:02 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 161 | Events: 3 | autofix 3 / manual 1 / escalate 6
 
 ## Fails & wajah (10 recent)
 
-- [2026-12-13T10:42] kilo: ReadTimeout
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
-
-- [2026-12-13T11:18] pollinations: HTTP 503
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
-
-- [2026-12-13T11:19] cloudflare: HTTP 410
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T11:21] gemini: HTTP 429
+- [2026-12-13T12:00] llm7: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
 
-- [2026-12-13T11:21] sambanova: HTTP 402
+- [2026-12-13T12:04] SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya
   - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: quota/key check karo - circuit breaker 5 min me auto-retry karega
   - manager action: escalated: human deep-check pending
 
-- [2026-12-13T11:39] ollama: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T11:39] plugsky: HTTP 429
+- [2026-12-13T12:06] cohere: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
 
-- [2026-12-13T11:39] jina: HTTP 402
+- [2026-12-13T12:11] pollinations: HTTP 413
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
-- [2026-12-13T11:39] modelscope_kimi: HTTP 403
+- [2026-12-13T12:16] deepseek: HTTP 402
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T12:18] typhoon: HTTP 400
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T12:19] modelscope: HTTP 403
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
   - manager action: escalated: human/human ko over (report me likha hai)
 
-- [2026-12-13T11:45] groq: HTTP 429
+- [2026-12-13T12:22] zen: HTTP 400
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T12:22] sarvam: HTTP 400
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T12:29] ovh: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
 
