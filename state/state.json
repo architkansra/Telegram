@@ -76,7 +76,7 @@
   "last_run": {
     "article": 1797138362.313237,
     "social": 1797142386.078283,
-    "report": 1797138939.5168748,
+    "report": 1797145091.3540454,
     "devto": 1797138362.313237,
     "hashnode": 1797141593.2525206,
     "pinterest": 1797141593.2525206,
@@ -129,7 +129,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797142380.7332807,
+  "heartbeat": 1797145086.0726209,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -140,7 +140,7 @@
       "article": 2,
       "devto": 2,
       "bluesky": 2,
-      "report": 5,
+      "report": 6,
       "hashnode": 2,
       "pinterest": 2,
       "telegram_channel": 2,
@@ -249,7 +249,8 @@
     "smriti-mandhana-gautam-gambhir-comparisons": 1797140273.5555108,
     "guru-tegh-bahadur-shaheedi-diwas-2026": 1797140818.0077047,
     "trail-blazers-vs-hawks": 1797141142.0644906,
-    "ai-in-healthcare-needs-proper-regulation-the-astana-times": 1797141462.2837803
+    "ai-in-healthcare-needs-proper-regulation-the-astana-times": 1797141462.2837803,
+    "finance-ai-health-test-your-business-creativity-with-edition": 1797145085.4204686
   },
   "ready_queue": {
     "devto": [
@@ -339,10 +340,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 05:59",
-    "spent": 39,
-    "queue_posts": 30,
-    "bank_posts": 24
+    "last_run": "2026-12-13 06:58",
+    "spent": 4,
+    "queue_posts": 9,
+    "bank_posts": 4
   },
   "repost_queue": [
     "telegram_channel",
