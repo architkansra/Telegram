@@ -1,6 +1,3 @@
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T17:43:50Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T17:44:01Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T17:44:21Z"}
 {"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T17:44:31Z"}
 {"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T17:44:51Z"}
 {"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T17:45:02Z"}
@@ -398,3 +395,6 @@
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T22:57:10Z"}
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T22:59:37Z"}
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T23:00:59Z"}
+{"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T23:02:28Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-13T23:03:57Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10760 chars)", "ts": "2026-12-13T23:04:00Z"}
