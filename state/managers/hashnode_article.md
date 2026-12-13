@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode_article
 
-Updated: 22:24 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
+Updated: 22:26 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 2 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (6 recent)
-
-- [2026-12-13T02:49] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle dobara try karega
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (5 recent)
 
 - [2026-12-13T04:43] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
