@@ -86,7 +86,7 @@
     "x": 1796946372.9155042,
     "tumblr": 1796927996.5045595,
     "buttondown": 1797066822.4036257,
-    "telegram_channel": 1797104793.0714312,
+    "telegram_channel": 1797122123.5068092,
     "stars_paid_media": 1797104793.0714312,
     "star_subscriptions": 1797066822.4036257,
     "suggested_posts": 1797066822.4036257,
@@ -142,7 +142,8 @@
       "bluesky": 1,
       "report": 1,
       "hashnode": 1,
-      "pinterest": 1
+      "pinterest": 1,
+      "telegram_channel": 1
     },
     "posted": {},
     "failed": {},
