@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 07:05 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 6 | autofix 0 / manual 0 / escalate 10
+Updated: 07:45 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 10 | Events: 9 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-11T23:33] live manager: broken - The article abruptly ends mid‑sentence (“six mon”), indicating a truncated or garbled post.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Remove the incomplete post from the live feed.
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T12:53] brains ne approve nahi kiya (topic: OpenAI to explore setting up global AI Centre of Excellence ) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 10 | Events: 6 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T00:01] brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T01:55] brains ne approve nahi kiya (topic: cavaliers vs warriors) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
