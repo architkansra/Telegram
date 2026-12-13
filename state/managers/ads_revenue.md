@@ -1,12 +1,6 @@
 # 🧑‍💼 MANAGER: ads_revenue
 
-Updated: 08:55 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 1 | Events: 1 | autofix 0 / manual 0 / escalate 1
+Updated: 09:38 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 0 | Events: 0 | autofix 0 / manual 0 / escalate 0
 
-## Fails & wajah (1 recent)
-
-- [2026-12-12T09:20] brains ne approve nahi kiya (topic: ‘How will juniors become seniors?’: Zerodha CTO Kailash Nadh) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
+## Koi fail nahi ✅
