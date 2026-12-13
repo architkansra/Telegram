@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: itchio
 
-Updated: 18:14 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 19:01 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 6 | Events: 9 | autofix 0 / manual 0 / escalate 6
 
 ## Fails & wajah (6 recent)
-
-- [2026-12-13T00:15] brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T03:57] brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -31,6 +26,11 @@ Errors (ledger): 6 | Events: 9 | autofix 0 / manual 0 / escalate 6
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T10:33] brains ne approve nahi kiya (topic: Indian IT sector eyes opportunity in cyber threat remediatio) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T13:18] brains ne approve nahi kiya (topic: Eliminate Surveys Using AI—Oura Shows Us How - Forbes) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
