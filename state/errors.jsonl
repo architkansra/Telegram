@@ -1,5 +1,3 @@
-{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T03:52:29Z"}
-{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:53:30Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T03:53:49Z"}
 {"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:54:20Z"}
 {"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:56:25Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-13T22:16:44Z"}
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-13T22:19:08Z"}
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: India AI Fest 2027 Logo Unveiled, Sets the Stage for a Natio) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T22:23:57Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-13T22:25:28Z"}
+{"type": "error", "work": "blog_article", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-13T22:32:10Z"}
