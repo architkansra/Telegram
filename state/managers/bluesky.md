@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: bluesky
 
-Updated: 09:51 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 11 | autofix 0 / manual 1 / escalate 4
+Updated: 10:41 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 9 | autofix 0 / manual 0 / escalate 4
 
-## Fails & wajah (5 recent)
-
-- [2026-12-12T13:47] brains ne approve nahi kiya (topic: Claude AI Secretly Reversed Human Memory Edits: What Was It ) - post BLOCK
-  - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human/human ko over (report me likha hai)
+## Fails & wajah (4 recent)
 
 - [2026-12-12T22:21] brains ne approve nahi kiya (topic: como 1907 vs bologna fc standings) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
