@@ -1,24 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 06:52 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 33 | Events: 2 | autofix 0 / manual 0 / escalate 10
+Updated: 06:55 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 35 | Events: 3 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T22:45] watchdog stale: 47 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T23:34] bomb file stale: 45 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: bot/watchdog dono rebuild karte hain - dono check karo
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-12T23:35] bomb file stale: 47 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: bot/watchdog dono rebuild karte hain - dono check karo
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T00:31] watchdog report missing: file bani hi nahi
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +36,21 @@ Errors (ledger): 33 | Events: 2 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T00:31] bomb file missing: file bani hi nahi
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot/watchdog dono rebuild karte hain - dono check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T01:24] watchdog stale: 42 min
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: watchdog cron (2,17,32,47) check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T01:24] bomb file stale: 42 min
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot/watchdog dono rebuild karte hain - dono check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T01:24] bomb file stale: 43 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: bot/watchdog dono rebuild karte hain - dono check karo
   - manager action: escalated: human deep-check pending
