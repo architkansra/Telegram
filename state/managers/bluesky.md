@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: bluesky
 
-Updated: 14:31 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 7 | autofix 0 / manual 0 / escalate 4
+Updated: 15:22 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 12 | autofix 0 / manual 0 / escalate 4
 
 ## Fails & wajah (4 recent)
 
