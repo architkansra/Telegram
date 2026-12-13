@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 08:43 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 2 / manual 0 / escalate 5
+Updated: 08:46 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 3 | autofix 2 / manual 0 / escalate 4
 
-## Fails & wajah (7 recent)
-
-- [2026-12-12T08:13] commit fail state/managers/telegram.md: HTTP 409
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-12T08:50] commit fail state/suggestion_manager/2026-12-12.md: HTTP 409
   - wajah (escalate): unknown reason - over to human/manual deep-check
