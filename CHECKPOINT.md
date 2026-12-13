@@ -3735,6 +3735,17 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R213 (2026-12-13) — BRAIN-CHAIN FIX (posting-failure core repair)
+
+- Root cause of "aaj posting kyun nahi hui": 400 error events in state/errors.jsonl — brain x165 (sambanova/ollama/pollinations/jina/deepseek HTTP 402 quota-dead; gemini/ovh/plugsky 429; cloudflare 410 gone; typhoon 400 dead), no_draft x66, auditor x35, setup x16 (MEDIUM_TOKEN/MASTODON_TOKEN missing), pinterest x11 (token expired). Result: sirf 2 posts (article 1, social 1) vs ~72 planned.
+- llm.py fix (commit f3e1e1edc + merge 0f0c8a93f):
+  1. NEW _mark_brain_status(name, status): quota-class errors (400/402/410) -> 6h cooldown (_BRAIN_QUOTA_COOLDOWN_S), 429 -> 30min, else 5min. Wired into all 14 HTTP-fail sites (gemini, groq, openrouter, cloudflare, sambanova, cohere, zai, deepseek, jina, ollama, plugsky, nim, github_models, _generic_brain->kilo/llm7/ovh/pollinations/typhoon/modelscope/kimi/zen/sarvam).
+  2. _reserve_needed() threshold live<=2 -> live<=4 — kilo/sarvam reserve tank ab pehle activate hoga, "SABHII BRAINS DOWN" kam se kam trigger hoga.
+  3. _RESERVE_BRAINS order unchanged: kilo first, sarvam second (user instruction).
+- Effect: dead quota brains har 5 min quota jalana band (6h bench), rotation clean rahega, reserve jaldi fire hoga -> drafts resume -> posting ~70+/day ki taraf wapas.
+- Tests: py_compile OK; logic tests pass (402/410/400->6h, 429->30min, 500->5min, reserve live<=4). Pushed vibe + main via push-loop.
+- MANUAL pending: PINTEREST_TOKEN re-auth; MEDIUM_TOKEN + MASTODON_TOKEN keys (Day-2 posters); 26 cancelled runs 24h — brain fix ke baad re-check.
+
 ## R212 (2026-12-13) — telegram-store.com LIVE (auto-indexed)
 
 - #10 telegram-store.com: user completed OAuth connect -> channel auto-indexed at /catalog/channels/saanchitagents (Technologies, English, description from channel). LIVE.
