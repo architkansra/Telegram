@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 16:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 9 | autofix 0 / manual 0 / escalate 8
+Updated: 17:08 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 8 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (8 recent)
-
-- [2026-12-12T22:08] brains ne approve nahi kiya (topic: Artificial Inu price today, AI to USD live price, marketcap ) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (7 recent)
 
 - [2026-12-12T22:41] brains ne approve nahi kiya (topic: AI agent workflows) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
