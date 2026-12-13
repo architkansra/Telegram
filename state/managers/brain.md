@@ -1,17 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 06:52 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 129 | Events: 0 | autofix 5 / manual 2 / escalate 3
+Updated: 06:55 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 128 | Events: 3 | autofix 6 / manual 2 / escalate 2
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T00:36] ollama: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T00:36] jina: HTTP 402
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T00:36] plugsky: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -44,4 +36,12 @@ Errors (ledger): 129 | Events: 0 | autofix 5 / manual 2 / escalate 3
 - [2026-12-13T01:22] modelscope: HTTP 403
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
   - manager action: escalated: human/human ko over (report me likha hai)
+
+- [2026-12-13T01:24] zen: HTTP 400
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T01:24] cohere: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
 
