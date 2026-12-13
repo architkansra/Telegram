@@ -5,23 +5,14 @@ import time
 BUDGET = int(os.getenv("WARMUP_BUDGET", "40"))
 SLEEP_S = float(os.getenv("WARMUP_SLEEP", "2"))
 BANK_CAP = 4
-PAUSE_FILL_MINUTES = float(os.getenv("PAUSE_FILL_MINUTES", "38"))
+PAUSE_FILL_MINUTES = float(os.getenv("PAUSE_FILL_MINUTES", "20"))
 
 
 def _bank_count(work_name: str) -> int:
     import content_bank
+    import state_store
 
-    try:
-        prefix = f"{work_name}__"
-        return len(
-            [
-                f
-                for f in os.listdir(content_bank.BANK_DIR)
-                if f.startswith(prefix) and f.endswith(".md")
-            ]
-        )
-    except OSError:
-        return 0
+    return _fresh_bank_count(work_name, state_store.load())
 
 
 async def run_warmup(budget: int = BUDGET) -> dict:
@@ -35,6 +26,7 @@ async def run_warmup(budget: int = BUDGET) -> dict:
     deadline = time.time() + PAUSE_FILL_MINUTES * 60 if paused else None
     summary = {"queue_posts": 0, "bank_posts": 0, "spent": 0, "works_skipped": []}
     while True:
+        spent_before_pass = summary["spent"]
         for work in works.CATALOG:
             if summary["spent"] >= effective_budget:
                 break
@@ -74,6 +66,8 @@ async def run_warmup(budget: int = BUDGET) -> dict:
         if deadline and time.time() > deadline:
             break
         if _all_full(state_store.load()):
+            break
+        if summary["spent"] == spent_before_pass:
             break
     state = state_store.load()
     state["warmup"] = {
