@@ -76,7 +76,7 @@
   "last_run": {
     "article": 1797121376.1465213,
     "social": 1797118291.239916,
-    "report": 1797118291.239916,
+    "report": 1797121990.5636568,
     "devto": 1797121376.1465213,
     "hashnode": 1797104793.0714312,
     "pinterest": 1797104793.0714312,
@@ -129,7 +129,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797121370.831465,
+  "heartbeat": 1797121985.2546012,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -139,7 +139,8 @@
       "medium": 1,
       "article": 1,
       "devto": 1,
-      "bluesky": 1
+      "bluesky": 1,
+      "report": 1
     },
     "posted": {},
     "failed": {},
@@ -147,10 +148,10 @@
     "last_link": {}
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "56cdb76c1295bf05d880fded7fba6784f9d2d35f",
+  "last_commit": "00db5dee1b580f44378a28abb95deb1fd04efaac",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797108331.9411767,
+  "last_master": 1797121978.233422,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
