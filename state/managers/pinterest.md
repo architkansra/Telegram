@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 23:53 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 13 | autofix 0 / manual 0 / escalate 9
+Updated: 00:16 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 10 | Events: 12 | autofix 0 / manual 0 / escalate 10
 
-## Fails & wajah (9 recent)
+## Fails & wajah (10 recent)
 
 - [2026-12-13T03:52] brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -46,6 +46,11 @@ Errors (ledger): 9 | Events: 13 | autofix 0 / manual 0 / escalate 9
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T13:12] brains ne approve nahi kiya (topic: Indian enterprises understand AI skills, but governance rema) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T18:37] brains ne approve nahi kiya (topic: U.S. tech giants issue warning about AI cryptography threat ) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
