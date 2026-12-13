@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: wordpress
 
-Updated: 14:31 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 9 | autofix 0 / manual 0 / escalate 7
+Updated: 15:22 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 13 | autofix 0 / manual 0 / escalate 7
 
 ## Fails & wajah (7 recent)
 
