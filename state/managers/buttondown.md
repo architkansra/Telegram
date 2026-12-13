@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: buttondown
 
-Updated: 14:18 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 3 | Events: 4 | autofix 0 / manual 0 / escalate 3
+Updated: 14:21 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 2 | Events: 7 | autofix 0 / manual 0 / escalate 2
 
-## Fails & wajah (3 recent)
-
-- [2026-12-12T20:32] brains ne approve nahi kiya (topic: My two DEV badges won’t stop fighting 🥺 Which one is YOUR fa) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (2 recent)
 
 - [2026-12-12T22:23] brains ne approve nahi kiya (topic: JD Vance to urge executives to expand profit-sharing amid AI) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
