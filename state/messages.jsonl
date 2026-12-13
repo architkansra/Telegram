@@ -1,14 +1,3 @@
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T13:58:36Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T13:58:46Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T13:59:06Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T13:59:16Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T13:59:36Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T13:59:47Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T14:00:07Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T14:00:17Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T14:00:37Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T14:00:48Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T14:01:08Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T14:01:20Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T14:01:40Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: At SCAORA Conference, Judges & Senior Advocates Fl", "ts": "2026-12-13T14:01:50Z"}
@@ -398,3 +387,14 @@
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T18:53:32Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T18:53:32Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T18:53:32Z"}
+{"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/4, hashnode 0/3, pinterest 0/3, telegraph 0/3, wordpress 0/3, bluesky 0/4, nostr 0/4, telegram_channel 0/3, stars_paid_media 0/3, affiliate_deals 0/3 - agli run me", "ts": "2026-12-13T18:55:04Z"}
+{"type": "manager_escalate", "id": "mastodon", "work": "mastodon", "detail": "unknown fail: brains ne approve nahi kiya (topic: The extended Riemann hypothesis) - post BLOCK", "ts": "2026-12-13T18:55:11Z"}
+{"type": "manager_escalate", "id": "mastodon", "work": "mastodon", "detail": "unknown fail: brains ne approve nahi kiya (topic: How Diplomats See the World) - post BLOCK", "ts": "2026-12-13T18:55:11Z"}
+{"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T18:55:11Z"}
+{"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI in Healthcare Needs Proper Regulation - The Astana Times) - post BLOCK", "ts": "2026-12-13T18:55:11Z"}
+{"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: today match score live) - post BLOCK", "ts": "2026-12-13T18:55:11Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T18:55:11Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: brains ne approve nahi kiya (topic: trail blazers vs hawks) - post BLOCK", "ts": "2026-12-13T18:55:11Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: brains ne approve nahi kiya (topic: Students should not depend completely on AI: IISc professor ) - post BLOCK", "ts": "2026-12-13T18:55:11Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "unknown fail: brains ne approve nahi kiya (topic: How AI deepfakes are being used against Arab women - Al Jaze) - post BLOCK", "ts": "2026-12-13T18:55:11Z"}
+{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/overrides.json: HTTP 409", "ts": "2026-12-13T18:55:11Z"}
