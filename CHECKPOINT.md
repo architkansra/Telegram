@@ -3735,6 +3735,12 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R217 (2026-12-13) — MANUAL PENDING ALWAYS-READY LIST
+
+- User rule: "sabhi manual pending ki list ready rakhna" — ab har reminder scan ke saath state/manual_pending.md auto-generate hoti hai: numbered open items (category + since), MANUAL_ONCE.md master link, done items auto-exclude, khali ho to "Kuch pending nahi ✅".
+- Bot ise state/ me likhta hai -> repo push -> LIVE URL: https://architkansra.github.io/Telegram/state/manual_pending.md — kabhi bhi ek click me current manual list.
+- Smoke tests pass (open/done/empty cases). Compile OK.
+
 ## R216 (2026-12-13) — PAHLA PRODUCT READY (earning layer ka pehla switch)
 
 - User APPROVED -> digital product ka poora package ban gaya: products/zero-cost-ai-earning-guide/

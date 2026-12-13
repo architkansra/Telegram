@@ -406,7 +406,45 @@ def scan() -> dict:
             heal="state/ writable hai?",
         )
 
+    _write_manual_pending(items, open_count)
+
     return {"path": os.path.join(REMIND_DIR, "latest.md"), "items": items, "open": open_count, "found": found}
+
+
+def _write_manual_pending(items: list, open_count: int) -> None:
+    import datetime
+
+    ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    lines = [
+        "# 📋 MANUAL PENDING — always-ready list",
+        "",
+        f"Updated: {ts} | Open: {open_count}",
+        "",
+        "Master file (owner ka poora history): [MANUAL_ONCE.md](https://github.com/architkansra/Telegram/blob/main/MANUAL_ONCE.md)",
+        "",
+    ]
+    open_items = [
+        item for item in items
+        if item.get("status") != "done" and not item.get("parked")
+    ]
+    if open_items:
+        for rank, item in enumerate(open_items, 1):
+            cat = item.get("category", "other")
+            since = item.get("since", "?")[:10]
+            lines.append(f"{rank}. [{cat}] {item['title']} _(since {since})_")
+    else:
+        lines.append("- Kuch pending nahi ✅")
+    lines.append("")
+    lines.append("> Kaam hone pe MANUAL_ONCE.md me [x] karo — bot agle scan me ise hata dega.")
+    try:
+        with open(os.path.join(config.STATE_DIR, "manual_pending.md"), "w", encoding="utf-8") as handle:
+            handle.write("\n".join(lines))
+    except OSError as exc:
+        errorbox.record_error(
+            "reminder",
+            f"manual_pending write fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="state/ writable hai?",
+        )
 
 
 def due_items(items: list) -> list:
