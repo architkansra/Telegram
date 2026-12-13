@@ -3735,6 +3735,14 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R203 (2026-12-13) — GSC verification restart on correct Google account
+
+- User verified GSC `https://architkansra.github.io/Telegram/` on the WRONG Google account (not the project account).
+- Deleted both wrong-account verification files from repo ROOT: `googled007f3421baa247a.html`, `googleb334928495682c16.html` (their tokens die with them; Pages redeploy removes them from live site).
+- KEPT: `sitemap.xml` (account-independent, still live 200).
+- User steps: remove old property in wrong account (GSC property -> Settings -> Remove), then in CORRECT account re-add property (URL prefix) -> HTML file method -> send filename -> we push `googleXXXX.html` -> VERIFY. Then re-submit `sitemap.xml` on new property.
+- Next: Bing Webmaster import must come from correct account.
+
 ## R202 - HUMANIZER ab blader/humanizer skill pe (80k stars, MIT, 26 patterns)
 
 **User order:** "humanizer is a repo on github - check, use that repo for humanizer."
