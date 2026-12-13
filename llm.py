@@ -87,6 +87,9 @@ async def humanize(content: str, big: bool = False) -> str:
 _BRAIN_COOLDOWN: dict = {}
 _BRAIN_COOLDOWN_S = 300
 _BRAIN_TIMEOUT_COOLDOWN_S = 1800
+_BRAIN_QUOTA_COOLDOWN_S = 6 * 3600
+_QUOTA_STATUSES = {400, 402, 410}
+_RATE_LIMIT_STATUSES = {429}
 
 
 def _cooldown_ok(name: str) -> bool:
@@ -99,6 +102,15 @@ def _mark_brain_fail(name: str) -> None:
 
 def _mark_brain_timeout(name: str) -> None:
     _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
+
+
+def _mark_brain_status(name: str, status_code: int) -> None:
+    if status_code in _QUOTA_STATUSES:
+        _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_QUOTA_COOLDOWN_S
+    elif status_code in _RATE_LIMIT_STATUSES:
+        _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
+    else:
+        _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_COOLDOWN_S
 
 
 def _content(payload: dict) -> str:
@@ -167,7 +179,7 @@ async def _gemini(prompt: str, system: str, temperature: float, max_tokens: int)
         import errorbox
 
         errorbox.record_brain_fail("gemini", f"HTTP {response.status_code}")
-        _mark_brain_fail("gemini")
+        _mark_brain_status("gemini", response.status_code)
         logging.warning("gemini brain fail (%s): %s", response.status_code, response.text[:120])
     except Exception as exc:
         import errorbox
@@ -200,7 +212,7 @@ async def _groq(model: str, messages: list, temperature: float, max_tokens: int,
         import errorbox
 
         errorbox.record_brain_fail("groq", f"HTTP {response.status_code}")
-        _mark_brain_fail("groq")
+        _mark_brain_status("groq", response.status_code)
         logging.warning("groq brain %s fail (%s): %s", model, response.status_code, response.text[:120])
     except Exception as exc:
         import errorbox
@@ -256,7 +268,7 @@ async def _openrouter(messages: list, temperature: float, max_tokens: int) -> st
                 import errorbox
 
                 errorbox.record_brain_fail("openrouter", f"HTTP {response.status_code}")
-                _mark_brain_fail("openrouter")
+                _mark_brain_status("openrouter", response.status_code)
                 logging.warning(
                     "openrouter brain fail (%s): %s", response.status_code, response.text[:120]
                 )
@@ -293,7 +305,7 @@ async def _cloudflare(messages: list, temperature: float, max_tokens: int) -> st
         import errorbox
 
         errorbox.record_brain_fail("cloudflare", f"HTTP {response.status_code}")
-        _mark_brain_fail("cloudflare")
+        _mark_brain_status("cloudflare", response.status_code)
         logging.warning(
             "cloudflare brain fail (%s): %s", response.status_code, response.text[:120]
         )
@@ -327,7 +339,7 @@ async def _sambanova(messages: list, temperature: float, max_tokens: int) -> str
         import errorbox
 
         errorbox.record_brain_fail("sambanova", f"HTTP {response.status_code}")
-        _mark_brain_fail("sambanova")
+        _mark_brain_status("sambanova", response.status_code)
         logging.warning(
             "sambanova brain fail (%s): %s", response.status_code, response.text[:120]
         )
@@ -361,7 +373,7 @@ async def _cohere(messages: list, temperature: float, max_tokens: int) -> str:
         import errorbox
 
         errorbox.record_brain_fail("cohere", f"HTTP {response.status_code}")
-        _mark_brain_fail("cohere")
+        _mark_brain_status("cohere", response.status_code)
         logging.warning(
             "cohere brain fail (%s): %s", response.status_code, response.text[:120]
         )
@@ -395,7 +407,7 @@ async def _zai(messages: list, temperature: float, max_tokens: int) -> str:
         import errorbox
 
         errorbox.record_brain_fail("zai", f"HTTP {response.status_code}")
-        _mark_brain_fail("zai")
+        _mark_brain_status("zai", response.status_code)
         logging.warning(
             "zai brain fail (%s): %s", response.status_code, response.text[:120]
         )
@@ -429,7 +441,7 @@ async def _deepseek(messages: list, temperature: float, max_tokens: int) -> str:
         import errorbox
 
         errorbox.record_brain_fail("deepseek", f"HTTP {response.status_code}")
-        _mark_brain_fail("deepseek")
+        _mark_brain_status("deepseek", response.status_code)
         logging.warning(
             "deepseek brain fail (%s): %s", response.status_code, response.text[:120]
         )
@@ -461,7 +473,7 @@ async def _jina(messages: list, temperature: float, max_tokens: int) -> str:
         import errorbox
 
         errorbox.record_brain_fail("jina", f"HTTP {response.status_code}")
-        _mark_brain_fail("jina")
+        _mark_brain_status("jina", response.status_code)
         logging.warning(
             "jina brain fail (%s): %s", response.status_code, response.text[:120]
         )
@@ -495,7 +507,7 @@ async def _ollama(messages: list, temperature: float, max_tokens: int) -> str:
         import errorbox
 
         errorbox.record_brain_fail("ollama", f"HTTP {response.status_code}")
-        _mark_brain_fail("ollama")
+        _mark_brain_status("ollama", response.status_code)
         logging.warning(
             "ollama brain fail (%s): %s", response.status_code, response.text[:120]
         )
@@ -529,7 +541,7 @@ async def _plugsky(messages: list, temperature: float, max_tokens: int) -> str:
         import errorbox
 
         errorbox.record_brain_fail("plugsky", f"HTTP {response.status_code}")
-        _mark_brain_fail("plugsky")
+        _mark_brain_status("plugsky", response.status_code)
         logging.warning(
             "plugsky brain fail (%s): %s", response.status_code, response.text[:120]
         )
@@ -564,7 +576,7 @@ async def _generic_brain(name: str, url: str, key: str, model: str, messages: li
         import errorbox
 
         errorbox.record_brain_fail(name, f"HTTP {response.status_code}")
-        _mark_brain_fail(name)
+        _mark_brain_status(name, response.status_code)
         logging.warning(
             "%s brain fail (%s): %s", name, response.status_code, response.text[:120]
         )
@@ -772,7 +784,7 @@ _RESERVE_BRAINS = ("kilo", "sarvam")
 
 def _reserve_needed() -> bool:
     live = sum(1 for n in _ROTATION if _cooldown_ok(n))
-    return live <= 2
+    return live <= 4
 
 
 def _god_eye_voters() -> tuple:
@@ -1032,7 +1044,7 @@ async def _nim(model: str, messages: list, temperature: float, max_tokens: int) 
         import errorbox
 
         errorbox.record_brain_fail("nim", f"HTTP {response.status_code}")
-        _mark_brain_fail("nim")
+        _mark_brain_status("nim", response.status_code)
         logging.warning("nim brain fail (%s): %s", response.status_code, response.text[:120])
     except Exception as exc:
         import errorbox
@@ -1064,7 +1076,7 @@ async def _github_models(messages: list, temperature: float, max_tokens: int) ->
         import errorbox
 
         errorbox.record_brain_fail("github_models", f"HTTP {response.status_code}")
-        _mark_brain_fail("github_models")
+        _mark_brain_status("github_models", response.status_code)
         logging.warning("github models brain fail (%s): %s", response.status_code, response.text[:120])
     except Exception as exc:
         import errorbox
