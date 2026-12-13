@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 18:02 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 13 | autofix 0 / manual 0 / escalate 8
+Updated: 18:04 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 13 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (8 recent)
-
-- [2026-12-12T23:52] brains ne approve nahi kiya (topic: I found re-used images in Alzheimer's papers) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (7 recent)
 
 - [2026-12-13T00:22] brains ne approve nahi kiya (topic: cristiano ronaldo al nassr) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
