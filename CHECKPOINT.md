@@ -3776,6 +3776,9 @@ User ne poochha "fill me backup system nahi chala rahe brain ka?" — sach: rese
 
 **R219b-2 (same din) — SARVAM 400 FIX:**
 User bola "sarvam key hai already" — sahi tha. `gh secret list` 403 de raha tha (App permission nahi), maine silent-fail ko "key missing" samajh liya — GALTI. errors.jsonl me `sarvam: HTTP 400` 7x aaj (last 16:58 UTC) = key kaam kar rahi hai, request reject ho rahi. Research: Sarvam /v1 endpoint pe purana `sarvam-m` model hat gaya — ab `sarvam-105b` (128K ctx, max 8192 output) hai. Fix: llm.py:712 "sarvam-m" -> "sarvam-105b". Messages content plain string hai (Sarvam array reject karta hai — humara safe). Lesson: secret list permission fail = khamosh khaali output; kabhi bhi "key missing" kaha to errors.jsonl se API-call evidence ke saath hi kaho.
+
+**R219b-3 (same din) — 55-MIN KILLER #2 + FILL-LOSS FIX:**
+User ne poochha "quota fill hua?" — jawab: NAHI, 3 ghante se queue 11 / bank 7 pe atka. Reason pakda: pichhli 8+ bot runs SAB exactly 55:20 pe cancelled (timeout-minutes: 55). Chain: pause-fill warmup har run pura 20 min leta hai (sab-works-full target kabhi ek run me nahi poora hota) + dead brains ki 90s timeout chain se ek produce call 5-10 min kha jata hai -> warmup overshoot -> main cycle 35+ min -> job killed. Fixes: (1) warmup me CALL_TIMEOUT_S=240 asyncio.wait_for wrap produce/bake dono pe, PAUSE_FILL_MINUTES 20->14, (2) bot.yml me warmup ke TURANT baad 'Commit state (post-warmup)' step - ab agar run baad me mare bhi, fill progress safe. Verified: stub test me 10s call 0.5s pe kati. Ye R214 ka incomplete remnant tha - ab wall-clock har level pe enforced.
 ## R218 (2026-12-13) — MANUAL PENDING A-TO-Z READY (deduplicated)
 
 - User: "a-to-z sabhi manual pending list ready kardo". Raw ledger me 75 open items the — par 64 of them DUPLICATE fix_orders the (telegraph x22, stars_paid_media x22, social x20 — har audit cycle wahi order dobara likh raha tha).

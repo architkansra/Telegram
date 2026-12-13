@@ -5,7 +5,8 @@ import time
 BUDGET = int(os.getenv("WARMUP_BUDGET", "40"))
 SLEEP_S = float(os.getenv("WARMUP_SLEEP", "2"))
 BANK_CAP = 4
-PAUSE_FILL_MINUTES = float(os.getenv("PAUSE_FILL_MINUTES", "20"))
+PAUSE_FILL_MINUTES = float(os.getenv("PAUSE_FILL_MINUTES", "14"))
+CALL_TIMEOUT_S = float(os.getenv("WARMUP_CALL_TIMEOUT", "240"))
 
 
 def _bank_count(work_name: str) -> int:
@@ -39,7 +40,11 @@ async def run_warmup(budget: int = BUDGET) -> dict:
             while queue_len < works.READY_QUEUE_MAX and summary["spent"] < effective_budget:
                 if deadline and time.time() > deadline:
                     break
-                extra = await agent._produce(bake=True)
+                try:
+                    extra = await asyncio.wait_for(agent._produce(bake=True), timeout=CALL_TIMEOUT_S)
+                except asyncio.TimeoutError:
+                    summary["works_skipped"].append(f"{work.name}:produce-timeout")
+                    break
                 if not extra:
                     summary["works_skipped"].append(work.name)
                     break
@@ -53,7 +58,11 @@ async def run_warmup(budget: int = BUDGET) -> dict:
                     break
                 if deadline and time.time() > deadline:
                     break
-                ok = await agent._bake_evergreen()
+                try:
+                    ok = await asyncio.wait_for(agent._bake_evergreen(), timeout=CALL_TIMEOUT_S)
+                except asyncio.TimeoutError:
+                    summary["works_skipped"].append(f"{work.name}:bake-timeout")
+                    break
                 summary["spent"] += 1
                 if not ok:
                     break
