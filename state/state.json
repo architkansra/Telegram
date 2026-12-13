@@ -77,14 +77,15 @@
       "f957287fa431a5f0"
     ],
     "report": [
-      "eecfdacd457f5c88"
+      "eecfdacd457f5c88",
+      "3628a6c94956c228"
     ],
     "itchio": []
   },
   "last_run": {
     "article": 1797170783.6236658,
     "social": 1797179353.8795178,
-    "report": 1797175805.7852063,
+    "report": 1797179475.2889574,
     "devto": 1797170783.6236658,
     "hashnode": 1797177467.7600977,
     "pinterest": 1797177467.7600977,
@@ -137,7 +138,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797179348.1982343,
+  "heartbeat": 1797179469.7681868,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -148,7 +149,7 @@
       "article": 4,
       "devto": 4,
       "bluesky": 4,
-      "report": 13,
+      "report": 14,
       "hashnode": 4,
       "pinterest": 4,
       "telegram_channel": 4,
@@ -169,7 +170,8 @@
     },
     "posted": {
       "article": 2,
-      "social": 2
+      "social": 2,
+      "report": 1
     },
     "failed": {},
     "draft": {},
@@ -178,14 +180,15 @@
     },
     "last_result_ts": {
       "article": "2026-12-13T14:15:05Z",
-      "social": "2026-12-13T13:31:41Z"
+      "social": "2026-12-13T13:31:41Z",
+      "report": "2026-12-13T16:31:15Z"
     }
   },
   "pace_mark": "2026-12-11",
   "last_commit": "151a4cc328e739fbc2fa6853a9f9ff2bf37e7544",
   "update_offset": 965743895,
   "pending": [],
-  "last_master": 1797177584.495495,
+  "last_master": 1797179462.733907,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
@@ -396,6 +399,6 @@
     "telegram_channel",
     "devto"
   ],
-  "last_daily_report": "2026-12-12",
+  "last_daily_report": "2026-12-13",
   "posting_pause": true
 }
