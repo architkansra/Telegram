@@ -397,4 +397,4 @@
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Ask HN: What are you optimistic about?) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T21:29:55Z"}
 >>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-13T21:30:48Z"}
-{"type": "error", "work": "watchdog", "detail": "3 workflow runs QUEUED stuck", "heal": "runner backlog - agle run me clear ho jayega", "ts": "2026-12-13T21:49:48Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/star_subscriptions.md: HTTP 409", "heal": "", "ts": "2026-12-13T21:49:52Z"}
