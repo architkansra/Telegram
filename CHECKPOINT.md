@@ -3735,6 +3735,15 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R216 (2026-12-13) — PAHLA PRODUCT READY (earning layer ka pehla switch)
+
+- User APPROVED -> digital product ka poora package ban gaya: products/zero-cost-ai-earning-guide/
+  - GUIDE.md: "The Zero-Cost AI Earning System" — 9 parts, real 215-round numbers (26 cancelled runs, 400 error events, 3-layer system, brain army + cooldown rules, failure playbook table, 30-day rollout). Writing-shape principles: honest contract, grounding, ek voice.
+  - SHOP_LISTING.md: title, short + full description, price (₹99 launch -> ₹249), buyer gets, FAQ.
+  - TELEGRAM_LAUNCH_POST.md: channel announcement post ([AAPKA_SHOP_LINK_YAHAN] placeholder).
+- MANUAL_ONCE.md updated: product item ab "UPLOAD karo" (draft READY) — owner ka kaam sirf upload + price set + link daalna.
+- Owner steps bache: shop upload (adminhub Shop/Gumroad), ₹99 price set, link Secrets/Mini App me, launch post bhejna.
+
 ## R215 (2026-12-13) — HANDS-FREE PERMANENCE PACKAGE (baar-baar setup ka khatma)
 
 - Problem class: manual kaam owner ko yaad rakhna padta tha (Pinterest re-auth, keys, directory retries) + token expiry ki warning 48h pe aati thi (bahut der se).

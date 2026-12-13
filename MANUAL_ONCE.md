@@ -12,7 +12,7 @@
 | [ ] | **MEDIUM_TOKEN** add karo | medium.com → Settings → Integration tokens → GitHub Secrets `MEDIUM_TOKEN` | Day-2 poster ka gate |
 | [ ] | **MASTODON_TOKEN + MASTODON_BASE** add karo | mastodon.social → Preferences → Development → new app → GitHub Secrets | Day-2 poster ka gate |
 | [ ] | **telegramgroups.co retry** | unki maintenance khatam hone pe channel submit | directory #1, paused tha |
-| [ ] | **Digital product banao** (₹99–250 guide) | adminhub Shop ya Gumroad: "Zero-Cost AI Earning System — Setup Guide" | direct-paisa kaam, bina traffic bhi bikta hai |
+| [ ] | **Digital product UPLOAD karo** (draft READY ✅) | `products/zero-cost-ai-earning-guide/` me GUIDE + SHOP_LISTING + TELEGRAM_LAUNCH_POST ready — adminhub Shop/Gumroad pe upload karo, price ₹99 launch, Telegram post me [AAPKA_SHOP_LINK_YAHAN] badlo | sirf upload tera kaam, baaki sab taiyar |
 | [ ] | **Day-3: Meta app** (Threads/Instagram/FB) | developers.facebook.com → app banao → keys GitHub Secrets me | 3 channels ek app se |
 | [ ] | **Day-3: Sender email** | sender.net → 2500 subs free → API key GitHub Secrets | newsletter lane |
 | [ ] | **Day-4: video lanes** (YouTube Shorts app, Odysee, Dailymotion, Vimeo) | ek-ek app + key, jab Day-2/3 complete ho | baad me |
