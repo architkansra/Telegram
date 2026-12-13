@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 22:55 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 169 | Events: 3 | autofix 4 / manual 1 / escalate 5
+Updated: 23:20 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 168 | Events: 3 | autofix 3 / manual 1 / escalate 6
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T16:33] cohere: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-13T16:36] zai: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -43,6 +39,10 @@ Errors (ledger): 169 | Events: 3 | autofix 4 / manual 1 / escalate 5
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T16:58] sarvam: HTTP 400
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T17:37] pollinations: HTTP 402
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
