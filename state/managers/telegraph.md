@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 23:53 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 13 | autofix 0 / manual 0 / escalate 6
+Updated: 00:16 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 14 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (6 recent)
-
-- [2026-12-13T03:12] brains ne approve nahi kiya (topic: Passive income systems) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (5 recent)
 
 - [2026-12-13T03:59] brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
