@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: bluesky
 
-Updated: 16:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 9 | autofix 0 / manual 0 / escalate 4
+Updated: 17:08 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 7 | autofix 0 / manual 0 / escalate 4
 
 ## Fails & wajah (4 recent)
-
-- [2026-12-12T22:21] brains ne approve nahi kiya (topic: como 1907 vs bologna fc standings) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T23:21] brains ne approve nahi kiya (topic: Where we live, and where we don't) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -21,6 +16,11 @@ Errors (ledger): 4 | Events: 9 | autofix 0 / manual 0 / escalate 4
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T03:53] brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T11:38] brains ne approve nahi kiya (topic: rohit sharma anniversary) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
