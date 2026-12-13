@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph_article
 
-Updated: 07:59 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 4 | autofix 0 / manual 0 / escalate 4
+Updated: 08:43 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 3 | Events: 0 | autofix 0 / manual 0 / escalate 3
 
-## Fails & wajah (4 recent)
-
-- [2026-12-12T00:54] post gate dono baar reject (remake ke baad bhi): {"verdict": "reject", "issues": ["Article is incomplete — cuts off mid-sentence ('trying to get a model to u'), making it unusable for publication", " 
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (3 recent)
 
 - [2026-12-12T06:53] post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
