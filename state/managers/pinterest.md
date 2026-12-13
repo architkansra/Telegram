@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest
 
-Updated: 10:49 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 15 | Events: 11 | autofix 0 / manual 0 / escalate 10
+Updated: 11:30 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 16 | Events: 10 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-12T21:24] brains ne approve nahi kiya (topic: Show HN: Building a peer to peer "internet") - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-12T21:29] brains ne approve nahi kiya (topic: TableTop-Beamer: Atmospheric projection mapping for tabletop) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 15 | Events: 11 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T04:57] brains ne approve nahi kiya (topic: eBay removes AI chatbot toys from its marketplace - Mashable) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T05:37] brains ne approve nahi kiya (topic: smriti mandhana gautam gambhir comparisons) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
