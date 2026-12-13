@@ -3735,6 +3735,13 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R204 (2026-12-13) — GSC DONE on correct account
+
+- Ownership verified on NEW property https://architkansra.github.io/Telegram/ via HTML file method (googled007f3421baa247a.html re-created + live 200).
+- Sitemap.xml submitted successfully (popup confirmed). Discovered pages 0 -> Google ingests in 24-48h.
+- Old wrong-account property: files deleted earlier (R203), token dead.
+- NEXT: Bing Webmaster on same correct account (import from GSC), then continue Day-1 manual list.
+
 ## R203 (2026-12-13) — GSC verification restart on correct Google account
 
 - User verified GSC `https://architkansra.github.io/Telegram/` on the WRONG Google account (not the project account).
