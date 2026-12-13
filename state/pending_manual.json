@@ -5,7 +5,7 @@
       "title": "medium: secret MEDIUM_TOKEN missing - add karo",
       "category": "key",
       "since": "2026-12-13T00:32:50Z",
-      "last_reminded": 0,
+      "last_reminded": 1797128264.7583835,
       "status": "open"
     },
     {
@@ -13,7 +13,7 @@
       "title": "mastodon: secret MASTODON_TOKEN missing - add karo",
       "category": "key",
       "since": "2026-12-13T00:32:50Z",
-      "last_reminded": 0,
+      "last_reminded": 1797128264.7583835,
       "status": "open"
     },
     {
@@ -48,7 +48,7 @@
       "title": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo",
       "category": "expiry",
       "since": "2026-12-11T23:07:59Z",
-      "last_reminded": 1797030844.343759,
+      "last_reminded": 1797128264.7583835,
       "status": "open"
     },
     {
@@ -56,7 +56,7 @@
       "title": "Telegram channel ki DP banao/set karo",
       "category": "other",
       "since": "2026-12-11T23:07:59Z",
-      "last_reminded": 1797030844.343759,
+      "last_reminded": 1797128264.7583835,
       "status": "open"
     },
     {
@@ -64,7 +64,7 @@
       "title": "Channel subscriber-unlock monetization setup",
       "category": "monetization",
       "since": "2026-12-11T23:07:59Z",
-      "last_reminded": 1797030844.343759,
+      "last_reminded": 1797128264.7583835,
       "status": "open"
     },
     {
@@ -72,7 +72,7 @@
       "title": "Channel/site promotion karo (audience badhao)",
       "category": "monetization",
       "since": "2026-12-11T22:14:57Z",
-      "last_reminded": 1797030844.343759,
+      "last_reminded": 1797128264.7583835,
       "status": "open"
     },
     {
@@ -654,6 +654,6 @@
       "status": "open"
     }
   ],
-  "updated": "2026-12-13T01:35:31Z",
-  "last_digest": 1797115551.9650686
+  "updated": "2026-12-13T02:17:44Z",
+  "last_digest": 1797128264.7577245
 }
