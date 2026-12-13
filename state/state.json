@@ -103,7 +103,7 @@
     "mini_app": 1797066822.4036257,
     "teepublic": 1797079752.614886,
     "mastodon": 1797155139.4307976,
-    "nostr": 1797138362.313237,
+    "nostr": 1797155139.4307976,
     "medium": 1797138826.6158617
   },
   "firedrill_done": [
@@ -137,7 +137,7 @@
     "date": "2026-12-13",
     "counts": {
       "mastodon": 3,
-      "nostr": 2,
+      "nostr": 3,
       "medium": 2,
       "article": 3,
       "devto": 3,
