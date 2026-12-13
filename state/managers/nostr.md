@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: nostr
 
-Updated: 21:05 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 3 | Events: 11 | autofix 0 / manual 0 / escalate 3
+Updated: 21:27 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 3 | Events: 10 | autofix 0 / manual 0 / escalate 3
 
 ## Fails & wajah (3 recent)
 
