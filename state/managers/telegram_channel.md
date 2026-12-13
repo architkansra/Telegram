@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 07:45 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 10 | Events: 5 | autofix 0 / manual 0 / escalate 10
+Updated: 07:48 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 9 | Events: 5 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (10 recent)
-
-- [2026-12-12T00:00] live manager: garbled - The post content appears incomplete and disjointed, lacking clear structure and proper punctuation.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the post to provide a coherent, complete description of the AI Earning Tips offering, ensuring proper grammar, punctuation, and a clear call‑t
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (9 recent)
 
 - [2026-12-12T09:52] brains ne approve nahi kiya (topic: RGNUL National Conference on AI-Driven Finance, Data Governa) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
