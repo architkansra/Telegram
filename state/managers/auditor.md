@@ -1,24 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 15:22 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 30 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 15:24 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 33 | Events: 2 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T04:09] watchdog stale: 40 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T04:09] bomb file stale: 40 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: bot/watchdog dono rebuild karte hain - dono check karo
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T05:13] watchdog stale: 47 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T05:13] bomb file stale: 47 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +38,20 @@ Errors (ledger): 30 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-13T08:02] watchdog stale: 48 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: watchdog cron (2,17,32,47) check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T09:53] bomb file stale: 48 min
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot/watchdog dono rebuild karte hain - dono check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T09:54] watchdog stale: 49 min
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: watchdog cron (2,17,32,47) check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T09:54] bomb file stale: 49 min
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot/watchdog dono rebuild karte hain - dono check karo
   - manager action: escalated: human deep-check pending
 
