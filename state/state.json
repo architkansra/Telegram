@@ -74,7 +74,7 @@
     ]
   },
   "last_run": {
-    "article": 1797121376.1465213,
+    "article": 1797138362.313237,
     "social": 1797131532.0128202,
     "report": 1797135244.501642,
     "devto": 1797121376.1465213,
@@ -129,7 +129,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797135239.1435585,
+  "heartbeat": 1797138356.994368,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -137,7 +137,7 @@
       "mastodon": 1,
       "nostr": 1,
       "medium": 1,
-      "article": 1,
+      "article": 2,
       "devto": 1,
       "bluesky": 1,
       "report": 4,
@@ -243,7 +243,8 @@
     "the-adk-hello-world-on-gemma-4-from-a-4-gb-laptop-gpu-gemma": 1797131004.496098,
     "best-ai-tools-deals": 1797131341.4147215,
     "passive-income-systems": 1797131525.8925197,
-    "the-world-s-hardest-math-class-has-a-brutal-new-problem-and-": 1797134889.8385131
+    "the-world-s-hardest-math-class-has-a-brutal-new-problem-and-": 1797134889.8385131,
+    "ebay-removes-ai-chatbot-toys-from-its-marketplace-mashable": 1797137840.3306284
   },
   "ready_queue": {
     "devto": [
@@ -333,10 +334,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 04:08",
-    "spent": 51,
-    "queue_posts": 40,
-    "bank_posts": 32
+    "last_run": "2026-12-13 05:05",
+    "spent": 4,
+    "queue_posts": 8,
+    "bank_posts": 4
   },
   "repost_queue": [
     "telegram_channel",
