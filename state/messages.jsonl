@@ -1,182 +1,3 @@
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Automation merch quote", "ts": "2026-12-13T03:05:30Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Automation merch quote", "ts": "2026-12-13T03:05:40Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T03:06:00Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:06:01Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:06:01Z"}
-{"type": "evergreen_topic", "id": "mastodon", "work": "mastodon", "detail": "work ke evergreen topics me se naya: AI agents", "ts": "2026-12-13T03:06:01Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Automation merch quote", "ts": "2026-12-13T03:06:01Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Automation merch quote", "ts": "2026-12-13T03:06:01Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Automation merch quote", "ts": "2026-12-13T03:06:14Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:06:34Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:06:34Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:06:34Z"}
-{"type": "evergreen_topic", "id": "nostr", "work": "nostr", "detail": "work ke evergreen topics me se naya: AI agents", "ts": "2026-12-13T03:06:35Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Automation merch quote", "ts": "2026-12-13T03:06:35Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Automation merch quote", "ts": "2026-12-13T03:06:35Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Automation merch quote", "ts": "2026-12-13T03:06:45Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T03:07:05Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:07:05Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:07:05Z"}
-{"type": "evergreen_topic", "id": "buttondown", "work": "buttondown", "detail": "work ke evergreen topics me se naya: Weekly AI earning digest", "ts": "2026-12-13T03:07:06Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Automation merch quote", "ts": "2026-12-13T03:07:06Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Automation merch quote", "ts": "2026-12-13T03:07:06Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Automation merch quote", "ts": "2026-12-13T03:07:16Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:07:36Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:07:36Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:07:37Z"}
-{"type": "evergreen_topic", "id": "telegram_channel", "work": "telegram_channel", "detail": "work ke evergreen topics me se naya: AI earning tips", "ts": "2026-12-13T03:07:37Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Automation merch quote", "ts": "2026-12-13T03:07:37Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Automation merch quote", "ts": "2026-12-13T03:07:37Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Automation merch quote", "ts": "2026-12-13T03:07:47Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T03:08:11Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:08:11Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:08:11Z"}
-{"type": "evergreen_topic", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "work ke evergreen topics me se naya: Best AI tools deals", "ts": "2026-12-13T03:08:11Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Best AI tools deals", "ts": "2026-12-13T03:08:12Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Best AI tools deals", "ts": "2026-12-13T03:08:22Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: Best AI tools deals) - post BLOCK", "ts": "2026-12-13T03:09:01Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Best AI tools deals", "ts": "2026-12-13T03:09:01Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T03:09:01Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:09:01Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:09:01Z"}
-{"type": "evergreen_topic", "id": "itchio", "work": "itchio", "detail": "work ke evergreen topics me se naya: Notion-style templates", "ts": "2026-12-13T03:09:02Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Notion-style templates", "ts": "2026-12-13T03:09:02Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Notion-style templates", "ts": "2026-12-13T03:09:12Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:09:32Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:09:32Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:09:32Z"}
-{"type": "evergreen_topic", "id": "hashnode", "work": "hashnode", "detail": "work ke evergreen topics me se naya: AI agent workflows", "ts": "2026-12-13T03:09:33Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Automation merch quote", "ts": "2026-12-13T03:09:33Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Automation merch quote", "ts": "2026-12-13T03:09:33Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Automation merch quote", "ts": "2026-12-13T03:09:43Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T03:10:05Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:10:05Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:10:05Z"}
-{"type": "evergreen_topic", "id": "pinterest", "work": "pinterest", "detail": "work ke evergreen topics me se naya: Automation merch quote", "ts": "2026-12-13T03:10:05Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Automation merch quote", "ts": "2026-12-13T03:10:05Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Automation merch quote", "ts": "2026-12-13T03:10:15Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:10:36Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:10:36Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:10:36Z"}
-{"type": "evergreen_topic", "id": "telegraph", "work": "telegraph", "detail": "work ke evergreen topics me se naya: Passive income systems", "ts": "2026-12-13T03:10:36Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Passive income systems", "ts": "2026-12-13T03:10:36Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Passive income systems", "ts": "2026-12-13T03:10:46Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Passive income systems) - post BLOCK", "ts": "2026-12-13T03:12:05Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Passive income systems", "ts": "2026-12-13T03:12:05Z"}
-{"type": "posting_pause_fill", "id": "system", "work": "system", "detail": "posting pause - fill chal raha hai: queue 1/13 works full, bank fresh 0/13 works full", "ts": "2026-12-13T03:12:05Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 29/80 (pause fill), queue total 28, bank total 17", "ts": "2026-12-13T03:12:05Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T03:12:12Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:12:12Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:12:12Z"}
-{"type": "post_gate_remake", "id": "social", "work": "social", "detail": "final gate reject: Content lacks specific data or quotes from the cited sources, making it feel generic and unsubstanti - remake", "ts": "2026-12-13T03:12:56Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: broken - The post is cut off mid-sentence and lacks completion.", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — article is incomplete/truncated", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete content, making it unreadable.", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: málaga cf vs fc barcelona lineups) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: Journalism should leverage AI amid massive changes in news c) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI in the TMT sector: from experimentation to the question o) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI upends mathematics as machines tackle problems once reser) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: Apple Store subscription trial sign-ups) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: Show HN: Building a peer to peer \"internet\") - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: In AI-powered cyberattacks, it’s all about speed - CNN) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: bigg boss malayalam season 8) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: Show HN: I built a retro game console for my kids) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: Jank is being renamed to ClojureNative) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: kabhi khushi kabhie gham) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: Getting ChatGPT And Other AI Chatbots To Be Emotionally Calm) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Claude AI Secretly Reversed Human Memory Edits: What Was It ) - post BLOCK -> human/manual", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: como 1907 vs bologna fc standings) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: Where we live, and where we don't) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "mastodon", "work": "mastodon", "detail": "unknown fail: brains ne approve nahi kiya (topic: When Life Happens and the Creativity Stops [devjournal]) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: Why We Will Not Publish AI Writing - The New Atlantis) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: So I Hired an AI Wife - The Atlantic) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: My two DEV badges won’t stop fighting 🥺 Which one is YOUR fa) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: brains ne approve nahi kiya (topic: RGNUL National Conference on AI-Driven Finance, Data Governa) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: brains ne approve nahi kiya (topic: Beyond patching: Protecting your business against AI-enabled) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: brains ne approve nahi kiya (topic: 16-year-old ‘stayed up all night’ to build an AI side hustle) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "ads_revenue", "work": "ads_revenue", "detail": "unknown fail: brains ne approve nahi kiya (topic: ‘How will juniors become seniors?’: Zerodha CTO Kailash Nadh) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "unknown fail: brains ne approve nahi kiya (topic: Dario Amodei wants to destroy open LLMs through the TRACE Ac) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "unknown fail: brains ne approve nahi kiya (topic: A Statement from Cryptography Researchers) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "unknown fail: brains ne approve nahi kiya (topic: Apple Store Employees Sign Customers Up for Auto-Renewing Tr) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "itchio", "work": "itchio", "detail": "unknown fail: brains ne approve nahi kiya (topic: Ask HN: What are your favorite niche books?) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "itchio", "work": "itchio", "detail": "unknown fail: brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "github_sponsors", "work": "github_sponsors", "detail": "unknown fail: brains ne approve nahi kiya (topic: This Week in AI: Why ‘neuralese’ has Microsoft worried - For) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: pollinations: HTTP 402", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "modelscope_kimi: HTTP 403 -> human/manual", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "modelscope: HTTP 403 -> human/manual", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: live_manager stale: file bani hi nahi", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: suggestion_manager stale: file bani hi nahi", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: main_audit stale: file bani hi nahi", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake ka", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content is generic projected scheduling with no official CBSE notificat", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "stars_paid_content", "work": "stars_paid_content", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content contains repeated or recycled phrasing that mirrors the source ", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "stars_paid_content", "work": "stars_paid_content", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake ka", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The opening paragraph rephrases the same 'd", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: A Statement from Cryptography Researchers", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post remake par brains down - bina voting post nahi hoga", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post gate dono baar reject: Duplicate or recycled-feeling content: The phrase 'search smuggling' and the concept ", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/managers/telegram.md: HTTP 409", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/suggestion_manager/2026-12-12.md: HTTP 409", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/managers/devto.md: HTTP 409", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: sab brains empty - is round koi independent report nahi bani", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "expiry", "work": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft is incomplete — cuts off mid-sentence at step 3 of the workfl", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "affiliate_deal_post", "work": "affiliate_deal_post", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "telegram", "work": "telegram", "detail": "unknown fail: get_updates fail: httpx.ConnectError:  - is cycle approvals skip", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "runs", "work": "runs", "detail": "unknown fail: heartbeat gap 1h - beech ke runs miss/cancel hue", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "bluesky_post", "work": "bluesky_post", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "telegram_channel_post", "work": "telegram_channel_post", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "itch_io_product", "work": "itch_io_product", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "newsletter_issue", "work": "newsletter_issue", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "wordpress_post", "work": "wordpress_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The preview mirrors generic ICC Women’s T20", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "medium_article", "work": "medium_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MEDIUM_TOKEN for work medium", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MASTODON_TOKEN for work mastodon", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "master", "work": "master", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "account_watcher", "work": "account_watcher", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "live_manager", "work": "live_manager", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-13T03:13:36Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): {\n  \"verdict\": \"reject\",\n  \"issues\": [\n    \"Incomplete content: The exc", "ts": "2026-12-13T03:13:36Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-13T03:15:59Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10762 chars)", "ts": "2026-12-13T03:16:05Z"}
-{"type": "manager_escalate", "id": "medium", "work": "medium", "detail": "unknown fail: brains ne approve nahi kiya (topic: indonesia vs cambodia) - post BLOCK", "ts": "2026-12-13T03:16:21Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T03:31:49Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:31:49Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:31:49Z"}
-{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-13T03:32:43Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-13T03:32:43Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Freelancing with AI agents", "ts": "2026-12-13T03:32:43Z"}
-{"type": "last_brain_guard", "id": "pollinations", "work": "pollinations", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-13T03:37:50Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI tools for passive income", "ts": "2026-12-13T03:39:22Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T03:39:22Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:39:22Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T03:39:22Z"}
-{"type": "topic_refetch", "id": "hashnode", "work": "hashnode", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-13T03:39:23Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:39:23Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:39:33Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:39:54Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:40:05Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:40:26Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:40:36Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:40:57Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:41:07Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:41:28Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:41:38Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:42:00Z"}
-{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T03:42:13Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:42:13Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:42:14Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:42:24Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:42:44Z"}
-{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T03:43:05Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:43:05Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:43:05Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: रॉयल चैलेंजर्स बेंगलुरु", "ts": "2026-12-13T03:43:15Z"}
@@ -398,3 +219,182 @@
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-13T05:13:29Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10566 chars)", "ts": "2026-12-13T05:13:33Z"}
 {"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "23 pending items remind kiye", "ts": "2026-12-13T05:19:07Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T05:22:17Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T05:22:17Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T05:22:17Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-13T05:23:12Z"}
+{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-13T05:23:33Z"}
+{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-13T05:23:33Z"}
+{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation side hustles", "ts": "2026-12-13T05:23:33Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-13T05:26:03Z"}
+{"type": "last_brain_guard", "id": "groq", "work": "groq", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-13T05:27:55Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: OpenAI's proof of the Extended Riemann Hypothesis passes lea) - post BLOCK", "ts": "2026-12-13T05:29:40Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): OpenAI's proof of the Extended Riemann Hypothesis ", "ts": "2026-12-13T05:29:40Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-13T05:35:33Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: smriti mandhana gautam gambhir comparisons) - post BLOCK", "ts": "2026-12-13T05:37:53Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): smriti mandhana gautam gambhir comparisons", "ts": "2026-12-13T05:37:53Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation merch quote", "ts": "2026-12-13T05:41:23Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:41:24Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:41:34Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:41:55Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:42:05Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:42:25Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:42:35Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:42:57Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:43:08Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:43:31Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:43:41Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:44:01Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:44:11Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:44:32Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:44:42Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:45:04Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:45:15Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:45:35Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:45:45Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:46:08Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:46:19Z"}
+{"type": "gate_reject", "id": "itchio", "work": "itchio", "detail": "final gate reject (topic: guru tegh bahadur shaheedi diwas 2026) - post BLOCK", "ts": "2026-12-13T05:46:58Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): guru tegh bahadur shaheedi diwas 2026", "ts": "2026-12-13T05:46:58Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T05:46:58Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T05:46:58Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T05:46:58Z"}
+{"type": "topic_refetch", "id": "hashnode", "work": "hashnode", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-13T05:46:58Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: trail blazers vs hawks", "ts": "2026-12-13T05:46:59Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: trail blazers vs hawks", "ts": "2026-12-13T05:47:11Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: trail blazers vs hawks", "ts": "2026-12-13T05:47:31Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: trail blazers vs hawks", "ts": "2026-12-13T05:47:42Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: trail blazers vs hawks", "ts": "2026-12-13T05:48:03Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: trail blazers vs hawks", "ts": "2026-12-13T05:48:13Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: trail blazers vs hawks", "ts": "2026-12-13T05:48:34Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: trail blazers vs hawks", "ts": "2026-12-13T05:48:44Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: trail blazers vs hawks", "ts": "2026-12-13T05:49:05Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: trail blazers vs hawks", "ts": "2026-12-13T05:49:15Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: trail blazers vs hawks", "ts": "2026-12-13T05:49:35Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: trail blazers vs hawks", "ts": "2026-12-13T05:49:45Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: trail blazers vs hawks", "ts": "2026-12-13T05:50:06Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: trail blazers vs hawks", "ts": "2026-12-13T05:50:16Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: trail blazers vs hawks", "ts": "2026-12-13T05:50:36Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: trail blazers vs hawks", "ts": "2026-12-13T05:50:46Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: trail blazers vs hawks", "ts": "2026-12-13T05:51:09Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: trail blazers vs hawks", "ts": "2026-12-13T05:51:20Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: trail blazers vs hawks", "ts": "2026-12-13T05:51:41Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: trail blazers vs hawks", "ts": "2026-12-13T05:51:51Z"}
+{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: trail blazers vs hawks) - post BLOCK", "ts": "2026-12-13T05:52:22Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): trail blazers vs hawks", "ts": "2026-12-13T05:52:22Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T05:52:22Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T05:52:22Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T05:52:22Z"}
+{"type": "topic_refetch", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-13T05:52:22Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:52:22Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:52:33Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:52:53Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:53:05Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:53:25Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:53:35Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:53:56Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:54:06Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:54:27Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:54:37Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:54:57Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:55:07Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:55:28Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:55:38Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:55:58Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:56:10Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:56:31Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:56:42Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:57:03Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:57:13Z"}
+{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: AI in Healthcare Needs Proper Regulation - The Astana Times) - post BLOCK", "ts": "2026-12-13T05:57:42Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI in Healthcare Needs Proper Regulation - The Ast", "ts": "2026-12-13T05:57:42Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T05:57:42Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T05:57:42Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T05:57:42Z"}
+{"type": "topic_refetch", "id": "buttondown", "work": "buttondown", "detail": "radar cache-bypass se bilkul naye topics liye", "ts": "2026-12-13T05:57:42Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: 'India Needs a World AI Mission' - Analytics India", "ts": "2026-12-13T05:57:43Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: 'India Needs a World AI Mission' - Analytics India", "ts": "2026-12-13T05:57:53Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: 'India Needs a World AI Mission' - Analytics India", "ts": "2026-12-13T05:58:15Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: 'India Needs a World AI Mission' - Analytics India", "ts": "2026-12-13T05:58:25Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: 'India Needs a World AI Mission' - Analytics India", "ts": "2026-12-13T05:58:46Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: 'India Needs a World AI Mission' - Analytics India", "ts": "2026-12-13T05:58:56Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: 'India Needs a World AI Mission' - Analytics India", "ts": "2026-12-13T05:59:16Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: 'India Needs a World AI Mission' - Analytics India", "ts": "2026-12-13T05:59:27Z"}
+{"type": "posting_pause_fill", "id": "system", "work": "system", "detail": "posting pause - fill chal raha hai: queue 1/13 works full, bank fresh 0/13 works full", "ts": "2026-12-13T05:59:47Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 39/80 (pause fill), queue total 30, bank total 24", "ts": "2026-12-13T05:59:47Z"}
+{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: broken - The post is cut off mid-sentence and lacks completion.", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at 'within 15 minu' — article is incomplete/truncated", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: garbled - The post is abruptly cut off mid-sentence and lacks complete content, making it unreadable.", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: Journalism should leverage AI amid massive changes in news c) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI in the TMT sector: from experimentation to the question o) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: Artificial Inu price today, AI to USD live price, marketcap ) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: TableTop-Beamer: Atmospheric projection mapping for tabletop) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: When Life Happens and the Creativity Stops [devjournal]) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: Getting ChatGPT And Other AI Chatbots To Be Emotionally Calm) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: bigg boss malayalam season 8) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: Show HN: I built a retro game console for my kids) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery,) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: kabhi khushi kabhie gham) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: Getting ChatGPT And Other AI Chatbots To Be Emotionally Calm) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: Ask HN: What are your favorite niche books?) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: como 1907 vs bologna fc standings) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: Where we live, and where we don't) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "medium", "work": "medium", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "mastodon", "work": "mastodon", "detail": "unknown fail: brains ne approve nahi kiya (topic: When Life Happens and the Creativity Stops [devjournal]) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI in Healthcare Needs Proper Regulation - The Astana Times) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: My two DEV badges won’t stop fighting 🥺 Which one is YOUR fa) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: JD Vance to urge executives to expand profit-sharing amid AI) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: pakistan vs west indies) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: brains ne approve nahi kiya (topic: Apple's free on-device model as a Strands agent backend: CLI) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: brains ne approve nahi kiya (topic: patna khan sir accident) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "unknown fail: brains ne approve nahi kiya (topic: Apple Store Employees Sign Customers Up for Auto-Renewing Tr) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "unknown fail: brains ne approve nahi kiya (topic: Littlewick: the pixel town that lives behind my windows [lin) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "unknown fail: brains ne approve nahi kiya (topic: Best AI tools deals) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "itchio", "work": "itchio", "detail": "unknown fail: brains ne approve nahi kiya (topic: Ask HN: What are your favorite niche books?) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "itchio", "work": "itchio", "detail": "unknown fail: brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "itchio", "work": "itchio", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "modelscope_kimi: HTTP 403 -> human/manual", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: pollinations: HTTP 402", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: sab brains empty - is round koi independent report nahi bani", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/managers/buttondown.md: HTTP 409", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/state.json: HTTP 409", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/managers/stars_paid_content.md: HTTP 409", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "telegram", "work": "telegram", "detail": "unknown fail: get_updates fail: httpx.ConnectError:  - is cycle approvals skip", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The opening paragraph rephrases the same 'd", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: bomb file stale: 43 min", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: watchdog stale: 49 min", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post remake par brains down - bina voting post nahi hoga", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post gate dono baar reject: Duplicate or recycled-feeling content: The phrase 'search smuggling' and the concept ", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: como 1907 vs bologna fc standings", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "expiry", "work": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "runs", "work": "runs", "detail": "unknown fail: heartbeat gap 1h - beech ke runs miss/cancel hue", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "bluesky_post", "work": "bluesky_post", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "telegram_channel_post", "work": "telegram_channel_post", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "itch_io_product", "work": "itch_io_product", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content is generic projected scheduling with no official CBSE notificat", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft is incomplete — cuts off mid-sentence at step 3 of the workfl", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "newsletter_issue", "work": "newsletter_issue", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "wordpress_post", "work": "wordpress_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The preview mirrors generic ICC Women’s T20", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "medium_article", "work": "medium_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MEDIUM_TOKEN for work medium", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MASTODON_TOKEN for work mastodon", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "master", "work": "master", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "account_watcher", "work": "account_watcher", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "live_manager", "work": "live_manager", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): {\n  \"verdict\": \"reject\",\n  \"issues\": [\n    \"Incomplete content: The exc", "ts": "2026-12-13T06:00:02Z"}
+{"type": "manager_escalate", "id": "mastodon_post", "work": "mastodon_post", "detail": "unknown fail: remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "ts": "2026-12-13T06:00:02Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-13T06:03:10Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10734 chars)", "ts": "2026-12-13T06:03:14Z"}
