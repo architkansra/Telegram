@@ -88,7 +88,7 @@
     "bluesky": 1797155139.4307976,
     "x": 1796946372.9155042,
     "tumblr": 1796927996.5045595,
-    "buttondown": 1797066822.4036257,
+    "buttondown": 1797155139.4307976,
     "telegram_channel": 1797141593.2525206,
     "stars_paid_media": 1797155139.4307976,
     "star_subscriptions": 1797066822.4036257,
@@ -150,7 +150,8 @@
       "affiliate_deals": 2,
       "telegraph": 2,
       "stars_paid_media": 2,
-      "social": 3
+      "social": 3,
+      "buttondown": 1
     },
     "posted": {
       "article": 1,
