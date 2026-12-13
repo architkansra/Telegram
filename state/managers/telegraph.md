@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 18:02 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 12 | autofix 0 / manual 0 / escalate 9
+Updated: 18:04 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 12 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (9 recent)
-
-- [2026-12-13T00:01] brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (8 recent)
 
 - [2026-12-13T01:55] brains ne approve nahi kiya (topic: cavaliers vs warriors) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
