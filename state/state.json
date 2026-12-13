@@ -76,18 +76,18 @@
   "last_run": {
     "article": 1797138362.313237,
     "social": 1797142386.078283,
-    "report": 1797152503.991947,
+    "report": 1797148853.0516498,
     "devto": 1797138362.313237,
     "hashnode": 1797141593.2525206,
     "pinterest": 1797141593.2525206,
-    "telegraph": 1797151703.2920036,
+    "telegraph": 1797155139.4307976,
     "wordpress": 1797104793.0714312,
     "bluesky": 1797138362.313237,
     "x": 1796946372.9155042,
     "tumblr": 1796927996.5045595,
     "buttondown": 1797066822.4036257,
     "telegram_channel": 1797141593.2525206,
-    "stars_paid_media": 1797151703.2920036,
+    "stars_paid_media": 1797128140.4710011,
     "star_subscriptions": 1797066822.4036257,
     "suggested_posts": 1797066822.4036257,
     "ads_revenue": 1797066822.4036257,
@@ -129,7 +129,7 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797152498.6738958,
+  "heartbeat": 1797155134.1289346,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
@@ -140,13 +140,13 @@
       "article": 2,
       "devto": 2,
       "bluesky": 2,
-      "report": 8,
+      "report": 7,
       "hashnode": 2,
       "pinterest": 2,
       "telegram_channel": 2,
       "affiliate_deals": 2,
       "telegraph": 2,
-      "stars_paid_media": 2,
+      "stars_paid_media": 1,
       "social": 2
     },
     "posted": {},
@@ -155,10 +155,10 @@
     "last_link": {}
   },
   "pace_mark": "2026-12-11",
-  "last_commit": "ee6832663c6a2921289208eb7eb1f7c3f6e0ad7b",
+  "last_commit": "72fb5f3acc43628c03029ab0dc1f70977be17e2e",
   "update_offset": 965743894,
   "pending": [],
-  "last_master": 1797151863.8567288,
+  "last_master": 1797148651.2259436,
   "earnings": {
     "gumroad": 0,
     "buttondown_subs": 0,
@@ -166,26 +166,19 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "Automation merch quote",
-    "until": 1797152605.1626172,
-    "started_by": "pinterest",
+    "topic": "trending tool: Game-Anything \u2014 Game-Anything: Play Games. Learn Anything",
+    "until": 1797176251.2690156,
+    "started_by": "hashnode",
     "used_by": [
+      "hashnode",
       "pinterest",
       "telegraph",
       "wordpress",
       "bluesky",
-      "medium",
-      "mastodon",
-      "nostr",
-      "buttondown",
-      "telegram_channel",
-      "hashnode"
+      "medium"
     ]
   },
   "topic_blocklist": {
-    "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797066941.7054687,
-    "how-will-juniors-become-seniors-zerodha-cto-kailash-nadh-on-": 1797067222.6582468,
-    "this-week-in-ai-why-neuralese-has-microsoft-worried-forbes-i": 1797067527.9337916,
     "ai-selloff-creates-opportunity-in-uranium-stocks-wsj": 1797068970.9519103,
     "ai-is-creating-2-kinds-of-workers-one-is-getting-richer-othe": 1797069073.9453254,
     "rgnul-national-conference-on-ai-driven-finance-data-governan": 1797069134.3443246,
@@ -254,9 +247,13 @@
     "neurips-2026-10-papers-worth-your-time-and-what-the-conferen": 1797147452.2656236,
     "the-ceo-is-busy-his-ai-double-could-be-taking-the-meeting-in": 1797147639.1089413,
     "beyond-trade-deal-ai-and-high-tech-core-to-india-us-ties-env": 1797147987.5671344,
-    "students-should-not-depend-completely-on-ai-iisc-professor-r": 1797150083.424661,
-    "india-needs-a-world-ai-mission-analytics-india-magazine": 1797151104.6659112,
-    "ai-can-speed-up-stroke-diagnosis-reduce-treatment-delays-exp": 1797151423.0815115
+    "ai-can-speed-up-stroke-diagnosis-reduce-treatment-delays-exp": 1797153392.8456926,
+    "students-should-not-depend-completely-on-ai-iisc-professor-r": 1797153656.2077687,
+    "india-needs-a-world-ai-mission-analytics-india-magazine": 1797153707.196643,
+    "the-extended-riemann-hypothesis": 1797153983.9642732,
+    "today-match-score-live": 1797154164.1335952,
+    "the-keynote-had-me-at-hello-ai": 1797154302.251815,
+    "trending-tool-idroid-open-an-app-you-re-in-ios": 1797154620.260001
   },
   "ready_queue": {
     "devto": [
@@ -296,11 +293,6 @@
         "topic": "How Diplomats See the World",
         "content": "# How Diplomats See the World: A Framework for Reading Between the Lines\n\nI spent seven years sitting in back rooms at UN missions in New York and Geneva, watching career diplomats turn chaos into cable traffic. The job isn't what you think. It's not cocktail parties and protocol. It's a specific cognitive framework\u2014one you can learn, even if you never touch a diplomatic passport.\n\n## The Core Mental Model: The Triangle of Constraint\n\nEvery Foreign Service officer internalizes this within their first tour: **diplomacy is the art of managing three simultaneous constraints that never align perfectly.**\n\n1. **Domestic political survival** (what the capital will accept)\n2. **International credibility** (what counterparts will believe)\n3. **Bureaucratic feasibility** (what the machine can actually deliver)\n\nWhen Canada's Prime Minister Justin Trudeau and India's Prime Minister Narendra Modi met on the sidelines of the G20 Leaders' Summit in Rio de Janeiro in November 2024, the public position was \"reinvigorating the strategic partnership.\" The *Triangle of Constraint* explains the joint statement's weird shape: Canada's domestic constraint (the Nijjar investigation, parliamentary pressure, Five Eyes intelligence sharing) clashed with India's domestic constraint (election cycle, Khalistan narrative, Global South leadership branding). The international credibility constraint forced both to show up. The bureaucratic feasibility constraint\u2014what their foreign ministries could actually negotiate in 48 hours\u2014produced a document heavy on \"technology cooperation\" and \"clean energy\" because those ministries had pre-cleared MOUs ready. The \"rule of law\" language Ottawa typically insists on? Sacrificed to the domestic constraint.\n\n**Tool I use:** The **Constraint Triangle Memo**. Before any meeting, I map:\n1. **Capital's red lines** (what gets the minister fired)\n2. **Counterpart's red lines** (what gets *their* minister fired)\n3. **The bureaucratic floor** (what the system can deliver without new authorities)\n\n*Real example from the 2024 WTO fisheries subsidies negotiations (MC13, Abu Dhabi, February 2024):*\n- **Capital's red line (EU):** No carve-outs that let China's distant-water fleet keep subsidized overfishing in the Southwest Atlantic\u2014French and Spanish fleets would revolt.\n- **Capital's red line (India/Indonesia/South Africa bloc):** No agreement without \"special and differential treatment\" (S&DT) preserving policy space for artisanal fleets\u2014coastal state elections looming.\n- **Bureaucratic floor:** The 2022 Agreement on Fisheries Subsidies had only 71 ratifications (needs 110). Most capitals hadn't even submitted instruments of acceptance. The system *could not* deliver a new binding text.\n\nResult: The \"Abu Dhabi Work Programme\"\u2014a procedural punt that let everyone claim victory while the real fight moved to the Committee on Fisheries in Rome six months later. The diplomats knew this. Their ministers needed the headline.\n\n## The Information Asymmetry Game\n\nDiplomats operate in permanent information deficits. You never have full intel. You make decisions anyway.\n\nIn March 2022, I watched a mid-level political officer at USMISSION Geneva prepare for a Human Rights Council vote on Xinjiang. She had: three cable summaries from Beijing and Urumqi, one NGO shadow report (CHRD, dated 2021), zero on-the-ground access since 2019. She still had to write a talking points memo for the Ambassador by 0800.\n\n**How she did it\u2014and how you can:**\n\n### 1. Triangulate the silences\nDon't read what's reported. Read what's *not*.\n- Chinese state media (Xinhua, Global Times) ran zero editorials on the vote for 10 days prior. Normal pattern: 3-5 per week on HRC \"politicization.\"\n- *Inference:* Beijing was uncertain of the count, didn't want to mobilize domestic nationalism until the outcome was locked.\n- *Action:* She flagged \"swing state uncertainty\" to the Ambassador\u2014don't overcommit public capital.\n\n### 2. Weight sources by *access cost*, not prestige\n- OHCHR assessment (Bachelet report, Aug 2022): High prestige, but negotiated access\u2014Beijing controlled itinerary.\n- Satellite imagery analysis (ASPI, 2020-2021): Lower institutional prestige, but zero access cost\u2014Beijing couldn't filter it.\n- *Weighting:* She gave the satellite work 3x the evidentiary weight in her memo.\n\n### 3. Model the *counterpart's* intelligence gap\nPakistan's mission in Geneva had no independent Xinjiang reporting. They relied entirely on Chinese briefings. She knew this because a Pakistani FS-02 had complained to her over coffee at the Delegates' Lounge that \"Islamabad hasn't sent a cable on this in 14 months.\"\n- *Inference:* Pakistan would vote with China but wouldn't lobby others\u2014they had no talking points to give.\n- *Action:* She didn't waste political capital courting Islamabad. Focused on Indonesia, Malaysia, UAE\u2014missions with independent reporting capacity.\n\nThe vote: 19-17-11. Closer than 2021. Her memo predicted 18-18-12. The asymmetry *was* the strategy.\n\n## The Credibility Ledger\n\nDiplomats track a hidden balance sheet: **every public statement is a deposit or withdrawal. Every private signal is a transfer.**\n\nIn 2019, I watched the German Permanent Representative to the UN navigate the Libya conference in Berlin. Germany had zero military presence, no historical colonial tie, no energy stakes. What they had: a credibility ledger built on three years of quiet work\u2014hosting the 2017 Palermo pre-talks, funding UNSMIL's ceasefire monitors, refusing to recognize either Haftar or Sarraj as \"legitimate.\"\n\nWhen the Berlin communiqu\u00e9 needed a paragraph on \"foreign mercenaries\" (code for Wagner Group), France and Italy balked\u2014both had equities in Chad and Niger. Germany's PR said: \"We'll draft language that names no country but excludes no category.\" The paragraph survived. Not because Germany had leverage. Because counterparts *believed* Germany would implement whatever they signed.\n\n**The ledger has three columns:**\n| **Deposit** | **Withdrawal** | **Transfer** |\n|-------------|----------------|--------------|\n|",
         "slug": "how-diplomats-see-the-world"
-      },
-      {
-        "topic": "Zero-cost automation",
-        "content": "# Zero-cost automation\n\n# Zero-Cost Automation: What You Can\u2014and Can\u2019t\u2014Eliminate\n\nAutomation can cut repetitive work without adding another monthly subscription. But \u201czero-cost\u201d is easy to overpromise: software may be free to use, while the hardware, electricity, maintenance, security, and time required to run it are not.\n\nA more useful goal is **zero marginal software fees for a defined workload**. That means building a workflow whose cost does not rise with every task or API call\u2014while being honest about its operating costs and limitations.\n\nThis guide explains how to design that kind of automation with self-hosted tools, where AI can help, and how to avoid turning a small cost-saving project into an unreliable system you have to maintain.\n\n## What zero-cost automation actually means\n\nA workflow can avoid per-task SaaS charges and paid model APIs, but it still has costs:\n\n- **Compute:** A server or computer must run the workflow.\n- **Power and connectivity:** Even modest workloads use electricity and depend on an internet connection.\n- **Maintenance:** Software needs updates, backups, monitoring, and troubleshooting.\n- **Security:** Credentials and personal or business data need appropriate protection.\n- **Your time:** Building and operating a system is work, even when the tools are free.\n\nFor a hobby project or a small, steady workload, those costs may be acceptable. For a business-critical workflow, the cost of an outage or data loss can outweigh the subscription you hoped to avoid.\n\nThe right comparison is not \u201cfree versus paid.\u201d It is **total cost and risk versus the value of the work automated**.\n\n## Start with deterministic workflows\n\nMost useful automation does not need AI. If a task follows clear rules, a conventional workflow is usually cheaper, faster, and easier to debug.\n\nExamples include:\n\n- Renaming and sorting files\n- Sending a notification when a form is submitted\n- Converting a spreadsheet into a report\n- Validating required fields\n- Moving records between databases\n- Running scheduled backups\n\nUse AI only when the workflow needs to interpret unstructured information, such as summarizing a document or classifying an ambiguous message. AI adds uncertainty: a model can produce an incorrect result that still looks convincing. Keep human review for consequential decisions.\n\n## A practical self-hosted stack\n\nA modest, understandable setup is usually better than a collection of fashionable components.\n\n### 1. Workflow engine\n\nA self-hosted workflow tool can connect services, run scheduled jobs, and handle webhooks. Examples include n8n and Windmill, but their licensing terms, features, and deployment requirements differ. Check the current license and documentation before using a tool in a commercial or redistributed product.\n\nFor simpler tasks, a script plus a scheduler\u2014such as `cron` on Linux\u2014may be easier to maintain than a visual workflow platform.\n\n### 2. Storage\n\nStart with the storage your workflow actually needs:\n\n- Files in a well-organized directory\n- SQLite for a small, single-machine application\n- PostgreSQL when you need a shared database or multiple users\n\nA vector database is not a default requirement. Add semantic search only if your use case genuinely calls for searching by meaning, and evaluate the extra operational complexity first.\n\n### 3. Optional local AI\n\nTools such as Ollama or llama.cpp can run compatible open-weight models locally. This can avoid sending prompts to a paid model API, but it does not make inference free: the model needs suitable hardware and consumes time and electricity. Model capability, speed, and output quality depend on the model and machine.\n\nTest a local model on representative examples before putting it in a workflow. If it cannot meet your accuracy or latency requirements, use a human review step or a different approach rather than assuming a larger system will solve the problem.\n\n### 4. Integrations\n\nUse stable, documented interfaces where available. Treat every external service as a dependency: its API, authentication method, limits, or availability can change.\n\nStandards and protocols can make integrations easier, but they do not remove the need to review permissions, validate inputs, and handle failures. In particular, an AI tool-calling interface should not be given broad access merely because it is convenient.\n\n## A safer way to build your first workflow\n\nChoose one repetitive task with a clear success condition. Then build it in small steps:\n\n1. **Write down the current process.** Identify the input, expected output, exceptions, and who is responsible when something goes wrong.\n2. **Estimate the value.** Track how often the task happens and how long it takes. Include the time needed to operate the automation.\n3. **Build the smallest version.** Automate one reliable path before adding branches, AI, or more integrations.\n4. **Validate inputs and outputs.** Reject malformed data, set sensible limits, and check results before taking irreversible actions.\n5. **Plan for failure.** Add timeouts, retries where appropriate, logging, and a way to alert a person. Avoid retry loops that can duplicate payments, messages, or records.\n6. **Secure credentials.** Store secrets outside source code, use the minimum permissions needed, and do not expose administrative interfaces directly to the public internet.\n7. **Back up and test recovery.** A backup that has never been restored is an assumption, not a recovery plan.\n8. **Review the workflow periodically.** Confirm that dependencies, licenses, credentials, and business rules are still valid.\n\n## Where AI belongs\u2014and where it doesn\u2019t\n\nAI can help with tasks that involve language or uncertain inputs: extracting fields from a document, drafting a summary, or suggesting a category. It is less suitable as the sole authority for decisions involving money, access, employment, health, or legal obligations.\n\nA safer pattern is:\n\n> **AI proposes; deterministic checks validate; a person approves high-impact actions.**\n\nFor example, a model might extract an invoice total, but the workflow should check that the result is numeric, compare it with expected limits, and route exceptions to a person. Never assume that structured output or a schema makes the model\u2019s answer factually correct.\n\n## Common mistakes\n\n### Calling self-hosted \u201cfree\u201d\n\nSelf-hosting removes or reduces some vendor fees. It does not remove infrastructure, backup, security, or maintenance costs. Make a realistic estimate before moving a critical workflow.\n\n### Automating a broken process\n\nAutomation can make a poor process fail faster and at greater scale. Simplify the process first, then automate the parts that are stable.\n\n### Giving a workflow too much access\n\nUse separate credentials with narrow permissions. Keep test and production environments separate, and require human approval before actions that are difficult to reverse.\n\n### Depending on an unmaintained project\n\nCheck release activity, documentation, issue handling, and license terms. Have an export or migration plan for workflow definitions and important data.\n\n### Adding AI before measuring the problem\n\nA rules-based parser or a short script may be enough. Add a model only when it improves a measurable outcome, such as handling a meaningful share of inputs that rules cannot reliably process.\n\n## The real target: predictable cost and control\n\nZero-cost automation is not a promise that production systems require no money. It is a design goal: avoid unnecessary per-task fees, keep control of your data and execution, and understand the trade-offs you are accepting.\n\nFor a low-risk personal workflow, a free tool and an existing computer may be all you need.",
-        "slug": "zero-cost-automation"
       }
     ],
     "wordpress": [
@@ -329,8 +321,7 @@
   },
   "content_bank_used": {
     "hashnode": [
-      "agent-workflow-that-never-stops",
-      "zero-cost-automation"
+      "agent-workflow-that-never-stops"
     ],
     "wordpress": [
       "content-pipeline-on-autopilot"
@@ -352,10 +343,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 08:48",
-    "spent": 28,
-    "queue_posts": 21,
-    "bank_posts": 18
+    "last_run": "2026-12-13 09:45",
+    "spent": 46,
+    "queue_posts": 39,
+    "bank_posts": 30
   },
   "repost_queue": [
     "telegram_channel",
