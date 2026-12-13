@@ -1,7 +1,3 @@
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-13T03:48:37Z"}
-{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:49:39Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-13T03:52:26Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-13T03:52:27Z"}
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T03:52:29Z"}
 {"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T03:53:30Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T03:53:49Z"}
@@ -398,3 +394,7 @@
 >>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-13T21:30:48Z"}
 {"type": "error", "work": "pages", "detail": "commit fail state/managers/star_subscriptions.md: HTTP 409", "heal": "", "ts": "2026-12-13T21:49:52Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-13T22:14:36Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-13T22:16:44Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-13T22:19:08Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: India AI Fest 2027 Logo Unveiled, Sets the Stage for a Natio) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T22:23:57Z"}
