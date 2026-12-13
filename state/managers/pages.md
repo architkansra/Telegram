@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: pages
 
-Updated: 06:03 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 9 | Events: 3 | autofix 1 / manual 0 / escalate 8
+Updated: 06:05 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 3 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (9 recent)
-
-- [2026-12-11T22:58] commit_site_file fail state/main_audit/2026-12-11.md: ConnectTimeout: 
-  - wajah (autofix): transient - agle run me auto-retry hoga
-  - manager action: retry built-in hai (3x) - agle run me khud try hoga
+## Fails & wajah (8 recent)
 
 - [2026-12-11T23:44] commit_site_file fail state/managers/telegraph.md: RemoteProtocolError: Server disconnected without sending a response.
   - wajah (escalate): unknown reason - over to human/manual deep-check
