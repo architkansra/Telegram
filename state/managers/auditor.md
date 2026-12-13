@@ -1,19 +1,9 @@
 # 🧑‍💼 MANAGER: auditor
 
-Updated: 10:41 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 28 | Events: 3 | autofix 0 / manual 0 / escalate 10
+Updated: 10:43 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 30 | Events: 3 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T01:24] watchdog stale: 42 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: watchdog cron (2,17,32,47) check karo
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T01:24] bomb file stale: 42 min
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: bot/watchdog dono rebuild karte hain - dono check karo
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-13T01:24] bomb file stale: 43 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +41,16 @@ Errors (ledger): 28 | Events: 3 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-13T04:09] bomb file stale: 40 min
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: bot/watchdog dono rebuild karte hain - dono check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T05:13] watchdog stale: 47 min
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: watchdog cron (2,17,32,47) check karo
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-13T05:13] bomb file stale: 47 min
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: bot/watchdog dono rebuild karte hain - dono check karo
   - manager action: escalated: human deep-check pending
