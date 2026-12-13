@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 00:37 IST | Aaj: 0 posted / 0 failed / 0 draft
+Updated: 00:40 IST | Aaj: 0 posted / 0 failed / 0 draft
 Errors (ledger): 175 | Events: 3 | autofix 5 / manual 1 / escalate 4
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-13T17:51] gemini: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-13T17:51] cloudflare: HTTP 410
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -42,6 +38,10 @@ Errors (ledger): 175 | Events: 3 | autofix 5 / manual 1 / escalate 4
   - manager action: escalated: human/human ko over (report me likha hai)
 
 - [2026-12-13T18:47] plugsky: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-13T19:09] groq: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
 
