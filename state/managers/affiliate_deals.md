@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: affiliate_deals
 
-Updated: 18:14 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 10 | autofix 0 / manual 0 / escalate 5
+Updated: 19:01 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 9 | autofix 0 / manual 0 / escalate 4
 
-## Fails & wajah (5 recent)
-
-- [2026-12-13T00:14] brains ne approve nahi kiya (topic: पाकिस्तान महिला बनाम वेस्ट इंडीज महिला) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (4 recent)
 
 - [2026-12-13T03:09] brains ne approve nahi kiya (topic: Best AI tools deals) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
