@@ -427,12 +427,31 @@ def _write_manual_pending(items: list, open_count: int) -> None:
         item for item in items
         if item.get("status") != "done" and not item.get("parked")
     ]
-    if open_items:
-        for rank, item in enumerate(open_items, 1):
-            cat = item.get("category", "other")
-            since = item.get("since", "?")[:10]
-            lines.append(f"{rank}. [{cat}] {item['title']} _(since {since})_")
-    else:
+    fix_counts: dict = {}
+    plain_items = []
+    import re as _re
+
+    for item in open_items:
+        match = _re.match(r"\[live:(\w+)\]", item["title"])
+        if match:
+            work = match.group(1)
+            if work not in fix_counts:
+                fix_counts[work] = {"count": 0, "sample": item}
+            fix_counts[work]["count"] += 1
+        else:
+            plain_items.append(item)
+    rank = 0
+    for item in plain_items:
+        rank += 1
+        cat = item.get("category", "other")
+        since = item.get("since", "?")[:10]
+        lines.append(f"{rank}. [{cat}] {item['title']} _(since {since})_")
+    for work, info in fix_counts.items():
+        rank += 1
+        title = _re.sub(r"^\[live:\w+\]\s*", "", info["sample"]["title"])
+        since = info["sample"].get("since", "?")[:10]
+        lines.append(f"{rank}. [fix_order] {work}: {title[:90]} _(x{info['count']} repeat, since {since})_")
+    if not plain_items and not fix_counts:
         lines.append("- Kuch pending nahi ✅")
     lines.append("")
     lines.append("> Kaam hone pe MANUAL_ONCE.md me [x] karo — bot agle scan me ise hata dega.")

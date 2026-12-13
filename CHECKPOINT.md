@@ -3735,6 +3735,13 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R218 (2026-12-13) — MANUAL PENDING A-TO-Z READY (deduplicated)
+
+- User: "a-to-z sabhi manual pending list ready kardo". Raw ledger me 75 open items the — par 64 of them DUPLICATE fix_orders the (telegraph x22, stars_paid_media x22, social x20 — har audit cycle wahi order dobara likh raha tha).
+- state/manual_pending.md ab A-to-Z deduplicated: A keys (Medium/Mastodon), B Pinterest re-auth, C live-posts cleanup (7 works, x22/x22/x20 repeat counts dikhte hain), D monetization (subscriber-unlock, promotion, GUIDE UPLOAD ₹99), E DP + Pinterest dead post, F telegramgroups retry, G Day-3/4 raste. 75 -> 23 unique.
+- reminder.py _write_manual_pending me fix_order dedup by [live:work] — bot ka auto-generated version ab hamesha dedup rahega (xN repeat count + pehla sample title). Smoke tests pass.
+- FIX_WORKS_NOTE: telegraph truncation + stars embed + social blank = wahi Dec-11 ke kata-hue posts ka bhoot (R155 era). Autopilot candidate — agle round me live_manager se republish/delete karwa sakte hain.
+
 ## R217 (2026-12-13) — MANUAL PENDING ALWAYS-READY LIST
 
 - User rule: "sabhi manual pending ki list ready rakhna" — ab har reminder scan ke saath state/manual_pending.md auto-generate hoti hai: numbered open items (category + since), MANUAL_ONCE.md master link, done items auto-exclude, khali ho to "Kuch pending nahi ✅".
