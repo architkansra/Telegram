@@ -397,4 +397,4 @@
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-13T07:53:13Z"}
 {"type": "error", "work": "wordpress_post", "detail": "remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-13T07:55:06Z"}
 {"type": "error", "work": "auditor", "detail": "bomb file stale: 42 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-13T07:56:29Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 26 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-13T08:02:39Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 48 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-13T08:02:12Z"}
