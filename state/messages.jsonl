@@ -1,19 +1,3 @@
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:55:08Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:55:08Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:55:18Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:55:39Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:55:49Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:56:09Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:56:19Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:56:40Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:56:50Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:57:11Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T15:57:21Z"}
-{"type": "posting_pause_fill", "id": "system", "work": "system", "detail": "posting pause - fill chal raha hai: queue 1/13 works full, bank fresh 0/13 works full", "ts": "2026-12-13T15:57:41Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 15/80 (pause fill), queue total 18, bank total 0", "ts": "2026-12-13T15:57:41Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-13T15:59:40Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10639 chars)", "ts": "2026-12-13T15:59:43Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T16:04:00Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T16:04:00Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-13T16:04:00Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-13T16:29:14Z"}
@@ -398,3 +382,19 @@
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/4, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/4, nostr 0/4, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T19:50:32Z"}
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/4, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/4, nostr 0/4, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T19:53:21Z"}
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/4, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/4, nostr 0/4, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T19:55:15Z"}
+{"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/4, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/4, nostr 0/4, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T19:57:20Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: పాకిస్తాన్ సూపర్ లీగ్) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: How AI deepfakes are being used against Arab women - Al Jaze) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: Semiconductor and AI Revolution - Press Information Bureau) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: eBay removes AI chatbot toys from its marketplace - Mashable) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: smriti mandhana gautam gambhir comparisons) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: భారత్ వర్సెస్ శ్రీలంక) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: Patients want a physician in the loop on AI eye diagnoses, B) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: Can AI Replace Human Creativity? WPP COO Devika Bulchandani ) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: Finance, AI, health: Test your business creativity with Edit) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: Beyond Trade Deal, AI And High-Tech Core To India-US Ties: E) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: rohit sharma anniversary) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
+{"type": "manager_escalate", "id": "medium", "work": "medium", "detail": "unknown fail: brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "ts": "2026-12-13T19:57:27Z"}
