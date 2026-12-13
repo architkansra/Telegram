@@ -221,6 +221,117 @@ async def _telegram_delete(url: str) -> tuple[bool, str]:
         return False, f"delete fail: {type(exc).__name__}"
 
 
+async def _bluesky_delete(url: str) -> tuple[bool, str]:
+    import config
+
+    m = re.match(r"https?://bsky\.app/profile/([A-Za-z0-9._:-]+)/post/([A-Za-z0-9]+)", url or "")
+    if not m:
+        return False, "bsky.app link nahi - auto-delete possible nahi"
+    handle, rkey = m.group(1), m.group(2)
+    if not config.BLUESKY_HANDLE or not config.BLUESKY_APP_PASSWORD:
+        return False, "bluesky creds missing - delete skip"
+    try:
+        async with httpx.AsyncClient(timeout=20) as client:
+            s = await client.post(
+                "https://bsky.social/xrpc/com.atproto.server.createSession",
+                json={"identifier": config.BLUESKY_HANDLE, "password": config.BLUESKY_APP_PASSWORD},
+            )
+            s.raise_for_status()
+            access = s.json().get("accessJwt", "")
+            did = s.json().get("did", "")
+            if not access or not did:
+                return False, "bluesky session fail"
+            d = await client.post(
+                "https://bsky.social/xrpc/com.atproto.repo.deleteRecord",
+                headers={"Authorization": f"Bearer {access}"},
+                json={"repo": did, "collection": "app.bsky.feed.post", "rkey": rkey},
+            )
+            if d.status_code in (200, 400) and (d.status_code == 200 or "not found" in d.text.lower()):
+                return True, f"deleted @{handle}/{rkey}" if d.status_code == 200 else "post pehle se gone"
+            return False, f"bluesky delete fail: HTTP {d.status_code}"
+    except Exception as exc:
+        return False, f"bluesky delete fail: {type(exc).__name__}"
+
+
+async def _telegraph_repair(url: str) -> tuple[bool, str]:
+    import config
+
+    token_path = os.path.join(config.STATE_DIR, "telegraph_token.json")
+    if not os.path.exists(token_path):
+        return False, "telegraph token nahi - repair skip"
+    with open(token_path, encoding="utf-8") as handle:
+        token = json.load(handle).get("access_token", "")
+    if not token:
+        return False, "telegraph token khaali - repair skip"
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=True) as client:
+            page = await client.get("https://api.telegra.ph/getPage", params={"path": url.rstrip("/").rsplit("/", 1)[-1], "return_content": True})
+            page = page.json()
+        if not page.get("ok"):
+            return False, f"getPage fail: {str(page.get('error', 'unknown'))[:80]}"
+        result = page.get("result", {})
+        page_title = str(result.get("title", ""))
+        nodes = result.get("content", []) or []
+
+        def _node_text(n) -> str:
+            if isinstance(n, str):
+                return n
+            if isinstance(n, dict):
+                return _node_text(n.get("children", []))
+            if isinstance(n, list):
+                return " ".join(_node_text(x) for x in n)
+            return ""
+
+        page_len = len(_node_text(nodes))
+    except Exception as exc:
+        return False, f"telegraph page fetch fail: {type(exc).__name__}"
+    norm = re.sub(r"[^a-z0-9]+", " ", (page_title or "").lower()).strip()
+    words = set(norm.split()) - {"the", "a", "an", "of", "in", "to", "and", "is", "for", "on"}
+    best, best_score = None, 0
+    try:
+        for name in os.listdir("articles"):
+            if not name.endswith(".md"):
+                continue
+            try:
+                with open(os.path.join("articles", name), encoding="utf-8") as handle:
+                    text = handle.read()
+            except OSError:
+                continue
+            first = text.lstrip().splitlines()[0].lstrip("# ") if text.strip() else ""
+            cand = re.sub(r"[^a-z0-9]+", " ", first.lower()).strip()
+            score = len(words & set(cand.split()))
+            if score > best_score and len(text) > page_len * 1.3:
+                best, best_score = (name, text), score
+    except OSError:
+        return False, "articles/ nahi padha ja raha - repair skip"
+    if not best or best_score < max(3, int(len(words) * 0.5)):
+        return False, "matching full article nahi mila - repair skip"
+    name, full_text = best
+    path_part = url.rstrip("/").rsplit("/", 1)[-1]
+    if not path_part or "." in path_part or " " in path_part:
+        return False, "telegraph path parse nahi hua - repair skip"
+    try:
+        async with httpx.AsyncClient(timeout=30) as client:
+            from executors import _md_to_nodes
+
+            r = await client.post(
+                "https://api.telegra.ph/editPage",
+                json={
+                    "access_token": token,
+                    "path": path_part,
+                    "title": page_title or "Article",
+                    "content": _md_to_nodes(full_text),
+                    "return_content": False,
+                },
+            )
+            data = r.json()
+        if data.get("ok"):
+            return True, f"telegraph page full article se repair ho gaya (source: {name})"
+        return False, f"editPage fail: {str(data.get('error', 'unknown'))[:80]}"
+    except Exception as exc:
+        return False, f"telegraph repair fail: {type(exc).__name__}"
+
+
 def _remind_order(work: str, order: str) -> None:
     try:
         import reminder
@@ -343,7 +454,7 @@ async def run_live_peek(state: dict) -> dict:
                     flag_count = _bump_flag(url)
                 except Exception:
                     pass
-                if flag_count >= _FLAG_ESCALATE and "t.me/" in url:
+                if flag_count >= _FLAG_ESCALATE and ("t.me/" in url or "bsky.app/" in url):
                     orders += 1
                     if flag_count == _FLAG_ESCALATE:
                         errorbox.record_error(
@@ -352,7 +463,7 @@ async def run_live_peek(state: dict) -> dict:
                             heal="garbled post delete - repeat escalation",
                         )
                     try:
-                        ok_del, del_note = await _telegram_delete(url)
+                        ok_del, del_note = await (_telegram_delete(url) if "t.me/" in url else _bluesky_delete(url))
                         already_gone = "not found" in del_note.lower()
                         if ok_del or already_gone:
                             errorbox.record_event(
@@ -396,10 +507,25 @@ async def run_live_peek(state: dict) -> dict:
                         f"repeat garbled post 30 din ke liye suppress - {str(url)[:80]}",
                     )
                     _remind_order(work, "purana kharab post khud delete nahi ho paya - manual delete karo")
+                repaired_note = ""
+                if work == "telegraph" and flag_count >= _FLAG_ESCALATE:
+                    try:
+                        ok_rep, rep_note = await _telegraph_repair(url)
+                    except Exception as exc:
+                        ok_rep, rep_note = False, f"telegraph repair fail: {type(exc).__name__}"
+                    if ok_rep:
+                        errorbox.record_event("live_repair", work, f"telegraph auto-repair: {rep_note}")
+                        repaired_note = f"REPAIRED: {rep_note}"
+                    else:
+                        errorbox.record_event("live_repair_fail", work, rep_note)
                 orders += 1
+                if repaired_note:
+                    note = f"\U0001f527 {v.upper()} theek ho gaya ({repaired_note})"
+                    entries.append((work, url, note))
+                    continue
                 if v == "delete":
                     try:
-                        ok_del, del_note = await _telegram_delete(url)
+                        ok_del, del_note = await (_telegram_delete(url) if "t.me/" in url else (_bluesky_delete(url) if "bsky.app/" in url else (False, "is platform ka auto-delete nahi hai")))
                         already_gone = "not found" in del_note.lower()
                         if ok_del or already_gone:
                             errorbox.record_event(

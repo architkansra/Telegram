@@ -14,6 +14,7 @@ Auditor is manager ko bhi audit karta hai (file stale = RED).
 
 import json
 import os
+import re
 import time
 
 import config
@@ -315,6 +316,9 @@ def scan() -> dict:
     deduped = []
     for i in sorted(items, key=lambda x: x.get("since", ""), reverse=True):
         key = (i.get("category"), i.get("title", "")[:80])
+        m = re.match(r"\[live:(\w+)\]", i.get("title", ""))
+        if i.get("category") == "fix_order" and m:
+            key = ("fix_order", f"[live:{m.group(1)}]")
         if key in seen_titles:
             continue
         seen_titles.add(key)

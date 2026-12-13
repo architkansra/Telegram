@@ -3735,6 +3735,41 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R219 (2026-12-13) — GHOST LIVE-POSTS AUTOPILOT (telegraph repair + bluesky delete + reminder dedup)
+
+**User:** "karo fir" (3 ghost live-post issues approve hue the)
+
+**Root causes (R218 audit se mile the):**
+1. Telegraph posts max_tok 3500 wale (Dec-11) truncat ho gaye the — live_manager sirf bolta tha "garbled", repair kabhi nahi karta tha
+2. Social/Bluesky blank posts — `_telegram_delete` sirf t.me handle karta tha, bsky.app ka koi delete path nahi
+3. Legacy fix_orders har audit cycle me naye ID se regenerate hote the — reminder dedup ke bina 22x duplicates ban gaye
+
+**Fixes (live_manager.py):**
+- `_bluesky_delete(url)` — bsky.app URL parse (handle+rkey) → createSession (BLUESKY_HANDLE/APP_PASSWORD) → deleteRecord; "not found" = already-gone success
+- `_telegraph_repair(url)` — state/telegraph_token.json se token → getPage(return_content=True) → live page ka title+length nikala → articles/*.md se fuzzy title-word match (score >= max(3, 50% words)) + len(text) > page_len*1.3 guard → editPage se FULL article republish (executors._md_to_nodes se nodes)
+- Escalation block generalize: `t.me/ OR bsky.app/` → auto-delete dispatch (deleteMessage vs XRPC)
+- Fix path me telegraph repair: work==telegraph && flag>=2 → repair attempt; success = live_repair event + koi reminder nahi; fail = live_repair_fail + remind
+- v=="delete" path bhi dispatch karta hai (t.me → telegram, bsky.app → bluesky, else honest "auto-delete nahi hai")
+
+**Fixes (reminder.py):**
+- scan() dedup: fix_order items ka key `[live:work]` prefix se (regex) — purane/alag ID wale duplicates ek hi key pe merge
+- `_write_manual_pending` me xN repeat-count
+
+**Verify:** py_compile OK (live_manager, reminder, llm, warmup, errorbox). Stub tests: bluesky URL parse+delete OK, non-bsky reject OK, telegraph repair real-archive match OK (editPage full nodes gaye), no-match reject OK. Social work = Bluesky confirm hua (state.json last_link social = bsky.app) — matlab social blank posts bhi ab auto-delete me.
+
+**Expected effect:** Dec-11 ke kata telegraph posts khud repair honge (full article archive se), social/bluesky ghosts auto-delete, fix_orders dobara nahi phailenge (xN merge), brain quota bachega.
+
+**MANUAL (user) — MANUAL_ONCE.md se:**
+1. Pinterest re-auth (long-life token version)
+2. MEDIUM_TOKEN daalo
+3. MASTODON_TOKEN daalo
+4. GUIDE UPLOAD — ₹99, draft products/zero-cost-ai-earning-guide/ me READY
+5. Channel DP set karo
+6. telegramgroups retry (bina Telegram authorization lock)
+7. Day-3/4: Meta app (Threads/IG/FB), Sender.net, video lanes
+
+**Next:** posting_resume ka haal dekhna; agar telegraph repair live fire hua to errors.jsonl me live_repair event confirm karna.
+
 ## R218 (2026-12-13) — MANUAL PENDING A-TO-Z READY (deduplicated)
 
 - User: "a-to-z sabhi manual pending list ready kardo". Raw ledger me 75 open items the — par 64 of them DUPLICATE fix_orders the (telegraph x22, stars_paid_media x22, social x20 — har audit cycle wahi order dobara likh raha tha).
