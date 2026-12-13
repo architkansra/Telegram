@@ -114,7 +114,7 @@
     "teepublic": 1797168477.1144176,
     "mastodon": 1797185299.1089785,
     "nostr": 1797185299.1089785,
-    "medium": 1797175805.7852063
+    "medium": 1797194318.0759351
   },
   "firedrill_done": [
     "ads_revenue",
@@ -141,14 +141,14 @@
     "wordpress",
     "x"
   ],
-  "heartbeat": 1797191601.1916373,
+  "heartbeat": 1797194312.569125,
   "pending_reminders": {},
   "today": {
     "date": "2026-12-13",
     "counts": {
       "mastodon": 5,
       "nostr": 5,
-      "medium": 4,
+      "medium": 5,
       "article": 5,
       "devto": 5,
       "bluesky": 5,
@@ -200,32 +200,14 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "When will AI start improving itself recursively? - The Economist",
-    "until": 1797208731.450134,
-    "started_by": "telegraph",
+    "topic": "What is neuralese? Why Microsoft is worried about how AI agents communicate - CNBC",
+    "until": 0,
+    "started_by": "wordpress",
     "used_by": [
-      "telegraph",
-      "wordpress",
-      "bluesky",
-      "medium",
-      "mastodon",
-      "nostr",
-      "buttondown",
-      "telegram_channel",
-      "hashnode",
-      "pinterest"
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "m-laga-cf-vs-fc-barcelona-lineups": 1797103864.7910645,
-    "ai-upends-mathematics-as-machines-tackle-problems-once-reser": 1797104500.6298227,
-    "apple-store-employees-sign-customers-up-for-auto-renewing-tr": 1797104734.6632688,
-    "journalism-should-leverage-ai-amid-massive-changes-in-news-c": 1797106848.1993084,
-    "apple-store-subscription-trial-sign-ups": 1797106984.452033,
-    "show-hn-i-built-a-retro-game-console-for-my-kids": 1797107103.2992206,
-    "kabhi-khushi-kabhie-gham": 1797107219.1083195,
-    "my-two-dev-badges-won-t-stop-fighting-which-one-is-your-favo": 1797107539.3833299,
-    "apple-s-free-on-device-model-as-a-strands-agent-backend-cli-": 1797107760.1078544,
     "littlewick-the-pixel-town-that-lives-behind-my-windows-linux": 1797108053.1079717,
     "ai-in-the-tmt-sector-from-experimentation-to-the-question-of": 1797110050.9726462,
     "show-hn-building-a-peer-to-peer-internet": 1797110686.6682773,
@@ -283,7 +265,10 @@
     "eliminate-surveys-using-ai-oura-shows-us-how-forbes": 1797167885.7461023,
     "britain-s-burnham-heads-to-g20-with-ambitious-ai-aims-reuter": 1797168348.753132,
     "semiconductor-and-ai-revolution-press-information-bureau": 1797186801.8871667,
-    "u-s-tech-giants-issue-warning-about-ai-cryptography-threat-m": 1797187040.9927368
+    "u-s-tech-giants-issue-warning-about-ai-cryptography-threat-m": 1797187040.9927368,
+    "amazon-removes-ai-toys-after-outcry-over-safety-mashable": 1797193602.3578954,
+    "when-will-ai-start-improving-itself-recursively-the-economis": 1797194168.6647801,
+    "what-is-neuralese-why-microsoft-is-worried-about-how-ai-agen": 1797194311.842234
   },
   "ready_queue": {
     "devto": [
@@ -380,8 +365,8 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 19:41",
-    "spent": 5,
+    "last_run": "2026-12-13 20:38",
+    "spent": 4,
     "queue_posts": 9,
     "bank_posts": 0
   },
