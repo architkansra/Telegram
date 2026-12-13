@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: nostr
 
-Updated: 14:31 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 8 | autofix 0 / manual 0 / escalate 4
+Updated: 15:22 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 10 | autofix 0 / manual 0 / escalate 4
 
 ## Fails & wajah (4 recent)
 
@@ -20,7 +20,7 @@ Errors (ledger): 4 | Events: 8 | autofix 0 / manual 0 / escalate 4
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
-- [2026-12-13T08:43] brains ne approve nahi kiya (topic: AI can speed up stroke diagnosis, reduce treatment delays: E) - post BLOCK
+- [2026-12-13T09:29] brains ne approve nahi kiya (topic: today match score live) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
