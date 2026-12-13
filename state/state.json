@@ -41,7 +41,8 @@
     ],
     "social": [
       "9e6210e44319b9f1",
-      "b032b937c8309f53"
+      "b032b937c8309f53",
+      "e28bbb220fc25bfc"
     ],
     "teepublic": [
       "e64e1e88cae73b58",
@@ -77,7 +78,7 @@
   },
   "last_run": {
     "article": 1797155139.4307976,
-    "social": 1797142386.078283,
+    "social": 1797155139.4307976,
     "report": 1797155139.4307976,
     "devto": 1797155139.4307976,
     "hashnode": 1797141593.2525206,
@@ -149,16 +150,20 @@
       "affiliate_deals": 2,
       "telegraph": 2,
       "stars_paid_media": 2,
-      "social": 2
+      "social": 3
     },
     "posted": {
-      "article": 1
+      "article": 1,
+      "social": 1
     },
     "failed": {},
     "draft": {},
-    "last_link": {},
+    "last_link": {
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4k5jou3vr2l"
+    },
     "last_result_ts": {
-      "article": "2026-12-13T09:49:00Z"
+      "article": "2026-12-13T09:49:00Z",
+      "social": "2026-12-13T09:51:43Z"
     }
   },
   "pace_mark": "2026-12-11",
