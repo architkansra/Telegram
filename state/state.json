@@ -200,7 +200,7 @@
   },
   "daily_circle_mark": "2026-12-12",
   "campaign": {
-    "topic": "AI Can't Make Your Hardest Calls: 4 Ways Leaders Can Own Them - Forbes",
+    "topic": "AI Bust Threat Gets Xi\u2019s Attention as China Faces Off Against US - Bloomberg.com",
     "until": 0,
     "started_by": "hashnode",
     "used_by": [
@@ -209,10 +209,6 @@
     ]
   },
   "topic_blocklist": {
-    "where-we-live-and-where-we-don-t": 1797117717.2819407,
-    "i-found-re-used-images-in-alzheimer-s-papers": 1797119573.308986,
-    "when-life-happens-and-the-creativity-stops-devjournal": 1797120509.388928,
-    "pakistan-vs-west-indies": 1797120680.6603544,
     "cristiano-ronaldo-al-nassr": 1797121370.1092308,
     "the-warning-signs-flashing-red-about-america-s-unprecedented": 1797123253.3975654,
     "ai-brain-fry-is-real-and-it-s-making-workers-more-exhausted-": 1797123446.4980373,
@@ -265,7 +261,8 @@
     "billionaire-meta-ai-chief-taunts-mercor-as-google-pauses-wor": 1797196985.1943536,
     "ask-hn-what-are-you-optimistic-about": 1797197395.8217485,
     "india-ai-fest-2027-logo-unveiled-sets-the-stage-for-a-nation": 1797200637.3316705,
-    "ai-can-t-make-your-hardest-calls-4-ways-leaders-can-own-them": 1797204020.738577
+    "ai-can-t-make-your-hardest-calls-4-ways-leaders-can-own-them": 1797204020.738577,
+    "ai-bust-threat-gets-xi-s-attention-as-china-faces-off-agains": 1797207334.6688597
   },
   "ready_queue": {
     "devto": [
@@ -362,8 +359,8 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-13 23:20",
-    "spent": 1,
+    "last_run": "2026-12-14 00:18",
+    "spent": 2,
     "queue_posts": 7,
     "bank_posts": 3
   },
