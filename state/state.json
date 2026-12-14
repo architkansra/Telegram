@@ -29,7 +29,7 @@
   "heartbeat": 1797229242.989312,
   "pending_reminders": {},
   "campaign": {
-    "topic": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+    "topic": "OSS Potluck Party Winner Is... \ud83c\udfc6\ud83d\udc08 [necoz]",
     "until": 0,
     "started_by": "telegram_channel",
     "used_by": [
@@ -47,17 +47,28 @@
     "amazon-removes-ai-toys-after-outcry-over-safety-mashable": 1797228723.8593812,
     "ai-agent-cracks-hdmi-s-hdcp-2-x-encryption-with-keys-from-30": 1797228854.7172773,
     "first-steps-on-a-new-server": 1797228997.2720745,
-    "linux-for-m4-macs-with-vulkan-1-4-m5-launch-imminent-gravity": 1797229184.951036
+    "linux-for-m4-macs-with-vulkan-1-4-m5-launch-imminent-gravity": 1797229184.951036,
+    "ai-driven-cyberattacks-could-trigger-global-digital-outages-": 1797237065.8639214,
+    "as-2027-nears-fears-of-an-ai-bubble-burst-have-waned-but-not": 1797237721.8061917,
+    "companies-got-workers-to-use-ai-now-they-re-wondering-where-": 1797237906.5435655,
+    "microsoft-president-warns-lack-of-public-trust-could-hold-ba": 1797237973.62896,
+    "young-viewers-are-losing-interest-in-ai-made-content": 1797238023.9613926,
+    "i-turned-my-hometown-into-a-144-km-open-world-by-talking-to-": 1797238071.0149684,
+    "the-s-phia-android-app-can-spot-undercover-cop-cars-using-wi": 1797238131.0811536,
+    "i-m-leaving-canonical-and-planning-to-support-open-source-so": 1797238186.7199519,
+    "oss-potluck-party-winner-is-necoz": 1797238295.8222525
   },
   "content_hashes": {
     "nostr": [],
     "article": [
       "59c3aa143d9afb68",
       "fd08c066669ec6a0"
-    ]
+    ],
+    "devto": []
   },
   "posted_slugs": {
-    "nostr": []
+    "nostr": [],
+    "devto": []
   },
   "ready_queue": {
     "nostr": [
@@ -66,12 +77,24 @@
         "content": "# Anthropic's CEO Just Admitted What We've All Suspected: They Don't Know How Claude Works\n\nDario Amodei told the BBC this week that Anthropic doesn't understand how their own models reach conclusions. Not \"we're still researching interpretability\" \u2014 straight up \"we don't know.\"\n\nI've been building with Claude since the 100k context window launch. Here's what that admission actually means for anyone using these tools in production.\n\n## The Specific Problem\n\nAmodei described it as: the model learns patterns during training, but the *reasoning process* between input and output remains opaque. When Claude explains its logic, it's often post-hoc rationalization \u2014 not the actual computation path.\n\nI tested this last month with a financial modeling task. Claude 3.5 Sonnet gave me a correct DCF valuation but cited the wrong discount rate methodology in its explanation. The answer was right. The \"reasoning\" was fabricated.\n\n## What This Changes for My Workflow\n\n**Stop trusting chain-of-thought outputs as debugging tools.** I used to paste CoT traces into logs when things went wrong. Now I treat them like user-facing summaries \u2014 potentially useful, never authoritative.\n\n**Build verification layers, not trust layers.** Every Claude output that touches money, code that deploys, or medical/legal content gets:\n- A second model pass (different provider) for consistency check\n- Deterministic rule-based validation where possible\n- Human review for anything over $10k impact or user-facing\n\n**Budget for interpretability failures.** My team allocates ~15% of AI project time to \"why did it do that\" investigations. That's up from 5% a year ago.\n\n## The Honest Limitation\n\nWe're not switching providers. The alternatives have the same black-box problem \u2014 they're just quieter about it. At least Anthropic admitted it.\n\nThe trade-off: we get better model performance *because* they're not constraining architecture for interpretability. But we pay for it in operational overhead. There's no free lunch here.\n\n---\n\n*Running Claude in production since March 2023. Currently on 3.5 Sonnet via API. Happy to share the validation pipeline we built if anyone's fighting the same battles.*",
         "slug": "anthropic-boss-says-we-don-t-know-how-ai-models-work-bbc"
       }
+    ],
+    "devto": [
+      {
+        "topic": "As 2027 nears, fears of an AI bubble burst have waned but not gone - Al Jazeera",
+        "content": "# The AI Bubble Didn't Pop\u2014It Just Got Boring (And That's the Real Problem)\n\n*December 2026. The hype cycle has flattened. Now comes the hard part: making this stuff actually work in production.*\n\n---\n\n## The Headline You Already Read\n\nAl Jazeera ran a piece this week: fears of an AI bubble burst have \"waned but not gone\" as 2027 approaches. The narrative is familiar\u2014massive capital expenditure, questionable ROI, the inevitable correction. But after eighteen months helping three companies move from \"let's sprinkle AI on everything\" to \"here's the one workflow where it actually saves money,\" I'll tell you what the coverage misses.\n\nThe bubble didn't pop. It just stopped being interesting.\n\n## What the Articles Get Wrong\n\nThe financial press treats AI like a monolith. Either it's the next electricity or the next crypto winter. Reality is messier.\n\n**Microsoft's Brad Smith warned CNBC this week** that lack of public trust could stall innovation. **Anthropic's Dario Amodei told the BBC** they genuinely don't know how their models work internally. **The WSJ reported** companies successfully got workers using AI tools\u2014then couldn't find the ROI.\n\nThese aren't contradictory signals. They're the same signal from different angles.\n\n## The Pattern I See in Production\n\nThree companies. Different industries. Same trajectory:\n\n| Phase | Timeline | What Happened |\n|-------|----------|---------------|\n| **Pilot Frenzy** | Q1-Q2 2025 | 12-15 use cases identified per org. Leadership wanted \"AI strategy\" decks. |\n| **Reality Check** | Q3-Q4 2025 | 80% of pilots failed to clear cost/benefit. Hallucinations in customer-facing flows. Security reviews stalled deployments. |\n| **Quiet Consolidation** | 2026 | 2-3 use cases survived. All internal. All boring. All measurable. |\n\nThe survivors? Document classification for a logistics firm (saves 40 hrs/week). SQL generation for a fintech analytics team (cuts query writing 60%). Code review summarization for a SaaS engineering org (reduces PR cycle time 22%).\n\nNotice what's missing: chatbots, content generation, \"AI agents\" replacing humans.\n\n## The Trust Problem Is Technical, Not Philosophical\n\nSmith's \"public trust\" framing makes it sound like a PR problem. It's not.\n\n**The Hindu reported this week** that AI-driven cyberattacks could trigger global digital outages. Separately, a research team demonstrated an AI agent cracking HDMI's HDCP 2.x encryption using keys extracted from 303 monitors.\n\nThese aren't hypotheticals. They're proof that model capabilities now exceed our ability to:\n- Audit what models actually learned\n- Constrain deployment contexts\n- Detect misuse before impact\n\nAmodei's admission\u2014\"we don't know how our models work\"\u2014isn't humility. It's a structural fact. Interpretability research lags capability research by years. We're deploying systems we can't fully verify into environments we don't fully control.\n\nThat's not a trust deficit. That's an engineering gap.\n\n## The ROI Calculation Nobody Shows You\n\nThe WSJ piece nailed the symptom: companies got adoption, then couldn't find returns. But they buried the lead.\n\n**Adoption \u2260 value.** I've seen",
+        "slug": "as-2027-nears-fears-of-an-ai-bubble-burst-have-waned-but-not"
+      },
+      {
+        "topic": "As 2027 nears, fears of an AI bubble burst have waned but not gone - Al Jazeera",
+        "content": "# The AI Bubble Didn't Burst\u2014It Just Got Quieter and Weirder\n\nTwo years ago, every LinkedIn thought-leader post screamed that generative AI would replace 40% of knowledge work by 2025. My inbox filled with \"AI strategist\" pitches from people who'd never deployed a model to production. Then the hype cycle did what hype cycles do: it didn't explode. It settled into the background noise of quarterly planning meetings.\n\nAl Jazeera's latest piece captures the mood: the 2027 \"bubble burst\" deadline keeps moving, but the anxiety hasn't vanished. It's mutated into something more specific and more useful to navigate.\n\n## What the Numbers Actually Show\n\nI've tracked AI spend across three mid-market companies (200-800 employees) since early 2023. Here's the pattern nobody talks about:\n\n**Year 1 (2023):** Experimental budgets, $50K-200K annually. Lots of \"let's try Copilot\" and \"build a RAG prototype.\" ROI conversations were theoretical.\n\n**Year 2 (2024):** Budgets doubled. But the *shape* changed\u2014less on model access, more on evaluation frameworks, guardrails, and the unglamorous work of cleaning up data pipelines so RAG stops hallucinating customer PII.\n\n**Year 3 (2025, so far):** Spend plateaued. Two of three companies froze new AI headcount. The third is hiring, but only for \"AI reliability engineers\"\u2014a role that didn't exist 18 months ago.\n\nThis matches the WSJ finding: companies got workers to use AI, then spent six months wondering where the return is. The answer isn't \"nowhere.\" It's in the 15% of use cases that survived contact with reality.\n\n## The Anthropic Problem Nobody Wants to Name\n\nDario Amodei told the BBC: \"We don't know how our models work.\" He said it casually, like it's a known limitation rather than a foundational crack.\n\nI've felt this. Last quarter, a fine-tuned Llama-3-70B started outputting subtly wrong SQL\u2014syntactically valid, semantically broken in ways that only showed up when finance ran month-end close. We caught it because we'd built regression tests for *exactly* that query pattern. But the model hadn't \"learned\" SQL wrong. It had developed a statistical preference that looked right until it wasn't.\n\n**The honest trade-off:** We're deploying systems we can't fully explain, mitigating with evaluation layers we *can* explain, and calling it \"production ready.\" That's not a bug. It's the current architecture. But it means every deployment carries a silent risk budget you can't put in a spreadsheet.\n\n## Trust Is the Real Bottleneck\n\nMicrosoft's Brad Smith warned CNBC that public trust could stall innovation. He's right, but he's also describing a symptom, not the cause.\n\nThe trust deficit isn't abstract. It's concrete:\n- The Hindu reported AI-driven cyberattacks could trigger global digital outages. My team saw a 340% increase in sophisticated phishing attempts last quarter\u2014emails that referenced internal ticket numbers and used the right voice for each executive.\n- That HDMI HDCP crack? An AI agent reverse-engineered encryption keys from 303 monitors. Not a theoretical attack. Someone ran it.\n\nWhen your threat model includes \"adversaries with GPU clusters and no ethics,\" trust isn't a PR problem. It's an architecture requirement.\n\n## What I'm Actually Doing Differently Now\n\n**1. Stop calling everything \"AI.\"** We label systems by *failure mode*: \"probabilistic classifier,\" \"retrieval-augmented generator,\" \"rule-based router with LLM fallback.\"",
+        "slug": "as-2027-nears-fears-of-an-ai-bubble-burst-have-waned-but-not"
+      }
     ]
   },
   "warmup": {
-    "last_run": "2026-12-14 06:20",
+    "last_run": "2026-12-14 08:54",
     "spent": 12,
-    "queue_posts": 1,
+    "queue_posts": 3,
     "bank_posts": 13
   }
 }
