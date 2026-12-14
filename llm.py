@@ -657,6 +657,82 @@ async def _apillmfree(messages: list, temperature: float, max_tokens: int, force
     )
 
 
+_BLOCKRUN_URL = "https://blockrun.ai/api/v1/chat/completions"
+_BLOCKRUN_MODELS = (
+    "nvidia/nemotron-3-super-120b",
+    "nvidia/nemotron-3.5-lightning",
+    "nvidia/nemotron-3.5-bolt",
+    "nvidia/minimax-m3.1-flash",
+    "stepfun/step-5-preview",
+    "thinkingmachines/inkling-2-small",
+    "poolside/laguna-xs-2.1",
+)
+
+
+async def _blockrun(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
+    """R220e: BlockRun keyless gateway - 7 free models, capacity-based (429 = retry later, normal).
+    Live-verified 2026-12-15: super/bolt/minimax/step/inkling/laguna HTTP 200 'ARMY-OK'.
+    429 on ek model -> agla model try (koi cooldown nahi); SAB fail -> cooldown mark.
+    """
+    if not force and not _cooldown_ok("blockrun"):
+        return ""
+    import time as _t
+
+    import errorbox
+
+    deadline = _t.monotonic() + 90  # _generic_brain jaisa hi per-call budget
+    failures = []
+    async with httpx.AsyncClient(timeout=30) as client:
+        for model in _BLOCKRUN_MODELS:
+            if _t.monotonic() > deadline:
+                break
+            try:
+                response = await client.post(
+                    _BLOCKRUN_URL,
+                    headers={"Content-Type": "application/json"},
+                    json={
+                        "model": model,
+                        "messages": messages,
+                        "temperature": temperature,
+                        "max_tokens": max(max_tokens, 512),  # thinking models ko headroom chahiye
+                    },
+                )
+            except Exception as exc:
+                failures.append(f"{model.split('/')[-1]}:{type(exc).__name__}")
+                continue
+            if response.status_code == 200:
+                text = _content(response.json())
+                if text:
+                    return text
+                failures.append(f"{model.split('/')[-1]}:empty")
+                continue
+            failures.append(f"{model.split('/')[-1]}:HTTP{response.status_code}")
+            if response.status_code in _QUOTA_STATUSES:  # 400/402/410 = ye brain band
+                _mark_brain_status("blockrun", response.status_code)
+                return ""
+    errorbox.record_brain_fail("blockrun", ";".join(failures)[:180])
+    if failures and all("429" in f or f.endswith(":empty") or "Timeout" in f for f in failures):
+        _mark_brain_status("blockrun", 429)  # capacity/blocked - chhota 5-min rest
+    else:
+        _mark_brain_timeout("blockrun")
+    return ""
+
+
+async def _apiaifree(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
+    """R220e: no-key keyless brain, apillmfree ka sister site (live-verified 2026-12-15: HTTP 200 'ARMY-OK')."""
+    if not force and not _cooldown_ok("apiaifree"):
+        return ""
+    return await _generic_brain(
+        "apiaifree",
+        "https://api.apiaifree.com/v1/chat/completions",
+        "",
+        "free-ai",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
 async def _llm7(messages: list, temperature: float, max_tokens: int) -> str:
     if not _cooldown_ok("llm7"):
         return ""
@@ -787,6 +863,8 @@ _ROTATION = (
     "zen",
     "llm7",
     "apillmfree",
+    "blockrun",
+    "apiaifree",
 )
 
 _BRAIN_CALLS = {
@@ -809,6 +887,8 @@ _BRAIN_CALLS = {
     "sarvam": _sarvam,
     "kilo": _kilo,
     "apillmfree": _apillmfree,
+    "blockrun": _blockrun,
+    "apiaifree": _apiaifree,
 }
 
 
@@ -831,10 +911,10 @@ _VOTERS = (
     "gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova",
     "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models",
     "ovh", "pollinations", "typhoon", "modelscope", "modelscope_kimi",
-    "zen", "llm7", "kilo", "apillmfree",
+    "zen", "llm7", "kilo", "apillmfree", "blockrun", "apiaifree",
 )
 
-_RESERVE_BRAINS = ("kilo", "sarvam", "apillmfree", "pollinations", "llm7")  # R220d: 5-brain reserve — 4 no-key
+_RESERVE_BRAINS = ("kilo", "sarvam", "apillmfree", "pollinations", "llm7", "blockrun", "apiaifree")  # R220e: 7-brain reserve — 6 no-key
 
 
 def _reserve_needed() -> bool:
@@ -1187,6 +1267,8 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
             try:
                 if res_name == "kilo":
                     text = final_text(await _kilo(messages, 0.8, max_tok, force=True))
+                elif res_name == "blockrun":
+                    text = final_text(await _blockrun(messages, 0.8, max_tok, force=True))
                 else:
                     res_fn = _BRAIN_CALLS.get(res_name)
                     if not res_fn:
@@ -1208,7 +1290,7 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         errorbox.record_event(
             "reserve_fail",
             "+".join(_RESERVE_BRAINS),
-            "reserve tank (5 brains: kilo/sarvam/apillmfree/pollinations/llm7) bhi empty - sab quota/cooldown me",
+            "reserve tank (7 brains: kilo/sarvam/apillmfree/pollinations/llm7/blockrun/apiaifree) bhi empty - sab quota/cooldown me",
         )
     import errorbox
 

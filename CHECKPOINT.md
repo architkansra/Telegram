@@ -3759,6 +3759,16 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R220e (2026-12-15) — DEEP KEYLESS BRAIN HUNT: BLOCKRUN (7 models) + APIAIFREE
+
+User order: "deep research deep deep... jitne ho jaye no limit" — aur no-key brains chahiye.
+
+- **DEEP HUNT**: awesome-free-llm-apis, freellmpool, FreeLLMAPI, Token FBI lists scan ki. Naya bada find = **BlockRun** (`https://blockrun.ai/api/v1`, OpenAI-compatible, 124 models, keyless free tier, capacity-based). Sister find = **apiaifree.com** (apillmfree ka sister, model `free-ai`).
+- **Live tests (python httpx)**: BlockRun `nemotron-3-super-120b` 200, `step-5-preview` 200 (thinking model — chhota max_tokens khali content deta hai, 512+ headroom fix), `nemotron-3.5-bolt` 200, `inkling-2-small` 200, `laguna-xs-2.1` 200, `minimax-m3.1-flash` 200; lightning/super kabhi 429 "capacity exhausted" (normal, retry). apiaifree 200 'ARMY-OK'. Rejected: ch.at (500/HTML app), kilo-glyph (503 flaky), uncensored-llm.sbs (522), free2gpt (404), airforce (402 paid), pizzagpt (DNS dead).
+- **llm.py wiring**: `_blockrun()` — 7-model fallback chain (`super → lightning → bolt → minimax → step → inkling → laguna`), 90s total deadline, 429/timeout pe agla model (koi cooldown nahi), SAB fail tab hi cooldown; `max_tokens >= 512` thinking-model fix. `_apiaifree()` — apillmfree clone. `_ROTATION` 17→19, `_BRAIN_CALLS` 19→21, `_VOTERS` 22→24, `_RESERVE_BRAINS` 5→7 (6 no-key), reserve loop me blockrun force=True (kilo pattern), reserve_fail text update.
+- **Wiring live-test**: `_blockrun(force=True)` → 'ARMY-OK', `_apiaifree(force=True)` → 'ARMY-OK' — fallback chain ne 429 skip karke kaam kiya.
+- **Brain army ab**: 19 rotation / 24 voters / 7 reserve — 6 no-key (kilo, apillmfree, pollinations, llm7, blockrun, apiaifree).
+
 ## R220d (2026-12-14) — RESERVE TANK 5 BRAINS (4 no-key) + GOD-EYE AUDIT
 
 User order: apillmfree jaisa backup do aur (total), aur god-eye voting sab
