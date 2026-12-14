@@ -5,7 +5,8 @@
   "last_run": {
     "report": 1797210733.2189913,
     "social": 1797210733.2189913,
-    "article": 1797210733.2189913
+    "article": 1797210733.2189913,
+    "devto": 1797210733.2189913
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -14,13 +15,51 @@
     "counts": {
       "report": 1,
       "social": 1,
-      "article": 1
+      "article": 1,
+      "devto": 1
     },
-    "posted": {},
+    "posted": {
+      "devto": 1
+    },
     "failed": {},
     "draft": {},
-    "last_link": {}
+    "last_link": {
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-190"
+    },
+    "last_result_ts": {
+      "devto": "2026-12-14T01:44:10Z"
+    }
   },
   "heartbeat": 1797210727.7655344,
-  "pending_reminders": {}
+  "pending_reminders": {},
+  "content_bank_used": {
+    "devto": [
+      "zero-cost-ai-automation-stack"
+    ]
+  },
+  "posted_slugs": {
+    "devto": [
+      "my-zero-cost-ai-automation-stack-free-tiers-only"
+    ]
+  },
+  "content_hashes": {
+    "devto": [
+      "8c8918de71d02fba",
+      "ab3006564e1867a0"
+    ]
+  },
+  "campaign": {
+    "topic": "AI Crash Risk Gets Xi\u2019s Attention as China Faces Off With US - Bloomberg.com",
+    "until": 0,
+    "started_by": "devto",
+    "used_by": [
+      "devto"
+    ]
+  },
+  "topic_blocklist": {
+    "amazon-removes-ai-toys-after-outcry-over-safety-mashable": 1797211629.1140745,
+    "openai-releases-new-gpt-6-3-astra-ai-model-amid-year-end-rev": 1797212311.6015737,
+    "semiconductor-and-ai-revolution-press-information-bureau": 1797212482.2904968,
+    "ai-crash-risk-gets-xi-s-attention-as-china-faces-off-with-us": 1797212648.229994
+  }
 }
