@@ -12,7 +12,8 @@
     "nostr": 1797241174.0066288,
     "hashnode": 1797241174.0066288,
     "pinterest": 1797241174.0066288,
-    "medium": 1797241174.0066288
+    "medium": 1797241174.0066288,
+    "telegram_channel": 1797241174.0066288
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -28,13 +29,15 @@
       "nostr": 1,
       "hashnode": 1,
       "pinterest": 1,
-      "medium": 1
+      "medium": 1,
+      "telegram_channel": 1
     },
     "posted": {
       "social": 1,
       "article": 1,
       "devto": 1,
-      "bluesky": 1
+      "bluesky": 1,
+      "telegram_channel": 1
     },
     "failed": {
       "hashnode": 1
@@ -43,14 +46,16 @@
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnf7y7ws2q",
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2154",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnqrufqn26"
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnqrufqn26",
+      "telegram_channel": "https://t.me/saanchitagents/18"
     },
     "last_result_ts": {
       "social": "2026-12-14T09:40:52Z",
       "article": "2026-12-14T09:41:12Z",
       "devto": "2026-12-14T09:46:11Z",
       "bluesky": "2026-12-14T09:47:20Z",
-      "hashnode": "2026-12-14T10:02:20Z"
+      "hashnode": "2026-12-14T10:02:20Z",
+      "telegram_channel": "2026-12-14T10:08:41Z"
     }
   },
   "heartbeat": 1797241168.72724,
@@ -73,6 +78,10 @@
     ],
     "hashnode": [
       "2d31937ea623606e"
+    ],
+    "telegram_channel": [
+      "7ad5529ee725d055",
+      "a035ab5cddaf7c13"
     ]
   },
   "content_bank_used": {
@@ -86,6 +95,9 @@
     ],
     "hashnode": [
       "agent-workflow-that-never-stops"
+    ],
+    "telegram_channel": [
+      "three-automation-habits"
     ]
   },
   "posted_slugs": {
@@ -97,6 +109,9 @@
     ],
     "hashnode": [
       "designing-an-agent-workflow-that-never-stops"
+    ],
+    "telegram_channel": [
+      "3-automation-habits-that-compound-like-interest"
     ]
   },
   "campaign": {
@@ -107,14 +122,16 @@
       "devto",
       "bluesky",
       "nostr",
-      "hashnode"
+      "hashnode",
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
     "ai-driven-cyberattacks-could-trigger-global-digital-outages-": 1797241321.922652,
     "south-korea-to-launch-free-homegrown-ai-service-taking-on-fo": 1797241390.291931,
     "as-2027-nears-fears-of-an-ai-bubble-burst-have-waned-but-not": 1797241433.2889411,
-    "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797241480.3683236
+    "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797241480.3683236,
+    "ai-agent-cracks-hdmi-s-hdcp-2-x-encryption-with-keys-from-30": 1797242787.0479617
   },
   "ready_queue": {
     "devto": [
