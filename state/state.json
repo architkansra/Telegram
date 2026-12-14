@@ -16,7 +16,8 @@
     "telegram_channel": 1797241174.0066288,
     "affiliate_deals": 1797254816.0877218,
     "telegraph": 1797254816.0877218,
-    "stars_paid_media": 1797254816.0877218
+    "stars_paid_media": 1797254816.0877218,
+    "wordpress": 1797254816.0877218
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -36,7 +37,8 @@
       "telegram_channel": 1,
       "affiliate_deals": 1,
       "telegraph": 1,
-      "stars_paid_media": 1
+      "stars_paid_media": 1,
+      "wordpress": 1
     },
     "posted": {
       "social": 1,
@@ -44,7 +46,8 @@
       "devto": 1,
       "bluesky": 1,
       "telegram_channel": 1,
-      "telegraph": 1
+      "telegraph": 1,
+      "wordpress": 1
     },
     "failed": {
       "hashnode": 1
@@ -55,7 +58,8 @@
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2154",
       "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnqrufqn26",
       "telegram_channel": "https://t.me/saanchitagents/18",
-      "telegraph": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-14"
+      "telegraph": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-14",
+      "wordpress": "https://saanchitagents.wordpress.com/2026/12/14/how-i-put-a-content-pipeline-on-autopilot/"
     },
     "last_result_ts": {
       "social": "2026-12-14T09:40:52Z",
@@ -64,7 +68,8 @@
       "bluesky": "2026-12-14T09:47:20Z",
       "hashnode": "2026-12-14T10:02:20Z",
       "telegram_channel": "2026-12-14T10:08:41Z",
-      "telegraph": "2026-12-14T13:42:04Z"
+      "telegraph": "2026-12-14T13:42:04Z",
+      "wordpress": "2026-12-14T13:49:57Z"
     }
   },
   "heartbeat": 1797254810.59778,
@@ -95,6 +100,10 @@
     "telegraph": [
       "e7341f26befce69d",
       "39fbe8982cbb74ae"
+    ],
+    "wordpress": [
+      "a8480116bb222116",
+      "10b1f198feb47f6e"
     ]
   },
   "content_bank_used": {
@@ -114,6 +123,9 @@
     ],
     "telegraph": [
       "passive-income-systems-honest-map"
+    ],
+    "wordpress": [
+      "content-pipeline-on-autopilot"
     ]
   },
   "posted_slugs": {
@@ -131,6 +143,9 @@
     ],
     "telegraph": [
       "passive-income-systems-an-honest-map-of-what-runs-itself"
+    ],
+    "wordpress": [
+      "how-i-put-a-content-pipeline-on-autopilot"
     ]
   },
   "campaign": {
@@ -138,7 +153,8 @@
     "until": 1797277328.7537467,
     "started_by": "stars_paid_media",
     "used_by": [
-      "stars_paid_media"
+      "stars_paid_media",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
@@ -187,5 +203,6 @@
     "spent": 14,
     "queue_posts": 2,
     "bank_posts": 7
-  }
+  },
+  "indexnow_key": "011cdf7e7ed3ceaa5ea50a236d7f92a6"
 }
