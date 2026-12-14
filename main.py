@@ -646,11 +646,19 @@ async def _maybe_lead_magnet(update: Update, bot, text: str) -> None:
         for k in [k for k, v in leads.items() if v < cutoff][:500]:
             leads.pop(k, None)
     state_store.save(state)
+    import pathlib
+
+    gdir = pathlib.Path(__file__).parent / "products" / "zero-cost-ai-earning-guide"
+    cheat = ""
+    try:
+        cp = gdir / "FREE_CHEATSHEET.md"
+        if cp.exists():
+            cheat = cp.read_text(encoding="utf-8")[:2000]
+    except Exception as exc:
+        errorbox.record_error("lead_magnet", f"cheatsheet read fail: {type(exc).__name__}")
     chapter = ""
     try:
-        import pathlib
-
-        p = pathlib.Path(__file__).parent / "products" / "zero-cost-ai-earning-guide" / "GUIDE.md"
+        p = gdir / "GUIDE.md"
         if p.exists():
             chapter = p.read_text(encoding="utf-8")[:3600]
     except Exception as exc:
@@ -658,6 +666,10 @@ async def _maybe_lead_magnet(update: Update, bot, text: str) -> None:
     if not chapter:
         chapter = "Guide chapter abhi load nahi hua - thodi der me 'FREE' dobara bhejo."
     try:
+        if cheat:
+            await update.message.reply_text(
+                "\U0001f39f Pehle ye 1-page cheatsheet (FREE):\n\n" + cheat
+            )
         await update.message.reply_text(
             "\U0001f4d5 Zero-Cost AI Earning Guide - pehla chapter (FREE):\n\n" + chapter
         )

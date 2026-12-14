@@ -3759,6 +3759,15 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R230 (2026-12-15) — VIDEO-LESSONS KA BACHA BOT-SIDE SAB WIRED (user: "jo nahi kiya tum karlo")
+
+1. **FREE_CHEATSHEET.md** (products/zero-cost-ai-earning-guide/): GUIDE ka 1-page companion — product-family lane ka pehla asset (uuPndF5cj_w lesson: main product + chhote companions).
+2. **FREE-DM upgrade** (main.py `_maybe_lead_magnet`): ab 2 messages — pehle cheatsheet, phir chapter. Dono 48h-dedupe ke under hi.
+3. **SERVICE_PACKAGES.md** (products/.../): retainer lane ka poora playbook — 3-tier pricing ($1497/3997/7497), customer-service-agent service ($300-600/mo x 11 clients case), free-audit funnel (Loom 10-min -> $2-10k), pricing rules (outcome>hours, 1-2 industries, 90-day trial). User jab sales-ready ho, ye uthake pitch karo.
+4. **Policy RULE 19** (skills/youtube/policy.md): subs-mode first (yt-dlp node+ejs), API package fallback — R229 ka proven shift.
+
+Tests: py_compile OK. Honest labels: cheatsheet/DM live but unverified on real user till next bot cycle; SERVICE_PACKAGES static asset (koi code nahi — pitch material).
+
 ## R229 (2026-12-15) — TOP-10 YOUTUBE HUNT (8/10 transcripts) + NEW WAYS + MARKETING DEEP DIVE
 
 **Order**: "top 10 dekho, more ways free hands-free money including marketing"

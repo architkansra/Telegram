@@ -30,3 +30,10 @@
 ## ESCALATION (agar phir bhi block ho)
 17. IP change possible nahi (GitHub Actions fixed IPs) → to delay hi hathiyar hai: ghanton ka gap, agli cycle me try.
 18. Alternative source pe shift (search-site ka apna API, official docs) — ek hi darwaze pe na pit jao.
+
+## RULE 19 (R230) — SUBS-MODE FIRST
+- youtube-transcript-api ab aksar RequestBlocked hai (YouTube tightened).
+- PEHLE yt-dlp subtitles mode try karo (R227/R229 proven):
+  `yt-dlp --js-runtimes node --remote-components ejs:github --write-auto-subs --write-subs --sub-langs 'en.*' --skip-download -o NAME URL`
+- 12s pacing me 8/10 videos mile, zero blocks. API package sirf fallback.
+- VTT → plain text dedupe karke cache karo (usi policy rules ke saath).
