@@ -3759,6 +3759,27 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R220b (2026-12-14) — FILL ENGINE 10-MIN SPEED + SINGLE-BRAIN GATES VERIFIED
+
+User order: prospect wala anti-violation minimum-pause system queue+bank refill
+me bhi lagao; ek bhi brain zinda ho to sabhi gates pass karo; earning works
+sath-sath chalte rahen.
+
+- fill.yml: cron 5,20,35,50 (15-min) -> 8,18,28,38,48,58 (10-min, ~144 cycles/din).
+  Slots prospect (3,13,23,33,43,53) + bot (17,47) + watchdog (2,17,32,47) se
+  no-collision, top-of-hour load se door. timeout 24->12 min, WARMUP_BUDGET
+  80->40, PAUSE_FILL_MINUTES 18->9 — chhote batches + gap = ToS-safe (same
+  duty-cycle math as prospect). Progressive fill: agli run bache kaam uthati hai.
+- SINGLE-BRAIN GATES: code me PEHLE SE built-in tha — _consensus_vote ka
+  _last_brain_sweep fallback ("saare voters down to aakhri ek zinda brain sab
+  dekh ke decide karta hai") + manager/post_manager fail-safe approve + reserve
+  tank (kilo force=True). LIVE VERIFIED: jab 16 rotation brains down the, kilo
+  ne 3 baar fire kiya (06:06-06:10 UTC events) aur sarvam 400-free raha.
+  Koi naya code nahi chahiye tha — sirf verify hua.
+- Earning works: bot.yml rounds (17,47 + poke) untouched — bharne wala kaam
+  (fill) + kamaane wala kaam (posting rounds) + customer dhundhna (prospect)
+  teeno parallel, teeno alag concurrency groups.
+
 ## R220 (2026-12-14) — PROSPECTOR ENGINE (Harvey concept, HUMARE brains, 24/7)
 
 User order: ethanplusai/harvey (11k★ sales agent) ka kaam Claude/Codex KE BINA
