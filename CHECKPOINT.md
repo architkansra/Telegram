@@ -3759,6 +3759,17 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R221 (2026-12-15) — DEEP HUNT FULL POWER: FREESERP (no-key SEARCH) + VAAYA (dormant AMAR) + OVH KEYLESS CONFIRM
+
+User order: "aur aise hi deep research full speed full power" — found skills + internet dono khode.
+
+- **FREESERP (freeserp.ai) — no-key web search API, LIVE 200**: full-web index 3.1 arab pages, `GET api.php?q=&index=web&size=` → results[] with url/domain/title/snippet. **prospector.py search chain upgrade**: ab `FreeSerp -> DDG lite -> HN Algolia -> GitHub` (DDG datacenter-block hamesha fail nahi karega). Real query test: 3 real results.
+- **VAAYA (vaaya.ai) — dormant keyed brain wired**: `https://vaaya.ai/api/llm/v1/chat/completions`, model `vaaya/free` (= gpt-oss-120b, busy pe deepseek-v4-flash fallback). **200K tokens/din + 30 RPM AMAR**, reset midnight IST, one-time key from GitHub-90d account (vaaya.ai/free-llm-api/key), UPI recharge option, no card. `_vaaya()` added — VAAYA_API_KEY secret dalté hi LIVE. Wiring: _ROTATION 19→20, _BRAIN_CALLS 21→22, _VOTERS 24→25. config.py + bot.yml (2 steps) + fill.yml + prospect.yml env added. No-key test: safely "" (dormant).
+- **OVH keyless CONFIRM**: bina key request → 429 rate-limit (401 nahi) = anonymous route live hai, 2 req/min/model. Humara `_ovh` already bina key ke chalega (key optional). Ab "no-key-capable" count me gin sakte hain.
+- **Token FBI (token-fbi.com/data.json) mined**: 56 items me koi NAYA keyless text API nahi; retired list me HuggingFace Inference (throttled), kai Chinese aggregators dead. Watchlist note.
+- **Rejected/skipped**: AI Horde (queue-based 30s-5min latency — warmup timeout risk), Puter.js (browser-only), apillmfree ki behavioural quota (already wired R220c).
+- **Brain army ab**: 20 rotation / 25 voters / 7 reserve / no-key-capable 7 (6 full + OVH-2RPM) + freeserp search brain.
+
 ## R220e (2026-12-15) — DEEP KEYLESS BRAIN HUNT: BLOCKRUN (7 models) + APIAIFREE
 
 User order: "deep research deep deep... jitne ho jaye no limit" — aur no-key brains chahiye.

@@ -733,6 +733,21 @@ async def _apiaifree(messages: list, temperature: float, max_tokens: int, force:
     )
 
 
+async def _vaaya(messages: list, temperature: float, max_tokens: int) -> str:
+    """R221: Vaaya dormant keyed brain — VAAYA_API_KEY secret dalté hi LIVE (200K tokens/din AMAR, GitHub-90d account se one-time key, model 'vaaya/free' = gpt-oss-120b, fallback deepseek-v4-flash)."""
+    if not config.VAAYA_API_KEY or not _cooldown_ok("vaaya"):
+        return ""
+    return await _generic_brain(
+        "vaaya",
+        "https://vaaya.ai/api/llm/v1/chat/completions",
+        config.VAAYA_API_KEY,
+        "vaaya/free",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
 async def _llm7(messages: list, temperature: float, max_tokens: int) -> str:
     if not _cooldown_ok("llm7"):
         return ""
@@ -865,6 +880,7 @@ _ROTATION = (
     "apillmfree",
     "blockrun",
     "apiaifree",
+    "vaaya",
 )
 
 _BRAIN_CALLS = {
@@ -889,6 +905,7 @@ _BRAIN_CALLS = {
     "apillmfree": _apillmfree,
     "blockrun": _blockrun,
     "apiaifree": _apiaifree,
+    "vaaya": _vaaya,
 }
 
 
@@ -911,7 +928,7 @@ _VOTERS = (
     "gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova",
     "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models",
     "ovh", "pollinations", "typhoon", "modelscope", "modelscope_kimi",
-    "zen", "llm7", "kilo", "apillmfree", "blockrun", "apiaifree",
+    "zen", "llm7", "kilo", "apillmfree", "blockrun", "apiaifree", "vaaya",
 )
 
 _RESERVE_BRAINS = ("kilo", "sarvam", "apillmfree", "pollinations", "llm7", "blockrun", "apiaifree")  # R220e: 7-brain reserve — 6 no-key

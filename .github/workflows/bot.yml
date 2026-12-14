@@ -86,6 +86,7 @@ jobs:
           OVH_AI_KEY: ${{ secrets.OVH_AI_KEY }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           TYPHOON_API_KEY: ${{ secrets.TYPHOON_API_KEY }}
+          VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
           MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
           ZEN_API_KEY: ${{ secrets.ZEN_API_KEY }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
@@ -158,6 +159,7 @@ jobs:
           OVH_AI_KEY: ${{ secrets.OVH_AI_KEY }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           TYPHOON_API_KEY: ${{ secrets.TYPHOON_API_KEY }}
+          VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
           MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
           ZEN_API_KEY: ${{ secrets.ZEN_API_KEY }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}

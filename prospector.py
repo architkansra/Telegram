@@ -131,8 +131,24 @@ def _page_snippet(html: str) -> tuple:
 
 
 async def _search_seed(client: httpx.AsyncClient, query: str) -> list:
-    # Chain: DuckDuckGo lite -> HN Algolia -> GitHub user search
-    # (DDG datacenter IP ko 202 anomaly page deta hai — isliye fallback zaroori)
+    # R221 chain: FreeSerp (no-key full-web, 3.1B pages) -> DuckDuckGo lite -> HN Algolia -> GitHub user search
+    # (DDG datacenter IP ko 202 anomaly page deta hai — isliye FreeSerp pehle aur fallback zaroori)
+    kw = _seed_keywords(query)
+    try:
+        resp = await client.get(
+            "https://freeserp.ai/api.php",
+            params={"q": kw, "index": "web", "size": PER_SEED_RESULTS},
+        )
+        if resp.status_code == 200:
+            links = [
+                h.get("url")
+                for h in (resp.json().get("results") or [])
+                if h.get("url") and not _is_banned(urlparse(h["url"]).netloc)
+            ]
+            if links:
+                return links
+    except Exception:
+        pass
     try:
         resp = await client.get(
             "https://lite.duckduckgo.com/lite/", params={"q": query}, headers=HEADERS
@@ -143,7 +159,6 @@ async def _search_seed(client: httpx.AsyncClient, query: str) -> list:
                 return links
     except Exception:
         pass
-    kw = _seed_keywords(query)
     try:
         resp = await client.get(
             "https://hn.algolia.com/api/v1/search",
