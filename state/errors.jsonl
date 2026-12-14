@@ -1,19 +1,3 @@
-{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: रॉयल चैलेंजर्स बेंगलुरु) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T04:06:27Z"}
-{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: The World’s Hardest Math Class Has a Brutal New Problem—and ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T04:08:09Z"}
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-13T04:08:10Z"}
-{"type": "error", "work": "pages", "detail": "commit fail state/managers/stars_paid_content.md: HTTP 409", "heal": "", "ts": "2026-12-13T04:08:58Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 40 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-13T04:09:41Z"}
-{"type": "error", "work": "auditor", "detail": "bomb file stale: 40 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-13T04:09:41Z"}
-{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-13T04:13:49Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 503", "heal": "", "ts": "2026-12-13T04:26:16Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-13T04:30:46Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-13T04:30:46Z"}
-{"type": "error", "work": "hashnode_article", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-13T04:43:12Z"}
-{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: eBay removes AI chatbot toys from its marketplace - Mashable) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T04:57:20Z"}
-{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate content: Reuses identical phrasing from The Atlantic's 'I Hired an AI Wife' (e.g., 'No proof of ERH was produced, claimed, or implied' mirro - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T05:05:56Z"}
-{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-13T05:05:56Z"}
-{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-13T05:05:56Z"}
-{"type": "error", "work": "blog_article", "detail": "remake ke baad final gate down - bina voting post nahi hoga - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-13T05:11:43Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 47 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-13T05:13:15Z"}
 {"type": "error", "work": "auditor", "detail": "bomb file stale: 47 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-13T05:13:15Z"}
 {"type": "error", "work": "audit_process", "detail": "affiliate_deals — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-13T05:13:17Z"}
@@ -398,3 +382,19 @@
 {"type": "error", "work": "telegram", "detail": "get_updates fail: httpx.ConnectError:  - is cycle approvals skip", "heal": "agle run me auto-retry", "ts": "2026-12-13T23:30:10Z"}
 {"type": "error", "work": "runs", "detail": "telegram init fail: NetworkError: httpx.ConnectError: ", "heal": "token/network check karo - agli run auto-retry", "ts": "2026-12-13T23:33:46Z"}
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: AI Bust Threat Gets Xi’s Attention as China Faces Off Agains) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T00:15:34Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog report missing: file bani hi nahi", "heal": "watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo", "ts": "2026-12-14T00:19:13Z"}
+{"type": "error", "work": "auditor", "detail": "audit_manager stale: file bani hi nahi", "heal": "bot run me audit_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-14T00:19:13Z"}
+{"type": "error", "work": "auditor", "detail": "account_watcher stale: file bani hi nahi", "heal": "bot run me account_watcher run ho nahi raha - main.py wiring check karo", "ts": "2026-12-14T00:19:13Z"}
+{"type": "error", "work": "auditor", "detail": "live_manager stale: file bani hi nahi", "heal": "bot run me live_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-14T00:19:13Z"}
+{"type": "error", "work": "auditor", "detail": "suggestion_manager stale: file bani hi nahi", "heal": "bot run me suggestion_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-14T00:19:13Z"}
+{"type": "error", "work": "auditor", "detail": "main_audit stale: file bani hi nahi", "heal": "bot run me main_audit run ho nahi raha - main.py wiring check karo", "ts": "2026-12-14T00:19:13Z"}
+{"type": "error", "work": "auditor", "detail": "bomb file missing: file bani hi nahi", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-14T00:19:13Z"}
+{"type": "error", "work": "master", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-14T00:19:14Z"}
+{"type": "error", "work": "watchdog", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-14T00:19:14Z"}
+{"type": "error", "work": "account_watcher", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-14T00:19:14Z"}
+{"type": "error", "work": "live_manager", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-14T00:19:14Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-14T00:19:21Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-14T00:19:21Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-14T00:19:21Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-14T00:19:21Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-14T00:19:55Z"}
