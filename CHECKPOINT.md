@@ -3759,7 +3759,6 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
-<<<<<<< HEAD
 ## R220c (2026-12-14) — NAYA NO-KEY BRAIN: APILLMFREE (live-verified)
 
 User order: kilo jaise aur no-key brains dhundo, aaj ki date ke updated tech se.
@@ -3774,8 +3773,6 @@ User order: kilo jaise aur no-key brains dhundo, aaj ki date ke updated tech se.
 - Live test: direct call 'ARMY-OK' wapas — wiring verified.
 - Lesson (dobara): list me mila != chalta hai; sirf API-call evidence count.
 
-=======
->>>>>>> e5df9a9c4a3b80ef52c282ffc0331e0decfd8568
 ## R220b (2026-12-14) — FILL ENGINE 10-MIN SPEED + SINGLE-BRAIN GATES VERIFIED
 
 User order: prospect wala anti-violation minimum-pause system queue+bank refill
