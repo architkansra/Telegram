@@ -1,9 +1,3 @@
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Semiconductor and AI Revolution - Press Information Bureau) - post BLOCK", "ts": "2026-12-13T18:33:21Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-13T18:33:21Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-13T18:35:01Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4643 -> 3686 chars)", "ts": "2026-12-13T18:36:17Z"}
-{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: U.S. tech giants issue warning about AI cryptography threat ) - post BLOCK", "ts": "2026-12-13T18:37:20Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T18:37:20Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T18:37:20Z"}
 {"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: When will AI start improving itself recursively? - - 6h window, sab content works isko use karenge", "ts": "2026-12-13T18:38:51Z"}
 {"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:38:51Z"}
@@ -398,3 +392,9 @@
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/80 (pause fill), queue total 7, bank total 3", "ts": "2026-12-14T00:18:29Z"}
 {"type": "new_day", "id": "2026-12-14", "work": "2026-12-14", "detail": "naya posting circle shuru - kal ka score: 7 posted, 0 failed", "ts": "2026-12-14T00:18:31Z"}
 {"type": "new_day", "id": "2026-12-14", "work": "2026-12-14", "detail": "naya posting circle shuru - kal ka score: 7 posted, 0 failed", "ts": "2026-12-14T00:20:02Z"}
+{"type": "new_day", "id": "2026-12-14", "work": "2026-12-14", "detail": "naya posting circle shuru - kal ka score: 7 posted, 0 failed", "ts": "2026-12-14T00:21:53Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T00:22:46Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:22:46Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:22:46Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-14T00:23:38Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (10619 chars)", "ts": "2026-12-14T00:23:41Z"}
