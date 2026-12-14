@@ -3759,6 +3759,15 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R221b (2026-12-15) — AAJ KE SAARE FINDS → RESERVE + GOD-EYE FULL AUDIT (LIVE FIRE PROOF)
+
+User order: "sabko jo aaj mile backup brain plus sabko god eye at each level".
+
+- **_RESERVE_BRAINS 7→8**: vaaya add hua (dormant, VAAYA_API_KEY secret dalté hi live). Aaj ke teeno finds (blockrun, apiaifree, vaaya) ab rotation + voters + reserve — teeno jagah.
+- **RESERVE FORCE-FIX (R219b bug-pattern kill)**: reserve loop ab apillmfree + apiaifree ko bhi force=True deta hai (kilo/blockrun pehle se the) — cooldown me phase hue no-key brains bhi reserve se zabadasti fire honge, self-reject nahi honge. reserve_fail text 8 brains.
+- **GOD-EYE AUDIT LIVE PROOF (sandbox test)**: sab rotation + gemini/nim/groq cooldown me daale → _reserve_needed()=True, god-eye voters 25→26 (sarvam join), 8/8 reserve brains voting me included, aur **brain() ne 'RESERVE-OK' return kiya** — end-to-end fail-safe chain LIVE kaam kar gayi.
+- **Levels covered**: rotation head → nim → gemini → groq → full rotation (20) → reserve (8, force) ; voting: _consensus_vote + debate + _elect_rewrite + _last_brain_sweep sab _god_eye_voters() se — 25 (normal) / 26 (crisis).
+
 ## R221 (2026-12-15) — DEEP HUNT FULL POWER: FREESERP (no-key SEARCH) + VAAYA (dormant AMAR) + OVH KEYLESS CONFIRM
 
 User order: "aur aise hi deep research full speed full power" — found skills + internet dono khode.

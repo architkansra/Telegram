@@ -931,7 +931,7 @@ _VOTERS = (
     "zen", "llm7", "kilo", "apillmfree", "blockrun", "apiaifree", "vaaya",
 )
 
-_RESERVE_BRAINS = ("kilo", "sarvam", "apillmfree", "pollinations", "llm7", "blockrun", "apiaifree")  # R220e: 7-brain reserve — 6 no-key
+_RESERVE_BRAINS = ("kilo", "sarvam", "apillmfree", "pollinations", "llm7", "blockrun", "apiaifree", "vaaya")  # R221b: 8-brain reserve — 7 no-key-capable (vaaya dormant, key dalte hi live)
 
 
 def _reserve_needed() -> bool:
@@ -1286,6 +1286,10 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
                     text = final_text(await _kilo(messages, 0.8, max_tok, force=True))
                 elif res_name == "blockrun":
                     text = final_text(await _blockrun(messages, 0.8, max_tok, force=True))
+                elif res_name == "apillmfree":
+                    text = final_text(await _apillmfree(messages, 0.8, max_tok, force=True))
+                elif res_name == "apiaifree":
+                    text = final_text(await _apiaifree(messages, 0.8, max_tok, force=True))
                 else:
                     res_fn = _BRAIN_CALLS.get(res_name)
                     if not res_fn:
@@ -1307,7 +1311,7 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         errorbox.record_event(
             "reserve_fail",
             "+".join(_RESERVE_BRAINS),
-            "reserve tank (7 brains: kilo/sarvam/apillmfree/pollinations/llm7/blockrun/apiaifree) bhi empty - sab quota/cooldown me",
+            "reserve tank (8 brains: kilo/sarvam/apillmfree/pollinations/llm7/blockrun/apiaifree/vaaya) bhi empty - sab quota/cooldown me",
         )
     import errorbox
 
