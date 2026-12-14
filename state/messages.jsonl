@@ -1,3 +1,34 @@
+<<<<<<< Updated upstream
+=======
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Semiconductor and AI Revolution - Press Information Bureau) - post BLOCK", "ts": "2026-12-13T18:33:21Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-13T18:33:21Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-13T18:35:01Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4643 -> 3686 chars)", "ts": "2026-12-13T18:36:17Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: U.S. tech giants issue warning about AI cryptography threat ) - post BLOCK", "ts": "2026-12-13T18:37:20Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T18:37:20Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): U.S. tech giants issue warning about AI cryptograp", "ts": "2026-12-13T18:37:20Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: When will AI start improving itself recursively? - - 6h window, sab content works isko use karenge", "ts": "2026-12-13T18:38:51Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:38:51Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:39:01Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:39:22Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:39:22Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:39:32Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:39:52Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:39:52Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:40:02Z"}
+{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:40:23Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:40:23Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:40:33Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:40:53Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:40:53Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:41:03Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:41:26Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:41:26Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:41:36Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:41:57Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:41:57Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:42:07Z"}
+>>>>>>> Stashed changes
 {"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:42:27Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:42:27Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:42:37Z"}
@@ -353,6 +384,7 @@
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T23:55:19Z"}
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T23:56:58Z"}
 {"type": "pace_behind", "id": "2026-12-13", "work": "2026-12-13", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me", "ts": "2026-12-13T23:58:43Z"}
+<<<<<<< Updated upstream
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T00:02:50Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:02:50Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:02:50Z"}
@@ -398,3 +430,22 @@
 {"type": "new_day", "id": "2026-12-14", "work": "2026-12-14", "detail": "naya posting circle shuru - kal ka score: 7 posted, 0 failed", "ts": "2026-12-14T00:53:24Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-14T00:55:03Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (11020 chars)", "ts": "2026-12-14T00:55:07Z"}
+=======
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T00:58:13Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:58:13Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:58:13Z"}
+{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-14T00:58:53Z"}
+{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation side hustles", "ts": "2026-12-14T00:58:53Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: AI Bust Threat Gets Xi’s Attention as China Faces  - 6h window, sab content works isko use karenge", "ts": "2026-12-14T01:02:55Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T01:05:56Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T01:05:56Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-14T01:08:43Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: AI Bust Threat Gets Xi’s Attention as China Faces ", "ts": "2026-12-14T01:08:43Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T01:10:57Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T01:10:57Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: AI Bust Threat Gets Xi’s Attention as China Faces Off Agains) - post BLOCK", "ts": "2026-12-14T01:12:05Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Bust Threat Gets Xi’s Attention as China Faces ", "ts": "2026-12-14T01:12:05Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Bust Threat Gets Xi’s Attention as China Faces ", "ts": "2026-12-14T01:12:05Z"}
+{"type": "posting_pause_fill", "id": "system", "work": "system", "detail": "posting pause - fill chal raha hai: queue 1/13 works full, bank fresh 0/13 works full", "ts": "2026-12-14T01:12:05Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/80 (pause fill), queue total 7, bank total 3", "ts": "2026-12-14T01:12:05Z"}
+>>>>>>> Stashed changes
