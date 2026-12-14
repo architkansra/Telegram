@@ -1,234 +1,3 @@
-<<<<<<< Updated upstream
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:49:04Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:49:04Z"}
-{"type": "new_day", "id": "2026-12-14", "work": "2026-12-14", "detail": "naya posting circle shuru - kal ka score: 7 posted, 0 failed", "ts": "2026-12-14T00:49:49Z"}
-{"type": "new_day", "id": "2026-12-14", "work": "2026-12-14", "detail": "naya posting circle shuru - kal ka score: 7 posted, 0 failed", "ts": "2026-12-14T00:51:23Z"}
-{"type": "new_day", "id": "2026-12-14", "work": "2026-12-14", "detail": "naya posting circle shuru - kal ka score: 7 posted, 0 failed", "ts": "2026-12-14T00:53:24Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-14T00:55:03Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (11020 chars)", "ts": "2026-12-14T00:55:07Z"}
-=======
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T00:58:13Z"}
-=======
->>>>>>> Stashed changes
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:58:13Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:58:13Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-14T00:58:53Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation side hustles", "ts": "2026-12-14T00:58:53Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: AI Bust Threat Gets Xi’s Attention as China Faces  - 6h window, sab content works isko use karenge", "ts": "2026-12-14T01:02:55Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T01:05:56Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T01:05:56Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-14T01:08:43Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: AI Bust Threat Gets Xi’s Attention as China Faces ", "ts": "2026-12-14T01:08:43Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T01:10:57Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T01:10:57Z"}
-{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: AI Bust Threat Gets Xi’s Attention as China Faces Off Agains) - post BLOCK", "ts": "2026-12-14T01:12:05Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Bust Threat Gets Xi’s Attention as China Faces ", "ts": "2026-12-14T01:12:05Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Bust Threat Gets Xi’s Attention as China Faces ", "ts": "2026-12-14T01:12:05Z"}
-{"type": "posting_pause_fill", "id": "system", "work": "system", "detail": "posting pause - fill chal raha hai: queue 1/13 works full, bank fresh 0/13 works full", "ts": "2026-12-14T01:12:05Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/80 (pause fill), queue total 7, bank total 3", "ts": "2026-12-14T01:12:05Z"}
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T03:43:54Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T03:43:54Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T03:43:54Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Why We Will Not Publish AI Writing - The New Atlan - 6h window, sab content works isko use karenge", "ts": "2026-12-14T03:43:55Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6253 -> 3557 chars)", "ts": "2026-12-14T03:44:55Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-14T03:46:31Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-14T03:46:31Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T03:49:15Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T03:49:15Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-14T03:52:59Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-14T03:52:59Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6198 -> 4796 chars)", "ts": "2026-12-14T03:54:21Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-14T04:00:59Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T04:02:09Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Earning motivation design", "ts": "2026-12-14T04:08:27Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-14T04:08:27Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T04:09:52Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T04:09:52Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T04:09:52Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T04:09:52Z"}
-{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-14T04:10:18Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Why We Will Not Publish AI Writing - The New Atlantis) - post BLOCK", "ts": "2026-12-14T04:11:15Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-14T04:11:15Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-14T04:11:15Z"}
-{"type": "bank_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "evergreen draft gate pass nahi hua - freezer skip: Passive income systems", "ts": "2026-12-14T04:12:28Z"}
-{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: The Workers Teaching AI How to Run a Factory - WSJ - 6h window, sab content works isko use karenge", "ts": "2026-12-14T04:12:28Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5951 -> 3956 chars)", "ts": "2026-12-14T04:13:43Z"}
-{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: The Workers Teaching AI How to Run a Factory - WSJ) - post BLOCK", "ts": "2026-12-14T04:13:58Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: The Workers Teaching AI How to Run a Factory - WSJ", "ts": "2026-12-14T04:13:58Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): The Workers Teaching AI How to Run a Factory - WSJ", "ts": "2026-12-14T04:13:58Z"}
-{"type": "bank_bake_reject", "id": "wordpress", "work": "wordpress", "detail": "evergreen draft gate pass nahi hua - freezer skip: Agent pipelines", "ts": "2026-12-14T04:14:46Z"}
-{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: Billionaire Meta AI Chief Taunts Mercor As Google  - 6h window, sab content works isko use karenge", "ts": "2026-12-14T04:14:46Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1440 -> 1382 chars)", "ts": "2026-12-14T04:15:15Z"}
-{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: Billionaire Meta AI Chief Taunts Mercor As Google Pauses Wor) - post BLOCK", "ts": "2026-12-14T04:15:39Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Billionaire Meta AI Chief Taunts Mercor As Google ", "ts": "2026-12-14T04:15:39Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Billionaire Meta AI Chief Taunts Mercor As Google ", "ts": "2026-12-14T04:15:39Z"}
-{"type": "post_gate_remake", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate reject: The three‑step pipeline description mirrors generic automation posts and feels recycled; it lacks fresh, specific detail - usi waqt remake", "ts": "2026-12-14T04:16:10Z"}
-{"type": "bank_bake", "id": "bluesky", "work": "bluesky", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation tips", "ts": "2026-12-14T04:16:49Z"}
-{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-14T04:17:25Z"}
-{"type": "bank_bake", "id": "bluesky", "work": "bluesky", "detail": "freezer me fresh evergreen roti (koi date/time nahi): AI agents", "ts": "2026-12-14T04:17:25Z"}
-{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-14T04:18:41Z"}
-{"type": "bank_bake", "id": "bluesky", "work": "bluesky", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Earning online", "ts": "2026-12-14T04:18:41Z"}
-{"type": "campaign_start", "id": "medium", "work": "medium", "detail": "topic: AI giants urged to deliver cyber-attacks ‘solution - 6h window, sab content works isko use karenge", "ts": "2026-12-14T04:18:43Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T04:19:42Z"}
-{"type": "post_gate_pass", "id": "medium_article", "work": "medium_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-14T04:20:32Z"}
-{"type": "ready_queue_fill", "id": "medium", "work": "medium", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI giants urged to deliver cyber-attacks ‘solution", "ts": "2026-12-14T04:20:32Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6286 -> 3775 chars)", "ts": "2026-12-14T04:21:32Z"}
-{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: AI giants urged to deliver cyber-attacks ‘solution’ as world) - post BLOCK", "ts": "2026-12-14T04:22:29Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI giants urged to deliver cyber-attacks ‘solution", "ts": "2026-12-14T04:22:29Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI giants urged to deliver cyber-attacks ‘solution", "ts": "2026-12-14T04:22:29Z"}
-{"type": "bank_bake_reject", "id": "medium", "work": "medium", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation playbooks", "ts": "2026-12-14T04:23:22Z"}
-{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: AI agent cracks HDMI's HDCP 2.x encryption with ke - 6h window, sab content works isko use karenge", "ts": "2026-12-14T04:23:22Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T04:25:07Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T04:25:07Z"}
-{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: AI agent cracks HDMI's HDCP 2.x encryption with keys from 30) - post BLOCK", "ts": "2026-12-14T04:25:24Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI agent cracks HDMI's HDCP 2.x encryption with ke", "ts": "2026-12-14T04:25:24Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI agent cracks HDMI's HDCP 2.x encryption with ke", "ts": "2026-12-14T04:25:24Z"}
-{"type": "bank_bake_reject", "id": "mastodon", "work": "mastodon", "detail": "evergreen draft gate pass nahi hua - freezer skip: Earning online", "ts": "2026-12-14T04:25:59Z"}
-{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: First steps on a new server - 6h window, sab content works isko use karenge", "ts": "2026-12-14T04:25:59Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4523 -> 4202 chars)", "ts": "2026-12-14T04:26:48Z"}
-{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: First steps on a new server) - post BLOCK", "ts": "2026-12-14T04:27:12Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: First steps on a new server", "ts": "2026-12-14T04:27:12Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): First steps on a new server", "ts": "2026-12-14T04:27:12Z"}
-{"type": "bank_bake_reject", "id": "nostr", "work": "nostr", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation tips", "ts": "2026-12-14T04:27:58Z"}
-{"type": "campaign_start", "id": "buttondown", "work": "buttondown", "detail": "topic: Disappearing White Christmas - 6h window, sab content works isko use karenge", "ts": "2026-12-14T04:27:58Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3907 -> 2337 chars)", "ts": "2026-12-14T04:28:57Z"}
-{"type": "gate_reject", "id": "buttondown", "work": "buttondown", "detail": "final gate reject (topic: Disappearing White Christmas) - post BLOCK", "ts": "2026-12-14T04:29:18Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Disappearing White Christmas", "ts": "2026-12-14T04:29:18Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Disappearing White Christmas", "ts": "2026-12-14T04:29:18Z"}
-{"type": "bank_bake_reject", "id": "buttondown", "work": "buttondown", "detail": "evergreen draft gate pass nahi hua - freezer skip: Creator tools update", "ts": "2026-12-14T04:31:15Z"}
-{"type": "campaign_start", "id": "telegram_channel", "work": "telegram_channel", "detail": "topic: Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin - 6h window, sab content works isko use karenge", "ts": "2026-12-14T04:31:15Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4563 -> 4182 chars)", "ts": "2026-12-14T04:32:18Z"}
-{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravi) - post BLOCK", "ts": "2026-12-14T04:33:17Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin", "ts": "2026-12-14T04:33:17Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin", "ts": "2026-12-14T04:33:17Z"}
-{"type": "bank_bake_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "evergreen draft gate pass nahi hua - freezer skip: Tool recommendations", "ts": "2026-12-14T04:34:09Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T04:35:08Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T04:35:08Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T04:35:08Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T04:35:08Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: AI is writing the equivalent of the public internet every 15) - post BLOCK", "ts": "2026-12-14T04:35:35Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI is writing the equivalent of the public interne", "ts": "2026-12-14T04:35:35Z"}
-{"type": "bank_bake_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "evergreen draft gate pass nahi hua - freezer skip: Best AI tools deals", "ts": "2026-12-14T04:36:26Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4423 -> 4357 chars)", "ts": "2026-12-14T04:37:35Z"}
-{"type": "gate_reject", "id": "itchio", "work": "itchio", "detail": "final gate reject (topic: What is neuralese? Why Microsoft is worried about how AI age) - post BLOCK", "ts": "2026-12-14T04:37:50Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): What is neuralese? Why Microsoft is worried about ", "ts": "2026-12-14T04:37:50Z"}
-{"type": "bank_bake_reject", "id": "itchio", "work": "itchio", "detail": "evergreen draft gate pass nahi hua - freezer skip: Indie toolkits", "ts": "2026-12-14T04:38:45Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 16/80, queue total 2, bank total 12", "ts": "2026-12-14T04:38:45Z"}
-=======
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T04:39:10Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T04:39:10Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T04:39:10Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Why We Will Not Publish AI Writing - The New Atlan - 6h window, sab content works isko use karenge", "ts": "2026-12-14T04:39:10Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T04:40:20Z"}
-{"type": "last_brain_guard", "id": "pollinations", "work": "pollinations", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-14T04:46:18Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-14T04:47:10Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4300 -> 3088 chars)", "ts": "2026-12-14T04:48:05Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Why We Will Not Publish AI Writing - The New Atlantis) - post BLOCK", "ts": "2026-12-14T04:48:26Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-14T04:48:26Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-14T04:48:26Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-14T04:49:11Z"}
-{"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: AI giants urged to deliver cyber-attacks ‘solution - 6h window, sab content works isko use karenge", "ts": "2026-12-14T04:49:11Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T04:50:39Z"}
-{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: AI giants urged to deliver cyber-attacks ‘solution’ as world) - post BLOCK", "ts": "2026-12-14T04:51:01Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI giants urged to deliver cyber-attacks ‘solution", "ts": "2026-12-14T04:51:01Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI giants urged to deliver cyber-attacks ‘solution", "ts": "2026-12-14T04:51:01Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-14T04:51:58Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Fears of an AI bubble have waned, but not gone awa - 6h window, sab content works isko use karenge", "ts": "2026-12-14T04:51:58Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5253 -> 4259 chars)", "ts": "2026-12-14T04:53:30Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Fears of an AI bubble have waned, but not gone away, as 2027) - post BLOCK", "ts": "2026-12-14T04:54:45Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Fears of an AI bubble have waned, but not gone awa", "ts": "2026-12-14T04:54:45Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Fears of an AI bubble have waned, but not gone awa", "ts": "2026-12-14T04:54:45Z"}
-{"type": "bank_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "evergreen draft gate pass nahi hua - freezer skip: Online earning basics", "ts": "2026-12-14T04:55:51Z"}
-{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: AI agent cracks HDMI's HDCP 2.x encryption with ke - 6h window, sab content works isko use karenge", "ts": "2026-12-14T04:55:51Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T04:56:52Z"}
-{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: AI agent cracks HDMI's HDCP 2.x encryption with keys from 30) - post BLOCK", "ts": "2026-12-14T04:57:15Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI agent cracks HDMI's HDCP 2.x encryption with ke", "ts": "2026-12-14T04:57:15Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI agent cracks HDMI's HDCP 2.x encryption with ke", "ts": "2026-12-14T04:57:15Z"}
-{"type": "bank_bake_reject", "id": "wordpress", "work": "wordpress", "detail": "evergreen draft gate pass nahi hua - freezer skip: Creator economy", "ts": "2026-12-14T04:58:12Z"}
-{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: First steps on a new server - 6h window, sab content works isko use karenge", "ts": "2026-12-14T04:58:12Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (981 -> 981 chars)", "ts": "2026-12-14T04:58:38Z"}
-{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: First steps on a new server) - post BLOCK", "ts": "2026-12-14T04:58:58Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: First steps on a new server", "ts": "2026-12-14T04:58:58Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): First steps on a new server", "ts": "2026-12-14T04:58:58Z"}
-{"type": "bank_bake_reject", "id": "bluesky", "work": "bluesky", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation tips", "ts": "2026-12-14T05:01:07Z"}
-{"type": "campaign_start", "id": "medium", "work": "medium", "detail": "topic: Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin - 6h window, sab content works isko use karenge", "ts": "2026-12-14T05:01:07Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T05:03:35Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T05:03:35Z"}
-{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravi) - post BLOCK", "ts": "2026-12-14T05:03:53Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin", "ts": "2026-12-14T05:03:53Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin", "ts": "2026-12-14T05:03:53Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T05:04:17Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T05:04:17Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T05:04:17Z"}
-{"type": "bank_bake_reject", "id": "medium", "work": "medium", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation playbooks", "ts": "2026-12-14T05:04:33Z"}
-{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: Disappearing White Christmas - 6h window, sab content works isko use karenge", "ts": "2026-12-14T05:04:33Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2169 -> 2113 chars)", "ts": "2026-12-14T05:05:12Z"}
-{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: Disappearing White Christmas) - post BLOCK", "ts": "2026-12-14T05:06:15Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Disappearing White Christmas", "ts": "2026-12-14T05:06:15Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Disappearing White Christmas", "ts": "2026-12-14T05:06:15Z"}
-{"type": "bank_bake_reject", "id": "mastodon", "work": "mastodon", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation tips", "ts": "2026-12-14T05:06:48Z"}
-{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: AI is writing the equivalent of the public interne - 6h window, sab content works isko use karenge", "ts": "2026-12-14T05:06:48Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T05:07:36Z"}
-{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: AI is writing the equivalent of the public internet every 15) - post BLOCK", "ts": "2026-12-14T05:07:55Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI is writing the equivalent of the public interne", "ts": "2026-12-14T05:07:55Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI is writing the equivalent of the public interne", "ts": "2026-12-14T05:07:55Z"}
-{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-14T05:08:55Z"}
-{"type": "bank_bake_reject", "id": "nostr", "work": "nostr", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents", "ts": "2026-12-14T05:10:33Z"}
-{"type": "campaign_start", "id": "buttondown", "work": "buttondown", "detail": "topic: I turned my hometown into a 144 km² open world by  - 6h window, sab content works isko use karenge", "ts": "2026-12-14T05:10:33Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4802 -> 4726 chars)", "ts": "2026-12-14T05:11:55Z"}
-{"type": "post_gate_remake", "id": "newsletter_issue", "work": "newsletter_issue", "detail": "final gate reject: The opening paragraph contains generic, AI-sounding phrasing like 'spit out 47,000 textured meshes' and 'no AWS. No Cola - usi waqt remake", "ts": "2026-12-14T05:12:23Z"}
-{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): I turned my hometown into a 144 km² open world by ", "ts": "2026-12-14T05:13:02Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4448 -> 3111 chars)", "ts": "2026-12-14T05:14:21Z"}
-{"type": "bank_bake_reject", "id": "buttondown", "work": "buttondown", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation roundup", "ts": "2026-12-14T05:18:57Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: I turned my hometown into a 144 km² open world by ", "ts": "2026-12-14T05:18:57Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3154 -> 2248 chars)", "ts": "2026-12-14T05:19:54Z"}
-{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: I turned my hometown into a 144 km² open world by talking to) - post BLOCK", "ts": "2026-12-14T05:21:03Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: I turned my hometown into a 144 km² open world by ", "ts": "2026-12-14T05:21:03Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): I turned my hometown into a 144 km² open world by ", "ts": "2026-12-14T05:21:03Z"}
-{"type": "bank_bake_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI earning tips", "ts": "2026-12-14T05:22:17Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4252 -> 3892 chars)", "ts": "2026-12-14T05:24:55Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: social worth technologies ipo) - post BLOCK", "ts": "2026-12-14T05:25:50Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): social worth technologies ipo", "ts": "2026-12-14T05:25:50Z"}
-{"type": "bank_bake_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "evergreen draft gate pass nahi hua - freezer skip: Book deals for creators", "ts": "2026-12-14T05:27:11Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2422 -> 2324 chars)", "ts": "2026-12-14T05:27:53Z"}
-{"type": "gate_reject", "id": "itchio", "work": "itchio", "detail": "final gate reject (topic: e2e networks share price) - post BLOCK", "ts": "2026-12-14T05:29:31Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): e2e networks share price", "ts": "2026-12-14T05:29:31Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T05:30:23Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T05:30:23Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T05:30:23Z"}
-{"type": "bank_bake_reject", "id": "itchio", "work": "itchio", "detail": "evergreen draft gate pass nahi hua - freezer skip: Notion-style templates", "ts": "2026-12-14T05:31:29Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/80, queue total 1, bank total 9", "ts": "2026-12-14T05:31:29Z"}
->>>>>>> Stashed changes
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T05:34:43Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T05:34:43Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T05:34:43Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Why We Will Not Publish AI Writing - The New Atlan - 6h window, sab content works isko use karenge", "ts": "2026-12-14T05:34:43Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5221 -> 3773 chars)", "ts": "2026-12-14T05:35:33Z"}
-{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-14T05:36:15Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-14T05:38:43Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5607 -> 3989 chars)", "ts": "2026-12-14T05:40:42Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Why We Will Not Publish AI Writing - The New Atlantis) - post BLOCK", "ts": "2026-12-14T05:42:14Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-14T05:42:14Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-14T05:42:14Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-14T05:44:53Z"}
-{"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: AI giants urged to deliver cyber-attacks ‘solution - 6h window, sab content works isko use karenge", "ts": "2026-12-14T05:44:53Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4312 -> 3631 chars)", "ts": "2026-12-14T05:47:03Z"}
-{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: AI giants urged to deliver cyber-attacks ‘solution’ as world) - post BLOCK", "ts": "2026-12-14T05:47:45Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI giants urged to deliver cyber-attacks ‘solution", "ts": "2026-12-14T05:47:45Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI giants urged to deliver cyber-attacks ‘solution", "ts": "2026-12-14T05:47:45Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Earning motivation design", "ts": "2026-12-14T05:49:53Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Semiconductor and AI Revolution - Press Informatio - 6h window, sab content works isko use karenge", "ts": "2026-12-14T05:49:53Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5673 -> 4669 chars)", "ts": "2026-12-14T05:51:30Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Semiconductor and AI Revolution - Press Information Bureau) - post BLOCK", "ts": "2026-12-14T05:52:17Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-14T05:52:17Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-14T05:52:17Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T05:53:56Z"}
-{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: AI Crash Risk Gets Xi’s Attention as China Faces O - 6h window, sab content works isko use karenge", "ts": "2026-12-14T05:53:56Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T05:54:45Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T05:55:07Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4822 -> 4465 chars)", "ts": "2026-12-14T05:55:07Z"}
 {"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: AI Crash Risk Gets Xi’s Attention as China Faces Off With US) - post BLOCK", "ts": "2026-12-14T05:55:11Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Crash Risk Gets Xi’s Attention as China Faces O", "ts": "2026-12-14T05:55:11Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Crash Risk Gets Xi’s Attention as China Faces O", "ts": "2026-12-14T05:55:11Z"}
@@ -521,3 +290,111 @@
 {"type": "bank_bake_reject", "id": "itchio", "work": "itchio", "detail": "evergreen draft gate pass nahi hua - freezer skip: Prompt packs", "ts": "2026-12-14T09:39:26Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 12/80, queue total 2, bank total 13", "ts": "2026-12-14T09:39:26Z"}
 >>>>>>> Stashed changes
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T13:01:46Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T13:01:46Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T13:01:46Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6060 -> 3091 chars)", "ts": "2026-12-14T13:04:24Z"}
+{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-14T13:09:03Z"}
+{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Freelancing with AI agents", "ts": "2026-12-14T13:09:03Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:09:39Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-14T13:09:52Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:10:13Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:10:35Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:10:35Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: In February 2026, Microsoft AI CEO Mustafa Suleyman predicte) - post BLOCK", "ts": "2026-12-14T13:10:48Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): In February 2026, Microsoft AI CEO Mustafa Suleyma", "ts": "2026-12-14T13:10:48Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:11:08Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-14T13:11:22Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Anthropic boss says 'we don't know how' AI models ", "ts": "2026-12-14T13:11:22Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:11:43Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:11:55Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:11:55Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: Anthropic boss says 'we don't know how' AI models work - BBC) - post BLOCK", "ts": "2026-12-14T13:12:09Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Anthropic boss says 'we don't know how' AI models ", "ts": "2026-12-14T13:12:09Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Anthropic boss says 'we don't know how' AI models ", "ts": "2026-12-14T13:12:09Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:12:25Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation merch quote", "ts": "2026-12-14T13:12:41Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Differences between Ethics and Regulation in AI De - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:12:41Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:13:10Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:13:37Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:13:37Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Differences between Ethics and Regulation in AI Development ) - post BLOCK", "ts": "2026-12-14T13:13:49Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Differences between Ethics and Regulation in AI De", "ts": "2026-12-14T13:13:49Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Differences between Ethics and Regulation in AI De", "ts": "2026-12-14T13:13:49Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:14:21Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: AI Computers - Stratechery by Ben Thompson - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:14:21Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:14:44Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:15:02Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:15:02Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: AI Computers - Stratechery by Ben Thompson) - post BLOCK", "ts": "2026-12-14T13:15:14Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Computers - Stratechery by Ben Thompson", "ts": "2026-12-14T13:15:14Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Computers - Stratechery by Ben Thompson", "ts": "2026-12-14T13:15:14Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:15:36Z"}
+{"type": "bank_bake_reject", "id": "wordpress", "work": "wordpress", "detail": "evergreen draft gate pass nahi hua - freezer skip: Agent pipelines", "ts": "2026-12-14T13:15:48Z"}
+{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: Why most insurers are stuck in AI’s messy middle - - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:15:48Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:16:07Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:16:30Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:16:30Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: Why most insurers are stuck in AI’s messy middle - FinTech G) - post BLOCK", "ts": "2026-12-14T13:16:41Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Why most insurers are stuck in AI’s messy middle -", "ts": "2026-12-14T13:16:41Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Why most insurers are stuck in AI’s messy middle -", "ts": "2026-12-14T13:16:41Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:16:54Z"}
+{"type": "campaign_start", "id": "medium", "work": "medium", "detail": "topic: Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:16:54Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:17:26Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:17:38Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3934 -> 3493 chars)", "ts": "2026-12-14T13:17:38Z"}
+{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravi) - post BLOCK", "ts": "2026-12-14T13:17:52Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin", "ts": "2026-12-14T13:17:52Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin", "ts": "2026-12-14T13:17:52Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:18:12Z"}
+{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: First steps on a new server - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:18:12Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:18:29Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:18:44Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:18:44Z"}
+{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: First steps on a new server) - post BLOCK", "ts": "2026-12-14T13:18:57Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: First steps on a new server", "ts": "2026-12-14T13:18:57Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): First steps on a new server", "ts": "2026-12-14T13:18:57Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:19:08Z"}
+{"type": "bank_bake_reject", "id": "mastodon", "work": "mastodon", "detail": "evergreen draft gate pass nahi hua - freezer skip: Earning online", "ts": "2026-12-14T13:19:22Z"}
+{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: I’m leaving Canonical and planning to support open - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:19:22Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:19:42Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:20:09Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:20:09Z"}
+{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: I’m leaving Canonical and planning to support open source so) - post BLOCK", "ts": "2026-12-14T13:20:22Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: I’m leaving Canonical and planning to support open", "ts": "2026-12-14T13:20:22Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): I’m leaving Canonical and planning to support open", "ts": "2026-12-14T13:20:22Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:20:31Z"}
+{"type": "bank_bake_reject", "id": "nostr", "work": "nostr", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation tips", "ts": "2026-12-14T13:20:45Z"}
+{"type": "campaign_start", "id": "buttondown", "work": "buttondown", "detail": "topic: The SØPHIA Android app can spot undercover cop car - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:20:45Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:21:09Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:21:25Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3445 -> 2778 chars)", "ts": "2026-12-14T13:21:25Z"}
+{"type": "gate_reject", "id": "buttondown", "work": "buttondown", "detail": "final gate reject (topic: The SØPHIA Android app can spot undercover cop cars using Wi) - post BLOCK", "ts": "2026-12-14T13:21:38Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: The SØPHIA Android app can spot undercover cop car", "ts": "2026-12-14T13:21:38Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): The SØPHIA Android app can spot undercover cop car", "ts": "2026-12-14T13:21:38Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:22:02Z"}
+{"type": "bank_bake_reject", "id": "buttondown", "work": "buttondown", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation roundup", "ts": "2026-12-14T13:22:17Z"}
+{"type": "campaign_start", "id": "telegram_channel", "work": "telegram_channel", "detail": "topic: Ask HN: Best podcasts of 2026? - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:22:17Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:22:35Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:22:50Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2234 -> 2079 chars)", "ts": "2026-12-14T13:22:50Z"}
+{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: Ask HN: Best podcasts of 2026?) - post BLOCK", "ts": "2026-12-14T13:23:01Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Ask HN: Best podcasts of 2026?", "ts": "2026-12-14T13:23:01Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Ask HN: Best podcasts of 2026?", "ts": "2026-12-14T13:23:01Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:23:22Z"}
+{"type": "bank_bake_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation guides", "ts": "2026-12-14T13:23:35Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:23:55Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:24:03Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4400 -> 4393 chars)", "ts": "2026-12-14T13:24:03Z"}
+{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: hyderabad cricket team vs haryana cricket team) - post BLOCK", "ts": "2026-12-14T13:24:16Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): hyderabad cricket team vs haryana cricket team", "ts": "2026-12-14T13:24:16Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:24:41Z"}
+{"type": "bank_bake_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "evergreen draft gate pass nahi hua - freezer skip: Book deals for creators", "ts": "2026-12-14T13:24:55Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:25:24Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:25:56Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6111 -> 5758 chars)", "ts": "2026-12-14T13:25:56Z"}
+{"type": "gate_reject", "id": "itchio", "work": "itchio", "detail": "final gate reject (topic: OSS Potluck Party Winner Is... 🏆🐈 [necoz]) - post BLOCK", "ts": "2026-12-14T13:26:07Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): OSS Potluck Party Winner Is... 🏆🐈 [necoz]", "ts": "2026-12-14T13:26:08Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:26:36Z"}
+{"type": "bank_bake_reject", "id": "itchio", "work": "itchio", "detail": "evergreen draft gate pass nahi hua - freezer skip: Prompt packs", "ts": "2026-12-14T13:26:47Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 14/80, queue total 2, bank total 7", "ts": "2026-12-14T13:26:47Z"}

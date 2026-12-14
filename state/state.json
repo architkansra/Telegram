@@ -115,14 +115,10 @@
     ]
   },
   "campaign": {
-    "topic": "Anthropic boss says 'we don't know how' AI models work - BBC",
-    "until": 1797263080.370525,
-    "started_by": "devto",
+    "topic": "Ask HN: Best podcasts of 2026?",
+    "until": 0,
+    "started_by": "telegram_channel",
     "used_by": [
-      "devto",
-      "bluesky",
-      "nostr",
-      "hashnode",
       "telegram_channel"
     ]
   },
@@ -131,7 +127,19 @@
     "south-korea-to-launch-free-homegrown-ai-service-taking-on-fo": 1797241390.291931,
     "as-2027-nears-fears-of-an-ai-bubble-burst-have-waned-but-not": 1797241433.2889411,
     "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797241480.3683236,
-    "ai-agent-cracks-hdmi-s-hdcp-2-x-encryption-with-keys-from-30": 1797242787.0479617
+    "ai-agent-cracks-hdmi-s-hdcp-2-x-encryption-with-keys-from-30": 1797242787.0479617,
+    "in-february-2026-microsoft-ai-ceo-mustafa-suleyman-predicted": 1797253848.7656655,
+    "anthropic-boss-says-we-don-t-know-how-ai-models-work-bbc": 1797253929.5423853,
+    "differences-between-ethics-and-regulation-in-ai-development-": 1797254029.5235279,
+    "ai-computers-stratechery-by-ben-thompson": 1797254114.544505,
+    "why-most-insurers-are-stuck-in-ai-s-messy-middle-fintech-glo": 1797254201.59097,
+    "linux-for-m4-macs-with-vulkan-1-4-m5-launch-imminent-gravity": 1797254272.3523479,
+    "first-steps-on-a-new-server": 1797254337.0143147,
+    "i-m-leaving-canonical-and-planning-to-support-open-source-so": 1797254422.046442,
+    "the-s-phia-android-app-can-spot-undercover-cop-cars-using-wi": 1797254498.847309,
+    "ask-hn-best-podcasts-of-2026": 1797254581.2999687,
+    "hyderabad-cricket-team-vs-haryana-cricket-team": 1797254656.475086,
+    "oss-potluck-party-winner-is-necoz": 1797254768.000367
   },
   "ready_queue": {
     "devto": [
@@ -148,5 +156,11 @@
         "slug": "automation-tips"
       }
     ]
+  },
+  "warmup": {
+    "last_run": "2026-12-14 13:26",
+    "spent": 14,
+    "queue_posts": 2,
+    "bank_posts": 7
   }
 }
