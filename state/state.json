@@ -5,7 +5,8 @@
   "last_run": {
     "report": 1797238449.2356145,
     "social": 1797226296.7352254,
-    "article": 1797229248.2657611
+    "article": 1797229248.2657611,
+    "devto": 1797238449.2356145
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -14,26 +15,31 @@
     "counts": {
       "report": 2,
       "social": 1,
-      "article": 1
+      "article": 1,
+      "devto": 1
     },
     "posted": {
-      "article": 1
+      "article": 1,
+      "devto": 1
     },
     "failed": {},
     "draft": {},
-    "last_link": {},
+    "last_link": {
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-4lap"
+    },
     "last_result_ts": {
-      "article": "2026-12-14T06:25:13Z"
+      "article": "2026-12-14T06:25:13Z",
+      "devto": "2026-12-14T08:57:39Z"
     }
   },
   "heartbeat": 1797238443.8072875,
   "pending_reminders": {},
   "campaign": {
-    "topic": "OSS Potluck Party Winner Is... \ud83c\udfc6\ud83d\udc08 [necoz]",
+    "topic": "\u0b86\u0bb8\u0bcd\u0ba4\u0bbf\u0bb0\u0bc7\u0bb2\u0bbf\u0baf\u0bbe \u0ba4\u0bc7\u0b9a\u0bbf\u0baf \u0b95\u0bbf\u0bb0\u0bbf\u0b95\u0bcd\u0b95\u0bc6\u0b9f\u0bcd \u0b85\u0ba3\u0bbf",
     "until": 0,
-    "started_by": "telegram_channel",
+    "started_by": "devto",
     "used_by": [
-      "telegram_channel"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -56,7 +62,8 @@
     "i-turned-my-hometown-into-a-144-km-open-world-by-talking-to-": 1797238071.0149684,
     "the-s-phia-android-app-can-spot-undercover-cop-cars-using-wi": 1797238131.0811536,
     "i-m-leaving-canonical-and-planning-to-support-open-source-so": 1797238186.7199519,
-    "oss-potluck-party-winner-is-necoz": 1797238295.8222525
+    "oss-potluck-party-winner-is-necoz": 1797238295.8222525,
+    "dev-pet-corner-10-show-us-your-pets-discuss": 1797238527.781411
   },
   "content_hashes": {
     "nostr": [],
@@ -64,11 +71,16 @@
       "59c3aa143d9afb68",
       "fd08c066669ec6a0"
     ],
-    "devto": []
+    "devto": [
+      "8c8918de71d02fba",
+      "ab3006564e1867a0"
+    ]
   },
   "posted_slugs": {
     "nostr": [],
-    "devto": []
+    "devto": [
+      "my-zero-cost-ai-automation-stack-free-tiers-only"
+    ]
   },
   "ready_queue": {
     "nostr": [
@@ -96,5 +108,10 @@
     "spent": 12,
     "queue_posts": 3,
     "bank_posts": 13
+  },
+  "content_bank_used": {
+    "devto": [
+      "zero-cost-ai-automation-stack"
+    ]
   }
 }
