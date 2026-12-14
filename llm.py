@@ -642,6 +642,21 @@ async def _kilo(messages: list, temperature: float, max_tokens: int, force: bool
     )
 
 
+async def _apillmfree(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
+    """R220c: no-key keyless brain (live-verified 2026-12-14: HTTP 200, model 'free-ai')."""
+    if not force and not _cooldown_ok("apillmfree"):
+        return ""
+    return await _generic_brain(
+        "apillmfree",
+        "https://api.apillmfree.com/v1/chat/completions",
+        "",
+        "free-ai",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
 async def _llm7(messages: list, temperature: float, max_tokens: int) -> str:
     if not _cooldown_ok("llm7"):
         return ""
@@ -771,6 +786,7 @@ _ROTATION = (
     "modelscope_kimi",
     "zen",
     "llm7",
+    "apillmfree",
 )
 
 _BRAIN_CALLS = {
@@ -792,6 +808,7 @@ _BRAIN_CALLS = {
     "llm7": _llm7,
     "sarvam": _sarvam,
     "kilo": _kilo,
+    "apillmfree": _apillmfree,
 }
 
 
@@ -814,10 +831,10 @@ _VOTERS = (
     "gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova",
     "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models",
     "ovh", "pollinations", "typhoon", "modelscope", "modelscope_kimi",
-    "zen", "llm7", "kilo",
+    "zen", "llm7", "kilo", "apillmfree",
 )
 
-_RESERVE_BRAINS = ("kilo", "sarvam")
+_RESERVE_BRAINS = ("kilo", "sarvam", "apillmfree")
 
 
 def _reserve_needed() -> bool:

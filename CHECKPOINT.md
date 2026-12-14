@@ -3759,6 +3759,20 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R220c (2026-12-14) — NAYA NO-KEY BRAIN: APILLMFREE (live-verified)
+
+User order: kilo jaise aur no-key brains dhundo, aaj ki date ke updated tech se.
+
+- Research (Dec 2026 fresh lists: awesome-free-llm-apis, freellmpool, llms.free):
+  keyless candidates = apillmfree.com, uncensored-llm.sbs, free2gpt. Live test:
+  apillmfree HTTP 200 + jawab OK; uncensored-llm.sbs 522 (dead); free2gpt 404.
+  Baki keyless (kilo, pollinations, ovh) pehle se army me the.
+- llm.py: _apillmfree() add (https://api.apillmfree.com/v1, model 'free-ai',
+  no key, force param reserve ke liye) + _ROTATION (17) + _VOTERS (22) +
+  _RESERVE_BRAINS = (kilo, sarvam, apillmfree) — reserve tank ab 3 brains ka.
+- Live test: direct call 'ARMY-OK' wapas — wiring verified.
+- Lesson (dobara): list me mila != chalta hai; sirf API-call evidence count.
+
 ## R220b (2026-12-14) — FILL ENGINE 10-MIN SPEED + SINGLE-BRAIN GATES VERIFIED
 
 User order: prospect wala anti-violation minimum-pause system queue+bank refill
