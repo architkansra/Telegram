@@ -21,6 +21,8 @@ Master file: [MANUAL_ONCE.md](https://github.com/architkansra/Telegram/blob/main
 10. [fix_order] **affiliate_deals** — duplicate content hatao, unique value + newsletter link rakho (1x repeat, since 2026-12-11)
 
 ## D. MONETIZATION (paisa wale kaam)
+13a. [monetization] **GUMROAD ACCOUNT banao** + dukaan me GUIDE.md upload + link ko SHOP_LINK secret me daalo (bot ka funnel us link pe khada hai - R225/R226 wired, sirf link chahiye)
+13b. [monetization] Retainer/service lane (R224 video #5 lesson): pehle 2-3 GUIDE sales ke baad "system management" service pitch karo - manual sales kaam
 11. [monetization] Channel subscriber-unlock monetization setup (since 2026-12-11)
 12. [monetization] Channel/site promotion — audience badhao (since 2026-12-11)
 13. [product] **GUIDE UPLOAD** — draft READY (products/zero-cost-ai-earning-guide/), adminhub Shop/Gumroad, ₹99 (since 2026-12-13)
@@ -33,6 +35,7 @@ Master file: [MANUAL_ONCE.md](https://github.com/architkansra/Telegram/blob/main
 16. [directory] telegramgroups.co retry — maintenance khatam hone pe
 
 ## G. DAY-3/4 RASTAY (A-C clear hone ke baad)
+19a. [future] Looping-video stock lane (R224 video #3): stock images animate karke video stock sites pe - R228+ bot banayega, abhi manual try optional
 17. [day3] Meta app (Threads/Instagram/FB) banao
 18. [day3] Sender.net email API key (2500 subs free)
 19. [day4] Video lanes: YouTube Shorts, Odysee, Dailymotion, Vimeo

@@ -61,6 +61,7 @@ jobs:
           POSTING_WEBHOOK_URL: ${{ secrets.POSTING_WEBHOOK_URL }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          SHOP_LINK: ${{ secrets.SHOP_LINK }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
           HASHNODE_HOST: ${{ secrets.HASHNODE_HOST }}
@@ -134,6 +135,7 @@ jobs:
           POSTING_WEBHOOK_URL: ${{ secrets.POSTING_WEBHOOK_URL }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          SHOP_LINK: ${{ secrets.SHOP_LINK }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
           HASHNODE_HOST: ${{ secrets.HASHNODE_HOST }}

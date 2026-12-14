@@ -661,6 +661,10 @@ async def _maybe_lead_magnet(update: Update, bot, text: str) -> None:
         await update.message.reply_text(
             "\U0001f4d5 Zero-Cost AI Earning Guide - pehla chapter (FREE):\n\n" + chapter
         )
+        if config.SHOP_LINK:
+            await update.message.reply_text(
+                "\U0001f4b0 Poori guide (26 fixes ka poora playbook) sirf \u20b999: " + config.SHOP_LINK
+            )
         errorbox.record_event(
             "lead_magnet_dm", "telegram", f"free chapter bheja user {uid[:6]}*** (48h dedupe on)"
         )
@@ -669,6 +673,79 @@ async def _maybe_lead_magnet(update: Update, bot, text: str) -> None:
             "lead_magnet", f"DM fail: {type(exc).__name__}: {str(exc)[:120]}",
             heal="user dobara FREE likhega",
         )
+
+
+async def _maybe_conversion(update: Update, bot, text: str) -> None:
+    """Conversion loop (R226): DM me bought/kharid/paid bolne pe thank +
+    screenshot proof maango. Proof = testimonial lane ka fuel (video #5 lesson)."""
+    import re as _re
+
+    chat = update.effective_message.chat
+    if getattr(chat, "type", "") != "private":
+        return
+    if not _re.search(r"\b(bought|kharid|purchased|paid|khareed)\b", text.lower()):
+        return
+    import state_store
+    import errorbox
+
+    state = state_store.load()
+    uid = str(update.effective_user.id) if update.effective_user else "?"
+    state.setdefault("lead_bought", {})[uid] = time.time()
+    if len(state["lead_bought"]) > 2000:
+        for k in list(state["lead_bought"])[:500]:
+            state["lead_bought"].pop(k, None)
+    state_store.save(state)
+    try:
+        await update.message.reply_text(
+            "\U0001f389 Bahut badhiya! Ek chhota sa favor: guide ka 1 line feedback + "
+            "payment ka screenshot bhej do \u2014 channel pe (permission ke saath) proof banta hai, "
+            "naye log trust karte hain. Shukriya!"
+        )
+        errorbox.record_event(
+            "conversion_claim", "telegram", f"user {uid[:6]}*** ne kharidna claim kiya - proof manga"
+        )
+    except Exception as exc:
+        errorbox.record_error("conversion", f"reply fail: {type(exc).__name__}: {str(exc)[:100]}")
+
+
+async def _lead_followup(bot) -> None:
+    """Email-funnel pattern (R226, video #2 lesson) DM version: jis user ko
+    48h+ pehle free chapter mila, pitch nahi gayi, aur kharida nahi - usko
+    ek hi baar \u20b999 pitch DM. Har run max 5 (flood-safe)."""
+    import state_store
+    import errorbox
+
+    state = state_store.load()
+    leads = state.get("lead_magnet_sent") or {}
+    if not leads:
+        return
+    pitched = state.setdefault("lead_pitched", {})
+    bought = state.get("lead_bought") or {}
+    now = time.time()
+    targets = [
+        uid for uid, ts in leads.items()
+        if 48 * 3600 < now - ts < 14 * 24 * 3600
+        and uid not in pitched and uid not in bought and uid != "?"
+    ][:5]
+    if not targets:
+        return
+    pitch = (
+        "\U0001f44b Guide ka pehla chapter padha? Poori guide me wo saare 26 fixes, "
+        "free-brain setup aur hands-free system ka blueprint hai jo ye channel "
+        "roz chalata hai. Aaj \u20b999 me: " + (config.SHOP_LINK or "(dukaan ka link jald)")
+    )
+    sent = 0
+    for uid in targets:
+        try:
+            await bot.send_message(chat_id=int(uid), text=pitch)
+            pitched[uid] = now
+            sent += 1
+            errorbox.record_event("lead_pitch", "telegram", f"48h followup pitch bheja user {uid[:6]}***")
+        except Exception as exc:
+            pitched[uid] = now  # fail pe bhi mark - har run retry flood nahi
+            errorbox.record_error("lead_pitch", f"DM fail user {uid[:6]}***: {type(exc).__name__}: {str(exc)[:80]}")
+    if sent:
+        state_store.save(state)
 
 
 async def _dispatch_command(update: Update, bot, text: str) -> None:
@@ -731,6 +808,7 @@ async def process_update(update: Update, bot) -> None:
             await _dispatch_command(update, bot, text)
         else:
             await _maybe_lead_magnet(update, bot, text)
+            await _maybe_conversion(update, bot, text)
 
 
 def build_agents(jobs: dict) -> list:
@@ -921,6 +999,12 @@ async def run_once() -> None:
     for pid in list(reminders):
         if pid not in active_ids:
             del reminders[pid]
+
+    try:
+        await _lead_followup(bot)
+    except Exception as exc:
+        logging.exception("lead followup fail")
+        errorbox.record_error("lead_pitch", f"followup lane crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
 
     last_run = state.get("last_run", {})
     now = time.time()
