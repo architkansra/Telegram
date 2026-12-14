@@ -3759,6 +3759,14 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R223b (2026-12-15) — YOUTUBE TRANSCRIPT PIPELINE + ANTI-BLOCKING POLICY
+
+- **YOUTUBE TRANSCRIPT NIKLA (pehli baar!)**: "Ultimate Rust Browser Replacing Puppeteer" video ka poora transcript — 110 segments / 4044 chars. 6 raste try kiye (obscura→YouTube shell, CF transcript-site loop, youtubetranscript.com = Firestore-gated, tactiq 401, kome 429, invidious/piped mirrors dead) — winner: youtube-transcript-api + single-shot + 60s cooldown.
+- **MICRO-SEEKHE**: datacenter-IP pe YouTube/CF IP-reputation se rokte hain (stealth fingerprint se nahi); burst=flag (4/4 blocked), control-test trick (1 famous video se tool/IP alag karo); cache compulsory; obscura ka --eval/--wait/--storage-dir JS-apps ke liye.
+- **VIDEO CONTENT CONFIRMED humara stack**: 30MB vs Chrome 200MB, CDP drop-in, stealth fingerprints, 3500+ trackers blocked, `lp.getMarkdown()` = LLM-ready markdown (prospector upgrade idea).
+- **skills/youtube/policy.md NEW**: 18 anti-blocking rules — 1-request-1-video, cooldown ladder, control-test, cache, CF 1-attempt/hour, mirror max 2, logging, ToS-safe. User-approved ("rules do antiblocking").
+- **Status**: obscura video dJlvTUO_YPA genuinely private (2 tareeke se confirm); 2 videos RequestBlocked — cooldown ke baad retry (policy rule #2).
+
 ## R223 (2026-12-15) — OBSCURA INSTALL + DEEP HUNT (user order: "obscura repo install karke use karo")
 
 - **OBSCURA INSTALLED**: h4ckf0r0day/obscura (41k-star Rust stealth headless browser, Apache-2.0) — release binary 0.2.9 /tmp/obscura me. Sandbox tool bana: Cloudflare-protected pages jo httpx nahi khol sakta, wo kholta hai.
