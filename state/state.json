@@ -3,7 +3,7 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797210733.2189913,
+    "report": 1797223132.9896133,
     "social": 1797210733.2189913,
     "article": 1797210733.2189913,
     "devto": 1797210733.2189913
@@ -13,7 +13,7 @@
   "today": {
     "date": "2026-12-14",
     "counts": {
-      "report": 1,
+      "report": 2,
       "social": 1,
       "article": 1,
       "devto": 1
@@ -30,7 +30,7 @@
       "devto": "2026-12-14T01:44:10Z"
     }
   },
-  "heartbeat": 1797210727.7655344,
+  "heartbeat": 1797223127.7243447,
   "pending_reminders": {},
   "content_bank_used": {
     "devto": [
