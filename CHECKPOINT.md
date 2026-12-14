@@ -3759,6 +3759,28 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R229 (2026-12-15) — TOP-10 YOUTUBE HUNT (8/10 transcripts) + NEW WAYS + MARKETING DEEP DIVE
+
+**Order**: "top 10 dekho, more ways free hands-free money including marketing"
+
+**Pipeline shift (IMPORTANT)**: youtube-transcript-api ab RequestBlocked (YouTube tightened). Naya WINNER: yt-dlp subtitles mode (R227 wala) — `--js-runtimes node --remote-components ejs:github --write-auto-subs --skip-download` — 8/10 videos ke VTT mile, 12s pacing me, zero blocks. Policy update candidate: subs-mode pehle try karo, API package fallback.
+
+**Studied (8 new transcripts, ~60K chars)**:
+| Video | Core | Naya seekha |
+|---|---|---|
+| duXX0jKiy1g ($412/M1) | 5-layer stack: brain/voice/visuals/thumbnail+SEO/scheduler; 90-day experiment, compounding | front-load + burnout-proof system; A/B thumbnails CTR 2x |
+| mIYmpRgpF7I | 4 automation business models | **GOLD**: retainer pricing $497-1497/mo, packages 1497/3997/7497, free-audit funnel (Loom 10-min -> $2-10k), equity deals (5% deals = $50k/yr), outcomes>hours |
+| bWw8636-ats | 9 AI automations | humara system 9 me se 6 cover karta hai; naya: e-commerce automation lane |
+| tS26snsIbDk ($1743 wake) | customer-service agent as SERVICE $300-600/mo x 11 clients | **agent-template system** (3 week -> 4 day setup), franchise model, niches: plumbing/dental/retail, HIPAA warning |
+| -_yj7HTOTBs | 5 ways free tools | voiceover $30-100/min, Canva thumbnails $15-50, email copywriting (highest), Gamma decks $100-300, research reports $100-500 |
+| uuPndF5cj_w ($8450/30d) | 5 free tools -> digital products on Gumroad/Etsy | Gamma $2340 + Canva $1890 + Framer/v0/Relume; "1 product/week"; product-family strategy |
+| GQPj-wZAv70 | 5 methods beginner | "build content business around knowledge you ALREADY have" — humara GUIDE exactly yahi hai |
+| 7zSZfFxe5Vo | free AI production stack | views->ads, traffic->affiliate, attention->money stack |
+
+**Marketing patterns (sab videos me common)**: engagement-bait CTA ("comment 1-5"), links-in-description, free checklist lead magnet, consistency+compounding, niche discipline (1-2 industries), sell outcome not hours, retainers > one-time, proof-first.
+
+**Mapping to HATMASTER**: GUIDE = knowledge-content business (GQPj lesson) ✅; funnel = lead-magnet pattern ✅; retainer lane ab concrete pricing ke saath (manual 13c-2); product-family (companion products) manual 19a-2; YouTube posting lane = Day-4 (duXX0jKiy1g ka 5-layer stack ka template ban sakta hai).
+
 ## R228 (2026-12-15) — VIDEO-LESSONS DEEP AUDIT + 1 GAP WIRED (user: "kya kya reh gaya apply nahi")
 
 **Audit: R224 ke 7 lessons vs applied code — result table**:
