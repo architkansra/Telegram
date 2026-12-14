@@ -1,4 +1,4 @@
-"""Master Report - har 2 ghante, EK message me poora picture.
+"""Master Report - har ghanta, EK merged message me poora picture.
 
 Sections: Bot/Actions (watchdog) -> Auditor -> Managers -> Bombs -> Reminders
 -> Overdue -> "Tera kaam" (jo bot fix nahi kar sakta, manual list).
@@ -13,7 +13,7 @@ import time
 import config
 import errorbox
 
-MASTER_EVERY = 1800
+MASTER_EVERY = 3600
 MASTER_DIR = os.path.join(config.STATE_DIR, "master")
 STATE_PATH = os.path.join(config.STATE_DIR, "state.json")
 MAX_SECTIONS = 12
@@ -588,16 +588,87 @@ def _posting_table_section(state: dict) -> list:
         return [f"Posting table fail: {type(exc).__name__}: {str(exc)[:80]}"]
 
 
+
+def _fill_line() -> str:
+    try:
+        import content_bank
+
+        state = _load_state()
+        rq = state.get("ready_queue") or {}
+        q_total = sum(len(v) for v in rq.values() if isinstance(v, list))
+        used = state.get("content_bank_used") or {}
+        fresh = 0
+        try:
+            for f in os.listdir(content_bank.BANK_DIR):
+                if f.endswith(".md"):
+                    w = f.split("__")[0]
+                    if f[:-3] not in (used.get(w) or []):
+                        fresh += 1
+        except OSError:
+            pass
+        return f"\U0001f4e6 Tanki: queue {q_total} drafts + bank {fresh} fresh"
+    except Exception as exc:
+        return f"\U0001f4e6 Fill line fail: {type(exc).__name__}"
+
+
+def _brains_short() -> str:
+    try:
+        import llm
+
+        names = list(llm._ROTATION) + ["gemini", "nim", "groq"]
+        live = sum(1 for n in names if llm._cooldown_ok(n))
+        return f"\U0001f9e0 Brains zinda: {live}/{len(names)}"
+    except Exception as exc:
+        return f"\U0001f9e0 Brains line fail: {type(exc).__name__}"
+
+
+def _bombs_short() -> str:
+    try:
+        import watchdog
+
+        errs = str(watchdog.errors_line())[:80]
+        return f"\U0001f4a3 Bombs 24h: {errs}"
+    except Exception as exc:
+        return f"\U0001f4a3 Bombs line fail: {type(exc).__name__}"
+
+
+def _manual_count() -> int:
+    try:
+        import reminder
+
+        result = reminder.scan()
+        return sum(1 for i in result["items"] if i.get("status") != "done")
+    except Exception:
+        return 0
+
+
+def _tldr_section(state: dict) -> list:
+    today = state.get("today", {})
+    posted = sum((today.get("posted") or {}).values())
+    failed = sum((today.get("failed") or {}).values())
+    lines = [
+        "\U0001f50d EK NAZAR ME (poori report neeche hai):",
+        f"   \u2022 Aaj posted: {posted} | failed: {failed}",
+        f"   \u2022 {_fill_line()}",
+        f"   \u2022 {_brains_short()}",
+        f"   \u2022 {_bombs_short()}",
+        f"   \u2022 Manual kaam pending: {_manual_count()}",
+    ]
+    return lines
+
+
 def build_report() -> str:
     state = _load_state()
     manual_items = []
     sha = os.getenv("GITHUB_SHA", "")[:7]
     ist_date = time.strftime("%d %b %Y", time.gmtime(time.time() + 5 * 3600 + 30 * 60))
-    header = f"📊 MASTER REPORT — {ist_date}, {_ist_now()} IST (har 30 min)"
+    header = f"📊 MASTER REPORT — {ist_date}, {_ist_now()} IST (har ghanta, sab merged)"
     if sha:
         header += f" | build {sha}"
     lines = [header, "", SEP, ""]
 
+    lines.extend(_tldr_section(state))
+    lines.extend(["", SEP, ""])
     lines.extend(_bot_section())
     lines.append(_error_budget_line())
     lines.extend(["", SEP, ""])
@@ -688,7 +759,7 @@ def run(state: dict | None = None) -> str:
     try:
         report = build_report()
         daily, latest = _save_files(report)
-        errorbox.record_event("master_report", "master", f"30-min master report ready ({len(report)} chars)")
+        errorbox.record_event("master_report", "master", f"hourly master report ready ({len(report)} chars)")
         return report
     except Exception as exc:
         errorbox.record_error(

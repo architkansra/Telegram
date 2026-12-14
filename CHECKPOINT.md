@@ -3809,6 +3809,9 @@ User ne poochha "quota fill hua?" — jawab: NAHI, 3 ghante se queue 11 / bank 7
 
 **R219b-5 (2026-12-14) — CONTINUOUS FILL ENGINE (24/7, ToS-safe):**
 User ka hukum: fill ka kaam rounds pe depend na kare, 24/7 continuous chale (GitHub policy follow karte hue). Fill har-run-limited tha -> ab dedicated .github/workflows/fill.yml: har 15 min (cron 5,20,35,50) apna fill-cycle - warmup.py with PAUSE_FILL_MINUTES=18, WARMUP_BUDGET=80, sab brain keys env me, 24-min cap, concurrency group 'fill' (cancel-in-progress false - queued fills line me lagte hain), apna commit step (5x retry push loop). Public repo = Actions free, zero cost. ToS-safe pattern: short scheduled runs, keep-alive loop NAHI (repo ka constitution). Effect: bot run (30 min) + fill run (15 min) = din me ~96 fill cycles - roti nonstop banti rahegi, jab tak queue+bank full na ho. devto pehla work FULL hua (queue 5/5 + bank 4/4).
+
+**R219b-6 (2026-12-14) — HOURLY MERGED MASTER REPORT + EK NAZAR ME TLDR:**
+User ka hukum: bahut saari fix reports ki jagah HAR GHANTA EK merged report, ek nazar me sab samajh aaye, hoch-poch na ho. Changes (master.py): MASTER_EVERY 1800->3600 (hourly), header "(har ghanta, sab merged)", build_report ke top pe naya _tldr_section: Aaj posted/failed, Tanki (queue+bank fill), Brains zinda X/19, Bombs 24h, Manual pending count. Naye helpers: _fill_line, _brains_short, _bombs_short, _manual_count. Verified: stub test me TL;DR sahi numbers ke sath render hua. Telegram pe ab har ghanta EK message: top pe 5-line summary, neeche poora detail.
 ## R218 (2026-12-13) — MANUAL PENDING A-TO-Z READY (deduplicated)
 
 - User: "a-to-z sabhi manual pending list ready kardo". Raw ledger me 75 open items the — par 64 of them DUPLICATE fix_orders the (telegraph x22, stars_paid_media x22, social x20 — har audit cycle wahi order dobara likh raha tha).
