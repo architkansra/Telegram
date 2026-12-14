@@ -1,3 +1,27 @@
+{"type": "error", "work": "auditor", "detail": "bomb file stale: 47 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-13T05:13:15Z"}
+{"type": "error", "work": "audit_process", "detail": "affiliate_deals — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-13T05:13:17Z"}
+{"type": "error", "work": "audit_process", "detail": "telegram_channel — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-13T05:13:17Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-13T05:13:26Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-13T05:18:57Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-13T05:18:57Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-13T05:18:57Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: OpenAI's proof of the Extended Riemann Hypothesis passes lea) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T05:29:40Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: smriti mandhana gautam gambhir comparisons) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T05:37:53Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-13T05:39:35Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-13T05:41:05Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T05:41:54Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T05:44:01Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T05:45:04Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-13T05:46:07Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-13T05:46:07Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-13T05:46:08Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-13T05:46:55Z"}
+{"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: guru tegh bahadur shaheedi diwas 2026) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T05:46:58Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T05:47:31Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-13T05:48:03Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T05:48:03Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T05:49:04Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T05:50:06Z"}
 {"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T05:51:07Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-13T05:52:20Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-13T05:52:21Z"}
@@ -374,27 +398,3 @@
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-14T00:19:21Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-14T00:19:55Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-14T00:26:09Z"}
-{"type": "error", "work": "auditor", "detail": "manager devto report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager hashnode report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager pinterest report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager telegraph report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager wordpress report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager bluesky report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager medium report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager mastodon report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager nostr report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager buttondown report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager telegram_channel report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager stars_paid_media report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager star_subscriptions report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager suggested_posts report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager ads_revenue report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager affiliate_deals report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager teepublic report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager itchio report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager apify report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager rapidapi report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager github_sponsors report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "manager mini_app report missing - manager kaam nahi kar raha", "heal": "agle bot run pe managers.run_all() file bana dega", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "reminder audit fail: AttributeError: module 'reminder' has no attribute 'result_path'", "heal": "reminder.py import error dekho", "ts": "2026-12-14T00:49:11Z"}
-{"type": "error", "work": "auditor", "detail": "master report missing: file bani hi nahi", "heal": "bot run me master_mod.run() chalna chahiye (30-min timer)", "ts": "2026-12-14T00:49:11Z"}
