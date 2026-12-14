@@ -3759,6 +3759,22 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R227 (2026-12-15) — VIDEO-TO-SKILL REPO INSTALLED + FIRST SKILL BUILT (transcript-evidence mode)
+
+**Order**: "video-to-skill try for youtube videos try this repo"
+
+**Tool**: brenoepics/video-to-skill (213 stars, MIT, Rust) cloned to /workspace/github__brenoepics__video-to-skill; vts-extract v0.5.0 Linux binary downloaded to /tmp/v2s/ and verified running.
+
+**Sandbox findings (tested)**:
+- ffmpeg OK via imageio-ffmpeg pip; yt-dlp OK with `--js-runtimes node --remote-components ejs:github` (n-challenge solver works)
+- Video download: HTTP 403 from googlevideo CDN (datacenter IP block — same root cause as R223b obscura tests)
+- **Subtitles download WORKS** (different endpoint): VTT 177 cues fetched in 1s
+- whisper models skipped (not needed for transcript mode)
+
+**First skill built**: `skills/video-skills/ai-passive-income-blueprint/SKILL.md` — 6-step $4,200/mo blueprint from RTKGXiN9V9c with [t=MM:SS] caption citations (steps at 0:55/1:36/2:03/2:23/2:44/3:19), v2s frontmatter conventions, honesty markers (confidence medium, income claim low, gaps listed). Full media mode (frames+whisper+compile) documented as blocked-by-IP in `skills/youtube/v2s.md` with retry path.
+
+**Reusable pipeline** (skills/youtube/v2s.md): yt-dlp subs → parse VTT → distill steps with brains → SKILL.md with timestamp evidence. Any future YouTube video = 1 skill, ~5 min, zero ToS risk.
+
 ## R226 (2026-12-15) — FUNNEL KA BACHA 40% BOT-SIDE WIRED (user: "u do what is needed")
 
 **R224 gap-list ke bot-side items**:
