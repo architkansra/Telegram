@@ -7,7 +7,9 @@
     "social": 1797241174.0066288,
     "article": 1797241174.0066288,
     "devto": 1797241174.0066288,
-    "bluesky": 1797241174.0066288
+    "bluesky": 1797241174.0066288,
+    "mastodon": 1797241174.0066288,
+    "nostr": 1797241174.0066288
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -18,7 +20,9 @@
       "social": 1,
       "article": 1,
       "devto": 1,
-      "bluesky": 1
+      "bluesky": 1,
+      "mastodon": 1,
+      "nostr": 1
     },
     "posted": {
       "social": 1,
@@ -83,7 +87,8 @@
     "started_by": "devto",
     "used_by": [
       "devto",
-      "bluesky"
+      "bluesky",
+      "nostr"
     ]
   },
   "topic_blocklist": {
