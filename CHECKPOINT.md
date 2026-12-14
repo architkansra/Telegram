@@ -3102,6 +3102,27 @@ Chumi Round protocol (har baar, latest reports ke saath):
 Priority order agreed: 1 -> 2. Printify pet-niche aur Human-Verified badge
 parked (conditions: printify live / audience hone pe).
 
+
+## STANDING RULE — CONTINUOUS FILL ENGINE (universal, user-approved R219b-5)
+Ye rule UNIVERSAL hai - har jagah, kisi bhi case me, yahi speed hogi:
+1. Fill engine kabhi rounds pe depend nahi karega - dedicated fill.yml
+   workflow har 15 min (cron 5,20,35,50) warmup.py chalata hai
+   (PAUSE_FILL_MINUTES=18, WARMUP_BUDGET=80, apna commit 5x retry).
+2. Roti (content) NONSTOP banti rahegi - queue drain ho ya na ho, fill
+   sath-sath refill karega. Posting resume ke BAAD bhi fill engine waise
+   hi chalega - ye one-time nahi, permanent hai.
+3. 70/30 system: 70% queue, 30% bank. Bank har 2nd day khali hota hai,
+   refill continuous. Brain cooldowns state/brain_cooldowns.json me
+   persist - mara brain agli run me skip, speed kabhi down nahi.
+4. posting_pause tabhi hat-ta hai jab SAB eligible works ka queue 5/5
+   AND bank 4/4 ho (warmup._pause_check auto-resume). User ne decide
+   kiya (2026-12-14): pehle FULL fill, tab resume - koi manual override
+   nahi jab tak ye rule hai.
+5. ToS-safe: short scheduled runs pattern hi hai - keep-alive loop kabhi
+   nahi banana. Public repo = Actions free = zero cost.
+6. Jo bhi naya work/system add ho, usko isi fill engine me integrate
+   karo - alag se slow manual fill kahin nahi hoga.
+
 ## STANDING PLAN — PERFECTIONIST ROUND (Round 1 of the cycle, user-approved)
 Naam: PERFECTIONIST ROUND - har 30-min master report se system ko
 PERFECTION tak le jaana hai. Jab bhi user report dega (paste ya /master
