@@ -708,6 +708,41 @@ async def _maybe_conversion(update: Update, bot, text: str) -> None:
         errorbox.record_error("conversion", f"reply fail: {type(exc).__name__}: {str(exc)[:100]}")
 
 
+async def _sync_shop_link(bot) -> None:
+    """Video-#2 marketing lesson (R228 audit): 'Link channel description me hai'
+    SHOP_LINK set hone pe channel description me dukaan ka link ek baar lagao.
+    One-time (state flag); admin 'change info' right na ho to error log, retry nahi."""
+    if not config.SHOP_LINK or not config.TELEGRAM_CHANNEL_ID:
+        return
+    import state_store
+    import errorbox
+
+    state = state_store.load()
+    if state.get("shop_link_synced"):
+        return
+    channel = config.TELEGRAM_CHANNEL_ID
+    if not channel.startswith("-"):
+        channel = f"@{channel}" if not channel.isdigit() else channel
+    try:
+        chat = await bot.get_chat(channel)
+        desc = chat.description or ""
+        if config.SHOP_LINK in desc:
+            state["shop_link_synced"] = True
+            state_store.save(state)
+            return
+        new_desc = (desc.rstrip() + "\n\n\U0001f6d2 \u20b999 Guide \u2014 Zero-Cost AI Earning "
+                    "System: " + config.SHOP_LINK)[:255]
+        await bot.set_chat_description(chat_id=chat.id, description=new_desc)
+        state["shop_link_synced"] = True
+        state_store.save(state)
+        errorbox.record_event("shop_link_synced", "telegram", "channel description me dukaan link laga (one-time)")
+    except Exception as exc:
+        errorbox.record_error(
+            "shop_link", f"description update fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="bot ko channel admin me 'Change Channel Info' right do - agle run me auto",
+        )
+
+
 async def _lead_followup(bot) -> None:
     """Email-funnel pattern (R226, video #2 lesson) DM version: jis user ko
     48h+ pehle free chapter mila, pitch nahi gayi, aur kharida nahi - usko
@@ -1005,6 +1040,11 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("lead followup fail")
         errorbox.record_error("lead_pitch", f"followup lane crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
+    try:
+        await _sync_shop_link(bot)
+    except Exception as exc:
+        logging.exception("shop link sync fail")
+        errorbox.record_error("shop_link", f"sync crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
 
     last_run = state.get("last_run", {})
     now = time.time()

@@ -3759,6 +3759,27 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R228 (2026-12-15) — VIDEO-LESSONS DEEP AUDIT + 1 GAP WIRED (user: "kya kya reh gaya apply nahi")
+
+**Audit: R224 ke 7 lessons vs applied code — result table**:
+| Lesson | Status |
+|---|---|
+| 1. Gumroad storefront ₹99 | bot-side ready (SHOP_LINK) — user: account |
+| 2. Comment-CTA lead magnet | ✅ R225 (channel CTA) |
+| 3. Email funnel | ✅ R226 DM-version (48h pitch); REAL email lane = Sender.net key chahiye (Day-3, manual) |
+| 4. 3-agent pattern (creator/optimizer/support) | ✅ pehle se built (prospector/auditor/support) |
+| 5. Retainer $300-5K/mo lane | pending — 2-3 sales ke baad (manual 13b) |
+| 6. Multi-platform publish-everywhere | ✅ 21 works |
+| 7. Proof-first / testimonial | ✅ R226 conversion loop; public proof-post = manual 13c (naya gap) |
+| 8. NAYA MILA (R228): "Link channel description me hai" | ✅ AB WIRED — `_sync_shop_link()` |
+| 9. Looping-video stock lane | pending R228+ (manual 19a) |
+| 10. Faceless YouTube lane | Day-4 video routes (manual) |
+| 11. Quality>quantity / wake-up-to-reports / timing-window | ✅ God-Eye audit + hourly master report |
+
+**Naya code (main.py)**: `_sync_shop_link(bot)` — SHOP_LINK secret set hone pe channel description me dukaan link ek baar auto-append (255-char safe, already-present skip, one-time state flag, admin-right fail pe error+retry path). run_once me `_lead_followup` ke baad wired. Tests: append/skip/truncation 3 cases PASS, py_compile OK.
+
+**Honest gaps jo intentionally nahi kiye**: real-email funnel (key manual), public proof-post (customer permission chahiye), retainer pitch (sales pehle), looping videos (R230+). Sab manual_pending me numbered.
+
 ## R227 (2026-12-15) — VIDEO-TO-SKILL REPO INSTALLED + FIRST SKILL BUILT (transcript-evidence mode)
 
 **Order**: "video-to-skill try for youtube videos try this repo"

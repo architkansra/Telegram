@@ -23,6 +23,7 @@ Master file: [MANUAL_ONCE.md](https://github.com/architkansra/Telegram/blob/main
 ## D. MONETIZATION (paisa wale kaam)
 13a. [monetization] **GUMROAD ACCOUNT banao** + dukaan me GUIDE.md upload + link ko SHOP_LINK secret me daalo (bot ka funnel us link pe khada hai - R225/R226 wired, sirf link chahiye)
 13b. [monetization] Retainer/service lane (R224 video #5 lesson): pehle 2-3 GUIDE sales ke baad "system management" service pitch karo - manual sales kaam
+13c. [monetization] Public proof-post: pehla customer screenshot aaye to channel pe (permission ke saath) proof post karo - R228 audit gap, abhi bot event log karta hai, post manual
 11. [monetization] Channel subscriber-unlock monetization setup (since 2026-12-11)
 12. [monetization] Channel/site promotion — audience badhao (since 2026-12-11)
 13. [product] **GUIDE UPLOAD** — draft READY (products/zero-cost-ai-earning-guide/), adminhub Shop/Gumroad, ₹99 (since 2026-12-13)
