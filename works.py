@@ -231,7 +231,10 @@ async def make_ai_draft(work: Work, topic: str) -> str:
         "limitation or trade-off. Never open with generic AI phrasing "
         "(like 'In today's fast-paced world' or 'In the realm of'). No "
         "robotic tone, no clichés, no emoji spam. Readers should feel a "
-        "human expert wrote it."
+        "human expert wrote it. For articles/lists, prefer roundup or "
+        "list-post format (specific tools with real prices) - list posts "
+        "are the #1 organic/affiliate driver. Structure headings and give "
+        "direct quotable answers so AI answer engines can cite them (AEO)."
     )
     context = f"\n\nCurrent research from our trend radar:\n{brief}" if brief else ""
     prompt = (

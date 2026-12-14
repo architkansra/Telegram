@@ -3759,6 +3759,26 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R231 (2026-12-15) — MEGA BATCH: 100 VIDEOS HUNTED, 66 TRANSCRIPTS PADHE (one batch, autopilot)
+
+**Order**: "next 100 videos watch, same concept, hands-free + free + marketing, all in one batch"
+
+**Pipeline**: yt-dlp `ytsearch15:` x 12 queries = 160 unique IDs -> subs batches 4x25 (7s pacing) -> 66/100 English subs mile (34 me subs nahi) -> auto-digest (keyword-scored top-5 sentences per video, 36K chars) -> padha.
+
+**NAYE lessons (jo pehle nahi the)**:
+1. **RPM arbitrage**: same views pe $16.39 vs $4.81/1000 - niche choice = 3-4x revenue (finance/AI/self-improvement best)
+2. **Channel = exitable asset**: YouTube channels 10-20x monthly revenue pe bikte hain - billionaire thinking: income nahi, ASSET banao
+3. **AEO (Answer Engine Optimization)**: AI search engines ke liye optimize - ek beginner ne pehla AEO client $8K/mo pe sign kiya
+4. **White-label SaaS mode**: HighLevel-type $497/mo plan lo, businesses ko $97-297/mo white-label tools becho
+5. **Pricing ladder**: $7 ebook -> $27 optimal first product -> $97-197 upsell (humara ₹99 underpriced hai - ladder SHOP_LISTING.md me likha)
+6. **List posts = #1 affiliate driver**: "best tools for X" roundup format
+7. **Recurring affiliate > one-time**: Shopify $150/referral, software recurring commissions
+8. Rejected (policy): traffic-exchange bots (ToS-grey/junk), crypto trading agents (risk), paid VPS+n8n (zero-cost rule)
+
+**Code wired**: make_ai_draft system prompt me list-post/roundup format + AEO (quotable answers) instruction. SHOP_LISTING.md me pricing ladder. Policy-rejects documented.
+
+**Marketing confirmations (66 videos me same patterns)**: free value -> premium upsell, description links, email capture, proof numbers, niche discipline, consistency+compounding.
+
 ## R230 (2026-12-15) — VIDEO-LESSONS KA BACHA BOT-SIDE SAB WIRED (user: "jo nahi kiya tum karlo")
 
 1. **FREE_CHEATSHEET.md** (products/zero-cost-ai-earning-guide/): GUIDE ka 1-page companion — product-family lane ka pehla asset (uuPndF5cj_w lesson: main product + chhote companions).

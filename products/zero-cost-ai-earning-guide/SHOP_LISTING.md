@@ -32,3 +32,9 @@ Written by the operator of a live system, not a researcher. Every number in this
 **Do I need to code?** Basic comfort helps; the rollout plan marks every step manual vs automatic.
 **Is anything paid?** No. Every tool, host, and API in the guide has a free tier — that is the whole point.
 **Will I earn ₹X in Y days?** No one honest promises that. This guide gives you the machine; the audience grows on its own schedule.
+
+## PRICING LADDER (R231 mega-study: OJkTbvXZYPc + KsFAJgF9R5A lessons)
+- First product price sweet spot: **$27 (~₹2,499)** — $7 ebook bhi chalta hai par ₹99 (~$1.2) bohot underpriced hai
+- Ladder: **₹99 launch** (pehli 50 copies) → **₹249** → **₹499 premium** (cheatsheet + templates + 30-day checklist add-ons ke saath)
+- Upsell rule: premium = "solution" nahi sirf "template" — bundle se value badhao
+- Free value → premium upsell funnel: FREE chapter/cheatsheet → GUIDE → premium bundle
