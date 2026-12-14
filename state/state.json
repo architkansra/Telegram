@@ -4,7 +4,8 @@
   "pending": [],
   "last_run": {
     "report": 1797226296.7352254,
-    "social": 1797226296.7352254
+    "social": 1797226296.7352254,
+    "article": 1797229248.2657611
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -12,14 +13,20 @@
     "date": "2026-12-14",
     "counts": {
       "report": 1,
-      "social": 1
+      "social": 1,
+      "article": 1
     },
-    "posted": {},
+    "posted": {
+      "article": 1
+    },
     "failed": {},
     "draft": {},
-    "last_link": {}
+    "last_link": {},
+    "last_result_ts": {
+      "article": "2026-12-14T06:25:13Z"
+    }
   },
-  "heartbeat": 1797226291.451266,
+  "heartbeat": 1797229242.989312,
   "pending_reminders": {},
   "campaign": {
     "topic": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
@@ -43,7 +50,11 @@
     "linux-for-m4-macs-with-vulkan-1-4-m5-launch-imminent-gravity": 1797229184.951036
   },
   "content_hashes": {
-    "nostr": []
+    "nostr": [],
+    "article": [
+      "59c3aa143d9afb68",
+      "fd08c066669ec6a0"
+    ]
   },
   "posted_slugs": {
     "nostr": []
