@@ -3,7 +3,7 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797241174.0066288,
+    "report": 1797254816.0877218,
     "social": 1797241174.0066288,
     "article": 1797241174.0066288,
     "devto": 1797241174.0066288,
@@ -20,7 +20,7 @@
   "today": {
     "date": "2026-12-14",
     "counts": {
-      "report": 1,
+      "report": 2,
       "social": 1,
       "article": 1,
       "devto": 1,
@@ -58,7 +58,7 @@
       "telegram_channel": "2026-12-14T10:08:41Z"
     }
   },
-  "heartbeat": 1797241168.72724,
+  "heartbeat": 1797254810.59778,
   "pending_reminders": {},
   "content_hashes": {
     "social": [
