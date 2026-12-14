@@ -3759,6 +3759,56 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R220 (2026-12-14) — PROSPECTOR ENGINE (Harvey concept, HUMARE brains, 24/7)
+
+User order: ethanplusai/harvey (11k★ sales agent) ka kaam Claude/Codex KE BINA
+lena hai — humare apne brains se, GitHub Actions pe 24/7, anti-violation policy
+ke saath minimum possible pause. Study + build dono is round me.
+
+### ANTI-VIOLATION STUDY (R220 — evidence-based, skills/harvey/policy.md me encoded)
+- GitHub Actions hard floor: 5-min cron (official). Is se chhota silently skip.
+- ToS violation line = keep-alive/serverless hosting/continuous compute.
+  Safe = chhote scheduled batches with gaps.
+- HUMARA CHOICE: 10-min cron (3,13,23,33,43,53 — top-of-hour load se door,
+  fill engine 5/20/35/50 se no-collision), run cap 10-12 min, budget cap
+  12 brain calls/run = ~50% worst duty cycle = scheduled batch, NOT hosting.
+  5-min possible tha par load-skip + quota waste — 10-min optimal.
+- Cold email (PHASE-2, abhi OFF): 50/day/inbox hard ceiling; warmup ramp
+  5-10/day wk1 → +3-5/day; jump rule 1.5-2x max, 3 din gap; complaint 0.10%
+  ceiling; DMARC/SPF/DKIM compulsory; CAN-SPAM opt-out + postal address;
+  prospect-TZ business hours; purchased list BAN.
+- Data sourcing: sirf public (open search + homepage mailto:), login-walled
+  scraping BAN, guessed email generation BAN (bounce = domain damage),
+  do_not_contact flag permanent.
+
+### BUILD
+- `prospector.py` — Harvey-style customer hunter: skills/harvey/{icp,policy,seeds}.md
+  (Harvey ka skills-as-markdown pattern) → search chain DDG-lite → HN Algolia →
+  GitHub user search (sab free, no key; DDG datacenter IP ko 202 anomaly deta
+  hai isliye fallback) → homepage fetch (mailto-only emails, koi guess nahi) →
+  `llm.brain()` ICP-score (SCORE/ANGLE parse) → state/prospects.jsonl +
+  state/prospects/latest.csv (score-sorted). Budget+deadline capped.
+  Brain-empty case: domain ko 'known' NAHI banata — agli cycle retry.
+- `.github/workflows/prospect.yml` — 10-min cron, 12-min timeout, concurrency
+  `prospect`, sirf brain-keys env (posting keys ki zaroorat nahi), apna
+  5x-retry commit step.
+- Events: prospect_found / prospect_cycle / prospect_seed_fail — bot apni
+  death khud report karta hai (rule 4 pass).
+
+### TESTS (sandbox)
+- Stub: ddg-parse, snippet, mailto-only, ban-filter, score-parse, save-CSV
+  roundtrip, cursor, dedup — 8/8 PASS (2 shuruati fail test-ki-galti thi).
+- Live smoke: pipeline chala, events record hue, 1 prospect examined —
+  brain score step PENDING VERIFY (sandbox me saare 19 brains quota-dead the,
+  429/402 — R219b-4 cooldown persistence + fill engine se Action pe theek
+  hona chahiye). Seed-quote bug fix hua (GH ko chhota query chahiye).
+
+### RULES CHECK (4-question filter)
+Token AMAR? ✅ (brains refreshable free keys). Bot API? ✅ (pure HTTP).
+No daily approval? ✅ (phase-1 sirf list banati hai, send nahi karti).
+Apni maut report? ✅ (prospect_cycle event har run).
+Phase-2 email send tabhi jab mailbox hoga + policy limits live hongi.
+
 ## R219 (2026-12-13) — GHOST LIVE-POSTS AUTOPILOT (telegraph repair + bluesky delete + reminder dedup)
 
 **User:** "karo fir" (3 ghost live-post issues approve hue the)
