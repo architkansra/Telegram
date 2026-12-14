@@ -9,7 +9,8 @@
     "devto": 1797241174.0066288,
     "bluesky": 1797241174.0066288,
     "mastodon": 1797241174.0066288,
-    "nostr": 1797241174.0066288
+    "nostr": 1797241174.0066288,
+    "hashnode": 1797241174.0066288
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -22,7 +23,8 @@
       "devto": 1,
       "bluesky": 1,
       "mastodon": 1,
-      "nostr": 1
+      "nostr": 1,
+      "hashnode": 1
     },
     "posted": {
       "social": 1,
@@ -30,7 +32,9 @@
       "devto": 1,
       "bluesky": 1
     },
-    "failed": {},
+    "failed": {
+      "hashnode": 1
+    },
     "draft": {},
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnf7y7ws2q",
@@ -41,7 +45,8 @@
       "social": "2026-12-14T09:40:52Z",
       "article": "2026-12-14T09:41:12Z",
       "devto": "2026-12-14T09:46:11Z",
-      "bluesky": "2026-12-14T09:47:20Z"
+      "bluesky": "2026-12-14T09:47:20Z",
+      "hashnode": "2026-12-14T10:02:20Z"
     }
   },
   "heartbeat": 1797241168.72724,
@@ -61,6 +66,9 @@
     "bluesky": [
       "530fd76bf31c77c2",
       "1077ef1f7c8a3cef"
+    ],
+    "hashnode": [
+      "2d31937ea623606e"
     ]
   },
   "content_bank_used": {
@@ -71,6 +79,9 @@
     "bluesky": [
       "ai-agents",
       "automation-tips"
+    ],
+    "hashnode": [
+      "agent-workflow-that-never-stops"
     ]
   },
   "posted_slugs": {
@@ -79,6 +90,9 @@
     ],
     "bluesky": [
       "ai-agents"
+    ],
+    "hashnode": [
+      "designing-an-agent-workflow-that-never-stops"
     ]
   },
   "campaign": {
@@ -88,7 +102,8 @@
     "used_by": [
       "devto",
       "bluesky",
-      "nostr"
+      "nostr",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
