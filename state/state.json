@@ -9,7 +9,8 @@
     "devto": 1797238449.2356145,
     "bluesky": 1797238449.2356145,
     "mastodon": 1797238449.2356145,
-    "nostr": 1797238449.2356145
+    "nostr": 1797238449.2356145,
+    "hashnode": 1797238449.2356145
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -22,7 +23,8 @@
       "devto": 1,
       "bluesky": 1,
       "mastodon": 1,
-      "nostr": 1
+      "nostr": 1,
+      "hashnode": 1
     },
     "posted": {
       "article": 1,
@@ -30,7 +32,9 @@
       "bluesky": 1,
       "nostr": 1
     },
-    "failed": {},
+    "failed": {
+      "hashnode": 1
+    },
     "draft": {},
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-4lap",
@@ -40,7 +44,8 @@
       "article": "2026-12-14T06:25:13Z",
       "devto": "2026-12-14T08:57:39Z",
       "bluesky": "2026-12-14T09:02:06Z",
-      "nostr": "2026-12-14T09:06:17Z"
+      "nostr": "2026-12-14T09:06:17Z",
+      "hashnode": "2026-12-14T09:17:39Z"
     }
   },
   "heartbeat": 1797238443.8072875,
@@ -92,6 +97,9 @@
     "bluesky": [
       "530fd76bf31c77c2",
       "1077ef1f7c8a3cef"
+    ],
+    "hashnode": [
+      "2d31937ea623606e"
     ]
   },
   "posted_slugs": {
@@ -103,6 +111,9 @@
     ],
     "bluesky": [
       "ai-agents"
+    ],
+    "hashnode": [
+      "designing-an-agent-workflow-that-never-stops"
     ]
   },
   "ready_queue": {
@@ -140,6 +151,9 @@
     "bluesky": [
       "ai-agents",
       "automation-tips"
+    ],
+    "hashnode": [
+      "agent-workflow-that-never-stops"
     ]
   },
   "nostr_sk": "a5d764c7b2ed0cadaf3fc73983b308c6af9428a37749d862d02714fa4cbe3529"
