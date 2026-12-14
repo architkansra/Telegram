@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+import os
 import re
 import time
 from datetime import datetime, timezone
@@ -85,11 +86,45 @@ async def humanize(content: str, big: bool = False) -> str:
     return out
 
 _BRAIN_COOLDOWN: dict = {}
+
+
+def _cooldown_file() -> str:
+    import config
+
+    return os.path.join(getattr(config, "STATE_DIR", "state"), "brain_cooldowns.json")
+
+
+def _load_cooldowns() -> None:
+    try:
+        with open(_cooldown_file(), encoding="utf-8") as handle:
+            data = json.load(handle)
+        now = time.time()
+        for name, until in (data or {}).items():
+            try:
+                if float(until) > now:
+                    _BRAIN_COOLDOWN[name] = float(until)
+            except (TypeError, ValueError):
+                continue
+    except (OSError, ValueError):
+        pass
+
+
+def _save_cooldowns() -> None:
+    try:
+        now = time.time()
+        data = {k: v for k, v in _BRAIN_COOLDOWN.items() if float(v) > now}
+        os.makedirs(os.path.dirname(_cooldown_file()) or ".", exist_ok=True)
+        with open(_cooldown_file(), "w", encoding="utf-8") as handle:
+            json.dump(data, handle)
+    except Exception:
+        pass
 _BRAIN_COOLDOWN_S = 300
 _BRAIN_TIMEOUT_COOLDOWN_S = 1800
 _BRAIN_QUOTA_COOLDOWN_S = 6 * 3600
 _QUOTA_STATUSES = {400, 402, 410}
 _RATE_LIMIT_STATUSES = {429}
+
+_load_cooldowns()
 
 
 def _cooldown_ok(name: str) -> bool:
@@ -98,10 +133,12 @@ def _cooldown_ok(name: str) -> bool:
 
 def _mark_brain_fail(name: str) -> None:
     _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_COOLDOWN_S
+    _save_cooldowns()
 
 
 def _mark_brain_timeout(name: str) -> None:
     _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
+    _save_cooldowns()
 
 
 def _mark_brain_status(name: str, status_code: int) -> None:
@@ -111,6 +148,7 @@ def _mark_brain_status(name: str, status_code: int) -> None:
         _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
     else:
         _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_COOLDOWN_S
+    _save_cooldowns()
 
 
 def _content(payload: dict) -> str:
