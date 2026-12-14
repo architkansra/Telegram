@@ -15,7 +15,8 @@
     "medium": 1797241174.0066288,
     "telegram_channel": 1797241174.0066288,
     "affiliate_deals": 1797254816.0877218,
-    "telegraph": 1797254816.0877218
+    "telegraph": 1797254816.0877218,
+    "stars_paid_media": 1797254816.0877218
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -34,7 +35,8 @@
       "medium": 1,
       "telegram_channel": 1,
       "affiliate_deals": 1,
-      "telegraph": 1
+      "telegraph": 1,
+      "stars_paid_media": 1
     },
     "posted": {
       "social": 1,
@@ -132,11 +134,11 @@
     ]
   },
   "campaign": {
-    "topic": "Anthropic CEO Says Risk Of AI Wiping Out Humanity Is \u2018Much Lower\u2019 Than 10% - Forbes",
-    "until": 0,
-    "started_by": "telegraph",
+    "topic": "Premium automation guide",
+    "until": 1797277328.7537467,
+    "started_by": "stars_paid_media",
     "used_by": [
-      "telegraph"
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
