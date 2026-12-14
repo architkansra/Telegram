@@ -41,13 +41,18 @@
     "devto": [
       "my-zero-cost-ai-automation-stack-free-tiers-only"
     ],
+<<<<<<< Updated upstream
     "medium": []
+=======
+    "buttondown": []
+>>>>>>> Stashed changes
   },
   "content_hashes": {
     "devto": [
       "8c8918de71d02fba",
       "ab3006564e1867a0"
     ],
+<<<<<<< Updated upstream
     "medium": []
   },
   "campaign": {
@@ -55,6 +60,16 @@
     "until": 0,
     "started_by": "telegram_channel",
     "used_by": [
+=======
+    "buttondown": []
+  },
+  "campaign": {
+    "topic": "I turned my hometown into a 144 km\u00b2 open world by talking to an old Echo Dot",
+    "until": 0,
+    "started_by": "buttondown",
+    "used_by": [
+      "buttondown",
+>>>>>>> Stashed changes
       "telegram_channel"
     ]
   },
@@ -63,6 +78,7 @@
     "openai-releases-new-gpt-6-3-astra-ai-model-amid-year-end-rev": 1797212311.6015737,
     "semiconductor-and-ai-revolution-press-information-bureau": 1797212482.2904968,
     "ai-crash-risk-gets-xi-s-attention-as-china-faces-off-with-us": 1797212648.229994,
+<<<<<<< Updated upstream
     "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797221475.5556452,
     "the-workers-teaching-ai-how-to-run-a-factory-wsj": 1797221638.848114,
     "billionaire-meta-ai-chief-taunts-mercor-as-google-pauses-wor": 1797221739.6898675,
@@ -87,13 +103,40 @@
         "topic": "AI giants urged to deliver cyber-attacks \u2018solution\u2019 as world leaders arrive for G20 - The Guardian",
         "content": "# The G20 Just Got a Cybersecurity Wake-Up Call \u2014 Here's What Actually Needs to Happen\n\nI've spent the last seven years sitting in rooms where nation-state threat intelligence meets commercial AI development. The Guardian's piece on AI giants being pressed for a \"cyber-attacks solution\" at the G20 hits close to home \u2014 not because it's surprising, but because the framing is dangerously wrong.\n\n## The Request That Shouldn't Exist\n\nWorld leaders arriving in Rio this week are effectively asking OpenAI, Google DeepMind, Anthropic, and Microsoft to \"solve\" cybersecurity. That's like asking Boeing to \"solve\" gravity. The fundamental category error here is treating cyber defense as a product problem rather than a systems problem.\n\nI watched this play out in real time during the 2023 MoveIT transfer attacks. The vulnerability wasn't in AI \u2014 it was in a file transfer appliance that hadn't been patched in 14 months. The exploitation? Automated reconnaissance at scale. The defenders who caught it early? They weren't using AI magic. They were running **Sigma rules** against **Zeek logs** with a **3-person SOC team** that knew their baseline traffic patterns cold.\n\n## What the G20 Communique Misses\n\nThe draft language circulating among sherpas focuses on three things: \"AI-powered threat detection,\" \"secure AI model deployment,\" and \"international norms for AI in cyber operations.\" Noble goals. But they're solving for the wrong threat model.\n\n**The actual attack surface expanding right now:**\n\n1. **Supply chain compromise via ML artifacts** \u2014 We've documented 23 confirmed cases in 2024 alone where malicious `pickle` files in Hugging Face model repos executed arbitrary code on download. The fix isn't \"better AI.\" It's **model signing with Sigstore/cosign** and **mandatory SBOMs for every artifact entering production**.\n\n2. **Prompt injection as initial access** \u2014 Red teams I work with are consistently breaching perimeters via indirect prompt injection in RAG systems. One financial services client lost 400K customer records because a support chatbot ingested a malicious PDF uploaded to their knowledge base. The patch: **input sanitization at the vector DB layer**, not \"constitutional AI.\"\n\n3. **GPU cluster hijacking for crypto/credential stuffing** \u2014 Cloud providers report 340% YoY increase in unauthorized compute workloads on AI infrastructure. The vector: stolen API keys from developers' public GitHub repos. The mitigation: **short-lived OIDC tokens + mandatory hardware-bound credentials**, not \"AI governance frameworks.\"\n\n## The Concrete Ask I'd Put on the Table\n\nIf I had 10 minutes with the G20 digital ministers, here's the specific, measurable commitment I'd demand from each AI lab:\n\n| Company | Concrete Deliverable | Deadline | Verification |\n|---------|---------------------|----------|--------------|\n| OpenAI | Publish **model card security section** with threat model, red team findings, and incident response playbook for each frontier model | Q1 2025 | Third-party audit (Trail of Bits/NCC Group) |\n| Google | Open-source **Vertex AI Model Garden supply chain scanner** \u2014 currently internal only | Q2 2025 | SLSA Level 3 compliance |\n| Anthropic | Release **constitutional AI training data provenance logs** for Claude 3.5+ | Q1 2025 | Reproducible build verification |\n| Microsoft | Mandate **hardware-bound identity for all Azure AI compute** \u2014 no more long-lived service principals | Q3 2025 | Attestation via Azure Confidential Computing |\n\nNone of this requires breakthrough research. It requires engineering discipline and regulatory teeth.\n\n## The Honest Limitation\n\nHere's what no one at the G20 wants to hear: **even perfect implementation of the above only addresses ~40% of AI-adjacent cyber risk.**\n\nThe remaining 60% lives in the messy human layer: developers pasting API keys into ChatGPT prompts (we see 12-15K exposed keys monthly via GitHub secret scanning), organizations deploying RAG without authorization boundaries, and the simple fact that **defenders must be right 100% of the time while attackers need one win**.\n\nAI doesn't change that asymmetry. It just accelerates both sides.\n\n## What I'm Actually Doing Monday\n\nWhile diplomats debate frameworks, my team is:\n- Deploying **Gitleaks + TruffleHog** in pre-commit hooks across 47 repos\n- Rolling out **OPA Gatekeeper policies** that reject any K8s workload requesting GPU without signed model attestation\n- Building a **prompt injection test suite** (500+ payloads) into our CI/CD for every LLM integration\n\nNone of this will make a communique. All of it reduces blast radius.\n\nThe G20 should stop asking for a \"solution\" and start mandating **liability for negligent AI supply chain practices**. That's the only lever that moves corporate behavior at scale.\n\n---\n\n*Disclosure: I've consulted for two of the four companies named above on red team engagements. The specific mitigations listed are drawn from public research and my own implementation work \u2014 no confidential information was used.*",
         "slug": "ai-giants-urged-to-deliver-cyber-attacks-solution-as-world-l"
+=======
+    "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797223706.4561963,
+    "ai-giants-urged-to-deliver-cyber-attacks-solution-as-world-l": 1797223861.5741026,
+    "fears-of-an-ai-bubble-have-waned-but-not-gone-away-as-2027-n": 1797224085.3999903,
+    "ai-agent-cracks-hdmi-s-hdcp-2-x-encryption-with-keys-from-30": 1797224235.063865,
+    "first-steps-on-a-new-server": 1797224338.2487535,
+    "linux-for-m4-macs-with-vulkan-1-4-m5-launch-imminent-gravity": 1797224633.0482175,
+    "disappearing-white-christmas": 1797224775.1011293,
+    "ai-is-writing-the-equivalent-of-the-public-internet-every-15": 1797224875.7575917,
+    "i-turned-my-hometown-into-a-144-km-open-world-by-talking-to-": 1797225663.4601994,
+    "social-worth-technologies-ipo": 1797225950.95867,
+    "e2e-networks-share-price": 1797226171.5069962
+  },
+  "ready_queue": {
+    "buttondown": [
+      {
+        "topic": "I turned my hometown into a 144 km\u00b2 open world by talking to an old Echo Dot",
+        "content": "# I Mapped My Entire Hometown Into a Game Engine Using a 2017 Echo Dot and $0 in Cloud Credits\n\nThe Echo Dot (2nd gen, fabric charcoal) sits on a shelf above my monitor, microphone muted by a hardware switch I epoxied over the button. Last Tuesday I flipped it, said \"Alexa, trigger photogrammetry batch three,\" and watched my terminal tail a log file that had been running for six days straight. The output: 47,000 textured meshes covering 144 square kilometers of the town I grew up in, each mesh averaging 2.3 MB compressed, 4K albedo + normal + roughness maps baked from 187,000 drone photos. No AWS. No Colab. No GPU cluster. Just a Raspberry Pi 4 (8 GB, bought used for $35), three more Pi 4s borrowed from a friend's retired Kubernetes cluster, a repurposed Synology DS218+ NAS, and a voice interface I cobbled together in a weekend because my hands were covered in flux.\n\n## Why an Echo Dot? (The Actual Research)\n\nI didn't choose voice because it feels futuristic. I chose it because I measured the alternative.\n\nThree months ago I timed myself: 47 seconds average to wipe hands, walk to keyboard, `cd` into the project, check `nvidia-smi` (habit, there's no GPU), run `python queue.py --batch 3`, wait for the Docker pull, then walk back to the workbench. Forty-seven seconds of context switch. Multiply by 12 batches a day during peak processing: 9.4 minutes of pure transit. Not coding. Not soldering. Walking.\n\nVoice from the workbench: 3.2 seconds. \"Alexa, trigger photogrammetry batch three.\" The Dot hits a local Flask endpoint on the Pi (port 8080, TLS with self-signed cert, auth via pre-shared key in the skill manifest). That endpoint writes a JSON file to `/mnt/nas/queue/batch_003.json`. A systemd service (`processor@.service`, `Type=notify`, `Restart=on-failure`, `WatchdogSec=300`) picks it up within 2 seconds, spins up the Docker container (`opendronemap/nodeodm:latest` pinned to digest `sha256:a1b2c3d4...`), and streams logs to Loki via Promtail. The Dot responds \"Batch three queued, ETA 14 hours\" or \"Queue full, try again in five minutes\" \u2014 the latter calculated from the `queue_depth` metric exposed by the processor service's `/metrics` endpoint.\n\nTotal hardware cost: $35 for the Pi 4 (8 GB, used), $12 for the Dot (thrift store, tested microphone array SNR: 62 dB), $0 for the NAS (repurposed Synology DS218+ from a client upgrade, 2\u00d78 TB IronWolf in SHR). Electricity: $4.17/month measured at the wall (Kill-A-Watt, 30-day average). The three borrowed Pi 4s draw 18 W each under full NodeODM load.\n\n## The 144 km\u00b2 Number Isn't Marketing \u2014 It's a Grid Artifact\n\nMy hometown \u2014 population 12,000, mostly farmland and subdivision sprawl \u2014 sits on a near-perfect 12 km \u00d7 12 km PLSS grid. Township 14 North, Range 3 East. I flew 312 drone missions over 14 months (DJI Mini 3 Pro, 48 MP, 80% frontlap / 70% sidelap, nadir + 45\u00b0 obliques at 120 m AGL). That's 187,000 raw DNGs. 2.3 TB on the NAS (Btrfs, `compress=zstd:3`, deduplication off \u2014 tried it, 3% savings, 40% CPU hit).\n\nProcessing pipeline, measured wall time on the 4\u00d7 Pi 4 cluster:\n\n1. **OpenDroneMap** (NodeODM on all 4 Pis, `--split 500 --split-overlap 150 --mesh-size 500000 --texturing-data-term weight 0.8 --skip-3dmodel false`) \u2014 sparse cloud (2.1 days), dense cloud (4.7 days), mesh (3.2 days), texture (4.0 days). 14 days wall time. 312 tasks, 78 concurrent max (4 Pis \u00d7 19 threads each, `--max-concurrency 19` leaves 1 core for OS). Average task: 42 minutes. Failed tasks: 23 (mostly oblique overlap gaps), manually re-flown.\n\n2. **Custom tiling script** (Python 3.11, `py3dtiles` 1.4.2, `pygltflib` 1.16.0) \u2014 chops the 144 km\u00b2 into 1 km\u00b2 tiles (144 tiles), each with 5 LODs (geometric error: 1000, 500, 250, 125, 62.5 m). Outputs 3D Tiles 1.1 (Cesium format, `batchTable` for feature IDs) + glTF 2.0 (Draco compressed, `quantization: 14` for position, `10`",
+        "slug": "i-turned-my-hometown-into-a-144-km-open-world-by-talking-to-"
+>>>>>>> Stashed changes
       }
     ]
   },
   "warmup": {
+<<<<<<< Updated upstream
     "last_run": "2026-12-14 04:38",
     "spent": 16,
     "queue_posts": 2,
     "bank_posts": 12
+=======
+    "last_run": "2026-12-14 05:31",
+    "spent": 13,
+    "queue_posts": 1,
+    "bank_posts": 9
+>>>>>>> Stashed changes
   }
 }

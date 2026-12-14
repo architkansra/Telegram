@@ -1,3 +1,12 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-13T05:52:20Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-13T05:52:21Z"}
+{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: trail blazers vs hawks) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T05:52:22Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T05:52:53Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-13T05:52:53Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T05:53:25Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T05:55:58Z"}
 {"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-13T05:56:09Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-13T05:57:02Z"}
@@ -378,6 +387,7 @@
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-14T02:06:41Z"}
 <<<<<<< Updated upstream
 {"type": "error", "work": "watchdog", "detail": "bot 2h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T03:24:39Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "watchdog", "detail": "bot 3h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T04:16:11Z"}
 =======
 {"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-14T03:49:15Z"}
@@ -398,3 +408,20 @@
 {"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: What is neuralese? Why Microsoft is worried about how AI age) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T04:37:50Z"}
 >>>>>>> Stashed changes
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 26 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-14T04:41:49Z"}
+=======
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-14T04:46:13Z"}
+{"type": "error", "work": "brain", "detail": "kilo: HTTP 503", "heal": "", "ts": "2026-12-14T04:48:16Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Why We Will Not Publish AI Writing - The New Atlantis) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T04:48:26Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: AI giants urged to deliver cyber-attacks ‘solution’ as world) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T04:51:01Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-14T04:51:40Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Fears of an AI bubble have waned, but not gone away, as 2027) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T04:54:45Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: AI agent cracks HDMI's HDCP 2.x encryption with keys from 30) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T04:57:15Z"}
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: First steps on a new server) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T04:58:58Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-14T05:03:35Z"}
+{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravi) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T05:03:53Z"}
+{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: Disappearing White Christmas) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T05:06:15Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: AI is writing the equivalent of the public internet every 15) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T05:07:55Z"}
+{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: I turned my hometown into a 144 km² open world by talking to) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T05:21:03Z"}
+{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: social worth technologies ipo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T05:25:50Z"}
+{"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: e2e networks share price) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T05:29:31Z"}
+>>>>>>> Stashed changes
