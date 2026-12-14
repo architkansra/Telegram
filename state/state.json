@@ -4,7 +4,8 @@
   "pending": [],
   "last_run": {
     "report": 1797241174.0066288,
-    "social": 1797241174.0066288
+    "social": 1797241174.0066288,
+    "article": 1797241174.0066288
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -12,10 +13,12 @@
     "date": "2026-12-14",
     "counts": {
       "report": 1,
-      "social": 1
+      "social": 1,
+      "article": 1
     },
     "posted": {
-      "social": 1
+      "social": 1,
+      "article": 1
     },
     "failed": {},
     "draft": {},
@@ -23,7 +26,8 @@
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnf7y7ws2q"
     },
     "last_result_ts": {
-      "social": "2026-12-14T09:40:52Z"
+      "social": "2026-12-14T09:40:52Z",
+      "article": "2026-12-14T09:41:12Z"
     }
   },
   "heartbeat": 1797241168.72724,
@@ -31,6 +35,10 @@
   "content_hashes": {
     "social": [
       "b2719b958a7329a4"
+    ],
+    "article": [
+      "037eabad4517eb4c",
+      "b86efac0f79a7ebb"
     ]
   }
 }
