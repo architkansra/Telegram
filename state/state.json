@@ -3,20 +3,34 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797241174.0066288
+    "report": 1797241174.0066288,
+    "social": 1797241174.0066288
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "today": {
     "date": "2026-12-14",
     "counts": {
-      "report": 1
+      "report": 1,
+      "social": 1
     },
-    "posted": {},
+    "posted": {
+      "social": 1
+    },
     "failed": {},
     "draft": {},
-    "last_link": {}
+    "last_link": {
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnf7y7ws2q"
+    },
+    "last_result_ts": {
+      "social": "2026-12-14T09:40:52Z"
+    }
   },
   "heartbeat": 1797241168.72724,
-  "pending_reminders": {}
+  "pending_reminders": {},
+  "content_hashes": {
+    "social": [
+      "b2719b958a7329a4"
+    ]
+  }
 }
