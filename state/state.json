@@ -5,7 +5,8 @@
   "last_run": {
     "report": 1797241174.0066288,
     "social": 1797241174.0066288,
-    "article": 1797241174.0066288
+    "article": 1797241174.0066288,
+    "devto": 1797241174.0066288
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -14,20 +15,24 @@
     "counts": {
       "report": 1,
       "social": 1,
-      "article": 1
+      "article": 1,
+      "devto": 1
     },
     "posted": {
       "social": 1,
-      "article": 1
+      "article": 1,
+      "devto": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnf7y7ws2q"
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnf7y7ws2q",
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2154"
     },
     "last_result_ts": {
       "social": "2026-12-14T09:40:52Z",
-      "article": "2026-12-14T09:41:12Z"
+      "article": "2026-12-14T09:41:12Z",
+      "devto": "2026-12-14T09:46:11Z"
     }
   },
   "heartbeat": 1797241168.72724,
@@ -39,6 +44,44 @@
     "article": [
       "037eabad4517eb4c",
       "b86efac0f79a7ebb"
+    ],
+    "devto": [
+      "8c8918de71d02fba",
+      "ab3006564e1867a0"
+    ]
+  },
+  "content_bank_used": {
+    "devto": [
+      "zero-cost-ai-automation-stack",
+      "freelancing-with-ai-agents"
+    ]
+  },
+  "posted_slugs": {
+    "devto": [
+      "my-zero-cost-ai-automation-stack-free-tiers-only"
+    ]
+  },
+  "campaign": {
+    "topic": "Anthropic boss says 'we don't know how' AI models work - BBC",
+    "until": 1797263080.370525,
+    "started_by": "devto",
+    "used_by": [
+      "devto"
+    ]
+  },
+  "topic_blocklist": {
+    "ai-driven-cyberattacks-could-trigger-global-digital-outages-": 1797241321.922652,
+    "south-korea-to-launch-free-homegrown-ai-service-taking-on-fo": 1797241390.291931,
+    "as-2027-nears-fears-of-an-ai-bubble-burst-have-waned-but-not": 1797241433.2889411,
+    "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797241480.3683236
+  },
+  "ready_queue": {
+    "devto": [
+      {
+        "topic": "Freelancing with AI agents",
+        "content": "# Freelancing with AI agents\n\n# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients\n\nI've been freelancing full-time for six years. About a year ago, I started delegating specific tasks to AI agents\u2014not chat prompts, but persistent agents with memory, tool access, and defined workflows. They now handle roughly 40% of my billable hours. What follows is the system I use, the math behind the 40% figure, and the guardrails that keep clients happy.\n\n## What I Mean by \"Agent\"\n\nNot a ChatGPT session. An agent is a configured system that:\n- Maintains context across sessions (project specs, client preferences, codebase conventions)\n- Executes multi-step workflows without hand-holding\n- Has access to tools: file system, terminal, API clients, browser automation\n- Reports completion with diffs, logs, or deliverables I can verify\n\nI run mine locally via a custom wrapper around Claude's API with a few hundred lines of Python. Total setup cost: ~$200 in API credits over three months of iteration.\n\n## The Math Behind \"40%\"\n\nI tracked 14 projects (Jan\u2013Oct 2024) in Toggl, tagged by task type. Here's the breakdown:\n\n| Task Category | Avg Hours/Project (Before) | Avg Hours/Project (After) | % of Total Billable |\n|---------------|---------------------------|---------------------------|---------------------|\n| Project scaffolding | 2.5 | 0.25 | 8% |\n| API integration boilerplate | 5.0 | 1.0 | 16% |\n| Documentation maintenance | 1.5 | 0.2 | 5% |\n| First-pass code review | 2.0 | 0.3 | 7% |\n| **Subtotal (delegated)** | **11.0** | **1.75** | **36%** |\n| All other work (business logic, client calls, architecture, debugging) | 19.5 | 19.5 | 64% |\n| **Total** | **30.5** | **21.25** | **100%** |\n\nThe 36% rounds to \"roughly 40%\" in conversation. The remaining 4% variance comes from project size\u2014larger projects skew higher on scaffolding and API work. I'm conservative: I only count time the agent *fully* replaces, not time I spend prompting or reviewing.\n\n## The Four Tasks I Delegated First\n\n### 1. Boilerplate Project Scaffolding\n**Before:** 2-3 hours per new client repo (ESLint, Prettier, TypeScript config, CI/CD, Docker, README template, Husky hooks)  \n**After:** Agent reads my `project-spec.md`, spins up the repo, pushes to GitHub, opens a PR with the diff. I review in 15 minutes.\n\n**Prompt structure:**\n```\nCreate a Node/TypeScript project per spec at ./project-spec.md.\nUse my conventions: eslint-config-airbnb-typescript, prettier@3, GitHub Actions for test+lint+build, Dockerfile for Node 20 alpine.\nOutput: git diff against empty repo.\n```\n\n**Reproducibility note:** The `project-spec.md` is a 40-line markdown file I copy-paste per client: target Node version, package manager, test framework, deployment target, and any client-specific linting rules. The agent reads it, executes a templated shell script, and commits.\n\n### 2. API Integration Boilerplate\n**Before:** 4-6 hours reading docs, writing typed clients, error handling, retry logic, tests  \n**After:** Agent gets OpenAPI spec + my `api-conventions.md`. Generates client, Zod schemas, React Query hooks, integration tests. I fix edge cases.\n\n**Key constraint:** I never let it write business logic. Only the transport layer\u2014HTTP clients, request/response validation, retry policies, and test mocks.\n\n**Reproducibility note:** `api-conventions.md` defines: base URL pattern, auth header format, error envelope shape, pagination schema, and retry/backoff defaults. The agent uses `openapi-typescript-codegen` as a base, then layers my conventions on top via a post-generation script.\n\n### 3. Documentation Maintenance\n**Before:** Constantly stale. I'd update code, forget docs.  \n**After:** Agent runs on every merge to main. Reads changed files, updates relevant `.md` files, opens PR with changes. I approve or request fixes.\n\n**Tool:** `github-script` action + agent CLI. Runs in 90 seconds.\n\n**Reproducibility note:** The agent uses a simple heuristic: for each changed `.ts`/`.tsx` file, it looks for a corresponding `.md` in `/docs` or adjacent `README.md`. It extracts exported function signatures, JSDoc comments, and config constants, then rewrites the matching doc sections. False positive rate: ~15% (it occasionally updates unrelated sections), which I catch in the PR review.\n\n### 4. First-Pass Code Reviews\n**Before:** I'd catch style issues, missing tests, obvious bugs in my own PRs  \n**After:** Agent runs as GitHub Action on every PR. Checks: test coverage delta, TypeScript strictness, `console.log` statements, `TODO` comments, bundle size impact. Comments inline.\n\n**Result:** My actual review time dropped from ~45 minutes to ~12 minutes per PR. The agent catches the mechanical stuff; I focus on architecture, edge cases, and client requirements.\n\n**Reproducibility note:** The review agent is a separate prompt with access to: the PR diff, the repo's `tsconfig.json`, `jest.config.js`, and `package.json` (for bundle size via `webpack-bundle-analyzer` dry-run). It outputs structured JSON that the GitHub Action converts to inline comments.\n\n## Guardrails That Prevent Client-Facing Issues\n\n1. **No business logic generation** \u2014 Agents only produce scaffolding, transport layers, docs, and linting. Domain logic stays with me.\n2. **Human-in-the-loop for every PR** \u2014 Nothing merges without my explicit approval. The agent opens PRs; I merge.\n3. **Client-specific configs are never shared** \u2014 Each project's `project-spec.md` and `api-conventions.md` live in that project's repo. The agent reads them at runtime; they never leave my machine.\n4. **Cost ceiling** \u2014 I set a hard $50/month API budget. If the agent hits it, it stops and alerts me. Hasn't happened yet.\n5. **Rollback is one click** \u2014 Every agent action is",
+        "slug": "freelancing-with-ai-agents"
+      }
     ]
   }
 }
