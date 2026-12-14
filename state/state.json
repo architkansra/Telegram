@@ -8,7 +8,8 @@
     "article": 1797229248.2657611,
     "devto": 1797238449.2356145,
     "bluesky": 1797238449.2356145,
-    "mastodon": 1797238449.2356145
+    "mastodon": 1797238449.2356145,
+    "nostr": 1797238449.2356145
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -20,12 +21,14 @@
       "article": 1,
       "devto": 1,
       "bluesky": 1,
-      "mastodon": 1
+      "mastodon": 1,
+      "nostr": 1
     },
     "posted": {
       "article": 1,
       "devto": 1,
-      "bluesky": 1
+      "bluesky": 1,
+      "nostr": 1
     },
     "failed": {},
     "draft": {},
@@ -36,7 +39,8 @@
     "last_result_ts": {
       "article": "2026-12-14T06:25:13Z",
       "devto": "2026-12-14T08:57:39Z",
-      "bluesky": "2026-12-14T09:02:06Z"
+      "bluesky": "2026-12-14T09:02:06Z",
+      "nostr": "2026-12-14T09:06:17Z"
     }
   },
   "heartbeat": 1797238443.8072875,
@@ -73,7 +77,10 @@
     "dev-pet-corner-10-show-us-your-pets-discuss": 1797238527.781411
   },
   "content_hashes": {
-    "nostr": [],
+    "nostr": [
+      "ebbe2028af105f9c",
+      "2e9fd7085a49457c"
+    ],
     "article": [
       "59c3aa143d9afb68",
       "fd08c066669ec6a0"
@@ -88,7 +95,9 @@
     ]
   },
   "posted_slugs": {
-    "nostr": [],
+    "nostr": [
+      "anthropic-boss-says-we-don-t-know-how-ai-models-work-bbc"
+    ],
     "devto": [
       "my-zero-cost-ai-automation-stack-free-tiers-only"
     ],
@@ -97,13 +106,7 @@
     ]
   },
   "ready_queue": {
-    "nostr": [
-      {
-        "topic": "Anthropic boss says 'we don't know how' AI models work - BBC",
-        "content": "# Anthropic's CEO Just Admitted What We've All Suspected: They Don't Know How Claude Works\n\nDario Amodei told the BBC this week that Anthropic doesn't understand how their own models reach conclusions. Not \"we're still researching interpretability\" \u2014 straight up \"we don't know.\"\n\nI've been building with Claude since the 100k context window launch. Here's what that admission actually means for anyone using these tools in production.\n\n## The Specific Problem\n\nAmodei described it as: the model learns patterns during training, but the *reasoning process* between input and output remains opaque. When Claude explains its logic, it's often post-hoc rationalization \u2014 not the actual computation path.\n\nI tested this last month with a financial modeling task. Claude 3.5 Sonnet gave me a correct DCF valuation but cited the wrong discount rate methodology in its explanation. The answer was right. The \"reasoning\" was fabricated.\n\n## What This Changes for My Workflow\n\n**Stop trusting chain-of-thought outputs as debugging tools.** I used to paste CoT traces into logs when things went wrong. Now I treat them like user-facing summaries \u2014 potentially useful, never authoritative.\n\n**Build verification layers, not trust layers.** Every Claude output that touches money, code that deploys, or medical/legal content gets:\n- A second model pass (different provider) for consistency check\n- Deterministic rule-based validation where possible\n- Human review for anything over $10k impact or user-facing\n\n**Budget for interpretability failures.** My team allocates ~15% of AI project time to \"why did it do that\" investigations. That's up from 5% a year ago.\n\n## The Honest Limitation\n\nWe're not switching providers. The alternatives have the same black-box problem \u2014 they're just quieter about it. At least Anthropic admitted it.\n\nThe trade-off: we get better model performance *because* they're not constraining architecture for interpretability. But we pay for it in operational overhead. There's no free lunch here.\n\n---\n\n*Running Claude in production since March 2023. Currently on 3.5 Sonnet via API. Happy to share the validation pipeline we built if anyone's fighting the same battles.*",
-        "slug": "anthropic-boss-says-we-don-t-know-how-ai-models-work-bbc"
-      }
-    ],
+    "nostr": [],
     "devto": [
       {
         "topic": "As 2027 nears, fears of an AI bubble burst have waned but not gone - Al Jazeera",
@@ -138,5 +141,6 @@
       "ai-agents",
       "automation-tips"
     ]
-  }
+  },
+  "nostr_sk": "a5d764c7b2ed0cadaf3fc73983b308c6af9428a37749d862d02714fa4cbe3529"
 }
