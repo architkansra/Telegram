@@ -14,7 +14,8 @@
     "pinterest": 1797241174.0066288,
     "medium": 1797241174.0066288,
     "telegram_channel": 1797241174.0066288,
-    "affiliate_deals": 1797254816.0877218
+    "affiliate_deals": 1797254816.0877218,
+    "telegraph": 1797254816.0877218
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -32,14 +33,16 @@
       "pinterest": 1,
       "medium": 1,
       "telegram_channel": 1,
-      "affiliate_deals": 1
+      "affiliate_deals": 1,
+      "telegraph": 1
     },
     "posted": {
       "social": 1,
       "article": 1,
       "devto": 1,
       "bluesky": 1,
-      "telegram_channel": 1
+      "telegram_channel": 1,
+      "telegraph": 1
     },
     "failed": {
       "hashnode": 1
@@ -49,7 +52,8 @@
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnf7y7ws2q",
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2154",
       "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnqrufqn26",
-      "telegram_channel": "https://t.me/saanchitagents/18"
+      "telegram_channel": "https://t.me/saanchitagents/18",
+      "telegraph": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-14"
     },
     "last_result_ts": {
       "social": "2026-12-14T09:40:52Z",
@@ -57,7 +61,8 @@
       "devto": "2026-12-14T09:46:11Z",
       "bluesky": "2026-12-14T09:47:20Z",
       "hashnode": "2026-12-14T10:02:20Z",
-      "telegram_channel": "2026-12-14T10:08:41Z"
+      "telegram_channel": "2026-12-14T10:08:41Z",
+      "telegraph": "2026-12-14T13:42:04Z"
     }
   },
   "heartbeat": 1797254810.59778,
@@ -84,6 +89,10 @@
     "telegram_channel": [
       "7ad5529ee725d055",
       "a035ab5cddaf7c13"
+    ],
+    "telegraph": [
+      "e7341f26befce69d",
+      "39fbe8982cbb74ae"
     ]
   },
   "content_bank_used": {
@@ -100,6 +109,9 @@
     ],
     "telegram_channel": [
       "three-automation-habits"
+    ],
+    "telegraph": [
+      "passive-income-systems-honest-map"
     ]
   },
   "posted_slugs": {
@@ -114,14 +126,17 @@
     ],
     "telegram_channel": [
       "3-automation-habits-that-compound-like-interest"
+    ],
+    "telegraph": [
+      "passive-income-systems-an-honest-map-of-what-runs-itself"
     ]
   },
   "campaign": {
-    "topic": "Ask HN: Best podcasts of 2026?",
+    "topic": "Anthropic CEO Says Risk Of AI Wiping Out Humanity Is \u2018Much Lower\u2019 Than 10% - Forbes",
     "until": 0,
-    "started_by": "telegram_channel",
+    "started_by": "telegraph",
     "used_by": [
-      "telegram_channel"
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -145,7 +160,9 @@
     "unified-government-correspondence-with-ai-microsoft-source": 1797254861.3009567,
     "kerala-blasters-vs-punjab": 1797254900.1313167,
     "github-sponsors-is-still-not-paying-thousands-of-dollars-to-": 1797254949.3766751,
-    "dev-pet-corner-10-show-us-your-pets-discuss": 1797254993.1705866
+    "dev-pet-corner-10-show-us-your-pets-discuss": 1797254993.1705866,
+    "passive-income-systems": 1797255254.2027524,
+    "anthropic-ceo-says-risk-of-ai-wiping-out-humanity-is-much-lo": 1797255621.7444
   },
   "ready_queue": {
     "devto": [
