@@ -17,7 +17,8 @@
     "affiliate_deals": 1797254816.0877218,
     "telegraph": 1797254816.0877218,
     "stars_paid_media": 1797254816.0877218,
-    "wordpress": 1797254816.0877218
+    "wordpress": 1797254816.0877218,
+    "buttondown": 1797254816.0877218
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -38,7 +39,8 @@
       "affiliate_deals": 1,
       "telegraph": 1,
       "stars_paid_media": 1,
-      "wordpress": 1
+      "wordpress": 1,
+      "buttondown": 1
     },
     "posted": {
       "social": 1,
@@ -52,7 +54,9 @@
     "failed": {
       "hashnode": 1
     },
-    "draft": {},
+    "draft": {
+      "buttondown": 1
+    },
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnf7y7ws2q",
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2154",
@@ -69,7 +73,8 @@
       "hashnode": "2026-12-14T10:02:20Z",
       "telegram_channel": "2026-12-14T10:08:41Z",
       "telegraph": "2026-12-14T13:42:04Z",
-      "wordpress": "2026-12-14T13:49:57Z"
+      "wordpress": "2026-12-14T13:49:57Z",
+      "buttondown": "2026-12-14T13:55:10Z"
     }
   },
   "heartbeat": 1797254810.59778,
@@ -104,6 +109,9 @@
     "wordpress": [
       "a8480116bb222116",
       "10b1f198feb47f6e"
+    ],
+    "buttondown": [
+      "68a45ac37a782592"
     ]
   },
   "content_bank_used": {
@@ -126,6 +134,9 @@
     ],
     "wordpress": [
       "content-pipeline-on-autopilot"
+    ],
+    "buttondown": [
+      "evergreen-weekly-digest"
     ]
   },
   "posted_slugs": {
@@ -146,6 +157,9 @@
     ],
     "wordpress": [
       "how-i-put-a-content-pipeline-on-autopilot"
+    ],
+    "buttondown": [
+      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
     ]
   },
   "campaign": {
@@ -154,7 +168,8 @@
     "started_by": "stars_paid_media",
     "used_by": [
       "stars_paid_media",
-      "wordpress"
+      "wordpress",
+      "buttondown"
     ]
   },
   "topic_blocklist": {
