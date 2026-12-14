@@ -136,6 +136,15 @@ def _fresh_bank_count(work_name: str, state: dict) -> int:
 def _pause_check(state: dict) -> None:
     import errorbox
 
+    if state.get("initial_fill_done"):
+        if state.get("posting_pause"):
+            state["posting_pause"] = False
+            errorbox.record_event(
+                "pause_retired",
+                "system",
+                "one-time initial fill pause retire ho chuka - posting kabhi pause nahi hoga",
+            )
+        return
     if not state.get("posting_pause"):
         return
     import works
@@ -149,6 +158,7 @@ def _pause_check(state: dict) -> None:
     bank_ok = sum(1 for w in eligible if _fresh_bank_count(w.name, state) >= BANK_CAP)
     if queue_ok >= total and bank_ok >= total:
         state["posting_pause"] = False
+        state["initial_fill_done"] = True
         errorbox.record_event(
             "posting_resume",
             "system",

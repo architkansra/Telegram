@@ -3114,10 +3114,13 @@ Ye rule UNIVERSAL hai - har jagah, kisi bhi case me, yahi speed hogi:
 3. 70/30 system: 70% queue, 30% bank. Bank har 2nd day khali hota hai,
    refill continuous. Brain cooldowns state/brain_cooldowns.json me
    persist - mara brain agli run me skip, speed kabhi down nahi.
-4. posting_pause tabhi hat-ta hai jab SAB eligible works ka queue 5/5
-   AND bank 4/4 ho (warmup._pause_check auto-resume). User ne decide
-   kiya (2026-12-14): pehle FULL fill, tab resume - koi manual override
-   nahi jab tak ye rule hai.
+4. PAUSE ONE-TIME INITIAL hai - recurring system NAHI (user ka clear
+   hukum 2026-12-14): posting_pause sirf pehli baar full fill tak ke
+   liye tha. Sab works ka queue 5/5 + bank 4/4 hote hi pause hat-ta hai
+   AUR state me initial_fill_done=True lock ho jata hai. Uske baad ye
+   pause system RETIRE - koi bhi rasta dobara pause nahi laga sakta
+   (warmup._pause_check use force-resume kar deta hai + pause_retired
+   event). Posting kabhi wapas pause nahi hogi.
 5. ToS-safe: short scheduled runs pattern hi hai - keep-alive loop kabhi
    nahi banana. Public repo = Actions free = zero cost.
 6. Jo bhi naya work/system add ho, usko isi fill engine me integrate
