@@ -660,12 +660,14 @@ async def _apillmfree(messages: list, temperature: float, max_tokens: int, force
 _BLOCKRUN_URL = "https://blockrun.ai/api/v1/chat/completions"
 _BLOCKRUN_MODELS = (
     "nvidia/nemotron-3-super-120b",
+    "nvidia/nemotron-3-ultra-550b",  # R222: 550B beast, zero-price live-verified 200
     "nvidia/nemotron-3.5-lightning",
     "nvidia/nemotron-3.5-bolt",
     "nvidia/minimax-m3.1-flash",
     "stepfun/step-5-preview",
     "thinkingmachines/inkling-2-small",
     "poolside/laguna-xs-2.1",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",  # R222: omni (vision+audio), zero-price live-verified 200
 )
 
 

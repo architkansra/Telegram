@@ -3759,6 +3759,15 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R222 (2026-12-15) — RESERVE DEEP HUNT: BLOCKRUN 9-MODEL CHAIN + DUCK.AI REJECT (ToS)
+
+User order: "reserve bank ke liye deep research deep, scene ka kona kona".
+
+- **BLOCKRUN /v1/models full audit**: 124 models, TRUE zero-price (input:0/output:0) text models = 8. Humari chain me 2 MISSING the: **nvidia/nemotron-3-ultra-550b** (550B reasoning beast) + **nvidia/nemotron-3-nano-omni-30b-a3b-reasoning** (omni vision+audio). Dono live-verified HTTP 200 'ARMY-OK'. **_BLOCKRUN_MODELS 7→9** (order: super → ultra → lightning → bolt → minimax → step → inkling → laguna → nano-omni). Chain wiring test PASS. Note: BlockRun free set dynamic hai ("/models me jo zero-priced") — future me /models se auto-discovery possible.
+- **DUCK.AI (DuckDuckGo chat) REJECTED**: unofficial reverse-engineered API, VQD token flaky (503 issues, OmniRoute #6996), wrappers khud kehte hain "strictly against DuckDuckGo ToS" — anti-violation policy (AMAR/ToS-safe) fail. Skip.
+- **Baaki corners re-checked**: freellmpool keyless set (pollinations/ovh/kilo — sab already wired), AI Horde (queue 30s-5min latency, skip), Token FBI dataset (R221 me mined, kuch naya nahi), nano-gpt/chutes (key chahiye).
+- **BlockRun reserved status**: rotation me ek brain par andar 9 models — yehi reserve bank ka sabse mota hathiyar.
+
 ## R221b (2026-12-15) — AAJ KE SAARE FINDS → RESERVE + GOD-EYE FULL AUDIT (LIVE FIRE PROOF)
 
 User order: "sabko jo aaj mile backup brain plus sabko god eye at each level".
