@@ -3759,6 +3759,24 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R220d (2026-12-14) — RESERVE TANK 5 BRAINS (4 no-key) + GOD-EYE AUDIT
+
+User order: apillmfree jaisa backup do aur (total), aur god-eye voting sab
+levels pe jahan brains decision lete hain.
+
+- Live test: pollinations (no-key) HTTP 200 OK, llm7 (no-key) HTTP 200 OK —
+  dono keyless chal rahe. airforce 402 (paid), pizzagpt DNS-dead — reject.
+- _RESERVE_BRAINS = (kilo, sarvam, apillmfree, pollinations, llm7) — 5-brain
+  reserve tank, 4 no-key. reserve_fail event text updated.
+- Force-call test: apillmfree LIVE, llm7 LIVE; kilo/sarvam/pollinations
+  cooldown (expected — khud ke test-calls se).
+- GOD-EYE AUDIT: sab decision levels already consensus se guzarte hain —
+  4x _consensus_vote sites (manager, post-manager, ceo-critique, final gate)
+  + 3x _last_brain_sweep fallback (sab voters down to aakhri zinda brain
+  decide karta hai) + 22 voters. Generation calls (works.py produce,
+  research) decision nahi lete — unke baad gates aate hain. Naya code nahi
+  chahiye tha — coverage verified.
+
 ## R220c (2026-12-14) — NAYA NO-KEY BRAIN: APILLMFREE (live-verified)
 
 User order: kilo jaise aur no-key brains dhundo, aaj ki date ke updated tech se.

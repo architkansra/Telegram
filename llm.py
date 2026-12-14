@@ -834,7 +834,7 @@ _VOTERS = (
     "zen", "llm7", "kilo", "apillmfree",
 )
 
-_RESERVE_BRAINS = ("kilo", "sarvam", "apillmfree")
+_RESERVE_BRAINS = ("kilo", "sarvam", "apillmfree", "pollinations", "llm7")  # R220d: 5-brain reserve — 4 no-key
 
 
 def _reserve_needed() -> bool:
@@ -1207,8 +1207,8 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
 
         errorbox.record_event(
             "reserve_fail",
-            "kilo+sarvam",
-            "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo",
+            "+".join(_RESERVE_BRAINS),
+            "reserve tank (5 brains: kilo/sarvam/apillmfree/pollinations/llm7) bhi empty - sab quota/cooldown me",
         )
     import errorbox
 
