@@ -3759,6 +3759,47 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R232 (2026-12-15) — FINAL SWEEP: 79-VIDEO LESSONS KA BOT-SIDE KAAM COMPLETE (TikTok skip, manual exclude)
+
+**User order**: "jo jo humne nahi kiya jo tumne videos dekhi, sabse pehle apna kaam finish karo — except manual, TikTok skip."
+
+### Audit — 79 videos (R224:5 + R229:8 + R231:66) se mile lessons → status
+| Lesson (video source) | Status |
+|---|---|
+| 6-step digital product blueprint (RTKGXiN9V9c) | ✅ R225/R226 funnel wired (CTA→FREE-DM→48h pitch→conversion) |
+| Lazy stock images + Telegram delivery (c3pP82Elz5U) | ✅ already in works (image + telegram lanes) |
+| Gumroad $39 product + email funnel (RTKGXiN9V9c) | 🟡 manual (Gumroad account + SHOP_LINK secret); email copy bot-side ✅ (is round) |
+| Lead-magnet CTA loop (R224 lessons) | ✅ R225 (executors CTA + FREE-DM) |
+| Retainer lane $497-1497/mo (mIYmpRgpF7I GOLD) | ✅ bot-side playbook done (SERVICE_PACKAGES.md); sales = 🟡 manual (13b) |
+| Free-audit funnel Loom→deals (mIYmpRgpF7I) | ✅ documented in SERVICE_PACKAGES.md |
+| Customer-service agent service $300-600/mo (tS26snsIbDk) | ✅ Option B in SERVICE_PACKAGES.md |
+| Voiceover/Canva/Gamma/deck services (-_yj7HTOTBs) | 🟡 product-family manual item 19a-2 |
+| 1-product-per-week / Gumroad+Etsy (uuPndF5cj_w) | 🟡 product-family manual item 19a-2 |
+| White-label SaaS resell (HighLevel model) | ✅ is round: Option C in SERVICE_PACKAGES.md |
+| RPM arbitrage — niche 3-4x (R231) | ✅ R231 SHOP_LISTING + is round SERVICE_PACKAGES addendum |
+| Pricing ladder ₹99→₹249→₹499 (R231) | ✅ R231 SHOP_LISTING; is round PREMIUM_BUNDLE.md ₹499 tier outline |
+| List-post/roundup = #1 affiliate driver (R231) | ✅ R231 make_ai_draft prompt |
+| AEO — AI answer engines ke liye quotable answers (R231) | ✅ R231 make_ai_draft prompt |
+| Recurring affiliate > one-time (Shopify $150/ref) (R231) | ✅ is round: works.py prompt += recurring-commission preference |
+| Email welcome/pitch sequence (RTKGXiN9V9c + funnel lessons) | ✅ is round: EMAIL_SEQUENCE.md (5 emails, ready-to-paste) |
+| Looping video lane (R224 gap) | 🟡 future/manual (19a) |
+| Public proof-post | 🟡 manual (13c — customer permission chahiye) |
+| TikTok LIVE automation | ⏭ user order: SKIPPED |
+
+### Is round ke 4 deliverables
+1. `products/zero-cost-ai-earning-guide/EMAIL_SEQUENCE.md` — 5-email sequence Day 0/2/4/5/8 (welcome→cheatsheet→value→₹99 pitch→last call), Sender.net/Brevo me paste-ready
+2. `SERVICE_PACKAGES.md` += Option C white-label mode (client ke brand me hamara agent) + RPM-arbitrage addendum
+3. `products/zero-cost-ai-earning-guide/PREMIUM_BUNDLE.md` — ₹499 tier outline (GUIDE+cheatsheet ready; 30-DAY_CHECKLIST/TEMPLATE_PACK/BRAIN_SETUP_GUIDE → R233 bot generate karega)
+4. `works.py` make_ai_draft prompt += "prefer programs with recurring commissions over one-time payouts"
+
+### Seekh
+- 79 videos ka bot-side hissa ab ZERO pending — jo bacha wo ya to manual hai (Gumroad, tokens, keys) ya sales-dependent (retainer pitch, proof-post)
+- Premium bundle ka 3-item backlog R233 ke liye self-assigned
+
+### Next (R233)
+- PREMIUM_BUNDLE ke 3 items generate: 30-DAY_CHECKLIST.md, TEMPLATE_PACK.md (10 prompts), BRAIN_SETUP_GUIDE.md (AMAR filter ke sath)
+- Live verify: FREE-DM 2-punch, 48h pitch, shop-link sync (SHOP_LINK secret ke baad)
+
 ## R231 (2026-12-15) — MEGA BATCH: 100 VIDEOS HUNTED, 66 TRANSCRIPTS PADHE (one batch, autopilot)
 
 **Order**: "next 100 videos watch, same concept, hands-free + free + marketing, all in one batch"

@@ -42,3 +42,15 @@ Add-ons (upsells): WhatsApp AI agent, lead-tracking dashboard, AI email nurtures
 
 Tumhare paas jo system hai wo hi demo hai — 21 channels roz khud post karte dikh raha hai.
 Pitch ek line me: *"Main aapke business ka content+follow-up engine chalata hoon, monthly fix fee."*
+
+## OPTION C — White-Label Mode (R231 lesson: npVG_j__y2o + Se3LBZJJsO8)
+
+- HighLevel-type platform ka agency plan ($497/mo) lo → tools ko APNE brand se white-label karo
+- Local businesses ko **$97-297/mo** pe becho (CRM + booking + follow-up engine)
+- 5 clients = $485-1,485/mo; platform cost 1 client se recover
+- Humara edge: tumhara 21-channel system hi LIVE demo hai — "mera apna engine roz khud chal raha hai, tumhara bhi chalega"
+- ⚠️ Platform cost = pehla paid kharcha; zero-cost rule tab tak OPTION A/B pe raho jab tak 2-3 GUIDE sales na ho
+
+## PRICING RULES ADDENDUM (R231)
+- RPM arbitrage soch: same mehnat, 3-4x revenue niche choice se (finance/AI/business niches top)
+- List posts ("best X for Y") = #1 lead magnet format — GUIDE ka bhi ek list-post landing page ban sakta hai

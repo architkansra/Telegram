@@ -234,7 +234,9 @@ async def make_ai_draft(work: Work, topic: str) -> str:
         "human expert wrote it. For articles/lists, prefer roundup or "
         "list-post format (specific tools with real prices) - list posts "
         "are the #1 organic/affiliate driver. Structure headings and give "
-        "direct quotable answers so AI answer engines can cite them (AEO)."
+        "direct quotable answers so AI answer engines can cite them (AEO). "
+        "When recommending deal/affiliate tools, prefer programs with "
+        "recurring commissions over one-time payouts."
     )
     context = f"\n\nCurrent research from our trend radar:\n{brief}" if brief else ""
     prompt = (
