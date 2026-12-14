@@ -3759,6 +3759,14 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R223 (2026-12-15) — OBSCURA INSTALL + DEEP HUNT (user order: "obscura repo install karke use karo")
+
+- **OBSCURA INSTALLED**: h4ckf0r0day/obscura (41k-star Rust stealth headless browser, Apache-2.0) — release binary 0.2.9 /tmp/obscura me. Sandbox tool bana: Cloudflare-protected pages jo httpx nahi khol sakta, wo kholta hai.
+- **DDG TEST (stealth)**: captcha "select all squares with duck" — datacenter IP reputation, obscura bhi nahi bacha. CONFIRM: FreeSerp hi humara search-king, DDG permanently backup-only.
+- **G4F SCENE AUDIT (obscura se khula)**: 20 providers — Anthropic/GitHub Copilot/Perplexity/Puter/GeminiCLI/Antigravity sab account/cookie-based reverse-proxies (ToS-grey), Groq/NIM/OpenRouter/Pollinations/DeepInfra key-wale (humare paas already). **REJECT per anti-violation policy** — koi naya clean keyless brain nahi.
+- **VAAYA**: user ne key dali ("done") — secret VAAYA_API_KEY repo me. Pending verify: agle Actions cycle me vaaya brain LIVE dikhega (gh secret list 403, sandbox se confirm nahi ho sakta).
+- **Lesson**: internet ka honest keyless pool 100% humare paas hai (7 brains + 9-model blockrun tunnel). Aage ka growth = Vaaya-class AMAR keys + BlockRun auto-discovery (/models zero-priced).
+
 ## R222 (2026-12-15) — RESERVE DEEP HUNT: BLOCKRUN 9-MODEL CHAIN + DUCK.AI REJECT (ToS)
 
 User order: "reserve bank ke liye deep research deep, scene ka kona kona".
