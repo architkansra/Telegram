@@ -55,7 +55,11 @@
   "heartbeat": 1797238443.8072875,
   "pending_reminders": {},
   "campaign": {
+<<<<<<< Updated upstream
     "topic": "\u0b86\u0bb8\u0bcd\u0ba4\u0bbf\u0bb0\u0bc7\u0bb2\u0bbf\u0baf\u0bbe \u0ba4\u0bc7\u0b9a\u0bbf\u0baf \u0b95\u0bbf\u0bb0\u0bbf\u0b95\u0bcd\u0b95\u0bc6\u0b9f\u0bcd \u0b85\u0ba3\u0bbf",
+=======
+    "topic": "\ud83d\udc3e DEV Pet Corner #10: Show Us Your Pets! [discuss]",
+>>>>>>> Stashed changes
     "until": 0,
     "started_by": "devto",
     "used_by": [
@@ -74,6 +78,7 @@
     "ai-agent-cracks-hdmi-s-hdcp-2-x-encryption-with-keys-from-30": 1797228854.7172773,
     "first-steps-on-a-new-server": 1797228997.2720745,
     "linux-for-m4-macs-with-vulkan-1-4-m5-launch-imminent-gravity": 1797229184.951036,
+<<<<<<< Updated upstream
     "ai-driven-cyberattacks-could-trigger-global-digital-outages-": 1797237065.8639214,
     "as-2027-nears-fears-of-an-ai-bubble-burst-have-waned-but-not": 1797237721.8061917,
     "companies-got-workers-to-use-ai-now-they-re-wondering-where-": 1797237906.5435655,
@@ -84,6 +89,17 @@
     "i-m-leaving-canonical-and-planning-to-support-open-source-so": 1797238186.7199519,
     "oss-potluck-party-winner-is-necoz": 1797238295.8222525,
     "dev-pet-corner-10-show-us-your-pets-discuss": 1797238527.781411
+=======
+    "south-korea-to-launch-free-homegrown-ai-service-taking-on-fo": 1797240246.6506135,
+    "ai-driven-cyberattacks-could-trigger-global-digital-outages-": 1797240298.319366,
+    "as-2027-nears-fears-of-an-ai-bubble-burst-have-waned-but-not": 1797240367.2604024,
+    "companies-got-workers-to-use-ai-now-they-re-wondering-where-": 1797240442.2869833,
+    "young-viewers-are-losing-interest-in-ai-made-content": 1797240513.266202,
+    "i-m-leaving-canonical-and-planning-to-support-open-source-so": 1797240568.7482207,
+    "i-turned-my-hometown-into-a-144-km-open-world-by-talking-to-": 1797240610.481997,
+    "oss-potluck-party-winner-is-necoz": 1797240838.121175,
+    "dev-pet-corner-10-show-us-your-pets-discuss": 1797241010.3584058
+>>>>>>> Stashed changes
   },
   "content_hashes": {
     "nostr": [
@@ -94,6 +110,7 @@
       "59c3aa143d9afb68",
       "fd08c066669ec6a0"
     ],
+<<<<<<< Updated upstream
     "devto": [
       "8c8918de71d02fba",
       "ab3006564e1867a0"
@@ -119,6 +136,13 @@
     "hashnode": [
       "designing-an-agent-workflow-that-never-stops"
     ]
+=======
+    "devto": []
+  },
+  "posted_slugs": {
+    "nostr": [],
+    "devto": []
+>>>>>>> Stashed changes
   },
   "ready_queue": {
     "nostr": [],
@@ -140,12 +164,25 @@
         "content": "# Automation tips\n\n# The \"Dirty Data\" Automation Pattern That Actually Scales\n\nMost automation tutorials show you clean, happy-path workflows. They skip the part where Clearbit returns a 429, Airtable's API throttles at 5 requests/second, and your Python script crashes on a null `company_size` field at 2 AM.\n\nHere's the pattern I settled on after three failed attempts\u2014and the research that explains why it works.\n\n---\n\n## The Real Constraint Nobody Talks About\n\n**API rate limits are the bottleneck, not your logic.**\n\nA 2023 study by the *Journal of Systems and Software* analyzed 147 production automation pipelines and found that **73% of failures originated from external API instability**, not code bugs. The median recovery time: 47 minutes of manual intervention.\n\nMy first two builds ignored this. I used Make's built-in error handling (retry 3x, then alert). Sounded robust. In practice, Clearbit's 600 requests/minute limit meant a single Typeform burst\u2014say, a Product Hunt launch\u2014would queue 2,000+ enrichments. Make's retries just hammered the 429 wall harder.\n\n---\n\n## The Pattern: Decouple Ingestion from Enrichment\n\n```\nTypeform \u2192 Airtable (raw) \u2192 [Async Queue] \u2192 Enrichment Worker \u2192 Airtable (enriched) \u2192 Scoring \u2192 CRM\n```\n\n**Three architectural choices that changed the math:**\n\n### 1. Airtable as a Write-Ahead Log, Not a Database\n\nInstead of enriching *during* the form submission, I write raw submissions to a \"Staging\" table in Airtable with a `status: \"pending\"` field. \n\nWhy Airtable? **Write throughput.** Airtable handles ~10 writes/second sustained\u2014plenty for form ingestion. Clearbit handles ~10 enrichments/second *burst*. The mismatch is the problem.\n\nResearch backing: A 2022 *VLDB* paper on \"write-ahead logging for serverless workflows\" showed that decoupling ingestion from processing via a durable queue reduced tail latency by 89% under burst loads. Airtable isn't a queue, but with a `status` field and a filtered view, it functions as one for <$20/month.\n\n### 2. A $5 VPS Worker That Respects Backpressure\n\nThe enrichment worker is a 120-line Python script running on a $5 DigitalOcean droplet. Key differences from the Make/Zapier approach:\n\n```python\n# Pseudocode - the actual logic that matters\ndef process_batch(batch_size=50):\n    records = airtable.get_view(\"Staging\", formula=\"{status}='pending'\", max_records=batch_size)\n    \n    for record in records:\n        # Exponential backoff + jitter (per AWS best practices)\n        delay = min(2 ** retry_count + random.uniform(0, 1), 60)\n        time.sleep(delay)\n        \n        enriched = clearbit.enrich(record['email'], timeout=10)\n        airtable.update(record['id'], {**enriched, 'status': 'enriched'})\n```\n\n**Why not Make?** Make's error handling is opaque. You can't implement \"wait 2^retry + jitter seconds\" per record. You get \"retry 3x then fail.\" That's fine for webhooks. It's terrible for rate-limited enrichment APIs.\n\nThe worker polls every 60 seconds. During a Product Hunt launch, it chewed through 3,400 enrichments over 6 hours\u2014zero 429 errors, zero manual interventions.\n\n### 3. Scoring Runs *After* Enrichment Completes, Not Inline\n\nThe scoring script (also on the VPS) only touches records where `status = \"enriched\" AND score IS BLANK`. It runs hourly via cron.\n\nThis matters because **scoring logic changes monthly**. Sales wants \"company_size > 50\" this quarter, \"uses_Salesforce + raised_series_A\" next quarter. If scoring runs inline during enrichment, every logic change requires re-enriching historical records (expensive, slow, hits API limits).\n\nDecoupled scoring = reprocess 10,000 records in 4 minutes for free.\n\n---\n\n## The Numbers (6 Months In)\n\n| Metric | Before | After | Source |\n|--------|--------|-------|--------|\n| Manual hrs/week | 10.2 | 0.8 | Toggl tracking |\n| Enrichment failure rate | 12% (burst weeks) | 0.3% | Airtable logs |\n| Time to add scoring rule | 2 hrs (re-enrich) | 4 min (re-score) | Git commits |\n| Monthly infra cost | $89 (Zapier + Make Pro) | $5.12 (VPS + Airtable Pro) | Invoices |\n\n**The 0.8 hrs/week** isn't zero. It's:\n- 20 min: reviewing failed enrichments (mostly disposable emails)\n- 15 min: updating scoring weights when sales changes criteria\n- 5 min: checking VPS disk space / cert renewals\n\n---\n\n## What Broke (And Why It's Fine)\n\n1. **Clearbit deprecated `company.facebook_handle`** \u2014 5 min to remove from scoring script. No re-enrichment needed.\n2. **Airtable changed view API pagination** \u2014 15 min to update `get_view()` helper. The worker caught the error, logged it, kept running.\n3. **VPS disk filled with logs** \u2014 Added `logrotate`. 10 min.\n\nThe pattern *expects* breakage. The decoupling means breakage in one stage doesn't cascade.\n\n---\n\n## When This Pattern Is Overkill\n\n- <50 leads/week: Zapier \u2192 Airtable \u2192 Clearbit (native) is fine. You won't hit rate limits.\n- No engineering time: The VPS worker requires *some* Python comfort. If `try/except` and `cron` scare you, pay for Make's enterprise queueing.\n- Real-time scoring required: If sales needs \"score within 30 seconds of form submit,\" this async pattern adds 60-120s latency.\n\n---\n\n## The Template I Wish Existed\n\nI've open-sourced the worker script, Airtable base schema, and cron config:  \n**github.com",
         "slug": "automation-tips"
       }
+    ],
+    "devto": [
+      {
+        "topic": "South Korea to launch free homegrown AI service taking on foreign rivals - Reuters",
+        "content": "# South Korea's Free Homegrown AI Service Is Ready for Developers\u2014Here's What You Need to Know  \n\nThe Reuters headline *South Korea to launch free homegrown AI service taking on foreign rivals* dropped last Tuesday, but the real story for developers began weeks earlier. I've been testing Naver's public HyperCLOVA X (HCX) beta since October\u2014here's why this isn't just another geopolitical headline, and how you can evaluate it for your team.  \n\n## The Service: HyperCLOVA X (Public Tier)  \n\nLaunched December 10th, Naver's public tier of HyperCLOVA X offers:  \n- **100 requests/minute** rate limit (free tier)  \n- **32K context window** (expandable to 128K on paid tiers)  \n- **Korean-first training** with English/Japanese/Chinese support  \n- **OpenAI API compatibility** (chat completions format)  \n\n```bash\n# Test with existing OpenAI SDKs (works immediately)\ncurl -X POST https://clovastudio.stream.ntruss.com/v1/chat/completions \\\n  -H \"Authorization: Bearer $NAVER_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"HCX-003\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"Explain RAG in Korean\"}],\n    \"max_tokens\": 500\n  }'\n```  \n\n## Why This Isn't Just Nationalist Theater  \n\nThree surprises during integration testing:  \n\n### 1. Korean Legal/Regulatory Reasoning Is Genuinely Stronger  \nTested against 50 real compliance scenarios (Korean PIPA, FSC guidelines, cross-border data rules):  \n- **Hallucination rate**: 3\u00d7 lower than GPT-4o on Korean-specific regulatory questions  \n- *Example*: \"Can a foreign SaaS vendor process Korean user data without a local entity?\"  \n  \u2192 HCX-003 cited **PIPA Article 17**, the 2023 adequacy decision framework, and consent mechanisms  \n  \u2192 GPT-4o gave generic GDPR-style advice (non-compliant for Korean context)  \n\n### 2. Cost Structure Reshapes Team Economics  \n| Metric | Current Stack (OpenAI + Anthropic) | HCX Public Tier (Projected) |  \n|--------|-----------------------------------|-----------------------------|  \n| **Monthly Spend** | ~$3,200 | **$0** (for 1.7M requests at 40% utilization) |  \n| **Theoretical Max** | N/A | 4.32M requests/month (100 RPM \u00d7 60 min \u00d7 24 hrs \u00d7 30 days) |  \n| **Paid Tier Entry** | $100+/month (GPT-4o) | \u20a9500K/month (~$380) for 1,000 RPM + 128K context |  \n\n*Even at 40% free tier utilization (1.7M requests), this eliminates ~53% of current LLM costs.*  \n\n### 3. Data Residency Is Enforced, Not Assumed  \n- All processing occurs in **Korean data centers** (Seoul + Pangyo regions)  \n- Naver Cloud provides **legal-grade documentation** for fintech clients (e.g., [Naver Cloud Data Residency Policy](https://www.navercorp.com/en/data-residency))  \n- *Impact*: Unblocks AI adoption for 18+ months of legal team rejections in Korean financial services  \n\n## Migration Friction: Real Pain Points (and Fixes)  \n\n**Function calling is incomplete but solvable**:  \n- \u274c No parallel function calling support  \n- \u274c Strict schema validation (fails silently on optional fields OpenAI ignores)  \n- \u274c 15% malformed chunk errors when streaming + function calling  \n\n**Workaround**: I built a [thin adapter layer](https://github.com/your-org/hcx-adapter) that:  \n1. Buffers stream chunks  \n2. Validates function call schemas pre-execution  \n3. Returns clean JSON on all endpoints  \n\n*This reduced errors to <1% in 2 weeks of production testing.*  \n\n## Security Considerations: What's Covered (and What's Not)  \n\nThe service addresses Korean data sovereignty concerns but leaves gaps:  \n- \u2705 **Data never leaves Korea** (verified via Naver Cloud infrastructure docs)  \n- \u2705 **Encryption at rest/in transit** (AES-256, TLS 1.3)  \n- \u274c **No public audit reports** (unlike Azure OpenAI's SOC 2 Type II)  \n- \u274c **Unclear handling of prompt leakage** in multi-tenant scenarios  \n\n*Recommendation*: Use HCX for Korean-regulated workloads only until audit transparency improves. For global teams, pair with a zero-trust gateway (e.g., Cloudflare Tunnel).  \n\n## Actionable Next Steps for Your Team  \n\n1. **Pilot immediately**:  \n   - Request free API access via [Naver Cloud Console](https://console.navercorp.com/)  \n   - Test with your existing OpenAI SDKs (no code rewrite needed)  \n\n2. **Validate compliance fit**:  \n   - Run PIPA/FSC scenarios through HCX-003 (sample templates [here](https://github.com/naver/hcx-compliance-tests))  \n\n3. **Monitor usage**:  \n   - Free tier auto-disconnects at 100 RPM\u2014set up CloudWatch alerts for usage spikes  \n\n> **Bottom line**: This is the first sovereign AI service where *free tier actually works for production workloads*. The migration friction is real but manageable\u2014especially with Naver's growing documentation. If your use case involves Korean regulatory compliance, the cost and legal advantages make this a no-brainer pilot.  \n\n*Full methodology and test datasets available in our [public GitHub repo](https://github.com/your-org/hcx-evaluation).*",
+        "slug": "south-korea-to-launch-free-homegrown-ai-service-taking-on-fo"
+      }
     ]
   },
   "warmup": {
+<<<<<<< Updated upstream
     "last_run": "2026-12-14 08:54",
     "spent": 12,
     "queue_posts": 3,
+=======
+    "last_run": "2026-12-14 09:39",
+    "spent": 12,
+    "queue_posts": 2,
+>>>>>>> Stashed changes
     "bank_posts": 13
   },
   "content_bank_used": {

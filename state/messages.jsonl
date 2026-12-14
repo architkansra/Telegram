@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:49:04Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:49:04Z"}
 {"type": "new_day", "id": "2026-12-14", "work": "2026-12-14", "detail": "naya posting circle shuru - kal ka score: 7 posted, 0 failed", "ts": "2026-12-14T00:49:49Z"}
@@ -7,6 +8,8 @@
 {"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (11020 chars)", "ts": "2026-12-14T00:55:07Z"}
 =======
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T00:58:13Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:58:13Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:58:13Z"}
 {"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-14T00:58:53Z"}
@@ -290,6 +293,7 @@
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin", "ts": "2026-12-14T06:19:44Z"}
 {"type": "bank_bake_reject", "id": "itchio", "work": "itchio", "detail": "evergreen draft gate pass nahi hua - freezer skip: Prompt packs", "ts": "2026-12-14T06:20:40Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 12/80, queue total 1, bank total 13", "ts": "2026-12-14T06:20:40Z"}
+<<<<<<< Updated upstream
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T08:23:37Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T08:23:37Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T08:23:37Z"}
@@ -398,3 +402,122 @@
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T08:53:57Z"}
 {"type": "bank_bake_reject", "id": "itchio", "work": "itchio", "detail": "evergreen draft gate pass nahi hua - freezer skip: Notion-style templates", "ts": "2026-12-14T08:54:01Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 12/80, queue total 3, bank total 13", "ts": "2026-12-14T08:54:01Z"}
+=======
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T09:18:54Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T09:18:54Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T09:18:54Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: South Korea to launch free homegrown AI service ta - 6h window, sab content works isko use karenge", "ts": "2026-12-14T09:18:54Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T09:20:10Z"}
+{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-14T09:22:47Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): South Korea to launch free homegrown AI service ta", "ts": "2026-12-14T09:22:47Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4464 -> 4322 chars)", "ts": "2026-12-14T09:23:34Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:23:53Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: South Korea to launch free homegrown AI service taking on fo) - post BLOCK", "ts": "2026-12-14T09:24:06Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: South Korea to launch free homegrown AI service ta", "ts": "2026-12-14T09:24:06Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): South Korea to launch free homegrown AI service ta", "ts": "2026-12-14T09:24:06Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: AI-driven cyberattacks could trigger global digita - 6h window, sab content works isko use karenge", "ts": "2026-12-14T09:24:06Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:24:23Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T09:24:47Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T09:24:47Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: AI-driven cyberattacks could trigger global digital outages,) - post BLOCK", "ts": "2026-12-14T09:24:58Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI-driven cyberattacks could trigger global digita", "ts": "2026-12-14T09:24:58Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI-driven cyberattacks could trigger global digita", "ts": "2026-12-14T09:24:58Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:25:10Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-14T09:25:21Z"}
+{"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: As 2027 nears, fears of an AI bubble burst have wa - 6h window, sab content works isko use karenge", "ts": "2026-12-14T09:25:21Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:25:34Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T09:25:56Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T09:25:56Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: As 2027 nears, fears of an AI bubble burst have waned but no) - post BLOCK", "ts": "2026-12-14T09:26:07Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: As 2027 nears, fears of an AI bubble burst have wa", "ts": "2026-12-14T09:26:07Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): As 2027 nears, fears of an AI bubble burst have wa", "ts": "2026-12-14T09:26:07Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:26:24Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-14T09:26:34Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Companies Got Workers to Use AI. Now They’re Wonde - 6h window, sab content works isko use karenge", "ts": "2026-12-14T09:26:34Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:26:54Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T09:27:10Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T09:27:10Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Companies Got Workers to Use AI. Now They’re Wondering Where) - post BLOCK", "ts": "2026-12-14T09:27:22Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Companies Got Workers to Use AI. Now They’re Wonde", "ts": "2026-12-14T09:27:22Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Companies Got Workers to Use AI. Now They’re Wonde", "ts": "2026-12-14T09:27:22Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:27:39Z"}
+{"type": "bank_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI workflows", "ts": "2026-12-14T09:27:52Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: Young viewers are losing interest in AI-made conte - 6h window, sab content works isko use karenge", "ts": "2026-12-14T09:27:52Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:28:06Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T09:28:23Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T09:28:23Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: Young viewers are losing interest in AI-made content) - post BLOCK", "ts": "2026-12-14T09:28:33Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Young viewers are losing interest in AI-made conte", "ts": "2026-12-14T09:28:33Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Young viewers are losing interest in AI-made conte", "ts": "2026-12-14T09:28:33Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:28:44Z"}
+{"type": "bank_bake_reject", "id": "wordpress", "work": "wordpress", "detail": "evergreen draft gate pass nahi hua - freezer skip: Agent pipelines", "ts": "2026-12-14T09:28:58Z"}
+{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: I’m leaving Canonical and planning to support open - 6h window, sab content works isko use karenge", "ts": "2026-12-14T09:28:58Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:29:09Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:29:19Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (928 -> 911 chars)", "ts": "2026-12-14T09:29:19Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: I’m leaving Canonical and planning to support open source so) - post BLOCK", "ts": "2026-12-14T09:29:28Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: I’m leaving Canonical and planning to support open", "ts": "2026-12-14T09:29:28Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): I’m leaving Canonical and planning to support open", "ts": "2026-12-14T09:29:28Z"}
+{"type": "campaign_start", "id": "medium", "work": "medium", "detail": "topic: I turned my hometown into a 144 km² open world by  - 6h window, sab content works isko use karenge", "ts": "2026-12-14T09:29:28Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:29:46Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T09:29:58Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T09:29:58Z"}
+{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: I turned my hometown into a 144 km² open world by talking to) - post BLOCK", "ts": "2026-12-14T09:30:10Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: I turned my hometown into a 144 km² open world by ", "ts": "2026-12-14T09:30:10Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): I turned my hometown into a 144 km² open world by ", "ts": "2026-12-14T09:30:10Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:30:37Z"}
+{"type": "bank_bake_reject", "id": "medium", "work": "medium", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation playbooks", "ts": "2026-12-14T09:32:14Z"}
+{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி - 6h window, sab content works isko use karenge", "ts": "2026-12-14T09:32:14Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:32:28Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T09:32:43Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T09:32:43Z"}
+{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி) - post BLOCK", "ts": "2026-12-14T09:32:53Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி", "ts": "2026-12-14T09:32:53Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி", "ts": "2026-12-14T09:32:53Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:33:01Z"}
+{"type": "bank_bake_reject", "id": "mastodon", "work": "mastodon", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation tips", "ts": "2026-12-14T09:33:15Z"}
+{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: OSS Potluck Party Winner Is... 🏆🐈 [necoz] - 6h window, sab content works isko use karenge", "ts": "2026-12-14T09:33:15Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:33:26Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:33:41Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T09:33:41Z"}
+{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: OSS Potluck Party Winner Is... 🏆🐈 [necoz]) - post BLOCK", "ts": "2026-12-14T09:33:58Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: OSS Potluck Party Winner Is... 🏆🐈 [necoz]", "ts": "2026-12-14T09:33:58Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): OSS Potluck Party Winner Is... 🏆🐈 [necoz]", "ts": "2026-12-14T09:33:58Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:34:06Z"}
+{"type": "bank_bake_reject", "id": "nostr", "work": "nostr", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation tips", "ts": "2026-12-14T09:34:18Z"}
+{"type": "campaign_start", "id": "buttondown", "work": "buttondown", "detail": "topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி - 6h window, sab content works isko use karenge", "ts": "2026-12-14T09:34:18Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:34:47Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T09:35:03Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T09:35:03Z"}
+{"type": "last_brain_guard", "id": "kilo", "work": "kilo", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-14T09:35:22Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:35:40Z"}
+{"type": "gate_reject", "id": "buttondown", "work": "buttondown", "detail": "final gate reject (topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி) - post BLOCK", "ts": "2026-12-14T09:35:50Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி", "ts": "2026-12-14T09:35:50Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி", "ts": "2026-12-14T09:35:50Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:36:08Z"}
+{"type": "bank_bake_reject", "id": "buttondown", "work": "buttondown", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation roundup", "ts": "2026-12-14T09:36:18Z"}
+{"type": "campaign_start", "id": "telegram_channel", "work": "telegram_channel", "detail": "topic: 🐾 DEV Pet Corner #10: Show Us Your Pets! [discuss] - 6h window, sab content works isko use karenge", "ts": "2026-12-14T09:36:18Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:36:31Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:36:39Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (420 -> 349 chars)", "ts": "2026-12-14T09:36:39Z"}
+{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: 🐾 DEV Pet Corner #10: Show Us Your Pets! [discuss]) - post BLOCK", "ts": "2026-12-14T09:36:50Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: 🐾 DEV Pet Corner #10: Show Us Your Pets! [discuss]", "ts": "2026-12-14T09:36:50Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): 🐾 DEV Pet Corner #10: Show Us Your Pets! [discuss]", "ts": "2026-12-14T09:36:50Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:36:59Z"}
+{"type": "bank_bake_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "evergreen draft gate pass nahi hua - freezer skip: Tool recommendations", "ts": "2026-12-14T09:37:09Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:37:25Z"}
+{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T09:37:43Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T09:37:43Z"}
+{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி) - post BLOCK", "ts": "2026-12-14T09:37:52Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி", "ts": "2026-12-14T09:37:52Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:38:05Z"}
+{"type": "bank_bake_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "evergreen draft gate pass nahi hua - freezer skip: Book deals for creators", "ts": "2026-12-14T09:38:10Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:38:34Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:38:46Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4434 -> 4366 chars)", "ts": "2026-12-14T09:38:46Z"}
+{"type": "gate_reject", "id": "itchio", "work": "itchio", "detail": "final gate reject (topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி) - post BLOCK", "ts": "2026-12-14T09:38:55Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி", "ts": "2026-12-14T09:38:55Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T09:39:19Z"}
+{"type": "bank_bake_reject", "id": "itchio", "work": "itchio", "detail": "evergreen draft gate pass nahi hua - freezer skip: Prompt packs", "ts": "2026-12-14T09:39:26Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 12/80, queue total 2, bank total 13", "ts": "2026-12-14T09:39:26Z"}
+>>>>>>> Stashed changes
