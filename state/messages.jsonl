@@ -1,6 +1,3 @@
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:41:57Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:41:57Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:42:07Z"}
 {"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:42:27Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:42:27Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: When will AI start improving itself recursively? -", "ts": "2026-12-13T18:42:37Z"}
@@ -398,3 +395,6 @@
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T00:49:04Z"}
 {"type": "new_day", "id": "2026-12-14", "work": "2026-12-14", "detail": "naya posting circle shuru - kal ka score: 7 posted, 0 failed", "ts": "2026-12-14T00:49:49Z"}
 {"type": "new_day", "id": "2026-12-14", "work": "2026-12-14", "detail": "naya posting circle shuru - kal ka score: 7 posted, 0 failed", "ts": "2026-12-14T00:51:23Z"}
+{"type": "new_day", "id": "2026-12-14", "work": "2026-12-14", "detail": "naya posting circle shuru - kal ka score: 7 posted, 0 failed", "ts": "2026-12-14T00:53:24Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-14T00:55:03Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "30-min master report ready (11020 chars)", "ts": "2026-12-14T00:55:07Z"}
