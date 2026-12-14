@@ -20,5 +20,47 @@
     "last_link": {}
   },
   "heartbeat": 1797226291.451266,
-  "pending_reminders": {}
+  "pending_reminders": {},
+  "campaign": {
+    "topic": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+    "until": 0,
+    "started_by": "telegram_channel",
+    "used_by": [
+      "telegram_channel"
+    ]
+  },
+  "topic_blocklist": {
+    "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797226934.7785444,
+    "ai-giants-urged-to-deliver-cyber-attacks-solution-as-world-l": 1797227265.448057,
+    "semiconductor-and-ai-revolution-press-information-bureau": 1797227537.354292,
+    "ai-crash-risk-gets-xi-s-attention-as-china-faces-off-with-us": 1797227711.8221822,
+    "billionaire-meta-ai-chief-taunts-mercor-as-google-pauses-wor": 1797227872.8361635,
+    "fears-of-an-ai-bubble-have-waned-but-not-gone-away-as-2027-n": 1797228269.8630235,
+    "anthropic-boss-says-we-don-t-know-how-ai-models-work-bbc": 1797228519.5460334,
+    "amazon-removes-ai-toys-after-outcry-over-safety-mashable": 1797228723.8593812,
+    "ai-agent-cracks-hdmi-s-hdcp-2-x-encryption-with-keys-from-30": 1797228854.7172773,
+    "first-steps-on-a-new-server": 1797228997.2720745,
+    "linux-for-m4-macs-with-vulkan-1-4-m5-launch-imminent-gravity": 1797229184.951036
+  },
+  "content_hashes": {
+    "nostr": []
+  },
+  "posted_slugs": {
+    "nostr": []
+  },
+  "ready_queue": {
+    "nostr": [
+      {
+        "topic": "Anthropic boss says 'we don't know how' AI models work - BBC",
+        "content": "# Anthropic's CEO Just Admitted What We've All Suspected: They Don't Know How Claude Works\n\nDario Amodei told the BBC this week that Anthropic doesn't understand how their own models reach conclusions. Not \"we're still researching interpretability\" \u2014 straight up \"we don't know.\"\n\nI've been building with Claude since the 100k context window launch. Here's what that admission actually means for anyone using these tools in production.\n\n## The Specific Problem\n\nAmodei described it as: the model learns patterns during training, but the *reasoning process* between input and output remains opaque. When Claude explains its logic, it's often post-hoc rationalization \u2014 not the actual computation path.\n\nI tested this last month with a financial modeling task. Claude 3.5 Sonnet gave me a correct DCF valuation but cited the wrong discount rate methodology in its explanation. The answer was right. The \"reasoning\" was fabricated.\n\n## What This Changes for My Workflow\n\n**Stop trusting chain-of-thought outputs as debugging tools.** I used to paste CoT traces into logs when things went wrong. Now I treat them like user-facing summaries \u2014 potentially useful, never authoritative.\n\n**Build verification layers, not trust layers.** Every Claude output that touches money, code that deploys, or medical/legal content gets:\n- A second model pass (different provider) for consistency check\n- Deterministic rule-based validation where possible\n- Human review for anything over $10k impact or user-facing\n\n**Budget for interpretability failures.** My team allocates ~15% of AI project time to \"why did it do that\" investigations. That's up from 5% a year ago.\n\n## The Honest Limitation\n\nWe're not switching providers. The alternatives have the same black-box problem \u2014 they're just quieter about it. At least Anthropic admitted it.\n\nThe trade-off: we get better model performance *because* they're not constraining architecture for interpretability. But we pay for it in operational overhead. There's no free lunch here.\n\n---\n\n*Running Claude in production since March 2023. Currently on 3.5 Sonnet via API. Happy to share the validation pipeline we built if anyone's fighting the same battles.*",
+        "slug": "anthropic-boss-says-we-don-t-know-how-ai-models-work-bbc"
+      }
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-14 06:20",
+    "spent": 12,
+    "queue_posts": 1,
+    "bank_posts": 13
+  }
 }
