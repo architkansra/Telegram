@@ -1,8 +1,14 @@
 name: fill
 
+# R220b: continuous fill, anti-violation 10-min pause (prospect jaisa pattern).
+# - GitHub hard floor 5 min; hum 10 min (8,18,28,... — prospect 3,13,23... se
+#   no-collision, bot 17/47 se door, top-of-hour load se door)
+# - Run cap 12 min + budget 40 = ~60% worst duty cycle = scheduled batches,
+#   NOT keep-alive. Agli run bache hue kaam uthati hai (cursor/budget progressive).
+
 on:
   schedule:
-    - cron: "5,20,35,50 * * * *"
+    - cron: "8,18,28,38,48,58 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +21,7 @@ concurrency:
 jobs:
   fill:
     runs-on: ubuntu-latest
-    timeout-minutes: 24
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,9 +41,9 @@ jobs:
       - name: Continuous fill (queue + bank top-up)
         run: python warmup.py
         env:
-          WARMUP_BUDGET: "80"
+          WARMUP_BUDGET: "40"
           WARMUP_SLEEP: "2"
-          PAUSE_FILL_MINUTES: "18"
+          PAUSE_FILL_MINUTES: "9"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}
