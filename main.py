@@ -619,6 +619,58 @@ async def manager_cmd(update, context) -> None:
         await update.message.reply_text(f"❌ Manager fail hua: {type(exc).__name__} - bomb ledger me likh diya")
 
 
+async def _maybe_lead_magnet(update: Update, bot, text: str) -> None:
+    """Lead magnet (R225, video-lesson): koi bhi DM me 'FREE'/'GUIDE' likhe
+    to Zero-Cost AI Earning Guide ka pehla chapter bhejo. Sirf private chat,
+    channel/group posts trigger nahi karte. 1 user = 1 delivery/48h."""
+    import re as _re
+
+    chat = update.effective_message.chat
+    if getattr(chat, "type", "") != "private":
+        return
+    if not _re.search(r"\b(free|guide)\b", text.lower()):
+        return
+    import state_store
+    import errorbox
+
+    state = state_store.load()
+    uid = str(update.effective_user.id) if update.effective_user else "?"
+    leads = state.setdefault("lead_magnet_sent", {})
+    import time as _time
+
+    if _time.time() - leads.get(uid, 0) < 48 * 3600:
+        return
+    leads[uid] = _time.time()
+    if len(leads) > 2000:
+        cutoff = _time.time() - 30 * 24 * 3600
+        for k in [k for k, v in leads.items() if v < cutoff][:500]:
+            leads.pop(k, None)
+    state_store.save(state)
+    chapter = ""
+    try:
+        import pathlib
+
+        p = pathlib.Path(__file__).parent / "products" / "zero-cost-ai-earning-guide" / "GUIDE.md"
+        if p.exists():
+            chapter = p.read_text(encoding="utf-8")[:3600]
+    except Exception as exc:
+        errorbox.record_error("lead_magnet", f"guide read fail: {type(exc).__name__}")
+    if not chapter:
+        chapter = "Guide chapter abhi load nahi hua - thodi der me 'FREE' dobara bhejo."
+    try:
+        await update.message.reply_text(
+            "\U0001f4d5 Zero-Cost AI Earning Guide - pehla chapter (FREE):\n\n" + chapter
+        )
+        errorbox.record_event(
+            "lead_magnet_dm", "telegram", f"free chapter bheja user {uid[:6]}*** (48h dedupe on)"
+        )
+    except Exception as exc:
+        errorbox.record_error(
+            "lead_magnet", f"DM fail: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="user dobara FREE likhega",
+        )
+
+
 async def _dispatch_command(update: Update, bot, text: str) -> None:
     from types import SimpleNamespace
 
@@ -677,6 +729,8 @@ async def process_update(update: Update, bot) -> None:
         text = update.effective_message.text
         if text.startswith("/"):
             await _dispatch_command(update, bot, text)
+        else:
+            await _maybe_lead_magnet(update, bot, text)
 
 
 def build_agents(jobs: dict) -> list:

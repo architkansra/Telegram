@@ -3759,6 +3759,18 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R225 (2026-12-15) — LEAD-MAGNET FUNNEL WIRED (R224 video-lesson #3)
+
+**Order**: "kardo" — lead-magnet CTA loop wire karne ki approval.
+
+**Kya bana**:
+1. **Channel CTA** (executors.py): `_with_channel_cta()` — har telegram_channel post ke end me hook: "🎁 FREE chapter: hamare bot ko 'FREE' likh bhejo — Zero-Cost AI Earning Guide ka pehla chapter turant DM me." Dupe-safe (agar draft me "FREE chapter"/"FREE' likh" already hai to skip; "free tools" jaise words false-positive nahi).
+2. **FREE handler** (main.py): `_maybe_lead_magnet()` — private DM me /\b(free|guide)\b/ → GUIDE.md ka pehla 3600 chars reply. Guards: sirf private chat (channel/group ignore), 48h per-user dedupe (`state.lead_magnet_sent` map, 2000+ pe 30d-cutoff prune), guide file missing fallback message, `lead_magnet_dm` event + fail error log.
+
+**Tests**: py_compile pass; CTA append/dupe/false-positive 3 cases PASS; regex PASS (FREE/guide/GUIDE PLEASE match, 'freedom' no); state roundtrip PASS.
+
+**Note**: CTA kaam tabhi karega jab GUIDE upload ho jaye (SHOP link abhi pending) — DM chapter already live chalega kyunki GUIDE.md repo me hai. Approval flow untouched (buttons callback path pe asar nahi).
+
 ## R224 (2026-12-15) — YOUTUBE HANDS-FREE EARNING STUDY (5/5 videos) + MARKETING LESSONS
 
 **Order**: "dhundo hands free earn money youtube pe dekho sab and find best one... sara youtube dekh dalo including marketing as well like billionaire ka rasta free may nikalo"

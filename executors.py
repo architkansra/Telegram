@@ -769,8 +769,22 @@ async def _send_channel(text: str) -> str:
     )
 
 
+_CHANNEL_CTA = (
+    "\n\n\U0001f381 FREE chapter: hamare bot ko 'FREE' likh bhejo \u2014 "
+    "Zero-Cost AI Earning Guide ka pehla chapter turant DM me."
+)
+
+
+def _with_channel_cta(text: str) -> str:
+    """Lead-magnet CTA (R225): har channel post ke end me FREE-chapter hook.
+    Dupe-safe: agar draft me pehle se CTA hai to dobara nahi lagta."""
+    if "FREE chapter" in text[-300:] or "FREE' likh" in text:
+        return text
+    return text.rstrip() + _CHANNEL_CTA
+
+
 async def exec_telegram_channel(proposal: Proposal) -> str:
-    result = await _send_channel(proposal.payload.get("content", proposal.body))
+    result = await _send_channel(_with_channel_cta(proposal.payload.get("content", proposal.body)))
     path = await _archive(proposal)
     return _archived(result, path)
 
