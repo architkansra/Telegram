@@ -3,20 +3,20 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797254816.0877218,
-    "social": 1797241174.0066288,
-    "article": 1797241174.0066288,
-    "devto": 1797241174.0066288,
-    "bluesky": 1797241174.0066288,
-    "mastodon": 1797241174.0066288,
-    "nostr": 1797241174.0066288,
-    "hashnode": 1797241174.0066288,
-    "pinterest": 1797241174.0066288,
-    "medium": 1797241174.0066288,
-    "telegram_channel": 1797241174.0066288,
-    "affiliate_deals": 1797254816.0877218,
-    "telegraph": 1797254816.0877218,
-    "stars_paid_media": 1797254816.0877218,
+    "report": 1797331017.891194,
+    "social": 0,
+    "article": 0,
+    "devto": 0,
+    "bluesky": 0,
+    "mastodon": 0,
+    "nostr": 0,
+    "hashnode": 0,
+    "pinterest": 0,
+    "medium": 0,
+    "telegram_channel": 0,
+    "affiliate_deals": 0,
+    "telegraph": 0,
+    "stars_paid_media": 0,
     "wordpress": 1797254816.0877218,
     "buttondown": 1797254816.0877218,
     "star_subscriptions": 1797254816.0877218
@@ -24,62 +24,16 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "today": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "counts": {
-      "report": 2,
-      "social": 1,
-      "article": 1,
-      "devto": 1,
-      "bluesky": 1,
-      "mastodon": 1,
-      "nostr": 1,
-      "hashnode": 1,
-      "pinterest": 1,
-      "medium": 1,
-      "telegram_channel": 1,
-      "affiliate_deals": 1,
-      "telegraph": 1,
-      "stars_paid_media": 1,
-      "wordpress": 1,
-      "buttondown": 1,
-      "star_subscriptions": 1
+      "report": 1
     },
-    "posted": {
-      "social": 1,
-      "article": 1,
-      "devto": 1,
-      "bluesky": 1,
-      "telegram_channel": 1,
-      "telegraph": 1,
-      "wordpress": 1
-    },
-    "failed": {
-      "hashnode": 1
-    },
-    "draft": {
-      "buttondown": 1
-    },
-    "last_link": {
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnf7y7ws2q",
-      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2154",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4mnqrufqn26",
-      "telegram_channel": "https://t.me/saanchitagents/18",
-      "telegraph": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-14",
-      "wordpress": "https://saanchitagents.wordpress.com/2026/12/14/how-i-put-a-content-pipeline-on-autopilot/"
-    },
-    "last_result_ts": {
-      "social": "2026-12-14T09:40:52Z",
-      "article": "2026-12-14T09:41:12Z",
-      "devto": "2026-12-14T09:46:11Z",
-      "bluesky": "2026-12-14T09:47:20Z",
-      "hashnode": "2026-12-14T10:02:20Z",
-      "telegram_channel": "2026-12-14T10:08:41Z",
-      "telegraph": "2026-12-14T13:42:04Z",
-      "wordpress": "2026-12-14T13:49:57Z",
-      "buttondown": "2026-12-14T13:55:10Z"
-    }
+    "posted": {},
+    "failed": {},
+    "draft": {},
+    "last_link": {}
   },
-  "heartbeat": 1797254810.59778,
+  "heartbeat": 1797331012.4442885,
   "pending_reminders": {},
   "content_hashes": {
     "social": [
