@@ -1,21 +1,21 @@
-📊 MASTER REPORT — 16 Dec 2026, 01:26 IST (har ghanta, sab merged) | build 8c5cf05
+📊 MASTER REPORT — 16 Dec 2026, 02:26 IST (har ghanta, sab merged) | build ed2ada1
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
    • Aaj posted: 4 | failed: 2
-   • 🧮 Engines: bot 26m | fill ? | posting ON
+   • 🧮 Engines: bot 31m | fill ? | posting ON
    • 📦 Tanki: queue 5 + bank 18 fresh
-   • 🧠 Brains zinda: 9/31 (cooldown me 22)
-   • 💣 Bombs 24h: 379 | Manual: 12
+   • 🧠 Brains zinda: 10/31 (cooldown me 21)
+   • 💣 Bombs 24h: 372 | Manual: 12
    ⚠️ ACTION:
       → manual kaam 12 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (26 min pehle run)
-⚙️ Last Actions: in_progress, 37 min pehle
-🔁 Runs 24h: 0 ok / 17 fail / 12 cancel (24h) - 🔴 failures dekho
+🤖 Bot: ALIVE (31 min pehle run)
+⚙️ Last Actions: in_progress, 42 min pehle
+🔁 Runs 24h: 0 ok / 16 fail / 13 cancel (24h) - 🔴 failures dekho
 ⏳ Queued: 0
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
@@ -23,20 +23,20 @@
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
 🧠 Brain 24h: sab theek ✅
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 379 errors (brain x139, no_draft x105, auditor x51) - auto-heal/repost cycle me
+🧯 Error budget (24h): 372 errors (brain x141, no_draft x99, auditor x42) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 37 min purani - 15-min cycle miss ho raha hai
+   🔴 watchdog report 42 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 12 (/reminders se list)
-   🔴 bomb tracker 37 min purani - rebuild nahi ho raha
+   🔴 bomb tracker 42 min purani - rebuild nahi ho raha
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -44,8 +44,8 @@
    🔴 hashnode (5/day): 0✓/1✗
    🔴 wordpress (every 1d): 0✓/1✗
    🟢 Theek: devto (6/day), telegraph (4/day), bluesky (6/day), telegram_channel (5/day)
-   🔗 devto (6/day): 1✓ - https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-4o
-   🔗 telegraph (4/day): 1✓ - https://telegra.ph/Online-earning-basics-12-15
+   🔗 devto (6/day): 1✓ - https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-58
+   🔗 telegraph (4/day): 1✓ - https://telegra.ph/Online-earning-basics-12-15-2
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -130,24 +130,24 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 01:26 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 5/33 | Round: 161
+Updated: 02:26 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 5/33 | Round: 161
 
 ### apillmfree
-1. Add a mandatory "Pre-Post Content Validator" step that runs a lightweight AI check on every draft for spam keywords, broken links, and tone consistency before it hits the publish API, ensuring zero low-quality posts.
-2. Implement a "Duplicate Detection Filter" that checks the new post's title and first 50 words against the last 100 posts across all 21 works to prevent repetitive content penalties from search engines.
-3. Set up an "API Health Monitor" that pings each platform's status endpoint every 15 minutes and automatically pauses posting to that specific network if it returns a 5xx error, preventing failed posts from cluttering the feed.
-Most broken right now: The lack of pre-publish validation means errors like broken links or spammy content are only caught after posting, requiring manual cleanup later.
+1. Implement a pre-flight content hash check against the last 10 posts to instantly reject duplicate or near-duplicate content before it hits the API, ensuring zero repetitive spam.
+2 Add a mandatory "keyword relevance" filter that scans the target site's recent headlines to ensure the new post's topic aligns with current trends, preventing irrelevant or outdated posts.
+3 Integrate a lightweight sentiment and grammar validator that runs locally on the generated text to catch obvious errors or awkward phrasing before the final submission step.
+Most broken right now: The lack of immediate feedback loops means errors or low-quality posts might slip through until the next audit cycle, so real-time validation is the critical missing piece.
 ### blockrun
-1️⃣ AI‑guard: real‑time anomaly detection that kills any post before it goes live if the pattern looks off.  
-2️⃣ Auto‑content validator: quick duplicate/spam check on each piece using hash & keyword rules, auto‑rejects bad content.  
+1. Pre-post auto-validator: har draft ko publish se pehle bot scan karega banned words, missing affiliate tags, aur dead links (HEAD request); fail hone par directly quarantine, koi manual approval nahi.
+2. Random dual-brain cross-sign: post karne se pehle 33 brains mein se koi 2 random brains same content ko parse karke digitally sign karein; agar dono ka output match nahi kare to auto-hold, bina human step ke.
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔔 PENDING MANUAL: 12 items (0 remind hone wale)
-   • [fix_order] [live:telegram_channel] Replace the script tag with the actual text content of the Telegra
+   • [fix_order] [live:telegram_channel] Replace the script tag with the actual text content of the post (e
    • [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN
-   • [fix_order] [live:telegraph] Complete the final sentence (e.g., '...run it for ninety days before eval
-   • [fix_order] [live:devto] Complete the final sentence and add a concluding remark to ensure the post is
+   • [fix_order] [live:telegraph] Remove the AI disclosure line and the repetitive 'Membership sites' bulle
+   • [fix_order] [live:devto] Complete the cut-off sentence and ensure the full article is published withou
    • [setup] medium: setup/secret fail - secrets missing: MEDIUM_TOKEN
    • [key] medium: secret MEDIUM_TOKEN missing - add karo
    +6 more (/reminders)
