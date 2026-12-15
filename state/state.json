@@ -12,7 +12,8 @@
     "nostr": 1797373046.1700954,
     "hashnode": 1797373046.1700954,
     "pinterest": 1797373046.1700954,
-    "medium": 1797373046.1700954
+    "medium": 1797373046.1700954,
+    "telegram_channel": 1797373046.1700954
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -28,12 +29,14 @@
       "nostr": 1,
       "hashnode": 1,
       "pinterest": 1,
-      "medium": 1
+      "medium": 1,
+      "telegram_channel": 1
     },
     "posted": {
       "article": 1,
       "devto": 1,
-      "bluesky": 1
+      "bluesky": 1,
+      "telegram_channel": 1
     },
     "failed": {
       "hashnode": 1
@@ -41,13 +44,15 @@
     "draft": {},
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2869",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qj7calqj2z"
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qj7calqj2z",
+      "telegram_channel": "https://t.me/saanchitagents/27"
     },
     "last_result_ts": {
       "article": "2026-12-15T22:27:18Z",
       "devto": "2026-12-15T22:36:03Z",
       "bluesky": "2026-12-15T22:36:37Z",
-      "hashnode": "2026-12-15T22:40:03Z"
+      "hashnode": "2026-12-15T22:40:03Z",
+      "telegram_channel": "2026-12-15T22:43:13Z"
     }
   },
   "heartbeat": 1797373040.8873131,
@@ -67,6 +72,10 @@
     ],
     "hashnode": [
       "4b07a62d3ea1e1d2"
+    ],
+    "telegram_channel": [
+      "7ad5529ee725d055",
+      "a035ab5cddaf7c13"
     ]
   },
   "content_bank_used": {
@@ -81,6 +90,9 @@
     "hashnode": [
       "developer-productivity-with-ai",
       "ai-agent-workflows"
+    ],
+    "telegram_channel": [
+      "three-automation-habits"
     ]
   },
   "posted_slugs": {
@@ -92,6 +104,9 @@
     ],
     "hashnode": [
       "developer-productivity-with-ai"
+    ],
+    "telegram_channel": [
+      "3-automation-habits-that-compound-like-interest"
     ]
   },
   "campaign": {
@@ -102,7 +117,8 @@
       "devto",
       "bluesky",
       "nostr",
-      "hashnode"
+      "hashnode",
+      "telegram_channel"
     ]
   },
   "ready_queue": {
