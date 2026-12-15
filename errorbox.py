@@ -266,12 +266,21 @@ def record_event(kind: str, work: str, detail: str = "") -> None:
 
 
 def load_messages(limit: int = 40) -> list:
+    out = []
     try:
         with open(MESSAGES_PATH, encoding="utf-8") as handle:
             lines = handle.readlines()
-        return [json.loads(line) for line in lines[-limit:] if line.strip()]
-    except Exception:
+    except OSError:
         return []
+    for line in lines[-limit:]:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            continue
+    return out
 
 
 def missed_works(state: dict, agents: list) -> list:
@@ -418,12 +427,21 @@ async def check_earnings(state: dict) -> list:
 
 
 def load_errors(limit: int = 30) -> list:
+    out = []
     try:
         with open(ERRORS_PATH, encoding="utf-8") as handle:
             lines = handle.readlines()
-        return [json.loads(line) for line in lines[-limit:] if line.strip()]
-    except Exception:
+    except OSError:
         return []
+    for line in lines[-limit:]:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            continue
+    return out
 
 
 def rebuild_daily_bomb_file() -> str:
