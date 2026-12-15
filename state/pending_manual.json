@@ -2,12 +2,12 @@
   "items": [
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Replace the script tag with the actual text content of the post (e.g., the article summary or headline) and remove the raw HTML script eleme",
+      "title": "[live:telegram_channel] Replace with actual Telegram post content (text, media, link) or properly rendered embed",
       "category": "fix_order",
       "since": "2026-12-15T13:30:39Z",
       "last_reminded": 1797344766.7724376,
       "status": "open",
-      "last_seen": "2026-12-15T19:59:16Z"
+      "last_seen": "2026-12-15T20:59:08Z"
     },
     {
       "id": "user:9a955c98630e",
@@ -20,21 +20,21 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the AI disclosure line and the repetitive 'Membership sites' bullet; rewrite the intro to be more specific and less generic.",
+      "title": "[live:telegraph] Remove the AI disclaimer and rewrite the content to include specific, real-world examples or personal anecdotes to make it sound more human ",
       "category": "fix_order",
       "since": "2026-12-15T11:33:51Z",
       "last_reminded": 1797344766.7724376,
       "status": "open",
-      "last_seen": "2026-12-15T20:02:48Z"
+      "last_seen": "2026-12-15T20:58:04Z"
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Complete the cut-off sentence and ensure the full article is published without truncation.",
+      "title": "[live:devto] Complete the final sentence regarding the cron job/invoice automation and ensure the rest of the article is present and properly formatted.",
       "category": "fix_order",
       "since": "2026-12-15T11:24:31Z",
       "last_reminded": 1797333944.0446403,
       "status": "open",
-      "last_seen": "2026-12-15T20:03:05Z"
+      "last_seen": "2026-12-15T20:58:20Z"
     },
     {
       "id": "user:097d8d53381b",
@@ -288,6 +288,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-15T20:56:40Z",
+  "updated": "2026-12-15T21:00:17Z",
   "last_digest": 1797344766.7714124
 }
