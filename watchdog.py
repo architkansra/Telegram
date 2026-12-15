@@ -396,7 +396,30 @@ def commit_files() -> None:
         record_error(f"watchdog push fail: {(push.stderr or '')[:120]} - 15-min report repo me nahi pahunchi")
 
 
+def bot_run_active() -> bool:
+    """R238 fix: koi bot run zinda hai to resurrect MAT karo.
+    Root cause (timestamp forensics): naya dispatch purane running bot run ko
+    cancel karta hai (GitHub dispatch behavior) - heartbeat kabhi complete
+    nahi hota, aur 26-min guillotine loop banta hai. Guard: active run ho to
+    dispatch skip - run ko complete hone do."""
+    try:
+        proc = subprocess.run(
+            ["gh", "api", "repos/{owner}/{repo}/actions/workflows/bot.yml/runs?per_page=1"],
+            capture_output=True, text=True, timeout=30,
+            env={**os.environ, "GH_TOKEN": os.environ.get("GITHUB_TOKEN", "") or os.environ.get("GH_TOKEN", "")},
+        )
+        if proc.returncode != 0:
+            return False
+        runs = json.loads(proc.stdout).get("workflow_runs", [])
+        return any(r.get("status") in {"in_progress", "queued", "waiting", "pending"} for r in runs)
+    except Exception:
+        return False
+
+
 def resurrect() -> bool:
+    if bot_run_active():
+        print("WATCHDOG: bot run already active - dispatch skip (run ko complete hone do)")
+        return True
     env = {**os.environ, "GH_TOKEN": os.environ.get("GITHUB_TOKEN", "") or os.environ.get("GH_TOKEN", "")}
     proc = subprocess.run(
         ["gh", "workflow", "run", "bot.yml", "--ref", BRANCH],

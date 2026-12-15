@@ -3759,6 +3759,29 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R238 (2026-12-15) — 🚨 26-MIN GUILLOTINE ROOT CAUSE + FIX (bot 11h se stalled tha) + FILL ENGINE JINDA
+
+**User order**: "sabse pehle apne saare kaam niptao, then manual." — Ye round wahi tha: apna kaam = bot khud zinda.
+
+### Forensics (timestamp analysis)
+- Bot runs 9+ ghante se CANCELLED (26-min ya 58-80 min durations), heartbeat 11h stale = posting ~11h stalled
+- Cancel timing EXACT naye dispatch ke barabar: run 23:32 start → 23:58:54 cancel; naya run 23:58:52 dispatch. HAR BAAR.
+- Chain: heartbeat stale → watchdog resurrect dispatch → **naya dispatch purana run cancel karta hai** → run kabhi complete nahi → heartbeat stale forever = infinite death loop
+- fill.yml: workflow ACTIVE on main par **0 runs ever** — GitHub ka scheduler is repo me dead hai (sab workflows external cron se chal rahe: poke=1min, watchdog=26min — fill ka external dispatcher kabhi bana hi nahi)
+
+### 3 Fixes (bot-side, tested)
+1. `watchdog.py` bot_run_active() guard: active bot run ho to resurrect SKIP — guillotine toota (stub logic verified)
+2. `poke.py` fill_needs_poke() + dispatch_fill(): fill last-run >20 min ya kabhi nahi chala → poke khud fill dispatch karta hai (4 stub cases PASS). Fill engine ab poke-cycle ke through zinda
+3. `bot.yml` warmup PAUSE_FILL_MINUTES 14→10 — main cycle ko 26-min window me zyada room (post pehle, fill baad me)
+
+### Verify pending (next cycles)
+- Bot run ab complete hoke heartbeat likhe (cancel nahi hona chahiye jab tak run active hai)
+- fill.yml ki pehli run (poke ke through ~20 min me)
+- Posting resume: aaj ke posted counts badhne lagenge
+
+### Seekh
+- "Schedules fire nahi hue" ko kabhi dismiss mat karo — 0 runs = 0 engine. External-cron architecture me HAR workflow ka apna dispatcher chahiye
+- GitHub dispatch-on-active-run cancel behavior = silent killer; poke.py already guard karta tha, watchdog nahi — ab dono guard me
 ## R237 (2026-12-15) — OBSCURA DEEP CHECK ROUND 2 (user order: "last repo deep check karke try karo")
 
 ### Obscura (h4ckf0r0day/obscura v0.2.9) — poora capability test

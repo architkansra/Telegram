@@ -63,6 +63,49 @@ def dispatch_bot() -> bool:
     return True
 
 
+def fill_needs_poke() -> bool:
+    """R238 fix: fill engine (fill.yml) ka GitHub scheduler kabhi fire hi nahi
+    hua (fork = schedules disabled, sab kuch external cron se hai). Poke ab
+    fill ka last-run age check karke khud dispatch karega - ToS-safe pattern
+    (fill 12-min cap, concurrency fill, cancel-in-progress false)."""
+    try:
+        proc = _gh([
+            "api",
+            f"repos/{REPO}/actions/workflows/fill.yml/runs?per_page=1",
+        ])
+        if proc.returncode != 0:
+            print("fill run-list fail, safe-side dispatch try karunga")
+            return True
+        runs = json.loads(proc.stdout).get("workflow_runs", [])
+        if not runs:
+            return True
+        run = runs[0]
+        if run.get("status") in ACTIVE_STATES:
+            return False
+        import datetime as dt
+
+        created = dt.datetime.fromisoformat(
+            run.get("created_at", "").replace("Z", "+00:00")
+        )
+        age = dt.datetime.now(dt.timezone.utc) - created
+        return age.total_seconds() > 20 * 60
+    except Exception as exc:
+        print(f"fill check fail: {type(exc).__name__}: {str(exc)[:120]} - skip")
+        return False
+
+
+def dispatch_fill() -> bool:
+    try:
+        proc = _gh(["workflow", "run", "fill.yml", "--repo", REPO, "--ref", REF])
+    except Exception as exc:
+        print(f"dispatch_fill fail: {type(exc).__name__}: {str(exc)[:120]}")
+        return False
+    if proc.returncode != 0:
+        print("fill dispatch fail:", (proc.stderr or proc.stdout).strip()[:200])
+        return False
+    return True
+
+
 def watchdog_needs_poke() -> bool:
     try:
         proc = _gh([
@@ -124,6 +167,17 @@ def main() -> int:
             print("watchdog fresh hai - poke skip")
     except Exception as exc:
         print(f"watchdog poke fail: {type(exc).__name__}: {str(exc)[:150]} - bomb-safe skip")
+        code = 1
+    try:
+        if fill_needs_poke():
+            ok = dispatch_fill()
+            print("fill DISPATCHED - poke done" if ok else "fill poke fail")
+            if not ok:
+                code = 1
+        else:
+            print("fill fresh hai - poke skip")
+    except Exception as exc:
+        print(f"fill poke fail: {type(exc).__name__}: {str(exc)[:150]} - bomb-safe skip")
         code = 1
     return code
 
