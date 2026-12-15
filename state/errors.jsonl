@@ -1,5 +1,6 @@
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Why most insurers are stuck in AI’s messy middle - FinTech G) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:16:41Z"}
 {"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravi) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:17:52Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: First steps on a new server) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:18:57Z"}
@@ -21,6 +22,8 @@
 {"type": "error", "work": "watchdog", "detail": "bot 5h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T18:48:50Z"}
 {"type": "error", "work": "watchdog", "detail": "bot 6h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T19:41:03Z"}
 {"type": "error", "work": "watchdog", "detail": "bot 7h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T20:31:53Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "watchdog", "detail": "bot 8h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T21:48:45Z"}
 {"type": "error", "work": "watchdog", "detail": "bot 9h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T22:41:13Z"}
 {"type": "error", "work": "watchdog", "detail": "bot 10h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T23:32:36Z"}
@@ -415,6 +418,7 @@
 {"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:47:23Z"}
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:47:53Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:46:12Z"}
 {"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:46:43Z"}
@@ -423,4 +427,13 @@
 {"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:48:14Z"}
 {"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:48:45Z"}
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:49:15Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T14:48:11Z"}
+{"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:48:41Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:49:11Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:49:41Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:50:11Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:50:41Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:51:11Z"}
 >>>>>>> Stashed changes

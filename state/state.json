@@ -121,5 +121,23 @@
         "slug": "ai-agent-workflows"
       }
     ]
+<<<<<<< Updated upstream
   }
+=======
+  },
+  "warmup": {
+    "last_run": "2026-12-15 14:54",
+    "spent": 13,
+    "queue_posts": 16,
+    "bank_posts": 0
+  },
+  "posting_pause": false,
+  "initial_fill_done": true,
+  "repost_queue": [
+    "telegraph",
+    "devto",
+    "telegram_channel"
+  ],
+  "last_master": 1797343262.2115438
+>>>>>>> Stashed changes
 }
