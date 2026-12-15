@@ -9,7 +9,7 @@
     "devto": 1797331017.891194,
     "bluesky": 1797331017.891194,
     "mastodon": 1797331017.891194,
-    "nostr": 0,
+    "nostr": 1797332816.4036493,
     "hashnode": 0,
     "pinterest": 0,
     "medium": 0,
@@ -31,7 +31,8 @@
       "article": 1,
       "devto": 1,
       "bluesky": 1,
-      "mastodon": 1
+      "mastodon": 1,
+      "nostr": 1
     },
     "posted": {
       "social": 1,
@@ -53,7 +54,7 @@
       "bluesky": "2026-12-15T10:43:30Z"
     }
   },
-  "heartbeat": 1797331012.4442885,
+  "heartbeat": 1797332810.957805,
   "pending_reminders": {},
   "content_hashes": {
     "social": [
