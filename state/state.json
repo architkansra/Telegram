@@ -2,6 +2,7 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
+<<<<<<< Updated upstream
   "last_run": {
     "report": 1797373046.1700954,
     "social": 1797373046.1700954,
@@ -107,6 +108,30 @@
       "ai-agents",
       "automation-tips"
     ],
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+    "until": 1797395341.729656,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress",
+      "bluesky",
+      "medium",
+      "mastodon",
+      "nostr",
+      "buttondown",
+      "telegram_channel"
+    ]
+  },
+  "content_bank_used": {
+>>>>>>> Stashed changes
     "hashnode": [
       "developer-productivity-with-ai",
       "ai-agent-workflows"
@@ -123,6 +148,7 @@
       "content-pipeline-on-autopilot"
     ]
   },
+<<<<<<< Updated upstream
   "posted_slugs": {
     "devto": [
       "my-zero-cost-ai-automation-stack-free-tiers-only"
@@ -173,6 +199,27 @@
         "slug": "automation-tips"
       }
     ],
+=======
+  "content_hashes": {
+    "hashnode": [],
+    "pinterest": [],
+    "telegraph": [],
+    "wordpress": [],
+    "bluesky": [],
+    "buttondown": [],
+    "telegram_channel": []
+  },
+  "posted_slugs": {
+    "hashnode": [],
+    "pinterest": [],
+    "telegraph": [],
+    "wordpress": [],
+    "bluesky": [],
+    "buttondown": [],
+    "telegram_channel": []
+  },
+  "ready_queue": {
+>>>>>>> Stashed changes
     "hashnode": [
       {
         "topic": "AI agent workflows",
@@ -194,5 +241,17 @@
         "slug": "how-i-put-a-content-pipeline-on-autopilot"
       }
     ]
+<<<<<<< Updated upstream
   }
+=======
+  },
+  "warmup": {
+    "last_run": "2026-12-15 22:49",
+    "spent": 28,
+    "queue_posts": 19,
+    "bank_posts": 4
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }

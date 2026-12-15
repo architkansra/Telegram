@@ -1,29 +1,3 @@
-<<<<<<< Updated upstream
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T18:07:49Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T18:07:50Z"}
-{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T18:07:50Z"}
-{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-15T18:07:50Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-15T18:07:51Z"}
-{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T18:08:44Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 40 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T18:08:51Z"}
-{"type": "error", "work": "auditor", "detail": "bomb file stale: 40 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-15T18:08:51Z"}
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T18:09:02Z"}
-{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T18:09:02Z"}
-=======
->>>>>>> Stashed changes
-{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T18:09:02Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 41 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T18:09:49Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T18:10:17Z"}
-{"type": "error", "work": "devto", "detail": "live manager: broken - The post text ends abruptly with 'Start with two platforms, n' without completing the sentence or paragraph.", "heal": "Complete the final sentence and ensure the post ends with a proper conclusion or call to action.", "ts": "2026-12-15T18:10:29Z"}
-{"type": "error", "work": "telegram_channel", "detail": "live manager: broken - The post consists solely of a raw HTML script tag and a 'Copy' label without any actual text content, making it unreadable and incomplete for a viewer.", "heal": "Replace the raw script tag with the actual text content of the Telegram post or embed the widget properly within a readable container.", "ts": "2026-12-15T18:10:56Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 44 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T18:13:07Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T18:13:13Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T18:13:13Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: broken - The post cuts off mid-sentence at the end ('Pick one category, run it for ninety')", "heal": "Complete the final sentence and ensure the article has a proper conclusion before publishing.", "ts": "2026-12-15T18:13:23Z"}
-{"type": "error", "work": "devto", "detail": "live manager: broken - The post text cuts off abruptly at the end with 'Start with two platforms, n', indicating it is incomplete.", "heal": "Complete the final sentence and ensure the post ends with a proper conclusion or call to action.", "ts": "2026-12-15T18:13:32Z"}
-{"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T18:13:42Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 47 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T18:15:45Z"}
-{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T18:15:52Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - The post ends abruptly with 'Pick one category, run it for ninety' without completing the sentence or thought.", "heal": "Complete the final sentence (e.g., '...run it for ninety days before evaluating results.') and ensure the article has a proper conclusion.", "ts": "2026-12-15T18:16:02Z"}
 {"type": "error", "work": "runs", "detail": "telegram init fail: NetworkError: httpx.ConnectError: ", "heal": "token/network check karo - agli run auto-retry", "ts": "2026-12-15T18:16:54Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 50 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T18:18:37Z"}
@@ -416,3 +390,11 @@
 {"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:25:08Z"}
 {"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:25:38Z"}
 >>>>>>> Stashed changes
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-15T22:31:47Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-15T22:31:47Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-15T22:32:01Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-15T22:32:02Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-15T22:32:02Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T22:34:01Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:48:08Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:49:10Z"}
