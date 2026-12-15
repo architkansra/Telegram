@@ -1,9 +1,3 @@
-{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T11:28:07Z"}
-{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T11:30:14Z"}
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: AI is a good scientific tool – no more, but also no less - A) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T11:34:30Z"}
-{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T11:36:04Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T11:43:36Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-15T11:49:19Z"}
 {"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T11:55:07Z"}
 {"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T11:59:20Z"}
@@ -398,3 +392,9 @@
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T18:10:17Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - The post text ends abruptly with 'Start with two platforms, n' without completing the sentence or paragraph.", "heal": "Complete the final sentence and ensure the post ends with a proper conclusion or call to action.", "ts": "2026-12-15T18:10:29Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: broken - The post consists solely of a raw HTML script tag and a 'Copy' label without any actual text content, making it unreadable and incomplete for a viewer.", "heal": "Replace the raw script tag with the actual text content of the Telegram post or embed the widget properly within a readable container.", "ts": "2026-12-15T18:10:56Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 44 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T18:13:07Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T18:13:13Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T18:13:13Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: broken - The post cuts off mid-sentence at the end ('Pick one category, run it for ninety')", "heal": "Complete the final sentence and ensure the article has a proper conclusion before publishing.", "ts": "2026-12-15T18:13:23Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - The post text cuts off abruptly at the end with 'Start with two platforms, n', indicating it is incomplete.", "heal": "Complete the final sentence and ensure the post ends with a proper conclusion or call to action.", "ts": "2026-12-15T18:13:32Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T18:13:42Z"}
