@@ -5,7 +5,8 @@
   "last_run": {
     "report": 1797359647.1733296,
     "social": 1797359647.1733296,
-    "article": 1797359647.1733296
+    "article": 1797359647.1733296,
+    "devto": 1797359647.1733296
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -46,24 +47,24 @@
     ]
   },
   "content_hashes": {
-    "devto": [],
+    "devto": [
+      "8c8918de71d02fba",
+      "ab3006564e1867a0"
+    ],
     "hashnode": [],
     "pinterest": [],
     "telegraph": []
   },
   "posted_slugs": {
-    "devto": [],
+    "devto": [
+      "my-zero-cost-ai-automation-stack-free-tiers-only"
+    ],
     "hashnode": [],
     "pinterest": [],
     "telegraph": []
   },
   "ready_queue": {
     "devto": [
-      {
-        "topic": "My Zero-Cost AI Automation Stack (Free Tiers Only)",
-        "content": "# My Zero-Cost AI Automation Stack (Free Tiers Only)\n\nRunning automation without spending money sounds like a gimmick until you actually map the free tiers. I ran my whole content pipeline for months on a stack that costs exactly zero, and here is how it fits together.\n\nThe writing layer uses free LLM APIs with generous monthly quotas. I keep two providers configured: one small model for quick jobs like titles and summaries, one bigger model for full articles. When one provider hits its rate limit mid-task, the code falls through to the next one instead of failing. That single design decision removed most of my downtime.\n\nThe publishing layer is a list of platforms with official APIs. Dev.to, Hashnode and WordPress all accept articles over REST with a personal token. Telegram has a bot API that posts to channels instantly. None of these charge anything, and all of them are explicitly allowed for API use.\n\nThe glue layer is a scheduler that runs short jobs instead of one always-on server. Each job picks a topic, writes a draft, checks it, and publishes. Short runs keep the whole thing inside free execution limits everywhere.\n\nThe part people skip is the quality gate. Every draft passes a review step where a second model votes on whether the text is complete, on-topic and readable. Rejected drafts never go live; the system just tries a fresh angle next cycle. That gate is why the output stayed consistent even when the underlying models changed.\n\nHonest limitation: free tiers throttle you at exactly the wrong moments, usually when a topic is trending and everyone is hammering the same API. The fix is not more money, it is patience plus fallbacks. Spread your runs, keep a second provider warm, and store drafts locally so nothing is lost when a limit hits.\n\nStart with two platforms, not fifteen. One place to publish, one place to store drafts. Add one platform per week once the first pair runs clean for seven days. Slow additions survive; big-bang setups die in a week.",
-        "slug": "my-zero-cost-ai-automation-stack-free-tiers-only"
-      },
       {
         "topic": "Freelancing with AI agents",
         "content": "# Freelancing with AI agents\n\n# How I Use AI Agents to Handle ~35% of My Freelance Workload Without Losing Clients\n\nI've been freelancing full-time for six years. In mid-2025, I started delegating specific tasks to AI agents\u2014not just prompting ChatGPT, but building small automated workflows that run without me babysitting them. As of mid-December 2026 (18 months in), they handle roughly **35% of my billable hours**\u2014a figure I track weekly in Toggl, not a rounded estimate. That number didn't happen overnight, and it came with trade-offs I didn't see coming. Here's the breakdown of what works, what broke, and what I tell clients before they sign.\n\n## What I Actually Automated\n\n**Client onboarding questionnaires.** I built a Typeform that feeds into a Notion database, which triggers a GPT-4o prompt to generate a project brief, timeline, and risk assessment. I review the output (takes 5 minutes), then send it to the client. Used to take 45 minutes per project. **Time saved: ~40 min/project \u00d7 2\u20133 projects/month = 1.5\u20132 hrs/month.**\n\n**Recurring status reports.** Every Friday at 4 PM, a GitHub Action pulls my commit history, Jira tickets moved to \"Done,\" and time entries from Toggl. An agent formats this into the exact template each client expects\u2014some want bullet points, others want narrative paragraphs. I skim and send. **Saves 2 hours weekly (8\u20139 hrs/month).**\n\n**First-pass code reviews.** For a long-term React/TypeScript client, I configured a GitHub Action that runs on every PR. It checks for: missing tests, `console.log` statements, TypeScript `any` types, accessibility violations via axe-core, and bundle size increases over 5 KB. The agent comments directly on the PR. I only step in for architectural decisions. **Catches ~60% of nitpick issues; saves ~3 hrs/week on this account (12\u201313 hrs/month).**\n\n**Invoice generation and follow-up.** A cron job runs the 1st and 15th. It pulls completed milestones from Notion, generates PDFs via a template, emails them via SendGrid, and schedules polite nudges at day 10 and day 25 if unpaid. **Zero late payments since implementing; saves ~1 hr/month admin.**\n\n**Total tracked savings: ~23\u201325 hours/month against ~70 billable hours/month = ~33\u201336%.** The \"40%\" claim was aspirational; the data says 35%.\n\n## The Stack That Actually Works\n\n| Task | Tools | Monthly Cost |\n|------|-------|--------------|\n| Onboarding | Typeform + Notion + OpenAI API (GPT-4o) | $12 |\n| Status reports | GitHub Actions + Toggl API + Jira API + OpenAI | $8 |\n| Code review | GitHub Actions + axe-core + custom scripts | $0 (included in GH) |\n| Invoicing | Notion API + PDFKit + SendGrid + cron | $15 |\n\n**Total: ~$35/month.** I bill that back indirectly\u2014clients pay for outcomes, not my tooling.\n\n## The Specific Prompt Patterns That Matter\n\nFor the onboarding brief generator, I use a system prompt that includes:\n\n```\nYou are a senior technical project manager. Output a markdown document with these sections: Executive Summary, Technical Approach, Timeline (with 20% buffer), Risks & Mitigations, Assumptions, Questions for Client. Tone: direct, no fluff. Use the client's industry terminology where obvious. Flag any scope ambiguity as a risk. If timeline exceeds 8 weeks, require phased milestones.\n```\n\nFor status reports, each client gets a few-shot prompt with 3 examples of their preferred format. The agent learns the voice from those examples better than any style instruction.\n\n## Where It Broke (And How I Fixed It)\n\n**The invoice agent once sent a duplicate.** A Notion webhook fired twice during a brief API outage. The cron job picked up the same milestone ID both times. Fixed by adding idempotency keys (milestone ID + invoice date hash) to the Notion record before generation. Added a unique constraint in the SendGrid template ID. Zero duplicates since.\n\n**The code review agent flagged a false positive on bundle size.** A legitimate dependency upgrade added 6 KB gzipped. The agent blocked the PR. I added a \"budget override\" label that maintainers can apply to silence the check for that PR only\u2014auditable, not a bypass.\n\n**The status report agent hallucinated a Jira ticket.** It invented \"JIRA-1472\" because the prompt said \"include 3\u20135 completed items\" and only 2 were in \"Done\" that week. Fixed by adding a hard constraint: `Only reference tickets present in the provided JSON. If fewer than 3, say \"Light week\u2014focused on [X].\"` No hallucinations in 4 months.\n\n**Onboarding brief missed a compliance requirement.** A healthcare client needed HIPAA BAAs before data access. The agent didn't know because the Typeform didn't ask. Added a mandatory \"Regulatory/Compliance\" field to the intake form. The agent now flags it as a risk if blank.\n\n## What I Tell Clients Before They Sign\n\n1. **\"I use automation for repetitive deliverables\u2014status reports, invoices, first-pass code checks. You'll always get my eyes on strategy, architecture, and anything involving your users or revenue.\"** No one has objected.\n\n2. **\"If an agent makes an error, it's my error. I review every output.\"** This is in my MSA now",
@@ -155,12 +156,20 @@
     "counts": {
       "report": 1,
       "social": 1,
-      "article": 1
+      "article": 1,
+      "devto": 1
     },
-    "posted": {},
+    "posted": {
+      "devto": 1
+    },
     "failed": {},
     "draft": {},
-    "last_link": {}
+    "last_link": {
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3lm8"
+    },
+    "last_result_ts": {
+      "devto": "2026-12-15T18:36:45Z"
+    }
   },
   "heartbeat": 1797359641.8655741,
   "pending_reminders": {}
