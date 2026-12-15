@@ -3759,6 +3759,17 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R240-REPORT (2026-12-15) - BOSS REPORT v2 (TL;DR upgrade)
+
+User question: "agar sirf EK report dekhni ho to kya?" -> jawab implement kiya:
+
+- master.py TL;DR ab **BOSS REPORT**: (1) posted/failed + trend arrow, (2) ENGINES line - bot heartbeat age + fill age + posting ON/PAUSE (stale pe ACTION), (3) Tanki + trend, (4) Brains zinda X/N + cooldown count (live<5 = ACTION), (5) Bombs 24h + trend + Manual count, (6) ACTION section sirf zaroorat pe, warna "Sab apne aap chal raha hai"
+- Trend: state/boss_prev.json snapshot (kal ka final vs aaj) - arrows ↑↓→
+- Timezone fix: warmup.last_run + errors.jsonl ts UTC-parse (IST offset hataya - fill age -294m bug)
+- **LIVE FINDING (pehli hi report me pakda)**: bot heartbeat 1236min (20.6h) stale - bot.yml runs 55:20 pe cancel ho rahe hain (55-min killer abhi bhi zinda), managers sab stale ~26h. R241 fix candidate.
+- 2 timezone fixes ke baad verified: engines line sahi, bombs 123/24h
+
+---
 ## R240-TEAM (2026-12-15) - BRAIN TEAM/SHIFT SYSTEM (user full authority: "A TO Z anything allowed")
 
 **Diagnosed 3 load flaws (pehle):**

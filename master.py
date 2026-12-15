@@ -642,18 +642,155 @@ def _manual_count() -> int:
         return 0
 
 
+# --- R240-REPORT: BOSS TL;DR v2 (verdict-first + trend arrows + ACTION-only-when-needed) ---
+_SNAP_PATH = os.path.join(config.STATE_DIR, "boss_prev.json")
+
+
+def _snap_load() -> dict:
+    try:
+        with open(_SNAP_PATH, encoding="utf-8") as handle:
+            data = json.load(handle)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _snap_save(snap: dict) -> None:
+    try:
+        os.makedirs(os.path.dirname(_SNAP_PATH), exist_ok=True)
+        with open(_SNAP_PATH, "w", encoding="utf-8") as handle:
+            json.dump(snap, handle)
+    except Exception:
+        pass
+
+
+def _trend(cur: int, prev) -> str:
+    if not isinstance(prev, int):
+        return ""
+    if cur > prev:
+        return " \u2191"
+    if cur < prev:
+        return " \u2193"
+    return " \u2192"
+
+
+def _bombs_24h_count() -> int:
+    try:
+        cutoff = time.time() - 24 * 3600
+        count = 0
+        path = os.path.join(config.STATE_DIR, "errors.jsonl")
+        with open(path, encoding="utf-8") as handle:
+            for raw in handle:
+                try:
+                    row = json.loads(raw)
+                except ValueError:
+                    continue
+                try:
+                    ts = time.mktime(time.strptime(row.get("ts", ""), "%Y-%m-%dT%H:%M:%SZ"))
+                except Exception:
+                    continue
+                if ts >= cutoff:
+                    count += 1
+        return count
+    except Exception:
+        return 0
+
+
+def _boss_engine_line(state: dict) -> tuple[str, list]:
+    """(line_text, action_list) - teeno engine ki saans check."""
+    actions = []
+    now = time.time()
+    hb_age = now - float(state.get("heartbeat") or 0)
+    hb_txt = f"bot {int(hb_age / 60)}m"
+    if hb_age > 150 * 60:
+        actions.append(f"bot engine soya hai ({int(hb_age / 60)}m se heartbeat nahi)")
+    fill_age = None
+    wr = (state.get("warmup") or {}).get("last_run", "")
+    try:
+        fill_age = now - time.mktime(time.strptime(wr, "%Y-%m-%d %H:%M"))
+    except Exception:
+        pass
+    fill_txt = f"fill {int(fill_age / 60)}m" if fill_age is not None else "fill ?"
+    if fill_age is not None and fill_age > 60 * 60:
+        actions.append(f"fill engine soya hai ({int(fill_age / 60)}m se fill run nahi)")
+    posting = "posting ON" if not state.get("posting_pause") else "posting PAUSE"
+    return f"\U0001f9ee Engines: {hb_txt} | {fill_txt} | {posting}", actions
+
+
+def _boss_brains() -> tuple[str, int, int, list]:
+    """(line, live_count, total, actions)"""
+    try:
+        import llm
+
+        names = list(llm._ROTATION) + ["gemini", "nim", "groq"]
+        live = sum(1 for n in names if llm._cooldown_ok(n))
+        cooling = len(names) - live
+        actions = []
+        if live < 5:
+            actions.append(f"brains gir gaye: sirf {live}/{len(names)} zinda")
+        return f"\U0001f9e0 Brains zinda: {live}/{len(names)} (cooldown me {cooling})", live, len(names), actions
+    except Exception:
+        return "\U0001f9e0 Brains: ?", -1, -1, []
+
+
+def _boss_fill_numbers() -> tuple[int, int]:
+    try:
+        import content_bank
+
+        state = _load_state()
+        rq = state.get("ready_queue") or {}
+        q_total = sum(len(v) for v in rq.values() if isinstance(v, list))
+        used = state.get("content_bank_used") or {}
+        fresh = 0
+        try:
+            for f in os.listdir(content_bank.BANK_DIR):
+                if f.endswith(".md"):
+                    w = f.split("__")[0]
+                    if f[:-3] not in (used.get(w) or []):
+                        fresh += 1
+        except OSError:
+            pass
+        return q_total, fresh
+    except Exception:
+        return 0, 0
+
+
 def _tldr_section(state: dict) -> list:
     today = state.get("today", {})
     posted = sum((today.get("posted") or {}).values())
     failed = sum((today.get("failed") or {}).values())
+    manual_n = _manual_count()
+    bombs = _bombs_24h_count()
+    q_total, fresh = _boss_fill_numbers()
+    brain_line, live, total, brain_actions = _boss_brains()
+    engine_line, engine_actions = _boss_engine_line(state)
+
+    # kal ke snapshot se trend arrows (sirf din badalne pe)
+    prev = _snap_load()
+    day = time.strftime("%Y-%m-%d", time.gmtime())
+    new_day = prev.get("date") != day
+    t_posted = _trend(posted, prev.get("posted")) if new_day else ""
+    t_tank = _trend(q_total + fresh, prev.get("tank")) if new_day else ""
+    t_bombs = _trend(bombs, prev.get("bombs")) if new_day else ""
+    _snap_save({"date": day, "posted": posted, "tank": q_total + fresh, "bombs": bombs})
+
     lines = [
-        "\U0001f50d EK NAZAR ME (poori report neeche hai):",
-        f"   \u2022 Aaj posted: {posted} | failed: {failed}",
-        f"   \u2022 {_fill_line()}",
-        f"   \u2022 {_brains_short()}",
-        f"   \u2022 {_bombs_short()}",
-        f"   \u2022 Manual kaam pending: {_manual_count()}",
+        "\U0001f50d EK NAZAR ME (BOSS REPORT):",
+        f"   \u2022 Aaj posted: {posted}{t_posted} | failed: {failed}",
+        f"   \u2022 {engine_line}",
+        f"   \u2022 \U0001f4e6 Tanki: queue {q_total} + bank {fresh} fresh{t_tank}",
+        f"   \u2022 {brain_line}",
+        f"   \u2022 \U0001f4a3 Bombs 24h: {bombs}{t_bombs} | Manual: {manual_n}",
     ]
+    actions = engine_actions + brain_actions
+    if manual_n > 0:
+        actions.append(f"manual kaam {manual_n} pending (neeche list)")
+    if actions:
+        lines.append("   \u26a0\ufe0f ACTION:")
+        for act in actions[:4]:
+            lines.append(f"      \u2192 {act}")
+    else:
+        lines.append("   \u2705 Sab apne aap chal raha hai - koi action nahi")
     return lines
 
 

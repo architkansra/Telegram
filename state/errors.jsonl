@@ -1,36 +1,3 @@
-{"type": "error", "work": "buttondown", "detail": "brains ne approve nahi kiya (topic: Britain's Burnham heads to G20 with ambitious AI aims - Reut) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T12:22:41Z"}
-{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T12:23:42Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: పాకిస్తాన్ సూపర్ లీగ్) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T12:26:36Z"}
-{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: పాకిస్తాన్ సూపర్ లీగ్) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T12:28:01Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-13T12:29:02Z"}
-{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: పాకిస్తాన్ సూపర్ లీగ్) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T12:32:43Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 40 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-13T12:33:52Z"}
-{"type": "error", "work": "auditor", "detail": "bomb file stale: 40 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-13T12:33:52Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-13T12:34:00Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-13T12:34:00Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-13T12:34:00Z"}
-{"type": "error", "work": "auditor", "detail": "bomb file stale: 41 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-13T12:34:30Z"}
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-13T12:34:38Z"}
-{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-13T12:34:38Z"}
-{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-13T12:34:38Z"}
-{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-13T12:37:32Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-13T12:45:49Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-13T12:45:49Z"}
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-13T12:51:13Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-13T12:52:44Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-13T12:53:00Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: How AI deepfakes are being used against Arab women - Al Jaze) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T13:02:36Z"}
-{"type": "error", "work": "hashnode_article", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-13T13:10:49Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-13T13:12:31Z"}
-{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Indian enterprises understand AI skills, but governance rema) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T13:12:34Z"}
-{"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: Eliminate Surveys Using AI—Oura Shows Us How - Forbes) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T13:18:05Z"}
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-13T13:27:50Z"}
-{"type": "error", "work": "runs", "detail": "heartbeat gap 1h - beech ke runs miss/cancel hue", "heal": "Actions queue/limits check karo", "ts": "2026-12-13T13:27:51Z"}
-{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-13T13:30:00Z"}
-{"type": "error", "work": "auditor", "detail": "bomb file stale: 43 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-13T13:32:59Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-13T13:33:07Z"}
-{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-13T13:33:39Z"}
-{"type": "error", "work": "auditor", "detail": "bomb file stale: 44 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-13T13:33:48Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 45 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-13T13:35:14Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-13T13:41:12Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-13T13:54:00Z"}
@@ -403,3 +370,31 @@
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-15T09:20:21Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Dangerous AI incident could be weeks aways, warns PM - BBC) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T09:20:57Z"}
 >>>>>>> Stashed changes
+{"type": "error", "work": "auditor", "detail": "manager devto report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager hashnode report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager pinterest report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager telegraph report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager wordpress report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager bluesky report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager medium report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager mastodon report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager nostr report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager buttondown report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager telegram_channel report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager stars_paid_media report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager star_subscriptions report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager suggested_posts report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager ads_revenue report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager affiliate_deals report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager teepublic report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager itchio report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager apify report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager rapidapi report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager github_sponsors report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "manager mini_app report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "master report stale: 1553 min", "heal": "bot run me master_mod.run() chalna chahiye (30-min timer)", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "audit_manager stale: file bani hi nahi", "heal": "bot run me audit_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "account_watcher stale: file bani hi nahi", "heal": "bot run me account_watcher run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "live_manager stale: file bani hi nahi", "heal": "bot run me live_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "suggestion_manager stale: file bani hi nahi", "heal": "bot run me suggestion_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
+{"type": "error", "work": "auditor", "detail": "main_audit stale: file bani hi nahi", "heal": "bot run me main_audit run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
