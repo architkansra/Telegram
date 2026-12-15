@@ -3759,6 +3759,27 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R239 (2026-12-15) — CSV KEYS BATCH: dedupe + live-test + 3 naye brains wired
+
+User ka CSV (62 keys, 35 platforms) aaya — order: keys update karo, duplicate accounts NAHI (jo provider pehle se hai uski website ki key skip).
+
+**DEDUPE (user rule follow)** — SKIP list:
+- Pehle se config me: cloudflare, cohere, google (→ GEMINI already), groq (CSV me ×2 bhi), nvidia, openrouter, typhoon, sambanova-custom, upstash qstash (LLM nahi)
+- Intra-CSV dupes: experiential ×2 same key, kenari ×2 same, HF keys duplicated, 2 groq keys huggingface ke naam se paste
+- Broken: aiven entry (key=URL)
+
+**LIVE-TEST (python httpx, 2 passes with /models discovery)**:
+- ✅ gonkarouter — DeepSeek-V4-Flash-0731 200 OK (3 models: + MiniMax-M2.7, GLM-5.3-Flash)
+- ✅ synap402 — synap-v1 200 OK (22 models)
+- ✅ anyapi — nemotron-3-nano-omni-30b :free 200 OK (8 free models incl ultra-550b:free, shared daily cap → 429s normal)
+- ❌ apinex 402 balance; iteracompute 403/429 paid-only; qoraapi quota 0; tokenlab systemone-not-chat; logfare 403/timeout; HF router 401/402; scaleway 403; hpc-ai 402; radoxai/codecraftapi/cleanapis 522/timeout; airforce 402 paid; blockrun keyed 402 (keyless already works); llm7 keyed not-needed (keyless works); electronhub DNS fail
+
+**WIRED**: llm.py `_gonka/_synap/_anyapi` (existing `_generic_brain` pattern) + `_BRAIN_CALLS` + `_ROTATION` + `_VOTERS` — God-Eye voting me bhi shaamil. config.py += GONKAROUTER_API_KEY / SYNAP402_API_KEY / ANYAPI_API_KEY env. bot.yml: 3 secret env lines DONO env blocks (warmup + main, 6 lines total). py_compile + stub registration test PASS.
+
+**SECRET SET = USER KA HAATH**: GitHub secrets API integration se **403 blocked** ("Setting GitHub secrets is not allowed") — user ko apni machine se 3 secrets push karne honge (gh CLI se). Keys kabhi repo me commit NAHI. Secrets set hone tak 3 brains silently "" return karenge (koi crash nahi).
+
+**Pending verify**: brains real cycle me fire (secrets set hone ke baad), gonka 429-cooldown behaviour, anyapi shared-cap 429 handling.
+
 ## R238 (2026-12-15) — 🚨 26-MIN GUILLOTINE ROOT CAUSE + FIX (bot 11h se stalled tha) + FILL ENGINE JINDA
 
 **User order**: "sabse pehle apne saare kaam niptao, then manual." — Ye round wahi tha: apna kaam = bot khud zinda.

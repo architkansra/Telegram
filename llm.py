@@ -750,6 +750,52 @@ async def _vaaya(messages: list, temperature: float, max_tokens: int) -> str:
     )
 
 
+async def _gonka(messages: list, temperature: float, max_tokens: int) -> str:
+    """R238: gonkarouter — CSV keys batch se live-tested (DeepSeek-V4-Flash 200 OK). 3 free models."""
+    if not config.GONKAROUTER_API_KEY or not _cooldown_ok("gonka"):
+        return ""
+    return await _generic_brain(
+        "gonka",
+        "https://api.gonkarouter.io/v1/chat/completions",
+        config.GONKAROUTER_API_KEY,
+        "deepseek-ai/DeepSeek-V4-Flash-0731",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _synap(messages: list, temperature: float, max_tokens: int) -> str:
+    """R238: synap402 — CSV keys batch se live-tested (synap-v1 200 OK)."""
+    if not config.SYNAP402_API_KEY or not _cooldown_ok("synap"):
+        return ""
+    return await _generic_brain(
+        "synap",
+        "https://synap402.com/v1/chat/completions",
+        config.SYNAP402_API_KEY,
+        "synap-v1",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _anyapi(messages: list, temperature: float, max_tokens: int) -> str:
+    """R238: anyapi — CSV keys batch se live-tested (nemotron-3-nano free 200 OK).
+    Free-tier daily cap shared hai - 429 normal, cooldown handle karega."""
+    if not config.ANYAPI_API_KEY or not _cooldown_ok("anyapi"):
+        return ""
+    return await _generic_brain(
+        "anyapi",
+        "https://api.anyapi.ai/v1/chat/completions",
+        config.ANYAPI_API_KEY,
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
 async def _llm7(messages: list, temperature: float, max_tokens: int) -> str:
     if not _cooldown_ok("llm7"):
         return ""
@@ -883,6 +929,9 @@ _ROTATION = (
     "blockrun",
     "apiaifree",
     "vaaya",
+    "gonka",
+    "synap",
+    "anyapi",
 )
 
 _BRAIN_CALLS = {
@@ -908,6 +957,9 @@ _BRAIN_CALLS = {
     "blockrun": _blockrun,
     "apiaifree": _apiaifree,
     "vaaya": _vaaya,
+    "gonka": _gonka,
+    "synap": _synap,
+    "anyapi": _anyapi,
 }
 
 
@@ -931,6 +983,7 @@ _VOTERS = (
     "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models",
     "ovh", "pollinations", "typhoon", "modelscope", "modelscope_kimi",
     "zen", "llm7", "kilo", "apillmfree", "blockrun", "apiaifree", "vaaya",
+    "gonka", "synap", "anyapi",
 )
 
 _RESERVE_BRAINS = ("kilo", "sarvam", "apillmfree", "pollinations", "llm7", "blockrun", "apiaifree", "vaaya")  # R221b: 8-brain reserve — 7 no-key-capable (vaaya dormant, key dalte hi live)

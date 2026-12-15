@@ -63,3 +63,6 @@ RAPIDAPI_PLATFORM_URL = os.getenv(
     "RAPIDAPI_PLATFORM_URL", "https://platformv.p.rapidapi.com/v1/apis/rapidapi-file/admin"
 )
 MINI_APP_URL = os.getenv("MINI_APP_URL", "")
+GONKAROUTER_API_KEY = os.getenv("GONKAROUTER_API_KEY", "")  # R238: CSV batch — gonkarouter.io (DeepSeek-V4-Flash, live-tested)
+SYNAP402_API_KEY = os.getenv("SYNAP402_API_KEY", "")  # R238: CSV batch — synap402.com (synap-v1, live-tested)
+ANYAPI_API_KEY = os.getenv("ANYAPI_API_KEY", "")  # R238: CSV batch — anyapi.ai (free models, live-tested)

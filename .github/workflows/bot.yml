@@ -90,6 +90,9 @@ jobs:
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           TYPHOON_API_KEY: ${{ secrets.TYPHOON_API_KEY }}
           VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
+          GONKAROUTER_API_KEY: ${{ secrets.GONKAROUTER_API_KEY }}
+          SYNAP402_API_KEY: ${{ secrets.SYNAP402_API_KEY }}
+          ANYAPI_API_KEY: ${{ secrets.ANYAPI_API_KEY }}
           MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
           ZEN_API_KEY: ${{ secrets.ZEN_API_KEY }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
@@ -165,6 +168,9 @@ jobs:
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           TYPHOON_API_KEY: ${{ secrets.TYPHOON_API_KEY }}
           VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
+          GONKAROUTER_API_KEY: ${{ secrets.GONKAROUTER_API_KEY }}
+          SYNAP402_API_KEY: ${{ secrets.SYNAP402_API_KEY }}
+          ANYAPI_API_KEY: ${{ secrets.ANYAPI_API_KEY }}
           MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
           ZEN_API_KEY: ${{ secrets.ZEN_API_KEY }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
