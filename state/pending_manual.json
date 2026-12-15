@@ -2,12 +2,12 @@
   "items": [
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Replace the raw script tag with the actual text content of the Telegram post or embed the widget properly within a readable container.",
+      "title": "[live:telegram_channel] Replace the script tag with the actual text content of the Telegram post or embed the post properly so the content is visible.",
       "category": "fix_order",
       "since": "2026-12-15T13:30:39Z",
       "last_reminded": 1797344766.7724376,
       "status": "open",
-      "last_seen": "2026-12-15T18:10:56Z"
+      "last_seen": "2026-12-15T19:12:41Z"
     },
     {
       "id": "user:9a955c98630e",
@@ -25,16 +25,16 @@
       "since": "2026-12-15T11:33:51Z",
       "last_reminded": 1797344766.7724376,
       "status": "open",
-      "last_seen": "2026-12-15T18:16:03Z"
+      "last_seen": "2026-12-15T19:12:33Z"
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Complete the final sentence and ensure the post ends with a proper conclusion or call to action.",
+      "title": "[live:devto] Complete the final sentence and add a concluding remark to ensure the post is fully readable.",
       "category": "fix_order",
       "since": "2026-12-15T11:24:31Z",
       "last_reminded": 1797333944.0446403,
       "status": "open",
-      "last_seen": "2026-12-15T18:13:32Z"
+      "last_seen": "2026-12-15T19:12:36Z"
     },
     {
       "id": "user:097d8d53381b",
@@ -288,6 +288,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-15T19:10:27Z",
+  "updated": "2026-12-15T19:12:52Z",
   "last_digest": 1797344766.7714124
 }
