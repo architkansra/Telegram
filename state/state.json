@@ -4,7 +4,8 @@
   "pending": [],
   "last_run": {
     "report": 1797362984.6447225,
-    "social": 1797362984.6447225
+    "social": 1797362984.6447225,
+    "article": 1797362984.6447225
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -12,7 +13,8 @@
     "date": "2026-12-15",
     "counts": {
       "report": 1,
-      "social": 1
+      "social": 1,
+      "article": 1
     },
     "posted": {},
     "failed": {},
