@@ -1,6 +1,7 @@
 {
   "items": [
     {
+<<<<<<< HEAD
       "id": "user:a1574c625990",
       "title": "[live:devto] Complete the cut-off content \u2014 finish the '1. Boilerplate Project Scaffolding' section and the remaining three delegated tasks, then republi",
       "category": "fix_order",
@@ -17,6 +18,32 @@
       "last_reminded": 1797336529.4007196,
       "status": "open",
       "last_seen": "2026-12-15T12:10:21Z"
+=======
+      "id": "user:515e3bdd1d0c",
+      "title": "[live:telegraph] Remove the self-referential AI note and promotional footer; rewrite the summary to include a specific, human perspective on the 40% distract",
+      "category": "fix_order",
+      "since": "2026-12-15T11:33:51Z",
+      "last_reminded": 0,
+      "status": "open",
+      "last_seen": "2026-12-15T11:36:15Z"
+    },
+    {
+      "id": "user:a1574c625990",
+      "title": "[live:devto] Complete the sentence and the rest of the post content before publishing.",
+      "category": "fix_order",
+      "since": "2026-12-15T11:24:31Z",
+      "last_reminded": 1797333944.0446403,
+      "status": "open",
+      "last_seen": "2026-12-15T11:27:39Z"
+    },
+    {
+      "id": "user:097d8d53381b",
+      "title": "medium: setup/secret fail - secrets missing: MEDIUM_TOKEN",
+      "category": "setup",
+      "since": "2026-12-15T11:10:25Z",
+      "last_reminded": 1797333944.0446403,
+      "status": "open"
+>>>>>>> origin/main
     },
     {
       "id": "key:devto:DEVTO_API_KEY",
@@ -163,7 +190,11 @@
       "title": "medium: secret MEDIUM_TOKEN missing - add karo",
       "category": "key",
       "since": "2026-12-13T00:32:50Z",
+<<<<<<< HEAD
       "last_reminded": 1797336529.4007196,
+=======
+      "last_reminded": 1797333944.0446403,
+>>>>>>> origin/main
       "status": "open"
     },
     {
@@ -171,7 +202,11 @@
       "title": "mastodon: secret MASTODON_TOKEN missing - add karo",
       "category": "key",
       "since": "2026-12-13T00:32:50Z",
+<<<<<<< HEAD
       "last_reminded": 1797336529.4007196,
+=======
+      "last_reminded": 1797333944.0446403,
+>>>>>>> origin/main
       "status": "open"
     },
     {
@@ -206,7 +241,11 @@
       "title": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo",
       "category": "expiry",
       "since": "2026-12-11T23:07:59Z",
+<<<<<<< HEAD
       "last_reminded": 1797336529.4007196,
+=======
+      "last_reminded": 1797333944.0446403,
+>>>>>>> origin/main
       "status": "open"
     },
     {
@@ -214,7 +253,11 @@
       "title": "Telegram channel ki DP banao/set karo",
       "category": "other",
       "since": "2026-12-11T23:07:59Z",
+<<<<<<< HEAD
       "last_reminded": 1797336529.4007196,
+=======
+      "last_reminded": 1797333944.0446403,
+>>>>>>> origin/main
       "status": "open"
     },
     {
@@ -222,7 +265,11 @@
       "title": "Channel subscriber-unlock monetization setup",
       "category": "monetization",
       "since": "2026-12-11T23:07:59Z",
+<<<<<<< HEAD
       "last_reminded": 1797336529.4007196,
+=======
+      "last_reminded": 1797333944.0446403,
+>>>>>>> origin/main
       "status": "open"
     },
     {
@@ -230,7 +277,11 @@
       "title": "Channel/site promotion karo (audience badhao)",
       "category": "monetization",
       "since": "2026-12-11T22:14:57Z",
+<<<<<<< HEAD
       "last_reminded": 1797336529.4007196,
+=======
+      "last_reminded": 1797333944.0446403,
+>>>>>>> origin/main
       "status": "open"
     },
     {
@@ -256,11 +307,20 @@
       "title": "[pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo",
       "category": "other",
       "since": "2026-12-11T09:16:06Z",
+<<<<<<< HEAD
       "last_reminded": 1797336529.4007196,
+=======
+      "last_reminded": 1797333944.0446403,
+>>>>>>> origin/main
       "status": "open",
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
+<<<<<<< HEAD
   "updated": "2026-12-15T12:51:03Z",
   "last_digest": 1797336529.345639
+=======
+  "updated": "2026-12-15T11:54:44Z",
+  "last_digest": 1797333944.0440516
+>>>>>>> origin/main
 }
