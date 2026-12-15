@@ -1,4 +1,3 @@
-{"type": "error", "work": "auditor", "detail": "manager github_sponsors report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "manager mini_app report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "master report stale: 1553 min", "heal": "bot run me master_mod.run() chalna chahiye (30-min timer)", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "audit_manager stale: file bani hi nahi", "heal": "bot run me audit_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-15T16:20:01Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2026-12-15T16:23:06Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 46 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:24:04Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 48 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:26:13Z"}
