@@ -11,7 +11,7 @@
     "mastodon": 1797331017.891194,
     "nostr": 1797331017.891194,
     "hashnode": 1797331017.891194,
-    "pinterest": 0,
+    "pinterest": 1797331017.891194,
     "medium": 0,
     "telegram_channel": 0,
     "affiliate_deals": 0,
@@ -33,7 +33,8 @@
       "bluesky": 1,
       "mastodon": 1,
       "nostr": 1,
-      "hashnode": 1
+      "hashnode": 1,
+      "pinterest": 1
     },
     "posted": {
       "social": 1,
