@@ -103,5 +103,21 @@
         "slug": "automation-tips"
       }
     ]
+<<<<<<< Updated upstream
   }
+=======
+  },
+  "topic_blocklist": {
+    "even-ai-agents-get-distracted-by-video-games-study-finds-the": 1797346852.342825,
+    "dangerous-ai-incident-could-be-weeks-away-warns-andy-burnham": 1797351580.9776928
+  },
+  "warmup": {
+    "last_run": "2026-12-15 16:49",
+    "spent": 13,
+    "queue_posts": 16,
+    "bank_posts": 0
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }

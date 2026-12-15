@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
 {"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T13:49:30Z"}
 >>>>>>> Stashed changes
@@ -32,6 +33,8 @@
 {"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-15T13:54:03Z"}
 {"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-15T13:54:03Z"}
 {"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T13:54:05Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T13:54:15Z"}
 {"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: Online earning basics (posting nahi rukegi)", "ts": "2026-12-15T13:54:35Z"}
 {"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Online earning basics", "ts": "2026-12-15T13:54:35Z"}
@@ -403,6 +406,7 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T16:42:11Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T16:42:21Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 18/40, queue total 16, bank total 0", "ts": "2026-12-15T16:42:41Z"}
+<<<<<<< Updated upstream
 =======
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T16:33:14Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T16:33:14Z"}
@@ -464,4 +468,36 @@
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T16:43:00Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T16:43:10Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 15/30, queue total 15, bank total 1", "ts": "2026-12-15T16:43:30Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T16:43:13Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T16:43:14Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T16:43:14Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:43:14Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:43:24Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:43:44Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:43:54Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:44:14Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:44:24Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:44:44Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:44:54Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:45:14Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:45:24Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:45:44Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:45:54Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:46:14Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:46:24Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:46:44Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:46:54Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:47:14Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:47:24Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:47:44Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:47:54Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:48:14Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:48:24Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:48:44Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:48:54Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:49:14Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:49:24Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 16, bank total 0", "ts": "2026-12-15T16:49:45Z"}
 >>>>>>> Stashed changes
