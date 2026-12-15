@@ -25,7 +25,8 @@
     "teepublic": 1797373046.1700954,
     "itchio": 1797373046.1700954,
     "apify": 1797373046.1700954,
-    "rapidapi": 1797373046.1700954
+    "rapidapi": 1797373046.1700954,
+    "github_sponsors": 1797373046.1700954
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -54,7 +55,8 @@
       "teepublic": 1,
       "itchio": 1,
       "apify": 1,
-      "rapidapi": 1
+      "rapidapi": 1,
+      "github_sponsors": 1
     },
     "posted": {
       "article": 1,
