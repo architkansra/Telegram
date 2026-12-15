@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-13T13:41:12Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-13T13:54:00Z"}
 {"type": "error", "work": "brain", "detail": "council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback", "heal": "kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo", "ts": "2026-12-13T13:55:31Z"}
@@ -28,6 +29,8 @@
 {"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-13T14:41:42Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-13T14:41:43Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-13T14:47:09Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft is incomplete: it ends mid-sentence after “or turn,” so it is not publishable.; The research brief lists eight sources, but the draft contai - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T14:51:31Z"}
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-13T15:02:23Z"}
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-13T15:02:23Z"}
@@ -397,4 +400,38 @@
 {"type": "error", "work": "auditor", "detail": "live_manager stale: file bani hi nahi", "heal": "bot run me live_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "suggestion_manager stale: file bani hi nahi", "heal": "bot run me suggestion_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "main_audit stale: file bani hi nahi", "heal": "bot run me main_audit run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 27 fail / 2 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-15T10:18:43Z"}
+=======
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T10:06:51Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-15T10:07:30Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T10:07:31Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T10:07:32Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T10:08:13Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T10:08:39Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T10:08:40Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T10:08:41Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-15T10:09:06Z"}
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T10:09:06Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-15T10:09:06Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T10:09:37Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T10:10:05Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-15T10:10:05Z"}
+{"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-15T10:10:36Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-15T10:11:42Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 503", "heal": "", "ts": "2026-12-15T10:11:45Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-15T10:15:05Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T10:18:16Z"}
+{"type": "error", "work": "brain", "detail": "apiaifree: HTTP 403", "heal": "", "ts": "2026-12-15T10:21:10Z"}
+{"type": "error", "work": "brain", "detail": "apillmfree: HTTP 403", "heal": "", "ts": "2026-12-15T10:21:13Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T10:23:46Z"}
+{"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-15T10:26:36Z"}
+{"type": "error", "work": "brain", "detail": "kilo: HTTP 429", "heal": "", "ts": "2026-12-15T10:33:02Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T10:33:41Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T10:34:12Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T10:34:43Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T10:35:15Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T10:35:46Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T10:36:17Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T10:36:49Z"}
+>>>>>>> Stashed changes
