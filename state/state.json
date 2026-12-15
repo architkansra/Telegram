@@ -15,7 +15,8 @@
     "medium": 1797359647.1733296,
     "telegram_channel": 1797359647.1733296,
     "affiliate_deals": 1797359647.1733296,
-    "telegraph": 1797359647.1733296
+    "telegraph": 1797359647.1733296,
+    "stars_paid_media": 1797359647.1733296
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -30,7 +31,8 @@
       "telegraph",
       "bluesky",
       "nostr",
-      "telegram_channel"
+      "telegram_channel",
+      "stars_paid_media"
     ]
   },
   "content_bank_used": {
@@ -205,7 +207,8 @@
       "medium": 1,
       "telegram_channel": 1,
       "affiliate_deals": 1,
-      "telegraph": 1
+      "telegraph": 1,
+      "stars_paid_media": 1
     },
     "posted": {
       "devto": 1,
