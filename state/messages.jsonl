@@ -1,6 +1,3 @@
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Freelancing with AI agents", "ts": "2026-12-14T13:09:03Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:09:39Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-14T13:09:52Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:10:13Z"}
 {"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:10:35Z"}
 {"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:10:35Z"}
@@ -398,3 +395,6 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T12:02:13Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T12:02:25Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/80, queue total 25, bank total 9", "ts": "2026-12-15T12:02:45Z"}
+{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "9 pending items remind kiye", "ts": "2026-12-15T12:08:49Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-15T12:08:53Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1140 chars, full 11768 archived)", "ts": "2026-12-15T12:08:56Z"}
