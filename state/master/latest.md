@@ -1,21 +1,21 @@
-📊 MASTER REPORT — 16 Dec 2026, 02:26 IST (har ghanta, sab merged) | build ed2ada1
+📊 MASTER REPORT — 16 Dec 2026, 03:24 IST (har ghanta, sab merged) | build 5d6c830
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
    • Aaj posted: 4 | failed: 2
-   • 🧮 Engines: bot 31m | fill ? | posting ON
+   • 🧮 Engines: bot 33m | fill ? | posting ON
    • 📦 Tanki: queue 5 + bank 18 fresh
    • 🧠 Brains zinda: 10/31 (cooldown me 21)
-   • 💣 Bombs 24h: 372 | Manual: 12
+   • 💣 Bombs 24h: 367 | Manual: 12
    ⚠️ ACTION:
       → manual kaam 12 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (31 min pehle run)
-⚙️ Last Actions: in_progress, 42 min pehle
-🔁 Runs 24h: 0 ok / 16 fail / 13 cancel (24h) - 🔴 failures dekho
+🤖 Bot: ALIVE (33 min pehle run)
+⚙️ Last Actions: in_progress, 44 min pehle
+🔁 Runs 24h: 0 ok / 15 fail / 14 cancel (24h) - 🔴 failures dekho
 ⏳ Queued: 0
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
@@ -23,20 +23,20 @@
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
 🧠 Brain 24h: sab theek ✅
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq ✅ | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky ✅ | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 372 errors (brain x141, no_draft x99, auditor x42) - auto-heal/repost cycle me
+🧯 Error budget (24h): 367 errors (brain x139, no_draft x98, auditor x38) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 42 min purani - 15-min cycle miss ho raha hai
+   🔴 watchdog report 44 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 12 (/reminders se list)
-   🔴 bomb tracker 42 min purani - rebuild nahi ho raha
+   🔴 bomb tracker 44 min purani - rebuild nahi ho raha
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -44,8 +44,8 @@
    🔴 hashnode (5/day): 0✓/1✗
    🔴 wordpress (every 1d): 0✓/1✗
    🟢 Theek: devto (6/day), telegraph (4/day), bluesky (6/day), telegram_channel (5/day)
-   🔗 devto (6/day): 1✓ - https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-58
-   🔗 telegraph (4/day): 1✓ - https://telegra.ph/Online-earning-basics-12-15-2
+   🔗 devto (6/day): 1✓ - https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-2d
+   🔗 telegraph (4/day): 1✓ - https://telegra.ph/Online-earning-basics-12-15-3
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -130,24 +130,24 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 02:26 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 5/33 | Round: 161
+Updated: 03:24 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 7/33 | Round: 161
 
-### apillmfree
-1. Implement a pre-flight content hash check against the last 10 posts to instantly reject duplicate or near-duplicate content before it hits the API, ensuring zero repetitive spam.
-2 Add a mandatory "keyword relevance" filter that scans the target site's recent headlines to ensure the new post's topic aligns with current trends, preventing irrelevant or outdated posts.
-3 Integrate a lightweight sentiment and grammar validator that runs locally on the generated text to catch obvious errors or awkward phrasing before the final submission step.
-Most broken right now: The lack of immediate feedback loops means errors or low-quality posts might slip through until the next audit cycle, so real-time validation is the critical missing piece.
-### blockrun
-1. Pre-post auto-validator: har draft ko publish se pehle bot scan karega banned words, missing affiliate tags, aur dead links (HEAD request); fail hone par directly quarantine, koi manual approval nahi.
-2. Random dual-brain cross-sign: post karne se pehle 33 brains mein se koi 2 random brains same content ko parse karke digitally sign karein; agar dono ka output match nahi kare to auto-hold, bina human step ke.
+### zai
+1. AI-based content quality checker jo grammar, readability aur appropriateness check kare before posting,不合格 content automatically replace kare.
+2. Platform-specific compliance engine jo har platform ki rules (character limits, hashtags etc.) check kare aur non-compliant content automatically adjust kare.
+3. Content frequency tracker jo posting intervals monitor kare aur spam detection se bachne ke liye automatically schedule kare.
+Most broken: Master reporting system 43 minutes late hai - system ki backbone mein lag hai.
+### plugsky
+1. Auto-verify work uniqueness via hash match against live platform APIs before posting (no manual check)  
+2. Real-time anomaly guard: freeze all cycles if 2+ brains report identical errors in 5 mins (auto-restart)  
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔔 PENDING MANUAL: 12 items (0 remind hone wale)
-   • [fix_order] [live:telegram_channel] Replace the script tag with the actual text content of the post (e
+   • [fix_order] [live:telegram_channel] Replace with actual Telegram post content (text, media, link) or p
    • [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN
-   • [fix_order] [live:telegraph] Remove the AI disclosure line and the repetitive 'Membership sites' bulle
-   • [fix_order] [live:devto] Complete the cut-off sentence and ensure the full article is published withou
+   • [fix_order] [live:telegraph] Remove the AI disclaimer line and merge the duplicate 'Membership sites' 
+   • [fix_order] [live:devto] Complete the sentence and publish the full article, ensuring the cron job des
    • [setup] medium: setup/secret fail - secrets missing: MEDIUM_TOKEN
    • [key] medium: secret MEDIUM_TOKEN missing - add karo
    +6 more (/reminders)
