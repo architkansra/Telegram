@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # R239-REMEDY: self-chain dispatch
 
 concurrency:
   group: fill
@@ -115,3 +116,15 @@ jobs:
             fi
             sleep 5
           done
+      - name: Self-chain (scheduler redundancy - cron-job.org mare to bhi chalta rahe)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ACTIVE=$(gh api "repos/${{ github.repository }}/actions/workflows/fill.yml/runs?per_page=10" --jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending")] | length')
+          echo "active fill runs: $ACTIVE"
+          if [ "${ACTIVE:-99}" -le 1 ]; then
+            gh workflow run fill.yml --repo ${{ github.repository }} --ref main && echo "next run chained"
+          else
+            echo "run already active/queued - chain skip"
+          fi

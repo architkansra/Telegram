@@ -3759,6 +3759,31 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R239-NEVERSTOP (2026-12-15) — SELF-CHAINING RUNS: scheduler single-point-of-failure khatam (user ka "posting kabhi na ruke, chahe pura system badalna pade" design)
+
+User sawaal: "posting rukne ka sawal hi paida na ho - chahe pura system change karna pade".
+
+**SABSE BADA BACHA HUA GAP**: poora system ek hi external scheduler (cron-job.org) pe depend tha. GitHub ka native scheduler fork me dead (R238 finding). cron-job.org down hua to bot + fill + watchdog SAB ruk jaate — koi bhi run kabhi dispatch nahi hota.
+
+**FIX — SELF-CHAIN (bot.yml + fill.yml)**:
+- permissions me `actions: write` add kiya (github.token se dispatch allowed)
+- Har run ke END me (if: always() — fail hone pe bhi) "Self-chain" step: active/queued runs ≤1 check karke `gh workflow run <self>.yml --ref main`
+- GITHUB_TOKEN workflow_dispatch exception use kiya — GITHUB_TOKEN-triggered dispatch NAYA run trigger kar sakta hai (GitHub docs exception)
+- Guard: active/queued run ho to chain skip (pile-up nahi, guillotine nahi)
+- Cadence: run khatam → turant next dispatch = continuous cycle, cron-job.org + poke ab BACKUP schedulers hain (redundancy 2×)
+- YAML validated dono files (steps + permissions confirmed)
+
+**AB KA NEVER-STOP STACK (7 rings)**:
+1. POSTING: har agent tick ke baad mid-run commit (pehle se) + bank fallback jab queue khali (works.py _publish_bank) + pause system permanently dead (R239-REMEDY)
+2. FILL: queue+bank autocommit har draft pe (R239-REMEDY), 24-min runs, 10-min cron cadence
+3. BRAINS: 28 rotation + reserve tank 8 + BANK-2 8 = 44-deep failover, God-Eye 33 voters
+4. SCHEDULER: self-chain (primary) + cron-job.org poke 1-min + watchdog 26-min + fill cron = 4 independent triggers
+5. RESURRECTION: watchdog bot_run_active guard (R238) + heartbeat stale detect + poke resurrect
+6. STATE: har action ke baad push — crash = zero loss
+7. OBSERVER: hourly merged report + bombs tracker (master.py)
+
+**Pending verify**: self-chain ka pehla live firing (run complete → "next run chained" log), double-scheduler me koi pile-up nahi.
+
 ## R239-REMEDY (2026-12-15) — KAM KABHI NA RUKE: 3-layer bulletproofing (user order: quota+bank hamesha bharte rahe, kaam chalta rahe)
 
 User frustration: "koi remedy nikalo - system me quota nahi fill hota, kaam bhi chalta rahe including bank".
