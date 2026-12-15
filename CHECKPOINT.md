@@ -3759,6 +3759,15 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R240-REPORT2 (2026-12-15) - BOSS REPORT ROLLOUT (user: "apply kardo")
+
+- **build_boss_report()** (master.py, NEW): <=40 lines / ~1160 chars - 10-rule clean format: header -> EK NAZAR ME (6 lines + ACTION) -> GREEN line -> PROBLEMS (24h errors grouped, [type] Nx - heal, 1 line each) -> BOT KHUD KAREGA (top 3) -> TERA HAATH LAGEGA (reminder items, numbered)
+- **run() rewired**: full detailed report sirf ARCHIVE me (state/master/daily files), Telegram pe BOSS report jata hai (28 lines live-tested < 4000 char limit)
+- Helpers: _boss_problems (errors.jsonl 24h group), _boss_green, _boss_bot_khud_karega, _boss_tera_haath
+- main.py unchanged (master_text[:4000] already fits)
+- Live-render tested: 28 lines, saare sections numbers ke saath
+
+---
 ## R240-REPORT (2026-12-15) - BOSS REPORT v2 (TL;DR upgrade)
 
 User question: "agar sirf EK report dekhni ho to kya?" -> jawab implement kiya:

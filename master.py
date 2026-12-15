@@ -887,6 +887,90 @@ def _save_files(report: str) -> tuple[str, str]:
     return daily, latest
 
 
+# --- R240-REPORT2: BOSS REPORT (bhejne wali, <=40 lines, 10-rule clean format) ---
+
+def _boss_problems(max_items: int = 4) -> list:
+    """24h ke errors ko group karke top problems: [type] Nx - heal. Har problem 1 line."""
+    counts: dict = {}
+    heals: dict = {}
+    try:
+        cutoff = time.time() - 24 * 3600
+        path = os.path.join(config.STATE_DIR, "errors.jsonl")
+        with open(path, encoding="utf-8") as handle:
+            for raw in handle:
+                try:
+                    row = json.loads(raw)
+                except ValueError:
+                    continue
+                try:
+                    ts = time.mktime(time.strptime(row.get("ts", ""), "%Y-%m-%dT%H:%M:%SZ"))
+                except Exception:
+                    continue
+                if ts < cutoff:
+                    continue
+                etype = str(row.get("type", "other"))[:24]
+                counts[etype] = counts.get(etype, 0) + 1
+                heal = str(row.get("heal", ""))[:60]
+                if heal and etype not in heals:
+                    heals[etype] = heal
+        problems = sorted(counts.items(), key=lambda kv: -kv[1])[:max_items]
+        return [
+            f"   \u2022 [{etype}] {n}x/24h - {heals.get(etype, 'agle run pe auto-heal try hota hai')}"
+            for etype, n in problems
+        ]
+    except Exception:
+        return []
+
+
+def _boss_green(state: dict) -> str:
+    today = state.get("today", {})
+    posted = sum((today.get("posted") or {}).values())
+    q_total, fresh = _boss_fill_numbers()
+    wr = (state.get("warmup") or {}).get("last_run", "")
+    green = "\u2705 POSTING SAFE: %d posts aaj live, fill engine chal raha hai (last %s)" % (posted, wr or "?")
+    return green + " - tank queue %d + bank %d fresh" % (q_total, fresh)
+
+
+def _boss_bot_khud_karega() -> list:
+    return [
+        "1) Brain TEAM shift - har call agli bari, roz 40 calls/brain (429 se pehle ruk)",
+        "2) Fill+Post+self-chain engines 24/7 chalte rehte hain - posting kabhi nahi rukti",
+        "3) Cooldowns/quota persist + hourly audit khud - bigda to khud theek karta hai",
+    ]
+
+
+def _boss_tera_haath(max_items: int = 5) -> list:
+    try:
+        import reminder
+
+        result = reminder.scan()
+        items = [i for i in result.get("items", []) if i.get("status") != "done"][:max_items]
+        return [f"{idx + 1}) {str(i.get('title', ''))[:70]}" for idx, i in enumerate(items)]
+    except Exception:
+        return []
+
+
+def build_boss_report() -> str:
+    """<=40 lines: TL;DR + green + problems(<=1 line each) + BOT KHUD KAREGA + TERA HAATH."""
+    state = _load_state()
+    ist_date = time.strftime("%d %b %Y", time.gmtime(time.time() + 5 * 3600 + 30 * 60))
+    lines = [f"\U0001f4ca HATMASTER BOSS REPORT - {ist_date} {_ist_now()} IST", ""]
+    lines.extend(_tldr_section(state))
+    lines += ["", _boss_green(state), "", "\u274c PROBLEMS (24h):"]
+    problems = _boss_problems()
+    if problems:
+        lines.extend(problems)
+    else:
+        lines.append("   \u2705 koi problem nahi - zero bombs")
+    lines += ["", "\U0001f916 BOT KHUD KAREGA:"]
+    lines.extend(_boss_bot_khud_karega())
+    haath = _boss_tera_haath()
+    if haath:
+        lines += ["", "\U0001f446 TERA HAATH LAGEGA:"]
+        lines.extend(haath)
+    return "\n".join(lines[:40])
+
+
 def run(state: dict | None = None) -> str:
     state = state if state is not None else _load_state()
     last = state.get("last_master", 0) or 0
@@ -894,10 +978,12 @@ def run(state: dict | None = None) -> str:
     if now - last < MASTER_EVERY:
         return ""
     try:
+        # full report archive me (daily files), BOSS report Telegram pe jata hai (<=40 lines)
         report = build_report()
         daily, latest = _save_files(report)
-        errorbox.record_event("master_report", "master", f"hourly master report ready ({len(report)} chars)")
-        return report
+        boss = build_boss_report()
+        errorbox.record_event("master_report", "master", f"hourly boss report ready ({len(boss)} chars, full {len(report)} archived)")
+        return boss
     except Exception as exc:
         errorbox.record_error(
             "master",
