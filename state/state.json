@@ -15,7 +15,8 @@
     "medium": 1797356443.7550423,
     "telegram_channel": 1797356443.7550423,
     "affiliate_deals": 1797356443.7550423,
-    "telegraph": 1797356443.7550423
+    "telegraph": 1797356443.7550423,
+    "stars_paid_media": 1797356443.7550423
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -59,7 +60,8 @@
       "medium": 1,
       "telegram_channel": 1,
       "affiliate_deals": 1,
-      "telegraph": 1
+      "telegraph": 1,
+      "stars_paid_media": 1
     },
     "posted": {
       "report": 1,
@@ -137,7 +139,8 @@
       "nostr",
       "hashnode",
       "telegram_channel",
-      "telegraph"
+      "telegraph",
+      "stars_paid_media"
     ]
   },
   "ready_queue": {
