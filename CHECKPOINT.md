@@ -1,5 +1,21 @@
 # CHECKPOINT — Telegram Earning Bot (Project Diary)
 
+## R247 SENTINEL (2026-12-15, latest commit) — God-Eye error-hunter LIVE
+
+**User ka order:** Studio nahi — bot ke APNE 33 brains milke har 20 min errors dekhen, ek decision pe aake jad se fix karen, Telegram pe "found this error + resolved it" aaye 24/7.
+
+**Sentinel.py flow:** errors.jsonl scan (last_ts ke baad) → dedupe (same digest 2+ baar = skip) → group (max 10) → llm.council() sab brains independent JSON verdict (root_cause + fix_type safe|patch|manual + fix_action + patch) → _majority() tally → apply:
+- **safe** = brain 1h cooldown (llm._mark_brain_fail) YA work interval +30min (state/overrides.json, reversible) → direct apply
+- **patch** = unified diff ≤120 lines, .github/|secret|token|NSEC reject → sentinel/auto-fix-<ts> branch → draft PR → Telegram link
+- **manual** = owner message with root cause
+- Daily summary UTC din ka pehla run. Guards: council gap 60 min, max 1 fix/run.
+
+**sentinel.yml:** cron */20, permissions contents+pull-requests+actions write, concurrency sentinel, pip install -r requirements.txt (import main needs python-telegram-bot), STATE_DIR=state-sentinel.
+
+**Tests:** py_compile + 6 logic tests pass (majority tally, grouping, dedupe threshold, patch guards, Settings instance safe-action 1800→3600s). Gotcha fixed: settings module-level get nahi hai — Settings() instance chahiye. Council gap me last_ts update SHIFTED to post-council (warna gap-window errors council tak pahunchti hi nahi).
+
+**Pending verify:** pehla sentinel cron run (gh workflow run 403, dispatch nahi kar sakte) — R245 wala bot run 49648063225 bhi 55min me cancelled hua (superseded), R245 duration-fix abhi bhi pending verify.
+
 ## >>> SESSION HANDOFF (2026-12-15, ~11:00 UTC) - NAYA SESSION YAHI SE SHURU KARE <<<
 
 **Repo/branch:** architkansra/Telegram, branch `vibe/telegram-earning-bot-3c4ce3` (main pe synced). Latest R241 fix sha: 9f37cc02 (baad me bot autocommits aage badh sakte hain - main sha gh api se verify karo, cached mat maano).
