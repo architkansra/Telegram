@@ -1,256 +1,3 @@
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T13:49:30Z"}
->>>>>>> Stashed changes
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T13:49:50Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T13:50:00Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Designing an Agent Workflow That Never Stops (posting nahi rukegi)", "ts": "2026-12-15T13:50:20Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Designing an Agent Workflow That Never Stops", "ts": "2026-12-15T13:50:20Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T13:50:22Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T13:50:33Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-15T13:50:53Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-15T13:50:53Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T13:50:55Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T13:51:05Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T13:51:25Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T13:51:25Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T13:51:35Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: AI agents tee design (posting nahi rukegi)", "ts": "2026-12-15T13:51:55Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agents tee design", "ts": "2026-12-15T13:51:55Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T13:51:58Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T13:52:08Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-15T13:52:28Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-15T13:52:28Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T13:52:30Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T13:52:40Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-15T13:53:00Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-15T13:53:00Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T13:53:03Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T13:53:13Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T13:53:33Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T13:53:43Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-15T13:54:03Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-15T13:54:03Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T13:54:05Z"}
-=======
->>>>>>> Stashed changes
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T13:54:15Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: Online earning basics (posting nahi rukegi)", "ts": "2026-12-15T13:54:35Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Online earning basics", "ts": "2026-12-15T13:54:35Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T13:54:37Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T13:54:48Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T13:55:08Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T13:55:18Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T13:55:38Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T13:55:49Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-15T13:56:09Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-15T13:56:09Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T13:56:11Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T13:56:21Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Earning online (posting nahi rukegi)", "ts": "2026-12-15T13:56:41Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning online", "ts": "2026-12-15T13:56:41Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T13:56:43Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T13:56:53Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T13:57:13Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 16/30, queue total 16, bank total 0", "ts": "2026-12-15T13:57:13Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-15T14:00:58Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1172 chars, full 12017 archived)", "ts": "2026-12-15T14:01:01Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-W", "ts": "2026-12-15T14:02:53Z"}
-{"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "telegraph token nahi - repair skip", "ts": "2026-12-15T14:02:53Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-aut", "ts": "2026-12-15T14:03:05Z"}
-{"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "post pehle se gone: delete API fail: Bad Request: message to delete not found", "ts": "2026-12-15T14:03:12Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T14:05:06Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:05:06Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:05:06Z"}
-{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "3 pending items remind kiye", "ts": "2026-12-15T14:26:06Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T14:37:22Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:37:22Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:37:22Z"}
-<<<<<<< Updated upstream
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T14:41:22Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:41:22Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:41:22Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:41:23Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:41:33Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:41:53Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:42:03Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:42:23Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:42:33Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:42:53Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:43:03Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:43:23Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:43:33Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:43:53Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:44:03Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:44:23Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:44:33Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:44:53Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:45:03Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:45:23Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:45:33Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:45:53Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:46:03Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:46:23Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:46:33Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:46:53Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:47:03Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:47:23Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:47:33Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 16, bank total 0", "ts": "2026-12-15T14:47:53Z"}
-=======
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T14:42:39Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:42:39Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:42:39Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:42:39Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:42:49Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:43:10Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:43:20Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:43:40Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:43:50Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:44:11Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:44:21Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:44:41Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:44:51Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:45:12Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:45:22Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:45:42Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:45:52Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:46:12Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:46:23Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:46:43Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:46:53Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:47:13Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:47:23Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:47:44Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:47:54Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:48:15Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:48:25Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:48:45Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:48:55Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 16, bank total 0", "ts": "2026-12-15T14:49:15Z"}
->>>>>>> Stashed changes
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T14:49:25Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:49:25Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:49:25Z"}
-{"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-15T14:49:30Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Even AI agents get distracted by video games, stud - 6h window, sab content works isko use karenge", "ts": "2026-12-15T14:49:30Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:49:30Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:49:40Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Freelancing with AI agents (posting nahi rukegi)", "ts": "2026-12-15T14:50:00Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Freelancing with AI agents", "ts": "2026-12-15T14:50:00Z"}
-{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-15T14:50:00Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2a88 (8/8 keywords, 3728 chars)", "ts": "2026-12-15T14:50:02Z"}
-{"type": "platform_ok", "id": "devto", "work": "devto", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2a88", "ts": "2026-12-15T14:50:02Z"}
-{"type": "message", "id": "261215-145002-3549", "target": "6168543054", "title": "✅ Manager approved + auto-posted: dev.to article: My Zero-Cost AI Automation Stack (Free Tiers Only)", "ok": true, "detail": "", "ts": "2026-12-15T14:50:02Z"}
-{"type": "bank_publish", "id": "bluesky", "work": "bluesky", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): AI agents", "ts": "2026-12-15T14:50:04Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:04Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:04Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:14Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Automation tips (posting nahi rukegi)", "ts": "2026-12-15T14:50:34Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation tips", "ts": "2026-12-15T14:50:34Z"}
-{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: AI agents", "ts": "2026-12-15T14:50:34Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pp5yftoa2p (8/8 keywords, 557 chars)", "ts": "2026-12-15T14:50:37Z"}
-{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pp5yftoa2p", "ts": "2026-12-15T14:50:37Z"}
-{"type": "message", "id": "261215-145037-85de", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: AI agents", "ok": true, "detail": "", "ts": "2026-12-15T14:50:37Z"}
-{"type": "requirement_skip", "id": "mastodon", "work": "mastodon", "detail": "secrets missing: MASTODON_TOKEN", "ts": "2026-12-15T14:50:39Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:41Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:41Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:51Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:51:11Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:51:11Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:51:21Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:51:41Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T14:51:42Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T14:51:52Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:52:12Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T14:52:12Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T14:52:22Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:52:42Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T14:52:42Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T14:52:53Z"}
-{"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T14:53:13Z"}
-{"type": "bank_publish", "id": "hashnode", "work": "hashnode", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Developer productivity with AI", "ts": "2026-12-15T14:53:15Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:53:15Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:53:15Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:53:25Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-15T14:53:45Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-15T14:53:45Z"}
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Developer productivity with AI", "ts": "2026-12-15T14:53:45Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-145345-dev", "ts": "2026-12-15T14:53:46Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-145352-dev", "ts": "2026-12-15T14:53:53Z"}
-{"type": "message", "id": "261215-145405-f284", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: Developer productivity with AI", "ok": true, "detail": "", "ts": "2026-12-15T14:54:05Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-15T14:54:07Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-15T14:54:08Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:54:10Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:54:10Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:54:20Z"}
-{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-15T14:54:40Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:54:41Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:54:51Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:55:11Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T14:55:11Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T14:55:21Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:55:41Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T14:55:41Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T14:55:51Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:56:11Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T14:56:11Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T14:56:21Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:56:42Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Q&A: How close is AI to helping criminals expose y", "ts": "2026-12-15T14:56:42Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Q&A: How close is AI to helping criminals expose y", "ts": "2026-12-15T14:56:52Z"}
-{"type": "gate_bridge_stop", "id": "telegram_channel", "work": "telegram_channel", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T14:57:12Z"}
-{"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: 3 Automation Habits That Compound Like Interest", "ts": "2026-12-15T14:57:12Z"}
-{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-15T14:57:13Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/20 (auth-wall, status-only ok)", "ts": "2026-12-15T14:57:15Z"}
-{"type": "platform_ok", "id": "telegram_channel", "work": "telegram_channel", "detail": "https://t.me/saanchitagents/20", "ts": "2026-12-15T14:57:15Z"}
-{"type": "message", "id": "261215-145715-6e2a", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: 3 Automation Habits That Compound Like Interest", "ok": true, "detail": "", "ts": "2026-12-15T14:57:16Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:57:18Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:57:28Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-15T14:58:50Z"}
-{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:00:52Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: Even AI agents get distracted by video games, study finds - ) - post BLOCK", "ts": "2026-12-15T15:00:52Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T15:00:52Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Even AI agents get distracted by video games, stud", "ts": "2026-12-15T15:00:52Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:00:52Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T15:00:52Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T15:01:02Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:01:22Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T15:01:22Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T15:01:32Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:01:53Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Q&A: How close is AI to helping criminals expose y", "ts": "2026-12-15T15:01:53Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Q&A: How close is AI to helping criminals expose y", "ts": "2026-12-15T15:02:03Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:02:23Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: ‘Unmasking Umar Khalid’ turns police allegations i", "ts": "2026-12-15T15:02:23Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: ‘Unmasking Umar Khalid’ turns police allegations i", "ts": "2026-12-15T15:02:33Z"}
-{"type": "gate_bridge_stop", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T15:02:53Z"}
-{"type": "bank_publish", "id": "telegraph", "work": "telegraph", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Passive Income Systems: An Honest Map of What Runs", "ts": "2026-12-15T15:02:55Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Dangerous AI incident could be weeks away, warns A - 6h window, sab content works isko use karenge", "ts": "2026-12-15T15:02:55Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:02:55Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:03:05Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: Passive income systems (posting nahi rukegi)", "ts": "2026-12-15T15:03:25Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Passive income systems", "ts": "2026-12-15T15:03:25Z"}
-{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: Passive Income Systems: An Honest Map of What Runs Itself", "ts": "2026-12-15T15:03:25Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-15-2 (8/8 keywords, 2796 chars)", "ts": "2026-12-15T15:03:28Z"}
-{"type": "platform_ok", "id": "telegraph", "work": "telegraph", "detail": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-15-2", "ts": "2026-12-15T15:03:28Z"}
-{"type": "message", "id": "261215-150328-0d0e", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegraph article: Passive Income Systems: An Honest Map of What Runs Itself", "ok": true, "detail": "", "ts": "2026-12-15T15:03:28Z"}
-{"type": "campaign_join", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:03:30Z"}
-{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:03:30Z"}
-{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:03:40Z"}
-{"type": "bank_publish", "id": "wordpress", "work": "wordpress", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Creator economy", "ts": "2026-12-15T15:04:02Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:04:02Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:04:02Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:04:13Z"}
-{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: How I Put a Content Pipeline on Autopilot (posting nahi rukegi)", "ts": "2026-12-15T15:04:33Z"}
-{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): How I Put a Content Pipeline on Autopilot", "ts": "2026-12-15T15:04:33Z"}
-{"type": "drafted", "id": "wordpress", "work": "wordpress", "detail": "WordPress post: Creator economy", "ts": "2026-12-15T15:04:33Z"}
-{"type": "post_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 1/3: WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-150433-c", "ts": "2026-12-15T15:04:34Z"}
-{"type": "post_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-150439-c", "ts": "2026-12-15T15:04:41Z"}
-{"type": "message", "id": "261215-150452-e81c", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): WordPress post: Creator economy", "ok": true, "detail": "", "ts": "2026-12-15T15:04:53Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:04:54Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:04:54Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:05:05Z"}
 {"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-15T15:05:25Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:05:25Z"}
@@ -406,7 +153,6 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T16:42:11Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T16:42:21Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 18/40, queue total 16, bank total 0", "ts": "2026-12-15T16:42:41Z"}
-<<<<<<< Updated upstream
 =======
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T16:33:14Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T16:33:14Z"}
@@ -469,35 +215,186 @@
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T16:43:10Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 15/30, queue total 15, bank total 1", "ts": "2026-12-15T16:43:30Z"}
 >>>>>>> Stashed changes
-=======
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T16:43:13Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T16:43:14Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T16:43:14Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:43:14Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:43:24Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:43:44Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:43:54Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:44:14Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:44:24Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:44:44Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:44:54Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:45:14Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:45:24Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:45:44Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:45:54Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:46:14Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:46:24Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:46:44Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:46:54Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:47:14Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:47:24Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:47:44Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:47:54Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:48:14Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:48:24Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:48:44Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:48:54Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:49:14Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T16:49:24Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 16, bank total 0", "ts": "2026-12-15T16:49:45Z"}
->>>>>>> Stashed changes
+{"type": "drafted", "id": "report", "work": "report", "detail": "Daily Report", "ts": "2026-12-15T16:43:38Z"}
+{"type": "message", "id": "261215-164338-6a07", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Daily Report", "ok": true, "detail": "", "ts": "2026-12-15T16:43:39Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T16:43:41Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T16:43:41Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T16:43:41Z"}
+{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T16:44:09Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): {\"verdict\": \"reject\", \"issues\": [\"Covers only", "ts": "2026-12-15T16:44:09Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): {\"verdict\": \"reject\", \"issues\": [\"Generic platitude that could apply to any deca", "ts": "2026-12-15T16:44:26Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T16:44:49Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): {\"verdict\": \"reject\", \"issues\": [\"Factual currency: Cites 2026-12-15 research bu", "ts": "2026-12-15T16:44:49Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T16:45:55Z"}
+{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: The singularity has started: evidence for the major AI shift in 2026 - Bruegel", "ts": "2026-12-15T16:46:55Z"}
+{"type": "message", "id": "261215-164656-93b7", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Publish article: The singularity has started: evidence for the major AI shift in 2026 ", "ok": true, "detail": "", "ts": "2026-12-15T16:46:57Z"}
+{"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-15T16:46:59Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Dangerous AI incident could be weeks away, warns A - 6h window, sab content works isko use karenge", "ts": "2026-12-15T16:46:59Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:46:59Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:47:09Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Freelancing with AI agents (posting nahi rukegi)", "ts": "2026-12-15T16:47:29Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Freelancing with AI agents", "ts": "2026-12-15T16:47:29Z"}
+{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-15T16:47:29Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-33ka (8/8 keywords, 3756 chars)", "ts": "2026-12-15T16:47:31Z"}
+{"type": "platform_ok", "id": "devto", "work": "devto", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-33ka", "ts": "2026-12-15T16:47:31Z"}
+{"type": "message", "id": "261215-164731-097d", "target": "6168543054", "title": "✅ Manager approved + auto-posted: dev.to article: My Zero-Cost AI Automation Stack (Free Tiers Only)", "ok": true, "detail": "", "ts": "2026-12-15T16:47:31Z"}
+{"type": "bank_publish", "id": "bluesky", "work": "bluesky", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): AI agents", "ts": "2026-12-15T16:47:33Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:47:33Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:47:33Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:47:43Z"}
+{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Automation tips (posting nahi rukegi)", "ts": "2026-12-15T16:48:04Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation tips", "ts": "2026-12-15T16:48:04Z"}
+{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: AI agents", "ts": "2026-12-15T16:48:04Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pvq2y2ca2f (8/8 keywords, 557 chars)", "ts": "2026-12-15T16:48:06Z"}
+{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pvq2y2ca2f", "ts": "2026-12-15T16:48:06Z"}
+{"type": "message", "id": "261215-164806-4c9d", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: AI agents", "ok": true, "detail": "", "ts": "2026-12-15T16:48:06Z"}
+{"type": "requirement_skip", "id": "mastodon", "work": "mastodon", "detail": "secrets missing: MASTODON_TOKEN", "ts": "2026-12-15T16:48:08Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:48:10Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:48:10Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:48:20Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T16:48:40Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:48:40Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:48:50Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T16:49:10Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T16:49:11Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T16:49:21Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T16:49:41Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T16:49:41Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T16:49:51Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T16:50:11Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T16:50:11Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T16:50:21Z"}
+{"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T16:50:41Z"}
+{"type": "bank_publish", "id": "hashnode", "work": "hashnode", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Developer productivity with AI", "ts": "2026-12-15T16:50:43Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:50:43Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:50:43Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:50:53Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-15T16:51:13Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-15T16:51:13Z"}
+{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Developer productivity with AI", "ts": "2026-12-15T16:51:14Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-165114-dev", "ts": "2026-12-15T16:51:15Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-165120-dev", "ts": "2026-12-15T16:51:22Z"}
+{"type": "message", "id": "261215-165133-74c7", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: Developer productivity with AI", "ok": true, "detail": "", "ts": "2026-12-15T16:51:34Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-15T16:51:36Z"}
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-15T16:51:38Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:51:39Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:51:39Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:51:50Z"}
+{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-15T16:52:10Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:52:10Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:52:20Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T16:52:40Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T16:52:40Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T16:52:50Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T16:53:10Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T16:53:10Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T16:53:20Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T16:53:41Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T16:53:41Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T16:53:51Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T16:54:11Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: This famous number is irrational, according to AI.", "ts": "2026-12-15T16:54:11Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: This famous number is irrational, according to AI.", "ts": "2026-12-15T16:54:21Z"}
+{"type": "gate_bridge_stop", "id": "telegram_channel", "work": "telegram_channel", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T16:54:41Z"}
+{"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: 3 Automation Habits That Compound Like Interest", "ts": "2026-12-15T16:54:41Z"}
+{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-15T16:54:42Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/21 (auth-wall, status-only ok)", "ts": "2026-12-15T16:54:45Z"}
+{"type": "platform_ok", "id": "telegram_channel", "work": "telegram_channel", "detail": "https://t.me/saanchitagents/21", "ts": "2026-12-15T16:54:45Z"}
+{"type": "message", "id": "261215-165445-d273", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: 3 Automation Habits That Compound Like Interest", "ok": true, "detail": "", "ts": "2026-12-15T16:54:45Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:54:47Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:54:57Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T16:55:17Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T16:55:17Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T16:55:27Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T16:55:47Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T16:55:47Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T16:55:57Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T16:56:17Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T16:56:17Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T16:56:28Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T16:56:48Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: This famous number is irrational, according to AI.", "ts": "2026-12-15T16:56:48Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: This famous number is irrational, according to AI.", "ts": "2026-12-15T16:56:58Z"}
+{"type": "gate_bridge_stop", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T16:57:18Z"}
+{"type": "bank_publish", "id": "telegraph", "work": "telegraph", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Passive Income Systems: An Honest Map of What Runs", "ts": "2026-12-15T16:57:20Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:57:20Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:57:20Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:57:30Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: Passive income systems (posting nahi rukegi)", "ts": "2026-12-15T16:57:50Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Passive income systems", "ts": "2026-12-15T16:57:50Z"}
+{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: Passive Income Systems: An Honest Map of What Runs Itself", "ts": "2026-12-15T16:57:50Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-15-3 (8/8 keywords, 2796 chars)", "ts": "2026-12-15T16:57:53Z"}
+{"type": "platform_ok", "id": "telegraph", "work": "telegraph", "detail": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-15-3", "ts": "2026-12-15T16:57:53Z"}
+{"type": "message", "id": "261215-165753-1843", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegraph article: Passive Income Systems: An Honest Map of What Runs Itself", "ok": true, "detail": "", "ts": "2026-12-15T16:57:53Z"}
+{"type": "campaign_join", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:57:55Z"}
+{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:57:55Z"}
+{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:58:05Z"}
+{"type": "bank_publish", "id": "wordpress", "work": "wordpress", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Creator economy", "ts": "2026-12-15T16:58:27Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:58:27Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:58:27Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:58:37Z"}
+{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: How I Put a Content Pipeline on Autopilot (posting nahi rukegi)", "ts": "2026-12-15T16:58:57Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): How I Put a Content Pipeline on Autopilot", "ts": "2026-12-15T16:58:57Z"}
+{"type": "drafted", "id": "wordpress", "work": "wordpress", "detail": "WordPress post: Creator economy", "ts": "2026-12-15T16:58:57Z"}
+{"type": "post_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 1/3: WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-165858-c", "ts": "2026-12-15T16:58:59Z"}
+{"type": "post_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-165904-c", "ts": "2026-12-15T16:59:05Z"}
+{"type": "message", "id": "261215-165917-0e2e", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): WordPress post: Creator economy", "ok": true, "detail": "", "ts": "2026-12-15T16:59:17Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:59:19Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:59:19Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:59:29Z"}
+{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-15T16:59:49Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:59:50Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:00:00Z"}
+{"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T17:00:20Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T17:00:20Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T17:00:30Z"}
+{"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T17:00:50Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T17:00:50Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T17:01:00Z"}
+{"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T17:01:20Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T17:01:20Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T17:01:30Z"}
+{"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T17:01:50Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: This famous number is irrational, according to AI.", "ts": "2026-12-15T17:01:51Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: This famous number is irrational, according to AI.", "ts": "2026-12-15T17:02:01Z"}
+{"type": "gate_bridge_stop", "id": "buttondown", "work": "buttondown", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T17:02:21Z"}
+{"type": "drafted", "id": "buttondown", "work": "buttondown", "detail": "Newsletter issue: The Evergreen Weekly: Automation Ideas That Do Not Expire", "ts": "2026-12-15T17:02:21Z"}
+{"type": "message", "id": "261215-170222-b9a9", "target": "6168543054", "title": "📝 Draft ready (review karo): Newsletter issue: The Evergreen Weekly: Automation Ideas That Do Not Expire", "ok": true, "detail": "", "ts": "2026-12-15T17:02:23Z"}
+{"type": "campaign_join", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:02:25Z"}
+{"type": "draft_retry", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:02:25Z"}
+{"type": "draft_retry", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:02:35Z"}
+{"type": "draft_retry", "id": "suggested_posts", "work": "suggested_posts", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:02:57Z"}
+{"type": "draft_retry", "id": "suggested_posts", "work": "suggested_posts", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:03:07Z"}
+{"type": "draft_retry", "id": "ads_revenue", "work": "ads_revenue", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:03:29Z"}
+{"type": "draft_retry", "id": "ads_revenue", "work": "ads_revenue", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:03:39Z"}
+{"type": "teepublic_batch", "id": "teepublic", "work": "teepublic", "detail": "4 designs: Dangerous AI incident could be weeks awa ...", "ts": "2026-12-15T17:04:01Z"}
+{"type": "drafted", "id": "teepublic", "work": "teepublic", "detail": "TeePublic design x4", "ts": "2026-12-15T17:04:01Z"}
+{"type": "message", "id": "261215-170414-24f1", "target": "6168543054", "title": "📝 Draft ready (review karo): TeePublic design x4", "ok": true, "detail": "", "ts": "2026-12-15T17:04:15Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:04:16Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:04:27Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T17:04:47Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T17:04:47Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T17:04:57Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T17:05:17Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T17:05:17Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T17:05:27Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T17:05:47Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T17:05:47Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T17:05:57Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T17:06:17Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: This famous number is irrational, according to AI.", "ts": "2026-12-15T17:06:17Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: This famous number is irrational, according to AI.", "ts": "2026-12-15T17:06:28Z"}
+{"type": "gate_bridge_stop", "id": "itchio", "work": "itchio", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T17:06:48Z"}
+{"type": "draft_retry", "id": "apify", "work": "apify", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:06:49Z"}
+{"type": "draft_retry", "id": "apify", "work": "apify", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:06:59Z"}
+{"type": "draft_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:07:21Z"}
+{"type": "draft_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:07:31Z"}
+{"type": "draft_retry", "id": "github_sponsors", "work": "github_sponsors", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:07:53Z"}
+{"type": "draft_retry", "id": "github_sponsors", "work": "github_sponsors", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:08:03Z"}
+{"type": "draft_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:08:25Z"}
+{"type": "draft_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T17:08:35Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T17:08:55Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T17:08:55Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T17:08:55Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-15T17:10:42Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1153 chars, full 11146 archived)", "ts": "2026-12-15T17:10:46Z"}
