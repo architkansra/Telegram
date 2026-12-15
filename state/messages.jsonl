@@ -1,4 +1,3 @@
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T17:52:38Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T17:52:49Z"}
 {"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T17:53:09Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T17:53:09Z"}
@@ -398,3 +397,4 @@
 {"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "matching full article nahi mila - repair skip", "ts": "2026-12-15T19:13:49Z"}
 {"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-aut", "ts": "2026-12-15T19:13:52Z"}
 {"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "repeat-flag auto-delete: deleted @saanchitagents/23", "ts": "2026-12-15T19:13:57Z"}
+{"type": "pace_behind", "id": "2026-12-15", "work": "2026-12-15", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/4, nostr 0/4, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor error", "ts": "2026-12-15T19:14:22Z"}
