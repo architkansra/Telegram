@@ -3759,6 +3759,27 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R237 (2026-12-15) — OBSCURA DEEP CHECK ROUND 2 (user order: "last repo deep check karke try karo")
+
+### Obscura (h4ckf0r0day/obscura v0.2.9) — poora capability test
+- Binary /tmp/obscura/ me intact (obscura + obscura-worker)
+- `fetch --stealth` on youtubetotranscript.com → Cloudflare challenge HTML (fetch one-shot JS solve nahi karta — expected)
+- `serve` mode: CDP endpoint LIVE (Chrome/143, Windows UA stealth) — /json/version 200 ✅
+- `scrape` + eval: immediate eval = "Just a moment..." (challenge pending); promise-poll eval (40s) → timeout 30s — challenge auto-solve NAHI hua datacenter IP se
+- **VERDICT (R223 lesson re-confirmed)**: CF/YouTube IP-reputation block stealth fingerprint se nahi tootta. Obscura ka asli use = soft-Cloudflare pages jo httpx nahi khol sakte; IP-block bypass ke liye NAHI. IP rotation/identity-change = policy reject (R233 me documented)
+
+### yt-dlp 429 status
+- Single test video (XFGGxO34Ka4) → abhi bhi 429 Too Many Requests — aaj ke ~120+ requests ka penalty window lamba hai
+- Ladder discipline: aggressive retry NAHI. Kal/naye window me slow.py (60-120s pace) se 85 baaki videos
+- Study set is waqt: 134 videos (79 old + 55 batch-2) — kaam ke liye kaafi
+
+### Seekh (honest)
+- 3 hafte me 3 baar same root cause: datacenter IP reputation. Tools badalne se nahi, TIME + PACE se bache. Ye hi humari anti-blocking ladder ka proof hai
+- obscura serve/CDP documented for future soft-CF use (skill: skills/youtube/v2s.md ecosystem)
+
+### Next (R238)
+- Naye window me baaki 85 transcripts (slow.py)
+- Live verify pending: Stars shop invoice, outcome-led drafts
 ## R236 (2026-12-15) — GUMROAD-TYPE PLATFORMS DEEP CHECK (hands-free + allowed matrix)
 
 **User order**: "jo bhi online cheez gumroad type hands free allowed — deep check."
