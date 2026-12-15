@@ -1,5 +1,3 @@
-{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-15T18:07:49Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-15T18:07:49Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T18:07:49Z"}
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-15T18:07:49Z"}
 {"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-15T18:07:49Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "telegraph", "detail": "live manager: robotic - AI-generated Hindi phrase at the end breaks human authenticity", "heal": "Delete the robotic Hindi line and rephrase the closing sentence to sound human-written", "ts": "2026-12-15T21:58:35Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off mid-sentence at \"A cron j\" — appears truncated/incomplete", "heal": "Restore the full published post content; the article ends abruptly during the invoice generation section", "ts": "2026-12-15T21:58:58Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T21:59:26Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 51 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T22:01:12Z"}
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T22:01:20Z"}
