@@ -20,7 +20,8 @@
     "wordpress": 1797362984.6447225,
     "buttondown": 1797362984.6447225,
     "star_subscriptions": 1797362984.6447225,
-    "suggested_posts": 1797362984.6447225
+    "suggested_posts": 1797362984.6447225,
+    "ads_revenue": 1797362984.6447225
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -44,7 +45,8 @@
       "wordpress": 1,
       "buttondown": 1,
       "star_subscriptions": 1,
-      "suggested_posts": 1
+      "suggested_posts": 1,
+      "ads_revenue": 1
     },
     "posted": {
       "devto": 1,
