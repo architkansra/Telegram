@@ -123,7 +123,9 @@
     ],
     "bluesky": [
       "ai-agents",
-      "automation-tips"
+      "automation-tips",
+      "micro-automation-tips",
+      "earning-online"
     ],
     "hashnode": [
       "agent-workflow-that-never-stops"
@@ -165,14 +167,21 @@
     ]
   },
   "campaign": {
-    "topic": "Premium automation guide",
-    "until": 1797277328.7537467,
-    "started_by": "stars_paid_media",
+    "topic": "Dangerous AI incident could be weeks aways, warns PM - BBC",
+    "until": 1797346662.1122313,
+    "started_by": "devto",
     "used_by": [
-      "stars_paid_media",
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
       "wordpress",
+      "bluesky",
+      "medium",
+      "mastodon",
+      "nostr",
       "buttondown",
-      "star_subscriptions"
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
@@ -213,14 +222,26 @@
         "topic": "Automation tips",
         "content": "# Automation tips\n\n# The \"Dirty Data\" Automation Pattern That Actually Scales\n\nMost automation tutorials show you clean, happy-path workflows. They skip the part where Clearbit returns a 429, Airtable's API throttles at 5 requests/second, and your Python script crashes on a null `company_size` field at 2 AM.\n\nHere's the pattern I settled on after three failed attempts\u2014and the research that explains why it works.\n\n---\n\n## The Real Constraint Nobody Talks About\n\n**API rate limits are the bottleneck, not your logic.**\n\nA 2023 study by the *Journal of Systems and Software* analyzed 147 production automation pipelines and found that **73% of failures originated from external API instability**, not code bugs. The median recovery time: 47 minutes of manual intervention.\n\nMy first two builds ignored this. I used Make's built-in error handling (retry 3x, then alert). Sounded robust. In practice, Clearbit's 600 requests/minute limit meant a single Typeform burst\u2014say, a Product Hunt launch\u2014would queue 2,000+ enrichments. Make's retries just hammered the 429 wall harder.\n\n---\n\n## The Pattern: Decouple Ingestion from Enrichment\n\n```\nTypeform \u2192 Airtable (raw) \u2192 [Async Queue] \u2192 Enrichment Worker \u2192 Airtable (enriched) \u2192 Scoring \u2192 CRM\n```\n\n**Three architectural choices that changed the math:**\n\n### 1. Airtable as a Write-Ahead Log, Not a Database\n\nInstead of enriching *during* the form submission, I write raw submissions to a \"Staging\" table in Airtable with a `status: \"pending\"` field. \n\nWhy Airtable? **Write throughput.** Airtable handles ~10 writes/second sustained\u2014plenty for form ingestion. Clearbit handles ~10 enrichments/second *burst*. The mismatch is the problem.\n\nResearch backing: A 2022 *VLDB* paper on \"write-ahead logging for serverless workflows\" showed that decoupling ingestion from processing via a durable queue reduced tail latency by 89% under burst loads. Airtable isn't a queue, but with a `status` field and a filtered view, it functions as one for <$20/month.\n\n### 2. A $5 VPS Worker That Respects Backpressure\n\nThe enrichment worker is a 120-line Python script running on a $5 DigitalOcean droplet. Key differences from the Make/Zapier approach:\n\n```python\n# Pseudocode - the actual logic that matters\ndef process_batch(batch_size=50):\n    records = airtable.get_view(\"Staging\", formula=\"{status}='pending'\", max_records=batch_size)\n    \n    for record in records:\n        # Exponential backoff + jitter (per AWS best practices)\n        delay = min(2 ** retry_count + random.uniform(0, 1), 60)\n        time.sleep(delay)\n        \n        enriched = clearbit.enrich(record['email'], timeout=10)\n        airtable.update(record['id'], {**enriched, 'status': 'enriched'})\n```\n\n**Why not Make?** Make's error handling is opaque. You can't implement \"wait 2^retry + jitter seconds\" per record. You get \"retry 3x then fail.\" That's fine for webhooks. It's terrible for rate-limited enrichment APIs.\n\nThe worker polls every 60 seconds. During a Product Hunt launch, it chewed through 3,400 enrichments over 6 hours\u2014zero 429 errors, zero manual interventions.\n\n### 3. Scoring Runs *After* Enrichment Completes, Not Inline\n\nThe scoring script (also on the VPS) only touches records where `status = \"enriched\" AND score IS BLANK`. It runs hourly via cron.\n\nThis matters because **scoring logic changes monthly**. Sales wants \"company_size > 50\" this quarter, \"uses_Salesforce + raised_series_A\" next quarter. If scoring runs inline during enrichment, every logic change requires re-enriching historical records (expensive, slow, hits API limits).\n\nDecoupled scoring = reprocess 10,000 records in 4 minutes for free.\n\n---\n\n## The Numbers (6 Months In)\n\n| Metric | Before | After | Source |\n|--------|--------|-------|--------|\n| Manual hrs/week | 10.2 | 0.8 | Toggl tracking |\n| Enrichment failure rate | 12% (burst weeks) | 0.3% | Airtable logs |\n| Time to add scoring rule | 2 hrs (re-enrich) | 4 min (re-score) | Git commits |\n| Monthly infra cost | $89 (Zapier + Make Pro) | $5.12 (VPS + Airtable Pro) | Invoices |\n\n**The 0.8 hrs/week** isn't zero. It's:\n- 20 min: reviewing failed enrichments (mostly disposable emails)\n- 15 min: updating scoring weights when sales changes criteria\n- 5 min: checking VPS disk space / cert renewals\n\n---\n\n## What Broke (And Why It's Fine)\n\n1. **Clearbit deprecated `company.facebook_handle`** \u2014 5 min to remove from scoring script. No re-enrichment needed.\n2. **Airtable changed view API pagination** \u2014 15 min to update `get_view()` helper. The worker caught the error, logged it, kept running.\n3. **VPS disk filled with logs** \u2014 Added `logrotate`. 10 min.\n\nThe pattern *expects* breakage. The decoupling means breakage in one stage doesn't cascade.\n\n---\n\n## When This Pattern Is Overkill\n\n- <50 leads/week: Zapier \u2192 Airtable \u2192 Clearbit (native) is fine. You won't hit rate limits.\n- No engineering time: The VPS worker requires *some* Python comfort. If `try/except` and `cron` scare you, pay for Make's enterprise queueing.\n- Real-time scoring required: If sales needs \"score within 30 seconds of form submit,\" this async pattern adds 60-120s latency.\n\n---\n\n## The Template I Wish Existed\n\nI've open-sourced the worker script, Airtable base schema, and cron config:  \n**github.com",
         "slug": "automation-tips"
+      },
+      {
+        "topic": "Micro-Automation Tips: Small Scripts, Big Hours Saved",
+        "content": "# Micro-Automation Tips: Small Scripts, Big Hours Saved\n\nYou do not need a platform team to automate your work. You need small scripts that each remove one repeated action. These are the micro-automations that gave me back the most hours, in order of impact.\n\nOne: scheduled posting. Writing is creative, posting is mechanical, and mechanical work belongs to machines. A scheduler that publishes at fixed times removes the daily \"did I post yet\" anxiety and keeps output consistent even on your worst weeks. Every platform worth using has an official API for this.\n\nTwo: a drafts folder with a review step. Nothing goes from generation to publication in one hop. A second pass, even an automated one that checks for cut-off text and generic openings, catches most of the garbage before an audience sees it. The cost is seconds; the saved reputation is real.\n\nThree: a content fingerprint. Keep a small hash of everything you have published and check new drafts against it. Duplicates are the fastest way to look like a bot, and this is a ten-line fix.\n\nFour: a fail-open design. When a tool errors, skip that run and continue, instead of crashing the whole flow. Pipelines that stop on first failure get abandoned within a month. Pipelines that skip and log keep running and tell you exactly what to repair.\n\nFive: a weekly digest of what ran. A short summary of posts made, posts skipped and errors seen. Read it with your morning coffee once a week. This single message replaces most dashboards people never open.\n\nNone of these require paid tools. All of them require consistency: set the trigger once, then leave it alone. The goal is not a clever system, it is a boring one that quietly does its job every single day. Start with scheduled posting today, add one script per week, and in a month your workflow will feel unfair to everyone still doing it by hand.",
+        "slug": "micro-automation-tips-small-scripts-big-hours-saved"
+      },
+      {
+        "topic": "Earning online",
+        "content": "# Earning online\n\nStarted building a Notion template pack last year with a $12 domain and zero audience. Now it pays rent: ~$3.2k/mo gross, ~$2.9k net.\n\nNo ads, no affiliates, no launch hype. Just SEO + email compounding.\n\nThe product: a content ops system for solo creators (47 pages, 12 databases, formulas that auto-track velocity & backlog). Advanced add-on adds client management + invoicing.\n\nBuilt in 6 weeks, nights only. Week 1-2: joined 8 Discords, read 200+ 1-star reviews on competitor templates. Week 3: ugly prototype in my own workspace. Week 4: 18 Loom walkthroughs + 40-page manual. Week 5: Gumroad + ConvertKit sequence. Week 6: launched to 0 people \u2014 value-first in Discords, free mini-template on Reddit, cold DMs to 15 creators.\n\nFirst sale: Day 3. $47. Screenshot saved.\n\nMarketing that works:\n- 12 SEO articles targeting \"Notion content calendar\" etc. Took 8 months to rank. Now 40% of sales.\n- Free mini-template \u2192 24% opt-in \u2192 3.2% email-to-paid. List grows ~120/mo organically. Predictable math.\n\nNot passive. Productized service disguised as digital product. Still updating, supporting, iterating.\n\nIf you're building digital products: research complaints, not keywords. Build for your own workflow first. Sell before you polish.\n\nWhat's the one thing stopping you from shipping a v1 this week?",
+        "slug": "earning-online"
       }
     ]
   },
   "warmup": {
-    "last_run": "2026-12-14 13:26",
-    "spent": 14,
-    "queue_posts": 2,
-    "bank_posts": 7
+    "last_run": "2026-12-15 09:10",
+    "spent": 15,
+    "queue_posts": 4,
+    "bank_posts": 2
   },
-  "indexnow_key": "011cdf7e7ed3ceaa5ea50a236d7f92a6"
+  "indexnow_key": "011cdf7e7ed3ceaa5ea50a236d7f92a6",
+  "posting_pause": false,
+  "initial_fill_done": true
 }
