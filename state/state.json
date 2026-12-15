@@ -2,7 +2,6 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
   "last_run": {
     "report": 1797373046.1700954,
     "social": 1797373046.1700954,
@@ -18,7 +17,8 @@
     "affiliate_deals": 1797373046.1700954,
     "telegraph": 1797373046.1700954,
     "stars_paid_media": 1797373046.1700954,
-    "wordpress": 1797373046.1700954
+    "wordpress": 1797373046.1700954,
+    "buttondown": 1797373046.1700954
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -39,7 +39,8 @@
       "affiliate_deals": 1,
       "telegraph": 1,
       "stars_paid_media": 1,
-      "wordpress": 1
+      "wordpress": 1,
+      "buttondown": 1
     },
     "posted": {
       "article": 1,
@@ -52,7 +53,9 @@
       "hashnode": 1,
       "wordpress": 1
     },
-    "draft": {},
+    "draft": {
+      "buttondown": 1
+    },
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2869",
       "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qj7calqj2z",
@@ -66,7 +69,8 @@
       "hashnode": "2026-12-15T22:40:03Z",
       "telegram_channel": "2026-12-15T22:43:13Z",
       "telegraph": "2026-12-15T22:46:21Z",
-      "wordpress": "2026-12-15T22:47:46Z"
+      "wordpress": "2026-12-15T22:47:46Z",
+      "buttondown": "2026-12-15T22:51:17Z"
     }
   },
   "heartbeat": 1797373040.8873131,
@@ -97,6 +101,9 @@
     ],
     "wordpress": [
       "3d9c5b2bc1def06a"
+    ],
+    "buttondown": [
+      "68a45ac37a782592"
     ]
   },
   "content_bank_used": {
@@ -108,30 +115,6 @@
       "ai-agents",
       "automation-tips"
     ],
-=======
-  "last_run": {},
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
-    "until": 1797395341.729656,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph",
-      "wordpress",
-      "bluesky",
-      "medium",
-      "mastodon",
-      "nostr",
-      "buttondown",
-      "telegram_channel"
-    ]
-  },
-  "content_bank_used": {
->>>>>>> Stashed changes
     "hashnode": [
       "developer-productivity-with-ai",
       "ai-agent-workflows"
@@ -146,9 +129,11 @@
     "wordpress": [
       "creator-economy",
       "content-pipeline-on-autopilot"
+    ],
+    "buttondown": [
+      "evergreen-weekly-digest"
     ]
   },
-<<<<<<< Updated upstream
   "posted_slugs": {
     "devto": [
       "my-zero-cost-ai-automation-stack-free-tiers-only"
@@ -167,21 +152,17 @@
     ],
     "wordpress": [
       "creator-economy"
+    ],
+    "buttondown": [
+      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
     ]
   },
   "campaign": {
-    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
-    "until": 1797395240.8403125,
-    "started_by": "devto",
+    "topic": "UK\u2019s CMA orders WhatsApp to allow other AI agents after it blocked Instinct - TechCrunch",
+    "until": 1797396494.603572,
+    "started_by": "buttondown",
     "used_by": [
-      "devto",
-      "bluesky",
-      "nostr",
-      "hashnode",
-      "telegram_channel",
-      "telegraph",
-      "stars_paid_media",
-      "wordpress"
+      "buttondown"
     ]
   },
   "ready_queue": {
@@ -199,27 +180,6 @@
         "slug": "automation-tips"
       }
     ],
-=======
-  "content_hashes": {
-    "hashnode": [],
-    "pinterest": [],
-    "telegraph": [],
-    "wordpress": [],
-    "bluesky": [],
-    "buttondown": [],
-    "telegram_channel": []
-  },
-  "posted_slugs": {
-    "hashnode": [],
-    "pinterest": [],
-    "telegraph": [],
-    "wordpress": [],
-    "bluesky": [],
-    "buttondown": [],
-    "telegram_channel": []
-  },
-  "ready_queue": {
->>>>>>> Stashed changes
     "hashnode": [
       {
         "topic": "AI agent workflows",
@@ -241,17 +201,8 @@
         "slug": "how-i-put-a-content-pipeline-on-autopilot"
       }
     ]
-<<<<<<< Updated upstream
+  },
+  "topic_blocklist": {
+    "ai-use-is-accelerating-so-is-the-gap-between-companies-opena": 1797374894.6017833
   }
-=======
-  },
-  "warmup": {
-    "last_run": "2026-12-15 22:49",
-    "spent": 28,
-    "queue_posts": 19,
-    "bank_posts": 4
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
->>>>>>> Stashed changes
 }
