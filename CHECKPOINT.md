@@ -3759,6 +3759,22 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R236 (2026-12-15) — GUMROAD-TYPE PLATFORMS DEEP CHECK (hands-free + allowed matrix)
+
+**User order**: "jo bhi online cheez gumroad type hands free allowed — deep check."
+
+### Research (web, Dec 2026)
+- Gumroad help center: NAYE India-based accounts bank payout setup NAHI kar sakte (PayPal route) — old guides jo INR-bank bolte the outdated. $100 minimum payout, 7-day hold, fee 10%+$0.50+processing → ₹99 product pe net ~₹10-20 (getvik math)
+- Payhip: 5% free-forever, PayPal payout — best fee
+- Lemon Squeezy: new signups closed 16 Nov 2026, processing band 31 Mar 2027 — REJECT
+- Instamojo: India-native UPI, instant bank payout, ~5%+₹3 — ₹99 entry ke liye best
+- Ko-fi 5% shop/0% tips; Sellfy/Stan monthly fees = zero-cost break; Etsy/Creative Market = reject (purane lessons)
+
+### Wiring
+- SHOP_LISTING.md += PLATFORM DEEP-CHECK table + final 3-lane setup (Stars=convenience, Instamojo/PayHP=entry tiers, Gumroad=₹499+international)
+
+### Manual list update
+- User uploads: Instamojo (₹99, UPI) ya Payhip (₹249) — Gumroad ke sath ₹499 bundle. Har ek 15 min one-time, phir automatic.
 ## R235 (2026-12-15) — TELEGRAM STARS AUTO-SHOP: SABSE HANDS-FREE SALES LANE WIRED
 
 **User order**: "gumroad is not hands free bhai" → honest answer diya (Gumroad = one-time 15 min, phir automatic) + behtar route WIRE kiya: bot ke andar hi shop.
