@@ -22,7 +22,8 @@
     "star_subscriptions": 1797362984.6447225,
     "suggested_posts": 1797362984.6447225,
     "ads_revenue": 1797362984.6447225,
-    "teepublic": 1797362984.6447225
+    "teepublic": 1797362984.6447225,
+    "itchio": 1797362984.6447225
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -48,7 +49,8 @@
       "star_subscriptions": 1,
       "suggested_posts": 1,
       "ads_revenue": 1,
-      "teepublic": 1
+      "teepublic": 1,
+      "itchio": 1
     },
     "posted": {
       "devto": 1,
