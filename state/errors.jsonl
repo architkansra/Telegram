@@ -1,5 +1,8 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "auditor", "detail": "manager apify report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "manager rapidapi report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "auditor", "detail": "manager github_sponsors report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "manager mini_app report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "master report stale: 1553 min", "heal": "bot run me master_mod.run() chalna chahiye (30-min timer)", "ts": "2026-12-15T10:03:13Z"}
@@ -389,6 +392,7 @@
 {"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-15T15:54:16Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - The post text ends abruptly with 'Start with two platforms, n' without completing the sentence or providing a conclusion.", "heal": "Complete the final sentence and add a concluding remark to ensure the post is fully readable.", "ts": "2026-12-15T15:56:21Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (robotic) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T15:56:28Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 30 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:07:58Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 31 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:09:25Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T16:09:35Z"}
@@ -398,3 +402,16 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 38 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:16:23Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 42 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:19:51Z"}
 {"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-15T16:20:01Z"}
+=======
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T16:00:40Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T16:00:54Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T16:08:41Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T16:09:27Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T16:09:36Z"}
+{"type": "error", "work": "brain", "detail": "nim: HTTP 502", "heal": "", "ts": "2026-12-15T16:13:00Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:15:15Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:16:49Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:17:19Z"}
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Dangerous AI incident could be weeks away, warns Andy Burnha) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T16:19:40Z"}
+{"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Robotic Tone: The opening hook ('I deleted 47 workflows...') is a generic 'growth hacker' cliché that feels AI-generated rather than a specif - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T16:21:34Z"}
+>>>>>>> Stashed changes
