@@ -24,7 +24,8 @@
     "ads_revenue": 1797359647.1733296,
     "teepublic": 1797359647.1733296,
     "itchio": 1797359647.1733296,
-    "apify": 1797359647.1733296
+    "apify": 1797359647.1733296,
+    "rapidapi": 1797359647.1733296
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -265,7 +266,8 @@
       "ads_revenue": 1,
       "teepublic": 1,
       "itchio": 1,
-      "apify": 1
+      "apify": 1,
+      "rapidapi": 1
     },
     "posted": {
       "devto": 1,
