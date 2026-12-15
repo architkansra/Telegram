@@ -210,20 +210,12 @@
     ]
   },
   "campaign": {
-    "topic": "Researcher releases iOS zero-day after no response from Apple",
-    "until": 0,
+    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+    "until": 1797393918.8189101,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "bluesky",
-      "nostr",
-      "hashnode",
-      "telegram_channel",
-      "telegraph",
-      "stars_paid_media",
-      "wordpress",
-      "buttondown",
-      "star_subscriptions"
+      "hashnode"
     ]
 =======
     "devto": [],
@@ -375,6 +367,7 @@
 <<<<<<< Updated upstream
   "topic_blocklist": {
     "researcher-releases-ios-zero-day-after-no-response-from-appl": 1797371514.8087916
+<<<<<<< Updated upstream
   }
 =======
   "warmup": {
@@ -382,6 +375,17 @@
     "spent": 36,
     "queue_posts": 23,
     "bank_posts": 0
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
+=======
+  },
+  "warmup": {
+    "last_run": "2026-12-15 22:17",
+    "spent": 0,
+    "queue_posts": 2,
+    "bank_posts": 4
   },
   "posting_pause": false,
   "initial_fill_done": true
