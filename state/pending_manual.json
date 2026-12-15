@@ -20,21 +20,21 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Delete the line \"\ud83e\udd16 *Ye content AI agents ne khud banaya aur publish kiya.* Roz automation + earning tips\" to restore human-written integrity",
+      "title": "[live:telegraph] Delete the robotic Hindi line and rephrase the closing sentence to sound human-written",
       "category": "fix_order",
       "since": "2026-12-15T11:33:51Z",
       "last_reminded": 1797344766.7724376,
       "status": "open",
-      "last_seen": "2026-12-15T21:55:35Z"
+      "last_seen": "2026-12-15T21:58:35Z"
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Republish the full post: finish the invoice automation paragraph, then add the promised \"what broke\" and \"what I tell clients\" sections, and",
+      "title": "[live:devto] Restore the full published post content; the article ends abruptly during the invoice generation section",
       "category": "fix_order",
       "since": "2026-12-15T11:24:31Z",
       "last_reminded": 1797333944.0446403,
       "status": "open",
-      "last_seen": "2026-12-15T21:56:23Z"
+      "last_seen": "2026-12-15T21:58:58Z"
     },
     {
       "id": "user:097d8d53381b",
@@ -288,6 +288,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-15T21:57:20Z",
+  "updated": "2026-12-15T22:00:21Z",
   "last_digest": 1797344766.7714124
 }
