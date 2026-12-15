@@ -243,7 +243,8 @@
     "passive-income-systems": 1797255254.2027524,
     "anthropic-ceo-says-risk-of-ai-wiping-out-humanity-is-much-lo": 1797255621.7444,
     "dangerous-ai-incident-could-be-weeks-aways-warns-pm-bbc": 1797326457.5039701,
-    "even-ai-agents-get-distracted-by-video-games-study-finds-the": 1797332884.0217218
+    "even-ai-agents-get-distracted-by-video-games-study-finds-the": 1797332884.0217218,
+    "dangerous-ai-incident-could-be-weeks-away-warns-pm-bbc": 1797335921.3155837
   },
   "ready_queue": {
     "devto": [
@@ -385,7 +386,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-15 11:12",
+    "last_run": "2026-12-15 12:02",
     "spent": 13,
     "queue_posts": 25,
     "bank_posts": 9
