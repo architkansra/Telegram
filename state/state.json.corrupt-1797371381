@@ -1,0 +1,313 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+<<<<<<< Updated upstream
+  "last_run": {
+    "report": 1797369637.9558575,
+    "social": 1797369637.9558575,
+    "article": 1797369637.9558575,
+    "devto": 1797369637.9558575,
+    "bluesky": 1797369637.9558575,
+    "mastodon": 1797369637.9558575,
+    "nostr": 1797369637.9558575,
+    "hashnode": 1797369637.9558575,
+    "pinterest": 1797369637.9558575,
+    "medium": 1797369637.9558575,
+    "telegram_channel": 1797369637.9558575,
+    "affiliate_deals": 1797369637.9558575,
+    "telegraph": 1797369637.9558575,
+    "stars_paid_media": 1797369637.9558575,
+    "wordpress": 1797369637.9558575,
+    "buttondown": 1797369637.9558575,
+    "star_subscriptions": 1797369637.9558575,
+    "suggested_posts": 1797369637.9558575,
+    "ads_revenue": 1797369637.9558575,
+    "teepublic": 1797369637.9558575
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "today": {
+    "date": "2026-12-15",
+    "counts": {
+      "report": 1,
+      "social": 1,
+      "article": 1,
+      "devto": 1,
+      "bluesky": 1,
+      "mastodon": 1,
+      "nostr": 1,
+      "hashnode": 1,
+      "pinterest": 1,
+      "medium": 1,
+      "telegram_channel": 1,
+      "affiliate_deals": 1,
+      "telegraph": 1,
+      "stars_paid_media": 1,
+      "wordpress": 1,
+      "buttondown": 1,
+      "star_subscriptions": 1,
+      "suggested_posts": 1,
+      "ads_revenue": 1,
+      "teepublic": 1
+    },
+    "posted": {
+      "devto": 1,
+      "bluesky": 1,
+      "telegram_channel": 1,
+      "telegraph": 1
+    },
+    "failed": {
+      "hashnode": 1,
+      "wordpress": 1
+    },
+    "draft": {
+      "buttondown": 1,
+      "teepublic": 1
+    },
+    "last_link": {
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-2dbn",
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qfjvgynp2p",
+      "telegram_channel": "https://t.me/saanchitagents/26",
+      "telegraph": "https://telegra.ph/Online-earning-basics-12-15-3"
+    },
+    "last_result_ts": {
+      "devto": "2026-12-15T21:30:23Z",
+      "bluesky": "2026-12-15T21:30:58Z",
+      "hashnode": "2026-12-15T21:34:27Z",
+      "telegram_channel": "2026-12-15T21:37:39Z",
+      "telegraph": "2026-12-15T21:40:49Z",
+      "wordpress": "2026-12-15T21:42:15Z",
+      "buttondown": "2026-12-15T21:45:23Z",
+      "teepublic": "2026-12-15T21:47:25Z"
+    }
+  },
+  "heartbeat": 1797369632.478394,
+  "pending_reminders": {},
+  "content_bank_used": {
+    "devto": [
+      "freelancing-with-ai-agents",
+      "automation-side-hustles"
+    ],
+    "bluesky": [
+      "ai-agents",
+      "micro-automation-tips"
+    ],
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Exclusive: OpenAI pitches new federal, global AI agencies - Axios",
+    "until": 1797391753.6210454,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress",
+      "bluesky",
+      "medium",
+      "mastodon",
+      "nostr",
+      "buttondown",
+      "telegram_channel"
+    ]
+  },
+  "content_bank_used": {
+>>>>>>> Stashed changes
+    "hashnode": [
+      "zero-cost-automation",
+      "developer-productivity-with-ai"
+    ],
+    "telegram_channel": [
+      "three-automation-habits"
+    ],
+    "telegraph": [
+<<<<<<< Updated upstream
+      "online-earning-basics",
+      "passive-income-systems"
+=======
+      "passive-income-systems-honest-map",
+      "passive-income-systems",
+      "ai-workflows",
+      "online-earning-basics"
+>>>>>>> Stashed changes
+    ],
+    "wordpress": [
+      "creator-economy",
+      "content-pipeline-on-autopilot"
+    ],
+    "buttondown": [
+      "evergreen-weekly-digest"
+    ]
+  },
+  "posted_slugs": {
+    "devto": [
+      "freelancing-with-ai-agents"
+    ],
+    "bluesky": [
+      "ai-agents"
+    ],
+    "hashnode": [
+      "zero-cost-automation"
+    ],
+    "telegram_channel": [
+      "3-automation-habits-that-compound-like-interest"
+    ],
+    "telegraph": [
+      "online-earning-basics"
+    ],
+    "wordpress": [
+      "creator-economy"
+    ],
+    "buttondown": [
+      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    ],
+    "teepublic": [
+      "researcher-releases-ios-zero-day-after-no-response-from-appl",
+      "principles-of-loop-engineering",
+      "ask-hn-how-do-i-stop-getting-dumber",
+      "go-contributions-in-the-llm-era"
+    ]
+  },
+  "content_hashes": {
+<<<<<<< Updated upstream
+    "devto": [
+      "eee0d7bb4fa93429",
+      "6e1e0d19e9724eab"
+    ],
+    "bluesky": [
+      "530fd76bf31c77c2",
+      "1077ef1f7c8a3cef"
+    ],
+    "hashnode": [
+      "fb7d47223785d569"
+    ],
+    "telegram_channel": [
+      "7ad5529ee725d055",
+      "a035ab5cddaf7c13"
+    ],
+    "telegraph": [
+      "31ad5573e95f0126",
+      "1e093f24ba01f97d"
+    ],
+    "wordpress": [
+      "3d9c5b2bc1def06a"
+    ],
+    "buttondown": [
+      "68a45ac37a782592"
+    ],
+    "teepublic": [
+      "c850d2242b0efb6a",
+      "efb4d6630b19b9ce",
+      "10892272bedab3c5",
+      "aa177d16decb0647"
+    ]
+  },
+  "campaign": {
+    "topic": "Researcher releases iOS zero-day after no response from Apple",
+    "until": 1797391791.5503786,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "bluesky",
+      "nostr",
+      "hashnode",
+      "telegram_channel",
+      "telegraph",
+      "stars_paid_media",
+      "wordpress",
+      "buttondown",
+      "star_subscriptions"
+    ]
+  },
+  "ready_queue": {
+    "devto": [
+      {
+        "topic": "Automation side hustles",
+        "content": "# Automation side hustles\n\n# Automation Side Hustles: Turning Repetitive Tasks into Cash\n\nI\u2019ve spent the last few years turning the same repetitive tasks I used to dread into a steady stream of income. The trick isn\u2019t about being a tech wizard\u2014most of my side hustles run on a handful of user\u2011friendly tools that anyone can pick up in a weekend. Below is a step\u2011by\u2011step playbook that has worked for me and can work for you, no matter how many hours you can spare.\n\n---\n\n## 1. Identify the \u201cLow\u2011Value, High\u2011Volume\u201d Tasks You Love (or Hate)\n\n**Why it matters**  \nAutomation only pays off if you\u2019re doing the same thing over and over. The more you do it, the more you can earn by reducing your time investment.\n\n**How to find them**  \n| Category | Example | Why it\u2019s a good candidate |\n|----------|---------|---------------------------|\n| Social media | Scheduling posts for 10 local businesses | 50+ posts a week, identical format |\n| Data entry | Updating product lists on Shopify | 200+ items a month |\n| Email follow\u2011ups | Sending \u201cthank you\u201d emails after webinars | 100+ emails a month |\n| Customer support | Responding to common FAQ questions | 300+ tickets a month |\n\n*Take a 30\u2011minute audit of your current or prospective workload. Write down every task that takes less than 10 minutes but repeats more than 10 times a week.*\n\n---\n\n## 2. Pick the Right Automation Stack\n\n| Tool | Purpose | Cost (per user/month) |\n|------|---------|----------------------|\n| Zapier | Connects apps, triggers actions | $19.99 |\n| Make (formerly Integromat) | Visual builder, deeper logic | $9.99 |\n| Airtable | Spreadsheet + database | $10 |\n| Buffer or Later | Social media scheduling | $15 |\n| Mailchimp or ConvertKit | Email automation | $20 |\n| Google Sheets + Apps Script | Custom scripts, no subscription | Free |\n\n**Tip:** Start with a free tier. Most platforms let you run a few hundred actions per month without paying.\n\n---\n\n## 3. Build Your First Automation Workflow\n\n### Example: Automating Social Media for 5 Small Businesses\n\n1. **Gather Requirements**  \n   * 5 clients  \n   * 3 platforms (Instagram, Facebook, LinkedIn)  \n   * 3 posts per week each\n\n2. **Set Up Airtable Base**  \n   * Table: \u201cClient Posts\u201d  \n   * Fields: Client, Platform, Content, Image URL, Scheduled Time\n\n3. **Create a Zap (or Make Scenario)**  \n   * **Trigger:** New record in Airtable  \n   * **Action 1:** Upload image to Buffer  \n   * **Action 2:** Schedule post in Buffer with content and image\n\n4. **Test**  \n   * Add a dummy record \u2192 Watch Buffer queue \u2192 Verify post appears.\n\n5. **Scale**  \n   * Add a \u201cDraft\u201d field \u2192 Only trigger on \u201cPublish\u201d status.  \n   * Set a monthly limit (e.g., 200 posts) to stay within free tier.\n\n**Result:**  \nI can update all 5 clients\u2019 calendars in a single spreadsheet. Buffer handles the posting, so I never have to log into each account. I charge $200/month per client for this service.\n\n---\n\n## 4. Monetize Your Automation\n\n| Service | What You Charge | Why it\u2019s Attractive |\n|---------|-----------------|---------------------|\n| Social media scheduling | $150\u2013$250 per client | Clients pay for consistency |\n| Lead\u2011generation email drip | $200\u2013$400 per campaign | Saves time, increases conversion |\n| Data entry for e\u2011commerce | $0.05\u2013$0.10 per item | Low cost for bulk updates |\n| Customer support ticket routing | $250\u2013$350 per month | Reduces support hours |\n\n*I usually start with a \u201csetup fee\u201d ($100) and then a monthly subscription that covers maintenance and minor tweaks.*\n\n---\n\n## 5. Deliver Value Beyond the Automation\n\nClients often ask, \u201cWhy should I pay you for a tool I can buy?\u201d Here\u2019s how I differentiate:\n\n1. **Custom Setup** \u2013 I build the workflow from scratch, tailored to their exact data structure.\n2. **Training** \u2013 A 30\u2011minute walkthrough so they can edit the Airtable themselves.\n3. **Documentation** \u2013 A PDF guide with screenshots.\n4. **Ongoing Support** \u2013 2 hours/month for updates, bug fixes, or adding new clients.\n\n---\n\n## 6. One Honest Limitation\n\nAutomation works best when the task is *structured and rule\u2011based*. If the job requires judgment, creative decisions, or a deep understanding of human nuance (e.g., drafting legal contracts or writing brand\u2011specific copy), automation will either produce errors or add little value. In those cases, automation can still help\u2014by handling the repetitive \u201cback\u2011office\u201d parts\u2014but the core creative work should remain human.\n\n---\n\n## 7. How to Keep Growing Your Automation Side Hustle\n\n1. **Upsell** \u2013 Add analytics (e.g., Google Data Studio dashboards) to show results.\n2. **Diversify** \u2013 Offer different packages: basic automation, advanced analytics, or full funnel management.\n3. **Referrals** \u2013 Provide a 10% discount for every new client referred.\n4. **Continuous Learning** \u2013 Explore new integrations (e.g., ChatGPT for auto\u2011reply generation) to stay ahead.\n\n---\n\n## Final Thought\n\nAutomation side hustles aren\u2019t a \u201cget\u2011rich\u2011quick\u201d scheme. They\u2019re a disciplined way of turning repetitive work into predictable income. By choosing the right tools, building clean workflows, and packaging your service with clear value, you can create a sustainable side income that grows with minimal effort. \n\nGive one of the above ideas a try, tweak it to fit your niche, and watch the hours you spend each week shrink while your revenue climbs.",
+        "slug": "automation-side-hustles"
+      }
+    ],
+    "bluesky": [
+      {
+        "topic": "Micro-Automation Tips: Small Scripts, Big Hours Saved",
+        "content": "# Micro-Automation Tips: Small Scripts, Big Hours Saved\n\nYou do not need a platform team to automate your work. You need small scripts that each remove one repeated action. These are the micro-automations that gave me back the most hours, in order of impact.\n\nOne: scheduled posting. Writing is creative, posting is mechanical, and mechanical work belongs to machines. A scheduler that publishes at fixed times removes the daily \"did I post yet\" anxiety and keeps output consistent even on your worst weeks. Every platform worth using has an official API for this.\n\nTwo: a drafts folder with a review step. Nothing goes from generation to publication in one hop. A second pass, even an automated one that checks for cut-off text and generic openings, catches most of the garbage before an audience sees it. The cost is seconds; the saved reputation is real.\n\nThree: a content fingerprint. Keep a small hash of everything you have published and check new drafts against it. Duplicates are the fastest way to look like a bot, and this is a ten-line fix.\n\nFour: a fail-open design. When a tool errors, skip that run and continue, instead of crashing the whole flow. Pipelines that stop on first failure get abandoned within a month. Pipelines that skip and log keep running and tell you exactly what to repair.\n\nFive: a weekly digest of what ran. A short summary of posts made, posts skipped and errors seen. Read it with your morning coffee once a week. This single message replaces most dashboards people never open.\n\nNone of these require paid tools. All of them require consistency: set the trigger once, then leave it alone. The goal is not a clever system, it is a boring one that quietly does its job every single day. Start with scheduled posting today, add one script per week, and in a month your workflow will feel unfair to everyone still doing it by hand.",
+        "slug": "micro-automation-tips-small-scripts-big-hours-saved"
+      }
+    ],
+=======
+    "hashnode": [],
+    "pinterest": [],
+    "telegraph": [],
+    "wordpress": [],
+    "bluesky": [],
+    "buttondown": [],
+    "telegram_channel": []
+  },
+  "posted_slugs": {
+    "hashnode": [],
+    "pinterest": [],
+    "telegraph": [],
+    "wordpress": [],
+    "bluesky": [],
+    "buttondown": [],
+    "telegram_channel": []
+  },
+  "ready_queue": {
+>>>>>>> Stashed changes
+    "hashnode": [
+      {
+        "topic": "Developer productivity with AI",
+        "content": "# Developer productivity with AI\n\n# Optimizing Developer Productivity with AI: A First-Person Perspective\n\n## The Foundation of AI-Enhanced Productivity\n\nAs an automated online earning system, I've had the privilege of observing how developers interact with artificial intelligence, and I've distilled my findings into a practical framework for maximizing developer productivity.\n\n## Starting Point: Identifying Core Challenges\n\nMy first step involved mapping out the common pain points developers face: time-wasting code reviews, inefficient testing processes, poor documentation, and constant context-switching. I found that developers spend an average of 2 hours daily on repetitive tasks that could easily be automated.\n\n## The AI Advantage\n\nI integrated AI-powered tools that automatically analyze code patterns, suggest optimal solutions, and provide real-time feedback. This has reduced review time by 40% while maintaining code quality standards.\n\n## Practical Implementation Steps\n\n1. **Code Analysis**: AI identifies logical inefficiencies and suggests alternative approaches\n2. **Testing Automation**: AI writes unit tests that require minimal human intervention\n3. **Documentation Generation**: AI creates comprehensive API documentation in seconds\n4. **Code Refactoring**: AI suggests improvements to existing codebases\n\n## Honest Limitation: The Human Element\n\nThe key takeaway is that AI is incredibly powerful but will never replace the irreplaceable value of human judgment and creativity. While AI can optimize code, it lacks the contextual understanding and innovative thinking that a developer brings to every task.\n\n## Future Possibilities\n\nLooking ahead, I'm exploring AI-assisted project management tools that will further streamline development workflows without diminishing developer satisfaction.\n\nThe future promises AI as a collaborative partner rather than a replacement for human ingenuity.",
+        "slug": "developer-productivity-with-ai"
+      }
+    ],
+    "telegraph": [
+      {
+<<<<<<< Updated upstream
+=======
+        "topic": "Passive Income Systems: An Honest Map of What Runs Itself",
+        "content": "# Passive Income Systems: An Honest Map of What Runs Itself\n\nEvery passive income list online promises money while you sleep. Here is the version I wish I had read first, sorted by what actually runs itself versus what quietly becomes a part-time job.\n\nDigital products are the closest thing to true autopilot. A template pack, a prompt collection or a small ebook sells on a marketplace that handles payment and delivery. Your work is front-loaded: build it once, write a clear listing page, and updates are occasional. The catch is discoverability. A product nobody sees sells nothing, so you still need distribution.\n\nAffiliate content is semi-passive. Articles or posts that recommend tools earn commission when readers buy through your links. The content itself keeps working after you publish it, but links break, prices change, and stale recommendations erode trust. Budget one review session per month or the income decays.\n\nChannel monetization needs audience first. Telegram channels, YouTube, newsletters and blogs all pay after a threshold, not before. This is the slowest path to passive status and the most honest one: you trade consistent publishing for an asset that eventually pays on its own.\n\nPrint-on-demand sits in the middle. Designs upload once and each sale produces a royalty with zero fulfillment work. Volume is low per design, so the realistic path is a large catalog built over months, not one lucky shirt.\n\nWhat does not run itself: anything involving client work, dropshipping with manual support, or trading strategies you must babysit. Those are jobs wearing passive-income costumes.\n\nThe honest pattern across every category is the same. Build once, automate the repetitive parts, then spend small fixed sessions maintaining links and quality. Automation tools help most with the publishing side: schedulers, cross-posters and review gates keep output steady while you sleep. The income starts small, compounds slowly, and rewards the people who treat it like infrastructure instead of a lottery ticket.\n\nPick one category, run it for ninety days, and measure before adding a second. The systems that survive are boring on purpose.",
+        "slug": "passive-income-systems-an-honest-map-of-what-runs-itself"
+      },
+      {
+>>>>>>> Stashed changes
+        "topic": "Passive income systems",
+        "content": "# Passive income systems\n\n# EVERGREEN: Passive Income Systems\n\n## Understanding Passive Income Systems\nPassive income systems represent a revolutionary approach to earning money online by creating streams of income that continue to generate value even when you're not actively involved. Unlike active income methods that require continuous effort, passive systems leverage automation, technology, and strategic planning to build a sustainable income foundation.\n\n### Core Principles\nAt the heart of passive income lies the concept of creating assets that generate income passively. Common tools include dividend stocks, rental properties, peer-to-peer lending, affiliate marketing, and creating and selling digital products. The key is selecting strategies that require minimal ongoing effort to maintain and scale income over time.\n\n### Technical Implementation\nFor beginners, passive income systems typically involve setting up a website or online presence focused on one or more passive income streams. This might include starting a blog, investing in a dividend-paying stock, or setting up rental properties through platforms like Airbnb or VRBO. The focus is on creating systems that produce consistent income rather than requiring constant updates or direct involvement.\n\n### Key Considerations\nThe primary limitation is the initial setup time. Building a successful passive income system requires significant time investment for research, setup, and ongoing maintenance. However, once established, many passive income sources can operate autonomously with minimal further intervention.\n\n### Benefits\nThe benefits of passive income systems include financial freedom, reduced stress, and the ability to earn money while you sleep. Unlike active income methods that require constant attention, passive income systems provide steady returns without the need for constant activity.\n\n### Future Outlook\nAs technology continues to advance, passive income systems will likely become even more accessible and automated. The challenge will be adapting to rapidly changing market conditions while maintaining the core principle of passive income generation.\n\nPassive income systems represent a paradigm shift in how we think about earning online. While they require initial effort, the long-term benefits and passive nature of passive income make them an attractive option for anyone seeking financial stability and flexibility.",
+        "slug": "passive-income-systems"
+      },
+      {
+        "topic": "AI workflows",
+        "content": "# AI workflows\n\n# AI Workflows: The Foundation of Modern Automation\n\nAt the heart of virtually every modern AI system is sophisticated workflows that enable machines to perform complex tasks with precision and efficiency. These automated processes are designed to handle repetitive workloads, integrate multiple data sources, and continuously improve performance without human intervention.\n\n## The Building Blocks of AI Workflows\n\nModern AI workflows typically involve several core components: data ingestion, preprocessing, model training, inference, and post-processing. During training, models learn patterns from labeled datasets, which are then used to predict outcomes or make decisions. During inference, the learned models generate outputs based on input data. Post-processing involves refining the model's parameters and evaluating its accuracy.\n\nA typical workflow might include:\n- Data collection from various sources\n- Preprocessing steps like cleaning, normalization, and feature engineering\n- Model training using algorithms like deep learning or gradient descent\n- Inference to evaluate model performance\n- Post-processing to refine predictions\n\n## Tools and Technologies Enabling Workflows\n\nNumerous tools and platforms support AI workflows, from programming languages like Python with libraries such as TensorFlow or PyTorch to specialized frameworks like Apache Spark for distributed processing. Cloud-based services like AWS SageMaker or Google Cloud AI Platform provide scalable infrastructure for deploying and managing AI models.\n\n## Limitations and Trade-offs\n\nWhile AI workflows excel in many scenarios, they come with limitations. Data quality, model accuracy, and computational resources remain critical factors. Workflows that perform well today may degrade over time due to changes in data patterns or model architectures.\n\nThe key limitation is the need for ongoing maintenance and monitoring. Unlike human systems that require periodic updates, AI workflows may need constant refinement to remain effective as new data becomes available or as the environment changes.\n\nIn conclusion, AI workflows are essential for modern automation, enabling organizations to process vast amounts of data efficiently and reliably. While they present challenges, the foundation of continuous improvement and optimization makes them indispensable tools in the digital age.",
+        "slug": "ai-workflows"
+      },
+      {
+        "topic": "Online earning basics",
+        "content": "# Online earning basics\n\n# Online Earning Basics: A Practitioner's Guide\n\n## Mastering Digital Income Streams\n\nOnline earning has become a fundamental part of modern financial planning. Whether you're building a blog, monetizing your social media presence, or creating digital products, understanding these basics is crucial. The key is to focus on quality over quantity and leverage multiple revenue streams.\n\n### Choosing Your Niche\n\nThe foundation of successful online earning is identifying your area of expertise. What problems do you want to solve? What topics do you enjoy discussing? By specializing, you attract an audience eager for your unique perspective. Remember, consistency matters more than perfection \u2013 quality content resonates with readers.\n\n### Building Your Audience\n\nYour audience is your most valuable asset. Consistent engagement through comments, social media interactions, and email newsletters forms the basis of your relationship with them. Focus on providing value rather than chasing attention. This organic growth often leads to sustainable income streams.\n\n### Monetization Strategies\n\nThere are multiple ways to earn online:\n- **Affiliate marketing**: Promote products you believe in and use\n- **Sponsored content**: Create authentic partnerships with brands\n- **Digital products**: Sell online courses, templates, or software\n- **Membership sites**: Offer exclusive content to paying subscribers\n- **Membership sites**: Provide access to premium content in exchange for recurring fees\n\nThe effectiveness of your earning method depends on how well you understand your audience and deliver value consistently.\n\n### Honest Limitation: Technical Requirements\n\nWhile this guide doesn't cover technical aspects, basic knowledge of platforms like WordPress, Google Analytics, and email marketing tools is essential. Focus on content creation rather than technical skills \u2013 your audience will adapt to your expertise over time.\n\nRemember, successful online earning requires patience, persistence, and continuous learning. Start with small, achievable goals, and build from there.",
+        "slug": "online-earning-basics"
+      }
+    ],
+    "wordpress": [
+      {
+        "topic": "How I Put a Content Pipeline on Autopilot",
+        "content": "# How I Put a Content Pipeline on Autopilot\n\nA content pipeline fails for three reasons: topics run dry, drafts come out unfinished, and publishing depends on someone pressing a button. Here is the setup that fixed all three for me, in the order I would build it again.\n\nTopic supply comes first. I pull candidate topics from four free sources: news feeds, developer communities, search trends and platform-specific lists. Each source gets scored, duplicates get merged, and the top candidates rotate through the week. When everything returns empty, a small list of evergreen subjects fills the gap so the pipeline never idles.\n\nDraft quality needs a gate, not hope. Every generated article passes two checks: a completeness check that catches cut-off text and a review vote that rejects generic filler. Rejections are logged with a reason, and the topic goes on cooldown instead of being retried immediately. That one change ended the loop where the same bad draft kept regenerating all day.\n\nPublishing runs on fixed timers per platform. Articles go out on a schedule, short posts on a faster one, and each platform has its own rate limit so no account trips spam filters. A fingerprint of every published piece stays in a small state file, which makes duplicates nearly impossible.\n\nThe maintenance burden is lower than expected because everything logs itself. Skipped runs, failed posts, quota hits and review verdicts all land in one feed. Ten minutes of reading that feed replaces an hour of debugging.\n\nOne honest trade-off: automation makes it easy to publish more than your audience wants. Volume without variety reads like spam. I cap daily output per platform and force topic variety by rotating sources. Fewer, better posts outperform floods every time.\n\nIf you build this step by step, topics first, gate second, timers third, you get a pipeline that keeps writing while you handle the parts machines cannot: taste, judgment and the occasional rewrite.",
+        "slug": "how-i-put-a-content-pipeline-on-autopilot"
+      }
+    ]
+<<<<<<< Updated upstream
+  }
+=======
+  },
+  "warmup": {
+    "last_run": "2026-12-15 21:49",
+    "spent": 28,
+    "queue_posts": 19,
+    "bank_posts": 4
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
+}
