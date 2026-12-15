@@ -21,7 +21,8 @@
     "buttondown": 1797373046.1700954,
     "star_subscriptions": 1797373046.1700954,
     "suggested_posts": 1797373046.1700954,
-    "ads_revenue": 1797373046.1700954
+    "ads_revenue": 1797373046.1700954,
+    "teepublic": 1797373046.1700954
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -46,7 +47,8 @@
       "buttondown": 1,
       "star_subscriptions": 1,
       "suggested_posts": 1,
-      "ads_revenue": 1
+      "ads_revenue": 1,
+      "teepublic": 1
     },
     "posted": {
       "article": 1,
@@ -60,7 +62,8 @@
       "wordpress": 1
     },
     "draft": {
-      "buttondown": 1
+      "buttondown": 1,
+      "teepublic": 1
     },
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2869",
@@ -76,7 +79,8 @@
       "telegram_channel": "2026-12-15T22:43:13Z",
       "telegraph": "2026-12-15T22:46:21Z",
       "wordpress": "2026-12-15T22:47:46Z",
-      "buttondown": "2026-12-15T22:51:17Z"
+      "buttondown": "2026-12-15T22:51:17Z",
+      "teepublic": "2026-12-15T22:53:06Z"
     }
   },
   "heartbeat": 1797373040.8873131,
@@ -110,6 +114,12 @@
     ],
     "buttondown": [
       "68a45ac37a782592"
+    ],
+    "teepublic": [
+      "0c6abb2b48722e5b",
+      "161158cd222d9841",
+      "574b08ee72bb9e1a",
+      "8db81cb2da951b50"
     ]
   },
   "content_bank_used": {
@@ -161,6 +171,12 @@
     ],
     "buttondown": [
       "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    ],
+    "teepublic": [
+      "uk-s-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-b",
+      "point-at-which-humans-can-no-longer-keep-pace-with-ai-has-be",
+      "be-clear-eyed-about-ai-risks-embrace-opportunities-general-a",
+      "why-we-will-not-publish-ai-writing-the-new-atlantis"
     ]
   },
   "campaign": {
