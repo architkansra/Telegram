@@ -4,7 +4,7 @@
   "pending": [],
   "last_run": {
     "report": 1797331017.891194,
-    "social": 0,
+    "social": 1797331017.891194,
     "article": 0,
     "devto": 0,
     "bluesky": 0,
@@ -26,18 +26,27 @@
   "today": {
     "date": "2026-12-15",
     "counts": {
-      "report": 1
+      "report": 1,
+      "social": 1
     },
-    "posted": {},
+    "posted": {
+      "social": 1
+    },
     "failed": {},
     "draft": {},
-    "last_link": {}
+    "last_link": {
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pb45yqfg2p"
+    },
+    "last_result_ts": {
+      "social": "2026-12-15T10:39:03Z"
+    }
   },
   "heartbeat": 1797331012.4442885,
   "pending_reminders": {},
   "content_hashes": {
     "social": [
-      "b2719b958a7329a4"
+      "b2719b958a7329a4",
+      "1d1057dd73cc4336"
     ],
     "article": [
       "037eabad4517eb4c",
