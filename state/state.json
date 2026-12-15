@@ -319,7 +319,11 @@
     ]
   },
   "warmup": {
+<<<<<<< Updated upstream
     "last_run": "2026-12-15 14:47",
+=======
+    "last_run": "2026-12-15 14:49",
+>>>>>>> Stashed changes
     "spent": 13,
     "queue_posts": 16,
     "bank_posts": 0
