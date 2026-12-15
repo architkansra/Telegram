@@ -45,3 +45,9 @@ Written by the operator of a live system, not a researcher. Every number in this
 - **Bundle pricing**: individual items $30 alag-alag vs bundle $15-30 ek saath — bundle hi becho (perceived value up, decision friction down).
 - **Ebook = gateway product**: $27-47 ebook sirf entry hai — asli paisa backend funnel me ($3500 done-for-you tier, ow77v1CM31k: $10M seller lesson). ₹99 guide → ₹499 bundle → ₹1497+ service ladder isi pattern par hai.
 - **Pinterest long-tail**: template/printable pins weeks-months tak traffic laate hain — Pinterest lane re-auth priority.
+
+## TELEGRAM STARS AUTO-SHOP (R235 — hands-free lane)
+- **Bot ke andar hi dukaan**: buyer bot ko "BUY" likhe → bot XTR invoice bheje → pay hote hi 5 files INSTANT auto-delivery. Koi external account, koi upload, koi manual delivery nahi.
+- Price: 350 Stars (~₹350-400 equivalent, ₹499 tier ka launch discount) — `SHOP_STARS` secret/env se override ho sakta hai, 0 = lane off.
+- Gumroad vs Stars: Gumroad ab bhi VALID (₹99 entry + card payments + global reach) — dono chalenge. Stars = sabse zyada hands-free (zero setup beyond bot), Gumroad = international cards ka reach.
+- Stars withdrawal: Fragment se TON me cashout (2 min, monthly) — yehi is lane ka poora manual hissa.

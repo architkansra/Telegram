@@ -3759,6 +3759,32 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R235 (2026-12-15) — TELEGRAM STARS AUTO-SHOP: SABSE HANDS-FREE SALES LANE WIRED
+
+**User order**: "gumroad is not hands free bhai" → honest answer diya (Gumroad = one-time 15 min, phir automatic) + behtar route WIRE kiya: bot ke andar hi shop.
+
+### Naya: Telegram Stars payments (XTR)
+- `config.py`: SHOP_STARS = int(env, default 350) — 0 = lane off
+- `main.py`:
+  - `_maybe_shop()`: private DM buy/shop/price/kharidna/kitne-ka regex → `bot.send_invoice(currency="XTR", payload="hatmaster_bundle_v1")` (no provider token — Stars native)
+  - `_deliver_bundle()`: successful_payment → 5 files (GUIDE, CHEATSHEET, CHECKLIST, TEMPLATE_PACK, BRAIN_SETUP_GUIDE) instant send_document + feedback ask; state: stars_buyers + lead_bought mark; events: shop_invoice, star_sale, shop_delivery errors
+  - process_update: pre_checkout_query → answer(ok=True); successful_payment branch text se pehle; _maybe_shop conversion ke baad
+- `bot.yml`: SHOP_STARS secret env (2 spots) — optional, default 350
+- Regex stub tests: 12 cases ALL PASS; conversion regex non-conflict verified (bought-claims abhi bhi conversion lane me)
+
+### Kyun hands-free (honest comparison)
+- Stars: setup = ZERO (bot me already hai, price default on) — manual sirf Stars withdrawal (Fragment, 2 min/month)
+- Gumroad: one-time 15-min upload, phir automatic; international cards ka reach deta hai — dono lanes chalenge
+- Buyers ko: "BUY" → invoice → pay → 5 files instant. Ye sabse kam friction wala funnel hai
+
+### Pending verify (live)
+- XTR invoice actually banta hai (Stars payments bot pe enabled hona chahiye — Bot API me provider_token empty allowed)
+- Delivery 5/5 files, star_sale event, pre-checkout flow
+- SHOP_LISTING.md me Stars lane documented
+
+### Next (R236)
+- Baaki 85 videos (429 cooldown window check karke slow.py)
+- Live cycles se shop lane verify
 ## R234 (2026-12-15) — PREMIUM BUNDLE COMPLETE: 3 ITEMS GENERATE (₹499 tier ab poora ready)
 
 **User order**: "continue" → R233 backlog deliver kiya.

@@ -720,6 +720,101 @@ async def _maybe_conversion(update: Update, bot, text: str) -> None:
         errorbox.record_error("conversion", f"reply fail: {type(exc).__name__}: {str(exc)[:100]}")
 
 
+async def _maybe_shop(update: Update, bot, text: str) -> None:
+    """Telegram Stars auto-shop (R235): private DM me buy/shop/price/kharidna
+    bolne pe XTR invoice bhejo. Pay hote hi _deliver_bundle automatic files
+    bhejti hai - Gumroad jaisa koi external account nahi, sab in-Telegram."""
+    import re as _re
+
+    if config.SHOP_STARS <= 0:
+        return
+    chat = update.effective_message.chat
+    if getattr(chat, "type", "") != "private":
+        return
+    if not _re.search(r"\b(buy|shop|price)\b|kharidna|kitne ka|kitne mein", text.lower()):
+        return
+    from telegram import LabeledPrice
+
+    try:
+        await bot.send_invoice(
+            chat_id=chat.id,
+            title="Zero-Cost AI Earning System - Full Bundle",
+            description=(
+                "GUIDE + Cheatsheet + 30-Day Checklist + Template Pack "
+                "+ Brain Setup Guide - 5 files, instant delivery"
+            ),
+            payload="hatmaster_bundle_v1",
+            currency="XTR",
+            prices=[LabeledPrice("Full bundle", config.SHOP_STARS)],
+        )
+        import errorbox
+
+        uid = str(update.effective_user.id) if update.effective_user else "?"
+        errorbox.record_event("shop_invoice", "telegram", f"XTR invoice {config.SHOP_STARS} stars -> {uid[:6]}***")
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "shop",
+            f"invoice fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="bot admin rights / payments support check karo",
+        )
+
+
+async def _deliver_bundle(update: Update, bot, msg) -> None:
+    """R235: successful_payment hote hi 5 product files instant deliver.
+    Buyer mark + sale event - conversion followup aur proof lane inhi se."""
+    import pathlib
+    import state_store
+    import errorbox
+
+    uid = str(update.effective_user.id) if update.effective_user else "?"
+    state = state_store.load()
+    state.setdefault("stars_buyers", {})[uid] = time.time()
+    state.setdefault("lead_bought", {})[uid] = time.time()
+    state_store.save(state)
+    gdir = pathlib.Path(__file__).parent / "products" / "zero-cost-ai-earning-guide"
+    files = [
+        ("GUIDE.md", "\U0001f4d8 The full playbook"),
+        ("FREE_CHEATSHEET.md", "\U0001f4cb 1-page cheatsheet"),
+        ("30-DAY_CHECKLIST.md", "\U0001f4c5 Day-by-day roadmap"),
+        ("TEMPLATE_PACK.md", "\U0001f9f0 10 copy-paste prompts"),
+        ("BRAIN_SETUP_GUIDE.md", "\U0001f9e0 20+ free AI brains setup"),
+    ]
+    sent = 0
+    try:
+        await msg.reply_text(
+            "\U0001f389 Payment mil gaya - shukriya! Yeh rahe tumhare 5 files "
+            "(instant delivery, koi wait nahi):"
+        )
+    except Exception:
+        pass
+    for fname, caption in files:
+        path = gdir / fname
+        if not path.exists():
+            continue
+        try:
+            with path.open("rb") as fh:
+                await bot.send_document(chat_id=update.effective_chat.id, document=fh, caption=caption)
+            sent += 1
+        except Exception as exc:
+            errorbox.record_error("shop_delivery", f"{fname} send fail: {type(exc).__name__}: {str(exc)[:80]}")
+    if sent:
+        try:
+            await bot.send_message(
+                chat_id=update.effective_chat.id,
+                text=(
+                    "\u2705 Sab delivered! Ek chhota favor - 1 line feedback bhej do, "
+                    "yahi proof naye buyers ko trust deta hai. Koi sawal ho to yahin pucho. \u2728"
+                ),
+            )
+        except Exception:
+            pass
+    errorbox.record_event(
+        "star_sale", "telegram", f"bundle delivered: {sent}/5 files -> {uid[:6]}***"
+    )
+
+
 async def _sync_shop_link(bot) -> None:
     """Video-#2 marketing lesson (R228 audit): 'Link channel description me hai'
     SHOP_LINK set hone pe channel description me dukaan ka link ek baar lagao.
@@ -849,6 +944,14 @@ async def process_update(update: Update, bot) -> None:
             )
             return
         await resolve_and_reply(query, action, proposal_id, bot)
+    if update.pre_checkout_query:
+        try:
+            await update.pre_checkout_query.answer(ok=True)
+        except Exception:
+            pass
+        return
+    elif update.effective_message is not None and getattr(update.effective_message, "successful_payment", None):
+        await _deliver_bundle(update, bot, update.effective_message)
     elif update.effective_message is not None and update.effective_message.text:
         text = update.effective_message.text
         if text.startswith("/"):
@@ -856,6 +959,7 @@ async def process_update(update: Update, bot) -> None:
         else:
             await _maybe_lead_magnet(update, bot, text)
             await _maybe_conversion(update, bot, text)
+            await _maybe_shop(update, bot, text)
 
 
 def build_agents(jobs: dict) -> list:
