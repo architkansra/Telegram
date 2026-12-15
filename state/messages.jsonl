@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:01:21Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:01:31Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T20:01:51Z"}
@@ -86,6 +87,8 @@
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:13:45Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:13:55Z"}
 {"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-15T20:14:32Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T20:14:46Z"}
 {"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: AI use is accelerating. So is the gap between companies. - O) - post BLOCK", "ts": "2026-12-15T20:14:46Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:14:46Z"}
@@ -212,6 +215,7 @@
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T20:24:59Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 17/30, queue total 14, bank total 1", "ts": "2026-12-15T20:24:59Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T20:25:09Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T20:25:09Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T20:25:09Z"}
@@ -398,3 +402,278 @@
 {"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "repeat-flag auto-delete: deleted @saanchitagents/25", "ts": "2026-12-15T21:02:16Z"}
 {"type": "pace_behind", "id": "2026-12-15", "work": "2026-12-15", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor error", "ts": "2026-12-15T21:03:47Z"}
 {"type": "pace_behind", "id": "2026-12-15", "work": "2026-12-15", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor error", "ts": "2026-12-15T21:05:31Z"}
+=======
+=======
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T20:22:16Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T20:22:16Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T20:22:16Z"}
+{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:22:16Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:22:16Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:22:26Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:22:46Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:22:46Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:22:56Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:23:17Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:23:17Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:23:27Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:23:47Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:23:47Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:23:57Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:24:17Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:24:17Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:24:27Z"}
+{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: How I Put a Content Pipeline on Autopilot (posting nahi rukegi)", "ts": "2026-12-15T20:24:47Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): How I Put a Content Pipeline on Autopilot", "ts": "2026-12-15T20:24:47Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:24:49Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:24:59Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:25:19Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:25:29Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:25:49Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:25:59Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:26:19Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:26:29Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:26:49Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:26:59Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:27:19Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:27:29Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:27:49Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:27:59Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:28:19Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:28:29Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:28:49Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:28:59Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 14/40, queue total 23, bank total 0", "ts": "2026-12-15T20:29:19Z"}
+>>>>>>> Stashed changes
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T20:29:36Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T20:29:36Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T20:29:36Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:30:37Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:30:47Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: My Zero-Cost AI Automation Stack (Free Tiers Only) (posting nahi rukegi)", "ts": "2026-12-15T20:31:07Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-15T20:31:07Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:31:09Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:31:19Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-15T20:31:39Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-15T20:31:39Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T20:31:41Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T20:31:51Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:32:11Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:32:11Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:32:21Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Developer productivity with AI (posting nahi rukegi)", "ts": "2026-12-15T20:32:41Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Developer productivity with AI", "ts": "2026-12-15T20:32:41Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:32:43Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:32:53Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-15T20:33:13Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-15T20:33:13Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:33:15Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:33:25Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Designing an Agent Workflow That Never Stops (posting nahi rukegi)", "ts": "2026-12-15T20:33:45Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Designing an Agent Workflow That Never Stops", "ts": "2026-12-15T20:33:45Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T20:33:47Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T20:33:57Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-15T20:34:17Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-15T20:34:17Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:34:19Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:34:29Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:34:49Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:34:49Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:34:59Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: AI agents tee design (posting nahi rukegi)", "ts": "2026-12-15T20:35:19Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agents tee design", "ts": "2026-12-15T20:35:19Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:35:21Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:35:31Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-15T20:35:51Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-15T20:35:51Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:35:53Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:36:03Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-15T20:36:23Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-15T20:36:23Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T20:36:25Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T20:36:35Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:36:55Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:36:55Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:37:05Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: Passive Income Systems: An Honest Map of What Runs (posting nahi rukegi)", "ts": "2026-12-15T20:37:25Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Passive Income Systems: An Honest Map of What Runs", "ts": "2026-12-15T20:37:25Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:37:27Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:37:37Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: Passive income systems (posting nahi rukegi)", "ts": "2026-12-15T20:37:57Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Passive income systems", "ts": "2026-12-15T20:37:57Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:37:59Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:38:09Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-15T20:38:29Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-15T20:38:29Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T20:38:31Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T20:38:41Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: Online earning basics (posting nahi rukegi)", "ts": "2026-12-15T20:39:01Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Online earning basics", "ts": "2026-12-15T20:39:02Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:39:04Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:39:14Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:39:34Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:39:34Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:39:44Z"}
+{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-15T20:40:04Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-15T20:40:04Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:40:06Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:40:16Z"}
+{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: How I Put a Content Pipeline on Autopilot (posting nahi rukegi)", "ts": "2026-12-15T20:40:36Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): How I Put a Content Pipeline on Autopilot", "ts": "2026-12-15T20:40:36Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:40:38Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:40:48Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:41:08Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:41:18Z"}
+{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Automation tips (posting nahi rukegi)", "ts": "2026-12-15T20:41:38Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation tips", "ts": "2026-12-15T20:41:38Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:41:40Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:41:50Z"}
+{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Earning online (posting nahi rukegi)", "ts": "2026-12-15T20:42:10Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning online", "ts": "2026-12-15T20:42:10Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T20:42:12Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T20:42:22Z"}
+{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:42:42Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:42:42Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:42:52Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:43:12Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:43:12Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:43:22Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:43:42Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:43:42Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:43:52Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:44:12Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:44:12Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:44:22Z"}
+{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-15T20:44:42Z"}
+{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-15T20:44:42Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:44:44Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:44:54Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:45:14Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:45:14Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:45:24Z"}
+{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-15T20:45:44Z"}
+{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-15T20:45:44Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:45:46Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:45:56Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:46:16Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:46:26Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:46:46Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:46:56Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T20:47:16Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 32/40, queue total 21, bank total 0", "ts": "2026-12-15T20:47:16Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T20:47:35Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T20:47:35Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T20:47:35Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: AI use is accelerating. So is the gap between comp - 6h window, sab content works isko use karenge", "ts": "2026-12-15T20:47:35Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:47:35Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:47:45Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: My Zero-Cost AI Automation Stack (Free Tiers Only) (posting nahi rukegi)", "ts": "2026-12-15T20:48:05Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-15T20:48:05Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:48:07Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:48:17Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Freelancing with AI agents (posting nahi rukegi)", "ts": "2026-12-15T20:48:37Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Freelancing with AI agents", "ts": "2026-12-15T20:48:37Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T20:48:39Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T20:48:49Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Automation side hustles (posting nahi rukegi)", "ts": "2026-12-15T20:49:09Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation side hustles", "ts": "2026-12-15T20:49:09Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:49:11Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:49:21Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-15T20:49:41Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-15T20:49:41Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T20:49:43Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T20:49:53Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:50:13Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:50:13Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:50:23Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Developer productivity with AI (posting nahi rukegi)", "ts": "2026-12-15T20:50:43Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Developer productivity with AI", "ts": "2026-12-15T20:50:43Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:50:45Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:50:55Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-15T20:51:15Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-15T20:51:15Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T20:51:18Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T20:51:28Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Designing an Agent Workflow That Never Stops (posting nahi rukegi)", "ts": "2026-12-15T20:51:48Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Designing an Agent Workflow That Never Stops", "ts": "2026-12-15T20:51:48Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:51:50Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:52:00Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-15T20:52:20Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-15T20:52:20Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T20:52:22Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T20:52:32Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:52:52Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:52:52Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:53:02Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: AI agents tee design (posting nahi rukegi)", "ts": "2026-12-15T20:53:22Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agents tee design", "ts": "2026-12-15T20:53:22Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:53:24Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:53:34Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-15T20:53:54Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-15T20:53:54Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T20:53:56Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T20:54:06Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-15T20:54:26Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-15T20:54:26Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:54:28Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:54:38Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:54:58Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:54:58Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:55:08Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: Passive Income Systems: An Honest Map of What Runs (posting nahi rukegi)", "ts": "2026-12-15T20:55:28Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Passive Income Systems: An Honest Map of What Runs", "ts": "2026-12-15T20:55:28Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:55:30Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:55:40Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: Passive income systems (posting nahi rukegi)", "ts": "2026-12-15T20:56:00Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Passive income systems", "ts": "2026-12-15T20:56:00Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T20:56:02Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T20:56:12Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-15T20:56:32Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-15T20:56:32Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:56:34Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:56:44Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: Online earning basics (posting nahi rukegi)", "ts": "2026-12-15T20:57:04Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Online earning basics", "ts": "2026-12-15T20:57:04Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T20:57:06Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T20:57:16Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:57:36Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:57:36Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:57:46Z"}
+{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-15T20:58:06Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-15T20:58:06Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:58:08Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:58:18Z"}
+{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: How I Put a Content Pipeline on Autopilot (posting nahi rukegi)", "ts": "2026-12-15T20:58:38Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): How I Put a Content Pipeline on Autopilot", "ts": "2026-12-15T20:58:38Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T20:58:40Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T20:58:50Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:59:10Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:59:10Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:59:20Z"}
+{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: AI agents (posting nahi rukegi)", "ts": "2026-12-15T20:59:40Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agents", "ts": "2026-12-15T20:59:40Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:59:42Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:59:52Z"}
+{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Automation tips (posting nahi rukegi)", "ts": "2026-12-15T21:00:12Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation tips", "ts": "2026-12-15T21:00:12Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T21:00:14Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T21:00:24Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (918 -> 897 chars)", "ts": "2026-12-15T21:01:33Z"}
+{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-15T21:02:02Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Point at which humans can no longer keep pace with", "ts": "2026-12-15T21:02:02Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1683 -> 1667 chars)", "ts": "2026-12-15T21:03:04Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T21:04:01Z"}
+{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-15T21:04:10Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T21:04:10Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2814 -> 2721 chars)", "ts": "2026-12-15T21:04:57Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T21:05:43Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T21:06:28Z"}
+{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-15T21:06:28Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Even AI agents get distracted by video games, stud", "ts": "2026-12-15T21:06:28Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T21:07:56Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T21:08:20Z"}
+{"type": "post_gate_remake", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate reject: Duplicate/recycled content: The 'deciding what not to do' framing and 'boring tools that already exist' phrasing directl - usi waqt remake", "ts": "2026-12-15T21:08:20Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T21:09:37Z"}
+{"type": "bank_bake_reject", "id": "bluesky", "work": "bluesky", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation tips", "ts": "2026-12-15T21:09:37Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T21:09:37Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 28/40, queue total 22, bank total 2", "ts": "2026-12-15T21:09:37Z"}
+>>>>>>> Stashed changes
