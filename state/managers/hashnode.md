@@ -1,6 +1,8 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 06:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 0 | Events: 9 | autofix 0 / manual 0 / escalate 0
+Updated: 16:30 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 0 | Events: 8 | autofix 0 / manual 0 / escalate 0
 
 ## Koi fail nahi ✅
+
+⚠️ Aaj fails > posts - upar wale fails ki wajah yahi hai, pehla fix karo.
