@@ -14,7 +14,8 @@
     "pinterest": 1797373046.1700954,
     "medium": 1797373046.1700954,
     "telegram_channel": 1797373046.1700954,
-    "affiliate_deals": 1797373046.1700954
+    "affiliate_deals": 1797373046.1700954,
+    "telegraph": 1797373046.1700954
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -32,13 +33,15 @@
       "pinterest": 1,
       "medium": 1,
       "telegram_channel": 1,
-      "affiliate_deals": 1
+      "affiliate_deals": 1,
+      "telegraph": 1
     },
     "posted": {
       "article": 1,
       "devto": 1,
       "bluesky": 1,
-      "telegram_channel": 1
+      "telegram_channel": 1,
+      "telegraph": 1
     },
     "failed": {
       "hashnode": 1
@@ -47,14 +50,16 @@
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2869",
       "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qj7calqj2z",
-      "telegram_channel": "https://t.me/saanchitagents/27"
+      "telegram_channel": "https://t.me/saanchitagents/27",
+      "telegraph": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-15-6"
     },
     "last_result_ts": {
       "article": "2026-12-15T22:27:18Z",
       "devto": "2026-12-15T22:36:03Z",
       "bluesky": "2026-12-15T22:36:37Z",
       "hashnode": "2026-12-15T22:40:03Z",
-      "telegram_channel": "2026-12-15T22:43:13Z"
+      "telegram_channel": "2026-12-15T22:43:13Z",
+      "telegraph": "2026-12-15T22:46:21Z"
     }
   },
   "heartbeat": 1797373040.8873131,
@@ -78,6 +83,10 @@
     "telegram_channel": [
       "7ad5529ee725d055",
       "a035ab5cddaf7c13"
+    ],
+    "telegraph": [
+      "e7341f26befce69d",
+      "39fbe8982cbb74ae"
     ]
   },
   "content_bank_used": {
@@ -95,6 +104,10 @@
     ],
     "telegram_channel": [
       "three-automation-habits"
+    ],
+    "telegraph": [
+      "passive-income-systems-honest-map",
+      "passive-income-systems"
     ]
   },
   "posted_slugs": {
@@ -109,6 +122,9 @@
     ],
     "telegram_channel": [
       "3-automation-habits-that-compound-like-interest"
+    ],
+    "telegraph": [
+      "passive-income-systems-an-honest-map-of-what-runs-itself"
     ]
   },
   "campaign": {
@@ -120,7 +136,8 @@
       "bluesky",
       "nostr",
       "hashnode",
-      "telegram_channel"
+      "telegram_channel",
+      "telegraph"
     ]
   },
   "ready_queue": {
@@ -143,6 +160,13 @@
         "topic": "AI agent workflows",
         "content": "# AI agent workflows\n\n# AI Agent Workflows: An Endless Cycle of Precision and Continuous Improvement\n\nIn the world of artificial intelligence, workflows represent the precise sequence of tasks that enable agents to perform complex tasks with accuracy and efficiency. Modern AI agent workflows focus on continuous improvement, learning from data, and adapting to changing environments \u2014 all while maintaining reliability and consistency.\n\n## The Foundation: Data Collection and Preprocessing\n\nAt the heart of every effective AI agent workflow is a robust data collection system. Agents must be trained on diverse datasets that reflect real-world scenarios and edge cases. This training phase involves preprocessing methods such as data cleaning, feature engineering, and split validation to ensure agents learn from high-quality information.\n\n## Training and Learning: Model Selection and Optimization\n\nOnce trained, agents must continuously improve through supervised learning methods. This involves selecting appropriate models, tuning hyperparameters, and implementing mechanisms for ongoing monitoring and adaptation to new data patterns.\n\n## Execution and Feedback: Application and Continuous Improvement\n\nThe execution phase involves applying learned models to real-world applications. Feedback mechanisms include monitoring agent performance metrics, collecting user interactions, and identifying areas for optimization through iterative improvement cycles.\n\n## Ethical Considerations and Limitations\n\nEvery AI agent workflow must address ethical considerations such as bias mitigation, explainability, and privacy compliance. These systems should avoid generating harmful content, ensure responsible data usage, and comply with legal and regulatory requirements.\n\n## Future Directions\n\nThe future of AI agent workflows includes advancements in multimodal integration, enhanced reasoning capabilities, and increased deployment flexibility. As AI technologies evolve, workflows must adapt to provide more intelligent, autonomous, and scalable solutions across diverse domains.\n\nThis endlessly cyclical approach to AI agent workflows ensures that systems remain valuable, trustworthy, and capable of addressing complex challenges in an ever-changing technological landscape.",
         "slug": "ai-agent-workflows"
+      }
+    ],
+    "telegraph": [
+      {
+        "topic": "Passive income systems",
+        "content": "# Passive income systems\n\n# EVERGREEN: Passive Income Systems\n\n## Understanding Passive Income Systems\nPassive income systems represent a revolutionary approach to earning money online by creating streams of income that continue to generate value even when you're not actively involved. Unlike active income methods that require continuous effort, passive systems leverage automation, technology, and strategic planning to build a sustainable income foundation.\n\n### Core Principles\nAt the heart of passive income lies the concept of creating assets that generate income passively. Common tools include dividend stocks, rental properties, peer-to-peer lending, affiliate marketing, and creating and selling digital products. The key is selecting strategies that require minimal ongoing effort to maintain and scale income over time.\n\n### Technical Implementation\nFor beginners, passive income systems typically involve setting up a website or online presence focused on one or more passive income streams. This might include starting a blog, investing in a dividend-paying stock, or setting up rental properties through platforms like Airbnb or VRBO. The focus is on creating systems that produce consistent income rather than requiring constant updates or direct involvement.\n\n### Key Considerations\nThe primary limitation is the initial setup time. Building a successful passive income system requires significant time investment for research, setup, and ongoing maintenance. However, once established, many passive income sources can operate autonomously with minimal further intervention.\n\n### Benefits\nThe benefits of passive income systems include financial freedom, reduced stress, and the ability to earn money while you sleep. Unlike active income methods that require constant attention, passive income systems provide steady returns without the need for constant activity.\n\n### Future Outlook\nAs technology continues to advance, passive income systems will likely become even more accessible and automated. The challenge will be adapting to rapidly changing market conditions while maintaining the core principle of passive income generation.\n\nPassive income systems represent a paradigm shift in how we think about earning online. While they require initial effort, the long-term benefits and passive nature of passive income make them an attractive option for anyone seeking financial stability and flexibility.",
+        "slug": "passive-income-systems"
       }
     ]
   }
