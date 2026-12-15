@@ -1,8 +1,3 @@
-{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T16:44:08Z"}
-{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T16:44:38Z"}
-{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T16:45:39Z"}
-{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-13T16:48:16Z"}
-{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-13T16:49:18Z"}
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-13T16:55:13Z"}
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-13T16:55:14Z"}
 {"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-13T16:55:14Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T11:32:51Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - The post is garbled and off-topic: it repeats the title/date, contains a fake future-dated study, cut-off/duplicated footer ('Rep'), and doesn't cover the stated campaign topic (US space, energy and patent agencies hit b", "heal": "Rewrite the Telegraph post to clearly report the campaign topic 'EXCLUSIVE: US space, energy and patent agencies hit by new A' with accurate, specific details, a coherent headline/body, and clean formatting; remove the v", "ts": "2026-12-15T11:33:51Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T11:33:55Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 34 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T11:35:38Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T11:35:46Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T11:35:46Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T11:36:11Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post is a generic, AI-generated summary of a Guardian article with no unique insight, ending with a robotic self-referential note ('Ye content AI agents ne khud banaya...') and promotional links that feel spammy rath", "heal": "Remove the self-referential AI note and promotional footer; rewrite the summary to include a specific, human perspective on the 40% distraction statistic and its implications for defense sectors, rather than just listing", "ts": "2026-12-15T11:36:14Z"}
