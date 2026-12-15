@@ -192,7 +192,8 @@
       "stars_paid_media",
       "wordpress",
       "buttondown",
-      "star_subscriptions"
+      "star_subscriptions",
+      "devto"
     ]
   },
   "ready_queue": {
@@ -234,5 +235,13 @@
   },
   "topic_blocklist": {
     "even-ai-agents-get-distracted-by-video-games-study-finds-the": 1797346852.342825
-  }
+  },
+  "warmup": {
+    "last_run": "2026-12-15 15:50",
+    "spent": 2,
+    "queue_posts": 1,
+    "bank_posts": 2
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
 }
