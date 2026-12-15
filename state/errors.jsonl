@@ -1,24 +1,3 @@
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T17:32:25Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-15T17:33:49Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-15T17:33:49Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T17:33:50Z"}
-{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-15T17:33:50Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-15T17:33:51Z"}
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-15T17:33:51Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-15T17:33:51Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-15T17:40:38Z"}
-{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T17:40:46Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T17:41:14Z"}
-{"type": "error", "work": "social", "detail": "3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Dangerous AI incident could be weeks away, warns PM - BBC", "heal": "agle cycle me fresh topic + fresh draft auto-try hoga", "ts": "2026-12-15T17:43:30Z"}
-{"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T17:44:55Z"}
-{"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_9M9AiC1V4i", "heal": "agle run me auto-retry", "ts": "2026-12-15T17:49:01Z"}
-{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-174919-developer-productivity-with-ai.md", "heal": "", "ts": "2026-12-15T17:49:21Z"}
-{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T17:50:28Z"}
-{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T17:53:09Z"}
-{"type": "error", "work": "no_draft", "detail": "stars_paid_media: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T17:56:17Z"}
-{"type": "error", "work": "wordpress", "detail": "WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/saanchitagents.wordpress.com/post", "heal": "agle run me auto-retry", "ts": "2026-12-15T17:56:50Z"}
-{"type": "error", "work": "wordpress", "detail": "WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-175708-creator-economy.md", "heal": "", "ts": "2026-12-15T17:57:10Z"}
 {"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T17:58:13Z"}
 {"type": "error", "work": "no_draft", "detail": "star_subscriptions: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T18:00:49Z"}
 {"type": "error", "work": "no_draft", "detail": "suggested_posts: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T18:01:21Z"}
@@ -362,7 +341,6 @@
 {"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The opening paragraph rehashes common automation tropes ('writing clever scripts', 'deciding what not to do') without fres - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T21:09:37Z"}
 >>>>>>> Stashed changes
 >>>>>>> f52b345 (fill state update)
-<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T21:10:08Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T21:10:18Z"}
@@ -374,27 +352,49 @@
 {"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:18:53Z"}
 {"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:20:29Z"}
 >>>>>>> Stashed changes
-=======
-{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-15T21:10:03Z"}
-{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T21:10:03Z"}
-{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T21:10:03Z"}
-{"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:12:42Z"}
-{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:15:20Z"}
-{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:17:27Z"}
-{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:20:05Z"}
-{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:24:17Z"}
-{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:24:48Z"}
-{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:25:18Z"}
-{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:25:48Z"}
-{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:26:50Z"}
-{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:27:52Z"}
-{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:28:22Z"}
-{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:28:52Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T21:30:38Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T21:30:39Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-15T21:31:18Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-15T21:31:18Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-15T21:32:02Z"}
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-15T21:32:03Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-15T21:32:03Z"}
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-15T21:20:32Z"}
+{"type": "error", "work": "social", "detail": "social post gate dono baar reject: {\"verdict\": \"reject\", \"issues\": [\"Content completely unrelated to provided research — research covers iOS zero-day, Loop", "heal": "agli cycle fresh topic auto-try karegi", "ts": "2026-12-15T21:21:54Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-15T21:22:59Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-15T21:22:59Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-15T21:23:12Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-15T21:23:13Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-15T21:23:13Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-15T21:26:55Z"}
+{"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-15T21:26:55Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T21:26:55Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T21:26:55Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-15T21:26:55Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-15T21:26:55Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-15T21:26:55Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-15T21:26:55Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T21:26:55Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T21:26:56Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T21:26:56Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-15T21:26:56Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-15T21:26:58Z"}
+{"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-15T21:28:25Z"}
+{"type": "error", "work": "blog_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article begins with a title and overview that are nearly identical to the research brief's description, creating a recycled-feeling structure with - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T21:29:49Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:31:33Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_9M9AiC1V4i", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:34:08Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-213426-zero-cost-automation.md", "heal": "", "ts": "2026-12-15T21:34:27Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:35:34Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:38:13Z"}
+{"type": "error", "work": "no_draft", "detail": "stars_paid_media: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:41:23Z"}
+{"type": "error", "work": "wordpress", "detail": "WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/saanchitagents.wordpress.com/post", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:41:56Z"}
+{"type": "error", "work": "wordpress", "detail": "WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-214214-creator-economy.md", "heal": "", "ts": "2026-12-15T21:42:15Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:43:18Z"}
+{"type": "error", "work": "no_draft", "detail": "star_subscriptions: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:46:06Z"}
+{"type": "error", "work": "no_draft", "detail": "suggested_posts: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:46:38Z"}
+{"type": "error", "work": "no_draft", "detail": "ads_revenue: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:47:10Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:47:58Z"}
+{"type": "error", "work": "no_draft", "detail": "apify: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:50:33Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T21:51:05Z"}
+{"type": "error", "work": "no_draft", "detail": "rapidapi: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:51:05Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T21:51:21Z"}
+{"type": "error", "work": "github_sponsors", "detail": "brains ne approve nahi kiya (topic: Researcher releases iOS zero-day after no response from Appl) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T21:51:54Z"}
+{"type": "error", "work": "no_draft", "detail": "mini_app: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:52:26Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 43 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:53:04Z"}
+{"type": "error", "work": "auditor", "detail": "bomb file stale: 43 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-15T21:53:04Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T21:54:14Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 44 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:54:23Z"}
+{"type": "error", "work": "auditor", "detail": "bomb file stale: 44 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-15T21:54:23Z"}
