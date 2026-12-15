@@ -12,7 +12,7 @@
     "nostr": 1797332816.4036493,
     "hashnode": 1797332816.4036493,
     "pinterest": 1797332816.4036493,
-    "medium": 0,
+    "medium": 1797332816.4036493,
     "telegram_channel": 0,
     "affiliate_deals": 0,
     "telegraph": 0,
@@ -34,7 +34,8 @@
       "mastodon": 1,
       "nostr": 1,
       "hashnode": 1,
-      "pinterest": 1
+      "pinterest": 1,
+      "medium": 1
     },
     "posted": {
       "social": 1,
