@@ -21,7 +21,8 @@
     "buttondown": 1797339625.4962773,
     "star_subscriptions": 1797339625.4962773,
     "suggested_posts": 1797339625.4962773,
-    "ads_revenue": 1797339625.4962773
+    "ads_revenue": 1797339625.4962773,
+    "teepublic": 1797339625.4962773
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -46,7 +47,8 @@
       "buttondown": 1,
       "star_subscriptions": 1,
       "suggested_posts": 1,
-      "ads_revenue": 1
+      "ads_revenue": 1,
+      "teepublic": 1
     },
     "posted": {
       "article": 1,
@@ -60,7 +62,8 @@
       "wordpress": 1
     },
     "draft": {
-      "buttondown": 1
+      "buttondown": 1,
+      "teepublic": 1
     },
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3ncm",
@@ -76,7 +79,8 @@
       "telegram_channel": "2026-12-15T13:11:48Z",
       "telegraph": "2026-12-15T13:14:57Z",
       "wordpress": "2026-12-15T13:16:22Z",
-      "buttondown": "2026-12-15T13:19:29Z"
+      "buttondown": "2026-12-15T13:19:29Z",
+      "teepublic": "2026-12-15T13:21:22Z"
     }
   },
   "heartbeat": 1797339615.640057,
@@ -110,6 +114,12 @@
     ],
     "buttondown": [
       "68a45ac37a782592"
+    ],
+    "teepublic": [
+      "be1aff86b46691c1",
+      "ba0faf475167e8b6",
+      "fc89beb95be0506e",
+      "d711376e3a6a4c23"
     ]
   },
   "content_bank_used": {
@@ -161,6 +171,12 @@
     ],
     "buttondown": [
       "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    ],
+    "teepublic": [
+      "even-ai-agents-get-distracted-by-video-games-study-finds-the",
+      "dangerous-ai-incident-could-be-weeks-away-warns-pm-bbc",
+      "ai-is-a-good-scientific-tool-no-more-but-also-no-less-aeon",
+      "beyond-digital-keralam-building-an-accountable-ai-governance"
     ]
   },
   "campaign": {
