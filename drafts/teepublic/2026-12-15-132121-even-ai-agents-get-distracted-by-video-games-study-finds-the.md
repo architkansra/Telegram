@@ -1,0 +1,1 @@
+batch designs: Even AI agents get distracted by video games, study finds -  | Dangerous AI incident could be weeks away, warns PM - BBC | AI is a good scientific tool – no more, but also no less - A | Beyond Digital Keralam: Building an Accountable AI Governanc

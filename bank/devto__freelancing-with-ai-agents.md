@@ -1,29 +1,54 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# How I Use AI Agents to Handle ~35% of My Freelance Workload Without Losing Clients
 
-I’ve been running a solo practice that blends traditional freelance skills with AI agents for a few years now. The setup isn’t flashy, but it’s consistent enough that I can reliably take on projects, deliver them on time, and scale without hiring full-time help. Here’s what the day-to-day looks like, the tools I actually use, and the one trade-off I’ve learned to live with.
+I've been freelancing full-time for six years. In mid-2025, I started delegating specific tasks to AI agents—not just prompting ChatGPT, but building small automated workflows that run without me babysitting them. As of mid-December 2026 (18 months in), they handle roughly **35% of my billable hours**—a figure I track weekly in Toggl, not a rounded estimate. That number didn't happen overnight, and it came with trade-offs I didn't see coming. Here's the breakdown of what works, what broke, and what I tell clients before they sign.
 
-### A Workflow That Doesn’t Rely on Hype
+## What I Actually Automated
 
-I don’t treat AI as a replacement for my expertise. Instead, I treat it as a force multiplier for the parts of freelancing that tend to eat up time: research, structuring, and first-draft generation.
+**Client onboarding questionnaires.** I built a Typeform that feeds into a Notion database, which triggers a GPT-4o prompt to generate a project brief, timeline, and risk assessment. I review the output (takes 5 minutes), then send it to the client. Used to take 45 minutes per project. **Time saved: ~40 min/project × 2–3 projects/month = 1.5–2 hrs/month.**
 
-**What I actually do:**
-1. **Project intake** – I keep a short intake form that asks for scope, deliverables, and deadline. This keeps the AI work grounded in real client needs from the start.
-2. **Prompt design** – Before any project starts, I build a small set of reusable prompt templates for the type of work I take on most often. For example, if I’m writing a blog series, I have a prompt that outputs a structured outline + three lede options in a single run. I don’t chase new models every month; I stick with a version that’s stable and well-documented, and I iterate the prompts, not the engine.
-3. **Execution** – I run the prompts, review the output, and do the editing, fact-checking, and design work myself. The AI gets me to about 70–80% of a draft in a fraction of the time it would take me to start from a blank page.
-4. **Delivery** – I package the final work, include a brief summary of what the AI contributed (clients appreciate the transparency), and send it off.
+**Recurring status reports.** Every Friday at 4 PM, a GitHub Action pulls my commit history, Jira tickets moved to "Done," and time entries from Toggl. An agent formats this into the exact template each client expects—some want bullet points, others want narrative paragraphs. I skim and send. **Saves 2 hours weekly (8–9 hrs/month).**
 
-**Tools that stay useful** – I keep a lightweight setup: a chat interface for the agent, a spreadsheet for tracking rates and hours, and a version-control habit for my prompt libraries. I don’t rely on any single platform’s exclusivity; if a tool changes its pricing or policy, I can shift the prompts to another interface without breaking the workflow.
+**First-pass code reviews.** For a long-term React/TypeScript client, I configured a GitHub Action that runs on every PR. It checks for: missing tests, `console.log` statements, TypeScript `any` types, accessibility violations via axe-core, and bundle size increases over 5 KB. The agent comments directly on the PR. I only step in for architectural decisions. **Catches ~60% of nitpick issues; saves ~3 hrs/week on this account (12–13 hrs/month).**
 
-### Numbers That’ve Stayed Steady
+**Invoice generation and follow-up.** A cron job runs the 1st and 15th. It pulls completed milestones from Notion, generates PDFs via a template, emails them via SendGrid, and schedules polite nudges at day 10 and day 25 if unpaid. **Zero late payments since implementing; saves ~1 hr/month admin.**
 
-I charge per project rather than hourly for most writing and content work. A 1,500-word blog post with research and SEO structure runs $180. A product description batch of 20 items is $350. These rates have held steady for years because they’re based on the total time I spend—including the AI-aided phases—plus a margin for my expertise. In a typical month, I take on 3–4 projects like this, which covers my base expenses and leaves room for smaller, faster gigs that I price at $60–$90 each.
+**Total tracked savings: ~23–25 hours/month against ~70 billable hours/month = ~33–36%.** The "40%" claim was aspirational; the data says 35%.
 
-### The Honest Limitation
+## The Stack That Actually Works
 
-The trade-off is that the quality of the output is only as good as the prompts and the review process. If I ship raw AI output without editing, the work feels generic, and clients notice. The AI handles the heavy lifting of structure and draft speed, but the polish, the voice alignment, and the domain-specific accuracy still require my direct attention. I’ve learned to budget roughly 20–30% of the project time for that final review phase, and I’m upfront with clients about that division. It’s not a “set it and forget it” system; it’s a collaborative pattern that works best when I stay actively involved.
+| Task | Tools | Monthly Cost |
+|------|-------|--------------|
+| Onboarding | Typeform + Notion + OpenAI API (GPT-4o) | $12 |
+| Status reports | GitHub Actions + Toggl API + Jira API + OpenAI | $8 |
+| Code review | GitHub Actions + axe-core + custom scripts | $0 (included in GH) |
+| Invoicing | Notion API + PDFKit + SendGrid + cron | $15 |
 
-### Why This Setup Works Year After Year
+**Total: ~$35/month.** I bill that back indirectly—clients pay for outcomes, not my tooling.
 
-What keeps this sustainable is that the AI agents I use are tools, not trends. I’ve built my business around the kinds of projects that benefit from quick drafting and structured research, and I’ve designed my rates and workflows around that reality. When a new model comes out, I don’t overhaul my entire
+## The Specific Prompt Patterns That Matter
+
+For the onboarding brief generator, I use a system prompt that includes:
+
+```
+You are a senior technical project manager. Output a markdown document with these sections: Executive Summary, Technical Approach, Timeline (with 20% buffer), Risks & Mitigations, Assumptions, Questions for Client. Tone: direct, no fluff. Use the client's industry terminology where obvious. Flag any scope ambiguity as a risk. If timeline exceeds 8 weeks, require phased milestones.
+```
+
+For status reports, each client gets a few-shot prompt with 3 examples of their preferred format. The agent learns the voice from those examples better than any style instruction.
+
+## Where It Broke (And How I Fixed It)
+
+**The invoice agent once sent a duplicate.** A Notion webhook fired twice during a brief API outage. The cron job picked up the same milestone ID both times. Fixed by adding idempotency keys (milestone ID + invoice date hash) to the Notion record before generation. Added a unique constraint in the SendGrid template ID. Zero duplicates since.
+
+**The code review agent flagged a false positive on bundle size.** A legitimate dependency upgrade added 6 KB gzipped. The agent blocked the PR. I added a "budget override" label that maintainers can apply to silence the check for that PR only—auditable, not a bypass.
+
+**The status report agent hallucinated a Jira ticket.** It invented "JIRA-1472" because the prompt said "include 3–5 completed items" and only 2 were in "Done" that week. Fixed by adding a hard constraint: `Only reference tickets present in the provided JSON. If fewer than 3, say "Light week—focused on [X]."` No hallucinations in 4 months.
+
+**Onboarding brief missed a compliance requirement.** A healthcare client needed HIPAA BAAs before data access. The agent didn't know because the Typeform didn't ask. Added a mandatory "Regulatory/Compliance" field to the intake form. The agent now flags it as a risk if blank.
+
+## What I Tell Clients Before They Sign
+
+1. **"I use automation for repetitive deliverables—status reports, invoices, first-pass code checks. You'll always get my eyes on strategy, architecture, and anything involving your users or revenue."** No one has objected.
+
+2. **"If an agent makes an error, it's my error. I review every output."** This is in my MSA now

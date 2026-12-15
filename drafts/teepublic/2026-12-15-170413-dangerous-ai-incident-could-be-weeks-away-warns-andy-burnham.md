@@ -1,0 +1,1 @@
+batch designs: Dangerous AI incident could be weeks away, warns Andy Burnha | The singularity has started: evidence for the major AI shift | Even AI agents get distracted by video games, study finds -  | AI is a good scientific tool – no more, but also no less - A

@@ -1,209 +1,7 @@
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-14T05:34:44Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-14T05:35:33Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-14T05:35:34Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-14T05:35:34Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-14T05:36:11Z"}
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-14T05:36:12Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-14T05:36:12Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-14T05:36:12Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-14T05:36:45Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-14T05:37:26Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-14T05:37:26Z"}
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-14T05:38:42Z"}
-{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-14T05:40:42Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-14T05:40:43Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-14T05:41:24Z"}
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Semiconductor and AI Revolution - Press Information Bureau) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T05:52:17Z"}
-{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: AI Crash Risk Gets Xi’s Attention as China Faces Off With US) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T05:55:11Z"}
-{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: Fears of an AI bubble have waned, but not gone away, as 2027) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T06:04:29Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-14T06:07:03Z"}
-{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Anthropic boss says 'we don't know how' AI models work - BBC) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T06:08:39Z"}
-{"type": "error", "work": "buttondown", "detail": "brains ne approve nahi kiya (topic: Amazon removes AI toys after outcry over safety - Mashable) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T06:12:03Z"}
-{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: AI agent cracks HDMI's HDCP 2.x encryption with keys from 30) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T06:14:14Z"}
-{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: First steps on a new server) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T06:16:37Z"}
-{"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravi) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T06:19:44Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-14T06:21:01Z"}
 <<<<<<< Updated upstream
-<<<<<<< Updated upstream
-{"type": "error", "work": "watchdog", "detail": "bot 2h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T08:28:49Z"}
-=======
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-14T08:25:08Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI-driven cyberattacks could trigger global digital outages,) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T08:31:05Z"}
-{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-14T08:41:42Z"}
-{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: As 2027 nears, fears of an AI bubble burst have waned but no) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T08:42:01Z"}
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Companies Got Workers to Use AI. Now They’re Wondering Where) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T08:45:06Z"}
-{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Microsoft president warns lack of public trust could hold ba) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T08:46:13Z"}
-{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Young viewers are losing interest in AI-made content) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T08:47:03Z"}
-{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: I turned my hometown into a 144 km² open world by talking to) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T08:47:51Z"}
-{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: The SØPHIA Android app can spot undercover cop cars using Wi) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T08:48:51Z"}
-{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: I’m leaving Canonical and planning to support open source so) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T08:49:46Z"}
-{"type": "error", "work": "buttondown", "detail": "brains ne approve nahi kiya (topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T08:50:47Z"}
-{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: OSS Potluck Party Winner Is... 🏆🐈 [necoz]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T08:51:35Z"}
-{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T08:52:45Z"}
-{"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T08:53:45Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 26 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-14T09:19:43Z"}
-=======
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-14T09:20:16Z"}
-{"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-14T09:23:34Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: South Korea to launch free homegrown AI service taking on fo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:24:06Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI-driven cyberattacks could trigger global digital outages,) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:24:58Z"}
-{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: As 2027 nears, fears of an AI bubble burst have waned but no) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:26:07Z"}
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Companies Got Workers to Use AI. Now They’re Wondering Where) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:27:22Z"}
-{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Young viewers are losing interest in AI-made content) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:28:33Z"}
-{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: I’m leaving Canonical and planning to support open source so) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:29:28Z"}
-{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: I turned my hometown into a 144 km² open world by talking to) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:30:10Z"}
-{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-14T09:32:07Z"}
-{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:32:53Z"}
-{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: OSS Potluck Party Winner Is... 🏆🐈 [necoz]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:33:58Z"}
-{"type": "error", "work": "buttondown", "detail": "brains ne approve nahi kiya (topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:35:50Z"}
-{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: 🐾 DEV Pet Corner #10: Show Us Your Pets! [discuss]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:36:50Z"}
-{"type": "error", "work": "brain", "detail": "kilo: HTTP 503", "heal": "", "ts": "2026-12-14T09:37:48Z"}
-{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:37:52Z"}
-{"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:38:55Z"}
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
-{"type": "error", "work": "watchdog", "detail": "bot 3h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T12:44:40Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 27 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-14T13:11:06Z"}
-=======
-{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-14T13:01:50Z"}
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-14T13:02:50Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-14T13:03:31Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-14T13:03:31Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-14T13:03:31Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-14T13:04:25Z"}
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-14T13:04:25Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-14T13:04:25Z"}
-{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-14T13:07:13Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-14T13:07:35Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-14T13:07:36Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-14T13:07:39Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-14T13:07:51Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-14T13:07:51Z"}
-{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-14T13:07:51Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-14T13:09:24Z"}
-{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-14T13:10:35Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: In February 2026, Microsoft AI CEO Mustafa Suleyman predicte) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:10:48Z"}
-{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Anthropic boss says 'we don't know how' AI models work - BBC) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:12:09Z"}
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Differences between Ethics and Regulation in AI Development ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:13:49Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-14T13:13:49Z"}
-{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: AI Computers - Stratechery by Ben Thompson) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:15:14Z"}
-{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Why most insurers are stuck in AI’s messy middle - FinTech G) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:16:41Z"}
-{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravi) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:17:52Z"}
-{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: First steps on a new server) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:18:57Z"}
-{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: I’m leaving Canonical and planning to support open source so) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:20:22Z"}
-{"type": "error", "work": "buttondown", "detail": "brains ne approve nahi kiya (topic: The SØPHIA Android app can spot undercover cop cars using Wi) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:21:38Z"}
-{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: Ask HN: Best podcasts of 2026?) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:23:01Z"}
-{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: hyderabad cricket team vs haryana cricket team) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:24:16Z"}
-{"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: OSS Potluck Party Winner Is... 🏆🐈 [necoz]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:26:07Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "watchdog", "detail": "bot 2h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T15:46:44Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 26 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-14T15:46:45Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 28 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-14T17:05:06Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 4h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T17:31:24Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 29 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-14T17:56:41Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 5h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T18:48:50Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 6h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T19:41:03Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 7h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T20:31:53Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 8h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T21:48:45Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 9h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T22:41:13Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 10h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-14T23:32:36Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 11h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-15T00:28:58Z"}
-{"type": "error", "work": "warmup", "detail": "ValueError: invalid literal for int() with base 10: ''", "heal": "", "ts": "2026-12-15T01:01:39Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 18 fail / 11 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-15T01:19:46Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 12h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-15T01:46:13Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 30 fail / 0 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-15T01:46:16Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 29 fail / 0 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-15T02:11:05Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 13h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-15T02:36:41Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 14h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-15T03:27:33Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 15h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-15T04:44:48Z"}
-{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-15T05:19:41Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 16h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-15T05:36:39Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 17h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-15T06:27:53Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 18h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-15T07:44:49Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 19h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-15T08:36:48Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-15T08:58:39Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-15T08:58:39Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-15T08:58:49Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T08:59:17Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T08:59:17Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-15T08:59:18Z"}
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-15T09:00:11Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-15T09:00:11Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T09:00:53Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T09:00:54Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-15T09:00:55Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-15T09:00:56Z"}
-{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T09:00:57Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T09:00:58Z"}
-{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-15T09:00:58Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T09:00:58Z"}
-{"type": "error", "work": "brain", "detail": "apiaifree: HTTP 403", "heal": "", "ts": "2026-12-15T09:01:41Z"}
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T09:02:42Z"}
-{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-15T09:02:42Z"}
-{"type": "error", "work": "brain", "detail": "apillmfree: HTTP 403", "heal": "", "ts": "2026-12-15T09:02:43Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-15T09:03:14Z"}
-{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T09:03:14Z"}
-{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:03:45Z"}
-{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:04:18Z"}
-{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:04:49Z"}
-{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:05:19Z"}
-{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:06:57Z"}
-{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:07:28Z"}
-{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:07:59Z"}
-{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:08:30Z"}
-{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:09:04Z"}
-{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:09:36Z"}
-{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:10:07Z"}
-{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:10:38Z"}
-<<<<<<< Updated upstream
-{"type": "error", "work": "watchdog", "detail": "bot 20h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-15T09:27:35Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 28 fail / 1 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-15T09:27:35Z"}
-=======
-{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-15T09:20:21Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Dangerous AI incident could be weeks aways, warns PM - BBC) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T09:20:57Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "auditor", "detail": "manager devto report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager hashnode report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager pinterest report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager telegraph report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager wordpress report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager bluesky report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager medium report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager mastodon report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager nostr report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager buttondown report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager telegram_channel report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager stars_paid_media report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager star_subscriptions report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager suggested_posts report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager ads_revenue report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager affiliate_deals report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager teepublic report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager itchio report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager apify report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager rapidapi report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager github_sponsors report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager mini_app report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "master report stale: 1553 min", "heal": "bot run me master_mod.run() chalna chahiye (30-min timer)", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "audit_manager stale: file bani hi nahi", "heal": "bot run me audit_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "account_watcher stale: file bani hi nahi", "heal": "bot run me account_watcher run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "live_manager stale: file bani hi nahi", "heal": "bot run me live_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "suggestion_manager stale: file bani hi nahi", "heal": "bot run me suggestion_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "main_audit stale: file bani hi nahi", "heal": "bot run me main_audit run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T10:03:13Z"}
-<<<<<<< Updated upstream
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 27 fail / 2 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-15T10:18:43Z"}
-=======
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T10:06:51Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-15T10:07:30Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T10:07:31Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T10:07:32Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T10:08:13Z"}
-{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T10:08:39Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T10:08:40Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T10:08:41Z"}
-{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-15T10:09:06Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T10:09:06Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-15T10:09:06Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T10:09:37Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T10:10:05Z"}
@@ -391,10 +189,235 @@
 =======
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T12:51:56Z"}
 >>>>>>> Stashed changes
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 24 fail / 5 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-15T13:18:40Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 23 fail / 6 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-15T14:11:03Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 2h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-15T15:01:45Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 22 fail / 7 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-15T15:01:46Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 21 fail / 8 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-15T15:52:41Z"}
-{"type": "error", "work": "watchdog", "detail": "bot 3h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-15T16:18:37Z"}
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 20 fail / 9 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-15T16:44:42Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T13:00:15Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T13:00:15Z"}
+{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T13:00:15Z"}
+{"type": "error", "work": "social", "detail": "social post gate dono baar reject: Unsubstantiated performance claims (4K video in 30 ms, 3D meshes in under 5 sec) not supported by cited research; lacks ", "heal": "agli cycle fresh topic auto-try karegi", "ts": "2026-12-15T13:01:51Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-15T13:02:08Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-15T13:02:08Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-15T13:02:25Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-15T13:02:25Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-15T13:02:25Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-15T13:03:55Z"}
+{"type": "error", "work": "reminder", "detail": "pending_manual.json CORRUPT - salvage ok: Expecting property name enclosed in double quotes: line 4 column 1 (char 21)", "heal": "corrupt file .corrupt- backup me safe hai - seeds agle scan me wapas aa jayenge", "ts": "2026-12-15T13:05:12Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_GvHzJZ8bhD", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:08:18Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-130836-developer-productivity-with-ai.md", "heal": "", "ts": "2026-12-15T13:08:37Z"}
+{"type": "error", "work": "no_draft", "detail": "stars_paid_media: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:15:30Z"}
+{"type": "error", "work": "wordpress", "detail": "WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/saanchitagents.wordpress.com/post", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:16:03Z"}
+{"type": "error", "work": "wordpress", "detail": "WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-131621-creator-economy.md", "heal": "", "ts": "2026-12-15T13:16:22Z"}
+{"type": "error", "work": "no_draft", "detail": "star_subscriptions: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:20:02Z"}
+{"type": "error", "work": "no_draft", "detail": "suggested_posts: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:20:34Z"}
+{"type": "error", "work": "no_draft", "detail": "ads_revenue: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:21:06Z"}
+{"type": "error", "work": "no_draft", "detail": "apify: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:24:28Z"}
+{"type": "error", "work": "no_draft", "detail": "rapidapi: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:25:01Z"}
+{"type": "error", "work": "no_draft", "detail": "github_sponsors: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:25:33Z"}
+{"type": "error", "work": "no_draft", "detail": "mini_app: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:26:05Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-15T13:26:54Z"}
+{"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-15T13:26:54Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T13:26:54Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T13:26:54Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-15T13:26:54Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-15T13:26:54Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-15T13:26:54Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T13:26:54Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T13:26:55Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T13:26:55Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-15T13:26:55Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-15T13:26:55Z"}
+{"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-15T13:28:24Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout", "heal": "", "ts": "2026-12-15T13:28:25Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T13:28:26Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: broken - The post ends abruptly mid-sentence ('Pick one category, run it for ninety') without a conclusion or period.", "heal": "Complete the final sentence (e.g., '...run it for ninety days before evaluating results.') and add a concluding paragraph to summarize the 'infrastructure vs lottery' point.", "ts": "2026-12-15T13:29:45Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - The post text cuts off abruptly at the end with 'Start with two platforms, n', indicating it is incomplete.", "heal": "Complete the final sentence and ensure the article ends with a proper conclusion before republishing.", "ts": "2026-12-15T13:30:09Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: broken - Post consists solely of an iframe script tag with no visible text content or context for the reader.", "heal": "Add a headline and summary of the study about AI agents and video games before the script tag.", "ts": "2026-12-15T13:30:39Z"}
+{"type": "error", "work": "runs", "detail": "telegram init fail: NetworkError: httpx.ConnectError: ", "heal": "token/network check karo - agli run auto-retry", "ts": "2026-12-15T13:31:37Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T13:33:25Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T13:33:25Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-15T13:35:23Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T13:36:25Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T13:37:00Z"}
+{"type": "error", "work": "brain", "detail": "kilo: HTTP 503", "heal": "", "ts": "2026-12-15T13:37:00Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: broken - The post cuts off abruptly at the end with 'run it for ninety' without completing the sentence or thought.", "heal": "Complete the final sentence (e.g., '...run it for ninety days before judging its success.') and ensure the article has a proper conclusion.", "ts": "2026-12-15T13:38:14Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T13:38:19Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-15T13:39:28Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T13:39:41Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T13:39:41Z"}
+{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T13:39:41Z"}
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T13:44:00Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T13:48:15Z"}
+{"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:49:50Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:51:25Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:53:33Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:55:08Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:55:38Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:57:13Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: broken - The article ends abruptly with an incomplete sentence (“Pick one category, run it for ninety”) indicating it was cut off.", "heal": "Edit the post to restore the missing content and ensure it ends with a complete, coherent conclusion.", "ts": "2026-12-15T13:58:21Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-15T13:58:22Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T13:59:02Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - The post text ends abruptly with 'Start with two platforms, n' without completing the sentence or paragraph.", "heal": "Complete the final sentence and ensure the post ends with a proper conclusion or call to action.", "ts": "2026-12-15T13:59:02Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: robotic - The post reads like a generic bot description ('100% hands-free system', 'automated earning') rather than a human engaging with the specific topic of AI agents getting distracted by video games.", "heal": "Rewrite the post to specifically discuss the study finding that AI agents get distracted by video games, mentioning Saanchit Agents 3's perspective on this, rather than just listing general earning tips.", "ts": "2026-12-15T13:59:35Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:empty;inkling-2-small", "heal": "", "ts": "2026-12-15T14:02:53Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: broken - The post cuts off mid-sentence at the end ('Pick one category, run it for ninety'), leaving the content incomplete.", "heal": "Complete the final sentence (e.g., '...run it for ninety days before judging its viability.') and ensure the article has a proper conclusion.", "ts": "2026-12-15T14:02:53Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (robotic) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T14:03:12Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 30 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:17:35Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 31 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:18:48Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 33 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:20:52Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 35 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:22:10Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 36 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:23:24Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:24:35Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 38 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:25:47Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 39 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:26:58Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 41 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:28:11Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T14:28:21Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 42 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:29:24Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T14:29:33Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 43 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:31:05Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T14:31:13Z"}
+{"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-15T14:31:13Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 46 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:33:36Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-15T14:33:45Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T14:33:45Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T14:33:45Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T14:33:58Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 47 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:34:49Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 48 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:36:03Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 50 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:37:13Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 51 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:38:34Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 52 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:39:54Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:ReadTimeout;inkling-2", "heal": "", "ts": "2026-12-15T14:40:34Z"}
+<<<<<<< Updated upstream
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 54 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:41:27Z"}
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:44:53Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:45:23Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:45:53Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:46:23Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:46:53Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:47:23Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:47:53Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:46:12Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:46:43Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:47:13Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:47:44Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:48:14Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:48:45Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:49:15Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-15T14:49:18Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T14:49:18Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T14:49:18Z"}
+{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T14:49:18Z"}
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T14:49:26Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T14:49:26Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_GvHzJZ8bhD", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:53:45Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-145403-developer-productivity-with-ai.md", "heal": "", "ts": "2026-12-15T14:54:05Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T14:58:48Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T14:58:48Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T14:58:50Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T14:59:51Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T15:00:41Z"}
+{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: Even AI agents get distracted by video games, study finds - ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T15:00:52Z"}
+{"type": "error", "work": "no_draft", "detail": "stars_paid_media: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T15:04:01Z"}
+{"type": "error", "work": "wordpress", "detail": "WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/saanchitagents.wordpress.com/post", "heal": "agle run me auto-retry", "ts": "2026-12-15T15:04:33Z"}
+{"type": "error", "work": "wordpress", "detail": "WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-150451-creator-economy.md", "heal": "", "ts": "2026-12-15T15:04:52Z"}
+{"type": "error", "work": "no_draft", "detail": "star_subscriptions: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T15:08:31Z"}
+{"type": "error", "work": "no_draft", "detail": "suggested_posts: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T15:09:04Z"}
+{"type": "error", "work": "no_draft", "detail": "ads_revenue: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T15:09:36Z"}
+{"type": "error", "work": "no_draft", "detail": "apify: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T15:12:56Z"}
+{"type": "error", "work": "no_draft", "detail": "rapidapi: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T15:13:28Z"}
+{"type": "error", "work": "no_draft", "detail": "github_sponsors: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T15:14:00Z"}
+{"type": "error", "work": "no_draft", "detail": "mini_app: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T15:14:33Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 32 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:15:16Z"}
+{"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-15T15:15:31Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-15T15:15:31Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T15:15:31Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-15T15:15:31Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-15T15:15:31Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-15T15:15:31Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T15:15:31Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T15:15:31Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T15:15:32Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T15:15:32Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-15T15:15:32Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:ReadTimeout;minimax-m3.1-flash:ReadTimeout", "heal": "", "ts": "2026-12-15T15:17:01Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T15:17:04Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 34 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:17:13Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 35 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:18:07Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: broken - The post ends abruptly with 'run it for ninety' without completing the sentence or thought.", "heal": "Complete the final sentence (e.g., '...run it for ninety days before evaluating results.') and ensure the article has a proper conclusion.", "ts": "2026-12-15T15:18:26Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - The post text cuts off abruptly at the end with 'Start with two platforms, n', indicating it is incomplete.", "heal": "Complete the final sentence and ensure the article ends with a proper conclusion before republishing.", "ts": "2026-12-15T15:18:34Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: garbled - Post shows raw Telegram widget embed code instead of rendered post content", "heal": "Replace embed code with actual Telegram post content from saanchitagents/20", "ts": "2026-12-15T15:18:46Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:20:25Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - Post ends abruptly mid-sentence: 'Start with two platforms, n' — content is cut off.", "heal": "Republish the complete article with the full ending restored.", "ts": "2026-12-15T15:20:42Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T15:20:46Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 40 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:22:33Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 41 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:24:21Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 43 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:26:00Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 45 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:27:50Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 47 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:29:46Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 49 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:31:53Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T15:33:06Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T15:33:06Z"}
+{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T15:33:06Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 51 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:33:59Z"}
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T15:34:10Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 502", "heal": "", "ts": "2026-12-15T15:49:33Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2026-12-15T15:50:53Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: broken - The post ends abruptly mid-sentence ('Pick one category, run it for ninety') without a conclusion or period.", "heal": "Complete the final sentence (e.g., '...run it for ninety days before judging results.') and add a concluding summary paragraph to ensure the post is complete.", "ts": "2026-12-15T15:52:05Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: robotic - The post reads like a generic promotional blurb with buzzwords ('100% hands-free', 'automated earning') rather than a specific, human-centric update or valuable tip.", "heal": "Rewrite to include one specific, actionable AI earning tip or tool detail to make it viewer-friendly and less robotic.", "ts": "2026-12-15T15:52:42Z"}
+{"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-15T15:54:16Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - The post text ends abruptly with 'Start with two platforms, n' without completing the sentence or providing a conclusion.", "heal": "Complete the final sentence and add a concluding remark to ensure the post is fully readable.", "ts": "2026-12-15T15:56:21Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (robotic) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T15:56:28Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 30 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:07:58Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 31 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:09:25Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T16:09:35Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T16:09:35Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T16:09:35Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 36 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:14:47Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 38 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:16:23Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 42 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:19:51Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-15T16:20:01Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2026-12-15T16:23:06Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 46 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:24:04Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 48 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:26:13Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 50 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:28:01Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 52 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:30:09Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-15T16:30:20Z"}
+<<<<<<< Updated upstream
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T16:33:29Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T16:33:29Z"}
+{"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:35:04Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:36:38Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:37:08Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:37:38Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:38:08Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-15T16:38:50Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:39:10Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:39:41Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:40:11Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:40:41Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:41:11Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:41:41Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:42:11Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:42:41Z"}
+=======
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T16:34:16Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T16:34:16Z"}
+{"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:35:51Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:37:25Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:37:56Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:38:26Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:38:57Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T16:40:16Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T16:40:18Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T16:40:19Z"}
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Why We Will Not Publish AI Writing - The New Atlantis) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T16:40:28Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:40:58Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:41:29Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:41:59Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:42:29Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:43:00Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T16:43:30Z"}
+>>>>>>> Stashed changes
