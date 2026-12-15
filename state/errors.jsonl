@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "telegram", "detail": "get_updates fail: httpx.ConnectError:  - is cycle approvals skip", "heal": "agle run me auto-retry", "ts": "2026-12-15T18:20:09Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 52 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T18:20:47Z"}
@@ -30,6 +31,8 @@
 {"type": "error", "work": "no_draft", "detail": "star_subscriptions: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T19:03:35Z"}
 {"type": "error", "work": "no_draft", "detail": "suggested_posts: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T19:04:06Z"}
 {"type": "error", "work": "no_draft", "detail": "ads_revenue: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T19:04:38Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T19:05:23Z"}
 {"type": "error", "work": "no_draft", "detail": "apify: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T19:07:56Z"}
 {"type": "error", "work": "no_draft", "detail": "rapidapi: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T19:08:28Z"}
@@ -427,6 +430,7 @@
 {"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-15T22:58:30Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T22:59:05Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 53 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T22:59:12Z"}
+<<<<<<< Updated upstream
 =======
 =======
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-15T22:09:53Z"}
@@ -453,4 +457,10 @@
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T23:00:31Z"}
 {"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T23:08:43Z"}
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T23:09:13Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T23:00:40Z"}
+{"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T23:02:24Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T23:03:59Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T23:05:57Z"}
 >>>>>>> Stashed changes
