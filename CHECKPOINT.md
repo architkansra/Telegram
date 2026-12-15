@@ -3759,6 +3759,32 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R240 (2026-12-15) — MICRO-SERVICE REDESIGN: dedicated POST engine (user full-authority: "kuch bhi change kar sakta hai")
+
+User ne poora system change karne ki authority di — deep strategy ke baad SABSE BADA architectural flaw fix kiya: posting 55-min bot monolith ka hostage thi. Bot run mara/guillotine hua → posting bhi band (aaj 19h stall yahi tha).
+
+**CHANGE 1 — poster.py (NEW)**: standalone post-only micro-run:
+- Sirf POST karta hai: queue → khali to bank. **Generation monkey-patched OFF** (`_produce`/`_produce_with_bridge` → []) — wo fill.yml ka kaam hai
+- telegram Bot lightweight init (no polling), ApprovalQueue + executors wiring main.py jaisi
+- 6 most-stale agents per run, har tick ke baad state save + git autocommit (3-push retry)
+- Approval-need proposals: event log (DM bot run me hota hai)
+- 8-min timeout — guillotine-proof, LLM slow hone se kabhi nahi mara
+
+**CHANGE 2 — post.yml (NEW workflow)**: cron 3,13,23,33,43,53 (10-min cadence, fill se offset), concurrency post, 8-min cap, full env block (65 secrets), commit step + self-chain step (R239-NEVERSTOP pattern)
+
+**CHANGE 3 — works.py bank rule (user-authority rule change)**: pehle bank sirf EVEN UTC days pe aur BANK-FIRST tha (queue khali hone pe bhi odd days me posting ruk sakti thi). Ab: **queue FIRST, bank fallback HAR DIN** — 3-layer system ka asli matlab. Queue khali = bank turant reserv ko pakdega, generation ka wait kabhi nahi.
+
+**RESULTING ARCHITECTURE (micro-services)**:
+- post.yml (10-min): posting ONLY — kabhi nahi rukega
+- fill.yml (10-min): generation ONLY — queue+bank bharata hai
+- bot.yml (~55-min): DM replies, shop, approvals, audits, live-peek, reports
+- watchdog/poke: healing + resurrection
+Har layer independent, har layer self-chaining, har layer crash-safe (autocommit).
+
+**Verify**: py_compile OK (poster/works), post.yml YAML valid (6 steps, 65 env), bot/fill/post teeno self-chain permissions OK.
+
+**Pending verify**: pehla post.yml run (cron 3/13/23... ya self-chain) — "poster tick" events + "poster autocommit" commits + today.posted counts climb.
+
 ## R239-NEVERSTOP (2026-12-15) — SELF-CHAINING RUNS: scheduler single-point-of-failure khatam (user ka "posting kabhi na ruke, chahe pura system badalna pade" design)
 
 User sawaal: "posting rukne ka sawal hi paida na ho - chahe pura system change karna pade".

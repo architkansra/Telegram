@@ -1,0 +1,119 @@
+name: post
+
+on:
+  schedule:
+    - cron: "3,13,23,33,43,53 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install --quiet -r requirements.txt 2>/dev/null || pip install --quiet python-telegram-bot httpx
+      - name: Post queue/bank (no generation)
+        env:
+          WARMUP_BUDGET: "80"
+          PAUSE_FILL_MINUTES: "10"
+          WARMUP_SLEEP: "2"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+          GITHUB_BRANCH: ${{ github.ref_name }}
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+          PLUGSKY_API_KEY: ${{ secrets.PLUGSKY_API_KEY }}
+          POSTING_WEBHOOK_URL: ${{ secrets.POSTING_WEBHOOK_URL }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          SHOP_LINK: ${{ secrets.SHOP_LINK }}
+          SHOP_STARS: ${{ secrets.SHOP_STARS || '350' }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
+          HASHNODE_HOST: ${{ secrets.HASHNODE_HOST }}
+          PINTEREST_TOKEN: ${{ secrets.PINTEREST_TOKEN }}
+          PINTEREST_BOARD_NAME: ${{ secrets.PINTEREST_BOARD_NAME }}
+          PINTEREST_CLIENT_ID: ${{ secrets.PINTEREST_CLIENT_ID }}
+          PINTEREST_CLIENT_SECRET: ${{ secrets.PINTEREST_CLIENT_SECRET }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          PINTEREST_CRYPT_KEY: ${{ secrets.PINTEREST_CRYPT_KEY }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          WORDPRESS_SITE_URL: ${{ secrets.WORDPRESS_SITE_URL }}
+          WORDPRESS_ACCESS_TOKEN: ${{ secrets.WORDPRESS_ACCESS_TOKEN }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          AMAZON_PARTNER_TAG: ${{ secrets.AMAZON_PARTNER_TAG }}
+          ITCHIO_API_KEY: ${{ secrets.ITCHIO_API_KEY }}
+          ITCHIO_USER: ${{ secrets.ITCHIO_USER }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OVH_AI_KEY: ${{ secrets.OVH_AI_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          TYPHOON_API_KEY: ${{ secrets.TYPHOON_API_KEY }}
+          VAAYA_API_KEY: ${{ secrets.VAAYA_API_KEY }}
+          DREAMPROMPTING_API_KEY: ${{ secrets.DREAMPROMPTING_API_KEY }}
+          MOONDREAM_API_KEY: ${{ secrets.MOONDREAM_API_KEY }}
+          FREEAI_API_KEY: ${{ secrets.FREEAI_API_KEY }}
+          ELECTRONHUB_API_KEY: ${{ secrets.ELECTRONHUB_API_KEY }}
+          ROUTER9_API_KEY: ${{ secrets.ROUTER9_API_KEY }}
+          GONKAROUTER_API_KEY: ${{ secrets.GONKAROUTER_API_KEY }}
+          SYNAP402_API_KEY: ${{ secrets.SYNAP402_API_KEY }}
+          ANYAPI_API_KEY: ${{ secrets.ANYAPI_API_KEY }}
+          MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+          ZEN_API_KEY: ${{ secrets.ZEN_API_KEY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          RAPIDAPI_OWNER_ID: ${{ secrets.RAPIDAPI_OWNER_ID }}
+          MINI_APP_URL: ${{ secrets.MINI_APP_URL }}
+          MEDIUM_TOKEN: ${{ secrets.MEDIUM_TOKEN }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          MASTODON_BASE: ${{ secrets.MASTODON_BASE }}
+          NOSTR_NSEC: ${{ secrets.NOSTR_NSEC }}
+        run: python poster.py
+      - name: Commit post state
+        if: always()
+        run: |
+          git config user.name "earning-bot"
+          git config user.email "action@github.com"
+          git pull --rebase --autostash origin main || true
+          git add state/ bank/ 2>/dev/null || git add state/
+          if git diff --cached --quiet; then
+            echo "no post changes"
+          else
+            git commit -m "poster state update" || true
+            git push origin HEAD:main || true
+          fi
+      - name: Self-chain
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ACTIVE=$(gh api "repos/${{ github.repository }}/actions/workflows/post.yml/runs?per_page=10" --jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending")] | length')
+          echo "active post runs: $ACTIVE"
+          if [ "${ACTIVE:-99}" -le 1 ]; then
+            gh workflow run post.yml --repo ${{ github.repository }} --ref main && echo "next post chained"
+          else
+            echo "post run active/queued - chain skip"
+          fi

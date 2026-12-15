@@ -362,10 +362,8 @@ class GenericWorkAgent(BaseAgent):
             except Exception as exc:
                 errorbox.record_event("produce_crash", self.work.name, f"{type(exc).__name__} - is cycle me skip, agli cycle fresh")
                 return []
-        if datetime.now(timezone.utc).timetuple().tm_yday % 2 == 0:
-            bank_result = await self._publish_bank()
-            if bank_result:
-                return bank_result
+        # R240 NEVER-STOP (user full-authority): queue FIRST, bank fallback HAR DIN
+        # (pehle: bank sirf even UTC days pe aur bank-first - queue khali hone pe bhi posting ruk jati thi)
         state = state_store.load()
         queue = self._queue(state)
         while queue:
@@ -381,6 +379,10 @@ class GenericWorkAgent(BaseAgent):
                 queue = self._queue(state)
                 continue
             return await self._publish_slot(slot)
+        # queue khali - BANK fallback har din (3-layer system ka asli matlab)
+        bank_result = await self._publish_bank()
+        if bank_result:
+            return bank_result
         try:
             proposals = await self._produce_with_bridge()
         except Exception as exc:
