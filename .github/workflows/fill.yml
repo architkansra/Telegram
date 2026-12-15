@@ -21,7 +21,7 @@ concurrency:
 jobs:
   fill:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 24  # R239-REMEDY: 12 pe run mid-work mar jata tha
     steps:
       - uses: actions/checkout@v4
         with:

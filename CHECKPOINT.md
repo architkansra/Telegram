@@ -3759,6 +3759,25 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R239-REMEDY (2026-12-15) — KAM KABHI NA RUKE: 3-layer bulletproofing (user order: quota+bank hamesha bharte rahe, kaam chalta rahe)
+
+User frustration: "koi remedy nikalo - system me quota nahi fill hota, kaam bhi chalta rahe including bank".
+
+**ROOT PROBLEMS FINDINGS**:
+1. fill.yml `timeout-minutes: 12` — fill runs mid-work me marte the, bina commit ke progress ZAYA (yahi wajah thi ki fill 6 ghante me bhi kuch nahi bhara)
+2. bot crash SHOP_STARS (hotfix ho chuka) — 19h stall
+3. Pause system abhi tak dormant tha (initial_fill_done kabhi set nahi hua)
+
+**REMEDY 1 — MID-RUN AUTOCOMMIT (warmup.py)**: `_autocommit(reason)` — HAR draft bante hi turat `git add state/ bank/` + commit + push (3 retry + origin/main rebase on reject, sab try/except non-fatal). Produce aur bake dono success points pe call. Run cancel/kill/timeout ho jaye to bhi har ek banaya hua draft PUSHED hota hai. WARMUP_AUTOCOMMIT=0 se off. Bot.yml ka end-commit step ab backup hai, primary autocommit.
+
+**REMEDY 2 — fill.yml timeout 12→24 min**: runs ko double time mila; cron 8,18,28... same (10-min cadence, concurrency queue).
+
+**REMEDY 3 — PAUSE SYSTEM PERMANENTLY DEAD (user order)**: `_pause_check` head ab UNCONDITIONAL retire — posting_pause=False + initial_fill_done=True always. "pause_retired" event ek hi baar record hota hai (jab pehli baar flip ho). Posting ab kabhi pause NAHI hogi — queue khali ho to bhi kaam chalta rahega (bank se + fresh generation).
+
+**Verify**: py_compile OK; 4 stub tests PASS (pause=True→retired, empty→retired-flag, already-retired→no-change, autocommit callable).
+
+**Pending verify**: fill run 24-min me pura warmup kare + autocommit commits dikhne chahiye ("warmup autocommit: ..." messages), posting resume, heartbeat fresh.
+
 ## R239-HOTFIX (2026-12-15) — SHOP_STARS empty-secret crash (bot har minute fail ho raha tha)
 
 User ne 8 secrets set kiye ("done"). Live verify me pakda: bot runs 08:07+ UTC se har minute FAIL — `ValueError: invalid literal for int(): ''` at config.py:17.

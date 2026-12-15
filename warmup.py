@@ -7,6 +7,40 @@ SLEEP_S = float(os.getenv("WARMUP_SLEEP", "2"))
 BANK_CAP = 4
 PAUSE_FILL_MINUTES = float(os.getenv("PAUSE_FILL_MINUTES", "14"))
 CALL_TIMEOUT_S = float(os.getenv("WARMUP_CALL_TIMEOUT", "240"))
+AUTOCOMMIT = os.getenv("WARMUP_AUTOCOMMIT", "1") != "0"
+
+
+def _autocommit(reason: str) -> None:
+    """R239-REMEDY: har work ke baad turant push — run cancel/kill ho to bhi progress bacha rahe."""
+    import subprocess
+
+    if not AUTOCOMMIT:
+        return
+    try:
+        subprocess.run(
+            ["git", "add", "state/", "bank/"],
+            check=False, capture_output=True, timeout=30,
+        )
+        r = subprocess.run(
+            ["git", "commit", "-m", f"warmup autocommit: {reason}"],
+            check=False, capture_output=True, timeout=30,
+        )
+        if r.returncode == 0:
+            for _ in range(3):
+                p = subprocess.run(
+                    ["git", "push", "origin", "HEAD"],
+                    check=False, capture_output=True, timeout=60,
+                )
+                if p.returncode == 0:
+                    break
+                subprocess.run(
+                    ["git", "pull", "--rebase", "--autostash", "origin", "main"],
+                    check=False, capture_output=True, timeout=60,
+                )
+    except Exception:
+        pass
+
+
 
 
 def _bank_count(work_name: str) -> int:
@@ -50,6 +84,7 @@ async def run_warmup(budget: int = BUDGET) -> dict:
                     break
                 agent._bake_next(extra)
                 summary["spent"] += 1
+                _autocommit(f"{work.name} queue+1 (spent {summary['spent']})")
                 queue_len = len(agent._queue(state_store.load()))
                 await asyncio.sleep(SLEEP_S)
             bank_count = _bank_count(work.name)
@@ -64,6 +99,8 @@ async def run_warmup(budget: int = BUDGET) -> dict:
                     summary["works_skipped"].append(f"{work.name}:bake-timeout")
                     break
                 summary["spent"] += 1
+                if ok:
+                    _autocommit(f"{work.name} bank+1 (spent {summary['spent']})")
                 if not ok:
                     break
                 bank_count = _bank_count(work.name)
@@ -136,6 +173,15 @@ def _fresh_bank_count(work_name: str, state: dict) -> int:
 def _pause_check(state: dict) -> None:
     import errorbox
 
+    # R239-REMEDY (user order): pause system PERMANENTLY retired - kaam kabhi nahi rukega
+    if state.get("posting_pause") or not state.get("initial_fill_done"):
+        state["posting_pause"] = False
+        state["initial_fill_done"] = True
+        errorbox.record_event(
+            "pause_retired",
+            "system",
+            "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge",
+        )
     if state.get("initial_fill_done"):
         if state.get("posting_pause"):
             state["posting_pause"] = False
