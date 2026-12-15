@@ -1,24 +1,3 @@
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-13T16:55:14Z"}
-{"type": "error", "work": "brain", "detail": "sarvam: HTTP 400", "heal": "", "ts": "2026-12-13T16:58:08Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 35 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-13T17:09:06Z"}
-{"type": "error", "work": "audit_process", "detail": "affiliate_deals — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-13T17:13:19Z"}
-{"type": "error", "work": "audit_process", "detail": "telegram_channel — process violation [DRAFT]: draft khali aaya - saare brains down/quota", "heal": "agle cycle me pura process follow hoga - audit manager dekh raha hai", "ts": "2026-12-13T17:13:19Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-13T17:37:40Z"}
-{"type": "error", "work": "dev_to_article", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-13T17:37:40Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-13T17:51:30Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-13T17:51:31Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-13T17:51:31Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-13T17:51:43Z"}
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-13T17:52:40Z"}
-{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-13T17:52:40Z"}
-{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-13T17:52:40Z"}
-{"type": "error", "work": "telegram", "detail": "get_updates fail: httpx.ConnectError:  - is cycle approvals skip", "heal": "agle run me auto-retry", "ts": "2026-12-13T18:06:08Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 43 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-13T18:13:27Z"}
-{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-13T18:23:00Z"}
-{"type": "error", "work": "suggestion_manager", "detail": "sab brains empty - is round koi independent report nahi bani", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-13T18:23:00Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-13T18:28:18Z"}
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-13T18:28:18Z"}
-{"type": "error", "work": "brain", "detail": "kilo: HTTP 429", "heal": "", "ts": "2026-12-13T18:33:11Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Semiconductor and AI Revolution - Press Information Bureau) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T18:33:21Z"}
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: U.S. tech giants issue warning about AI cryptography threat ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-13T18:37:20Z"}
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-13T18:41:26Z"}
@@ -398,3 +377,24 @@
 {"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post is a generic, AI-generated summary of a Guardian article with no unique insight, ending with a robotic self-referential note ('Ye content AI agents ne khud banaya...') and promotional links that feel spammy rath", "heal": "Remove the self-referential AI note and promotional footer; rewrite the summary to include a specific, human perspective on the 40% distraction statistic and its implications for defense sectors, rather than just listing", "ts": "2026-12-15T11:36:14Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T11:38:27Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T11:38:37Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/mastodon.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:03Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/nostr.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:07Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/buttondown.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:11Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/telegram_channel.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:15Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/stars_paid_media.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:20Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/star_subscriptions.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:23Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/suggested_posts.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:25Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/ads_revenue.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:29Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/affiliate_deals.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:33Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/teepublic.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:34Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/itchio.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:38Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/apify.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:42Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/rapidapi.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:43Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/github_sponsors.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:44Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/managers/mini_app.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:47Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 39 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T11:40:47Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/auditor/2026-12-15.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:49Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/audit_manager/2026-12-15.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:51Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/account_watcher/2026-12-15.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:40:56Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/live_manager/2026-12-15.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:41:01Z"}
+{"type": "error", "work": "pages", "detail": "commit fail state/main_audit/2026-12-15.md: HTTP 500", "heal": "", "ts": "2026-12-15T11:41:06Z"}
