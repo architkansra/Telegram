@@ -21,7 +21,8 @@
     "buttondown": 1797376328.2559779,
     "star_subscriptions": 1797376328.2559779,
     "suggested_posts": 1797376328.2559779,
-    "ads_revenue": 1797376328.2559779
+    "ads_revenue": 1797376328.2559779,
+    "teepublic": 1797376328.2559779
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -46,7 +47,8 @@
       "buttondown": 1,
       "star_subscriptions": 1,
       "suggested_posts": 1,
-      "ads_revenue": 1
+      "ads_revenue": 1,
+      "teepublic": 1
     },
     "posted": {
       "social": 1,
@@ -60,7 +62,8 @@
       "wordpress": 1
     },
     "draft": {
-      "buttondown": 1
+      "buttondown": 1,
+      "teepublic": 1
     },
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qlazj7uo2x",
@@ -77,7 +80,8 @@
       "telegram_channel": "2026-12-15T23:22:15Z",
       "telegraph": "2026-12-15T23:25:25Z",
       "wordpress": "2026-12-15T23:26:50Z",
-      "buttondown": "2026-12-15T23:29:57Z"
+      "buttondown": "2026-12-15T23:29:57Z",
+      "teepublic": "2026-12-15T23:31:50Z"
     }
   },
   "heartbeat": 1797376322.8637536,
@@ -110,6 +114,12 @@
     ],
     "buttondown": [
       "68a45ac37a782592"
+    ],
+    "teepublic": [
+      "6ee6d54ac1b404f9",
+      "0c6abb2b48722e5b",
+      "161158cd222d9841",
+      "5e2d0869cb1834bf"
     ]
   },
   "content_bank_used": {
@@ -161,6 +171,12 @@
     ],
     "buttondown": [
       "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    ],
+    "teepublic": [
+      "ai-use-is-accelerating-so-is-the-gap-between-companies-opena",
+      "uk-s-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-b",
+      "point-at-which-humans-can-no-longer-keep-pace-with-ai-has-be",
+      "india-s-prime-minister-calls-for-concrete-steps-to-ensure-ch"
     ]
   },
   "campaign": {
