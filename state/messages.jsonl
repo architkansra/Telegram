@@ -1,6 +1,3 @@
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:10:13Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:10:35Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:10:35Z"}
 {"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: In February 2026, Microsoft AI CEO Mustafa Suleyman predicte) - post BLOCK", "ts": "2026-12-14T13:10:48Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): In February 2026, Microsoft AI CEO Mustafa Suleyma", "ts": "2026-12-14T13:10:48Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:11:08Z"}
@@ -398,3 +395,6 @@
 {"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "9 pending items remind kiye", "ts": "2026-12-15T12:08:49Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-15T12:08:53Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1140 chars, full 11768 archived)", "ts": "2026-12-15T12:08:56Z"}
+{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/AI-systems-tasked-with-cyber-attacks-can-", "ts": "2026-12-15T12:10:21Z"}
+{"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "telegraph token nahi - repair skip", "ts": "2026-12-15T12:10:21Z"}
+{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai", "ts": "2026-12-15T12:11:04Z"}
