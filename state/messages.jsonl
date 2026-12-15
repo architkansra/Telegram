@@ -1,59 +1,3 @@
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Differences between Ethics and Regulation in AI De", "ts": "2026-12-14T13:13:49Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Differences between Ethics and Regulation in AI De", "ts": "2026-12-14T13:13:49Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:14:21Z"}
-{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: AI Computers - Stratechery by Ben Thompson - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:14:21Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:14:44Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:15:02Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:15:02Z"}
-{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: AI Computers - Stratechery by Ben Thompson) - post BLOCK", "ts": "2026-12-14T13:15:14Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Computers - Stratechery by Ben Thompson", "ts": "2026-12-14T13:15:14Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Computers - Stratechery by Ben Thompson", "ts": "2026-12-14T13:15:14Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:15:36Z"}
-{"type": "bank_bake_reject", "id": "wordpress", "work": "wordpress", "detail": "evergreen draft gate pass nahi hua - freezer skip: Agent pipelines", "ts": "2026-12-14T13:15:48Z"}
-{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: Why most insurers are stuck in AI’s messy middle - - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:15:48Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:16:07Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:16:30Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:16:30Z"}
-{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: Why most insurers are stuck in AI’s messy middle - FinTech G) - post BLOCK", "ts": "2026-12-14T13:16:41Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Why most insurers are stuck in AI’s messy middle -", "ts": "2026-12-14T13:16:41Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Why most insurers are stuck in AI’s messy middle -", "ts": "2026-12-14T13:16:41Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:16:54Z"}
-{"type": "campaign_start", "id": "medium", "work": "medium", "detail": "topic: Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:16:54Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:17:26Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:17:38Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3934 -> 3493 chars)", "ts": "2026-12-14T13:17:38Z"}
-{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravi) - post BLOCK", "ts": "2026-12-14T13:17:52Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin", "ts": "2026-12-14T13:17:52Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin", "ts": "2026-12-14T13:17:52Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:18:12Z"}
-{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: First steps on a new server - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:18:12Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:18:29Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:18:44Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:18:44Z"}
-{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: First steps on a new server) - post BLOCK", "ts": "2026-12-14T13:18:57Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: First steps on a new server", "ts": "2026-12-14T13:18:57Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): First steps on a new server", "ts": "2026-12-14T13:18:57Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:19:08Z"}
-{"type": "bank_bake_reject", "id": "mastodon", "work": "mastodon", "detail": "evergreen draft gate pass nahi hua - freezer skip: Earning online", "ts": "2026-12-14T13:19:22Z"}
-{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: I’m leaving Canonical and planning to support open - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:19:22Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:19:42Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:20:09Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:20:09Z"}
-{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: I’m leaving Canonical and planning to support open source so) - post BLOCK", "ts": "2026-12-14T13:20:22Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: I’m leaving Canonical and planning to support open", "ts": "2026-12-14T13:20:22Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): I’m leaving Canonical and planning to support open", "ts": "2026-12-14T13:20:22Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:20:31Z"}
-{"type": "bank_bake_reject", "id": "nostr", "work": "nostr", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation tips", "ts": "2026-12-14T13:20:45Z"}
-{"type": "campaign_start", "id": "buttondown", "work": "buttondown", "detail": "topic: The SØPHIA Android app can spot undercover cop car - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:20:45Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:21:09Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:21:25Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3445 -> 2778 chars)", "ts": "2026-12-14T13:21:25Z"}
-{"type": "gate_reject", "id": "buttondown", "work": "buttondown", "detail": "final gate reject (topic: The SØPHIA Android app can spot undercover cop cars using Wi) - post BLOCK", "ts": "2026-12-14T13:21:38Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: The SØPHIA Android app can spot undercover cop car", "ts": "2026-12-14T13:21:38Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): The SØPHIA Android app can spot undercover cop car", "ts": "2026-12-14T13:21:38Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:22:02Z"}
-{"type": "bank_bake_reject", "id": "buttondown", "work": "buttondown", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation roundup", "ts": "2026-12-14T13:22:17Z"}
-{"type": "campaign_start", "id": "telegram_channel", "work": "telegram_channel", "detail": "topic: Ask HN: Best podcasts of 2026? - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:22:17Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:22:35Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:22:50Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2234 -> 2079 chars)", "ts": "2026-12-14T13:22:50Z"}
@@ -350,51 +294,107 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:06:17Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:06:28Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/80, queue total 25, bank total 11", "ts": "2026-12-15T11:06:48Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T11:12:23Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T11:12:23Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T11:12:24Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:12:29Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:12:39Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-15T11:12:59Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-15T11:12:59Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T11:13:01Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T11:13:11Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:13:31Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:13:41Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:14:01Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:14:11Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:14:31Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:14:42Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:15:02Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:15:12Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:15:32Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:15:42Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:16:02Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:16:12Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:16:32Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:16:42Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:17:02Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:17:12Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 14/40, queue total 26, bank total 9", "ts": "2026-12-15T11:17:32Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T11:17:59Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T11:17:59Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T11:17:59Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:17:59Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:18:09Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:18:29Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:18:39Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:18:59Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:19:09Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:19:29Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:19:39Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:19:59Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:20:09Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:20:30Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:20:40Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:00Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:10Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:30Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:40Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:22:00Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:22:10Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 26, bank total 8", "ts": "2026-12-15T11:22:30Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T11:06:56Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T11:06:56Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T11:06:56Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:06:57Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:07:07Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:07:27Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T11:07:27Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T11:07:37Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:07:58Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Grameenphone's CIO on making business sense of aut", "ts": "2026-12-15T11:07:58Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Grameenphone's CIO on making business sense of aut", "ts": "2026-12-15T11:08:08Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:08:28Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Nvidia offers Amazon up to a year to pay for AI ch", "ts": "2026-12-15T11:08:28Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Nvidia offers Amazon up to a year to pay for AI ch", "ts": "2026-12-15T11:08:39Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:08:59Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Permission received from Arm to keep running this ", "ts": "2026-12-15T11:08:59Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Permission received from Arm to keep running this ", "ts": "2026-12-15T11:09:09Z"}
+{"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T11:09:29Z"}
+{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): AI systems tasked with cyber-attacks can be distra", "ts": "2026-12-15T11:09:31Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:09:31Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:09:41Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Developer productivity with AI (posting nahi rukegi)", "ts": "2026-12-15T11:10:02Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Developer productivity with AI", "ts": "2026-12-15T11:10:02Z"}
+{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: AI systems tasked with cyber-attacks can be distracted with video games, study finds - The Guardian", "ts": "2026-12-15T11:10:02Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-111002-ai-", "ts": "2026-12-15T11:10:03Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-111009-ai-", "ts": "2026-12-15T11:10:10Z"}
+{"type": "message", "id": "261215-111021-8554", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: AI systems tasked with cyber-attacks can be distracted with video ga", "ok": true, "detail": "", "ts": "2026-12-15T11:10:22Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-15T11:10:23Z"}
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-15T11:10:25Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:10:27Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:10:38Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:10:58Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T11:10:58Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T11:11:08Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:11:28Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Grameenphone's CIO on making business sense of aut", "ts": "2026-12-15T11:11:29Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Grameenphone's CIO on making business sense of aut", "ts": "2026-12-15T11:11:39Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:11:59Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Nvidia offers Amazon up to a year to pay for AI ch", "ts": "2026-12-15T11:11:59Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Nvidia offers Amazon up to a year to pay for AI ch", "ts": "2026-12-15T11:12:09Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:12:30Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Permission received from Arm to keep running this ", "ts": "2026-12-15T11:12:30Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Permission received from Arm to keep running this ", "ts": "2026-12-15T11:12:40Z"}
+{"type": "gate_bridge_stop", "id": "telegram_channel", "work": "telegram_channel", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T11:13:00Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:13:04Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:13:15Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:13:35Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T11:13:35Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T11:13:45Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:14:05Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Grameenphone's CIO on making business sense of aut", "ts": "2026-12-15T11:14:05Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Grameenphone's CIO on making business sense of aut", "ts": "2026-12-15T11:14:16Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:14:36Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Nvidia offers Amazon up to a year to pay for AI ch", "ts": "2026-12-15T11:14:36Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Nvidia offers Amazon up to a year to pay for AI ch", "ts": "2026-12-15T11:14:46Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:15:06Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Permission received from Arm to keep running this ", "ts": "2026-12-15T11:15:07Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Permission received from Arm to keep running this ", "ts": "2026-12-15T11:15:17Z"}
+{"type": "gate_bridge_stop", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T11:15:37Z"}
+{"type": "ready_queue_pop", "id": "telegraph", "work": "telegraph", "detail": "pre-gated content instant publish (zero brains wait): AI systems tasked with cyber-attacks can be distra", "ts": "2026-12-15T11:15:39Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:15:39Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:15:50Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-15T11:16:10Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-15T11:16:10Z"}
+{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: AI systems tasked with cyber-attacks can be distracted with video games, study finds - The Guardian", "ts": "2026-12-15T11:16:10Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/AI-systems-tasked-with-cyber-attacks-can-be-distracted-with-video-games-study-finds---The-Guardian-12-15-2 (8/8 keywords, 2464 chars)", "ts": "2026-12-15T11:16:13Z"}
+{"type": "platform_ok", "id": "telegraph", "work": "telegraph", "detail": "https://telegra.ph/AI-systems-tasked-with-cyber-attacks-can-be-distracted-with-video-games-study-fin", "ts": "2026-12-15T11:16:13Z"}
+{"type": "message", "id": "261215-111613-bc3a", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegraph article: AI systems tasked with cyber-attacks can be distracted with video g", "ok": true, "detail": "", "ts": "2026-12-15T11:16:13Z"}
+{"type": "campaign_join", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "campaign topic: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T11:16:15Z"}
+{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 2/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T11:16:15Z"}
+{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 3/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T11:16:25Z"}
+{"type": "draft_retry", "id": "suggested_posts", "work": "suggested_posts", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:16:48Z"}
+{"type": "draft_retry", "id": "suggested_posts", "work": "suggested_posts", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:16:58Z"}
+{"type": "draft_retry", "id": "ads_revenue", "work": "ads_revenue", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:17:21Z"}
+{"type": "draft_retry", "id": "ads_revenue", "work": "ads_revenue", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:17:31Z"}
+{"type": "teepublic_batch", "id": "teepublic", "work": "teepublic", "detail": "4 designs: Triaging the Liability: Navigating AI-re ...", "ts": "2026-12-15T11:17:54Z"}
+{"type": "drafted", "id": "teepublic", "work": "teepublic", "detail": "TeePublic design x4", "ts": "2026-12-15T11:17:54Z"}
+{"type": "message", "id": "261215-111809-e0e2", "target": "6168543054", "title": "📝 Draft ready (review karo): TeePublic design x4", "ok": true, "detail": "", "ts": "2026-12-15T11:18:10Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:18:13Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:18:23Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:18:43Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T11:18:43Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T11:18:53Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:19:13Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Grameenphone's CIO on making business sense of aut", "ts": "2026-12-15T11:19:14Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Grameenphone's CIO on making business sense of aut", "ts": "2026-12-15T11:19:24Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:19:44Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Nvidia offers Amazon up to a year to pay for AI ch", "ts": "2026-12-15T11:19:44Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Nvidia offers Amazon up to a year to pay for AI ch", "ts": "2026-12-15T11:19:54Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:20:14Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Permission received from Arm to keep running this ", "ts": "2026-12-15T11:20:15Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Permission received from Arm to keep running this ", "ts": "2026-12-15T11:20:25Z"}
+{"type": "gate_bridge_stop", "id": "itchio", "work": "itchio", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T11:20:45Z"}
+{"type": "draft_retry", "id": "apify", "work": "apify", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:20:47Z"}
+{"type": "draft_retry", "id": "apify", "work": "apify", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:20:57Z"}
+{"type": "draft_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:20Z"}
+{"type": "draft_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:30Z"}
+{"type": "draft_retry", "id": "github_sponsors", "work": "github_sponsors", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:52Z"}
+{"type": "draft_retry", "id": "github_sponsors", "work": "github_sponsors", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:22:02Z"}
+{"type": "draft_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:22:25Z"}
+{"type": "draft_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:22:35Z"}
+{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "9 pending items remind kiye", "ts": "2026-12-15T11:25:44Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-15T11:25:48Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1129 chars, full 11518 archived)", "ts": "2026-12-15T11:25:51Z"}
