@@ -5004,3 +5004,5 @@ Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
 **Notes (needs_validation / hardening, abhi fix nahi)**: stranger DM text se brain-call quota burn possible (earning funnel ke liye public chhoda — per-user rate limit R244 candidate). CHAT_ID secret SET hai (proven) — isliye owner enforcement live strong hai.
 
 **Pending verify (agli bot run)**: security events sirf real strangers pe aayein; owner ke saare commands/buttons pehle jaise chalain; BUY test kaam kare.
+
+**R243 addendum (usi commit ke turant baad)**: `_owner_chat_id()` → `_owner_chat_ids()` set — config.CHAT_ID (channel ho sakta hai) + state-registered personal chat DONO owner. Warna agar CHAT_ID secret channel ID hota to owner khud apne DM commands se lockout ho jata (bricked bot edge-case). Tests: multi-owner (personal + channel dono pass, stranger fail, no-owner = sab fail) — PASS.

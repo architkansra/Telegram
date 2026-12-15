@@ -80,32 +80,45 @@ task_counter = {"n": 0}
 _trackers = {}
 
 
-def _owner_chat_id():
-    return load_chat_id()
+def _owner_chat_ids() -> set:
+    owners = set()
+    primary = load_chat_id()
+    if primary is not None:
+        try:
+            owners.add(int(primary))
+        except (TypeError, ValueError):
+            pass
+    state = state_store.load()
+    if state.get("chat_id"):
+        try:
+            owners.add(int(state["chat_id"]))
+        except (TypeError, ValueError):
+            pass
+    return owners
 
 
 def _is_owner(update) -> bool:
     chat = getattr(update, "effective_chat", None)
     if chat is None or getattr(chat, "id", None) is None:
         return False
-    owner = _owner_chat_id()
-    if owner is None:
+    owners = _owner_chat_ids()
+    if not owners:
         return False
     try:
-        return int(chat.id) == int(owner)
+        return int(chat.id) in owners
     except (TypeError, ValueError):
         return False
 
 
 def _is_owner_press(query) -> bool:
     user = getattr(query, "from_user", None)
-    owner = _owner_chat_id()
-    if owner is None:
+    owners = _owner_chat_ids()
+    if not owners:
         return False
     if user is None or getattr(user, "id", None) is None:
         return False
     try:
-        return int(user.id) == int(owner)
+        return int(user.id) in owners
     except (TypeError, ValueError):
         return False
 
@@ -256,7 +269,7 @@ async def notify(proposal) -> None:
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     try:
-        if _owner_chat_id() is not None and not _is_owner(update):
+        if _owner_chat_ids() and not _is_owner(update):
             await _reject_stranger(update)
             return
         save_chat_id(update.effective_chat.id)
