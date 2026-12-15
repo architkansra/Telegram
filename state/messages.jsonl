@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:01:21Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T20:01:31Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T20:01:51Z"}
@@ -42,6 +43,8 @@
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T20:06:27Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T20:06:37Z"}
 {"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-15T20:06:57Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-15T20:06:57Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:06:59Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T20:07:09Z"}
@@ -402,6 +405,7 @@
 {"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "repeat-flag auto-delete: deleted @saanchitagents/25", "ts": "2026-12-15T21:02:16Z"}
 {"type": "pace_behind", "id": "2026-12-15", "work": "2026-12-15", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor error", "ts": "2026-12-15T21:03:47Z"}
 {"type": "pace_behind", "id": "2026-12-15", "work": "2026-12-15", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor error", "ts": "2026-12-15T21:05:31Z"}
+<<<<<<< Updated upstream
 =======
 =======
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T20:22:16Z"}
@@ -676,4 +680,49 @@
 {"type": "bank_bake_reject", "id": "bluesky", "work": "bluesky", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation tips", "ts": "2026-12-15T21:09:37Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T21:09:37Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 28/40, queue total 22, bank total 2", "ts": "2026-12-15T21:09:37Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T21:10:08Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T21:10:08Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T21:10:08Z"}
+{"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (503) - ye source is run me khali rahega", "ts": "2026-12-15T21:10:18Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5136 -> 4331 chars)", "ts": "2026-12-15T21:11:31Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T21:13:27Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Researcher releases iOS zero-day after no response", "ts": "2026-12-15T21:15:08Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Researcher releases iOS zero-day after no response", "ts": "2026-12-15T21:15:19Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Designing an Agent Workflow That Never Stops (posting nahi rukegi)", "ts": "2026-12-15T21:15:39Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Designing an Agent Workflow That Never Stops", "ts": "2026-12-15T21:15:39Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Principles of Loop Engineering", "ts": "2026-12-15T21:15:41Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Principles of Loop Engineering", "ts": "2026-12-15T21:15:51Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-15T21:16:12Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-15T21:16:12Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Ask HN: How do I stop getting dumber", "ts": "2026-12-15T21:16:14Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Ask HN: How do I stop getting dumber", "ts": "2026-12-15T21:16:24Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T21:16:45Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T21:16:45Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T21:16:55Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-15T21:17:15Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-15T21:17:15Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Researcher releases iOS zero-day after no response", "ts": "2026-12-15T21:17:17Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Researcher releases iOS zero-day after no response", "ts": "2026-12-15T21:17:28Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-15T21:17:48Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-15T21:17:48Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Principles of Loop Engineering", "ts": "2026-12-15T21:17:50Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Principles of Loop Engineering", "ts": "2026-12-15T21:18:00Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: AI agents tee design (posting nahi rukegi)", "ts": "2026-12-15T21:18:21Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agents tee design", "ts": "2026-12-15T21:18:21Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Ask HN: How do I stop getting dumber", "ts": "2026-12-15T21:18:23Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Ask HN: How do I stop getting dumber", "ts": "2026-12-15T21:18:33Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Researcher releases iOS zero-day after no response", "ts": "2026-12-15T21:18:54Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Researcher releases iOS zero-day after no response", "ts": "2026-12-15T21:19:04Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: Passive Income Systems: An Honest Map of What Runs (posting nahi rukegi)", "ts": "2026-12-15T21:19:24Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Passive Income Systems: An Honest Map of What Runs", "ts": "2026-12-15T21:19:24Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Principles of Loop Engineering", "ts": "2026-12-15T21:19:26Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Principles of Loop Engineering", "ts": "2026-12-15T21:19:36Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-15T21:19:57Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-15T21:19:57Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Ask HN: How do I stop getting dumber", "ts": "2026-12-15T21:19:59Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Ask HN: How do I stop getting dumber", "ts": "2026-12-15T21:20:09Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T21:20:29Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 10/30, queue total 10, bank total 2", "ts": "2026-12-15T21:20:29Z"}
 >>>>>>> Stashed changes

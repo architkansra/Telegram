@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 <<<<<<< HEAD
 =======
 <<<<<<< Updated upstream
@@ -67,6 +68,8 @@
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T17:10:39Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T17:10:46Z"}
 {"type": "error", "work": "auditor", "detail": "bomb file stale: 37 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-15T17:10:46Z"}
+=======
+>>>>>>> Stashed changes
 <<<<<<< Updated upstream
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 38 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T17:11:38Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T17:11:45Z"}
@@ -459,6 +462,7 @@
 {"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T21:03:47Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 49 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:04:28Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 51 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:06:12Z"}
+<<<<<<< Updated upstream
 <<<<<<< HEAD
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 53 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:07:57Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T21:08:05Z"}
@@ -472,3 +476,14 @@
 {"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The opening paragraph rehashes common automation tropes ('writing clever scripts', 'deciding what not to do') without fres - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T21:09:37Z"}
 >>>>>>> Stashed changes
 >>>>>>> f52b345 (fill state update)
+=======
+{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T21:10:08Z"}
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T21:10:18Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-15T21:13:01Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T21:13:11Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T21:15:08Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T21:15:08Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:16:44Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:18:53Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:20:29Z"}
+>>>>>>> Stashed changes
