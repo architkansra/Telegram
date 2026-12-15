@@ -19,21 +19,21 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Edit the post to restore the missing content and ensure it ends with a complete, coherent conclusion.",
+      "title": "[live:telegraph] Complete the final sentence (e.g., '...run it for ninety days before judging its viability.') and ensure the article has a proper conclusion",
       "category": "fix_order",
       "since": "2026-12-15T11:33:51Z",
       "last_reminded": 0,
       "status": "open",
-      "last_seen": "2026-12-15T13:58:21Z"
+      "last_seen": "2026-12-15T14:02:53Z"
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Complete the final sentence and ensure the post ends with a proper conclusion or call to action.",
+      "title": "[live:devto] Complete the final sentence and ensure the article ends properly before publishing.",
       "category": "fix_order",
       "since": "2026-12-15T11:24:31Z",
       "last_reminded": 1797333944.0446403,
       "status": "open",
-      "last_seen": "2026-12-15T13:59:02Z"
+      "last_seen": "2026-12-15T14:03:05Z"
     },
     {
       "id": "user:097d8d53381b",
@@ -287,6 +287,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-15T14:00:54Z",
+  "updated": "2026-12-15T14:04:05Z",
   "last_digest": 1797333944.0440516
 }
