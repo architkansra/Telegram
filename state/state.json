@@ -7,7 +7,8 @@
     "social": 1797359647.1733296,
     "article": 1797359647.1733296,
     "devto": 1797359647.1733296,
-    "bluesky": 1797359647.1733296
+    "bluesky": 1797359647.1733296,
+    "mastodon": 1797359647.1733296
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -178,7 +179,8 @@
       "social": 1,
       "article": 1,
       "devto": 1,
-      "bluesky": 1
+      "bluesky": 1,
+      "mastodon": 1
     },
     "posted": {
       "devto": 1,
