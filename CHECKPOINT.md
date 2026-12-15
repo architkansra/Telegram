@@ -3759,6 +3759,14 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R240-KEYCHECK (2026-12-15) - user: "check if keys are there"
+
+- **Proof (pichhle bot run ka env log)**: DEVTO/HASHNODE/PINTEREST_TOKEN/WORDPRESS_SITE_URL/WORDPRESS_ACCESS_TOKEN/BLUESKY_HANDLE/BLUESKY_APP_PASSWORD/BUTTONDOWN/TELEGRAM_CHANNEL_ID/AMAZON_PARTNER_TAG/ITCHIO/APIFY_TOKEN = sab `***` (SET). MEDIUM_TOKEN + MASTODON_TOKEN = EMPTY (sach me missing, manual item sahi).
+- **Root cause of stale list**: reminder auto-resolve key: logic hai, lekin bot main cycle 55-min pe cancel ho raha hai - reminder scan (cycle ke END me) tak pahunchta hi nahi, isliye list 20h+ purani.
+- **Fix**: state/pending_manual.json me 14 proven items (12 keys, TELEGRAM_CHANNEL_ID x3 works) retired (status done, resolved "run log proof"). Diff-verified: sirf 14 status changes, 0 add/remove.
+- **Note**: BOSS report ke TERA HAATH items ab clean (medium/mastodon + real manual kaam hi bache).
+
+---
 ## R240-REPORT2 (2026-12-15) - BOSS REPORT ROLLOUT (user: "apply kardo")
 
 - **build_boss_report()** (master.py, NEW): <=40 lines / ~1160 chars - 10-rule clean format: header -> EK NAZAR ME (6 lines + ACTION) -> GREEN line -> PROBLEMS (24h errors grouped, [type] Nx - heal, 1 line each) -> BOT KHUD KAREGA (top 3) -> TERA HAATH LAGEGA (reminder items, numbered)
