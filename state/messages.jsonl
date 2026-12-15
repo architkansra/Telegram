@@ -1,8 +1,3 @@
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T13:17:56Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T13:18:06Z"}
-{"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T13:18:26Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Beyond Digital Keralam: Building an Accountable AI", "ts": "2026-12-15T13:18:26Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Beyond Digital Keralam: Building an Accountable AI", "ts": "2026-12-15T13:18:36Z"}
 {"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T13:18:56Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Nvidia offers Amazon up to a year to pay for AI ch", "ts": "2026-12-15T13:18:57Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Nvidia offers Amazon up to a year to pay for AI ch", "ts": "2026-12-15T13:19:07Z"}
@@ -398,3 +393,8 @@
 {"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1180 chars, full 12162 archived)", "ts": "2026-12-15T15:54:26Z"}
 {"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-aut", "ts": "2026-12-15T15:56:21Z"}
 {"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "post pehle se gone: delete API fail: Bad Request: message to delete not found", "ts": "2026-12-15T15:56:29Z"}
+{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-W", "ts": "2026-12-15T15:57:53Z"}
+{"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "telegraph token nahi - repair skip", "ts": "2026-12-15T15:57:53Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T15:57:57Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T15:57:57Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T15:57:57Z"}
