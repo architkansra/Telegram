@@ -1,5 +1,3 @@
-{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T11:59:50Z"}
-{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T12:00:20Z"}
 {"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T12:00:50Z"}
 {"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T12:01:52Z"}
 {"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T12:02:54Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 47 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T18:15:45Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T18:15:52Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - The post ends abruptly with 'Pick one category, run it for ninety' without completing the sentence or thought.", "heal": "Complete the final sentence (e.g., '...run it for ninety days before evaluating results.') and ensure the article has a proper conclusion.", "ts": "2026-12-15T18:16:02Z"}
+{"type": "error", "work": "runs", "detail": "telegram init fail: NetworkError: httpx.ConnectError: ", "heal": "token/network check karo - agli run auto-retry", "ts": "2026-12-15T18:16:54Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 50 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T18:18:37Z"}
