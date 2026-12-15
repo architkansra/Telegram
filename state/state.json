@@ -2,7 +2,6 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
   "last_run": {
     "report": 1797376328.2559779,
     "social": 1797376328.2559779,
@@ -18,7 +17,8 @@
     "affiliate_deals": 1797376328.2559779,
     "telegraph": 1797376328.2559779,
     "stars_paid_media": 1797376328.2559779,
-    "wordpress": 1797376328.2559779
+    "wordpress": 1797376328.2559779,
+    "buttondown": 1797376328.2559779
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -39,7 +39,8 @@
       "affiliate_deals": 1,
       "telegraph": 1,
       "stars_paid_media": 1,
-      "wordpress": 1
+      "wordpress": 1,
+      "buttondown": 1
     },
     "posted": {
       "social": 1,
@@ -52,7 +53,9 @@
       "hashnode": 1,
       "wordpress": 1
     },
-    "draft": {},
+    "draft": {
+      "buttondown": 1
+    },
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qlazj7uo2x",
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-23g",
@@ -67,7 +70,8 @@
       "hashnode": "2026-12-15T23:19:04Z",
       "telegram_channel": "2026-12-15T23:22:15Z",
       "telegraph": "2026-12-15T23:25:25Z",
-      "wordpress": "2026-12-15T23:26:50Z"
+      "wordpress": "2026-12-15T23:26:50Z",
+      "buttondown": "2026-12-15T23:29:57Z"
     }
   },
   "heartbeat": 1797376322.8637536,
@@ -97,43 +101,19 @@
     ],
     "wordpress": [
       "a8480116bb222116"
-=======
-  "last_run": {},
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
-    "until": 1797397772.3348083,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph",
-      "wordpress",
-      "bluesky",
-      "medium",
-      "mastodon",
-      "nostr",
-      "buttondown",
-      "telegram_channel"
->>>>>>> Stashed changes
+    ],
+    "buttondown": [
+      "68a45ac37a782592"
     ]
   },
   "content_bank_used": {
     "devto": [
       "zero-cost-ai-automation-stack",
-<<<<<<< Updated upstream
       "freelancing-with-ai-agents"
     ],
     "bluesky": [
       "ai-agents",
       "automation-tips"
-=======
-      "freelancing-with-ai-agents",
-      "automation-side-hustles",
-      "ai-tools-for-passive-income"
->>>>>>> Stashed changes
     ],
     "hashnode": [
       "developer-productivity-with-ai",
@@ -147,18 +127,16 @@
       "passive-income-systems"
     ],
     "wordpress": [
-<<<<<<< Updated upstream
       "content-pipeline-on-autopilot",
       "creator-economy"
+    ],
+    "buttondown": [
+      "evergreen-weekly-digest"
     ]
   },
   "posted_slugs": {
     "devto": [
       "my-zero-cost-ai-automation-stack-free-tiers-only"
-=======
-      "creator-economy",
-      "content-pipeline-on-autopilot"
->>>>>>> Stashed changes
     ],
     "bluesky": [
       "ai-agents"
@@ -167,7 +145,6 @@
       "developer-productivity-with-ai"
     ],
     "telegram_channel": [
-<<<<<<< Updated upstream
       "3-automation-habits-that-compound-like-interest"
     ],
     "telegraph": [
@@ -175,6 +152,9 @@
     ],
     "wordpress": [
       "how-i-put-a-content-pipeline-on-autopilot"
+    ],
+    "buttondown": [
+      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
     ]
   },
   "campaign": {
@@ -189,32 +169,9 @@
       "telegram_channel",
       "telegraph",
       "stars_paid_media",
-      "wordpress"
+      "wordpress",
+      "buttondown"
     ]
-=======
-      "three-automation-habits"
-    ]
-  },
-  "content_hashes": {
-    "devto": [],
-    "hashnode": [],
-    "pinterest": [],
-    "telegraph": [],
-    "wordpress": [],
-    "bluesky": [],
-    "buttondown": [],
-    "telegram_channel": []
-  },
-  "posted_slugs": {
-    "devto": [],
-    "hashnode": [],
-    "pinterest": [],
-    "telegraph": [],
-    "wordpress": [],
-    "bluesky": [],
-    "buttondown": [],
-    "telegram_channel": []
->>>>>>> Stashed changes
   },
   "ready_queue": {
     "devto": [
@@ -252,17 +209,5 @@
         "slug": "creator-economy"
       }
     ]
-<<<<<<< Updated upstream
   }
-=======
-  },
-  "warmup": {
-    "last_run": "2026-12-15 23:28",
-    "spent": 36,
-    "queue_posts": 23,
-    "bank_posts": 0
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
->>>>>>> Stashed changes
 }
