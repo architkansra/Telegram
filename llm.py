@@ -750,9 +750,9 @@ async def _vaaya(messages: list, temperature: float, max_tokens: int) -> str:
     )
 
 
-async def _gonka(messages: list, temperature: float, max_tokens: int) -> str:
+async def _gonka(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
     """R238: gonkarouter — CSV keys batch se live-tested (DeepSeek-V4-Flash 200 OK). 3 free models."""
-    if not config.GONKAROUTER_API_KEY or not _cooldown_ok("gonka"):
+    if not config.GONKAROUTER_API_KEY or (not force and not _cooldown_ok("gonka")):
         return ""
     return await _generic_brain(
         "gonka",
@@ -765,9 +765,9 @@ async def _gonka(messages: list, temperature: float, max_tokens: int) -> str:
     )
 
 
-async def _synap(messages: list, temperature: float, max_tokens: int) -> str:
+async def _synap(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
     """R238: synap402 — CSV keys batch se live-tested (synap-v1 200 OK)."""
-    if not config.SYNAP402_API_KEY or not _cooldown_ok("synap"):
+    if not config.SYNAP402_API_KEY or (not force and not _cooldown_ok("synap")):
         return ""
     return await _generic_brain(
         "synap",
@@ -780,10 +780,10 @@ async def _synap(messages: list, temperature: float, max_tokens: int) -> str:
     )
 
 
-async def _anyapi(messages: list, temperature: float, max_tokens: int) -> str:
+async def _anyapi(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
     """R238: anyapi — CSV keys batch se live-tested (nemotron-3-nano free 200 OK).
     Free-tier daily cap shared hai - 429 normal, cooldown handle karega."""
-    if not config.ANYAPI_API_KEY or not _cooldown_ok("anyapi"):
+    if not config.ANYAPI_API_KEY or (not force and not _cooldown_ok("anyapi")):
         return ""
     return await _generic_brain(
         "anyapi",
@@ -796,9 +796,9 @@ async def _anyapi(messages: list, temperature: float, max_tokens: int) -> str:
     )
 
 
-async def _dream(messages: list, temperature: float, max_tokens: int) -> str:
+async def _dream(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
     """R239: dreamprompting — CSV rescan se live-tested (compound-mini 200 OK, 31 models, ~500K tok/day)."""
-    if not config.DREAMPROMPTING_API_KEY or not _cooldown_ok("dream"):
+    if not config.DREAMPROMPTING_API_KEY or (not force and not _cooldown_ok("dream")):
         return ""
     return await _generic_brain(
         "dream",
@@ -811,9 +811,9 @@ async def _dream(messages: list, temperature: float, max_tokens: int) -> str:
     )
 
 
-async def _moondream(messages: list, temperature: float, max_tokens: int) -> str:
+async def _moondream(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
     """R239: moondream — CSV rescan se live-tested (moondream3-preview 200 OK; vision-capable brain)."""
-    if not config.MOONDREAM_API_KEY or not _cooldown_ok("moondream"):
+    if not config.MOONDREAM_API_KEY or (not force and not _cooldown_ok("moondream")):
         return ""
     return await _generic_brain(
         "moondream",
@@ -826,9 +826,9 @@ async def _moondream(messages: list, temperature: float, max_tokens: int) -> str
     )
 
 
-async def _freeai(messages: list, temperature: float, max_tokens: int) -> str:
+async def _freeai(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
     """R239: free.ai — CSV rescan se live-tested (auto-fast 200 OK, ~30K tok/day)."""
-    if not config.FREEAI_API_KEY or not _cooldown_ok("freeai"):
+    if not config.FREEAI_API_KEY or (not force and not _cooldown_ok("freeai")):
         return ""
     return await _generic_brain(
         "freeai",
@@ -841,9 +841,9 @@ async def _freeai(messages: list, temperature: float, max_tokens: int) -> str:
     )
 
 
-async def _electronhub(messages: list, temperature: float, max_tokens: int) -> str:
+async def _electronhub(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
     """R239: electronhub — CSV rescan se live-tested (gpt-4o-mini 200 OK; 500+ models catalog)."""
-    if not config.ELECTRONHUB_API_KEY or not _cooldown_ok("electronhub"):
+    if not config.ELECTRONHUB_API_KEY or (not force and not _cooldown_ok("electronhub")):
         return ""
     return await _generic_brain(
         "electronhub",
@@ -856,10 +856,10 @@ async def _electronhub(messages: list, temperature: float, max_tokens: int) -> s
     )
 
 
-async def _router9(messages: list, temperature: float, max_tokens: int) -> str:
+async def _router9(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
     """R239: router9 — CSV rescan (key valid; daily quota 08:00 UTC reset, 429 = cap normal).
     deepseek-v4-flash + gemini-3.8-flash dono plan me hain."""
-    if not config.ROUTER9_API_KEY or not _cooldown_ok("router9"):
+    if not config.ROUTER9_API_KEY or (not force and not _cooldown_ok("router9")):
         return ""
     return await _generic_brain(
         "router9",
@@ -1074,6 +1074,7 @@ _VOTERS = (
 )
 
 _RESERVE_BRAINS = ("kilo", "sarvam", "apillmfree", "pollinations", "llm7", "blockrun", "apiaifree", "vaaya")  # R221b: 8-brain reserve — 7 no-key-capable (vaaya dormant, key dalte hi live)
+_RESERVE_BANK_2 = ("gonka", "synap", "anyapi", "dream", "moondream", "freeai", "electronhub", "router9")  # R239: CSV brains ka SECOND reserve bank — primary reserve ke baad fire hota hai (force=True)
 
 
 def _reserve_needed() -> bool:
@@ -1448,12 +1449,30 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
                     "baaki rotation brains cooldown me the - reserve tank activate hua",
                 )
                 return text
+        # R239: BANK-2 — CSV brains ka second reserve, primary reserve fail hone pe force=True
+        for res_name in _RESERVE_BANK_2:
+            try:
+                res_fn = _BRAIN_CALLS.get(res_name)
+                if not res_fn:
+                    continue
+                text = final_text(await res_fn(messages, 0.8, max_tok, force=True))
+            except Exception:
+                continue
+            if text:
+                import errorbox
+
+                errorbox.record_event(
+                    "reserve_bank2_used",
+                    res_name,
+                    "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya",
+                )
+                return text
         import errorbox
 
         errorbox.record_event(
             "reserve_fail",
-            "+".join(_RESERVE_BRAINS),
-            "reserve tank (8 brains: kilo/sarvam/apillmfree/pollinations/llm7/blockrun/apiaifree/vaaya) bhi empty - sab quota/cooldown me",
+            "+".join(_RESERVE_BRAINS + _RESERVE_BANK_2),
+            "reserve tank (8 brains) + BANK-2 (8 CSV brains) dono empty - sab quota/cooldown me",
         )
     import errorbox
 

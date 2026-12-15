@@ -3759,6 +3759,21 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R239-BANK2 (2026-12-15) — 8 CSV brains ko SECOND RESERVE BANK banaya + God-Eye har stage pe
+
+User order: 8 naye keys (gonka/synap/anyapi/dream/moondream/freeai/electronhub/router9) ko second backup brain bank banao, har stage pe God-Eye.
+
+**CHANGES (llm.py)**:
+- `_RESERVE_BANK_2 = ("gonka","synap","anyapi","dream","moondream","freeai","electronhub","router9")` — primary reserve (_RESERVE_BRAINS: kilo/sarvam/apillmfree/pollinations/llm7/blockrun/apiaifree/vaaya) ke BAAD fire hota hai
+- Sab 8 brains me `force: bool = False` param — reserve stage pe `force=True` se cooldown bypass (key-check hamesha lagu: bug fix kiya jo force=True pe key-check bhi bypass kar raha tha — doomed API call hoti)
+- Reserve chain ab 3-layer: rotation (28) → reserve tank (8) → BANK-2 (8) — dono fail to `reserve_fail` event me 16 brains ki list
+- Naye events: `reserve_bank2_used` (BANK-2 ne bachaya), `reserve_fail` updated
+- God-Eye: 8 brains pehle se _VOTERS (33) me the — voting ke har path (_god_eye_voters) me included ✅
+
+**Verify**: py_compile OK; BANK-2 registration/calls/rotation/voters/force-sig/god-eye-inclusion sab True.
+
+**Pending verify**: secrets set hone ke baad BANK-2 real failover me fire (reserve_bank2_used event).
+
 ## R239-RESCAN (2026-12-15) — User ka clear rule: SAME WEBSITE duplicate = skip, DIFFERENT website = ADD. Full rescan + 5 naye brains
 
 User ne clarify kiya: pehla dedupe galat tha — provider "pehle se config me" hona skip ka reason NAHI. Rule: ek hi website ki do keys = duplicate (ek hi rakhni hai), alag websites ki keys = add karni hain.
