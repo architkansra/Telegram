@@ -1,5 +1,3 @@
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Crash Risk Gets Xi’s Attention as China Faces O", "ts": "2026-12-14T05:55:11Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Crash Risk Gets Xi’s Attention as China Faces O", "ts": "2026-12-14T05:55:11Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T05:55:53Z"}
 {"type": "bank_bake_reject", "id": "wordpress", "work": "wordpress", "detail": "evergreen draft gate pass nahi hua - freezer skip: Creator economy", "ts": "2026-12-14T05:55:57Z"}
 {"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: Billionaire Meta AI Chief Taunts Mercor As Google  - 6h window, sab content works isko use karenge", "ts": "2026-12-14T05:55:57Z"}
@@ -398,3 +396,5 @@
 {"type": "bank_bake_reject", "id": "itchio", "work": "itchio", "detail": "evergreen draft gate pass nahi hua - freezer skip: Prompt packs", "ts": "2026-12-14T13:26:47Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 14/80, queue total 2, bank total 7", "ts": "2026-12-14T13:26:47Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T16:45:13Z"}
+{"type": "prospect_found", "id": "digitalguider.com", "work": "digitalguider.com", "detail": "score 85 - Unke blog post \"How to Make Money with AI\" pe ek free tip do", "ts": "2026-12-15T05:23:22Z"}
+{"type": "prospect_cycle", "id": "prospector", "work": "prospector", "detail": "examined 13, added 1, total known 12 (budget left 0)", "ts": "2026-12-15T05:23:35Z"}
