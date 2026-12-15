@@ -17,7 +17,8 @@
     "affiliate_deals": 1797362984.6447225,
     "telegraph": 1797362984.6447225,
     "stars_paid_media": 1797362984.6447225,
-    "wordpress": 1797362984.6447225
+    "wordpress": 1797362984.6447225,
+    "buttondown": 1797362984.6447225
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -38,7 +39,8 @@
       "affiliate_deals": 1,
       "telegraph": 1,
       "stars_paid_media": 1,
-      "wordpress": 1
+      "wordpress": 1,
+      "buttondown": 1
     },
     "posted": {
       "devto": 1,
@@ -50,7 +52,9 @@
       "hashnode": 1,
       "wordpress": 1
     },
-    "draft": {},
+    "draft": {
+      "buttondown": 1
+    },
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-4o88",
       "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4q6xuypha2x",
@@ -63,7 +67,8 @@
       "hashnode": "2026-12-15T19:36:56Z",
       "telegram_channel": "2026-12-15T19:40:04Z",
       "telegraph": "2026-12-15T19:43:10Z",
-      "wordpress": "2026-12-15T19:44:34Z"
+      "wordpress": "2026-12-15T19:44:34Z",
+      "buttondown": "2026-12-15T19:47:38Z"
     }
   },
   "heartbeat": 1797362979.3886318,
@@ -91,6 +96,9 @@
     "wordpress": [
       "creator-economy",
       "content-pipeline-on-autopilot"
+    ],
+    "buttondown": [
+      "evergreen-weekly-digest"
     ]
   },
   "posted_slugs": {
@@ -111,6 +119,9 @@
     ],
     "wordpress": [
       "creator-economy"
+    ],
+    "buttondown": [
+      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
     ]
   },
   "content_hashes": {
@@ -135,6 +146,9 @@
     ],
     "wordpress": [
       "3d9c5b2bc1def06a"
+    ],
+    "buttondown": [
+      "68a45ac37a782592"
     ]
   },
   "campaign": {
@@ -149,7 +163,8 @@
       "telegram_channel",
       "telegraph",
       "stars_paid_media",
-      "wordpress"
+      "wordpress",
+      "buttondown"
     ]
   },
   "ready_queue": {
