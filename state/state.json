@@ -21,7 +21,8 @@
     "buttondown": 1797369637.9558575,
     "star_subscriptions": 1797369637.9558575,
     "suggested_posts": 1797369637.9558575,
-    "ads_revenue": 1797369637.9558575
+    "ads_revenue": 1797369637.9558575,
+    "teepublic": 1797369637.9558575
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -46,7 +47,8 @@
       "buttondown": 1,
       "star_subscriptions": 1,
       "suggested_posts": 1,
-      "ads_revenue": 1
+      "ads_revenue": 1,
+      "teepublic": 1
     },
     "posted": {
       "devto": 1,
@@ -59,7 +61,8 @@
       "wordpress": 1
     },
     "draft": {
-      "buttondown": 1
+      "buttondown": 1,
+      "teepublic": 1
     },
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-2dbn",
@@ -74,7 +77,8 @@
       "telegram_channel": "2026-12-15T21:37:39Z",
       "telegraph": "2026-12-15T21:40:49Z",
       "wordpress": "2026-12-15T21:42:15Z",
-      "buttondown": "2026-12-15T21:45:23Z"
+      "buttondown": "2026-12-15T21:45:23Z",
+      "teepublic": "2026-12-15T21:47:25Z"
     }
   },
   "heartbeat": 1797369632.478394,
@@ -128,6 +132,12 @@
     ],
     "buttondown": [
       "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    ],
+    "teepublic": [
+      "researcher-releases-ios-zero-day-after-no-response-from-appl",
+      "principles-of-loop-engineering",
+      "ask-hn-how-do-i-stop-getting-dumber",
+      "go-contributions-in-the-llm-era"
     ]
   },
   "content_hashes": {
@@ -155,6 +165,12 @@
     ],
     "buttondown": [
       "68a45ac37a782592"
+    ],
+    "teepublic": [
+      "c850d2242b0efb6a",
+      "efb4d6630b19b9ce",
+      "10892272bedab3c5",
+      "aa177d16decb0647"
     ]
   },
   "campaign": {
