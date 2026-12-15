@@ -6,7 +6,8 @@
     "report": 1797362984.6447225,
     "social": 1797362984.6447225,
     "article": 1797362984.6447225,
-    "devto": 1797362984.6447225
+    "devto": 1797362984.6447225,
+    "bluesky": 1797362984.6447225
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -16,18 +17,22 @@
       "report": 1,
       "social": 1,
       "article": 1,
-      "devto": 1
+      "devto": 1,
+      "bluesky": 1
     },
     "posted": {
-      "devto": 1
+      "devto": 1,
+      "bluesky": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {
-      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-4o88"
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-4o88",
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4q6xuypha2x"
     },
     "last_result_ts": {
-      "devto": "2026-12-15T19:32:57Z"
+      "devto": "2026-12-15T19:32:57Z",
+      "bluesky": "2026-12-15T19:33:31Z"
     }
   },
   "heartbeat": 1797362979.3886318,
@@ -36,17 +41,28 @@
     "devto": [
       "freelancing-with-ai-agents",
       "automation-side-hustles"
+    ],
+    "bluesky": [
+      "ai-agents",
+      "micro-automation-tips"
     ]
   },
   "posted_slugs": {
     "devto": [
       "freelancing-with-ai-agents"
+    ],
+    "bluesky": [
+      "ai-agents"
     ]
   },
   "content_hashes": {
     "devto": [
       "eee0d7bb4fa93429",
       "6e1e0d19e9724eab"
+    ],
+    "bluesky": [
+      "530fd76bf31c77c2",
+      "1077ef1f7c8a3cef"
     ]
   },
   "campaign": {
@@ -54,7 +70,8 @@
     "until": 1797384746.0516784,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "bluesky"
     ]
   },
   "ready_queue": {
@@ -63,6 +80,13 @@
         "topic": "Automation side hustles",
         "content": "# Automation side hustles\n\n# Automation Side Hustles: Turning Repetitive Tasks into Cash\n\nI\u2019ve spent the last few years turning the same repetitive tasks I used to dread into a steady stream of income. The trick isn\u2019t about being a tech wizard\u2014most of my side hustles run on a handful of user\u2011friendly tools that anyone can pick up in a weekend. Below is a step\u2011by\u2011step playbook that has worked for me and can work for you, no matter how many hours you can spare.\n\n---\n\n## 1. Identify the \u201cLow\u2011Value, High\u2011Volume\u201d Tasks You Love (or Hate)\n\n**Why it matters**  \nAutomation only pays off if you\u2019re doing the same thing over and over. The more you do it, the more you can earn by reducing your time investment.\n\n**How to find them**  \n| Category | Example | Why it\u2019s a good candidate |\n|----------|---------|---------------------------|\n| Social media | Scheduling posts for 10 local businesses | 50+ posts a week, identical format |\n| Data entry | Updating product lists on Shopify | 200+ items a month |\n| Email follow\u2011ups | Sending \u201cthank you\u201d emails after webinars | 100+ emails a month |\n| Customer support | Responding to common FAQ questions | 300+ tickets a month |\n\n*Take a 30\u2011minute audit of your current or prospective workload. Write down every task that takes less than 10 minutes but repeats more than 10 times a week.*\n\n---\n\n## 2. Pick the Right Automation Stack\n\n| Tool | Purpose | Cost (per user/month) |\n|------|---------|----------------------|\n| Zapier | Connects apps, triggers actions | $19.99 |\n| Make (formerly Integromat) | Visual builder, deeper logic | $9.99 |\n| Airtable | Spreadsheet + database | $10 |\n| Buffer or Later | Social media scheduling | $15 |\n| Mailchimp or ConvertKit | Email automation | $20 |\n| Google Sheets + Apps Script | Custom scripts, no subscription | Free |\n\n**Tip:** Start with a free tier. Most platforms let you run a few hundred actions per month without paying.\n\n---\n\n## 3. Build Your First Automation Workflow\n\n### Example: Automating Social Media for 5 Small Businesses\n\n1. **Gather Requirements**  \n   * 5 clients  \n   * 3 platforms (Instagram, Facebook, LinkedIn)  \n   * 3 posts per week each\n\n2. **Set Up Airtable Base**  \n   * Table: \u201cClient Posts\u201d  \n   * Fields: Client, Platform, Content, Image URL, Scheduled Time\n\n3. **Create a Zap (or Make Scenario)**  \n   * **Trigger:** New record in Airtable  \n   * **Action 1:** Upload image to Buffer  \n   * **Action 2:** Schedule post in Buffer with content and image\n\n4. **Test**  \n   * Add a dummy record \u2192 Watch Buffer queue \u2192 Verify post appears.\n\n5. **Scale**  \n   * Add a \u201cDraft\u201d field \u2192 Only trigger on \u201cPublish\u201d status.  \n   * Set a monthly limit (e.g., 200 posts) to stay within free tier.\n\n**Result:**  \nI can update all 5 clients\u2019 calendars in a single spreadsheet. Buffer handles the posting, so I never have to log into each account. I charge $200/month per client for this service.\n\n---\n\n## 4. Monetize Your Automation\n\n| Service | What You Charge | Why it\u2019s Attractive |\n|---------|-----------------|---------------------|\n| Social media scheduling | $150\u2013$250 per client | Clients pay for consistency |\n| Lead\u2011generation email drip | $200\u2013$400 per campaign | Saves time, increases conversion |\n| Data entry for e\u2011commerce | $0.05\u2013$0.10 per item | Low cost for bulk updates |\n| Customer support ticket routing | $250\u2013$350 per month | Reduces support hours |\n\n*I usually start with a \u201csetup fee\u201d ($100) and then a monthly subscription that covers maintenance and minor tweaks.*\n\n---\n\n## 5. Deliver Value Beyond the Automation\n\nClients often ask, \u201cWhy should I pay you for a tool I can buy?\u201d Here\u2019s how I differentiate:\n\n1. **Custom Setup** \u2013 I build the workflow from scratch, tailored to their exact data structure.\n2. **Training** \u2013 A 30\u2011minute walkthrough so they can edit the Airtable themselves.\n3. **Documentation** \u2013 A PDF guide with screenshots.\n4. **Ongoing Support** \u2013 2 hours/month for updates, bug fixes, or adding new clients.\n\n---\n\n## 6. One Honest Limitation\n\nAutomation works best when the task is *structured and rule\u2011based*. If the job requires judgment, creative decisions, or a deep understanding of human nuance (e.g., drafting legal contracts or writing brand\u2011specific copy), automation will either produce errors or add little value. In those cases, automation can still help\u2014by handling the repetitive \u201cback\u2011office\u201d parts\u2014but the core creative work should remain human.\n\n---\n\n## 7. How to Keep Growing Your Automation Side Hustle\n\n1. **Upsell** \u2013 Add analytics (e.g., Google Data Studio dashboards) to show results.\n2. **Diversify** \u2013 Offer different packages: basic automation, advanced analytics, or full funnel management.\n3. **Referrals** \u2013 Provide a 10% discount for every new client referred.\n4. **Continuous Learning** \u2013 Explore new integrations (e.g., ChatGPT for auto\u2011reply generation) to stay ahead.\n\n---\n\n## Final Thought\n\nAutomation side hustles aren\u2019t a \u201cget\u2011rich\u2011quick\u201d scheme. They\u2019re a disciplined way of turning repetitive work into predictable income. By choosing the right tools, building clean workflows, and packaging your service with clear value, you can create a sustainable side income that grows with minimal effort. \n\nGive one of the above ideas a try, tweak it to fit your niche, and watch the hours you spend each week shrink while your revenue climbs.",
         "slug": "automation-side-hustles"
+      }
+    ],
+    "bluesky": [
+      {
+        "topic": "Micro-Automation Tips: Small Scripts, Big Hours Saved",
+        "content": "# Micro-Automation Tips: Small Scripts, Big Hours Saved\n\nYou do not need a platform team to automate your work. You need small scripts that each remove one repeated action. These are the micro-automations that gave me back the most hours, in order of impact.\n\nOne: scheduled posting. Writing is creative, posting is mechanical, and mechanical work belongs to machines. A scheduler that publishes at fixed times removes the daily \"did I post yet\" anxiety and keeps output consistent even on your worst weeks. Every platform worth using has an official API for this.\n\nTwo: a drafts folder with a review step. Nothing goes from generation to publication in one hop. A second pass, even an automated one that checks for cut-off text and generic openings, catches most of the garbage before an audience sees it. The cost is seconds; the saved reputation is real.\n\nThree: a content fingerprint. Keep a small hash of everything you have published and check new drafts against it. Duplicates are the fastest way to look like a bot, and this is a ten-line fix.\n\nFour: a fail-open design. When a tool errors, skip that run and continue, instead of crashing the whole flow. Pipelines that stop on first failure get abandoned within a month. Pipelines that skip and log keep running and tell you exactly what to repair.\n\nFive: a weekly digest of what ran. A short summary of posts made, posts skipped and errors seen. Read it with your morning coffee once a week. This single message replaces most dashboards people never open.\n\nNone of these require paid tools. All of them require consistency: set the trigger once, then leave it alone. The goal is not a clever system, it is a boring one that quietly does its job every single day. Start with scheduled posting today, add one script per week, and in a month your workflow will feel unfair to everyone still doing it by hand.",
+        "slug": "micro-automation-tips-small-scripts-big-hours-saved"
       }
     ]
   }
