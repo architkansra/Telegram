@@ -23,7 +23,8 @@
     "suggested_posts": 1797353018.6136281,
     "ads_revenue": 1797353018.6136281,
     "teepublic": 1797353018.6136281,
-    "itchio": 1797353018.6136281
+    "itchio": 1797353018.6136281,
+    "apify": 1797353018.6136281
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -91,7 +92,8 @@
       "suggested_posts": 1,
       "ads_revenue": 1,
       "teepublic": 1,
-      "itchio": 1
+      "itchio": 1,
+      "apify": 1
     },
     "posted": {
       "report": 1,
