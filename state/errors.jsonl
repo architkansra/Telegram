@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 <<<<<<< HEAD
 {"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-13T18:23:00Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "sab brains empty - is round koi independent report nahi bani", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-13T18:23:00Z"}
@@ -54,6 +55,8 @@
 =======
 >>>>>>> origin/main
 <<<<<<< Updated upstream
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: AI Bust Threat Gets Xi’s Attention as China Faces Off Agains) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T00:15:34Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog report missing: file bani hi nahi", "heal": "watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo", "ts": "2026-12-14T00:19:13Z"}
 {"type": "error", "work": "auditor", "detail": "audit_manager stale: file bani hi nahi", "heal": "bot run me audit_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-14T00:19:13Z"}
@@ -508,4 +511,8 @@
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T12:35:32Z"}
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-15T12:35:33Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Dangerous AI incident could be weeks away, warns PM - BBC) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T12:35:48Z"}
+<<<<<<< Updated upstream
 >>>>>>> origin/main
+=======
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T12:51:56Z"}
+>>>>>>> Stashed changes
