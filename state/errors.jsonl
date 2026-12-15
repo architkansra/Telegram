@@ -1,6 +1,3 @@
-{"type": "error", "work": "no_draft", "detail": "github_sponsors: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T15:14:00Z"}
-{"type": "error", "work": "no_draft", "detail": "mini_app: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T15:14:33Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 32 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:15:16Z"}
 {"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-15T15:15:31Z"}
 {"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-15T15:15:31Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T15:15:31Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T19:56:21Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T19:56:28Z"}
 {"type": "error", "work": "auditor", "detail": "bomb file stale: 37 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-15T19:56:28Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post contains explicit self-referential AI metadata ('Ye content AI agents ne khud banaya aur publish kiya.') and inconsistent formatting (bolding errors like 'Affiliate marketing**:'), making it sound like an unpoli", "heal": "Remove the AI disclosure line and the 'Roz automation + earning tips' footer; fix the bolding syntax on 'Affiliate marketing' and 'Sponsored content'; ensure consistent tone throughout.", "ts": "2026-12-15T19:57:39Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - The post content ends abruptly with 'A cron j', indicating it is cut off mid-sentence.", "heal": "Complete the final sentence regarding the cron job and invoice generation workflow, then re-publish.", "ts": "2026-12-15T19:57:56Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: broken - Post consists solely of an iframe script tag and a 'Copy' label with no actual text content, making it unreadable and non-functional as a standalone post.", "heal": "Replace the script tag with the actual text content of the post (e.g., the article summary or headline) and remove the raw HTML script element.", "ts": "2026-12-15T19:59:16Z"}
