@@ -26,7 +26,8 @@
     "itchio": 1797331017.891194,
     "apify": 1797331017.891194,
     "rapidapi": 1797331017.891194,
-    "github_sponsors": 1797331017.891194
+    "github_sponsors": 1797331017.891194,
+    "mini_app": 1797331017.891194
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -53,7 +54,8 @@
       "itchio": 1,
       "apify": 1,
       "rapidapi": 1,
-      "github_sponsors": 1
+      "github_sponsors": 1,
+      "mini_app": 1
     },
     "posted": {
       "social": 1,
