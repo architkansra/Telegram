@@ -2,12 +2,12 @@
   "items": [
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Replace with actual Telegram post content (text, media, link) or properly rendered embed",
+      "title": "[live:telegram_channel] Replace the post content with the real channel message: remove the widget script tag and the 'Download Context Embed View In Channel ... Cop",
       "category": "fix_order",
       "since": "2026-12-15T13:30:39Z",
       "last_reminded": 1797344766.7724376,
       "status": "open",
-      "last_seen": "2026-12-15T20:59:08Z"
+      "last_seen": "2026-12-15T21:56:43Z"
     },
     {
       "id": "user:9a955c98630e",
@@ -20,21 +20,21 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Remove the AI disclaimer line and merge the duplicate 'Membership sites' bullet point into a single, clear entry; rewrite the intro to be mo",
+      "title": "[live:telegraph] Delete the line \"\ud83e\udd16 *Ye content AI agents ne khud banaya aur publish kiya.* Roz automation + earning tips\" to restore human-written integrity",
       "category": "fix_order",
       "since": "2026-12-15T11:33:51Z",
       "last_reminded": 1797344766.7724376,
       "status": "open",
-      "last_seen": "2026-12-15T21:01:26Z"
+      "last_seen": "2026-12-15T21:55:35Z"
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Complete the sentence and publish the full article, ensuring the cron job description and subsequent sections are included.",
+      "title": "[live:devto] Republish the full post: finish the invoice automation paragraph, then add the promised \"what broke\" and \"what I tell clients\" sections, and",
       "category": "fix_order",
       "since": "2026-12-15T11:24:31Z",
       "last_reminded": 1797333944.0446403,
       "status": "open",
-      "last_seen": "2026-12-15T21:01:47Z"
+      "last_seen": "2026-12-15T21:56:23Z"
     },
     {
       "id": "user:097d8d53381b",
@@ -288,6 +288,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-15T21:54:14Z",
+  "updated": "2026-12-15T21:57:20Z",
   "last_digest": 1797344766.7714124
 }
