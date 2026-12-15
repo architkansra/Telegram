@@ -1,5 +1,3 @@
-{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-13T16:55:13Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-13T16:55:14Z"}
 {"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-13T16:55:14Z"}
 {"type": "error", "work": "brain", "detail": "sarvam: HTTP 400", "heal": "", "ts": "2026-12-13T16:58:08Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 35 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-13T17:09:06Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T11:35:46Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T11:36:11Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post is a generic, AI-generated summary of a Guardian article with no unique insight, ending with a robotic self-referential note ('Ye content AI agents ne khud banaya...') and promotional links that feel spammy rath", "heal": "Remove the self-referential AI note and promotional footer; rewrite the summary to include a specific, human perspective on the 40% distraction statistic and its implications for defense sectors, rather than just listing", "ts": "2026-12-15T11:36:14Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T11:38:27Z"}
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T11:38:37Z"}
