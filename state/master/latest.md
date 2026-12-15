@@ -1,25 +1,25 @@
-📊 MASTER REPORT — 15 Dec 2026, 22:40 IST (har ghanta, sab merged) | build efc3dde
+📊 MASTER REPORT — 15 Dec 2026, 23:38 IST (har ghanta, sab merged) | build 69756a7
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
-   • Aaj posted: 6 | failed: 2
-   • 🧮 Engines: bot 27m | fill ? | posting ON
+   • Aaj posted: 5 | failed: 2
+   • 🧮 Engines: bot 28m | fill ? | posting ON
    • 📦 Tanki: queue 5 + bank 18 fresh
-   • 🧠 Brains zinda: 11/31 (cooldown me 20)
-   • 💣 Bombs 24h: 381 | Manual: 12
+   • 🧠 Brains zinda: 9/31 (cooldown me 22)
+   • 💣 Bombs 24h: 377 | Manual: 12
    ⚠️ ACTION:
       → manual kaam 12 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (27 min pehle run)
-⚙️ Last Actions: in_progress, 37 min pehle
-🔁 Runs 24h: 0 ok / 20 fail / 9 cancel (24h) - 🔴 failures dekho
-⏳ Queued: 1
+🤖 Bot: ALIVE (28 min pehle run)
+⚙️ Last Actions: in_progress, 40 min pehle
+🔁 Runs 24h: 0 ok / 19 fail / 10 cancel (24h) - 🔴 failures dekho
+⏳ Queued: 0
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 6 / failed 2 / draft 2 (planned ~72)
+📊 Aaj: posted 5 / failed 2 / draft 2 (planned ~72)
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
 🧠 Brain 24h: sab theek ✅
@@ -29,14 +29,14 @@
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 381 errors (brain x134, no_draft x89, auditor x55) - auto-heal/repost cycle me
+🧯 Error budget (24h): 377 errors (brain x143, no_draft x100, auditor x53) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 37 min purani - 15-min cycle miss ho raha hai
+   🔴 watchdog report 40 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 12 (/reminders se list)
-   🔴 bomb tracker 37 min purani - rebuild nahi ho raha
+   🔴 bomb tracker 40 min purani - rebuild nahi ho raha
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -130,24 +130,24 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 22:40 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 8/33 | Round: 161
+Updated: 23:38 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 6/33 | Round: 161
 
 ### plugsky
-1. Real-time token balance validator: Auto-checks wallet ETH/USDT *before* each 30-min cycle → blocks execution if <0.05 ETH (prevents failed posts due to dead funds)  
-2. Content safety triage: Uses NLP to scan *all* post drafts for banned terms (e.g., "scam", "free") → auto-deletes or flags risky content pre-publish (zero manual review)  
-3. Rate-limit enforcer: Monitors social API response codes → auto-pauses 5 mins if 429 errors hit 3x in cycle (avoids account bans from spam flags)  
-Most broken: Master report backlog (36 mins old) → indicates critical delay in error tracking, causing undetected failures in high-risk tasks like product listings.
-### ovh
-**Most broken right now:** The *master manager* is 36 minutes stale, so the whole brain‑network works on outdated configs and can miss new guard rules.  
-**Hands‑free guard stack (priority order):**  
+1. **AI audit bot (30-sec pre-check)**: Auto-scans all 21 works *before* posting using real-time market rules (e.g., "no duplicate content", "hashtag limits"), killing errors *before* they leave Telegram.  
+2. **Dynamic rate limiter**: Monitors API response times *during* posting; auto-pauses if >2s latency (e.g., Dev.to slow), resumes when stable — no human babysitting.  
+3. **Blockchain receipt validator**: Cross-checks every post’s success hash on-chain *immediately* post-Telegram send; auto-reposts if hash mismatches (e.g., failed hashnode sync).  
+**Most broken right now**: **Master report 39 min purani** → means critical errors (e.g., failed posts) aren’t tracked in real-time, causing silent revenue leaks.
+### apillmfree
+1. Add a mandatory "dry-run" phase where the brain simulates the post and checks for broken links or formatting errors before the actual API call, rejecting any post with anomalies.
+2. Implement a duplicate content checker against the last 100 posts to ensure no repetitive or low-quality content slips through the auto-posting pipeline.
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔔 PENDING MANUAL: 12 items (0 remind hone wale)
-   • [fix_order] [live:telegram_channel] Rewrite to include one specific, actionable AI earning tip or tool
+   • [fix_order] [live:telegram_channel] Add a summary of the 'Dangerous AI incident' article or the channe
    • [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN
-   • [fix_order] [live:telegraph] Complete the final sentence (e.g., '...run it for ninety days before eval
-   • [fix_order] [live:devto] Complete the final sentence and add a concluding remark to ensure the post is
+   • [fix_order] [live:telegraph] Complete the final sentence (e.g., '...run it for ninety days before judg
+   • [fix_order] [live:devto] Complete the final sentence and ensure the article ends properly before publi
    • [setup] medium: setup/secret fail - secrets missing: MEDIUM_TOKEN
    • [key] medium: secret MEDIUM_TOKEN missing - add karo
    +6 more (/reminders)
