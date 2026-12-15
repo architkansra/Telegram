@@ -12,6 +12,8 @@
 
 **sentinel.yml:** cron */20, permissions contents+pull-requests+actions write, concurrency sentinel, pip install -r requirements.txt (import main needs python-telegram-bot), STATE_DIR=state-sentinel.
 
+**security-audit methodology wired (cloudflare/security-audit-skill):** (1) confidence gate — council verdict me `confidence: confirmed|needs_validation`; needs_validation majority ya missing confidence = koi fix nahi, sirf manual report; (2) root_cause evidence-bound (error-log lines se, guess nahi); (3) `_second_check()` — safe/patch apply se pehle fresh council verify vote, majority-no ya council-down = fix drop; (4) patch prompt = smallest effective fix (last trusted decision point, generic hardening nahi).
+
 **Tests:** py_compile + 6 logic tests pass (majority tally, grouping, dedupe threshold, patch guards, Settings instance safe-action 1800→3600s). Gotcha fixed: settings module-level get nahi hai — Settings() instance chahiye. Council gap me last_ts update SHIFTED to post-council (warna gap-window errors council tak pahunchti hi nahi).
 
 **Pending verify:** pehla sentinel cron run (gh workflow run 403, dispatch nahi kar sakte) — R245 wala bot run 49648063225 bhi 55min me cancelled hua (superseded), R245 duration-fix abhi bhi pending verify.

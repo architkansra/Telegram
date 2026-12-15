@@ -88,6 +88,7 @@ def _majority(answers: dict) -> dict:
 
     root_counts = collections.Counter()
     fix_counts = collections.Counter()
+    conf_counts = collections.Counter()
     patches = []
     for name, text in answers.items():
         match = re.search(r"\{.*\}", text, re.S)
@@ -99,16 +100,54 @@ def _majority(answers: dict) -> dict:
             continue
         root_counts[str(data.get("root_cause", ""))[:140]] += 1
         fix_counts[str(data.get("fix_type", "manual")).lower()] += 1
+        conf = str(data.get("confidence", "needs_validation")).lower()
+        conf_counts["confirmed" if conf == "confirmed" else "needs_validation"] += 1
         if data.get("patch"):
             patches.append(str(data["patch"]))
     if not root_counts:
-        return {"fix_type": "manual", "root_cause": "", "patch": ""}
+        return {"fix_type": "manual", "root_cause": "", "patch": "", "confidence": "needs_validation"}
     fix_type = fix_counts.most_common(1)[0][0]
     if fix_type not in ("safe", "patch", "manual"):
         fix_type = "manual"
+    confidence = conf_counts.most_common(1)[0][0]
+    if confidence != "confirmed":
+        fix_type = "manual"
     root = root_counts.most_common(1)[0][0]
     patch = patches[0] if fix_type == "patch" and patches else ""
-    return {"fix_type": fix_type, "root_cause": root, "patch": patch, "votes": len(answers)}
+    return {"fix_type": fix_type, "root_cause": root, "patch": patch, "votes": len(answers), "confidence": confidence}
+
+
+async def _second_check(decision: dict, groups: list[dict]) -> bool:
+    """security-audit skill: har fix pe fresh independent verification - majority no ho to fix drop."""
+    from llm import council
+
+    detail = decision.get("patch") or str(decision.get("fix_action", ""))
+    question = (
+        "SENTINEL SECOND CHECK - ek aur brain-council ne ye fix propose kiya hai:\n"
+        f"Errors: {groups[0]['sample'][:110]}\n"
+        f"Root cause: {decision.get('root_cause', '')[:150]}\n"
+        f"Proposed fix (pehli 900 chars):\n{detail[:900]}\n\n"
+        "Verify karo: kya ye fix us root cause ko sach me theek karta hai, smallest effective hai, "
+        "aur kuch tod nahi sakta? Sirf JSON: {\"verify\": \"yes\" | \"no\", \"reason\": \"ek line\"}"
+    )
+    try:
+        verdict = await council(question)
+    except Exception:
+        return False
+    yes = no = 0
+    for text in (verdict.get("answers") or {}).values():
+        match = re.search(r"\{.*\}", text, re.S)
+        if not match:
+            continue
+        try:
+            data = json.loads(match.group(0))
+        except ValueError:
+            continue
+        if str(data.get("verify", "")).lower() == "yes":
+            yes += 1
+        else:
+            no += 1
+    return yes > no and yes >= 2
 
 
 async def _council_verdict(groups: list[dict]) -> dict:
@@ -120,13 +159,19 @@ async def _council_verdict(groups: list[dict]) -> dict:
     question = (
         "SENTINEL ERROR REVIEW - live earning bot ke naye errors:\n"
         f"{listing}\n\n"
-        "Sab brains INDEPENDENT verdict do. Sirf JSON return karo, koi baat nahi:\n"
-        '{"root_cause": "ek line me asli jad (root cause)", '
+        "Sab brains INDEPENDENT verdict do (security-audit methodology). Sirf JSON return karo:\n"
+        '{"root_cause": "ek line: boundary + concrete result (error log ke EVIDENCE se, guess nahi)", '
+        '"confidence": "confirmed" | "needs_validation", '
         '"fix_type": "safe" | "patch" | "manual", '
         '"fix_action": "safe ho to kaunsa: cooldown_brain:<brain-name> YA slow_work:<work-name> (30 min extra) YA none", '
         '"patch": "sirf patch type me: unified diff, max 120 lines, ya empty"}\n'
-        "Rules: fix_type=safe sirf tab jab fix sirf brain-cooldown ya work-interval slow ho. "
-        "Code change chahiye to patch. Config/secret/key missing ho to manual (owner ka kaam). "
+        "Rules (cloudflare/security-audit-skill core principles):\n"
+        "- confidence=confirmed SIRF tab jab root cause error-log lines me dikh raha ho (bounded evidence). "
+        "Andaaza ho, ya evidence incomplete ho, to needs_validation - uspe koi fix nahi hota, sirf report.\n"
+        "- fix_type=safe sirf tab jab fix sirf brain-cooldown ya work-interval slow ho. "
+        "Code change chahiye to patch - aur patch SMALLEST EFFECTIVE ho: invariant ke last trusted decision "
+        "point pe narrowest change, generic hardening nahi.\n"
+        "Config/secret/key missing ho to manual (owner ka kaam). "
         "Patch me kabhi secrets, tokens, ya .github/ workflows mat chhedo."
     )
     try:
@@ -297,7 +342,10 @@ async def run_sentinel() -> dict:
     result["council"] = True
     decision = await _council_verdict(groups)
     applied = ""
-    if decision.get("fix_type") == "safe":
+    if decision.get("fix_type") in ("safe", "patch") and not await _second_check(decision, groups):
+        decision["fix_type"] = "manual"
+        result["action"] = f"second check fail - fix drop kiya (needs_validation): {decision.get('root_cause', '')[:100]}"
+    elif decision.get("fix_type") == "safe":
         applied = _apply_safe(decision)
         if applied:
             result["action"] = applied
@@ -305,7 +353,8 @@ async def run_sentinel() -> dict:
         pr, err = _apply_patch(decision)
         result["action"] = pr or f"patch fail: {err}"
     else:
-        result["action"] = f"manual: {decision.get('root_cause', '')[:120]}"
+        if not result["action"]:
+            result["action"] = f"manual: {decision.get('root_cause', '')[:120]}"
 
     msg = (
         f"\U0001f6e1\ufe0f <b>SENTINEL</b> (God-Eye, {decision.get('votes', '?')} brains)\n"
