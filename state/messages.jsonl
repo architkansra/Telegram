@@ -1,4 +1,3 @@
-{"type": "gate_bridge_stop", "id": "telegram_channel", "work": "telegram_channel", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T17:52:29Z"}
 {"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: 3 Automation Habits That Compound Like Interest", "ts": "2026-12-15T17:52:29Z"}
 {"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-15T17:52:30Z"}
 {"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/22 (auth-wall, status-only ok)", "ts": "2026-12-15T17:52:36Z"}
@@ -398,3 +397,4 @@
 {"type": "draft_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T19:09:11Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-15T19:10:30Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1146 chars, full 11509 archived)", "ts": "2026-12-15T19:10:33Z"}
+{"type": "pace_behind", "id": "2026-12-15", "work": "2026-12-15", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, wordpress 0/3, bluesky 1/4, nostr 0/4, stars_paid_media 0/3, affiliate_deals 0/3 - agli run me executor errors dekho", "ts": "2026-12-15T19:11:43Z"}
