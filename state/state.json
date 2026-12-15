@@ -171,11 +171,6 @@
     ]
   },
   "topic_blocklist": {
-    "ai-driven-cyberattacks-could-trigger-global-digital-outages-": 1797241321.922652,
-    "south-korea-to-launch-free-homegrown-ai-service-taking-on-fo": 1797241390.291931,
-    "as-2027-nears-fears-of-an-ai-bubble-burst-have-waned-but-not": 1797241433.2889411,
-    "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797241480.3683236,
-    "ai-agent-cracks-hdmi-s-hdcp-2-x-encryption-with-keys-from-30": 1797242787.0479617,
     "in-february-2026-microsoft-ai-ceo-mustafa-suleyman-predicted": 1797253848.7656655,
     "anthropic-boss-says-we-don-t-know-how-ai-models-work-bbc": 1797253929.5423853,
     "differences-between-ethics-and-regulation-in-ai-development-": 1797254029.5235279,
@@ -194,7 +189,8 @@
     "dev-pet-corner-10-show-us-your-pets-discuss": 1797254993.1705866,
     "passive-income-systems": 1797255254.2027524,
     "anthropic-ceo-says-risk-of-ai-wiping-out-humanity-is-much-lo": 1797255621.7444,
-    "dangerous-ai-incident-could-be-weeks-aways-warns-pm-bbc": 1797326457.5039701
+    "dangerous-ai-incident-could-be-weeks-aways-warns-pm-bbc": 1797326457.5039701,
+    "even-ai-agents-get-distracted-by-video-games-study-finds-the": 1797332565.0829413
   },
   "ready_queue": {
     "devto": [
@@ -336,10 +332,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-15 10:36",
-    "spent": 54,
-    "queue_posts": 26,
-    "bank_posts": 12
+    "last_run": "2026-12-15 11:06",
+    "spent": 13,
+    "queue_posts": 25,
+    "bank_posts": 11
   },
   "indexnow_key": "011cdf7e7ed3ceaa5ea50a236d7f92a6",
   "posting_pause": false,
