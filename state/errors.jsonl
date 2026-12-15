@@ -1,6 +1,3 @@
-{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 26 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-14T09:19:43Z"}
-=======
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-14T09:20:16Z"}
 {"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-14T09:23:34Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: South Korea to launch free homegrown AI service taking on fo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:24:06Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI-driven cyberattacks could trigger global digital outages,) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:24:58Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - The post cuts off abruptly at the end with 'run it for ninety' without completing the sentence or thought.", "heal": "Complete the final sentence (e.g., '...run it for ninety days before judging its success.') and ensure the article has a proper conclusion.", "ts": "2026-12-15T13:38:14Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T13:38:19Z"}
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-15T13:39:28Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T13:39:41Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T13:39:41Z"}
+{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T13:39:41Z"}
