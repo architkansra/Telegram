@@ -3759,6 +3759,18 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R240-GODMODE-PLAN (2026-12-15) - user: "GOD MODE A TO Z - kar do sab"
+
+**api-anything (goodnight000/api-anything, 4.4k stars) deep-study verdict:** website internal-API reverse-engineer (learn 2 inputs, no LLM, 3 call tiers, self-repair, 122 sites/373 reads, 1 write only). Reads = YES, writes/sign-in automation = grey-zone REJECT.
+
+**PLAN (user-approved "kar do sab"):**
+- R241 = BOT FIX (55-min killer) - sab iske upar khada hai
+- R242 = TREND ENGINE (api-anything reads + tavily/brave/exa/firecrawl/linkup keys -> suggestion_manager feed) + DEAL RADAR (--changes watch on product/deal pages -> affiliate_deals drafts)
+- R243 = MARKETING SCOUT (keyword/niche public search -> content targeting + SEO keywords) + CUSTOMER DISCOVERY (public Telegram directory reads -> user manual-share list) + BOSS REPORT reach line (own pages watch: Instamojo BUY alive, links zinda)
+- LINKEDIN: posting only via official API (baad me); research read-only public
+- HAMESHA REJECT: logged-in third-party automation, stealth/anti-bot bypass, dusre groups me bot-posting, crypto/trading (moomoo-agent-hub trading skills REJECT; news/digest skills optional)
+
+---
 ## R240-KEYCHECK (2026-12-15) - user: "check if keys are there"
 
 - **Proof (pichhle bot run ka env log)**: DEVTO/HASHNODE/PINTEREST_TOKEN/WORDPRESS_SITE_URL/WORDPRESS_ACCESS_TOKEN/BLUESKY_HANDLE/BLUESKY_APP_PASSWORD/BUTTONDOWN/TELEGRAM_CHANNEL_ID/AMAZON_PARTNER_TAG/ITCHIO/APIFY_TOKEN = sab `***` (SET). MEDIUM_TOKEN + MASTODON_TOKEN = EMPTY (sach me missing, manual item sahi).
