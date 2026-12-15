@@ -27,9 +27,37 @@ import config
 STATE_DIR = os.path.join(config.STATE_DIR, "sentinel")
 STATE_PATH = os.path.join(STATE_DIR, "state.json")
 RECO_PATH = os.path.join(STATE_DIR, "recommendations.jsonl")
+THREAT_MODEL = "THREAT-MODEL.md"
 COUNCIL_GAP_S = 3600
 MAX_PATCH_LINES = 120
 MAX_ERROR_GROUPS = 10
+
+_SEVERITY = ("critical", "high", "medium", "low", "informational", "none")
+
+_ATTACK_HINTS = (
+    "Is bot ke liye focus classes (THREAT-MODEL.md W1-W6): "
+    "access-control bypass (naya handler bina owner-gate?), "
+    "secret leakage (log/state/commit me token?), "
+    "BUY-funnel business logic (replay/price/double-delivery?), "
+    "injection (LLM/web text -> HTML/shell/path?), "
+    "CI abuse (patch me .github ya secret?), "
+    "resource exhaustion (loop/PUT-storm/unbounded state?)."
+)
+
+
+def _threat_focus() -> str:
+    """THREAT-MODEL.md ke Wanted/Not-wanted lines - council ko owners' priorities."""
+    try:
+        with open(THREAT_MODEL, encoding="utf-8") as handle:
+            lines = [
+                ln.strip() for ln in handle
+                if ln.strip().startswith(("- W", "- N")) and ":" in ln
+            ]
+        wanted = " | ".join([ln for ln in lines if ln.startswith("- W")][:6])[:500]
+        not_wanted = " | ".join([ln for ln in lines if ln.startswith("- N")][:4])[:250]
+        return f"WANTED: {wanted} || NOT-WANTED (drop in-class candidates): {not_wanted}"
+    except OSError:
+        return ""
 
 
 def _load_state() -> dict:
@@ -89,6 +117,7 @@ def _majority(answers: dict) -> dict:
     root_counts = collections.Counter()
     fix_counts = collections.Counter()
     conf_counts = collections.Counter()
+    sev_counts = collections.Counter()
     patches = []
     for name, text in answers.items():
         match = re.search(r"\{.*\}", text, re.S)
@@ -100,6 +129,8 @@ def _majority(answers: dict) -> dict:
             continue
         root_counts[str(data.get("root_cause", ""))[:140]] += 1
         fix_counts[str(data.get("fix_type", "manual")).lower()] += 1
+        sev = str(data.get("severity", "none")).lower()
+        sev_counts[_SEVERITY.index(sev) if sev in _SEVERITY else _SEVERITY.index("none")] += 1
         conf = str(data.get("confidence", "needs_validation")).lower()
         conf_counts["confirmed" if conf == "confirmed" else "needs_validation"] += 1
         if data.get("patch"):
@@ -114,7 +145,11 @@ def _majority(answers: dict) -> dict:
         fix_type = "manual"
     root = root_counts.most_common(1)[0][0]
     patch = patches[0] if fix_type == "patch" and patches else ""
-    return {"fix_type": fix_type, "root_cause": root, "patch": patch, "votes": len(answers), "confidence": confidence}
+    severity = _SEVERITY[sev_counts.most_common(1)[0][0]] if confidence == "confirmed" else "none"
+    return {
+        "fix_type": fix_type, "root_cause": root, "patch": patch,
+        "votes": len(answers), "confidence": confidence, "severity": severity,
+    }
 
 
 async def _second_check(decision: dict, groups: list[dict]) -> bool:
@@ -154,20 +189,27 @@ async def _council_verdict(groups: list[dict]) -> dict:
     from llm import council
 
     listing = "\n".join(
-        f"- [{g['work']}] x{g['n']}: {g['sample'][:110]}" for g in groups
+        f"- [{g['work']}]: x{g['n']}: {g['sample'][:110]}" for g in groups
     )
+    focus = _threat_focus()
     question = (
         "SENTINEL ERROR REVIEW - live earning bot ke naye errors:\n"
         f"{listing}\n\n"
+        + (f"Owners' threat-model focus (Wanted/Not-wanted):\n{focus}\n\n" if focus else "")
+        + _ATTACK_HINTS + "\n\n"
         "Sab brains INDEPENDENT verdict do (security-audit methodology). Sirf JSON return karo:\n"
         '{"root_cause": "ek line: boundary + concrete result (error log ke EVIDENCE se, guess nahi)", '
         '"confidence": "confirmed" | "needs_validation", '
+        '"severity": "critical" | "high" | "medium" | "low" | "informational" | "none", '
         '"fix_type": "safe" | "patch" | "manual", '
         '"fix_action": "safe ho to kaunsa: cooldown_brain:<brain-name> YA slow_work:<work-name> (30 min extra) YA none", '
         '"patch": "sirf patch type me: unified diff, max 120 lines, ya empty"}\n'
         "Rules (cloudflare/security-audit-skill core principles):\n"
         "- confidence=confirmed SIRF tab jab root cause error-log lines me dikh raha ho (bounded evidence). "
         "Andaaza ho, ya evidence incomplete ho, to needs_validation - uspe koi fix nahi hota, sirf report.\n"
+        "- severity SIRF confirmed pe; severity kabhi demonstrated-impact se upar nahi ja sakti. "
+        "Anchors: high = control fully defeat (auth bypass, secret exfil), medium = real violation limited blast, "
+        "low = minimal gain, informational = prerequisite observation. Concrete damage bol nahi sakte to niche.\n"
         "- fix_type=safe sirf tab jab fix sirf brain-cooldown ya work-interval slow ho. "
         "Code change chahiye to patch - aur patch SMALLEST EFFECTIVE ho: invariant ke last trusted decision "
         "point pe narrowest change, generic hardening nahi.\n"
@@ -306,6 +348,8 @@ def _record_recommendation(decision: dict, groups: list[dict], result: str) -> N
             "ts": datetime.now(timezone.utc).isoformat(),
             "root_cause": decision.get("root_cause", ""),
             "fix_type": decision.get("fix_type", ""),
+            "confidence": decision.get("confidence", ""),
+            "severity": decision.get("severity", "none"),
             "result": result,
             "errors": [g["sample"][:100] for g in groups[:5]],
             "votes": decision.get("votes", 0),
@@ -356,8 +400,11 @@ async def run_sentinel() -> dict:
         if not result["action"]:
             result["action"] = f"manual: {decision.get('root_cause', '')[:120]}"
 
+    sev_emoji = {"critical": "\U0001f7e0", "high": "\u26a0\ufe0f", "medium": "\U0001f53b", "low": "\U0001f53a", "informational": "\u2139\ufe0f", "none": ""}
+    sev_tag = f" {sev_emoji.get(decision.get('severity', 'none'), '')} <b>severity: {decision.get('severity', 'none')}</b>" if decision.get("severity", "none") != "none" else ""
     msg = (
-        f"\U0001f6e1\ufe0f <b>SENTINEL</b> (God-Eye, {decision.get('votes', '?')} brains)\n"
+        f"\U0001f6e1\ufe0f <b>SENTINEL</b> (God-Eye, {decision.get('votes', '?')} brains)"
+        f"{sev_tag} ({decision.get('confidence', '')})\n"
         f"\U0001f195 <b>Error mila:</b> {groups[0]['sample'][:150]}"
         + (f" (+{len(fresh) - 1} aur)" if len(fresh) > 1 else "")
         + f"\n\U0001f50d <b>Jad:</b> {decision.get('root_cause', '')[:200] or '(council ne nahi pakda)'}\n"
