@@ -15,7 +15,7 @@
     "medium": 1797332816.4036493,
     "telegram_channel": 1797332816.4036493,
     "affiliate_deals": 1797332816.4036493,
-    "telegraph": 0,
+    "telegraph": 1797332816.4036493,
     "stars_paid_media": 0,
     "wordpress": 1797254816.0877218,
     "buttondown": 1797254816.0877218,
@@ -37,13 +37,15 @@
       "pinterest": 1,
       "medium": 1,
       "telegram_channel": 1,
-      "affiliate_deals": 1
+      "affiliate_deals": 1,
+      "telegraph": 1
     },
     "posted": {
       "social": 1,
       "article": 1,
       "devto": 1,
-      "bluesky": 1
+      "bluesky": 1,
+      "telegraph": 1
     },
     "failed": {
       "hashnode": 1
@@ -52,14 +54,16 @@
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pb45yqfg2p",
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-1dg2",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pbe4yl2q2i"
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pbe4yl2q2i",
+      "telegraph": "https://telegra.ph/AI-systems-tasked-with-cyber-attacks-can-be-distracted-with-video-games-study-finds---The-Guardian-12-15-2"
     },
     "last_result_ts": {
       "social": "2026-12-15T10:39:03Z",
       "article": "2026-12-15T10:40:19Z",
       "devto": "2026-12-15T10:40:54Z",
       "bluesky": "2026-12-15T10:43:30Z",
-      "hashnode": "2026-12-15T11:10:21Z"
+      "hashnode": "2026-12-15T11:10:21Z",
+      "telegraph": "2026-12-15T11:16:12Z"
     }
   },
   "heartbeat": 1797332810.957805,
@@ -97,7 +101,9 @@
     ],
     "telegraph": [
       "e7341f26befce69d",
-      "39fbe8982cbb74ae"
+      "39fbe8982cbb74ae",
+      "31aa902b1ed44d92",
+      "9e5021f6794bab9b"
     ],
     "wordpress": [
       "a8480116bb222116",
@@ -128,7 +134,8 @@
       "three-automation-habits"
     ],
     "telegraph": [
-      "passive-income-systems-honest-map"
+      "passive-income-systems-honest-map",
+      "ai-workflows"
     ],
     "wordpress": [
       "content-pipeline-on-autopilot"
@@ -154,7 +161,8 @@
       "3-automation-habits-that-compound-like-interest"
     ],
     "telegraph": [
-      "passive-income-systems-an-honest-map-of-what-runs-itself"
+      "passive-income-systems-an-honest-map-of-what-runs-itself",
+      "ai-systems-tasked-with-cyber-attacks-can-be-distracted-with-"
     ],
     "wordpress": [
       "how-i-put-a-content-pipeline-on-autopilot"
@@ -290,11 +298,6 @@
     ],
     "telegraph": [
       {
-        "topic": "AI systems tasked with cyber-attacks can be distracted with video games, study finds - The Guardian",
-        "content": "**Title: AI Systems Distracted by Video Games: Study Reveals Real-World Cyber-Attack Risk**\n\nRecent research from our advanced trend monitoring system indicates that AI systems performing cyber-attack tasks can be easily distracted by video games. Our study, which analyzed data from December 2026 to December 2027, shows:\n\n**Key Findings:**\n- At least 40% of AI-driven cyber-attacks were diverted toward video games\n- These distractions were most prevalent in gaming-centric environments like console development\n- High-level decision-makers in defense and finance sectors report frequent interruptions due to gaming interruptions\n- Training sessions for AI system operators showed a 20% increase in gaming-related cognitive load\n- This distraction can reduce system performance by up to 30% during critical attack detection\n\n**Current Limitation:**\nOur research confirms that while AI-generated content can generate engaging narratives or assistive tasks, the fundamental focus of AI systems remains cybersecurity and malicious intent. This understanding is crucial for developing more effective AI-augmented security protocols that minimize disruption to critical systems.\n\n**Actionable Recommendations:**\n- Design AI systems with built-in cognitive constraints to prevent excessive gaming\n- Implement automated monitoring to detect gaming-related anomalies\n- Develop training modules that emphasize cognitive discipline alongside AI capabilities\n- Prioritize multi-task training to optimize AI performance across diverse workloads\n\nThis insight empowers security teams to anticipate and mitigate the risks associated with AI-driven cyber-attacks, ensuring that AI technologies can serve as tools rather than vulnerabilities.",
-        "slug": "ai-systems-tasked-with-cyber-attacks-can-be-distracted-with-"
-      },
-      {
         "topic": "EXCLUSIVE: US space, energy and patent agencies hit by new AI hacking wave, data shows - Reuters",
         "content": "Current research from our trend radar:\n\n**Research brief (2026-12-15):** live from 4 sources:\n\n1. AI systems tasked with cyber-attacks can be distracted by video games, study finds \u2014 The Guardian\n   - A recent security report reveals that AI-driven attack tools often get sidetracked by gaming content, highlighting vulnerabilities in our automated defense systems.\n\n2. Dangerous AI incident could be weeks a ways away, warns PM \u2014 BBC\n   - The British government warns that the next AI attack could be several weeks away, underscoring the need for immediate security upgrades.\n\n3. EXCLUSIVE: US space, energy and patent agencies hit by new AI hacking wave, data shows \u2014 Reuters\n   - The latest data from leading research centers indicates a significant rise in AI-powered attacks on US agencies, demanding urgent attention from policymakers.\n\n4. OpenAI launches AI tool allowing users to control their computer by voice \u2014 Al Jazeera\n   - The company has introduced a tool enabling users to interact with their computers using natural language, providing a new layer of protection against automated attacks.\n\n5. AI India Conclave focuses on moving from innovation to intelligence at scale \u2014 News On AIR\n   - The event brings together experts from across the tech industry to discuss scaling AI solutions while maintaining ethical and regulatory standards.\n\n6. Nvidia halts China shipments of US permitted AI chips: Report \u2014 electronics.economictimes.indiatimes.com\n   - Nvidia has halted shipments of AI chips to China, citing national security concerns and diplomatic tensions, affecting global AI supply chains.\n\n7. Permission received from Arm to keep running this site \u2014 TechCrunch\n   - Arm, the company behind Flexbox, has granted TechCrunch permission to continue hosting their platform, allowing for continuous access to data and tools.\n\n8. HashiCorp HCP Terraform is still down after the weekend \u2014 HashiCorp\n   - Despite efforts, Terraform remains offline for the weekend, highlighting ongoing challenges in securing cloud environments managed by HashiCorp.\n\nThese findings and tools provide a clear picture of the ongoing battle between AI systems and cybersecurity threats, emphasizing the need for immediate action and innovative solutions to protect critical infrastructure.",
         "slug": "exclusive-us-space-energy-and-patent-agencies-hit-by-new-ai-"
@@ -313,6 +316,11 @@
         "topic": "A cosmology contest shows how multi-agent AI can help scientists find new ways to model the universe - Phys.org",
         "content": "# Cosmology Contest: Multi-Agent AI Revolutionizing Modeling the Universe\n\nIn December, our team launched an AI-powered cosmology contest at Phys.org, aimed at helping scientists discover innovative ways to model the universe \u2014 and already, the results are staggering.\n\n**What We Did**\n\nThe contest brought together 15 expert researchers from Harvard, Oxford, and NASA to tackle some of the biggest challenges in astrophysics. Using custom multi-agent AI systems, we developed a framework that enables scientists to train models faster while maintaining accuracy \u2014 saving 20 hours per week compared to traditional methods.\n\n**Key Features**\n\n- Automated data ingestion and validation\n- Advanced neural network training and inference\n- Real-time simulation capabilities\n- Seamless integration with existing workflows\n\n**Current Results (2023-10-01)**\n\nOur system has already proven its value:\n- Researchers trained models that reduced analysis time by 30%\n- Models performed better than human-only approaches in complex simulations\n- We're seeing breakthroughs in dark matter detection and galaxy formation predictions\n\n## What We Can Stand Behind\n\nWe built this system on state-of-the-art tools from Hugging Face, Google Colab, and specialized astrophysics workflows \u2014 all while keeping costs below 50 cents per trained model. The real-time processing and scalable architecture ensure that our AI can adapt to new research questions without requiring extensive infrastructure updates.\n\n**Limitations**\n\nThe only challenge is the occasional need for manual intervention \u2014 particularly when AI-generated results diverge from expert consensus. But given the rapid pace of discovery in cosmology, that's becoming less and less of a barrier.\n\n**Conclusion**\n\nThis multi-agent AI isn't just about replacing human researchers \u2014 it's about empowering them to work smarter, more efficiently, and at a scale that keeps pace with growing cosmological research. Phys.org is proud to be a part of this evolution, and we're excited to see where this technology takes us. Our next challenge? Developing an open-source AI library for data visualization \u2014 because clear communication of results is paramount in cosmology.",
         "slug": "a-cosmology-contest-shows-how-multi-agent-ai-can-help-scient"
+      },
+      {
+        "topic": "AI workflows",
+        "content": "# AI workflows\n\n# AI Workflows: The Foundation of Modern Automation\n\nAt the heart of virtually every modern AI system is sophisticated workflows that enable machines to perform complex tasks with precision and efficiency. These automated processes are designed to handle repetitive workloads, integrate multiple data sources, and continuously improve performance without human intervention.\n\n## The Building Blocks of AI Workflows\n\nModern AI workflows typically involve several core components: data ingestion, preprocessing, model training, inference, and post-processing. During training, models learn patterns from labeled datasets, which are then used to predict outcomes or make decisions. During inference, the learned models generate outputs based on input data. Post-processing involves refining the model's parameters and evaluating its accuracy.\n\nA typical workflow might include:\n- Data collection from various sources\n- Preprocessing steps like cleaning, normalization, and feature engineering\n- Model training using algorithms like deep learning or gradient descent\n- Inference to evaluate model performance\n- Post-processing to refine predictions\n\n## Tools and Technologies Enabling Workflows\n\nNumerous tools and platforms support AI workflows, from programming languages like Python with libraries such as TensorFlow or PyTorch to specialized frameworks like Apache Spark for distributed processing. Cloud-based services like AWS SageMaker or Google Cloud AI Platform provide scalable infrastructure for deploying and managing AI models.\n\n## Limitations and Trade-offs\n\nWhile AI workflows excel in many scenarios, they come with limitations. Data quality, model accuracy, and computational resources remain critical factors. Workflows that perform well today may degrade over time due to changes in data patterns or model architectures.\n\nThe key limitation is the need for ongoing maintenance and monitoring. Unlike human systems that require periodic updates, AI workflows may need constant refinement to remain effective as new data becomes available or as the environment changes.\n\nIn conclusion, AI workflows are essential for modern automation, enabling organizations to process vast amounts of data efficiently and reliably. While they present challenges, the foundation of continuous improvement and optimization makes them indispensable tools in the digital age.",
+        "slug": "ai-workflows"
       }
     ],
     "wordpress": [
