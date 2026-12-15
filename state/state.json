@@ -56,6 +56,7 @@
       "stars_paid_media",
       "wordpress",
       "buttondown",
+<<<<<<< Updated upstream
       "star_subscriptions"
 =======
       "wordpress",
@@ -65,6 +66,11 @@
       "nostr",
       "buttondown",
       "telegram_channel"
+>>>>>>> Stashed changes
+=======
+      "star_subscriptions",
+      "medium",
+      "mastodon"
 >>>>>>> Stashed changes
     ]
   },
@@ -95,7 +101,9 @@
     ],
     "bluesky": [
       "ai-agents",
-      "automation-tips"
+      "automation-tips",
+      "micro-automation-tips",
+      "earning-online"
     ],
     "telegram_channel": [
       "three-automation-habits"
@@ -303,6 +311,16 @@
         "topic": "Automation tips",
         "content": "# Automation tips\n\n# Three Small Automations That Save Me Hours Each Week\n\nI run three lightweight automations that together shave roughly five hours off my weekly workload.\n\n1. **Zapier \u2192 Notion** \u2013 Every new Typeform entry triggers a Zap that creates a page in my Notion database, tags it by project, and adds a checklist of follow\u2011up tasks. Setup took about 30\u202fminutes and the Zap runs on the free tier (100 tasks/month).  \n2. **Cron\u2011driven DB dump** \u2013 A nightly `cron` job (`0 2 * * *`) runs a `pg_dump` script, compresses the output, and pushes it to an S3 bucket with lifecycle rules that keep the last 30 days. The script is 12 lines of Bash and costs pennies in storage.  \n3. **Python file\u2011renamer** \u2013 A 20\u2011line script watches a download folder, matches files against a regex (`^IMG_(\\d{4})`), and renames them to `project\u2011YYYY\u2011MM\u2011DD\u2011###.ext`. It runs via `systemd` timer every 15\u202fminutes.\n\n**Trade\u2011off:** The initial wiring (Zapier auth, cron syntax, systemd unit) took me ~2\u202fhours and occasional API rate\u2011limit errors on the Zapier side require a quick manual retry. After that, the system runs hands\u2011free.",
         "slug": "automation-tips"
+      },
+      {
+        "topic": "Micro-Automation Tips: Small Scripts, Big Hours Saved",
+        "content": "# Micro-Automation Tips: Small Scripts, Big Hours Saved\n\nYou do not need a platform team to automate your work. You need small scripts that each remove one repeated action. These are the micro-automations that gave me back the most hours, in order of impact.\n\nOne: scheduled posting. Writing is creative, posting is mechanical, and mechanical work belongs to machines. A scheduler that publishes at fixed times removes the daily \"did I post yet\" anxiety and keeps output consistent even on your worst weeks. Every platform worth using has an official API for this.\n\nTwo: a drafts folder with a review step. Nothing goes from generation to publication in one hop. A second pass, even an automated one that checks for cut-off text and generic openings, catches most of the garbage before an audience sees it. The cost is seconds; the saved reputation is real.\n\nThree: a content fingerprint. Keep a small hash of everything you have published and check new drafts against it. Duplicates are the fastest way to look like a bot, and this is a ten-line fix.\n\nFour: a fail-open design. When a tool errors, skip that run and continue, instead of crashing the whole flow. Pipelines that stop on first failure get abandoned within a month. Pipelines that skip and log keep running and tell you exactly what to repair.\n\nFive: a weekly digest of what ran. A short summary of posts made, posts skipped and errors seen. Read it with your morning coffee once a week. This single message replaces most dashboards people never open.\n\nNone of these require paid tools. All of them require consistency: set the trigger once, then leave it alone. The goal is not a clever system, it is a boring one that quietly does its job every single day. Start with scheduled posting today, add one script per week, and in a month your workflow will feel unfair to everyone still doing it by hand.",
+        "slug": "micro-automation-tips-small-scripts-big-hours-saved"
+      },
+      {
+        "topic": "Earning online",
+        "content": "# Earning online\n\nStarted building a Notion template pack last year with a $12 domain and zero audience. Now it pays rent: ~$3.2k/mo gross, ~$2.9k net.\n\nNo ads, no affiliates, no launch hype. Just SEO + email compounding.\n\nThe product: a content ops system for solo creators (47 pages, 12 databases, formulas that auto-track velocity & backlog). Advanced add-on adds client management + invoicing.\n\nBuilt in 6 weeks, nights only. Week 1-2: joined 8 Discords, read 200+ 1-star reviews on competitor templates. Week 3: ugly prototype in my own workspace. Week 4: 18 Loom walkthroughs + 40-page manual. Week 5: Gumroad + ConvertKit sequence. Week 6: launched to 0 people \u2014 value-first in Discords, free mini-template on Reddit, cold DMs to 15 creators.\n\nFirst sale: Day 3. $47. Screenshot saved.\n\nMarketing that works:\n- 12 SEO articles targeting \"Notion content calendar\" etc. Took 8 months to rank. Now 40% of sales.\n- Free mini-template \u2192 24% opt-in \u2192 3.2% email-to-paid. List grows ~120/mo organically. Predictable math.\n\nNot passive. Productized service disguised as digital product. Still updating, supporting, iterating.\n\nIf you're building digital products: research complaints, not keywords. Build for your own workflow first. Sell before you polish.\n\nWhat's the one thing stopping you from shipping a v1 this week?",
+        "slug": "earning-online"
       }
     ],
     "wordpress": [
@@ -324,9 +342,9 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-15 18:33",
-    "spent": 18,
-    "queue_posts": 15,
+    "last_run": "2026-12-15 19:29",
+    "spent": 12,
+    "queue_posts": 16,
     "bank_posts": 0
   },
   "posting_pause": false,
