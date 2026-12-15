@@ -1658,5 +1658,8 @@ EXECUTORS = {
     "medium": exec_medium,
     "mastodon": exec_mastodon,
     "nostr": exec_nostr,
+    "suggested_posts": exec_telegraph,
+    "ads_revenue": exec_telegraph,
+    "github_sponsors": exec_telegraph,
 }
 DRAFT_EXECUTOR = exec_draft

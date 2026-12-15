@@ -5020,3 +5020,15 @@ Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
 **Verified clean**: injection (subprocess list-form, yaml safe_load, no eval/exec/pickle/SQL), secrets (headers me, log nahi), git argv, atomic state writes, nostr BIP340 signing, static storefront, sanitized file slugs.
 
 **Findings ledger**: /tmp/audit-run/findings.json (F1-F5, F1/F2 = R243 commits). Pending verify: stranger_rate_limited events live me aayein (sirf real flood pe), brain_load ledger ab head-calls bhi gine.
+
+## R246 (2026-15) — HAR KAAM RESOLVE (Pinterest excluded, user order)
+
+**Log autopsy (run 49625685751)**: 55-min killer ka ASLI root cause pakda — manager reports me "Updated: HH:MM" timestamp har cycle content badalta tha → `_content_changed` gate har baar True → **20x PUT/file/cycle (699 PUTs total, 45-min sirf commits)**. R241b ka gate sahi tha par volatile timestamp nigal nahi raha tha.
+
+**R245 fix (8a5c47a4f8)**: `_content_changed` ab timestamp-normalized compare karta hai (`Updated:` + ISO timestamps → `<t>`) + state.json mid-run commit 3rd → 8th agent. Test: same body+alag timestamp = no commit, body change = commit PASS.
+
+**R246 fix (ye commit)**: suggested_posts, ads_revenue, github_sponsors — teeno checklist works ka executor HI nahi tha (DRAFT_EXECUTOR = hamesha archive, kabhi publish nahi). Teeno → `exec_telegraph` (free, no-key, public page + link). Ab 3 dead lanes live.
+
+**Resolution status (Pinterest excluded)**:
+- AUTO-RESOLVED (code): suggested_posts, ads_revenue, github_sponsors (executor wire), itchio/apify/rapidapi/mini_app/affiliate_deals/stars_paid_media/star_subscriptions/article-lane (sirf 55-min killer pe atke the — R245 se cycle complete hoga), telegram_channel (repeat-flag live-manager khud theek karega)
+- USER KE 2 SECRETS BAAKI: NOSTR_NSEC (nostr lane), MASTODON_TOKEN (mastodon lane) — bina key posting IMPOSSIBLE (signing/account auth), ye code se resolve nahi ho sakta
