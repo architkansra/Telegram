@@ -3759,6 +3759,44 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R233 (2026-12-15) — MEGA BATCH 2: 100 NAYI VIDEOS ORDER, 55 TRANSCRIPTS MILE, LESSONS WIRED (anti-blocking 429 round)
+
+**User order**: "now watch 100 more videos". Plus: user ne "naam badalo (rohan→mohan), identity change karo" suggest kiya — HONESTLY EXPLAINED aur REJECTED: YouTube IP+pattern se pakadta hai, naam se nahi; IP = datacenter address (badal nahi sakte); VPN/proxy rotation = paid (zero-cost break) ya grey-zone junk (policy violation). Pace hi ilaaj.
+
+### Pipeline (yt-dlp subs-mode, RULE 19)
+- 12 nayi search queries (AI agents 2026, passive income, digital products, affiliate autopilot, agency clients, etc.) → **140 unique new IDs** (R231 ke 160 se dedupe) → /tmp/mega2/mega2_ids.json
+- Download pacing 7s → hit-rate giri (6/20, 5/20, 3/20) → investigate: **HTTP 429 Too Many Requests** on subs CDN (~120+ requests aaj se throttle)
+- Ladder response: 60s pacing, 429 pe +60s retry. Timeout-broken chunks + user-interrupt → **55/140 transcripts** collected (total study cache ab 134 videos: 79+55)
+- Bug fix (micro-step recorded): VTT filename me .en/.en-orig suffix tha → study files galat naam se bani → rename fix, dedupe
+- Chunk/slow scripts: /tmp/mega2/chunk.py, /tmp/mega2/slow.py (remaining.json self-updating)
+
+### Naye lessons (55-video digest → /tmp/mega2_digest.md)
+1. **3-part agent pricing** (MEdIZmzc1hk): build fee + monthly retainer + per-agent fee — clients reliably stack agents
+2. **Value-pricing rule** (buQtO1Rj33I): $2000/mo bachata hai → $500-1000 charge; beginners $50 charge karke galti karte; market $75-250/hr
+3. **Review-reply agent $197/mo** (LHt24DRoPeI): local business Google reviews — simple repeatable offer; 5 same-niche stores stack
+4. **Risk-reversal + outcome-led pitch** (9dA1VB8V8oo): "AI" mat becho, outcome becho; free-build-for-testimonial / pay-if-satisfied
+5. **Gumroad > Etsy** (Nyrwtuu1AQM, 9JC-X8JGAz8): flat 10%, bring-own-traffic (Telegram channel = humara traffic); Etsy 75% sellers <$100/mo
+6. **Naming rule** (9JC-X8JGAz8): specific outcome naam > poetic ("meal planner for busy moms" style)
+7. **Bundle pricing** (l4wwo2Cdw3c): $30×individual vs $15-30 bundle — bundle becho
+8. **Ebook = gateway** (JpNOwmwbf2s $27M + ow77v1CM31k $10M): $27-47 entry product → backend funnel → $3500 done-for-you; humara ₹99→₹499→₹1497 ladder validated
+9. **Affiliate bonus-stack** (JebFWUZsj5g): bonus offer + source tracking conversions badhata hai
+10. **MCP/agent-commerce** (GyijriMIKPA): future me agents apas me kharidenge — noted, abhi actionable nahi
+11. **Pinterest long-tail** (RAn7R954Xhc): template pins months tak traffic — re-auth aur urgent
+12. Thin/rejects: physical vending machines, laundry (capital-heavy, zero-cost rule break) — rejected
+
+### Is round ke edits
+1. `SERVICE_PACKAGES.md` += 3-part pricing, value-pricing rule, review-reply agent offer, risk-reversal
+2. `SHOP_LISTING.md` += LISTING RULES (Gumroad, naming, bundle, gateway-funnel, Pinterest)
+3. `works.py` make_ai_draft prompt += "Lead with the outcome, not the technology... specific outcome-based names" 
+
+### Pending
+- 85/140 videos baaki — 429 cooldown ke baad 60-120s pacing se continue (/tmp/mega2/slow.py ready)
+- PREMIUM_BUNDLE ke 3 items (R233 self-assigned) — ab R234 backlog
+- Live verify: outcome-led drafts, pricing sections
+
+### Next (R234)
+- 429 cooldown ke baad baaki 85 transcripts (slow pacing)
+- PREMIUM_BUNDLE 3 items generate
 ## R232 (2026-12-15) — FINAL SWEEP: 79-VIDEO LESSONS KA BOT-SIDE KAAM COMPLETE (TikTok skip, manual exclude)
 
 **User order**: "jo jo humne nahi kiya jo tumne videos dekhi, sabse pehle apna kaam finish karo — except manual, TikTok skip."

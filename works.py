@@ -236,7 +236,10 @@ async def make_ai_draft(work: Work, topic: str) -> str:
         "are the #1 organic/affiliate driver. Structure headings and give "
         "direct quotable answers so AI answer engines can cite them (AEO). "
         "When recommending deal/affiliate tools, prefer programs with "
-        "recurring commissions over one-time payouts."
+        "recurring commissions over one-time payouts. Lead with the "
+        "outcome, not the technology - 'save 20 hours a week' beats "
+        "'uses AI'. Use specific outcome-based names and concrete "
+        "numbers over generic or poetic phrasing."
     )
     context = f"\n\nCurrent research from our trend radar:\n{brief}" if brief else ""
     prompt = (

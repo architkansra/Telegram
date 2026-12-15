@@ -54,3 +54,24 @@ Pitch ek line me: *"Main aapke business ka content+follow-up engine chalata hoon
 ## PRICING RULES ADDENDUM (R231)
 - RPM arbitrage soch: same mehnat, 3-4x revenue niche choice se (finance/AI/business niches top)
 - List posts ("best X for Y") = #1 lead magnet format — GUIDE ka bhi ek list-post landing page ban sakta hai
+
+## OPTION A UPGRADE — 3-PART PRICING (R233 batch, MEdIZmzc1hk)
+Ek clean structure jo successful clients reliably repeat karte hain:
+1. **Build fee** (one-time, pehla agent) — setup ka paisa
+2. **Monthly retainer** (monitoring + upgrades) — AMC
+3. **Per-agent fee** (jab wo 2nd, 3rd agent maange) — clients reliably stack karte hain
+
+## VALUE-PRICING RULE (R233 batch, buQtO1Rj33I)
+- Formula: **agent jo $2000/mo bachata hai → $500-1000/month charge** (10-25% of value)
+- Beginner galti: $50 charge karna jab agent 20 hrs/week bachata hai. Kabhi mat karo.
+- Freelance market rate: **$75-250/hour** (AI-skilled)
+
+## CONCRETE OFFER — Review-Reply Agent $197/mo (R233 batch, LHt24DRoPeI)
+Local business ke Google reviews ka professional auto-reply agent. Simple, sellable, repeatable:
+- Niche stack: 5 stores same niche me = templates repeat, retainers add up
+- Pitch: "Aapke har review ka pro reply 10 min me, automatic — $197/mo"
+
+## RISK-REVERSAL (R233 batch, 9dA1VB8V8oo: "lead with outcome, not AI")
+- Pitch me "AI" mat becho — **outcome becho** (follow-ups automate, onboarding smooth, reporting zero-effort)
+- First client options: free build in exchange for testimonial / money-back guarantee / pay-if-satisfied
+- Ye humare lead-magnet funnel se seedha match: CTA → free value → trust → sale

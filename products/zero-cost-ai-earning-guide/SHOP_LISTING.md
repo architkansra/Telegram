@@ -38,3 +38,10 @@ Written by the operator of a live system, not a researcher. Every number in this
 - Ladder: **₹99 launch** (pehli 50 copies) → **₹249** → **₹499 premium** (cheatsheet + templates + 30-day checklist add-ons ke saath)
 - Upsell rule: premium = "solution" nahi sirf "template" — bundle se value badhao
 - Free value → premium upsell funnel: FREE chapter/cheatsheet → GUIDE → premium bundle
+
+## LISTING RULES (R233 batch: 55-video study — Gumroad/Etsy lessons)
+- **Platform**: Gumroad flat 10% fee, bring-your-own-traffic model (humara Telegram channel = traffic source ✅). Etsy me 75% sellers $100/mo se kam kamate hain aur built-in traffic ke bina doobte hain — Gumroad + Telegram funnel behtar.
+- **Naming rule**: specific outcome-based naam > poetic naam. "Weekly meal planner for busy moms" poetic naam se zyada bikta hai. Humara: "Zero-Cost AI Earning System" ✅ specific.
+- **Bundle pricing**: individual items $30 alag-alag vs bundle $15-30 ek saath — bundle hi becho (perceived value up, decision friction down).
+- **Ebook = gateway product**: $27-47 ebook sirf entry hai — asli paisa backend funnel me ($3500 done-for-you tier, ow77v1CM31k: $10M seller lesson). ₹99 guide → ₹499 bundle → ₹1497+ service ladder isi pattern par hai.
+- **Pinterest long-tail**: template/printable pins weeks-months tak traffic laate hain — Pinterest lane re-auth priority.
