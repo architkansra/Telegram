@@ -21,7 +21,8 @@
     "buttondown": 1797254816.0877218,
     "star_subscriptions": 1797254816.0877218,
     "suggested_posts": 1797331017.891194,
-    "ads_revenue": 1797331017.891194
+    "ads_revenue": 1797331017.891194,
+    "teepublic": 1797331017.891194
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -43,7 +44,8 @@
       "telegraph": 1,
       "stars_paid_media": 1,
       "suggested_posts": 1,
-      "ads_revenue": 1
+      "ads_revenue": 1,
+      "teepublic": 1
     },
     "posted": {
       "social": 1,
@@ -55,7 +57,9 @@
     "failed": {
       "hashnode": 1
     },
-    "draft": {},
+    "draft": {
+      "teepublic": 1
+    },
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pb45yqfg2p",
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-1dg2",
@@ -68,7 +72,8 @@
       "devto": "2026-12-15T10:40:54Z",
       "bluesky": "2026-12-15T10:43:30Z",
       "hashnode": "2026-12-15T10:46:57Z",
-      "telegraph": "2026-12-15T10:54:11Z"
+      "telegraph": "2026-12-15T10:54:11Z",
+      "teepublic": "2026-12-15T10:56:04Z"
     }
   },
   "heartbeat": 1797331012.4442885,
@@ -117,7 +122,13 @@
     "buttondown": [
       "68a45ac37a782592"
     ],
-    "pinterest": []
+    "pinterest": [],
+    "teepublic": [
+      "be1aff86b46691c1",
+      "396f181ef998f833",
+      "b36471ede09c9453",
+      "7001220ae53389ed"
+    ]
   },
   "content_bank_used": {
     "devto": [
@@ -175,7 +186,13 @@
     "buttondown": [
       "the-evergreen-weekly-automation-ideas-that-do-not-expire"
     ],
-    "pinterest": []
+    "pinterest": [],
+    "teepublic": [
+      "even-ai-agents-get-distracted-by-video-games-study-finds-the",
+      "triaging-the-liability-navigating-ai-related-harms-in-clinic",
+      "exclusive-us-space-energy-and-patent-agencies-hit-by-new-ai-",
+      "openai-launches-ai-tool-allowing-users-to-control-their-comp"
+    ]
   },
   "campaign": {
     "topic": "EXCLUSIVE: US space, energy and patent agencies hit by new AI hacking wave, data shows - Reuters",
