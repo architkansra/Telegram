@@ -3759,6 +3759,25 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R234 (2026-12-15) — PREMIUM BUNDLE COMPLETE: 3 ITEMS GENERATE (₹499 tier ab poora ready)
+
+**User order**: "continue" → R233 backlog deliver kiya.
+
+### 3 naye files (products/zero-cost-ai-earning-guide/)
+1. **30-DAY_CHECKLIST.md** — 4-week day-by-day roadmap (Week 1 foundation, Week 2 posting engine, Week 3 money layer, Week 4 scale+proof) + 3 golden rules; honest-contract tone GUIDE ke saath match
+2. **TEMPLATE_PACK.md** — 10 copy-paste prompts (niche research, product outline, shop listing, sales page, email sequence, lead magnet, AEO list-post, free-audit Loom script, client pitch DM, weekly audit) + usage rules (edit-your-output, verify-numbers, one-prompt-one-job)
+3. **BRAIN_SETUP_GUIDE.md** — 20+ providers, AMAR filter table (free tier/refill/stable/no-card), Day-1/2/3 setup order (Gemini, Groq, OpenRouter, SambaNova, Jina → NIM, Cohere, Cloudflare, Z.ai, GitHub Models, ModelScope → Sarvam, Typhoon, Pollinations, OVH...), keyless emergency layer (kilo/llm7...), routing table, zero-card rule
+- Content real repo knowledge se: _ROTATION/_VOTERS/_RESERVE_BRAINS (llm.py) + config.py keys se verify — sarvam-105b model name current
+
+### PREMIUM_BUNDLE.md status flip
+- Items 3-5 🔜 → ✅ READY (R234). ₹499 tier ab poora: GUIDE + CHEATSHEET + CHECKLIST + TEMPLATE_PACK + BRAIN_SETUP_GUIDE
+
+### Ladder ab complete
+₹99 (GUIDE) → ₹249 (GUIDE+checklist) → ₹499 (poora bundle) — sirf Gumroad upload + SHOP_LINK secret baaki (manual 13a)
+
+### Next (R235)
+- 429 cooldown ke baad mega-batch-2 ke baaki 85 transcripts (/tmp/mega2/slow.py)
+- Live verify: outcome-led drafts, funnel lanes
 ## R233 (2026-12-15) — MEGA BATCH 2: 100 NAYI VIDEOS ORDER, 55 TRANSCRIPTS MILE, LESSONS WIRED (anti-blocking 429 round)
 
 **User order**: "now watch 100 more videos". Plus: user ne "naam badalo (rohan→mohan), identity change karo" suggest kiya — HONESTLY EXPLAINED aur REJECTED: YouTube IP+pattern se pakadta hai, naam se nahi; IP = datacenter address (badal nahi sakte); VPN/proxy rotation = paid (zero-cost break) ya grey-zone junk (policy violation). Pace hi ilaaj.
