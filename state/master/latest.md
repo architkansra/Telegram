@@ -1,21 +1,21 @@
-📊 MASTER REPORT — 15 Dec 2026, 18:58 IST (har ghanta, sab merged) | build e5c107d
+📊 MASTER REPORT — 15 Dec 2026, 19:30 IST (har ghanta, sab merged) | build e32ca34
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
    • Aaj posted: 5 | failed: 2
-   • 🧮 Engines: bot 28m | fill ? | posting ON
-   • 📦 Tanki: queue 5 + bank 18 fresh
+   • 🧮 Engines: bot 3m | fill 3m | posting ON
+   • 📦 Tanki: queue 16 + bank 23 fresh
    • 🧠 Brains zinda: 9/31 (cooldown me 22)
-   • 💣 Bombs 24h: 309 | Manual: 11
+   • 💣 Bombs 24h: 338 | Manual: 12
    ⚠️ ACTION:
-      → manual kaam 11 pending (neeche list)
+      → manual kaam 12 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (28 min pehle run)
-⚙️ Last Actions: in_progress, 36 min pehle
-🔁 Runs 24h: 0 ok / 24 fail / 5 cancel (24h) - 🔴 failures dekho
+🤖 Bot: ALIVE (3 min pehle run)
+⚙️ Last Actions: in_progress, 13 min pehle
+🔁 Runs 24h: 0 ok / 23 fail / 6 cancel (24h) - 🔴 failures dekho
 ⏳ Queued: 0
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
@@ -23,18 +23,18 @@
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
 🧠 Brain 24h: sab theek ✅
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky)
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 309 errors (brain x115, no_draft x49, auditor x48) - auto-heal/repost cycle me
+🧯 Error budget (24h): 338 errors (brain x126, no_draft x55, auditor x48) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
-   ⚠️ pending manual kaam: 11 (/reminders se list)
+   ⚠️ pending manual kaam: 12 (/reminders se list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -101,23 +101,31 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: koi error nahi (24h) ✅
+💣 BOMBS 24h: 60 total - brain x28, no_draft x14, telegraph x3
+   events: draft_retry x100, emergency_bank x16, gate_bridge x16, ready_queue_fill x14, campaign_join x8
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 0/0 works full process follow kar rahe hain
+Score: 10/10 works full process follow kar rahe hain
 Violations: 0 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👁️ ACCOUNT WATCHER (har account ka error/duplicate nazar):
-Accounts: 0 checked
+Accounts: 10 checked
 Issues: 0 aaj (delete/fix-repost reminders pending_manual me add)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
+Works: 4 total (round-robin, har work ~2 ghante me peek hota hai)
+Orders: 3 fix/delete (bombs + reminders me bhi gaye)
+
+🔴 Theek-karo/hatao orders:
+- [telegraph]: FIX (broken): The article ends abruptly with an incomplete sentence (“Pick one category, run it for ninety”) indicating it wa
+- [devto]: FIX (broken): The post text ends abruptly with 'Start with two platforms, n' without completing the sentence or paragraph.
+- [telegram_channel]: FIX (robotic): The post reads like a generic bot description ('100% hands-free system', 'automated earning') rather th
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -128,27 +136,27 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 18:58 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 6/33 | Round: 161
+Updated: 19:30 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 5/33 | Round: 161
 
-### zai
-1. Pre-posting automated content validation guard jo grammar, facts aur platform-specific rules ko check kare bina human intervention ke.
-2. Cross-platform consistency checker jo duplicate content detect kare aur har platform ki specific requirements ko verify kare.
-3. System health monitor jo APIs, account status aur 30-minute cycles ko real-time mein track kare aur automatically failed posts ko rollback kare.
-Sabse broken abhi: manager reports mein inconsistency - 3 reports fresh hain (0 min) lekin master report 26 min purani hai, isse coordination issue ho raha hai.
-### kilo
-1. Pre-post asset & token health check: har publish se pehle auto-verify karein ki sab links/images 200 return kar rahe hain aur API tokens valid hain; fail hone par work skip ho aur Telegram alert jaye, bina kisi manual step ke.
-2. Auto content-safety + dedup guard: post hone se pehle ek LLM/regex scanner profanity, brand-gali ya duplicate content check kare; match hone par post auto-quarantine ho, sirf clean content publish ho.
+### apillmfree
+1. Implement a mandatory "Dry-Run" phase where the bot simulates the post (checks token expiry, API rate limits, and content length) before the actual API call, failing the tick if the simulation fails.
+2. Add a "Duplicate Content" check against the last 50 posts in the same account to prevent spam filters from flagging or rejecting identical or near-identical content.
+3. Integrate a "Post-Verification" hook that immediately fetches the post URL after publishing to confirm a 200 OK status, marking the work as failed if the URL is unreachable or returns an error.
+Most broken right now: The lack of immediate post-verification means failed posts (due to transient API errors or bans) are silently counted as successful, leading to inaccurate reporting and potential account health issues.
+### blockrun
+1. Pre-post fingerprint guard: hash every draft and block auto-post if it matches any content from the last 7 days across blogs/social, so duplicates never go live.  
+2. Live link preflight: 2 minutes before posting, a headless bot hits every URL/image/affiliate link in the draft; any 404/403/timeout auto-holds that work and pings Telegram.  
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 11 items (2 remind hone wale)
+🔔 PENDING MANUAL: 12 items (3 remind hone wale)
+   • [fix_order] [live:telegram_channel] Rewrite the post to specifically discuss the study finding that AI
    • [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN
-   • [fix_order] [live:telegraph] Remove the self-referential AI note and promotional footer; rewrite the s
-   • [fix_order] [live:devto] Complete the sentence and the rest of the post content before publishing.
+   • [fix_order] [live:telegraph] Edit the post to restore the missing content and ensure it ends with a co
+   • [fix_order] [live:devto] Complete the final sentence and ensure the post ends with a proper conclusion
    • [setup] medium: setup/secret fail - secrets missing: MEDIUM_TOKEN
    • [key] medium: secret MEDIUM_TOKEN missing - add karo
-   • [key] mastodon: secret MASTODON_TOKEN missing - add karo
-   +5 more (/reminders)
+   +6 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
