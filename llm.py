@@ -1184,9 +1184,12 @@ async def _rotated_head(messages: list, temperature: float, max_tokens: int) -> 
     if not _cooldown_ok(name):
         return ""
     try:
-        return await _BRAIN_CALLS[name](messages, temperature, max_tokens) or ""
+        text = await _BRAIN_CALLS[name](messages, temperature, max_tokens) or ""
+        _record_call(name, ok=bool(text))
+        return text
     except Exception as exc:
         logging.warning("rotated head fail (%s): %s", name, type(exc).__name__)
+        _record_call(name, ok=False)
         return ""
 
 

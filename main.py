@@ -1072,6 +1072,32 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         errorbox.record_error("telegram_cmd", f"/{cmd} fail (run-once): {type(exc).__name__}: {str(exc)[:120]}")
 
 
+STRANGER_MSG_CAP = 10
+
+
+def _stranger_allow(update) -> bool:
+    chat = getattr(update, "effective_chat", None)
+    if chat is None or getattr(chat, "id", None) is None:
+        return False
+    state = state_store.load()
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    entry = (
+        state.setdefault("stranger_msgs", {})
+        .setdefault(str(chat.id), {"date": today, "n": 0})
+    )
+    if entry.get("date") != today:
+        entry.update({"date": today, "n": 0})
+    if int(entry.get("n", 0)) >= STRANGER_MSG_CAP:
+        state_store.save(state)
+        errorbox.record_event(
+            "security", "stranger_rate_limited", f"chat {chat.id} ne aaj ka {STRANGER_MSG_CAP}-msg cap khatam kiya"
+        )
+        return False
+    entry["n"] = int(entry.get("n", 0)) + 1
+    state_store.save(state)
+    return True
+
+
 async def process_update(update: Update, bot) -> None:
     if update.callback_query:
         query = update.callback_query
@@ -1100,6 +1126,8 @@ async def process_update(update: Update, bot) -> None:
         if text.startswith("/"):
             await _dispatch_command(update, bot, text)
         else:
+            if not _is_owner(update) and not _stranger_allow(update):
+                return
             await _maybe_lead_magnet(update, bot, text)
             await _maybe_conversion(update, bot, text)
             await _maybe_shop(update, bot, text)

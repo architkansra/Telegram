@@ -5006,3 +5006,17 @@ Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
 **Pending verify (agli bot run)**: security events sirf real strangers pe aayein; owner ke saare commands/buttons pehle jaise chalain; BUY test kaam kare.
 
 **R243 addendum (usi commit ke turant baad)**: `_owner_chat_id()` → `_owner_chat_ids()` set — config.CHAT_ID (channel ho sakta hai) + state-registered personal chat DONO owner. Warna agar CHAT_ID secret channel ID hota to owner khud apne DM commands se lockout ho jata (bricked bot edge-case). Tests: multi-owner (personal + channel dono pass, stranger fail, no-owner = sab fail) — PASS.
+
+## R244 (2026-12-15) — FULL SECURITY AUDIT PIPELINE (cloudflare/security-audit-skill, full-power run) — 2 naye fixes
+
+**Run**: skill ka poora unit-review pipeline chalaya — advise.cjs → plan-units.cjs (9 units, 62 files) → build-packet.cjs (9 packets, 19.3k lines) → attack classes (injection, access control, resource/file, crypto/secrets, AI-LLM action binding, resource exhaustion) → har unit ki deep review → findings.json (5 records) + FINAL-REPORT.md (/tmp/audit-run).
+
+**F3 (low, FIXED): stranger DM quota burn** — non-owner text pe brain calls bina limit the. Fix: `_stranger_allow()` — 10 msg/din/chat (state-persisted, date reset), owner exempt, funnel users ke liye 10/din kaafi. process_update ke public-text path pe gate. Tests: cap/reset/per-chat isolation PASS.
+
+**F4 (low, FIXED): brain usage ledger me head-call missing** — `brain()` ka pehla call `_rotated_head` se jata tha aur `_record_call` hota hi nahi tha → 40-calls/brain/day budget under-count → ek brain pe extra load. Fix: `_rotated_head` me success+fail dono pe `_record_call`. (LLM rotation accounting ab sahi.)
+
+**F5 (needs_validation)**: `_parse_verdict` bare-substring "reject" pe fire karta hai — negated phrasing ("nothing to reject") false-reject de sakta hai. Live gate events dekh ke tabhi change karenge (gate behavior risky hai bina evidence ke).
+
+**Verified clean**: injection (subprocess list-form, yaml safe_load, no eval/exec/pickle/SQL), secrets (headers me, log nahi), git argv, atomic state writes, nostr BIP340 signing, static storefront, sanitized file slugs.
+
+**Findings ledger**: /tmp/audit-run/findings.json (F1-F5, F1/F2 = R243 commits). Pending verify: stranger_rate_limited events live me aayein (sirf real flood pe), brain_load ledger ab head-calls bhi gine.
