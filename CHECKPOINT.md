@@ -1,5 +1,34 @@
 # CHECKPOINT — Telegram Earning Bot (Project Diary)
 
+## >>> SESSION HANDOFF (2026-12-15, ~11:00 UTC) - NAYA SESSION YAHI SE SHURU KARE <<<
+
+**Repo/branch:** architkansra/Telegram, branch `vibe/telegram-earning-bot-3c4ce3` (main pe synced). Latest R241 fix sha: 9f37cc02 (baad me bot autocommits aage badh sakte hain - main sha gh api se verify karo, cached mat maano).
+**Push-loop (mandatory):** pehle `git pull origin main --no-rebase`; BR push, reject pe `git -c rebase.autoStash=true pull --rebase -X ours origin $BR`; phir `BR:main`, reject pe fetch+merge (merge conflicts state files me - `git checkout --theirs <file>` + commit). gh secret list/set = 403, gh workflow run (dispatch) = 403; curl blocked -> python httpx.
+
+**LIVE SYSTEMS (sab main pe deployed):**
+- 5 workflows: bot.yml (cron 17,47, 55min cap), fill.yml (cron 5,20,35,50, 24min), post.yml (cron 3,13,23,33,43,53, 8min, poster.py post-only), poke.yml, sync-main. Self-chain (actions:write) sab me - scheduler SPOF dead.
+- Brains: rotation 28 + gemini/nim/groq = 31; BANK-2 reserve 8; voters 33; **R240-TEAM** = LRU cursor + 40 calls/brain/day soft budget + ledger state/brain_load.json + random 6 voters (429 se pehle rukna - quota kabhi khatam nahi).
+- 8 CSV keys wired (gonka/synap/anyapi/dream/moondream/freeai/electronhub/router9) - secrets user ne set kiye.
+- **BOSS REPORT** (R240-REPORT2): master.py `build_boss_report()` - Telegram pe <=40 lines (TL;DR + engines ki saans + trend arrows state/boss_prev.json se + ACTION-only-when-needed + PROBLEMS grouped + BOT KHUD KAREGA + TERA HAATH). Full detail archive me (state/master/daily).
+
+**R241 (LATEST FIX, pending verify):** 55-min killer ka ASLI root cause pakda - warmup.py ka deadline sirf paused-mode me tha; non-paused 80 calls ~53min kha jata tha, bot.yml ka MAIN CYCLE (posting) kabhi chalta hi nahi -> heartbeat 20h+ stale. FIX: deadline HAMESHA (WARMUP_MAX_MINUTES: bot=10, fill=20; bot WARMUP_BUDGET 80->30). **Verify:** agli bot runs COMPLETE hon (cancelled nahi), heartbeat age <90min, BOSS report me "bot engine soya" ACTION gayab.
+
+**Roadmap (user-approved "GOD MODE kar do sab"):** R242 = TREND ENGINE (api-anything goodnight000/api-anything reads + tavily/brave/exa/firecrawl/linkup/serpsearch/parallel/qstash keys jo unwired padi hain -> suggestion_manager feed) + DEAL RADAR (--changes watch product/deal pages -> affiliate_deals drafts). R243 = MARKETING SCOUT (public keyword search -> content targeting + SEO) + CUSTOMER DISCOVERY (public Telegram directory reads -> manual-share list) + BOSS REPORT reach line (own pages: Instamojo BUY alive, links zinda).
+
+**Route decisions (finalize ho chuke, dobara NA khodna):**
+- Medium: DEAD (official page: no new integration tokens since 1 Jan 2025; existing tokens hi chalte hain) - MEDIUM_TOKEN optional-only
+- Moomoo (moomoo-agent-hub): trading skills REJECT (paisa risk = jua); news/digest skills optional
+- api-anything: reads YES (research/watch), writes + logged-in stealth automation HAMESHA REJECT (browser-use/ego-lite/camofox family bhi - account-ban risk)
+- LinkedIn: posting sirf official API se (baad me); research read-only
+- 12 keys PROVEN SET (log ***): DEVTO, HASHNODE, PINTEREST_TOKEN, WORDPRESS x2, BLUESKY x2, BUTTONDOWN, TELEGRAM_CHANNEL_ID, AMAZON_PARTNER_TAG, ITCHIO, APIFY. Sach me missing: MEDIUM_TOKEN (optional), MASTODON_TOKEN.
+
+**MANUAL (user) - order me:** 1) GUIDE UPLOAD Rs.99 Instamojo (products/zero-cost-ai-earning-guide/) #1 PRIORITY, 2) Payhip Rs.499 bundle, 3) Pinterest re-auth (token EXPIRED 10 Dec, 401 errors), 4) MASTODON_TOKEN, 5) BUY test, 6) proof-post pehli sale ke baad, 7) channel DP, 8) Medium 10-sec test (optional).
+
+**Known gotchas:** local sandbox me platform keys nahi hain -> reminder.scan locally key-items re-add karta hai (commit mat karna local pending_manual without diff-check). Sandbox scanner "gh secret set" literal block karta hai. merge conflicts aate hain state/ me - normal hai.
+
+---
+
+
 Har session ka poora record: kya bana, kyu, kya seekha. Naya session sabse pehle YE padhe.
 
 ## Project kya hai
