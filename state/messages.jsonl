@@ -1,6 +1,3 @@
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T12:12:25Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T12:12:35Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 23, bank total 0", "ts": "2026-12-15T12:12:55Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T12:13:14Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T12:13:14Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T12:13:14Z"}
@@ -398,3 +395,6 @@
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-15T13:28:30Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1131 chars, full 11124 archived)", "ts": "2026-12-15T13:28:33Z"}
 {"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-aut", "ts": "2026-12-15T13:35:24Z"}
+{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-W", "ts": "2026-12-15T13:38:14Z"}
+{"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "matching full article nahi mila - repair skip", "ts": "2026-12-15T13:38:15Z"}
+{"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "repeat-flag auto-delete: deleted @saanchitagents/19", "ts": "2026-12-15T13:38:19Z"}
