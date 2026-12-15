@@ -1,23 +1,10 @@
 # 🔔 REMINDER MANAGER — 2026-12-15
 
-Updated: 15:40 IST | Pending manual: 21 | Naye scan me: 17
+Updated: 16:55 IST | Pending manual: 9 | Naye scan me: 3
 
-- [key] devto: secret DEVTO_API_KEY missing - add karo (since 2026-12-15, id: key:devto:DEVTO_API_KEY)
-- [key] hashnode: secret HASHNODE_API_KEY missing - add karo (since 2026-12-15, id: key:hashnode:HASHNODE_API_KEY)
-- [key] pinterest: secret PINTEREST_TOKEN missing - add karo (since 2026-12-15, id: key:pinterest:PINTEREST_TOKEN)
-- [key] wordpress: secret WORDPRESS_SITE_URL missing - add karo (since 2026-12-15, id: key:wordpress:WORDPRESS_SITE_URL)
-- [key] wordpress: secret WORDPRESS_ACCESS_TOKEN missing - add karo (since 2026-12-15, id: key:wordpress:WORDPRESS_ACCESS_TOKEN)
-- [key] bluesky: secret BLUESKY_HANDLE missing - add karo (since 2026-12-15, id: key:bluesky:BLUESKY_HANDLE)
-- [key] bluesky: secret BLUESKY_APP_PASSWORD missing - add karo (since 2026-12-15, id: key:bluesky:BLUESKY_APP_PASSWORD)
-- [key] buttondown: secret BUTTONDOWN_API_KEY missing - add karo (since 2026-12-15, id: key:buttondown:BUTTONDOWN_API_KEY)
-- [key] telegram_channel: secret TELEGRAM_CHANNEL_ID missing - add karo (since 2026-12-15, id: key:telegram_channel:TELEGRAM_CHANNEL_ID)
-- [key] stars_paid_media: secret TELEGRAM_CHANNEL_ID missing - add karo (since 2026-12-15, id: key:stars_paid_media:TELEGRAM_CHANNEL_ID)
-- [key] star_subscriptions: secret TELEGRAM_CHANNEL_ID missing - add karo (since 2026-12-15, id: key:star_subscriptions:TELEGRAM_CHANNEL_ID)
-- [key] affiliate_deals: secret AMAZON_PARTNER_TAG missing - add karo (since 2026-12-15, id: key:affiliate_deals:AMAZON_PARTNER_TAG)
-- [key] itchio: secret ITCHIO_API_KEY missing - add karo (since 2026-12-15, id: key:itchio:ITCHIO_API_KEY)
-- [key] apify: secret APIFY_TOKEN missing - add karo (since 2026-12-15, id: key:apify:APIFY_TOKEN)
 - [key] medium: secret MEDIUM_TOKEN missing - add karo (since 2026-12-13, id: key:medium:MEDIUM_TOKEN)
 - [key] mastodon: secret MASTODON_TOKEN missing - add karo (since 2026-12-13, id: key:mastodon:MASTODON_TOKEN)
+- [setup] medium: setup/secret fail - secrets missing: MEDIUM_TOKEN (since 2026-12-15, id: user:097d8d53381b)
 - [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo (since 2026-12-11, id: expiry:PINTEREST_TOKEN)
 - [monetization] Channel subscriber-unlock monetization setup (since 2026-12-11, id: subscriber_unlock)
 - [monetization] Channel/site promotion karo (audience badhao) (since 2026-12-11, id: promotion)
