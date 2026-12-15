@@ -21,7 +21,8 @@
     "buttondown": 1797254816.0877218,
     "star_subscriptions": 1797254816.0877218,
     "suggested_posts": 1797332816.4036493,
-    "ads_revenue": 1797332816.4036493
+    "ads_revenue": 1797332816.4036493,
+    "teepublic": 1797332816.4036493
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -43,7 +44,8 @@
       "telegraph": 1,
       "stars_paid_media": 1,
       "suggested_posts": 1,
-      "ads_revenue": 1
+      "ads_revenue": 1,
+      "teepublic": 1
     },
     "posted": {
       "social": 1,
@@ -55,7 +57,9 @@
     "failed": {
       "hashnode": 1
     },
-    "draft": {},
+    "draft": {
+      "teepublic": 1
+    },
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pb45yqfg2p",
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-1dg2",
@@ -68,7 +72,8 @@
       "devto": "2026-12-15T10:40:54Z",
       "bluesky": "2026-12-15T10:43:30Z",
       "hashnode": "2026-12-15T11:10:21Z",
-      "telegraph": "2026-12-15T11:16:12Z"
+      "telegraph": "2026-12-15T11:16:12Z",
+      "teepublic": "2026-12-15T11:18:09Z"
     }
   },
   "heartbeat": 1797332810.957805,
@@ -117,7 +122,13 @@
     "buttondown": [
       "68a45ac37a782592"
     ],
-    "pinterest": []
+    "pinterest": [],
+    "teepublic": [
+      "396f181ef998f833",
+      "fc89beb95be0506e",
+      "a3da675f9009562c",
+      "8a09c92be266f9ea"
+    ]
   },
   "content_bank_used": {
     "devto": [
@@ -175,7 +186,13 @@
     "buttondown": [
       "the-evergreen-weekly-automation-ideas-that-do-not-expire"
     ],
-    "pinterest": []
+    "pinterest": [],
+    "teepublic": [
+      "triaging-the-liability-navigating-ai-related-harms-in-clinic",
+      "ai-is-a-good-scientific-tool-no-more-but-also-no-less-aeon",
+      "grameenphone-s-cio-on-making-business-sense-of-automation-tm",
+      "nvidia-offers-amazon-up-to-a-year-to-pay-for-ai-chips-ft-rep"
+    ]
   },
   "campaign": {
     "topic": "EXCLUSIVE: US space, energy and patent agencies hit by new AI hacking wave, data shows - Reuters",
