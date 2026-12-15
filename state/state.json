@@ -21,7 +21,8 @@
     "buttondown": 1797366307.611768,
     "star_subscriptions": 1797366307.611768,
     "suggested_posts": 1797366307.611768,
-    "ads_revenue": 1797366307.611768
+    "ads_revenue": 1797366307.611768,
+    "teepublic": 1797366307.611768
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -46,7 +47,8 @@
       "buttondown": 1,
       "star_subscriptions": 1,
       "suggested_posts": 1,
-      "ads_revenue": 1
+      "ads_revenue": 1,
+      "teepublic": 1
     },
     "posted": {
       "devto": 1,
@@ -59,7 +61,8 @@
       "wordpress": 1
     },
     "draft": {
-      "buttondown": 1
+      "buttondown": 1,
+      "teepublic": 1
     },
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-58lk",
@@ -74,7 +77,8 @@
       "telegram_channel": "2026-12-15T20:36:03Z",
       "telegraph": "2026-12-15T20:40:13Z",
       "wordpress": "2026-12-15T20:44:34Z",
-      "buttondown": "2026-12-15T20:47:42Z"
+      "buttondown": "2026-12-15T20:47:42Z",
+      "teepublic": "2026-12-15T20:49:34Z"
     }
   },
   "heartbeat": 1797366302.1273584,
@@ -128,6 +132,12 @@
     ],
     "buttondown": [
       "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    ],
+    "teepublic": [
+      "ai-use-is-accelerating-so-is-the-gap-between-companies-opena",
+      "wipro-s-ai-proof-research-ai-moves-beyond-pilots-enterprise-",
+      "uk-s-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-b",
+      "why-we-will-not-publish-ai-writing-the-new-atlantis"
     ]
   },
   "content_hashes": {
@@ -155,6 +165,12 @@
     ],
     "buttondown": [
       "68a45ac37a782592"
+    ],
+    "teepublic": [
+      "6ee6d54ac1b404f9",
+      "6ba0f4b8dd4fc7ef",
+      "0c6abb2b48722e5b",
+      "8db81cb2da951b50"
     ]
   },
   "campaign": {
