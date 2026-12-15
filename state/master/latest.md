@@ -1,25 +1,25 @@
-📊 MASTER REPORT — 15 Dec 2026, 19:30 IST (har ghanta, sab merged) | build e32ca34
+📊 MASTER REPORT — 15 Dec 2026, 20:47 IST (har ghanta, sab merged) | build 230504c
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
-   • Aaj posted: 5 | failed: 2
-   • 🧮 Engines: bot 3m | fill 3m | posting ON
-   • 📦 Tanki: queue 16 + bank 23 fresh
-   • 🧠 Brains zinda: 9/31 (cooldown me 22)
-   • 💣 Bombs 24h: 338 | Manual: 12
+   • Aaj posted: 4 | failed: 2
+   • 🧮 Engines: bot 27m | fill ? | posting ON
+   • 📦 Tanki: queue 5 + bank 18 fresh
+   • 🧠 Brains zinda: 8/31 (cooldown me 23)
+   • 💣 Bombs 24h: 371 | Manual: 12
    ⚠️ ACTION:
       → manual kaam 12 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (3 min pehle run)
-⚙️ Last Actions: in_progress, 13 min pehle
-🔁 Runs 24h: 0 ok / 23 fail / 6 cancel (24h) - 🔴 failures dekho
+🤖 Bot: ALIVE (27 min pehle run)
+⚙️ Last Actions: in_progress, 34 min pehle
+🔁 Runs 24h: 0 ok / 22 fail / 7 cancel (24h) - 🔴 failures dekho
 ⏳ Queued: 0
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 5 / failed 2 / draft 2 (planned ~72)
+📊 Aaj: posted 4 / failed 2 / draft 2 (planned ~72)
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
 🧠 Brain 24h: sab theek ✅
@@ -29,11 +29,12 @@
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 338 errors (brain x126, no_draft x55, auditor x48) - auto-heal/repost cycle me
+🧯 Error budget (24h): 371 errors (brain x131, no_draft x75, auditor x67) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report 34 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 12 (/reminders se list)
 
 ━━━━━━━━━━━━━━━━━━━━
@@ -101,31 +102,23 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - brain x28, no_draft x14, telegraph x3
-   events: draft_retry x100, emergency_bank x16, gate_bridge x16, ready_queue_fill x14, campaign_join x8
+💣 BOMBS 24h: koi error nahi (24h) ✅
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 10/10 works full process follow kar rahe hain
+Score: 0/0 works full process follow kar rahe hain
 Violations: 0 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👁️ ACCOUNT WATCHER (har account ka error/duplicate nazar):
-Accounts: 10 checked
+Accounts: 0 checked
 Issues: 0 aaj (delete/fix-repost reminders pending_manual me add)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
-Works: 4 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 3 fix/delete (bombs + reminders me bhi gaye)
-
-🔴 Theek-karo/hatao orders:
-- [telegraph]: FIX (broken): The article ends abruptly with an incomplete sentence (“Pick one category, run it for ninety”) indicating it wa
-- [devto]: FIX (broken): The post text ends abruptly with 'Start with two platforms, n' without completing the sentence or paragraph.
-- [telegram_channel]: FIX (robotic): The post reads like a generic bot description ('100% hands-free system', 'automated earning') rather th
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -136,24 +129,24 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 19:30 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 5/33 | Round: 161
+Updated: 20:47 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/33 | Round: 161
 
+### kilo
+**3 Concrete Hands-Free Pre-Flight Guards:**
+1. **Content Integrity Scanner** — Har post ke baad LLM judge (alag prompt, alag model) kare: factual claims verify against cached sources, tone/platform rules check, duplicate hash against last 500 posts, broken link/image detect — fail = auto-quarantine + retry with corrected prompt.
+2. **Platform Policy Gate** — Har platform ke liye rule-engine (regex + keyword + length + hashtag limits + media specs) jo post ko *publish API call se pehle* validate kare — violation = auto-rewrite loop (max 3) fir human-review queue (Telegram alert) bina manual approval ke.
+3. **Idempotency & State Lock** — Har work ka unique fingerprint (content hash + platform + account) Redis SETNX se lock kare 30-min TTL — duplicate submit, race condition, retry storm sab block ho jaye automatically; failed lock = skip + log + next cycle.
+---
+**Sabse badi gap abhi:*
 ### apillmfree
-1. Implement a mandatory "Dry-Run" phase where the bot simulates the post (checks token expiry, API rate limits, and content length) before the actual API call, failing the tick if the simulation fails.
-2. Add a "Duplicate Content" check against the last 50 posts in the same account to prevent spam filters from flagging or rejecting identical or near-identical content.
-3. Integrate a "Post-Verification" hook that immediately fetches the post URL after publishing to confirm a 200 OK status, marking the work as failed if the URL is unreachable or returns an error.
-Most broken right now: The lack of immediate post-verification means failed posts (due to transient API errors or bans) are silently counted as successful, leading to inaccurate reporting and potential account health issues.
-### blockrun
-1. Pre-post fingerprint guard: hash every draft and block auto-post if it matches any content from the last 7 days across blogs/social, so duplicates never go live.  
-2. Live link preflight: 2 minutes before posting, a headless bot hits every URL/image/affiliate link in the draft; any 404/403/timeout auto-holds that work and pings Telegram.  
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 12 items (3 remind hone wale)
+🔔 PENDING MANUAL: 12 items (0 remind hone wale)
    • [fix_order] [live:telegram_channel] Rewrite the post to specifically discuss the study finding that AI
    • [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN
-   • [fix_order] [live:telegraph] Edit the post to restore the missing content and ensure it ends with a co
-   • [fix_order] [live:devto] Complete the final sentence and ensure the post ends with a proper conclusion
+   • [fix_order] [live:telegraph] Complete the final sentence (e.g., '...run it for ninety days before judg
+   • [fix_order] [live:devto] Complete the final sentence and ensure the article ends properly before publi
    • [setup] medium: setup/secret fail - secrets missing: MEDIUM_TOKEN
    • [key] medium: secret MEDIUM_TOKEN missing - add karo
    +6 more (/reminders)
