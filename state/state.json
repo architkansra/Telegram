@@ -16,7 +16,8 @@
     "telegram_channel": 1797376328.2559779,
     "affiliate_deals": 1797376328.2559779,
     "telegraph": 1797376328.2559779,
-    "stars_paid_media": 1797376328.2559779
+    "stars_paid_media": 1797376328.2559779,
+    "wordpress": 1797376328.2559779
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -36,7 +37,8 @@
       "telegram_channel": 1,
       "affiliate_deals": 1,
       "telegraph": 1,
-      "stars_paid_media": 1
+      "stars_paid_media": 1,
+      "wordpress": 1
     },
     "posted": {
       "social": 1,
@@ -46,7 +48,8 @@
       "telegraph": 1
     },
     "failed": {
-      "hashnode": 1
+      "hashnode": 1,
+      "wordpress": 1
     },
     "draft": {},
     "last_link": {
@@ -62,7 +65,8 @@
       "bluesky": "2026-12-15T23:15:35Z",
       "hashnode": "2026-12-15T23:19:04Z",
       "telegram_channel": "2026-12-15T23:22:15Z",
-      "telegraph": "2026-12-15T23:25:25Z"
+      "telegraph": "2026-12-15T23:25:25Z",
+      "wordpress": "2026-12-15T23:26:50Z"
     }
   },
   "heartbeat": 1797376322.8637536,
@@ -89,6 +93,9 @@
     "telegraph": [
       "e7341f26befce69d",
       "39fbe8982cbb74ae"
+    ],
+    "wordpress": [
+      "a8480116bb222116"
     ]
   },
   "content_bank_used": {
@@ -110,6 +117,10 @@
     "telegraph": [
       "passive-income-systems-honest-map",
       "passive-income-systems"
+    ],
+    "wordpress": [
+      "content-pipeline-on-autopilot",
+      "creator-economy"
     ]
   },
   "posted_slugs": {
@@ -127,6 +138,9 @@
     ],
     "telegraph": [
       "passive-income-systems-an-honest-map-of-what-runs-itself"
+    ],
+    "wordpress": [
+      "how-i-put-a-content-pipeline-on-autopilot"
     ]
   },
   "campaign": {
@@ -140,7 +154,8 @@
       "hashnode",
       "telegram_channel",
       "telegraph",
-      "stars_paid_media"
+      "stars_paid_media",
+      "wordpress"
     ]
   },
   "ready_queue": {
@@ -170,6 +185,13 @@
         "topic": "Passive income systems",
         "content": "# Passive income systems\n\n# EVERGREEN: Passive Income Systems\n\n## Understanding Passive Income Systems\nPassive income systems represent a revolutionary approach to earning money online by creating streams of income that continue to generate value even when you're not actively involved. Unlike active income methods that require continuous effort, passive systems leverage automation, technology, and strategic planning to build a sustainable income foundation.\n\n### Core Principles\nAt the heart of passive income lies the concept of creating assets that generate income passively. Common tools include dividend stocks, rental properties, peer-to-peer lending, affiliate marketing, and creating and selling digital products. The key is selecting strategies that require minimal ongoing effort to maintain and scale income over time.\n\n### Technical Implementation\nFor beginners, passive income systems typically involve setting up a website or online presence focused on one or more passive income streams. This might include starting a blog, investing in a dividend-paying stock, or setting up rental properties through platforms like Airbnb or VRBO. The focus is on creating systems that produce consistent income rather than requiring constant updates or direct involvement.\n\n### Key Considerations\nThe primary limitation is the initial setup time. Building a successful passive income system requires significant time investment for research, setup, and ongoing maintenance. However, once established, many passive income sources can operate autonomously with minimal further intervention.\n\n### Benefits\nThe benefits of passive income systems include financial freedom, reduced stress, and the ability to earn money while you sleep. Unlike active income methods that require constant attention, passive income systems provide steady returns without the need for constant activity.\n\n### Future Outlook\nAs technology continues to advance, passive income systems will likely become even more accessible and automated. The challenge will be adapting to rapidly changing market conditions while maintaining the core principle of passive income generation.\n\nPassive income systems represent a paradigm shift in how we think about earning online. While they require initial effort, the long-term benefits and passive nature of passive income make them an attractive option for anyone seeking financial stability and flexibility.",
         "slug": "passive-income-systems"
+      }
+    ],
+    "wordpress": [
+      {
+        "topic": "Creator economy",
+        "content": "# Creator economy\n\n# Creator Economy: Building a Sustainable Business Model\n\nCreating a successful creator economy today requires careful planning and strategic execution. The foundation lies in understanding your audience and building a community that values your work while generating income.\n\n## Understanding the Core Principles\n\nA creator economy is not just about monetizing content\u2014it's about building a sustainable business that supports your passion and community. From defining your target audience to choosing the right revenue streams, every decision should serve the long-term health and growth of your platform.\n\n## Building Your Platform\n\nStart by creating a professional website that showcases your work while providing clear calls to action. Consider using platforms like WordPress, Wix, or Squarespace that offer easy integration with e-commerce tools for payment processing. Ensure your site is mobile-friendly and optimized for search engines to maximize visibility.\n\n## Revenue Streams\n\nConsider multiple revenue models: subscription services, memberships, sponsorships, and one-time payments. The key is diversifying your income sources while maintaining transparency with your audience. For example, a creator might offer exclusive content for premium members while maintaining a free tier for basic access.\n\n## Community Engagement\n\nBuilding a loyal community is crucial for long-term success. Encourage fan interaction through forums, social media groups, and live streaming. Foster genuine relationships by responding to comments, offering feedback, and celebrating milestones with your audience.\n\n## Limitations and Trade-offs\n\nOne honest limitation is balancing community needs with financial goals. Creators must prioritize quality content over quantity to maintain audience trust. Platforms and tools can also serve as limitations\u2014using them effectively requires creativity and time management.\n\n## Staying Ethical\n\nAlways focus on providing value to your audience rather than chasing quick profits. Avoid conflicts of interest and ensure your content aligns with your brand values.\n\nA creator economy requires patience, creativity, and ongoing adaptation to changing audience preferences and platform dynamics.",
+        "slug": "creator-economy"
       }
     ]
   }
