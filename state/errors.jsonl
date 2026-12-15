@@ -1,5 +1,3 @@
-{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-111020-ai-systems-tasked-with-cyber-attacks-can-be-distracted-with-.md", "heal": "", "ts": "2026-12-15T11:10:21Z"}
-{"type": "error", "work": "no_draft", "detail": "stars_paid_media: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T11:16:46Z"}
 {"type": "error", "work": "no_draft", "detail": "suggested_posts: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T11:17:18Z"}
 {"type": "error", "work": "no_draft", "detail": "ads_revenue: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T11:17:52Z"}
 {"type": "error", "work": "no_draft", "detail": "apify: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T11:21:17Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T17:21:10Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 49 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T17:22:51Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 51 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T17:24:45Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 53 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T17:26:54Z"}
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T17:27:03Z"}
