@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 {"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:05:55Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T15:05:55Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T15:06:05Z"}
@@ -11,6 +12,8 @@
 {"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:07:26Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: ‘Unmasking Umar Khalid’ turns police allegations i", "ts": "2026-12-15T15:07:26Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: ‘Unmasking Umar Khalid’ turns police allegations i", "ts": "2026-12-15T15:07:36Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "gate_bridge_stop", "id": "buttondown", "work": "buttondown", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T15:07:56Z"}
 {"type": "drafted", "id": "buttondown", "work": "buttondown", "detail": "Newsletter issue: The Evergreen Weekly: Automation Ideas That Do Not Expire", "ts": "2026-12-15T15:07:56Z"}
 {"type": "message", "id": "261215-150758-0bfb", "target": "6168543054", "title": "📝 Draft ready (review karo): Newsletter issue: The Evergreen Weekly: Automation Ideas That Do Not Expire", "ok": true, "detail": "", "ts": "2026-12-15T15:07:58Z"}
@@ -402,6 +405,7 @@
 {"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "matching full article nahi mila - repair skip", "ts": "2026-12-15T17:15:07Z"}
 {"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-aut", "ts": "2026-12-15T17:15:12Z"}
 {"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "repeat-flag auto-delete: deleted @saanchitagents/21", "ts": "2026-12-15T17:15:42Z"}
+<<<<<<< Updated upstream
 =======
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T17:11:32Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T17:11:32Z"}
@@ -463,4 +467,18 @@
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Enterprise Signals - OpenAI", "ts": "2026-12-15T17:31:27Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T17:31:47Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 14/40, queue total 12, bank total 4", "ts": "2026-12-15T17:31:47Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T17:28:35Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T17:28:35Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T17:28:35Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5414 -> 3217 chars)", "ts": "2026-12-15T17:30:19Z"}
+{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T17:33:57Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T17:35:13Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T17:36:17Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4747 -> 3019 chars)", "ts": "2026-12-15T17:38:13Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T17:38:46Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T17:40:00Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T17:40:35Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 2, bank total 4", "ts": "2026-12-15T17:40:35Z"}
 >>>>>>> Stashed changes
