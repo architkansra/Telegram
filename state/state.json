@@ -21,7 +21,8 @@
     "buttondown": 1797359647.1733296,
     "star_subscriptions": 1797359647.1733296,
     "suggested_posts": 1797359647.1733296,
-    "ads_revenue": 1797359647.1733296
+    "ads_revenue": 1797359647.1733296,
+    "teepublic": 1797359647.1733296
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -108,6 +109,12 @@
     ],
     "buttondown": [
       "68a45ac37a782592"
+    ],
+    "teepublic": [
+      "6ee6d54ac1b404f9",
+      "6ba0f4b8dd4fc7ef",
+      "0c6abb2b48722e5b",
+      "8db81cb2da951b50"
     ]
   },
   "posted_slugs": {
@@ -132,6 +139,12 @@
     ],
     "buttondown": [
       "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    ],
+    "teepublic": [
+      "ai-use-is-accelerating-so-is-the-gap-between-companies-opena",
+      "wipro-s-ai-proof-research-ai-moves-beyond-pilots-enterprise-",
+      "uk-s-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-b",
+      "why-we-will-not-publish-ai-writing-the-new-atlantis"
     ]
   },
   "ready_queue": {
@@ -247,7 +260,8 @@
       "buttondown": 1,
       "star_subscriptions": 1,
       "suggested_posts": 1,
-      "ads_revenue": 1
+      "ads_revenue": 1,
+      "teepublic": 1
     },
     "posted": {
       "devto": 1,
@@ -260,7 +274,8 @@
       "wordpress": 1
     },
     "draft": {
-      "buttondown": 1
+      "buttondown": 1,
+      "teepublic": 1
     },
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3lm8",
@@ -275,7 +290,8 @@
       "telegram_channel": "2026-12-15T18:45:56Z",
       "telegraph": "2026-12-15T18:51:05Z",
       "wordpress": "2026-12-15T18:59:57Z",
-      "buttondown": "2026-12-15T19:03:02Z"
+      "buttondown": "2026-12-15T19:03:02Z",
+      "teepublic": "2026-12-15T19:04:51Z"
     }
   },
   "heartbeat": 1797359641.8655741,
