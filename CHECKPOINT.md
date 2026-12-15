@@ -4967,3 +4967,25 @@ Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
 4. main.py mid-run state.json commit har 3rd agent-tick (24 -> 8 commits, race churn 72 -> 24 calls)
 
 **Verify (pending):** agli bot run COMPLETE ho (conclusion success), duration < 45min, heartbeat fresh; openrouter 404 count near-0, LocalProtocolError 0, contents calls < 200/cycle.
+
+## R242 (2026-12-15) — TREND ENGINE + DEAL RADAR (roadmap ka dono item wire)
+
+**TREND ENGINE (`trend_engine.py`)** — 7 search-provider lane jo LLM nahi, sirf search:
+- tavily (POST api.tavily.com/search, topic=news), brave (X-Subscription-Token, freshness=pw), exa (x-api-key), firecrawl (v1→v2 fallback), linkup (outputType=searchResults), serpsearch + parallel (endpoints unverified — live log me event milega, fail = graceful skip, crash nahi)
+- qstash jaan-boojh ke SKIP (queue hai search nahi — galat use spam karta; ek baar note-event, phir silent)
+- 3 money/AI queries fan-out, 6h TTL cache (state/trend_engine/latest.json + daily jsonl), dedupe (>25 char, 60-char key)
+- **radar.py SOURCES me `trendkeys` source merge** → trending_topics → works._produce ke pools + suggestion_manager market_update brief me AUTO-FLOW (koi extra wiring nahi)
+- keys missing = sources -1, khali return, koi crash nahi
+
+**DEAL RADAR (`deal_radar.py`)** — product/deal page change-watch:
+- 4 public pages: Amazon.in goldbox, AppSumo deals, itch.io sales, Product Hunt
+- fingerprint = ETag/Last-Modified header, warna body-hash (20KB) — cheap HEAD-level change detect
+- change pakda → `state/deal_radar/drafts.jsonl` me draft (7-day TTL) + event
+- **works.py affiliate_deals hook**: deal drafts topic-pool me sabse PEHLE (slug-taken filter ke saath)
+- main.py run_once cycle me auto (errorbox-guarded) + standalone `python main.py --changes` CLI (token ki zarurat nahi)
+
+**config.py** += TAVILY/BRAVE/EXA/FIRECRAWL/LINKUP/SERPSEARCH/PARALLEL/QSTASH (+alias fallback names, QSTASH_TOKEN||QSTASH_API_KEY). **bot.yml** main-cycle env += 8 secret lines (warmup block nahi — usse zarurat nahi). **MANUAL_ONCE.md** += 8 secrets ki open line (sab optional, bina keys khali-chalna safe).
+
+**Tests**: py_compile 6 files OK; no-key run (topics 0, sources -1, no crash); live-net deal radar sandbox run (2/4 pages 200 — GitHub runner pe zyada khulenge); fingerprint hdr/body dono; dedupe logic; test-state git-restore kiya (koi fake state commit nahi).
+
+**Pending verify (agli bot run)**: trendkeys event (keys dali ya missing), affiliate_deals me deal_radar_topic event (jab page change ho), trend_engine daily jsonl bane.

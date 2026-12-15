@@ -189,6 +189,14 @@ jobs:
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
           RAPIDAPI_OWNER_ID: ${{ secrets.RAPIDAPI_OWNER_ID }}
           MINI_APP_URL: ${{ secrets.MINI_APP_URL }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          LINKUP_API_KEY: ${{ secrets.LINKUP_API_KEY }}
+          SERPSEARCH_API_KEY: ${{ secrets.SERPSEARCH_API_KEY }}
+          PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
+          QSTASH_TOKEN: ${{ secrets.QSTASH_TOKEN }}
       - name: Commit state
         run: |
           git config user.name "earning-bot"

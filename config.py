@@ -71,3 +71,13 @@ MOONDREAM_API_KEY = os.getenv("MOONDREAM_API_KEY", "")  # R239 rescan: moondream
 FREEAI_API_KEY = os.getenv("FREEAI_API_KEY", "")  # R239 rescan: free.ai (auto-fast, live-tested)
 ELECTRONHUB_API_KEY = os.getenv("ELECTRONHUB_API_KEY", "")  # R239 rescan: electronhub.ai (500+ models, live-tested)
 ROUTER9_API_KEY = os.getenv("ROUTER9_API_KEY", "")  # R239 rescan: router9.com (daily quota 08:00 UTC reset, live-tested)
+# R242: Trend Engine search keys (LLM nahi - sirf search/feed lane, secrets set hone tak sources khali)
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY") or os.getenv("TAVILY_KEY") or ""
+BRAVE_API_KEY = os.getenv("BRAVE_API_KEY") or os.getenv("BRAVE_SEARCH_API_KEY") or ""
+EXA_API_KEY = os.getenv("EXA_API_KEY") or os.getenv("EXA_KEY") or ""
+FIRECRAWL_API_KEY = os.getenv("FIRECRAWL_API_KEY") or os.getenv("FIRE_CRAWL_API_KEY") or ""
+LINKUP_API_KEY = os.getenv("LINKUP_API_KEY") or os.getenv("LINK_UP_API_KEY") or ""
+SERPSEARCH_API_KEY = os.getenv("SERPSEARCH_API_KEY") or os.getenv("SERP_SEARCH_API_KEY") or ""
+PARALLEL_API_KEY = os.getenv("PARALLEL_API_KEY") or os.getenv("PARALLELAI_API_KEY") or ""
+QSTASH_TOKEN = os.getenv("QSTASH_TOKEN") or os.getenv("QSTASH_API_KEY") or ""
+QSTASH_API_KEY = QSTASH_TOKEN

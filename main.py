@@ -1183,6 +1183,13 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("shop link sync fail")
         errorbox.record_error("shop_link", f"sync crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
+    try:
+        import deal_radar as deal_radar_mod
+
+        await deal_radar_mod.run_once()
+    except Exception as exc:
+        logging.exception("deal radar fail")
+        errorbox.record_error("deal_radar", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
 
     last_run = state.get("last_run", {})
     now = time.time()
@@ -1530,6 +1537,12 @@ async def post_init(application: Application) -> None:
 
 def main() -> None:
     global application
+    if "--changes" in sys.argv:
+        import deal_radar as deal_radar_mod
+
+        result = asyncio.run(deal_radar_mod.run_once())
+        print(f"deal radar: checked {result['checked']}, changed {result['changed']}")
+        return
     if not config.TELEGRAM_BOT_TOKEN:
         raise SystemExit("TELEGRAM_BOT_TOKEN is not set. Copy .env.example to .env and fill it.")
     if "--run-once" in sys.argv:

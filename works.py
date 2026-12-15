@@ -714,6 +714,31 @@ class GenericWorkAgent(BaseAgent):
         blocked = _blocked_slugs(state_snapshot)
         taken = set(seen) | blocked
         pool = fresh or self.work.topics or [self.work.label]
+        if self.work.name == "affiliate_deals":
+            try:
+                import deal_radar
+
+                deal_pool = [
+                    t
+                    for t in deal_radar.draft_topics(3)
+                    if _slug_of(t) not in taken
+                ]
+                if deal_pool:
+                    pool = deal_pool + list(pool)
+                    import errorbox
+
+                    errorbox.record_event(
+                        "deal_radar_topic",
+                        self.work.name,
+                        f"deal radar ke fresh drafts pehle: {deal_pool[0][:50]}",
+                    )
+            except Exception as exc:
+                import errorbox
+
+                errorbox.record_error(
+                    "affiliate_deals",
+                    f"deal radar draft read fail: {type(exc).__name__}: {str(exc)[:100]}",
+                )
         open_pool = [c for c in pool if _slug_of(c) not in taken]
         if not open_pool:
             import radar as radar_mod
