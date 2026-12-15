@@ -1,8 +1,3 @@
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T19:29:25Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T19:29:28Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T19:29:39Z"}
-{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T19:29:39Z"}
 {"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T19:29:39Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T19:29:55Z"}
 {"type": "error", "work": "social", "detail": "3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: trending tool: all-uncensored-ai — Your own uncensored AI on", "heal": "agle cycle me fresh topic + fresh draft auto-try hoga", "ts": "2026-12-15T19:31:22Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 48 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T23:48:42Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 49 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T23:50:20Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 51 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T23:51:52Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T23:52:37Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T23:52:37Z"}
+{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T23:52:37Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 52 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T23:53:20Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-15T23:55:00Z"}
