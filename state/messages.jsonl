@@ -1,46 +1,3 @@
-{"type": "bank_bake_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "evergreen draft gate pass nahi hua - freezer skip: Tool recommendations", "ts": "2026-12-14T06:14:57Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4382 -> 3007 chars)", "ts": "2026-12-14T06:16:13Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: First steps on a new server) - post BLOCK", "ts": "2026-12-14T06:16:37Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): First steps on a new server", "ts": "2026-12-14T06:16:37Z"}
-{"type": "bank_bake_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation gear picks", "ts": "2026-12-14T06:17:43Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6905 -> 5979 chars)", "ts": "2026-12-14T06:19:25Z"}
-{"type": "gate_reject", "id": "itchio", "work": "itchio", "detail": "final gate reject (topic: Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravi) - post BLOCK", "ts": "2026-12-14T06:19:44Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Linux for M4 Macs with Vulkan 1.4; M5 Launch Immin", "ts": "2026-12-14T06:19:44Z"}
-{"type": "bank_bake_reject", "id": "itchio", "work": "itchio", "detail": "evergreen draft gate pass nahi hua - freezer skip: Prompt packs", "ts": "2026-12-14T06:20:40Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 12/80, queue total 1, bank total 13", "ts": "2026-12-14T06:20:40Z"}
-<<<<<<< Updated upstream
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-14T08:23:37Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T08:23:37Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-14T08:23:37Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: As 2027 nears, fears of an AI bubble burst have wa - 6h window, sab content works isko use karenge", "ts": "2026-12-14T08:23:37Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5789 -> 3141 chars)", "ts": "2026-12-14T08:25:05Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-14T08:25:48Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): As 2027 nears, fears of an AI bubble burst have wa", "ts": "2026-12-14T08:25:48Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5081 -> 3423 chars)", "ts": "2026-12-14T08:27:21Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-14T08:28:21Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): As 2027 nears, fears of an AI bubble burst have wa", "ts": "2026-12-14T08:28:21Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5971 -> 4185 chars)", "ts": "2026-12-14T08:29:46Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: AI-driven cyberattacks could trigger global digital outages,) - post BLOCK", "ts": "2026-12-14T08:31:05Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI-driven cyberattacks could trigger global digita", "ts": "2026-12-14T08:31:05Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: As 2027 nears, fears of an AI bubble burst have wa", "ts": "2026-12-14T08:31:05Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T08:32:44Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: As 2027 nears, fears of an AI bubble burst have wa", "ts": "2026-12-14T08:39:05Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3520 -> 3146 chars)", "ts": "2026-12-14T08:40:12Z"}
-{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: As 2027 nears, fears of an AI bubble burst have waned but no) - post BLOCK", "ts": "2026-12-14T08:42:01Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: As 2027 nears, fears of an AI bubble burst have wa", "ts": "2026-12-14T08:42:01Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): As 2027 nears, fears of an AI bubble burst have wa", "ts": "2026-12-14T08:42:01Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-14T08:43:23Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Companies Got Workers to Use AI. Now They’re Wonde - 6h window, sab content works isko use karenge", "ts": "2026-12-14T08:43:23Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T08:44:42Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T08:44:54Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T08:44:54Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Companies Got Workers to Use AI. Now They’re Wondering Where) - post BLOCK", "ts": "2026-12-14T08:45:06Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Companies Got Workers to Use AI. Now They’re Wonde", "ts": "2026-12-14T08:45:06Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Companies Got Workers to Use AI. Now They’re Wonde", "ts": "2026-12-14T08:45:06Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T08:45:32Z"}
-{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: Microsoft president warns lack of public trust cou - 6h window, sab content works isko use karenge", "ts": "2026-12-14T08:45:32Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T08:45:47Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T08:46:01Z"}
 {"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T08:46:01Z"}
 {"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: Microsoft president warns lack of public trust could hold ba) - post BLOCK", "ts": "2026-12-14T08:46:13Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Microsoft president warns lack of public trust cou", "ts": "2026-12-14T08:46:13Z"}
@@ -398,3 +355,46 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Dangerous AI incident could be weeks aways, warns ", "ts": "2026-12-15T09:10:17Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T09:10:38Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 15/40, queue total 4, bank total 2", "ts": "2026-12-15T09:10:38Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T09:18:50Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T09:18:50Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T09:18:50Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-15T09:20:51Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: Dangerous AI incident could be weeks aways, warns PM - BBC) - post BLOCK", "ts": "2026-12-15T09:20:57Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Dangerous AI incident could be weeks aways, warns ", "ts": "2026-12-15T09:20:57Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Dangerous AI incident could be weeks aways, warns ", "ts": "2026-12-15T09:20:57Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-15T09:22:08Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: EXCLUSIVE: US space, energy and patent agencies hi - 6h window, sab content works isko use karenge", "ts": "2026-12-15T09:22:08Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:22:08Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:22:18Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:22:39Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:22:39Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:22:49Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:23:09Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:23:09Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:23:20Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:23:40Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:23:40Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:23:50Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:24:11Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:24:11Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:24:21Z"}
+{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:24:41Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:24:41Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:24:51Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:25:12Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:25:12Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:25:22Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:25:44Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:25:45Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:25:55Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:26:15Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:26:15Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:26:25Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:26:45Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:26:46Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:26:56Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:27:17Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:27:27Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:27:47Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: EXCLUSIVE: US space, energy and patent agencies hi", "ts": "2026-12-15T09:27:57Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 4, bank total 2", "ts": "2026-12-15T09:28:17Z"}

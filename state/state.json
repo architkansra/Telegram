@@ -167,11 +167,10 @@
     ]
   },
   "campaign": {
-    "topic": "Dangerous AI incident could be weeks aways, warns PM - BBC",
-    "until": 1797346662.1122313,
-    "started_by": "devto",
+    "topic": "EXCLUSIVE: US space, energy and patent agencies hit by new AI hacking wave, data shows - Reuters",
+    "until": 1797348128.646792,
+    "started_by": "hashnode",
     "used_by": [
-      "devto",
       "hashnode",
       "pinterest",
       "telegraph",
@@ -207,7 +206,8 @@
     "github-sponsors-is-still-not-paying-thousands-of-dollars-to-": 1797254949.3766751,
     "dev-pet-corner-10-show-us-your-pets-discuss": 1797254993.1705866,
     "passive-income-systems": 1797255254.2027524,
-    "anthropic-ceo-says-risk-of-ai-wiping-out-humanity-is-much-lo": 1797255621.7444
+    "anthropic-ceo-says-risk-of-ai-wiping-out-humanity-is-much-lo": 1797255621.7444,
+    "dangerous-ai-incident-could-be-weeks-aways-warns-pm-bbc": 1797326457.5039701
   },
   "ready_queue": {
     "devto": [
@@ -236,8 +236,8 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-15 09:10",
-    "spent": 15,
+    "last_run": "2026-12-15 09:28",
+    "spent": 13,
     "queue_posts": 4,
     "bank_posts": 2
   },

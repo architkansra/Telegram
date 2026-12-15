@@ -396,5 +396,10 @@
 {"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:09:36Z"}
 {"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:10:07Z"}
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T09:10:38Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "watchdog", "detail": "bot 20h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-15T09:27:35Z"}
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 28 fail / 1 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-15T09:27:35Z"}
+=======
+{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-15T09:20:21Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Dangerous AI incident could be weeks aways, warns PM - BBC) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T09:20:57Z"}
+>>>>>>> Stashed changes
