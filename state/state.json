@@ -14,7 +14,7 @@
     "pinterest": 1797331017.891194,
     "medium": 1797331017.891194,
     "telegram_channel": 1797331017.891194,
-    "affiliate_deals": 0,
+    "affiliate_deals": 1797331017.891194,
     "telegraph": 0,
     "stars_paid_media": 0,
     "wordpress": 1797254816.0877218,
@@ -36,7 +36,8 @@
       "hashnode": 1,
       "pinterest": 1,
       "medium": 1,
-      "telegram_channel": 1
+      "telegram_channel": 1,
+      "affiliate_deals": 1
     },
     "posted": {
       "social": 1,
