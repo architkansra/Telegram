@@ -26,7 +26,8 @@
     "itchio": 1797332816.4036493,
     "apify": 1797332816.4036493,
     "rapidapi": 1797332816.4036493,
-    "github_sponsors": 1797332816.4036493
+    "github_sponsors": 1797332816.4036493,
+    "mini_app": 1797332816.4036493
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -53,7 +54,8 @@
       "itchio": 1,
       "apify": 1,
       "rapidapi": 1,
-      "github_sponsors": 1
+      "github_sponsors": 1,
+      "mini_app": 1
     },
     "posted": {
       "social": 1,
@@ -383,17 +385,10 @@
     ]
   },
   "warmup": {
-<<<<<<< Updated upstream
     "last_run": "2026-12-15 11:06",
     "spent": 13,
     "queue_posts": 25,
     "bank_posts": 11
-=======
-    "last_run": "2026-12-15 11:22",
-    "spent": 13,
-    "queue_posts": 26,
-    "bank_posts": 8
->>>>>>> Stashed changes
   },
   "indexnow_key": "011cdf7e7ed3ceaa5ea50a236d7f92a6",
   "posting_pause": false,
