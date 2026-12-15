@@ -19,7 +19,8 @@
     "stars_paid_media": 1797376328.2559779,
     "wordpress": 1797376328.2559779,
     "buttondown": 1797376328.2559779,
-    "star_subscriptions": 1797376328.2559779
+    "star_subscriptions": 1797376328.2559779,
+    "suggested_posts": 1797376328.2559779
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -42,7 +43,8 @@
       "stars_paid_media": 1,
       "wordpress": 1,
       "buttondown": 1,
-      "star_subscriptions": 1
+      "star_subscriptions": 1,
+      "suggested_posts": 1
     },
     "posted": {
       "social": 1,
