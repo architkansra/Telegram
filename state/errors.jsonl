@@ -1,6 +1,3 @@
-{"type": "error", "work": "auditor", "detail": "manager wordpress report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager bluesky report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
-{"type": "error", "work": "auditor", "detail": "manager medium report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "manager mastodon report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "manager nostr report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "manager buttondown report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T15:34:10Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 502", "heal": "", "ts": "2026-12-15T15:49:33Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2026-12-15T15:50:53Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: broken - The post ends abruptly mid-sentence ('Pick one category, run it for ninety') without a conclusion or period.", "heal": "Complete the final sentence (e.g., '...run it for ninety days before judging results.') and add a concluding summary paragraph to ensure the post is complete.", "ts": "2026-12-15T15:52:05Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: robotic - The post reads like a generic promotional blurb with buzzwords ('100% hands-free', 'automated earning') rather than a specific, human-centric update or valuable tip.", "heal": "Rewrite to include one specific, actionable AI earning tip or tool detail to make it viewer-friendly and less robotic.", "ts": "2026-12-15T15:52:42Z"}
+{"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-15T15:54:16Z"}
