@@ -1,40 +1,39 @@
-📊 MASTER REPORT — 15 Dec 2026, 20:47 IST (har ghanta, sab merged) | build 230504c
+📊 MASTER REPORT — 15 Dec 2026, 21:24 IST (har ghanta, sab merged) | build 7679346
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
    • Aaj posted: 4 | failed: 2
-   • 🧮 Engines: bot 27m | fill ? | posting ON
-   • 📦 Tanki: queue 5 + bank 18 fresh
+   • 🧮 Engines: bot 3m | fill 4m | posting ON
+   • 📦 Tanki: queue 5 + bank 23 fresh
    • 🧠 Brains zinda: 8/31 (cooldown me 23)
-   • 💣 Bombs 24h: 371 | Manual: 12
+   • 💣 Bombs 24h: 374 | Manual: 12
    ⚠️ ACTION:
       → manual kaam 12 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (27 min pehle run)
-⚙️ Last Actions: in_progress, 34 min pehle
-🔁 Runs 24h: 0 ok / 22 fail / 7 cancel (24h) - 🔴 failures dekho
-⏳ Queued: 0
+🤖 Bot: ALIVE (3 min pehle run)
+⚙️ Last Actions: in_progress, 16 min pehle
+🔁 Runs 24h: 0 ok / 21 fail / 8 cancel (24h) - 🔴 failures dekho
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 4 / failed 2 / draft 2 (planned ~72)
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
 🧠 Brain 24h: sab theek ✅
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
+🧠 Brains: NVIDIA ✅ | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 371 errors (brain x131, no_draft x75, auditor x67) - auto-heal/repost cycle me
+🧯 Error budget (24h): 374 errors (brain x134, auditor x70, no_draft x65) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 34 min purani - 15-min cycle miss ho raha hai
    ⚠️ pending manual kaam: 12 (/reminders se list)
 
 ━━━━━━━━━━━━━━━━━━━━
@@ -102,23 +101,31 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: koi error nahi (24h) ✅
+💣 BOMBS 24h: 60 total - brain x23, auditor x11, no_draft x8
+   events: draft_retry x79, gate_bridge x20, last_brain_guard x13, campaign_join x9, drafted x8
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 0/0 works full process follow kar rahe hain
+Score: 8/8 works full process follow kar rahe hain
 Violations: 0 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👁️ ACCOUNT WATCHER (har account ka error/duplicate nazar):
-Accounts: 0 checked
+Accounts: 8 checked
 Issues: 0 aaj (delete/fix-repost reminders pending_manual me add)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
+Works: 4 total (round-robin, har work ~2 ghante me peek hota hai)
+Orders: 3 fix/delete (bombs + reminders me bhi gaye)
+
+🔴 Theek-karo/hatao orders:
+- [telegraph]: FIX (broken): The post ends abruptly mid-sentence ('Pick one category, run it for ninety') without a conclusion or period.
+- [devto]: FIX (broken): The post text cuts off abruptly at the end with 'Start with two platforms, n', indicating it is incomplete.
+- [telegram_channel]: FIX (robotic): The post reads like a generic promotional blurb with buzzwords ('100% hands-free', 'automated earning')
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -129,21 +136,21 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 20:47 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/33 | Round: 161
+Updated: 21:24 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/33 | Round: 161
 
-### kilo
-**3 Concrete Hands-Free Pre-Flight Guards:**
-1. **Content Integrity Scanner** — Har post ke baad LLM judge (alag prompt, alag model) kare: factual claims verify against cached sources, tone/platform rules check, duplicate hash against last 500 posts, broken link/image detect — fail = auto-quarantine + retry with corrected prompt.
-2. **Platform Policy Gate** — Har platform ke liye rule-engine (regex + keyword + length + hashtag limits + media specs) jo post ko *publish API call se pehle* validate kare — violation = auto-rewrite loop (max 3) fir human-review queue (Telegram alert) bina manual approval ke.
-3. **Idempotency & State Lock** — Har work ka unique fingerprint (content hash + platform + account) Redis SETNX se lock kare 30-min TTL — duplicate submit, race condition, retry storm sab block ho jaye automatically; failed lock = skip + log + next cycle.
----
-**Sabse badi gap abhi:*
+### nim
+1. **Pre-publish quality gate** — Har work ke post hone se pehle LLM-based validator chalega jo factual accuracy, formatting, SEO tags, character limits, banned words, aur platform-specific rules check karega; fail hua to auto-retry with fixed prompt, 3 attempts ke baad skip + bomb log.
+2. **Duplicate/similarity shield** — Content hash + semantic embedding (last 50 posts per platform) se compare karega; >85% similarity ya same core topic 48h mein repeat hua to auto-rewrite trigger karega naye angle ke saath, bina manual review ke.
+3. **Asset & link verifier** — Har image URL, product link, CTA URL, aur media file ko HEAD request + checksum se validate karega post se pehle; broken/missing asset mila to auto-fetch fallback ya regenerate media, phir hi publish.
+**Sabse tora hua abhi:** 2 failed works out of 4 posted (50% failure rate) lekin **zero bombs** — matlab pre-publish validation 
 ### apillmfree
+1. Implement a mandatory "Pre-Flight Syntax Check" in the posting pipeline that validates all HTML tags and API response formats before the final publish call, failing the tick if any malformed JSON or broken tags are detected.
+2. Add a "Duplicate Content Hash" check against the last 50 posts of the same account to automatically skip or rewrite content that is >90% identical to recent posts, preventing spam flags.
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔔 PENDING MANUAL: 12 items (0 remind hone wale)
-   • [fix_order] [live:telegram_channel] Rewrite the post to specifically discuss the study finding that AI
+   • [fix_order] [live:telegram_channel] Rewrite to include one specific, actionable AI earning tip or tool
    • [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN
    • [fix_order] [live:telegraph] Complete the final sentence (e.g., '...run it for ninety days before judg
    • [fix_order] [live:devto] Complete the final sentence and ensure the article ends properly before publi
