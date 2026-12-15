@@ -18,7 +18,8 @@
     "telegraph": 1797373046.1700954,
     "stars_paid_media": 1797373046.1700954,
     "wordpress": 1797373046.1700954,
-    "buttondown": 1797373046.1700954
+    "buttondown": 1797373046.1700954,
+    "star_subscriptions": 1797373046.1700954
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -40,7 +41,8 @@
       "telegraph": 1,
       "stars_paid_media": 1,
       "wordpress": 1,
-      "buttondown": 1
+      "buttondown": 1,
+      "star_subscriptions": 1
     },
     "posted": {
       "article": 1,
@@ -162,7 +164,8 @@
     "until": 1797396494.603572,
     "started_by": "buttondown",
     "used_by": [
-      "buttondown"
+      "buttondown",
+      "star_subscriptions"
     ]
   },
   "ready_queue": {
