@@ -45,7 +45,7 @@ Non-shipping: MANUAL_ONCE.md, docs/, state archives.
 - reached by: P2, P3
 - input: message text, callback data, pre_checkout_payload, payment metadata
 ### S2 Content pipeline
-- paths: `managers.py`, `works.py`, `llm.py`, `research.py`, `trend_engine.py`, `deal_radar.py`
+- paths: `managers.py`, `works.py`, `llm.py`, `research.py`, `trend_engine.py`, `deal_radar.py`, `anything_api.py`
 - reached by: P2 (indirect via LLM/web content)
 - input: web research text, LLM output, deal-page content
 ### S3 CI + state

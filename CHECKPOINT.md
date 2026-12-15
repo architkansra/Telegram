@@ -1,5 +1,11 @@
 # CHECKPOINT — Telegram Earning Bot (Project Diary)
 
+## R248 ANYTHING-API wired (2026-12-15) — goodnight000/api-anything, reads-only
+
+**User ka order:** "api-anything wali repo bhi jor do taki brains use kar sake jo chahiye ho."
+**Wire:** naya `anything_api.py` — `call(site, op, args, fields)` async subprocess wrapper (`npx -y api-anything call ... --max-tier 1`), 6h TTL cache, errorbox fail events, `radar_lines()` curated ops. **Route decision HOLDS: tier-1 (plain HTTP) READS ONLY** — reddit tier-1 403 pe tier-2 (browser) maangta hai = REJECT, reddit radar ke apne source se aata hai. `_RADAR_OPS`: hn frontPage + hn search "AI side income" + arxiv listRecent cs.AI. radar.py SOURCES me `("anything", _anything)` add — research_brief → trending_topics → ab 8 sources (news/hn/trends/reddit/devto/github/trendkeys/anything). Brains (llm.py research_brief) ke paas ab 122 sites ka catalog open hai via import.
+**Live-verified locally:** HN se "AI Side Hustle Revolution", "Ask HN: How are you building side income streams with AI?" jaisi ICP-gold lines aa rahi hain. Tests: cache, tier guard, radar wiring — pass.
+
 ## R247 SENTINEL (2026-12-15, latest commit) — God-Eye error-hunter LIVE
 
 **User ka order:** Studio nahi — bot ke APNE 33 brains milke har 20 min errors dekhen, ek decision pe aake jad se fix karen, Telegram pe "found this error + resolved it" aaye 24/7.

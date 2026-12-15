@@ -174,6 +174,22 @@ async def _trendengine(client) -> list[str]:
         return []
 
 
+async def _anything(client) -> list[str]:
+    try:
+        import anything_api
+
+        return await anything_api.radar_lines()
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "radar",
+            f"anything-api fail: {type(exc).__name__}: {str(exc)[:100]}",
+            heal="agle cycle me dobara try hoga",
+        )
+        return []
+
+
 SOURCES = [
     ("news", _google_news),
     ("hn", _hacker_news),
@@ -182,6 +198,7 @@ SOURCES = [
     ("devto", _devto),
     ("github", _github_trending),
     ("trendkeys", _trendengine),
+    ("anything", _anything),
 ]
 
 
