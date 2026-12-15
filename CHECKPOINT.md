@@ -3759,6 +3759,27 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R240-TEAM (2026-12-15) - BRAIN TEAM/SHIFT SYSTEM (user full authority: "A TO Z anything allowed")
+
+**Diagnosed 3 load flaws (pehle):**
+1. `_rotation_brain()` = `time//600 % len` - SAME brain pe 10-minute ka saara load (firing squad) -> 429/quota fast
+2. Main loop fixed order - pehle brains hamesha pehle mar-te, piche wale kabhi call nahi hote
+3. Voting hamesha same first-6 healthy voters - voting load bhi uneven
+
+**Implemented (llm.py):**
+- LRU cursor `_next_healthy()`: har call cursor se agla healthy+budgeted brain, cursor persist
+- Daily soft budget `_budget_left()`: MAX_CALLS_PER_BRAIN_DAY (default 40) calls/brain/day - **429 se PEHLE rukna** (quota kabhi khatam nahi hota, next day auto-reset by date)
+- Usage ledger `_record_call()` -> `state/brain_load.json` ({cursor, usage{name:{date,calls,ok,fail}}}), load at import, save per call
+- Voting: `random.sample(healthy_voters, min(6, len))` - voters ghoomte hain
+- Recording: main rotation loop + dono reserve loops (`_record_call(ok=bool(text))`)
+- Fallback: sab budgeted-dead ho to purana cursor-peek path
+
+**Tests:** 7 stub PASS (cursor advance, budget-full skip, new-day reset, cooldown skip, all-dead->None, ledger roundtrip persist/reload, voter sample unique)
+
+**Capacity:** ~28+3 brains x 40 calls ≈ 1240+ calls/day, load barabar banta hai - cooldown/quota-dead peak kam hoga (pending live verify: brain_load.json state commits me, hourly report me cooldown counts girne)
+
+---
+
 ## R240 (2026-12-15) — MICRO-SERVICE REDESIGN: dedicated POST engine (user full-authority: "kuch bhi change kar sakta hai")
 
 User ne poora system change karne ki authority di — deep strategy ke baad SABSE BADA architectural flaw fix kiya: posting 55-min bot monolith ka hostage thi. Bot run mara/guillotine hua → posting bhi band (aaj 19h stall yahi tha).

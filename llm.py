@@ -1,5 +1,6 @@
 import asyncio
 import json
+import random
 import logging
 import os
 import re
@@ -125,6 +126,73 @@ _QUOTA_STATUSES = {400, 402, 410}
 _RATE_LIMIT_STATUSES = {429}
 
 _load_cooldowns()
+
+# --- R240 BRAIN TEAM (shift system): LRU cursor + daily budget + usage ledger ---
+_MAX_CALLS_PER_BRAIN_DAY = int(os.getenv("MAX_CALLS_PER_BRAIN_DAY", "40"))  # soft budget - 429 se PEHLE rukna
+
+
+def _load_file() -> str:
+    return os.path.join(str(getattr(config, "STATE_DIR", "state")), "brain_load.json")
+
+
+_BRAIN_LOAD = {"cursor": 0, "usage": {}}
+
+
+def _load_ledger() -> None:
+    try:
+        with open(_load_file(), encoding="utf-8") as handle:
+            data = json.load(handle)
+        if isinstance(data, dict):
+            _BRAIN_LOAD.update(data)
+    except Exception:
+        pass
+
+
+def _save_ledger() -> None:
+    try:
+        path = _load_file()
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(_BRAIN_LOAD, handle)
+    except Exception:
+        pass
+
+
+def _today() -> str:
+    return time.strftime("%Y-%m-%d", time.gmtime())
+
+
+def _budget_left(name: str) -> bool:
+    u = _BRAIN_LOAD["usage"].get(name)
+    if not u or u.get("date") != _today():
+        return True
+    return u.get("calls", 0) < _MAX_CALLS_PER_BRAIN_DAY
+
+
+def _record_call(name: str, ok: bool = True) -> None:
+    u = _BRAIN_LOAD["usage"].setdefault(name, {"date": _today(), "calls": 0, "ok": 0, "fail": 0})
+    if u.get("date") != _today():
+        u.update({"date": _today(), "calls": 0, "ok": 0, "fail": 0})
+    u["calls"] += 1
+    u["ok" if ok else "fail"] += 1
+    _save_ledger()
+
+
+def _next_healthy() -> str | None:
+    """LRU cursor: har call agle healthy brain ko - load sab pe banta hai (team shifts)."""
+    n = len(_ROTATION)
+    for i in range(n):
+        idx = (_BRAIN_LOAD["cursor"] + i) % n
+        name = _ROTATION[idx]
+        if not _cooldown_ok(name) or not _budget_left(name):
+            continue
+        _BRAIN_LOAD["cursor"] = (idx + 1) % n
+        _save_ledger()
+        return name
+    return None
+
+
+_load_ledger()
 
 
 def _cooldown_ok(name: str) -> bool:
@@ -1050,7 +1118,11 @@ _BRAIN_CALLS = {
 
 
 def _rotation_brain() -> str:
-    return _ROTATION[(int(time.time() // 600)) % len(_ROTATION)]
+    # R240 TEAM: 10-min fixed head hata diya (ek brain pe saara load) - ab LRU cursor har call agle brain ko
+    picked = _next_healthy()
+    if picked:
+        return picked
+    return _ROTATION[_BRAIN_LOAD["cursor"] % len(_ROTATION)]
 
 
 async def _rotated_head(messages: list, temperature: float, max_tokens: int) -> str:
@@ -1154,7 +1226,9 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    voters = [n for n in _god_eye_voters() if _cooldown_ok(n)][:6]
+    healthy_voters = [n for n in _god_eye_voters() if _cooldown_ok(n) and _budget_left(n)]
+    # R240 TEAM: voters har vote pe ghoomte hain (random sample) - voting load sab pe bante
+    voters = random.sample(healthy_voters, min(6, len(healthy_voters))) if healthy_voters else []
     try:
         results = await asyncio.gather(
             *[_call_brain_named(n, messages, prompt, system, 0.2, 400) for n in voters],
@@ -1413,13 +1487,17 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
     for name in _ROTATION:
         if name == head:
             continue
+        if not _budget_left(name):
+            continue
         fn = _BRAIN_CALLS.get(name)
         if not fn:
             continue
         try:
             text = final_text(await fn(messages, 0.8, max_tok))
         except Exception:
+            _record_call(name, ok=False)
             continue
+        _record_call(name, ok=bool(text))
         if text:
             return text
     if _reserve_needed():
@@ -1438,6 +1516,7 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
                     if not res_fn:
                         continue
                     text = final_text(await res_fn(messages, 0.8, max_tok))
+                    _record_call(res_name, ok=bool(text))
             except Exception:
                 continue
             if text:
@@ -1456,6 +1535,7 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
                 if not res_fn:
                     continue
                 text = final_text(await res_fn(messages, 0.8, max_tok, force=True))
+                _record_call(res_name, ok=bool(text))
             except Exception:
                 continue
             if text:
