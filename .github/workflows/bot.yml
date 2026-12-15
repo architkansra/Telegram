@@ -63,7 +63,7 @@ jobs:
           CHAT_ID: ${{ secrets.CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           SHOP_LINK: ${{ secrets.SHOP_LINK }}
-          SHOP_STARS: ${{ secrets.SHOP_STARS }}
+          SHOP_STARS: ${{ secrets.SHOP_STARS || '350' }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
           HASHNODE_HOST: ${{ secrets.HASHNODE_HOST }}
@@ -146,7 +146,7 @@ jobs:
           CHAT_ID: ${{ secrets.CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           SHOP_LINK: ${{ secrets.SHOP_LINK }}
-          SHOP_STARS: ${{ secrets.SHOP_STARS }}
+          SHOP_STARS: ${{ secrets.SHOP_STARS || '350' }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
           HASHNODE_HOST: ${{ secrets.HASHNODE_HOST }}

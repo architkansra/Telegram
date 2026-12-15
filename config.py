@@ -14,7 +14,7 @@ CHAT_ID = os.getenv("CHAT_ID", "")
 JOBS_FILE = os.getenv("JOBS_FILE", "jobs.yaml")
 TELEGRAM_CHANNEL_ID = os.getenv("TELEGRAM_CHANNEL_ID", "")
 SHOP_LINK = os.getenv("SHOP_LINK", "")  # Gumroad/adminhub ₹99 GUIDE link (R226 funnel)
-SHOP_STARS = int(os.getenv("SHOP_STARS", "350"))  # Telegram Stars price, poora bundle (R235 auto-shop; 0 = lane off)
+SHOP_STARS = int(os.getenv("SHOP_STARS") or 350)  # R239 fix: empty secret (SHOP_STARS: ${{ secrets.X }} = "") pe crash nahi — default 350
 DEVTO_API_KEY = os.getenv("DEVTO_API_KEY", "")
 HASHNODE_API_KEY = os.getenv("HASHNODE_API_KEY", "")
 HASHNODE_HOST = os.getenv("HASHNODE_HOST", "saanchitagents.hashnode.dev")

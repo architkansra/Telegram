@@ -3759,6 +3759,20 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R239-HOTFIX (2026-12-15) — SHOP_STARS empty-secret crash (bot har minute fail ho raha tha)
+
+User ne 8 secrets set kiye ("done"). Live verify me pakda: bot runs 08:07+ UTC se har minute FAIL — `ValueError: invalid literal for int(): ''` at config.py:17.
+
+**ROOT CAUSE**: bot.yml `SHOP_STARS: ${{ secrets.SHOP_STARS }}` — SHOP_STARS secret missing/empty hone pe GitHub empty string inject karta hai; `os.getenv("SHOP_STARS", "350")` ka default tabhi lagta hai jab var UNSET ho (empty set = "" hi milta hai) → `int("")` crash. User ne secrets manage karte waqt SHOP_STARS hata diya tha ya wo kabhi tha hi nahi.
+
+**GOOD NEWS (same log me)**: saare 8 naye secrets INJECT ho rahe hain (MOONDREAM/FREEAI/ELECTRONHUB/ROUTER9/GONKA/SYNAP/ANYAPI sab `***` masked) — user ne sahi set kiye ✅
+
+**FIX (dono taraf)**:
+1. config.py: `int(os.getenv("SHOP_STARS") or 350)` — empty string pe bhi default. Local test: SHOP_STARS="" → 350 ✅
+2. bot.yml dono blocks: `SHOP_STARS: ${{ secrets.SHOP_STARS || '350' }}` — workflow level pe bhi fallback
+
+**Verify**: py_compile OK, empty-env import test OK. Pending: agla bot run green + naye brains (gonka/synap/anyapi/dream/moondream/freeai/electronhub/router9) real cycle me fire.
+
 ## R239-BANK2 (2026-12-15) — 8 CSV brains ko SECOND RESERVE BANK banaya + God-Eye har stage pe
 
 User order: 8 naye keys (gonka/synap/anyapi/dream/moondream/freeai/electronhub/router9) ko second backup brain bank banao, har stage pe God-Eye.
