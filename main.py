@@ -80,6 +80,62 @@ task_counter = {"n": 0}
 _trackers = {}
 
 
+def _owner_chat_id():
+    return load_chat_id()
+
+
+def _is_owner(update) -> bool:
+    chat = getattr(update, "effective_chat", None)
+    if chat is None or getattr(chat, "id", None) is None:
+        return False
+    owner = _owner_chat_id()
+    if owner is None:
+        return False
+    try:
+        return int(chat.id) == int(owner)
+    except (TypeError, ValueError):
+        return False
+
+
+def _is_owner_press(query) -> bool:
+    user = getattr(query, "from_user", None)
+    owner = _owner_chat_id()
+    if owner is None:
+        return False
+    if user is None or getattr(user, "id", None) is None:
+        return False
+    try:
+        return int(user.id) == int(owner)
+    except (TypeError, ValueError):
+        return False
+
+
+async def _reject_stranger(update) -> None:
+    import errorbox
+
+    chat = getattr(update, "effective_chat", None)
+    who = chat.id if chat is not None and getattr(chat, "id", None) is not None else "?"
+    errorbox.record_event(
+        "security", "unauthorized_command", f"chat {who} ne admin command try kiya - reject"
+    )
+    try:
+        if getattr(update, "message", None) is not None:
+            await update.message.reply_text(
+                "\U0001f512 Ye bot sirf apne owner ke commands sunta hai."
+            )
+    except Exception:
+        pass
+
+
+def _reject_stranger_button(query, bot=None) -> None:
+    import errorbox
+
+    who = getattr(getattr(query, "from_user", None), "id", "?")
+    errorbox.record_event(
+        "security", "unauthorized_button", f"user {who} ne approval button dabaya - reject"
+    )
+
+
 def _card_tag(job: str) -> str:
     return "\U0001f7e2 <b>ZERO-CLICK</b> \u2014 Yes dabao, publish automatic"
 
@@ -200,6 +256,9 @@ async def notify(proposal) -> None:
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     try:
+        if _owner_chat_id() is not None and not _is_owner(update):
+            await _reject_stranger(update)
+            return
         save_chat_id(update.effective_chat.id)
         await update.message.reply_text(
             "Bot live. Agents are running 24/7.\n"
@@ -223,6 +282,10 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def pending(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         ids = approval_queue.pending_ids()
         if not ids:
@@ -242,6 +305,10 @@ async def pending(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         registered = ", ".join(sorted(approval_queue.pending_ids())) or "none"
         await update.message.reply_text(
@@ -257,6 +324,10 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def jobs_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         lines = [f"{name}: every {agent.interval_seconds}s" for name, agent in agents_by_name.items()]
         await update.message.reply_text(
@@ -273,6 +344,10 @@ async def jobs_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def addtopic(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         text = " ".join(context.args).strip()
         agent = agents_by_name.get("article")
@@ -291,6 +366,10 @@ async def addtopic(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def setinterval(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     if len(context.args) != 2:
         await update.message.reply_text("Usage: /setinterval <job> <seconds>")
         return
@@ -362,6 +441,10 @@ async def regenerate_after_reject(old) -> None:
 
 
 async def track_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     import errorbox
 
     try:
@@ -391,6 +474,13 @@ async def track_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def resolve_and_reply(query, action: str, proposal_id: str, bot) -> None:
+    if not _is_owner_press(query):
+        _reject_stranger_button(query)
+        try:
+            await query.answer("\U0001f512 Sirf owner approve kar sakta hai", show_alert=False)
+        except Exception:
+            pass
+        return
     import errorbox
 
     errorbox.record_event("button", proposal_id, f"{action} dabaya gaya")
@@ -437,6 +527,10 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def master_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import master as master_mod
 
@@ -449,6 +543,10 @@ async def master_cmd(update, context) -> None:
 
 
 async def reminders_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import reminder as reminder_mod
 
@@ -461,6 +559,10 @@ async def reminders_cmd(update, context) -> None:
 
 
 async def remind_add_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import reminder as reminder_mod
 
@@ -477,6 +579,10 @@ async def remind_add_cmd(update, context) -> None:
 
 
 async def remind_done_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import reminder as reminder_mod
 
@@ -496,6 +602,10 @@ async def remind_done_cmd(update, context) -> None:
 
 
 async def auditor_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import auditor as auditor_mod
 
@@ -510,6 +620,10 @@ async def auditor_cmd(update, context) -> None:
 
 
 async def processaudit_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import audit_manager as audit_manager_mod
 
@@ -533,6 +647,10 @@ async def processaudit_cmd(update, context) -> None:
 
 
 async def accountwatch_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import account_watcher as account_watcher_mod
 
@@ -556,6 +674,10 @@ async def accountwatch_cmd(update, context) -> None:
 
 
 async def livemanager_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import live_manager as live_manager_mod
 
@@ -579,6 +701,10 @@ async def livemanager_cmd(update, context) -> None:
 
 
 async def suggestions_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import suggestion_manager as suggestion_manager_mod
 
@@ -602,6 +728,10 @@ async def suggestions_cmd(update, context) -> None:
 
 
 async def manager_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import managers as managers_mod
 

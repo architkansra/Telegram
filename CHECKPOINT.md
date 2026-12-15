@@ -4989,3 +4989,18 @@ Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
 **Tests**: py_compile 6 files OK; no-key run (topics 0, sources -1, no crash); live-net deal radar sandbox run (2/4 pages 200 — GitHub runner pe zyada khulenge); fingerprint hdr/body dono; dedupe logic; test-state git-restore kiya (koi fake state commit nahi).
 
 **Pending verify (agli bot run)**: trendkeys event (keys dali ya missing), affiliate_deals me deal_radar_topic event (jab page change ho), trend_engine daily jsonl bane.
+
+## R243 (2026-12-15) — SECURITY AUDIT (cloudflare/security-audit-skill methodology) — 2 fixes
+
+**Audit**: cloudflare/security-audit-skill (⭐88k) ka advise.cjs + plan-units.cjs chalaya — 9 units, 62 files, 79 routes. Sandbox = disposable container (skill ki requirement poori). Saare units khud review kiye (koi sub-agent nahi): dangerous-pattern sweep (eval/exec/pickle/shell=True/yaml.load — sirf safe_load, list-form subprocess — clean), secret-leak sweep (keys headers me, errorbox truncates — clean), git ops (fixed paths — clean), state_store/settings (atomic os.replace + corrupt backup — clean).
+
+**FINDING #1 (HIGH — FIX HO GAYA): Telegram par zero authorization thi**
+- Koi bhi stranger bot username dekh ke `/addtopic` (content poison), `/setinterval article 60` (50x posting → platform ban + quota burn), `/start` (owner ka chat_id hijack → proposals/approvals/BUY notifications stranger ko), `/pending` (content leak), aur **Yes/No approval buttons** (full posting control) daba sakta tha. Polling + run-once dono paths me gate zero tha.
+- **Fix (main.py)**: `_owner_chat_id()` (config.CHAT_ID → state → chat_id file), `_is_owner(update)`, `_is_owner_press(query)`, `_reject_stranger/_reject_stranger_button` (security event ledger me log). 16/16 admin handlers + `resolve_and_reply` (donon button paths) gated. `/start` bootstrap: owner registered nahi hai to pehla /start register karta hai; registered hai to stranger reject (hijack block). BUY funnel (pre_checkout, successful_payment, _deliver_bundle, lead/conversion/shop) PUBLIC rakha — customer funnel nahi toda.
+- Tests: authz logic standalone (config priority, no-owner = sab reject, int/str compare, button press) — ALL PASS.
+
+**FINDING #2 (MEDIUM — FIX HO GAYA): executors GitHub contents URL me path unquoted tha** (commit_draft, _commit_binary, commit_site_file) — topic-se slug me special chars → URL break/injection surface. Fix: `quote(path, safe='/')` teeno URLs me.
+
+**Notes (needs_validation / hardening, abhi fix nahi)**: stranger DM text se brain-call quota burn possible (earning funnel ke liye public chhoda — per-user rate limit R244 candidate). CHAT_ID secret SET hai (proven) — isliye owner enforcement live strong hai.
+
+**Pending verify (agli bot run)**: security events sirf real strangers pe aayein; owner ke saare commands/buttons pehle jaise chalain; BUY test kaam kare.
