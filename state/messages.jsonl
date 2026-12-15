@@ -1,25 +1,3 @@
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-14T13:09:52Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:10:13Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:10:35Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:10:35Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: In February 2026, Microsoft AI CEO Mustafa Suleyman predicte) - post BLOCK", "ts": "2026-12-14T13:10:48Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): In February 2026, Microsoft AI CEO Mustafa Suleyma", "ts": "2026-12-14T13:10:48Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:11:08Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-14T13:11:22Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Anthropic boss says 'we don't know how' AI models ", "ts": "2026-12-14T13:11:22Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:11:43Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:11:55Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:11:55Z"}
-{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: Anthropic boss says 'we don't know how' AI models work - BBC) - post BLOCK", "ts": "2026-12-14T13:12:09Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Anthropic boss says 'we don't know how' AI models ", "ts": "2026-12-14T13:12:09Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Anthropic boss says 'we don't know how' AI models ", "ts": "2026-12-14T13:12:09Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:12:25Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation merch quote", "ts": "2026-12-14T13:12:41Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Differences between Ethics and Regulation in AI De - 6h window, sab content works isko use karenge", "ts": "2026-12-14T13:12:41Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-14T13:13:10Z"}
-{"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:13:37Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-14T13:13:37Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Differences between Ethics and Regulation in AI Development ) - post BLOCK", "ts": "2026-12-14T13:13:49Z"}
 {"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Differences between Ethics and Regulation in AI De", "ts": "2026-12-14T13:13:49Z"}
 {"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Differences between Ethics and Regulation in AI De", "ts": "2026-12-14T13:13:49Z"}
 {"type": "reserve_fail", "id": "kilo+sarvam", "work": "kilo+sarvam", "detail": "reserve tank bhi empty - kilo quota/cooldown, sarvam key missing ya quota - GitHub secrets me SARVAM_API_KEY check karo", "ts": "2026-12-14T13:14:21Z"}
@@ -398,3 +376,25 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:17:02Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:17:12Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 14/40, queue total 26, bank total 9", "ts": "2026-12-15T11:17:32Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T11:17:59Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T11:17:59Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T11:17:59Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:17:59Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:18:09Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:18:29Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:18:39Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:18:59Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:19:09Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:19:29Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:19:39Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:19:59Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:20:09Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:20:30Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:20:40Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:00Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:10Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:30Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:40Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:22:00Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:22:10Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 26, bank total 8", "ts": "2026-12-15T11:22:30Z"}
