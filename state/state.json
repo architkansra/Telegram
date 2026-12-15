@@ -21,7 +21,8 @@
     "buttondown": 1797346163.9278226,
     "star_subscriptions": 1797346163.9278226,
     "suggested_posts": 1797346163.9278226,
-    "ads_revenue": 1797346163.9278226
+    "ads_revenue": 1797346163.9278226,
+    "teepublic": 1797346163.9278226
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -46,7 +47,8 @@
       "buttondown": 1,
       "star_subscriptions": 1,
       "suggested_posts": 1,
-      "ads_revenue": 1
+      "ads_revenue": 1,
+      "teepublic": 1
     },
     "posted": {
       "devto": 1,
@@ -59,7 +61,8 @@
       "wordpress": 1
     },
     "draft": {
-      "buttondown": 1
+      "buttondown": 1,
+      "teepublic": 1
     },
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2a88",
@@ -74,7 +77,8 @@
       "telegram_channel": "2026-12-15T14:57:15Z",
       "telegraph": "2026-12-15T15:03:27Z",
       "wordpress": "2026-12-15T15:04:52Z",
-      "buttondown": "2026-12-15T15:07:58Z"
+      "buttondown": "2026-12-15T15:07:58Z",
+      "teepublic": "2026-12-15T15:09:50Z"
     }
   },
   "heartbeat": 1797346158.5745702,
@@ -128,6 +132,12 @@
     ],
     "buttondown": [
       "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    ],
+    "teepublic": [
+      "dangerous-ai-incident-could-be-weeks-away-warns-andy-burnham",
+      "the-singularity-has-started-evidence-for-the-major-ai-shift-",
+      "ai-is-a-good-scientific-tool-no-more-but-also-no-less-aeon",
+      "q-a-how-close-is-ai-to-helping-criminals-expose-your-secrets"
     ]
   },
   "content_hashes": {
@@ -155,6 +165,12 @@
     ],
     "buttondown": [
       "68a45ac37a782592"
+    ],
+    "teepublic": [
+      "5cd49299556e4585",
+      "66459cd2d65e9131",
+      "fc89beb95be0506e",
+      "5ecd553c6d4ba8a7"
     ]
   },
   "campaign": {
