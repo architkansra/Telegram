@@ -13,7 +13,7 @@
     "hashnode": 1797331017.891194,
     "pinterest": 1797331017.891194,
     "medium": 1797331017.891194,
-    "telegram_channel": 0,
+    "telegram_channel": 1797331017.891194,
     "affiliate_deals": 0,
     "telegraph": 0,
     "stars_paid_media": 0,
@@ -35,7 +35,8 @@
       "nostr": 1,
       "hashnode": 1,
       "pinterest": 1,
-      "medium": 1
+      "medium": 1,
+      "telegram_channel": 1
     },
     "posted": {
       "social": 1,
