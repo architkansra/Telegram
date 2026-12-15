@@ -1,0 +1,1 @@
+batch designs: Researcher releases iOS zero-day after no response from Appl | GPT-6.3 Astra is a beast at video creation and 3D modeling | Principles of Loop Engineering | Ask HN: How do I stop getting dumber
