@@ -10,7 +10,8 @@
     "bluesky": 1797339625.4962773,
     "mastodon": 1797339625.4962773,
     "nostr": 1797339625.4962773,
-    "hashnode": 1797339625.4962773
+    "hashnode": 1797339625.4962773,
+    "pinterest": 1797339625.4962773
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -24,7 +25,8 @@
       "bluesky": 1,
       "mastodon": 1,
       "nostr": 1,
-      "hashnode": 1
+      "hashnode": 1,
+      "pinterest": 1
     },
     "posted": {
       "article": 1,
