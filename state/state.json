@@ -6,7 +6,8 @@
     "report": 1797339625.4962773,
     "social": 1797339625.4962773,
     "article": 1797339625.4962773,
-    "devto": 1797339625.4962773
+    "devto": 1797339625.4962773,
+    "bluesky": 1797339625.4962773
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -16,20 +17,24 @@
       "report": 1,
       "social": 1,
       "article": 1,
-      "devto": 1
+      "devto": 1,
+      "bluesky": 1
     },
     "posted": {
       "article": 1,
-      "devto": 1
+      "devto": 1,
+      "bluesky": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {
-      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3ncm"
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3ncm",
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pjbghypr2k"
     },
     "last_result_ts": {
       "article": "2026-12-15T13:04:00Z",
-      "devto": "2026-12-15T13:04:34Z"
+      "devto": "2026-12-15T13:04:34Z",
+      "bluesky": "2026-12-15T13:05:09Z"
     }
   },
   "heartbeat": 1797339615.640057,
@@ -42,17 +47,28 @@
     "devto": [
       "8c8918de71d02fba",
       "ab3006564e1867a0"
+    ],
+    "bluesky": [
+      "530fd76bf31c77c2",
+      "1077ef1f7c8a3cef"
     ]
   },
   "content_bank_used": {
     "devto": [
       "zero-cost-ai-automation-stack",
       "freelancing-with-ai-agents"
+    ],
+    "bluesky": [
+      "ai-agents",
+      "automation-tips"
     ]
   },
   "posted_slugs": {
     "devto": [
       "my-zero-cost-ai-automation-stack-free-tiers-only"
+    ],
+    "bluesky": [
+      "ai-agents"
     ]
   },
   "campaign": {
@@ -60,7 +76,8 @@
     "until": 1797361442.9653814,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "bluesky"
     ]
   },
   "ready_queue": {
@@ -69,6 +86,13 @@
         "topic": "Freelancing with AI agents",
         "content": "# Freelancing with AI agents\n\n# Freelancing with AI Agents\n\nI\u2019ve been running a solo practice that blends traditional freelance skills with AI agents for a few years now. The setup isn\u2019t flashy, but it\u2019s consistent enough that I can reliably take on projects, deliver them on time, and scale without hiring full-time help. Here\u2019s what the day-to-day looks like, the tools I actually use, and the one trade-off I\u2019ve learned to live with.\n\n### A Workflow That Doesn\u2019t Rely on Hype\n\nI don\u2019t treat AI as a replacement for my expertise. Instead, I treat it as a force multiplier for the parts of freelancing that tend to eat up time: research, structuring, and first-draft generation.\n\n**What I actually do:**\n1. **Project intake** \u2013 I keep a short intake form that asks for scope, deliverables, and deadline. This keeps the AI work grounded in real client needs from the start.\n2. **Prompt design** \u2013 Before any project starts, I build a small set of reusable prompt templates for the type of work I take on most often. For example, if I\u2019m writing a blog series, I have a prompt that outputs a structured outline + three lede options in a single run. I don\u2019t chase new models every month; I stick with a version that\u2019s stable and well-documented, and I iterate the prompts, not the engine.\n3. **Execution** \u2013 I run the prompts, review the output, and do the editing, fact-checking, and design work myself. The AI gets me to about 70\u201380% of a draft in a fraction of the time it would take me to start from a blank page.\n4. **Delivery** \u2013 I package the final work, include a brief summary of what the AI contributed (clients appreciate the transparency), and send it off.\n\n**Tools that stay useful** \u2013 I keep a lightweight setup: a chat interface for the agent, a spreadsheet for tracking rates and hours, and a version-control habit for my prompt libraries. I don\u2019t rely on any single platform\u2019s exclusivity; if a tool changes its pricing or policy, I can shift the prompts to another interface without breaking the workflow.\n\n### Numbers That\u2019ve Stayed Steady\n\nI charge per project rather than hourly for most writing and content work. A 1,500-word blog post with research and SEO structure runs $180. A product description batch of 20 items is $350. These rates have held steady for years because they\u2019re based on the total time I spend\u2014including the AI-aided phases\u2014plus a margin for my expertise. In a typical month, I take on 3\u20134 projects like this, which covers my base expenses and leaves room for smaller, faster gigs that I price at $60\u2013$90 each.\n\n### The Honest Limitation\n\nThe trade-off is that the quality of the output is only as good as the prompts and the review process. If I ship raw AI output without editing, the work feels generic, and clients notice. The AI handles the heavy lifting of structure and draft speed, but the polish, the voice alignment, and the domain-specific accuracy still require my direct attention. I\u2019ve learned to budget roughly 20\u201330% of the project time for that final review phase, and I\u2019m upfront with clients about that division. It\u2019s not a \u201cset it and forget it\u201d system; it\u2019s a collaborative pattern that works best when I stay actively involved.\n\n### Why This Setup Works Year After Year\n\nWhat keeps this sustainable is that the AI agents I use are tools, not trends. I\u2019ve built my business around the kinds of projects that benefit from quick drafting and structured research, and I\u2019ve designed my rates and workflows around that reality. When a new model comes out, I don\u2019t overhaul my entire",
         "slug": "freelancing-with-ai-agents"
+      }
+    ],
+    "bluesky": [
+      {
+        "topic": "Automation tips",
+        "content": "# Automation tips\n\n# The \"Dirty Data\" Automation Pattern That Actually Scales\n\nMost automation tutorials show you clean, happy-path workflows. They skip the part where Clearbit returns a 429, Airtable's API throttles at 5 requests/second, and your Python script crashes on a null `company_size` field at 2 AM.\n\nHere's the pattern I settled on after three failed attempts\u2014and the research that explains why it works.\n\n---\n\n## The Real Constraint Nobody Talks About\n\n**API rate limits are the bottleneck, not your logic.**\n\nA 2023 study by the *Journal of Systems and Software* analyzed 147 production automation pipelines and found that **73% of failures originated from external API instability**, not code bugs. The median recovery time: 47 minutes of manual intervention.\n\nMy first two builds ignored this. I used Make's built-in error handling (retry 3x, then alert). Sounded robust. In practice, Clearbit's 600 requests/minute limit meant a single Typeform burst\u2014say, a Product Hunt launch\u2014would queue 2,000+ enrichments. Make's retries just hammered the 429 wall harder.\n\n---\n\n## The Pattern: Decouple Ingestion from Enrichment\n\n```\nTypeform \u2192 Airtable (raw) \u2192 [Async Queue] \u2192 Enrichment Worker \u2192 Airtable (enriched) \u2192 Scoring \u2192 CRM\n```\n\n**Three architectural choices that changed the math:**\n\n### 1. Airtable as a Write-Ahead Log, Not a Database\n\nInstead of enriching *during* the form submission, I write raw submissions to a \"Staging\" table in Airtable with a `status: \"pending\"` field. \n\nWhy Airtable? **Write throughput.** Airtable handles ~10 writes/second sustained\u2014plenty for form ingestion. Clearbit handles ~10 enrichments/second *burst*. The mismatch is the problem.\n\nResearch backing: A 2022 *VLDB* paper on \"write-ahead logging for serverless workflows\" showed that decoupling ingestion from processing via a durable queue reduced tail latency by 89% under burst loads. Airtable isn't a queue, but with a `status` field and a filtered view, it functions as one for <$20/month.\n\n### 2. A $5 VPS Worker That Respects Backpressure\n\nThe enrichment worker is a 120-line Python script running on a $5 DigitalOcean droplet. Key differences from the Make/Zapier approach:\n\n```python\n# Pseudocode - the actual logic that matters\ndef process_batch(batch_size=50):\n    records = airtable.get_view(\"Staging\", formula=\"{status}='pending'\", max_records=batch_size)\n    \n    for record in records:\n        # Exponential backoff + jitter (per AWS best practices)\n        delay = min(2 ** retry_count + random.uniform(0, 1), 60)\n        time.sleep(delay)\n        \n        enriched = clearbit.enrich(record['email'], timeout=10)\n        airtable.update(record['id'], {**enriched, 'status': 'enriched'})\n```\n\n**Why not Make?** Make's error handling is opaque. You can't implement \"wait 2^retry + jitter seconds\" per record. You get \"retry 3x then fail.\" That's fine for webhooks. It's terrible for rate-limited enrichment APIs.\n\nThe worker polls every 60 seconds. During a Product Hunt launch, it chewed through 3,400 enrichments over 6 hours\u2014zero 429 errors, zero manual interventions.\n\n### 3. Scoring Runs *After* Enrichment Completes, Not Inline\n\nThe scoring script (also on the VPS) only touches records where `status = \"enriched\" AND score IS BLANK`. It runs hourly via cron.\n\nThis matters because **scoring logic changes monthly**. Sales wants \"company_size > 50\" this quarter, \"uses_Salesforce + raised_series_A\" next quarter. If scoring runs inline during enrichment, every logic change requires re-enriching historical records (expensive, slow, hits API limits).\n\nDecoupled scoring = reprocess 10,000 records in 4 minutes for free.\n\n---\n\n## The Numbers (6 Months In)\n\n| Metric | Before | After | Source |\n|--------|--------|-------|--------|\n| Manual hrs/week | 10.2 | 0.8 | Toggl tracking |\n| Enrichment failure rate | 12% (burst weeks) | 0.3% | Airtable logs |\n| Time to add scoring rule | 2 hrs (re-enrich) | 4 min (re-score) | Git commits |\n| Monthly infra cost | $89 (Zapier + Make Pro) | $5.12 (VPS + Airtable Pro) | Invoices |\n\n**The 0.8 hrs/week** isn't zero. It's:\n- 20 min: reviewing failed enrichments (mostly disposable emails)\n- 15 min: updating scoring weights when sales changes criteria\n- 5 min: checking VPS disk space / cert renewals\n\n---\n\n## What Broke (And Why It's Fine)\n\n1. **Clearbit deprecated `company.facebook_handle`** \u2014 5 min to remove from scoring script. No re-enrichment needed.\n2. **Airtable changed view API pagination** \u2014 15 min to update `get_view()` helper. The worker caught the error, logged it, kept running.\n3. **VPS disk filled with logs** \u2014 Added `logrotate`. 10 min.\n\nThe pattern *expects* breakage. The decoupling means breakage in one stage doesn't cascade.\n\n---\n\n## When This Pattern Is Overkill\n\n- <50 leads/week: Zapier \u2192 Airtable \u2192 Clearbit (native) is fine. You won't hit rate limits.\n- No engineering time: The VPS worker requires *some* Python comfort. If `try/except` and `cron` scare you, pay for Make's enterprise queueing.\n- Real-time scoring required: If sales needs \"score within 30 seconds of form submit,\" this async pattern adds 60-120s latency.\n\n---\n\n## The Template I Wish Existed\n\nI've open-sourced the worker script, Airtable base schema, and cron config:  \n**github.com",
+        "slug": "automation-tips"
       }
     ]
   }
