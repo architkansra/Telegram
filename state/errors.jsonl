@@ -1,3 +1,12 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-14T13:07:35Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-14T13:07:36Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-14T13:07:39Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-14T13:07:51Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-14T13:07:51Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-14T13:07:51Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-14T13:09:24Z"}
 {"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (16 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-14T13:10:35Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: In February 2026, Microsoft AI CEO Mustafa Suleyman predicte) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T13:10:48Z"}
@@ -385,6 +394,7 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 36 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:23:24Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:24:35Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 38 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:25:47Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 39 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:26:58Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 41 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:28:11Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T14:28:21Z"}
@@ -398,3 +408,12 @@
 {"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T14:33:45Z"}
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T14:33:45Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T14:33:58Z"}
+=======
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:31:06Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:31:36Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:32:06Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:32:36Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:33:06Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:33:37Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T14:34:07Z"}
+>>>>>>> Stashed changes
