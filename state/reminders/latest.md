@@ -1,13 +1,10 @@
 # 🔔 REMINDER MANAGER — 2026-12-15
 
-<<<<<<< HEAD
-Updated: 18:21 IST | Pending manual: 9 | Naye scan me: 3
-=======
-Updated: 17:24 IST | Pending manual: 10 | Naye scan me: 3
->>>>>>> origin/main
+Updated: 18:58 IST | Pending manual: 11 | Naye scan me: 3
 
 - [key] medium: secret MEDIUM_TOKEN missing - add karo (since 2026-12-13, id: key:medium:MEDIUM_TOKEN)
 - [key] mastodon: secret MASTODON_TOKEN missing - add karo (since 2026-12-13, id: key:mastodon:MASTODON_TOKEN)
+- [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN (since 2026-12-15, id: user:9a955c98630e)
 - [setup] medium: setup/secret fail - secrets missing: MEDIUM_TOKEN (since 2026-12-15, id: user:097d8d53381b)
 - [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo (since 2026-12-11, id: expiry:PINTEREST_TOKEN)
 - [monetization] Channel subscriber-unlock monetization setup (since 2026-12-11, id: subscriber_unlock)
