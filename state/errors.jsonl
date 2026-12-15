@@ -1,4 +1,3 @@
-{"type": "error", "work": "auditor", "detail": "manager ads_revenue report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "manager affiliate_deals report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "manager teepublic report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
 {"type": "error", "work": "auditor", "detail": "manager itchio report stale (1553 min)", "heal": "agle bot run pe refresh hoga - nahi hua to manager logic dekho", "ts": "2026-12-15T10:03:13Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T16:09:35Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T16:09:35Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T16:09:35Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 36 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T16:14:47Z"}
