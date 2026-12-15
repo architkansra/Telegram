@@ -3,7 +3,7 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797339625.4962773,
+    "report": 1797343275.2867255,
     "social": 1797339625.4962773,
     "article": 1797339625.4962773,
     "devto": 1797339625.4962773,
@@ -29,12 +29,12 @@
     "github_sponsors": 1797339625.4962773,
     "mini_app": 1797339625.4962773
   },
-  "last_commit": null,
+  "last_commit": "e32ca3434006c4e95d412e6a172f8bcc39909f63",
   "next_action": "Read CHECKPOINT.md pending section",
   "today": {
     "date": "2026-12-15",
     "counts": {
-      "report": 1,
+      "report": 2,
       "social": 1,
       "article": 1,
       "devto": 1,
@@ -93,7 +93,7 @@
       "teepublic": "2026-12-15T13:21:22Z"
     }
   },
-  "heartbeat": 1797339615.640057,
+  "heartbeat": 1797343269.901597,
   "pending_reminders": {},
   "content_hashes": {
     "article": [
@@ -323,5 +323,11 @@
     "bank_posts": 0
   },
   "posting_pause": false,
-  "initial_fill_done": true
+  "initial_fill_done": true,
+  "repost_queue": [
+    "telegraph",
+    "devto",
+    "telegram_channel"
+  ],
+  "last_master": 1797343262.2115438
 }
