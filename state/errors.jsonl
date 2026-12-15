@@ -1,10 +1,3 @@
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: South Korea to launch free homegrown AI service taking on fo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:24:06Z"}
-{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: AI-driven cyberattacks could trigger global digital outages,) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:24:58Z"}
-{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: As 2027 nears, fears of an AI bubble burst have waned but no) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:26:07Z"}
-{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Companies Got Workers to Use AI. Now They’re Wondering Where) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:27:22Z"}
-{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Young viewers are losing interest in AI-made content) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:28:33Z"}
-{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: I’m leaving Canonical and planning to support open source so) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:29:28Z"}
-{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: I turned my hometown into a 144 km² open world by talking to) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:30:10Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-14T09:32:07Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: ஆஸ்திரேலியா தேசிய கிரிக்கெட் அணி) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:32:53Z"}
 {"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: OSS Potluck Party Winner Is... 🏆🐈 [necoz]) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-14T09:33:58Z"}
@@ -398,3 +391,10 @@
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T13:39:41Z"}
 {"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T13:39:41Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T13:44:00Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T13:48:15Z"}
+{"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:49:50Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:51:25Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:53:33Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:55:08Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:55:38Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T13:57:13Z"}
