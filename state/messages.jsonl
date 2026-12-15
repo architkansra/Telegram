@@ -1,33 +1,3 @@
-{"type": "message", "id": "261215-111809-e0e2", "target": "6168543054", "title": "📝 Draft ready (review karo): TeePublic design x4", "ok": true, "detail": "", "ts": "2026-12-15T11:18:10Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:18:13Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:18:23Z"}
-{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:18:43Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T11:18:43Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T11:18:53Z"}
-{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:19:13Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Grameenphone's CIO on making business sense of aut", "ts": "2026-12-15T11:19:14Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Grameenphone's CIO on making business sense of aut", "ts": "2026-12-15T11:19:24Z"}
-{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:19:44Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Nvidia offers Amazon up to a year to pay for AI ch", "ts": "2026-12-15T11:19:44Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Nvidia offers Amazon up to a year to pay for AI ch", "ts": "2026-12-15T11:19:54Z"}
-{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T11:20:14Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Permission received from Arm to keep running this ", "ts": "2026-12-15T11:20:15Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Permission received from Arm to keep running this ", "ts": "2026-12-15T11:20:25Z"}
-{"type": "gate_bridge_stop", "id": "itchio", "work": "itchio", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T11:20:45Z"}
-{"type": "draft_retry", "id": "apify", "work": "apify", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:20:47Z"}
-{"type": "draft_retry", "id": "apify", "work": "apify", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:20:57Z"}
-{"type": "draft_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:20Z"}
-{"type": "draft_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:30Z"}
-{"type": "draft_retry", "id": "github_sponsors", "work": "github_sponsors", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:21:52Z"}
-{"type": "draft_retry", "id": "github_sponsors", "work": "github_sponsors", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:22:02Z"}
-{"type": "draft_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 2/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:22:25Z"}
-{"type": "draft_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 3/3: Triaging the Liability: Navigating AI-related Harm", "ts": "2026-12-15T11:22:35Z"}
-{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "9 pending items remind kiye", "ts": "2026-12-15T11:25:44Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-15T11:25:48Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1129 chars, full 11518 archived)", "ts": "2026-12-15T11:25:51Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai", "ts": "2026-12-15T11:27:39Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/AI-systems-tasked-with-cyber-attacks-can-", "ts": "2026-12-15T11:36:14Z"}
-{"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "matching full article nahi mila - repair skip", "ts": "2026-12-15T11:36:15Z"}
 <<<<<<< Updated upstream
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T11:48:07Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T11:48:07Z"}
@@ -398,3 +368,33 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T12:12:25Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T12:12:35Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 23, bank total 0", "ts": "2026-12-15T12:12:55Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T12:13:14Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T12:13:14Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T12:13:14Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:13:14Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:13:24Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:13:44Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:13:54Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:14:14Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:14:24Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:14:44Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:14:54Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:15:14Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:15:24Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:15:45Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:15:55Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:16:15Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:16:25Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:16:45Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:16:55Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:17:15Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:17:25Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:17:45Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:17:55Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:18:15Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:18:25Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:18:45Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:18:55Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:19:15Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns P", "ts": "2026-12-15T12:19:25Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 23, bank total 0", "ts": "2026-12-15T12:19:45Z"}
