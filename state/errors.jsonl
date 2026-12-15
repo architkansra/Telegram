@@ -1,5 +1,6 @@
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T13:26:54Z"}
 {"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T13:26:55Z"}
@@ -53,6 +54,8 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 38 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:25:47Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 39 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:26:58Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 41 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:28:11Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T14:28:21Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 42 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:29:24Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T14:29:33Z"}
@@ -453,6 +456,7 @@
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T19:13:08Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Researcher releases iOS zero-day after no response from Appl) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T19:13:40Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T19:19:25Z"}
 {"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T19:19:31Z"}
@@ -469,4 +473,7 @@
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-15T19:29:24Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T19:29:25Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T19:29:28Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "brain", "detail": "nim: HTTP 502", "heal": "", "ts": "2026-12-15T19:27:07Z"}
 >>>>>>> Stashed changes
