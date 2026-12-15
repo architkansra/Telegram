@@ -16,7 +16,8 @@
     "telegram_channel": 1797359647.1733296,
     "affiliate_deals": 1797359647.1733296,
     "telegraph": 1797359647.1733296,
-    "stars_paid_media": 1797359647.1733296
+    "stars_paid_media": 1797359647.1733296,
+    "wordpress": 1797359647.1733296
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -32,7 +33,8 @@
       "bluesky",
       "nostr",
       "telegram_channel",
-      "stars_paid_media"
+      "stars_paid_media",
+      "wordpress"
     ]
   },
   "content_bank_used": {
@@ -65,6 +67,10 @@
     ],
     "telegram_channel": [
       "three-automation-habits"
+    ],
+    "wordpress": [
+      "creator-economy",
+      "content-pipeline-on-autopilot"
     ]
   },
   "content_hashes": {
@@ -87,6 +93,9 @@
     "telegram_channel": [
       "7ad5529ee725d055",
       "a035ab5cddaf7c13"
+    ],
+    "wordpress": [
+      "3d9c5b2bc1def06a"
     ]
   },
   "posted_slugs": {
@@ -105,6 +114,9 @@
     ],
     "telegram_channel": [
       "3-automation-habits-that-compound-like-interest"
+    ],
+    "wordpress": [
+      "creator-economy"
     ]
   },
   "ready_queue": {
@@ -182,6 +194,13 @@
         "content": "# Automation tips\n\n# Three Small Automations That Save Me Hours Each Week\n\nI run three lightweight automations that together shave roughly five hours off my weekly workload.\n\n1. **Zapier \u2192 Notion** \u2013 Every new Typeform entry triggers a Zap that creates a page in my Notion database, tags it by project, and adds a checklist of follow\u2011up tasks. Setup took about 30\u202fminutes and the Zap runs on the free tier (100 tasks/month).  \n2. **Cron\u2011driven DB dump** \u2013 A nightly `cron` job (`0 2 * * *`) runs a `pg_dump` script, compresses the output, and pushes it to an S3 bucket with lifecycle rules that keep the last 30 days. The script is 12 lines of Bash and costs pennies in storage.  \n3. **Python file\u2011renamer** \u2013 A 20\u2011line script watches a download folder, matches files against a regex (`^IMG_(\\d{4})`), and renames them to `project\u2011YYYY\u2011MM\u2011DD\u2011###.ext`. It runs via `systemd` timer every 15\u202fminutes.\n\n**Trade\u2011off:** The initial wiring (Zapier auth, cron syntax, systemd unit) took me ~2\u202fhours and occasional API rate\u2011limit errors on the Zapier side require a quick manual retry. After that, the system runs hands\u2011free.",
         "slug": "automation-tips"
       }
+    ],
+    "wordpress": [
+      {
+        "topic": "How I Put a Content Pipeline on Autopilot",
+        "content": "# How I Put a Content Pipeline on Autopilot\n\nA content pipeline fails for three reasons: topics run dry, drafts come out unfinished, and publishing depends on someone pressing a button. Here is the setup that fixed all three for me, in the order I would build it again.\n\nTopic supply comes first. I pull candidate topics from four free sources: news feeds, developer communities, search trends and platform-specific lists. Each source gets scored, duplicates get merged, and the top candidates rotate through the week. When everything returns empty, a small list of evergreen subjects fills the gap so the pipeline never idles.\n\nDraft quality needs a gate, not hope. Every generated article passes two checks: a completeness check that catches cut-off text and a review vote that rejects generic filler. Rejections are logged with a reason, and the topic goes on cooldown instead of being retried immediately. That one change ended the loop where the same bad draft kept regenerating all day.\n\nPublishing runs on fixed timers per platform. Articles go out on a schedule, short posts on a faster one, and each platform has its own rate limit so no account trips spam filters. A fingerprint of every published piece stays in a small state file, which makes duplicates nearly impossible.\n\nThe maintenance burden is lower than expected because everything logs itself. Skipped runs, failed posts, quota hits and review verdicts all land in one feed. Ten minutes of reading that feed replaces an hour of debugging.\n\nOne honest trade-off: automation makes it easy to publish more than your audience wants. Volume without variety reads like spam. I cap daily output per platform and force topic variety by rotating sources. Fewer, better posts outperform floods every time.\n\nIf you build this step by step, topics first, gate second, timers third, you get a pipeline that keeps writing while you handle the parts machines cannot: taste, judgment and the occasional rewrite.",
+        "slug": "how-i-put-a-content-pipeline-on-autopilot"
+      }
     ]
   },
   "warmup": {
@@ -208,7 +227,8 @@
       "telegram_channel": 1,
       "affiliate_deals": 1,
       "telegraph": 1,
-      "stars_paid_media": 1
+      "stars_paid_media": 1,
+      "wordpress": 1
     },
     "posted": {
       "devto": 1,
@@ -217,7 +237,8 @@
       "telegraph": 1
     },
     "failed": {
-      "hashnode": 1
+      "hashnode": 1,
+      "wordpress": 1
     },
     "draft": {},
     "last_link": {
@@ -231,7 +252,8 @@
       "bluesky": "2026-12-15T18:37:19Z",
       "hashnode": "2026-12-15T18:42:48Z",
       "telegram_channel": "2026-12-15T18:45:56Z",
-      "telegraph": "2026-12-15T18:51:05Z"
+      "telegraph": "2026-12-15T18:51:05Z",
+      "wordpress": "2026-12-15T18:59:57Z"
     }
   },
   "heartbeat": 1797359641.8655741,
