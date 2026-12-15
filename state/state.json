@@ -9,7 +9,8 @@
     "devto": 1797376328.2559779,
     "bluesky": 1797376328.2559779,
     "mastodon": 1797376328.2559779,
-    "nostr": 1797376328.2559779
+    "nostr": 1797376328.2559779,
+    "hashnode": 1797376328.2559779
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -22,14 +23,17 @@
       "devto": 1,
       "bluesky": 1,
       "mastodon": 1,
-      "nostr": 1
+      "nostr": 1,
+      "hashnode": 1
     },
     "posted": {
       "social": 1,
       "devto": 1,
       "bluesky": 1
     },
-    "failed": {},
+    "failed": {
+      "hashnode": 1
+    },
     "draft": {},
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qlazj7uo2x",
@@ -39,7 +43,8 @@
     "last_result_ts": {
       "social": "2026-12-15T23:13:23Z",
       "devto": "2026-12-15T23:15:00Z",
-      "bluesky": "2026-12-15T23:15:35Z"
+      "bluesky": "2026-12-15T23:15:35Z",
+      "hashnode": "2026-12-15T23:19:04Z"
     }
   },
   "heartbeat": 1797376322.8637536,
@@ -55,6 +60,9 @@
     "bluesky": [
       "530fd76bf31c77c2",
       "1077ef1f7c8a3cef"
+    ],
+    "hashnode": [
+      "4b07a62d3ea1e1d2"
     ]
   },
   "content_bank_used": {
@@ -65,6 +73,10 @@
     "bluesky": [
       "ai-agents",
       "automation-tips"
+    ],
+    "hashnode": [
+      "developer-productivity-with-ai",
+      "ai-agent-workflows"
     ]
   },
   "posted_slugs": {
@@ -73,6 +85,9 @@
     ],
     "bluesky": [
       "ai-agents"
+    ],
+    "hashnode": [
+      "developer-productivity-with-ai"
     ]
   },
   "campaign": {
@@ -82,7 +97,8 @@
     "used_by": [
       "devto",
       "bluesky",
-      "nostr"
+      "nostr",
+      "hashnode"
     ]
   },
   "ready_queue": {
@@ -98,6 +114,13 @@
         "topic": "Automation tips",
         "content": "# Automation tips\n\n# Three Small Automations That Save Me Hours Each Week\n\nI run three lightweight automations that together shave roughly five hours off my weekly workload.\n\n1. **Zapier \u2192 Notion** \u2013 Every new Typeform entry triggers a Zap that creates a page in my Notion database, tags it by project, and adds a checklist of follow\u2011up tasks. Setup took about 30\u202fminutes and the Zap runs on the free tier (100 tasks/month).  \n2. **Cron\u2011driven DB dump** \u2013 A nightly `cron` job (`0 2 * * *`) runs a `pg_dump` script, compresses the output, and pushes it to an S3 bucket with lifecycle rules that keep the last 30 days. The script is 12 lines of Bash and costs pennies in storage.  \n3. **Python file\u2011renamer** \u2013 A 20\u2011line script watches a download folder, matches files against a regex (`^IMG_(\\d{4})`), and renames them to `project\u2011YYYY\u2011MM\u2011DD\u2011###.ext`. It runs via `systemd` timer every 15\u202fminutes.\n\n**Trade\u2011off:** The initial wiring (Zapier auth, cron syntax, systemd unit) took me ~2\u202fhours and occasional API rate\u2011limit errors on the Zapier side require a quick manual retry. After that, the system runs hands\u2011free.",
         "slug": "automation-tips"
+      }
+    ],
+    "hashnode": [
+      {
+        "topic": "AI agent workflows",
+        "content": "# AI agent workflows\n\n# AI Agent Workflows: An Endless Cycle of Precision and Continuous Improvement\n\nIn the world of artificial intelligence, workflows represent the precise sequence of tasks that enable agents to perform complex tasks with accuracy and efficiency. Modern AI agent workflows focus on continuous improvement, learning from data, and adapting to changing environments \u2014 all while maintaining reliability and consistency.\n\n## The Foundation: Data Collection and Preprocessing\n\nAt the heart of every effective AI agent workflow is a robust data collection system. Agents must be trained on diverse datasets that reflect real-world scenarios and edge cases. This training phase involves preprocessing methods such as data cleaning, feature engineering, and split validation to ensure agents learn from high-quality information.\n\n## Training and Learning: Model Selection and Optimization\n\nOnce trained, agents must continuously improve through supervised learning methods. This involves selecting appropriate models, tuning hyperparameters, and implementing mechanisms for ongoing monitoring and adaptation to new data patterns.\n\n## Execution and Feedback: Application and Continuous Improvement\n\nThe execution phase involves applying learned models to real-world applications. Feedback mechanisms include monitoring agent performance metrics, collecting user interactions, and identifying areas for optimization through iterative improvement cycles.\n\n## Ethical Considerations and Limitations\n\nEvery AI agent workflow must address ethical considerations such as bias mitigation, explainability, and privacy compliance. These systems should avoid generating harmful content, ensure responsible data usage, and comply with legal and regulatory requirements.\n\n## Future Directions\n\nThe future of AI agent workflows includes advancements in multimodal integration, enhanced reasoning capabilities, and increased deployment flexibility. As AI technologies evolve, workflows must adapt to provide more intelligent, autonomous, and scalable solutions across diverse domains.\n\nThis endlessly cyclical approach to AI agent workflows ensures that systems remain valuable, trustworthy, and capable of addressing complex challenges in an ever-changing technological landscape.",
+        "slug": "ai-agent-workflows"
       }
     ]
   }
