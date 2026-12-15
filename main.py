@@ -1199,11 +1199,23 @@ def _save_cycle_state(state: dict, consumed_resend: list) -> None:
 
 
 def _content_changed(path: str, content: str) -> bool:
-    """R241b: same-content commits skip - 422-retry churn (48 PUT/file/cycle) khatam."""
+    """R241b: same-content commits skip - 422-retry churn (48 PUT/file/cycle) khatam.
+    R245: volatile lines (Updated: HH:MM timestamps) strip karke compare - warna
+    manager reports har cycle me 'nayi' lagti thi aur 20x PUT/file hote the (55-min killer)."""
     import hashlib
 
+    normalized = re.sub(
+        r"Updated: \d{1,2}:\d{2}(:\d{2})?(\s*IST)?",
+        "Updated: <t>",
+        str(content),
+    )
+    normalized = re.sub(
+        r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})?",
+        "<t>",
+        normalized,
+    )
     cache_path = os.path.join(config.STATE_DIR, "commit_cache.json")
-    digest = hashlib.sha256(f"{path}:{content}".encode()).hexdigest()
+    digest = hashlib.sha256(f"{path}:{normalized}".encode()).hexdigest()
     try:
         with open(cache_path, encoding="utf-8") as handle:
             cache = json.load(handle)
@@ -1390,7 +1402,7 @@ async def run_once() -> None:
         except Exception as exc:
             logging.exception("mid-run state save fail")
             errorbox.record_error("state", f"mid-run state save fail: {type(exc).__name__}: {str(exc)[:120]}")
-        if due_agent_count % 3 == 0:
+        if due_agent_count % 8 == 0:
             try:
                 import json as json_mod
                 await executors.commit_site_file(
