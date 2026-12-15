@@ -1,6 +1,3 @@
-{"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T16:50:41Z"}
-{"type": "bank_publish", "id": "hashnode", "work": "hashnode", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Developer productivity with AI", "ts": "2026-12-15T16:50:43Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:50:43Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:50:43Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T16:50:53Z"}
 {"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-15T16:51:13Z"}
@@ -398,3 +395,6 @@
 {"type": "pace_behind", "id": "2026-12-15", "work": "2026-12-15", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, wordpress 0/3, bluesky 1/4, nostr 0/4, stars_paid_media 0/3, affiliate_deals 0/3 - agli run me executor errors dekho", "ts": "2026-12-15T18:12:22Z"}
 {"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-aut", "ts": "2026-12-15T18:13:32Z"}
 {"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "repeat-flag auto-delete: deleted @saanchitagents/22", "ts": "2026-12-15T18:13:43Z"}
+{"type": "pace_behind", "id": "2026-12-15", "work": "2026-12-15", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, wordpress 0/3, bluesky 1/4, nostr 0/4, stars_paid_media 0/3, affiliate_deals 0/3 - agli run me executor errors dekho", "ts": "2026-12-15T18:14:56Z"}
+{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-W", "ts": "2026-12-15T18:16:02Z"}
+{"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "matching full article nahi mila - repair skip", "ts": "2026-12-15T18:16:03Z"}
