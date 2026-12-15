@@ -199,6 +199,7 @@
     "pinterest": []
   },
   "campaign": {
+<<<<<<< Updated upstream
     "topic": "Why We Will Not Publish AI Writing - The New Atlantis",
     "until": 1797373949.7041223,
     "started_by": "devto",
@@ -209,6 +210,12 @@
       "telegraph",
       "wordpress",
       "bluesky",
+=======
+    "topic": "The singularity has started: evidence for the major AI shift in 2026 - Bruegel",
+    "until": 1797374428.5550902,
+    "started_by": "medium",
+    "used_by": [
+>>>>>>> Stashed changes
       "medium",
       "mastodon",
       "nostr",
@@ -312,13 +319,21 @@
   },
   "topic_blocklist": {
     "even-ai-agents-get-distracted-by-video-games-study-finds-the": 1797346852.342825,
-    "dangerous-ai-incident-could-be-weeks-away-warns-andy-burnham": 1797351580.9776928
+    "dangerous-ai-incident-could-be-weeks-away-warns-andy-burnham": 1797351580.9776928,
+    "why-we-will-not-publish-ai-writing-the-new-atlantis": 1797352828.4926095
   },
   "warmup": {
+<<<<<<< Updated upstream
     "last_run": "2026-12-15 16:42",
     "spent": 18,
     "queue_posts": 16,
     "bank_posts": 0
+=======
+    "last_run": "2026-12-15 16:43",
+    "spent": 15,
+    "queue_posts": 15,
+    "bank_posts": 1
+>>>>>>> Stashed changes
   },
   "posting_pause": false,
   "initial_fill_done": true
