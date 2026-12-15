@@ -20,21 +20,21 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the final sentence (e.g., '...run it for ninety days before evaluating results.') and ensure the article has a proper conclusion.",
+      "title": "[live:telegraph] Complete the final sentence (e.g., '...run it for ninety days before judging results') and ensure the article has a proper conclusion.",
       "category": "fix_order",
       "since": "2026-12-15T11:33:51Z",
       "last_reminded": 1797344766.7724376,
       "status": "open",
-      "last_seen": "2026-12-15T17:11:55Z"
+      "last_seen": "2026-12-15T17:15:07Z"
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Complete the final sentence and ensure the post ends with a proper conclusion before republishing.",
+      "title": "[live:devto] Complete the final sentence and ensure the article ends properly before publishing.",
       "category": "fix_order",
       "since": "2026-12-15T11:24:31Z",
       "last_reminded": 1797333944.0446403,
       "status": "open",
-      "last_seen": "2026-12-15T17:12:19Z"
+      "last_seen": "2026-12-15T17:15:12Z"
     },
     {
       "id": "user:097d8d53381b",
@@ -288,6 +288,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-15T17:14:01Z",
+  "updated": "2026-12-15T17:16:17Z",
   "last_digest": 1797344766.7714124
 }
