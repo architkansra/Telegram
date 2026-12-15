@@ -5,7 +5,8 @@
   "last_run": {
     "report": 1797346163.9278226,
     "social": 1797346163.9278226,
-    "article": 1797346163.9278226
+    "article": 1797346163.9278226,
+    "devto": 1797346163.9278226
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -14,13 +15,55 @@
     "counts": {
       "report": 1,
       "social": 1,
-      "article": 1
+      "article": 1,
+      "devto": 1
     },
-    "posted": {},
+    "posted": {
+      "devto": 1
+    },
     "failed": {},
     "draft": {},
-    "last_link": {}
+    "last_link": {
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2a88"
+    },
+    "last_result_ts": {
+      "devto": "2026-12-15T14:50:01Z"
+    }
   },
   "heartbeat": 1797346158.5745702,
-  "pending_reminders": {}
+  "pending_reminders": {},
+  "content_bank_used": {
+    "devto": [
+      "zero-cost-ai-automation-stack",
+      "freelancing-with-ai-agents"
+    ]
+  },
+  "posted_slugs": {
+    "devto": [
+      "my-zero-cost-ai-automation-stack-free-tiers-only"
+    ]
+  },
+  "content_hashes": {
+    "devto": [
+      "8c8918de71d02fba",
+      "ab3006564e1867a0"
+    ]
+  },
+  "campaign": {
+    "topic": "Even AI agents get distracted by video games, study finds - The Guardian",
+    "until": 1797367770.0208826,
+    "started_by": "devto",
+    "used_by": [
+      "devto"
+    ]
+  },
+  "ready_queue": {
+    "devto": [
+      {
+        "topic": "Freelancing with AI agents",
+        "content": "# Freelancing with AI agents\n\n# Freelancing with AI Agents\n\nI\u2019ve been running a solo practice that blends traditional freelance skills with AI agents for a few years now. The setup isn\u2019t flashy, but it\u2019s consistent enough that I can reliably take on projects, deliver them on time, and scale without hiring full-time help. Here\u2019s what the day-to-day looks like, the tools I actually use, and the one trade-off I\u2019ve learned to live with.\n\n### A Workflow That Doesn\u2019t Rely on Hype\n\nI don\u2019t treat AI as a replacement for my expertise. Instead, I treat it as a force multiplier for the parts of freelancing that tend to eat up time: research, structuring, and first-draft generation.\n\n**What I actually do:**\n1. **Project intake** \u2013 I keep a short intake form that asks for scope, deliverables, and deadline. This keeps the AI work grounded in real client needs from the start.\n2. **Prompt design** \u2013 Before any project starts, I build a small set of reusable prompt templates for the type of work I take on most often. For example, if I\u2019m writing a blog series, I have a prompt that outputs a structured outline + three lede options in a single run. I don\u2019t chase new models every month; I stick with a version that\u2019s stable and well-documented, and I iterate the prompts, not the engine.\n3. **Execution** \u2013 I run the prompts, review the output, and do the editing, fact-checking, and design work myself. The AI gets me to about 70\u201380% of a draft in a fraction of the time it would take me to start from a blank page.\n4. **Delivery** \u2013 I package the final work, include a brief summary of what the AI contributed (clients appreciate the transparency), and send it off.\n\n**Tools that stay useful** \u2013 I keep a lightweight setup: a chat interface for the agent, a spreadsheet for tracking rates and hours, and a version-control habit for my prompt libraries. I don\u2019t rely on any single platform\u2019s exclusivity; if a tool changes its pricing or policy, I can shift the prompts to another interface without breaking the workflow.\n\n### Numbers That\u2019ve Stayed Steady\n\nI charge per project rather than hourly for most writing and content work. A 1,500-word blog post with research and SEO structure runs $180. A product description batch of 20 items is $350. These rates have held steady for years because they\u2019re based on the total time I spend\u2014including the AI-aided phases\u2014plus a margin for my expertise. In a typical month, I take on 3\u20134 projects like this, which covers my base expenses and leaves room for smaller, faster gigs that I price at $60\u2013$90 each.\n\n### The Honest Limitation\n\nThe trade-off is that the quality of the output is only as good as the prompts and the review process. If I ship raw AI output without editing, the work feels generic, and clients notice. The AI handles the heavy lifting of structure and draft speed, but the polish, the voice alignment, and the domain-specific accuracy still require my direct attention. I\u2019ve learned to budget roughly 20\u201330% of the project time for that final review phase, and I\u2019m upfront with clients about that division. It\u2019s not a \u201cset it and forget it\u201d system; it\u2019s a collaborative pattern that works best when I stay actively involved.\n\n### Why This Setup Works Year After Year\n\nWhat keeps this sustainable is that the AI agents I use are tools, not trends. I\u2019ve built my business around the kinds of projects that benefit from quick drafting and structured research, and I\u2019ve designed my rates and workflows around that reality. When a new model comes out, I don\u2019t overhaul my entire",
+        "slug": "freelancing-with-ai-agents"
+      }
+    ]
+  }
 }
