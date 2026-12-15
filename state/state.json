@@ -4,7 +4,8 @@
   "pending": [],
   "last_run": {
     "report": 1797373046.1700954,
-    "social": 1797373046.1700954
+    "social": 1797373046.1700954,
+    "article": 1797373046.1700954
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -12,13 +13,25 @@
     "date": "2026-12-15",
     "counts": {
       "report": 1,
-      "social": 1
+      "social": 1,
+      "article": 1
     },
-    "posted": {},
+    "posted": {
+      "article": 1
+    },
     "failed": {},
     "draft": {},
-    "last_link": {}
+    "last_link": {},
+    "last_result_ts": {
+      "article": "2026-12-15T22:27:18Z"
+    }
   },
   "heartbeat": 1797373040.8873131,
-  "pending_reminders": {}
+  "pending_reminders": {},
+  "content_hashes": {
+    "article": [
+      "8a187be2493ea237",
+      "32ffc77e08380bcd"
+    ]
+  }
 }
