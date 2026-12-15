@@ -13,7 +13,8 @@
     "hashnode": 1797346163.9278226,
     "pinterest": 1797346163.9278226,
     "medium": 1797346163.9278226,
-    "telegram_channel": 1797346163.9278226
+    "telegram_channel": 1797346163.9278226,
+    "affiliate_deals": 1797346163.9278226
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -30,7 +31,8 @@
       "hashnode": 1,
       "pinterest": 1,
       "medium": 1,
-      "telegram_channel": 1
+      "telegram_channel": 1,
+      "affiliate_deals": 1
     },
     "posted": {
       "devto": 1,
@@ -105,7 +107,7 @@
   },
   "campaign": {
     "topic": "Even AI agents get distracted by video games, study finds - The Guardian",
-    "until": 1797367770.0208826,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -137,5 +139,8 @@
         "slug": "ai-agent-workflows"
       }
     ]
+  },
+  "topic_blocklist": {
+    "even-ai-agents-get-distracted-by-video-games-study-finds-the": 1797346852.342825
   }
 }
