@@ -3759,6 +3759,22 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R241 (2026-12-15) - BOT FIX: 55-MIN KILLER KA ASLI ROOT CAUSE PAKDA
+
+**Autopsy (cancelled run 49495228893 log):** bot.yml ka `python warmup.py` step ~53 min kha gaya. Main cycle (posting + heartbeat) step pe kabhi pahuncha hi nahi. Isliye heartbeat 20h+ stale, managers stale.
+
+**Root cause:** warmup.py me `deadline = ... if paused else None` - non-paused mode me NO time limit, sirf budget. WARMUP_BUDGET=80 x ~40s/call + autocommit = ~53 min single pass.
+
+**Fix (R241):**
+1. warmup.py: deadline AB HAMESHA - paused=PAUSE_FILL_MINUTES (14), non-paused=NEW WARMUP_MAX_MINUTES (default 10, env)
+2. bot.yml: WARMUP_BUDGET 80->30 + WARMUP_MAX_MINUTES=10 (main cycle ko ~40+ min milte hain)
+3. fill.yml: WARMUP_MAX_MINUTES=20 (fill dedicated hai, 24-min job cap ke andar)
+
+**Expected:** agli bot run se warmup <=10min -> main cycle chalta hai -> heartbeat fresh -> posting resumes -> managers/reminder scans phir se chalte hain -> stale manual list auto-cleans.
+
+**Pending verify:** agli bot run complete (not cancelled), heartbeat age <90min, "top-up done" event warmup 10min ke andar.
+
+---
 ## R240-GODMODE-PLAN (2026-12-15) - user: "GOD MODE A TO Z - kar do sab"
 
 **api-anything (goodnight000/api-anything, 4.4k stars) deep-study verdict:** website internal-API reverse-engineer (learn 2 inputs, no LLM, 3 call tiers, self-repair, 122 sites/373 reads, 1 write only). Reads = YES, writes/sign-in automation = grey-zone REJECT.

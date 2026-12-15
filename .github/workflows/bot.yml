@@ -44,7 +44,8 @@ jobs:
         continue-on-error: true
         run: python warmup.py
         env:
-          WARMUP_BUDGET: "80"
+          WARMUP_BUDGET: "30"
+          WARMUP_MAX_MINUTES: "10"
           PAUSE_FILL_MINUTES: "10"
           WARMUP_SLEEP: "2"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

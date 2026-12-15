@@ -6,6 +6,7 @@ BUDGET = int(os.getenv("WARMUP_BUDGET", "40"))
 SLEEP_S = float(os.getenv("WARMUP_SLEEP", "2"))
 BANK_CAP = 4
 PAUSE_FILL_MINUTES = float(os.getenv("PAUSE_FILL_MINUTES", "14"))
+FILL_MAX_MINUTES = float(os.getenv("WARMUP_MAX_MINUTES", "10"))  # R241: 55-min killer fix - non-paused warmup cap
 CALL_TIMEOUT_S = float(os.getenv("WARMUP_CALL_TIMEOUT", "240"))
 AUTOCOMMIT = os.getenv("WARMUP_AUTOCOMMIT", "1") != "0"
 
@@ -58,7 +59,9 @@ async def run_warmup(budget: int = BUDGET) -> dict:
     state = state_store.load()
     paused = bool(state.get("posting_pause"))
     effective_budget = 10**9 if paused else budget
-    deadline = time.time() + PAUSE_FILL_MINUTES * 60 if paused else None
+    # R241: deadline AB HAMESHA - non-paused warmup bhi FILL_MAX_MINUTES me ruke,
+    # warna 80-call pass ~53min kha jata hai aur bot.yml ka MAIN CYCLE (posting) kabhi nahi chalta
+    deadline = time.time() + (PAUSE_FILL_MINUTES if paused else FILL_MAX_MINUTES) * 60
     summary = {"queue_posts": 0, "bank_posts": 0, "spent": 0, "works_skipped": []}
     while True:
         spent_before_pass = summary["spent"]

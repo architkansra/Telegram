@@ -43,6 +43,7 @@ jobs:
         run: python warmup.py
         env:
           WARMUP_BUDGET: "40"
+          WARMUP_MAX_MINUTES: "20"
           WARMUP_SLEEP: "2"
           PAUSE_FILL_MINUTES: "9"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
