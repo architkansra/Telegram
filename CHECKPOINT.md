@@ -3759,6 +3759,28 @@ Definition of PERFECTION (PERFECTIONIST ROUND ka goal): master report ke har sec
    secrets ke saath active brains ~13->19-20 ho gaye (hf, typhoon,
    modelscope, chutes, zen, sarvam agle cycle se join).
 
+## R239-RESCAN (2026-12-15) — User ka clear rule: SAME WEBSITE duplicate = skip, DIFFERENT website = ADD. Full rescan + 5 naye brains
+
+User ne clarify kiya: pehla dedupe galat tha — provider "pehle se config me" hona skip ka reason NAHI. Rule: ek hi website ki do keys = duplicate (ek hi rakhni hai), alag websites ki keys = add karni hain.
+
+**RESCAN METHOD**: freellmapi.link ka data.json nikala (196 providers, 15 Dec 2026 updated) — CSV ke 12 mystery platforms (beatapi, sail, septor, router9, kiosapi, onomeo, simplellm, llmtr, kenari, experiential, inferbase, moondream) ke exact base-URLs map kiye. Phir 30 candidates live-tested (models discovery + chat call), 6 me smart model retry (free-tag filter).
+
+**WINNERS — 5 NAYE BRAINS WIRED** (llm.py `_dream/_moondream/_freeai/_electronhub/_router9` + _BRAIN_CALLS/_ROTATION/_VOTERS; config.py += DREAMPROMPTING_API_KEY/MOONDREAM_API_KEY/FREEAI_API_KEY/ELECTRONHUB_API_KEY/ROUTER9_API_KEY; bot.yml dono env blocks += 5 secret lines):
+- ✅ dream — dreamprompting.com/api/v1, groq/groq/compound-mini, 200 OK (31 models, ~500K tok/day)
+- ✅ moondream — api.moondream.ai/v1, moondream3-preview, 200 OK (VISION-capable brain)
+- ✅ freeai — api.free.ai/v1, auto-fast, 200 OK (~30K tok/day)
+- ✅ electronhub — api.electronhub.ai/v1, gpt-4o-mini, 200 OK (508 models catalog; pehle wala DNS fail galat domain tha)
+- ✅ router9 — api.router9.com/v1, deepseek-v4-flash + gemini-3.8-flash plan me hain; daily quota 08:00 UTC reset (429 = cap, key VALID; 08:00 ke baad live confirm pending)
+- Rotation ab 28 brains, voters 33 (God-Eye)
+
+**LOSERS (final, dobara mat try karna)**: experiential (models locked, purchase chahiye), llmtr (sari free models is key pe blocked), router9-qwen/minimax (upgrade chahiye), iteracompute dono keys (paid balance), logfare (auto timeout, premium lock), llm7-keyed (balance too low — keyless already works), beatapi/apinex-dono/simplellm/sail (402 credits), kiosapi (401 invalid), qoraapi (quota 0), tokenlab (systemone-only), onomeo (404 — free models Nov me hat gaye), hf-both (402 no credits), flonno (502 CF), braintrust (proxy path config chahiye), septor/kenari/inferbase (domains DNS/TLS fail — sahi base-URL nahi mila)
+
+**Same-website skip (user rule)**: groq ×2 (1 hi rakha, dusra gsk_ jo HF ke naam se paste tha), HF hf_ ×2 dup, experiential ×2 same, kenari ×2 same, apinex ki 2 keys same site (dono 402), iteracompute 2 keys same site. Search-tool keys (brave/exa/firecrawl/linkup/tavily/serpsearch/parallel) LLM nahi — future trend-radar lane ke liye reserved.
+
+**SECRET SET = USER KA HAATH (ab 8 total)**: pehle wale 3 (GONKAROUTER/SYNAP402/ANYAPI) + naye 5 (DREAMPROMPTING/MOONDREAM/FREEAI/ELECTRONHUB/ROUTER9). GitHub API integration se 403 blocked — user apni machine se set karega. Secrets set hone tak naye brains silently "" return (crash nahi).
+
+**Pending verify**: 8 brains real cycle me fire; router9 08:00-UTC-reset ke baad 200 OK; moondream vision lane (image analysis) future me.
+
 ## R239 (2026-12-15) — CSV KEYS BATCH: dedupe + live-test + 3 naye brains wired
 
 User ka CSV (62 keys, 35 platforms) aaya — order: keys update karo, duplicate accounts NAHI (jo provider pehle se hai uski website ki key skip).

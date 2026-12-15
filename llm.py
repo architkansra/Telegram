@@ -796,6 +796,82 @@ async def _anyapi(messages: list, temperature: float, max_tokens: int) -> str:
     )
 
 
+async def _dream(messages: list, temperature: float, max_tokens: int) -> str:
+    """R239: dreamprompting — CSV rescan se live-tested (compound-mini 200 OK, 31 models, ~500K tok/day)."""
+    if not config.DREAMPROMPTING_API_KEY or not _cooldown_ok("dream"):
+        return ""
+    return await _generic_brain(
+        "dream",
+        "https://dreamprompting.com/api/v1/chat/completions",
+        config.DREAMPROMPTING_API_KEY,
+        "groq/groq/compound-mini",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _moondream(messages: list, temperature: float, max_tokens: int) -> str:
+    """R239: moondream — CSV rescan se live-tested (moondream3-preview 200 OK; vision-capable brain)."""
+    if not config.MOONDREAM_API_KEY or not _cooldown_ok("moondream"):
+        return ""
+    return await _generic_brain(
+        "moondream",
+        "https://api.moondream.ai/v1/chat/completions",
+        config.MOONDREAM_API_KEY,
+        "moondream/moondream3-preview",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _freeai(messages: list, temperature: float, max_tokens: int) -> str:
+    """R239: free.ai — CSV rescan se live-tested (auto-fast 200 OK, ~30K tok/day)."""
+    if not config.FREEAI_API_KEY or not _cooldown_ok("freeai"):
+        return ""
+    return await _generic_brain(
+        "freeai",
+        "https://api.free.ai/v1/chat/completions",
+        config.FREEAI_API_KEY,
+        "auto-fast",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _electronhub(messages: list, temperature: float, max_tokens: int) -> str:
+    """R239: electronhub — CSV rescan se live-tested (gpt-4o-mini 200 OK; 500+ models catalog)."""
+    if not config.ELECTRONHUB_API_KEY or not _cooldown_ok("electronhub"):
+        return ""
+    return await _generic_brain(
+        "electronhub",
+        "https://api.electronhub.ai/v1/chat/completions",
+        config.ELECTRONHUB_API_KEY,
+        "gpt-4o-mini",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _router9(messages: list, temperature: float, max_tokens: int) -> str:
+    """R239: router9 — CSV rescan (key valid; daily quota 08:00 UTC reset, 429 = cap normal).
+    deepseek-v4-flash + gemini-3.8-flash dono plan me hain."""
+    if not config.ROUTER9_API_KEY or not _cooldown_ok("router9"):
+        return ""
+    return await _generic_brain(
+        "router9",
+        "https://api.router9.com/v1/chat/completions",
+        config.ROUTER9_API_KEY,
+        "deepseek/deepseek-v4-flash",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
 async def _llm7(messages: list, temperature: float, max_tokens: int) -> str:
     if not _cooldown_ok("llm7"):
         return ""
@@ -932,6 +1008,11 @@ _ROTATION = (
     "gonka",
     "synap",
     "anyapi",
+    "dream",
+    "moondream",
+    "freeai",
+    "electronhub",
+    "router9",
 )
 
 _BRAIN_CALLS = {
@@ -960,6 +1041,11 @@ _BRAIN_CALLS = {
     "gonka": _gonka,
     "synap": _synap,
     "anyapi": _anyapi,
+    "dream": _dream,
+    "moondream": _moondream,
+    "freeai": _freeai,
+    "electronhub": _electronhub,
+    "router9": _router9,
 }
 
 
@@ -984,6 +1070,7 @@ _VOTERS = (
     "ovh", "pollinations", "typhoon", "modelscope", "modelscope_kimi",
     "zen", "llm7", "kilo", "apillmfree", "blockrun", "apiaifree", "vaaya",
     "gonka", "synap", "anyapi",
+    "dream", "moondream", "freeai", "electronhub", "router9",
 )
 
 _RESERVE_BRAINS = ("kilo", "sarvam", "apillmfree", "pollinations", "llm7", "blockrun", "apiaifree", "vaaya")  # R221b: 8-brain reserve — 7 no-key-capable (vaaya dormant, key dalte hi live)
