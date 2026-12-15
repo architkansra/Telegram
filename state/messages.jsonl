@@ -1,5 +1,6 @@
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 {"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T18:56:46Z"}
 {"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Automation tips (posting nahi rukegi)", "ts": "2026-12-15T18:57:06Z"}
 {"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation tips", "ts": "2026-12-15T18:57:06Z"}
@@ -437,6 +438,8 @@
 {"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Developer productivity with AI (posting nahi rukegi)", "ts": "2026-12-15T19:24:23Z"}
 {"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Developer productivity with AI", "ts": "2026-12-15T19:24:23Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T19:24:25Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T19:24:35Z"}
 {"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-15T19:24:55Z"}
 {"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-15T19:24:55Z"}
@@ -798,6 +801,7 @@
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T20:21:58Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 35/40, queue total 22, bank total 1", "ts": "2026-12-15T20:21:58Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 =======
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T20:14:48Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T20:14:48Z"}
@@ -870,4 +874,45 @@
 {"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Passive Income Systems: An Honest Map of What Runs", "ts": "2026-12-15T20:24:57Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T20:24:59Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 17/30, queue total 14, bank total 1", "ts": "2026-12-15T20:24:59Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T20:22:16Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T20:22:16Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T20:22:16Z"}
+{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:22:16Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:22:16Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:22:26Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:22:46Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:22:46Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:22:56Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:23:17Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:23:17Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:23:27Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:23:47Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:23:47Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:23:57Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:24:17Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:24:17Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:24:27Z"}
+{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: How I Put a Content Pipeline on Autopilot (posting nahi rukegi)", "ts": "2026-12-15T20:24:47Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): How I Put a Content Pipeline on Autopilot", "ts": "2026-12-15T20:24:47Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:24:49Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:24:59Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:25:19Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:25:29Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:25:49Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:25:59Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:26:19Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:26:29Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:26:49Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:26:59Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:27:19Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:27:29Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:27:49Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:27:59Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:28:19Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:28:29Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:28:49Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Wipro’s AI Proof Research: AI Moves Beyond Pilots,", "ts": "2026-12-15T20:28:59Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 14/40, queue total 23, bank total 0", "ts": "2026-12-15T20:29:19Z"}
 >>>>>>> Stashed changes
