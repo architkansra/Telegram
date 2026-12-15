@@ -1027,6 +1027,28 @@ def _save_cycle_state(state: dict, consumed_resend: list) -> None:
     state_store.save(fresh)
 
 
+def _content_changed(path: str, content: str) -> bool:
+    """R241b: same-content commits skip - 422-retry churn (48 PUT/file/cycle) khatam."""
+    import hashlib
+
+    cache_path = os.path.join(config.STATE_DIR, "commit_cache.json")
+    digest = hashlib.sha256(f"{path}:{content}".encode()).hexdigest()
+    try:
+        with open(cache_path, encoding="utf-8") as handle:
+            cache = json.load(handle)
+    except (OSError, ValueError):
+        cache = {}
+    if cache.get(path) == digest:
+        return False
+    cache[path] = digest
+    try:
+        with open(cache_path, "w", encoding="utf-8") as handle:
+            json.dump(cache, handle)
+    except OSError:
+        pass
+    return True
+
+
 async def run_once() -> None:
     global application
     import errorbox
@@ -1169,9 +1191,11 @@ async def run_once() -> None:
         key=lambda a: (now - last_run.get(a.name, 0)) - a.interval_seconds,
         reverse=True,
     )
+    due_agent_count = 0
     for agent in agents:
         if now - last_run.get(agent.name, 0) < agent.interval_seconds:
             continue
+        due_agent_count += 1
         try:
             await agent.tick()
             last_run[agent.name] = now
@@ -1188,14 +1212,15 @@ async def run_once() -> None:
         except Exception as exc:
             logging.exception("mid-run state save fail")
             errorbox.record_error("state", f"mid-run state save fail: {type(exc).__name__}: {str(exc)[:120]}")
-        try:
-            import json as json_mod
-            await executors.commit_site_file(
-                "state/state.json", json_mod.dumps(state_store.load(), indent=2)
-            )
-        except Exception as exc:
-            logging.exception("mid-run state commit fail for %s", agent.name)
-            errorbox.record_error("pages", f"mid-run state commit fail: {type(exc).__name__}: {str(exc)[:120]}")
+        if due_agent_count % 3 == 0:
+            try:
+                import json as json_mod
+                await executors.commit_site_file(
+                    "state/state.json", json_mod.dumps(state_store.load(), indent=2)
+                )
+            except Exception as exc:
+                logging.exception("mid-run state commit fail for %s", agent.name)
+                errorbox.record_error("pages", f"mid-run state commit fail: {type(exc).__name__}: {str(exc)[:120]}")
     state["last_commit"] = os.getenv("GITHUB_SHA", state.get("last_commit"))
 
     state["update_offset"] = offset
@@ -1212,7 +1237,9 @@ async def run_once() -> None:
     if os.path.exists(settings.path):
         try:
             with open(settings.path, encoding="utf-8") as handle:
-                await executors.commit_site_file("state/overrides.json", handle.read())
+                overrides_content = handle.read()
+            if _content_changed("state/overrides.json", overrides_content):
+                await executors.commit_site_file("state/overrides.json", overrides_content)
         except Exception as exc:
             logging.exception("overrides commit fail")
             errorbox.record_error("pages", f"overrides commit fail: {type(exc).__name__}: {str(exc)[:120]}")
@@ -1223,9 +1250,13 @@ async def run_once() -> None:
         for rep in reports:
             try:
                 with open(rep["path"], encoding="utf-8") as handle:
-                    await executors.commit_site_file(
-                        rep["path"], handle.read()
-                    )
+                    report_content = handle.read()
+                remote_path = os.path.join("state", "managers", f"{rep['work']}.md")
+                if not _content_changed(remote_path, report_content):
+                    continue
+                await executors.commit_site_file(
+                    rep["path"], report_content
+                )
             except Exception as exc:
                 logging.exception("manager report commit fail: %s", rep["work"])
                 errorbox.record_error(

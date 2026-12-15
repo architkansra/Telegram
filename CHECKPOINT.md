@@ -4952,3 +4952,18 @@ EVOLVE ROUND flow:
 4. Agli Evolve Round me progress dikhao.
 
 Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
+
+## R241b - 55-MIN KILLER KA ASLI COST MODEL + 4 FIXES (2026-12-15, log-autopsy se)
+
+**Autopsy (cancelled run 49578372672, 55m18s):** warmup 13m + main cycle 42m. Cycle ke andar:
+- ~250 successful brain POSTs (live-peek/repair/gates) = asli kaam
+- openrouter 93x 404 (3 dead models HAR call pe retry) + LocalProtocolError 139x (dream/electronhub/freeai header me \r\n - CSV keys) + modelscope 14x/vaaya 7x/router9 3x 403 (cooldown-class me nahi) + 1584 GitHub contents calls (managers reports + overrides har cycle commit, 422-retry churn fill-engine race se)
+- manager-report commits poore cycle me phaile (24 batches) - har ek slow contents API
+
+**4 fixes:**
+1. llm.py `_clean_header_value()` - key/model sanitize (LocalProtocolError khatam)
+2. llm.py dead-model cache (`state/dead_models.json`, 24h) - openrouter 404/400 model bench; 401/403 ab 6h bench (_mark_brain_status)
+3. main.py `_content_changed()` - manager reports + overrides changed-only commit (1584 calls -> ~changed-only)
+4. main.py mid-run state.json commit har 3rd agent-tick (24 -> 8 commits, race churn 72 -> 24 calls)
+
+**Verify (pending):** agli bot run COMPLETE ho (conclusion success), duration < 45min, heartbeat fresh; openrouter 404 count near-0, LocalProtocolError 0, contents calls < 200/cycle.
