@@ -1,6 +1,3 @@
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-14T13:04:25Z"}
-{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-14T13:07:13Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-14T13:07:35Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-14T13:07:36Z"}
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-14T13:07:39Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-14T13:07:51Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T14:28:21Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 42 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:29:24Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T14:29:33Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 43 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T14:31:05Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T14:31:13Z"}
+{"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-15T14:31:13Z"}
