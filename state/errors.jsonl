@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:20:25Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - Post ends abruptly mid-sentence: 'Start with two platforms, n' — content is cut off.", "heal": "Republish the complete article with the full ending restored.", "ts": "2026-12-15T15:20:42Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T15:20:46Z"}
@@ -14,6 +15,8 @@
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T15:34:10Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 502", "heal": "", "ts": "2026-12-15T15:49:33Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2026-12-15T15:50:53Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - The post ends abruptly mid-sentence ('Pick one category, run it for ninety') without a conclusion or period.", "heal": "Complete the final sentence (e.g., '...run it for ninety days before judging results.') and add a concluding summary paragraph to ensure the post is complete.", "ts": "2026-12-15T15:52:05Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: robotic - The post reads like a generic promotional blurb with buzzwords ('100% hands-free', 'automated earning') rather than a specific, human-centric update or valuable tip.", "heal": "Rewrite to include one specific, actionable AI earning tip or tool detail to make it viewer-friendly and less robotic.", "ts": "2026-12-15T15:52:42Z"}
 {"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-15T15:54:16Z"}
@@ -380,6 +383,7 @@
 {"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post contains explicit self-referential AI metadata ('Ye content AI agents ne khud banaya aur publish kiya.') and inconsistent formatting (bolding errors like 'Affiliate marketing**:'), making it sound like an unpoli", "heal": "Remove the AI disclosure line and the 'Roz automation + earning tips' footer; fix the bolding syntax on 'Affiliate marketing' and 'Sponsored content'; ensure consistent tone throughout.", "ts": "2026-12-15T19:57:39Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - The post content ends abruptly with 'A cron j', indicating it is cut off mid-sentence.", "heal": "Complete the final sentence regarding the cron job and invoice generation workflow, then re-publish.", "ts": "2026-12-15T19:57:56Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: broken - Post consists solely of an iframe script tag and a 'Copy' label with no actual text content, making it unreadable and non-functional as a standalone post.", "heal": "Replace the script tag with the actual text content of the post (e.g., the article summary or headline) and remove the raw HTML script element.", "ts": "2026-12-15T19:59:16Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 41 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T20:01:07Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-15T20:02:44Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post contains explicit self-referential AI metadata ('🤖 *Ye content AI agents ne khud banaya aur publish kiya.*') and repetitive, generic phrasing that breaks the illusion of a human practitioner's guide.", "heal": "Remove the AI disclosure line and the repetitive 'Membership sites' bullet; rewrite the intro to be more specific and less generic.", "ts": "2026-12-15T20:02:47Z"}
@@ -398,3 +402,38 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 52 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T20:11:52Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T20:12:00Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 54 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T20:13:18Z"}
+=======
+=======
+=======
+{"type": "error", "work": "brain", "detail": "nim: HTTP 502", "heal": "", "ts": "2026-12-15T19:27:07Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-15T19:44:05Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-15T19:44:06Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-15T19:44:07Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-15T19:44:07Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-15T19:44:07Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-15T19:45:40Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-15T19:45:41Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T19:59:49Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:00:51Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:01:21Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:01:51Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-15T20:02:12Z"}
+{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T20:02:12Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T20:02:12Z"}
+{"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:04:51Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:07:29Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:09:35Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:12:13Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T20:13:43Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T20:14:32Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T20:14:32Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T20:14:35Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-15T20:14:38Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: AI use is accelerating. So is the gap between companies. - O) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T20:14:46Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:17:24Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:17:54Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:18:24Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:18:54Z"}
+>>>>>>> Stashed changes
