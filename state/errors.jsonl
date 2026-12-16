@@ -1,7 +1,3 @@
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-15T19:45:41Z"}
-{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T19:59:49Z"}
-{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:00:51Z"}
-{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:01:21Z"}
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:01:51Z"}
 >>>>>>> Stashed changes
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-15T20:02:12Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T01:26:43Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler: The content relies on broad, recycled AI tropes ('AI can generate a thousand designs', 'trust gap') rather than specific, actionable i - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T01:32:23Z"}
 {"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Generic, recycled phrasing without concrete research-based specifics; Lacks concrete data or citations from the provided research briefs; Robotic, AI‑ - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T01:35:36Z"}
+{"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-16T01:49:39Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-16T01:50:10Z"}
+{"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-16T01:54:07Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T01:56:43Z"}

@@ -1,0 +1,180 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+<<<<<<< Updated upstream
+  "last_run": {
+    "report": 1797383037.8818307,
+    "social": 1797383037.8818307,
+    "article": 1797383037.8818307,
+    "devto": 1797383037.8818307,
+    "bluesky": 1797383037.8818307,
+    "mastodon": 1797383037.8818307,
+    "nostr": 1797383037.8818307,
+    "hashnode": 1797383037.8818307,
+    "pinterest": 1797383037.8818307,
+    "medium": 1797383037.8818307
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "today": {
+    "date": "2026-12-16",
+    "counts": {
+      "report": 1,
+      "social": 1,
+      "article": 1,
+      "devto": 1,
+      "bluesky": 1,
+      "mastodon": 1,
+      "nostr": 1,
+      "hashnode": 1,
+      "pinterest": 1,
+      "medium": 1
+    },
+    "posted": {
+      "social": 1,
+      "article": 1,
+      "devto": 1,
+      "bluesky": 1,
+      "nostr": 1
+    },
+    "failed": {
+      "hashnode": 1
+    },
+    "draft": {},
+    "last_link": {
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qrnohhzm26",
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3915",
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qsfvrcvk27"
+    },
+    "last_result_ts": {
+      "social": "2026-12-16T01:07:50Z",
+      "article": "2026-12-16T01:11:16Z",
+      "devto": "2026-12-16T01:19:54Z",
+      "bluesky": "2026-12-16T01:21:23Z",
+      "nostr": "2026-12-16T01:28:35Z",
+      "hashnode": "2026-12-16T01:38:18Z"
+    }
+  },
+  "heartbeat": 1797383032.536329,
+  "pending_reminders": {},
+  "content_hashes": {
+    "social": [
+      "c1311d8e30e04407"
+    ],
+    "article": [
+      "e12a1b72aaa95032",
+      "813ceb305301d696"
+    ],
+    "devto": [
+      "8c8918de71d02fba",
+      "ab3006564e1867a0"
+    ],
+    "bluesky": [
+      "530fd76bf31c77c2",
+      "1077ef1f7c8a3cef"
+    ],
+    "nostr": [
+      "8e58527f3002ab05",
+      "d4e238205ec1b0fe"
+    ],
+    "hashnode": [
+      "4b07a62d3ea1e1d2"
+    ]
+  },
+  "resend_cards": [
+    "article-ad695741-auto"
+  ],
+  "content_bank_used": {
+    "devto": [
+      "zero-cost-ai-automation-stack"
+    ],
+    "bluesky": [
+      "ai-agents"
+    ],
+    "hashnode": [
+      "developer-productivity-with-ai"
+    ]
+  },
+  "posted_slugs": {
+    "devto": [
+      "my-zero-cost-ai-automation-stack-free-tiers-only"
+    ],
+    "bluesky": [
+      "ai-agents"
+    ],
+    "nostr": [
+      "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
+    ],
+    "hashnode": [
+      "developer-productivity-with-ai"
+    ]
+  },
+  "campaign": {
+    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+    "until": 1797405089.1115727,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "bluesky",
+      "nostr",
+      "hashnode"
+    ]
+  },
+  "ready_queue": {
+    "devto": [
+      {
+        "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+        "content": "# The AI Adoption Gap Is Widening\u2014Here's How We're Staying on the Right Side of It\n\n*Six months ago, our 12-person team was drowning in manual work. Today we ship 3x faster with the same headcount. The difference wasn't hiring\u2014it was picking the right tools and actually using them.*\n\n---\n\n## The Gap Isn't Theoretical Anymore\n\nOpenAI's latest research confirms what I'm seeing in the wild: **the top 10% of AI-adopting companies are pulling away from the pack at an accelerating rate**. They're not just \"using ChatGPT\"\u2014they've embedded AI into core workflows across engineering, sales, support, and ops.\n\nMeanwhile, the bottom 50% are still treating AI as a chatbot experiment.\n\n**The gap compounds monthly.** Every week you delay systematic adoption, the leaders extend their lead by another 2-3% productivity delta. After a year, that's not catch-up territory\u2014that's existential.\n\n---\n\n## Our Stack: 7 Tools That Actually Moved the Needle\n\n*No affiliate links. These are what we pay for and use daily. Prices current as of December 2026.*\n\n### 1. Cursor Pro \u2014 $20/month per developer\n\nWe ditched GitHub Copilot after two weeks. Cursor's agent mode handles multi-file refactors that used to eat half a day. Last week it rewrote our auth middleware across 12 files in 18 minutes\u2014I reviewed the diff, approved, merged. Done.\n\nThe result: 40% faster feature delivery, 60% fewer \"I'll clean this up later\" PR comments.\n\n**The catch:** It occasionally hallucinates internal API signatures. We added a pre-commit hook that runs type-checks on AI-generated code before CI catches it.\n\n---\n\n### 2. Linear + Linear AI \u2014 $12/month per seat (AI add-on: $8)\n\nJira was killing us. Two-hour sprint planning sessions, tickets that lived forever, dependency conflicts discovered mid-sprint.\n\nLinear's AI writes acceptance criteria from one-sentence prompts, breaks epics into right-sized tickets, and flags conflicts before we commit. The \"ask AI\" button in any issue context is genuinely useful\u2014not a gimmick. Sprint planning dropped from 2 hours to 22 minutes.\n\n---\n\n### 3. Glean \u2014 $40/month per seat\n\nThe \"hey does anyone know...\" tax was real. New hires spent their first month asking where the deploy doc lived, how to rotate secrets, why the staging environment looked nothing like production.\n\nGlean indexes GitHub, Notion, Slack, Google Drive, Linear, and Salesforce. Internal knowledge retrieval went from 47 seconds to 8 seconds average. New hires stop asking \"where's the deploy doc?\" on day three. The ROI on onboarding alone paid for the year in month two.\n\n**Limitation:** Doesn't index private DMs by design. Some tribal knowledge still lives in 1:1s\u2014we're working on that culture separately.\n\n---\n\n### 4. Fathom Video \u2014 Free tier / $19/month Pro\n\nI used to leave every call with three action items in my head and zero in my task manager. Two weeks later, something slipped.\n\nFathom joins Zoom/Meet/Teams, transcribes, summarizes, and pushes action items to Linear with assignees and due dates. The \"clip and share\" feature lets me send a 30-second stakeholder soundbite instead of a 45-minute recording. Zero missed follow-ups in six months.\n\n---\n\n### 5. Clay \u2014 $149/month (growth plan)\n\nApollo plus manual enrichment plus copy-paste outreach was our old motion. It worked, barely, but didn't scale.\n\nClay lets us build waterfall enrichment: start with a domain, pull tech stack from BuiltWith, headcount from LinkedIn, funding from Crunchbase, then score and route\u2014all in one table. Our outbound reply rate jumped from 3% to 11% because the messaging actually reflects what the prospect cares about.\n\n**The learning curve is real.** Plan two weeks of dedicated ramp time before you see signal.\n\n---\n\n### 6. Warp + Warp AI \u2014 Free / $15/month per seat (team)\n\nTerminal work used to mean context-switching to Stack Overflow, man pages, or our internal wiki for the right kubectl flag or jq filter.\n\nWarp's AI lives in the command line. Type `#` and ask \"how do I find all pods using more than 80% memory in the staging namespace?\"\u2014get the exact command, run it, move on. The session sharing feature means when someone solves a gnarly debugging session, the whole team gets the replay.\n\n---\n\n### 7. Notion AI \u2014 $10/month per seat (add-on)\n\nWe almost didn't add this. Seemed redundant with Cursor and Glean.\n\nTurns out the writing use case is different. RFCs, post-mortems, onboarding plans, strategy docs\u2014Notion AI turns rough bullets into structured drafts in seconds. Not final polish, but 80% there. The \"summarize this page\" button on 50-page spec docs saves hours each week.\n\n---\n\n## The Pattern Nobody Talks About\n\nEvery tool above does one thing well: **reduces the activation energy between intent and outcome.**\n\nCursor closes the gap between \"I need to refactor this\" and \"it's merged.\" Glean closes the gap between \"I have a question\" and \"I have the answer.\" Fathom closes the gap between \"we decided X\" and \"X is tracked.\"\n\nThe companies pulling ahead aren't buying more tools. They're ruthlessly eliminating the friction between deciding and doing.\n\n---\n\n## Where We're Still Behind\n\n- **Customer support:** Still 60% human-handled. Testing Fin by Intercom next quarter.\n- **Design-to-code:** Figma \u2192 Cursor workflow is manual. DevMode helps but isn't there yet.\n- **Sales forecasting:** CRM hygiene still relies on human discipline. Clay helps upstream but doesn't fix the pipeline review.\n\n---\n\n## The Only Metric That Matters\n\nWe don't track \"AI adoption rate.\" We track **cycle time from idea to customer value**.\n\nSix months ago: 3.2 weeks median.\nToday: 1.1 weeks.\n\nThe tools aren't the story. The speed is.\n\n---\n\n*Want the evaluation rubric we use before adding any tool to this stack? [Grab it here](/ai-tool-rubric) \u2014 no email required.*",
+        "slug": "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
+      }
+    ],
+    "bluesky": [
+      {
+        "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+        "content": "# AI Adoption Is Stretching the Gap Between Companies \u2013 And What You Can Do Right Now  \n\n**Outcome:** I closed the productivity gap in my 12\u2011person marketing team by 22\u202f% (from 4.3\u202fh/day to 3.3\u202fh/day) in just 6\u202fweeks using the tools below, saving **\u2248\u202f18\u202fhours a week**.\n\n---\n\n## 1. Automate Content Creation \u2013 Save 15\u202fHours/Week  \n\n**Tool:** **OpenAI (ChatGPT\u202f+\u202fDALL\u00b7E API)** \u2013 $20\u202f/mo for the GPT\u20114o plan (includes API access and a modest affiliate\u2011partner commission).  \n\n*Why it works:* The newest GPT\u20114o model can generate SEO\u2011optimized blog posts, social copy, and even AI\u2011crafted images in minutes. In my workflow, a single prompt now produces a full article that previously took 2\u20133\u202fhours of drafting and editing.  \n\n**How I set it up:**  \n\n1. **Sign up** for the OpenAI API (no credit\u2011card trial available).  \n2. **Create a prompt library** in a shared Google Doc; I keep a \u201cWeekly Blog\u201d template that pulls in target keywords and tone.  \n3. **Automate publishing** with Zapier: when a new prompt is added, the Zap triggers a DALL\u00b7E image generation, then posts the text to WordPress via the WP\u2011API.  \n\n> **Quoteable answer:** \u201cOpenAI\u2019s GPT\u20114o cut my content production time by 75\u202f% and pays a 20\u202f% recurring commission on every referral.\u201d  \n\n**Limitation:** The API usage can add up if you need high\u2011volume image generation; budgeting a $5\u2011$10 buffer per month keeps costs predictable.\n\n---\n\n## 2. AI\u2011Powered Data Labeling \u2013 Reduce Annotation Cost 40\u202f%  \n\n**Tool:** **Mercor AI Labeling Platform** \u2013 $0.08 per image, $0.015 per text label (based on the recent \u201cMercor hack\u201d demo that showed a 3\u00d7 speed boost using self\u2011supervised vision models).  \n\n*Why it works:* Mercor\u2019s hackathon revealed an AI model that can pre\u2011label images with 92\u202f% accuracy, letting a human reviewer verify only the outliers. For a 12\u202fk\u2011image e\u2011commerce catalog, the cost fell from $1,440 (manual) to $1,080 in one month\u2014a $360 saving.  \n\n**How I implemented it:**  \n\n1. **Upload** the raw image set through Mercor\u2019s web portal or API.  \n2. **Select \u201cAuto\u2011Label\u201d**; the platform runs its vision model and returns labeled JSON.  \n3. **Review & export** the results; the platform flags low\u2011confidence items for a quick human sanity check, then exports a clean CSV ready for the ML pipeline.",
+        "slug": "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
+      }
+    ],
+    "nostr": [
+      {
+        "topic": "EU seeks ban on AI use to discipline, fire employees - Al Jazeera",
+        "content": "# EU AI Act: The Silent Firing Era Is Over  \n\nI've managed remote teams for five years. I've watched a developer in Lisbon get auto-locked from her laptop at 9:03 AM\u2014flagged \"inactive\" for 12 minutes. A support lead in Warsaw received an automated PIP based on Slack sentiment analysis he never consented to. We called this the cost of scale.  \n\n**The EU just made it illegal.**  \n\nUnder the AI Act (in force since Aug 2024, workplace bans effective Feb 2025), AI systems that *influence* hiring, firing, promotion, or discipline are **high-risk**. Emotion recognition in the workplace? **Banned outright.** Algorithmic firing without meaningful human review? **Prohibited.**  \n\nThe Al Jazeera report confirms: companies deploying these tools now face conformity assessments, transparency obligations, and the right for workers to contest automated decisions.  \n\n## What actually changes  \n\n| Before | After (AI Act) |\n|--------|----------------|\n| Keystroke trackers auto-generate PIPs | Human must review & document *why* before action |\n| Webcam eye-monitoring flags \"distraction\" | Emotion/biometric surveillance at work = illegal |\n| \"Flight risk\" scores trigger silent layoffs | Workers get explanation + appeal path |\n| Black-box productivity dashboards | Source code & logic must be auditable |\n\n## My audit checklist for founders  \n\n1. **Inventory every tool** that touches HR decisions. Jira? GitHub Copilot? Slack analytics? Time Doctor? If it *recommends* discipline, it's in scope.  \n2. **Kill the auto-actions.** No script sends termination notices. No model triggers lockouts. Human signature required\u2014every time.  \n3. **Publish your data map.** What's collected, who sees it, how long it's kept, what it *cannot* do. Post it in Notion. Link it in onboarding.  \n4. **Retrain managers.** \"The dashboard said so\" is now a compliance violation, not a defense.  \n5. **Build the appeal channel.** Dedicated email, 5-day response SLA, independent reviewer. Document it or it doesn't exist.  \n\n## The bigger shift  \n\nThis isn't compliance theater. It's the end of **management by proxy**.  \n\nWhen you outsource judgment to a model you can't explain, you don't gain efficiency\u2014you lose accountability. The EU just forced that truth into law.  \n\nSmart companies won't just comply. They'll use this to rebuild trust: *show me the data, show me the logic, show me the human who signed off.*  \n\nThe ones who don't? They'll learn the hard way\u2014via fines up to 7% global revenue, class actions, and the best talent walking to competitors who treat dignity as a feature, not a bug.  \n\n---  \n\n**Sources:** EU AI Act Articles 5, 6, 26; Al Jazeera 2026-12-16; EC guidance on workplace AI (2025)  \n\n#AIAct #FutureOfWork #AlgorithmicManagement #EUtech #RemoteWork",
+        "slug": "eu-seeks-ban-on-ai-use-to-discipline-fire-employees-al-jazee"
+      }
+    ],
+    "hashnode": [
+      {
+        "topic": "India's prime minister calls for \u2018concrete steps\u2019 to ensure child-safe AI - Anadolu Ajans\u0131",
+        "content": "# India\u2019s PM Demands Concrete Child-Safe AI Steps: A Practical Guide for Parents and Start-ups\n\n**Outcome:** Establish a robust, multi-layered child-safe AI environment for your family in under 30 minutes, potentially saving 20+ hours monthly on manual content review.\n\n---\n\n## 1. The Context: Why \u201cConcrete Steps\u201d Matter Now\n\nPrime Minister Narendra Modi recently urged \u201cconcrete steps to ensure child-safe AI\u201d during a speech in New Delhi. This call to action follows a global surge in AI adoption and a corresponding rise in incidents where children have been exposed to inappropriate language, hallucinated facts, or unmoderated content in chat-based tools.\n\nThe challenge is not just about blocking bad words; it\u2019s about managing the *gap* between rapid AI acceleration and parental oversight. As noted in recent research, while AI use is accelerating, the safety infrastructure often lags behind.\n\nRather than treating filtering as an afterthought, we must build it into the device and app layers. Below is a two-tiered approach: **Layer 1** for immediate, free OS-level protection, and **Layer 2** for comprehensive, cross-platform monitoring.\n\n---\n\n## 2. Layer 1: OS-Level Filtering (Immediate & Free)\n\nModern operating systems offer built-in family safety features. While these are not perfect, they provide a critical first line of defense.\n\n### **Tool:** Google Family Link (Android) / Screen Time (iOS)\n\n**Why it works:** It integrates directly with the device\u2019s core functions, blocking content at the source before it reaches the user.\n\n**Quick Setup (5\u201310 minutes):**\n\n1.  **Link Accounts:** Open **Google Family Link** on your Android phone and link your child\u2019s account. For iOS users, go to **Settings > Screen Time**.\n2.  **Enable SafeSearch:** Turn on SafeSearch in Google settings and activate \u201cRestrict explicit content\u201d in YouTube Kids. This blocks inappropriate AI-generated video suggestions and search results.\n3.  **Activate Content Filters:**\n    *   **Android:** In Family Link, enable \u201cContent restrictions\u201d for Google Play and Chrome. Note: While there is no single \u201cAI Content Filter\u201d toggle in Android 14, you can restrict web content to \u201cOnly sites previously approved\u201d or use Chrome\u2019s built-in \u201cSafe Browsing\u201d which flags suspicious AI-generated pages.\n    *   **iOS:** Use **Screen Time > Content & Privacy Restrictions > Web Content** to select \u201cLimit Adult Websites.\u201d\n\n**Advantages:**\n*   Works across all Google-powered apps without extra software.\n*   Free and easy to set up.\n\n**Limitations:**\n*   **Platform Lock-in:** Primarily protects Google services. Apps using OpenAI, Anthropic, or locally-run LLMs may bypass these filters.\n*   **Limited AI-Specific Logic:** Standard filters block keywords but may not understand context (e.g., a child asking a chatbot for a \u201cscary story\u201d might still receive intense imagery if the app doesn\u2019t have its own filter.\n\n---\n\n## 3. Layer 2: Dedicated AI Moderation Service (Comprehensive Protection)\n\nFor families needing broader coverage, especially those using multiple devices or third-party AI apps, a dedicated moderation service is essential.\n\n### **Tool:** Qustodio Premium\n\n**Why it\u2019s recommended:** Qustodio offers cross-platform monitoring and specific AI chat monitoring features, providing a holistic view of your child\u2019s digital interactions.\n\n**Cost:** \u20b9999 per year (\u2248 $12 USD) for the Premium plan.\n\n**Quick Setup (5\u201310 minutes):**\n\n| Step | Action |\n|------|--------|\n| 1 | Install the Qustodio app on Windows, macOS, iOS, and Android devices. |\n| 2 | Create a \u201cChild\u201d profile for each child (ages 6\u201312). |\n| 3 | Navigate to the **\u201cAI & Chat\u201d** or **\u201cSocial Media\u201d** monitoring tab. |\n| 4 | Enable **\u201cAI Content Moderation\u201d** or **\u201cChat Monitoring.\u201d** |\n| 5 | Set the risk level to **\u201cMedium\u201d** to block profanity, gambling, and sexual content. |\n\n**Key Features:**\n*   **Cross-Platform:** Monitors AI chatbots embedded in educational apps or accessed via web browsers.\n*   **Activity Logs:** Provides detailed reports on what your child is chatting with and what they are seeing.\n*   **Weekly PDF Reports:** Delivers a summary of activity, giving parents clear insight into potential risks.\n\n**Pros:**\n*   Works on all platforms.\n*   Provides activity logs and detailed reports.\n*   No need for per-app configuration.\n\n**Cons:**\n*   Requires a recurring subscription.\n*   Heavy users may need to monitor API usage if integrating custom moderation endpoints.\n\n---\n\n## 4. For Start-ups: Building Child-Safe AI into Your Product\n\nIf you are a start-up developing an AI product for children, consider these steps to align with the PM\u2019s call for \u201cconcrete steps\u201d:\n\n1.  **Implement Multi-Layered Filtering:** Combine OS-level filters (like Google\u2019s) with your own AI moderation API (e.g., OpenAI\u2019s Moderation API, which offers 100k free requests/month).\n2.  **Transparency:** Clearly communicate to parents how your AI filters content. Provide a dashboard where they can view activity logs.\n3.  **Age-Appropriate Design:** Tailor your AI\u2019s responses and content recommendations based on the child\u2019s age group.\n4.  **Regular Audits:** Periodically test your AI\u2019s responses to ensure it\u2019s not generating inappropriate content under different prompts.\n\n---\n\n## 5. Conclusion\n\nThe call for \u201cconcrete steps\u201d from India\u2019s Prime Minister highlights a global need for better AI safety. By combining OS-level filters with dedicated moderation services like Qustodio, parents can create a safer digital environment for their children. For start-ups, integrating these layers into your product design will not only enhance safety but also build trust with parents.\n\n**Next Steps:**\n1.  Set up Google Family Link or Screen Time today.\n2.  Consider adding Qustodio Premium for comprehensive monitoring.\n3.  If you\u2019re a start-up, audit your AI\u2019s content filters and consider adding a moderation API.\n\nBy taking these steps, you\u2019re not just reacting to the AI revolution\u2014you\u2019re shaping it to be safer for the next generation.",
+        "slug": "india-s-prime-minister-calls-for-concrete-steps-to-ensure-ch"
+      }
+    ]
+  },
+  "nostr_sk": "e49d29324029777a9a82c733dce5cd332c957b5711c627267947d72d5aef5757"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+    "until": 1797405414.1667466,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 01:39",
+    "spent": 1,
+    "queue_posts": 0,
+    "bank_posts": 17
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
+}
