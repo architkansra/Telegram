@@ -1,3 +1,88 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-16T18:05:24Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-16T18:05:24Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-16T18:05:44Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-16T18:05:44Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-16T18:05:44Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-16T18:06:03Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-16T18:06:03Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-16T18:06:37Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-16T18:06:38Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T18:07:16Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T18:07:59Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T18:09:37Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T18:09:50Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence ('I chose 7B–13B parameter models'), making it an incomplete and unusable output for a final post.; The content feels  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T18:10:16Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence ('shared memo'), making it an incomplete and unusable output.; The content feels generic and robotic; it relies on hig - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T18:13:09Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('If a major prov') and lacks a conclusion, making it unusable as a final post.; Generic filler ins - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T18:16:17Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is generic filler rather than research-based; it ignores 6 of the 8 research sources (OpenAI/Anthropic lawsuit, Trump/Xi, Meta's Muse, Goo - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T18:18:54Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The connection between the research sources and the Pinterest design strategy is forced and superficial. For example, linking 'US states suing OpenAI' - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T18:22:09Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): The excerpt cuts off mid-sentence ('This w'), making the output incomplete and unusable as a final post.; The tone is generic and robotic, relying on  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T18:25:25Z"}
+>>>>>>> Stashed changes
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T18:24:20Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-16T18:24:22Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T18:24:22Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-16T18:25:53Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-16T18:25:53Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-16T18:25:53Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-16T18:28:38Z"}
+{"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-16T18:28:39Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-16T18:28:39Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T18:28:39Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-16T18:28:39Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T18:28:43Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 429", "heal": "", "ts": "2026-12-16T18:28:43Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-16T18:29:18Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T18:29:19Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-16T18:29:20Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-16T18:29:20Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T18:29:40Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete/unusable output – the draft ends abruptly mid‑sentence and lacks the full workflow, making it unusable.; Process miss – the workflow descri - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T18:29:46Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-16T18:30:16Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-16T18:30:16Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-16T18:30:57Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T18:33:40Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T18:34:22Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_4DxpaHAkmZ", "heal": "agle run me auto-retry", "ts": "2026-12-16T18:34:22Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-183440-ai-agent-workflows.md", "heal": "", "ts": "2026-12-16T18:34:42Z"}
+=======
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence in the final section ('The FTC’s settlement'), making it an incomplete and unusable output for publication.; The tone  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T18:29:28Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article title and core premise ('Automation Trap', 'Legal Liability') do not match the research provided. The research focuses on AI regulation, F - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T18:32:50Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T18:41:50Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: frames a 2023 settlement as a 2026 retrospective with stale 'looking back' angle and no new developments; Process miss: ge - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T18:44:06Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T18:49:40Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T18:49:42Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-16T18:51:12Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate content: The second paragraph under 'The Core Deal' repeats the exact same point about schools disabling AI features found in the first para - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T18:59:12Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content cuts off mid-sentence ('For exam') and mid-paragraph, making it an incomplete and unusable output for publication.; The tone feels robotic - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T19:01:45Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The draft claims Google agreed to pay $1 billion in an FTC settlement, but the research brief lists this as an 'EXCLUSIVE' headline from Reuters, not  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T19:03:52Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The draft claims to use research from 8 specific sources (Reuters, Guardian, BBC, IBM, etc.), but the content only explicitly references the FTC settl - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T19:06:19Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The article cuts off mid-sentence in the 'Geopolitical Tensions' section, failing to deliver a complete narrative or conclusion.; R - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T19:08:29Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article cuts off mid-sentence ('conflicting regu') and mid-thought, making it an incomplete and unusable output.; The tone is generic and robotic, - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T19:10:09Z"}
+<<<<<<< Updated upstream
+{"type": "error", "work": "brain", "detail": "apillmfree: HTTP 403", "heal": "", "ts": "2026-12-16T19:11:15Z"}
+{"type": "error", "work": "brain", "detail": "apiaifree: HTTP 403", "heal": "", "ts": "2026-12-16T19:11:16Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-16T19:11:16Z"}
+{"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T19:12:18Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T19:13:20Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T19:15:26Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T19:16:29Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T19:17:31Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T19:18:33Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T19:19:03Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T19:19:33Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T19:21:25Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-16T19:23:16Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: EXCLUSIVE: Google to pay $1 billion, let schools opt out of ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T19:23:22Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T19:26:44Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T19:27:46Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T19:28:16Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T19:28:46Z"}
 <<<<<<< Updated upstream
 =======
@@ -304,6 +389,7 @@
 {"type": "error", "work": "managers", "detail": "report commit fail social: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:39:01Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail blog_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:39:01Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail auditor: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:39:01Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 34 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-16T21:43:49Z"}
 {"type": "error", "work": "pages", "detail": "commit fail state/pending_manual.json: HTTP 409", "heal": "", "ts": "2026-12-16T21:44:57Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T21:47:21Z"}
@@ -398,3 +484,17 @@
 {"type": "error", "work": "managers", "detail": "report commit fail setup: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:56:13Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail pages: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:56:13Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail runs: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:56:13Z"}
+=======
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T21:43:35Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-16T21:45:51Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T21:55:18Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T21:55:35Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T21:55:57Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T21:56:54Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T21:58:23Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T21:58:26Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T21:58:43Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T21:58:48Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Major research miss: The draft completely ignores the specific, high-impact research provided (Google's $1B FTC settlement allowing school opt-outs, A - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T21:58:57Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('...defined by safety concerns, government'), making it unusable as a final post.; Significant re - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T22:04:44Z"}
+>>>>>>> Stashed changes
