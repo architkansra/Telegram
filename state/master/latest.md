@@ -1,42 +1,42 @@
-📊 MASTER REPORT — 16 Dec 2026, 05:08 IST (har ghanta, sab merged) | build 331c428
+📊 MASTER REPORT — 16 Dec 2026, 05:38 IST (har ghanta, sab merged) | build c66f859
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
-   • Aaj posted: 5 | failed: 2
-   • 🧮 Engines: bot 26m | fill ? | posting ON
-   • 📦 Tanki: queue 5 + bank 18 fresh
-   • 🧠 Brains zinda: 10/31 (cooldown me 21)
-   • 💣 Bombs 24h: 368 | Manual: 12
+   • Aaj posted: 5 ↓ | failed: 2
+   • 🧮 Engines: bot 2m | fill 2m | posting ON
+   • 📦 Tanki: queue 5 + bank 23 fresh ↑
+   • 🧠 Brains zinda: 11/31 (cooldown me 20)
+   • 💣 Bombs 24h: 371 ↑ | Manual: 12
    ⚠️ ACTION:
       → manual kaam 12 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (26 min pehle run)
-⚙️ Last Actions: in_progress, 37 min pehle
-🔁 Runs 24h: 0 ok / 13 fail / 16 cancel (24h) - 🔴 failures dekho
-⏳ Queued: 1
+🤖 Bot: ALIVE (2 min pehle run)
+⚙️ Last Actions: in_progress, 13 min pehle
+🔁 Runs 24h: 0 ok / 12 fail / 17 cancel (24h) - 🔴 failures dekho
+⏳ Queued: 0
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 5 / failed 2 / draft 2 (planned ~72)
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
 🧠 Brain 24h: sab theek ✅
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky)
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 368 errors (brain x153, no_draft x96, auditor x31) - auto-heal/repost cycle me
+🧯 Error budget (24h): 371 errors (brain x154, no_draft x75, auditor x46) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report 37 min purani - 15-min cycle miss ho raha hai
+   🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
    ⚠️ pending manual kaam: 12 (/reminders se list)
-   🔴 bomb tracker 37 min purani - rebuild nahi ho raha
+   🔴 bomb tracker file missing - rebuild nahi ho raha
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -103,23 +103,31 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: koi error nahi (24h) ✅
+💣 BOMBS 24h: 60 total - brain x24, auditor x17, devto x3
+   events: draft_retry x80, gate_bridge x20, drafted x9, message x9, campaign_join x9
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 0/0 works full process follow kar rahe hain
+Score: 9/9 works full process follow kar rahe hain
 Violations: 0 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👁️ ACCOUNT WATCHER (har account ka error/duplicate nazar):
-Accounts: 0 checked
+Accounts: 9 checked
 Issues: 0 aaj (delete/fix-repost reminders pending_manual me add)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
+Works: 5 total (round-robin, har work ~2 ghante me peek hota hai)
+Orders: 3 fix/delete (bombs + reminders me bhi gaye)
+
+🔴 Theek-karo/hatao orders:
+- [devto]: FIX (broken): The post text cuts off abruptly at the end with 'Start with two platforms, n', indicating it is incomplete or garbl
+- [telegram_channel]: FIX (robotic): The post reads like a generic bot description rather than a human-curated tip or guide, lacking specifi
+- [telegraph]: FIX (broken): The post ends abruptly mid-sentence ('Pick one category, run it for ninety') without a conclusion or period.
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -130,24 +138,24 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 05:08 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 6/33 | Round: 161
+Updated: 05:38 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 8/33 | Round: 161
 
-### zai
-Priority suggestions for hands-free guards:
-1. Content Quality Verification Guard - AI checker jo grammar, facts aur platform rules se pehle verify kare before posting.
-2. Cross-Platform Consistency Guard - Duplicate content aur inconsistent messaging ko pakadne wala system jo 21 platforms me same content na bheje.
-3. Performance Monitoring Guard - Real-time engagement metrics track karke automatically adjust kare posting strategy based on what's working.
-Most broken right now: Master report 36 minutes purani hai, jo system ki overall monitoring mein delay hai aur potential issues ko late detect kar raha hai.
+### kilo
+1. Pre-post auto-linter: har work publish hone se pehle ek bot check kare ki sab links live hain, image attach hai, koi placeholder text bacha nahi hai, aur banned words nahi hain — fail hone par wo work us cycle mein skip ho jaye aur sirf Telegram alert aaye, koi manual step nahi.
+2. Canary-then-publish: pehle content ek private test channel/draft mein jaye, 10 minute baad API response check ho; sirf agar 200 OK aaye tabhi main channel par auto-publish ho, warna skip.
+3. Duplicate hash guard: post karne se pehle content ka hash pichle 24 ghante ki sabhi posts se match ho; agar duplicate nikle toh wo work block ho jaye aur sirf log ho, koi manual approval na lage.
+Most broken: Master report abhi nahi bani, baki teen managers report bana chuke hain — yeh system ka sabse bada blind spot hai.
 ### apillmfree
-1. Add a mandatory "dry-run" simulation step in the posting pipeline that validates URL structure and content length before the actual API call, ensuring no malformed requests reach the target platforms.
+1. Add a mandatory "pre-flight" checksum step in the posting pipeline that verifies the target URL is live and the content format matches the platform's API schema before the final submit call.
+2. Implement a duplicate-content detector that cross-references new posts against the last 50 successful posts to prevent self-plagiarism or spam flags on platforms like Dev.to and Hashnode.
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔔 PENDING MANUAL: 12 items (0 remind hone wale)
-   • [fix_order] [live:telegram_channel] Replace the post content with the real channel message: remove the
+   • [fix_order] [live:telegram_channel] Rewrite to include one specific, actionable AI earning tip or tool
    • [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN
-   • [fix_order] [live:telegraph] Delete the robotic Hindi line and rephrase the closing sentence to sound 
-   • [fix_order] [live:devto] Restore the full published post content; the article ends abruptly during the
+   • [fix_order] [live:telegraph] Complete the final sentence (e.g., '...run it for ninety days before eval
+   • [fix_order] [live:devto] Complete the final sentence and ensure the full article is published without 
    • [setup] medium: setup/secret fail - secrets missing: MEDIUM_TOKEN
    • [key] medium: secret MEDIUM_TOKEN missing - add karo
    +6 more (/reminders)
