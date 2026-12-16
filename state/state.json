@@ -5,7 +5,13 @@
   "last_run": {
     "report": 1797406223.423103,
     "social": 1797406223.423103,
-    "article": 1797406223.423103
+    "article": 1797406223.423103,
+    "devto": 1797406690.146121,
+    "bluesky": 1797406690.146121,
+    "mastodon": 1797406690.146121,
+    "nostr": 1797406690.146121,
+    "hashnode": 1797406690.146121,
+    "pinterest": 1797406690.146121
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
