@@ -2,6 +2,7 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
+<<<<<<< Updated upstream
   "last_run": {
     "report": 1797383037.8818307,
     "social": 1797383037.8818307,
@@ -151,4 +152,29 @@
     ]
   },
   "nostr_sk": "e49d29324029777a9a82c733dce5cd332c957b5711c627267947d72d5aef5757"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+    "until": 1797405414.1667466,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 01:39",
+    "spent": 1,
+    "queue_posts": 0,
+    "bank_posts": 17
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }
