@@ -1,26 +1,3 @@
-<<<<<<< Updated upstream
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T12:02:47Z"}
-{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T12:02:47Z"}
-{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T12:02:47Z"}
-{"type": "error", "work": "auditor", "detail": "audit_manager stale: file bani hi nahi", "heal": "bot run me audit_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T12:03:29Z"}
-{"type": "error", "work": "auditor", "detail": "account_watcher stale: file bani hi nahi", "heal": "bot run me account_watcher run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T12:03:29Z"}
-{"type": "error", "work": "auditor", "detail": "live_manager stale: file bani hi nahi", "heal": "bot run me live_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T12:03:29Z"}
-{"type": "error", "work": "auditor", "detail": "suggestion_manager stale: file bani hi nahi", "heal": "bot run me suggestion_manager run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T12:03:29Z"}
-{"type": "error", "work": "auditor", "detail": "main_audit stale: file bani hi nahi", "heal": "bot run me main_audit run ho nahi raha - main.py wiring check karo", "ts": "2026-12-15T12:03:29Z"}
-{"type": "error", "work": "master", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-15T12:03:30Z"}
-{"type": "error", "work": "account_watcher", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-15T12:03:30Z"}
-{"type": "error", "work": "live_manager", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-15T12:03:30Z"}
-{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-15T12:03:34Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post is a generic, AI-generated summary of a Guardian article with no unique insight, followed by a self-promotional Telegram link and a Hindi tagline that feels out of place for a professional tech/cybersecurity aud", "heal": "Remove the generic summary and the 'Ye content AI agents ne khud banaya...' line; rewrite the post to include a specific, human-written quote or analysis from the study to add value, then keep the Telegram link.", "ts": "2026-12-15T12:05:06Z"}
-{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-15T12:06:37Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T12:07:16Z"}
-=======
->>>>>>> Stashed changes
-{"type": "error", "work": "devto", "detail": "live manager: broken - The post content ends abruptly with 'Before: 2-' without completing the sentence or providing the rest of the list, making it incomplete and cut-off.", "heal": "Complete the cut-off sentence and add the remaining items in the list to finish the post.", "ts": "2026-12-15T12:07:16Z"}
-{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T12:08:49Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post is a generic AI-generated summary of a Guardian article with added fluff, promotional links, and a Hindi tagline, lacking unique human insight or specific analysis.", "heal": "Rewrite to include a specific, human perspective on the study's implications for cybersecurity, remove the generic AI-generated disclaimer, and ensure the tone is less robotic and more engaging for the audience.", "ts": "2026-12-15T12:10:21Z"}
-{"type": "error", "work": "devto", "detail": "live manager: broken - Post cuts off abruptly at 'Before: 2-' mid-sentence in the 'Four Tasks I Delegated First' section", "heal": "Complete the cut-off content — finish the '1. Boilerplate Project Scaffolding' section and the remaining three delegated tasks, then republish the full post", "ts": "2026-12-15T12:11:04Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2-sma", "heal": "", "ts": "2026-12-15T12:11:09Z"}
 {"type": "error", "work": "brain", "detail": "anyapi: ReadTimeout", "heal": "", "ts": "2026-12-15T12:14:43Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T12:15:48Z"}
 {"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-15T12:15:48Z"}
@@ -420,3 +397,4 @@
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The draft ignores 5 of the 8 research sources (Amazon AI toys, ElevenLabs/Sarvam, DeepSeek/Nvidia/ - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T05:35:56Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The research sources (OpenAI, Amazon, ElevenLabs, DeepSeek, EU bans, etc.) are completely disconnected from the content, which focuses on Pinterest de - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T05:38:27Z"}
 >>>>>>> Stashed changes
+{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 5 fail / 24 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-16T06:27:32Z"}
