@@ -3,9 +3,9 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-<<<<<<< Updated upstream
     "report": 1797396232.9516459,
-    "social": 1797396232.9516459
+    "social": 1797396232.9516459,
+    "article": 1797396232.9516459
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -13,24 +13,25 @@
     "date": "2026-12-16",
     "counts": {
       "report": 1,
-      "social": 1
+      "social": 1,
+      "article": 1
     },
-    "posted": {},
+    "posted": {
+      "article": 1
+    },
     "failed": {},
     "draft": {},
-    "last_link": {}
+    "last_link": {},
+    "last_result_ts": {
+      "article": "2026-12-16T04:49:27Z"
+    }
   },
   "heartbeat": 1797396227.6788213,
-  "pending_reminders": {}
-=======
-    "devto": 1797396241.7799814,
-    "bluesky": 1797396241.7799814,
-    "mastodon": 1797396241.7799814,
-    "nostr": 1797396241.7799814,
-    "hashnode": 1797396241.7799814,
-    "pinterest": 1797396241.7799814
-  },
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section"
->>>>>>> Stashed changes
+  "pending_reminders": {},
+  "content_hashes": {
+    "article": [
+      "359af19a4c83fe71",
+      "000233f5c5f3048b"
+    ]
+  }
 }
