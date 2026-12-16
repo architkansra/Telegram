@@ -1,3 +1,23 @@
+<<<<<<< Updated upstream
+=======
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T23:03:59Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T23:03:59Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4566 -> 2450 chars)", "ts": "2026-12-15T23:05:33Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T23:06:13Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T23:10:01Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T23:11:12Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T23:11:59Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 6/30, queue total 6, bank total 3", "ts": "2026-12-15T23:11:59Z"}
+>>>>>>> Stashed changes
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T23:12:10Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T23:12:10Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T23:12:10Z"}
+{"type": "last_brain_guard", "id": "zai", "work": "zai", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T23:13:21Z"}
+{"type": "post_gate_pass", "id": "social", "work": "social", "detail": "final gate approve", "ts": "2026-12-15T23:13:21Z"}
+{"type": "drafted", "id": "social", "work": "social", "detail": "Post to social: Apple ghosted a researcher for months, so they dro", "ts": "2026-12-15T23:13:21Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qlazj7uo2x (6/6 keywords, 355 chars)", "ts": "2026-12-15T23:13:23Z"}
+{"type": "message", "id": "261215-231323-591b", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Post to social: Apple ghosted a researcher for months, so they dro", "ok": true, "detail": "", "ts": "2026-12-15T23:13:24Z"}
+>>>>>>> Stashed changes
 {"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-15T23:14:28Z"}
 {"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: AI use is accelerating. So is the gap between comp - 6h window, sab content works isko use karenge", "ts": "2026-12-15T23:14:28Z"}
 {"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:14:28Z"}
@@ -368,6 +388,7 @@
 {"type": "polish_empty", "id": "wordpress", "work": "wordpress", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T02:22:10Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T02:22:10Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 17", "ts": "2026-12-16T02:22:10Z"}
+<<<<<<< Updated upstream
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T02:22:28Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T02:22:28Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T02:22:28Z"}
@@ -398,3 +419,18 @@
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T02:46:04Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T02:46:13Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 17", "ts": "2026-12-16T02:46:13Z"}
+=======
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T02:42:00Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T02:42:00Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T02:42:01Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2447 -> 2149 chars)", "ts": "2026-12-16T02:42:18Z"}
+{"type": "last_brain_guard", "id": "groq", "work": "groq", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T02:44:45Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-16T02:50:57Z"}
+{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T02:51:45Z"}
+{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-16T02:51:45Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): ElevenLabs Takes The Voice AI Battle To Sarvam’s H", "ts": "2026-12-16T02:51:45Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5749 -> 5519 chars)", "ts": "2026-12-16T02:52:40Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The draft claims to be based on research from 8 specific sources (including OpenAI, Forbes, TechCrunch, etc.), but the c - usi waqt remake", "ts": "2026-12-16T02:53:58Z"}
+{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T02:54:33Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/30, queue total 5, bank total 7", "ts": "2026-12-16T02:54:33Z"}
+>>>>>>> Stashed changes

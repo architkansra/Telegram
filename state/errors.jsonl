@@ -1,5 +1,8 @@
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-15T20:14:48Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T20:15:49Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T20:15:49Z"}
 {"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T20:15:50Z"}
@@ -394,7 +397,16 @@
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout", "heal": "", "ts": "2026-12-16T02:16:47Z"}
 {"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article cuts off mid-sentence ('...increasingly determi') and mid-thought, making it an incomplete and unusable output.; The content feels generic - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T02:19:27Z"}
 {"type": "error", "work": "wordpress_post", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler: The section 'What’s Driving the Gap?' relies on broad platitudes ('Speed of Implementation', 'Data Moats') rather than specific, resea - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T02:22:10Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): {\n  \"verdict\": \"reject\",\n  \"issues\": [\n    \"Incomplete output: The text cuts off mid-sentence ('They should only access the d') at the end, making it  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T02:26:13Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The final section cuts off mid-sentence ('...will impact a'), making the draft unusable for immediate posting without significant e - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T02:30:13Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-16T02:38:13Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T02:42:01Z"}
+=======
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-16T02:42:03Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-16T02:42:19Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-16T02:43:49Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T02:45:45Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T02:45:54Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The final section '5 Tools to Help You Stay Compliant' cuts off mid-sentence ('I’ve evaluated these tools with t'), making the post - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T02:54:33Z"}
+>>>>>>> Stashed changes
