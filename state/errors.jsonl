@@ -1,3 +1,26 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 49 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:04:28Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 51 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:06:12Z"}
+<<<<<<< Updated upstream
+<<<<<<< HEAD
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 53 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:07:57Z"}
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T21:08:05Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-15T21:09:35Z"}
+=======
+=======
+=======
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:25:19Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-15T21:03:38Z"}
+{"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The opening paragraph rehashes common automation tropes ('writing clever scripts', 'deciding what not to do') without fres - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T21:09:37Z"}
+>>>>>>> Stashed changes
+>>>>>>> f52b345 (fill state update)
+=======
+{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T21:10:08Z"}
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T21:10:18Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-15T21:13:01Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T21:13:11Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T21:15:08Z"}
 {"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T21:15:08Z"}
@@ -373,6 +396,7 @@
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/irrelevant content: The research brief focuses on AI ethics, voice AI battles, EU bans, and open-source AI, but the content pivots to 'Merch  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:27:38Z"}
 {"type": "error", "work": "wordpress_post", "detail": "post gate dono baar reject (remake ke baad bhi): The content cuts off mid-sentence ('Could it personalize your marke'), making it an incomplete and unusable output for publication.; The tone is gener - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:34:33Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 {"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_9M9AiC1V4i", "heal": "agle run me auto-retry", "ts": "2026-12-16T04:35:03Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-043520-developer-productivity-with-ai.md", "heal": "", "ts": "2026-12-16T04:35:22Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-16T04:36:02Z"}
@@ -398,3 +422,11 @@
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T04:49:38Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T04:51:20Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-045201-designing-an-agent-workflow-that-never-stops.md", "heal": "", "ts": "2026-12-16T04:52:02Z"}
+=======
+{"type": "error", "work": "brain", "detail": "kilo: HTTP 429", "heal": "", "ts": "2026-12-16T04:36:09Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete table causing unusable output; Premature cut-off leaves content unfinished - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:38:30Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('serve custome') and lacks a conclusion, making it unusable as a final post.; Robotic/AI-sounding t - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:44:43Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Process miss — generic filler instead of research-based specifics; no references to the provided AI research sources (OpenAI, ElevenLabs, DeepSeek, EU - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:47:56Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Outdated Data: The article cites OpenAI's '2024 State of AI' report as if it is current for a 2026 piece, ignoring the '2026' context establi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:51:41Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence ('...when I need to understan'), making it an incomplete and unusable output.; The tone is generic and robotic, relyin - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:55:10Z"}
+>>>>>>> Stashed changes
