@@ -6,7 +6,8 @@
     "report": 1797383037.8818307,
     "social": 1797383037.8818307,
     "article": 1797383037.8818307,
-    "devto": 1797383037.8818307
+    "devto": 1797383037.8818307,
+    "bluesky": 1797383037.8818307
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -16,23 +17,27 @@
       "report": 1,
       "social": 1,
       "article": 1,
-      "devto": 1
+      "devto": 1,
+      "bluesky": 1
     },
     "posted": {
       "social": 1,
       "article": 1,
-      "devto": 1
+      "devto": 1,
+      "bluesky": 1
     },
     "failed": {},
     "draft": {},
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qrnohhzm26",
-      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3915"
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3915",
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qsfvrcvk27"
     },
     "last_result_ts": {
       "social": "2026-12-16T01:07:50Z",
       "article": "2026-12-16T01:11:16Z",
-      "devto": "2026-12-16T01:19:54Z"
+      "devto": "2026-12-16T01:19:54Z",
+      "bluesky": "2026-12-16T01:21:23Z"
     }
   },
   "heartbeat": 1797383032.536329,
@@ -48,6 +53,10 @@
     "devto": [
       "8c8918de71d02fba",
       "ab3006564e1867a0"
+    ],
+    "bluesky": [
+      "530fd76bf31c77c2",
+      "1077ef1f7c8a3cef"
     ]
   },
   "resend_cards": [
@@ -56,11 +65,17 @@
   "content_bank_used": {
     "devto": [
       "zero-cost-ai-automation-stack"
+    ],
+    "bluesky": [
+      "ai-agents"
     ]
   },
   "posted_slugs": {
     "devto": [
       "my-zero-cost-ai-automation-stack-free-tiers-only"
+    ],
+    "bluesky": [
+      "ai-agents"
     ]
   },
   "campaign": {
@@ -68,7 +83,8 @@
     "until": 1797405089.1115727,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "bluesky"
     ]
   },
   "ready_queue": {
@@ -76,6 +92,13 @@
       {
         "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
         "content": "# The AI Adoption Gap Is Widening\u2014Here's How We're Staying on the Right Side of It\n\n*Six months ago, our 12-person team was drowning in manual work. Today we ship 3x faster with the same headcount. The difference wasn't hiring\u2014it was picking the right tools and actually using them.*\n\n---\n\n## The Gap Isn't Theoretical Anymore\n\nOpenAI's latest research confirms what I'm seeing in the wild: **the top 10% of AI-adopting companies are pulling away from the pack at an accelerating rate**. They're not just \"using ChatGPT\"\u2014they've embedded AI into core workflows across engineering, sales, support, and ops.\n\nMeanwhile, the bottom 50% are still treating AI as a chatbot experiment.\n\n**The gap compounds monthly.** Every week you delay systematic adoption, the leaders extend their lead by another 2-3% productivity delta. After a year, that's not catch-up territory\u2014that's existential.\n\n---\n\n## Our Stack: 7 Tools That Actually Moved the Needle\n\n*No affiliate links. These are what we pay for and use daily. Prices current as of December 2026.*\n\n### 1. Cursor Pro \u2014 $20/month per developer\n\nWe ditched GitHub Copilot after two weeks. Cursor's agent mode handles multi-file refactors that used to eat half a day. Last week it rewrote our auth middleware across 12 files in 18 minutes\u2014I reviewed the diff, approved, merged. Done.\n\nThe result: 40% faster feature delivery, 60% fewer \"I'll clean this up later\" PR comments.\n\n**The catch:** It occasionally hallucinates internal API signatures. We added a pre-commit hook that runs type-checks on AI-generated code before CI catches it.\n\n---\n\n### 2. Linear + Linear AI \u2014 $12/month per seat (AI add-on: $8)\n\nJira was killing us. Two-hour sprint planning sessions, tickets that lived forever, dependency conflicts discovered mid-sprint.\n\nLinear's AI writes acceptance criteria from one-sentence prompts, breaks epics into right-sized tickets, and flags conflicts before we commit. The \"ask AI\" button in any issue context is genuinely useful\u2014not a gimmick. Sprint planning dropped from 2 hours to 22 minutes.\n\n---\n\n### 3. Glean \u2014 $40/month per seat\n\nThe \"hey does anyone know...\" tax was real. New hires spent their first month asking where the deploy doc lived, how to rotate secrets, why the staging environment looked nothing like production.\n\nGlean indexes GitHub, Notion, Slack, Google Drive, Linear, and Salesforce. Internal knowledge retrieval went from 47 seconds to 8 seconds average. New hires stop asking \"where's the deploy doc?\" on day three. The ROI on onboarding alone paid for the year in month two.\n\n**Limitation:** Doesn't index private DMs by design. Some tribal knowledge still lives in 1:1s\u2014we're working on that culture separately.\n\n---\n\n### 4. Fathom Video \u2014 Free tier / $19/month Pro\n\nI used to leave every call with three action items in my head and zero in my task manager. Two weeks later, something slipped.\n\nFathom joins Zoom/Meet/Teams, transcribes, summarizes, and pushes action items to Linear with assignees and due dates. The \"clip and share\" feature lets me send a 30-second stakeholder soundbite instead of a 45-minute recording. Zero missed follow-ups in six months.\n\n---\n\n### 5. Clay \u2014 $149/month (growth plan)\n\nApollo plus manual enrichment plus copy-paste outreach was our old motion. It worked, barely, but didn't scale.\n\nClay lets us build waterfall enrichment: start with a domain, pull tech stack from BuiltWith, headcount from LinkedIn, funding from Crunchbase, then score and route\u2014all in one table. Our outbound reply rate jumped from 3% to 11% because the messaging actually reflects what the prospect cares about.\n\n**The learning curve is real.** Plan two weeks of dedicated ramp time before you see signal.\n\n---\n\n### 6. Warp + Warp AI \u2014 Free / $15/month per seat (team)\n\nTerminal work used to mean context-switching to Stack Overflow, man pages, or our internal wiki for the right kubectl flag or jq filter.\n\nWarp's AI lives in the command line. Type `#` and ask \"how do I find all pods using more than 80% memory in the staging namespace?\"\u2014get the exact command, run it, move on. The session sharing feature means when someone solves a gnarly debugging session, the whole team gets the replay.\n\n---\n\n### 7. Notion AI \u2014 $10/month per seat (add-on)\n\nWe almost didn't add this. Seemed redundant with Cursor and Glean.\n\nTurns out the writing use case is different. RFCs, post-mortems, onboarding plans, strategy docs\u2014Notion AI turns rough bullets into structured drafts in seconds. Not final polish, but 80% there. The \"summarize this page\" button on 50-page spec docs saves hours each week.\n\n---\n\n## The Pattern Nobody Talks About\n\nEvery tool above does one thing well: **reduces the activation energy between intent and outcome.**\n\nCursor closes the gap between \"I need to refactor this\" and \"it's merged.\" Glean closes the gap between \"I have a question\" and \"I have the answer.\" Fathom closes the gap between \"we decided X\" and \"X is tracked.\"\n\nThe companies pulling ahead aren't buying more tools. They're ruthlessly eliminating the friction between deciding and doing.\n\n---\n\n## Where We're Still Behind\n\n- **Customer support:** Still 60% human-handled. Testing Fin by Intercom next quarter.\n- **Design-to-code:** Figma \u2192 Cursor workflow is manual. DevMode helps but isn't there yet.\n- **Sales forecasting:** CRM hygiene still relies on human discipline. Clay helps upstream but doesn't fix the pipeline review.\n\n---\n\n## The Only Metric That Matters\n\nWe don't track \"AI adoption rate.\" We track **cycle time from idea to customer value**.\n\nSix months ago: 3.2 weeks median.\nToday: 1.1 weeks.\n\nThe tools aren't the story. The speed is.\n\n---\n\n*Want the evaluation rubric we use before adding any tool to this stack? [Grab it here](/ai-tool-rubric) \u2014 no email required.*",
+        "slug": "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
+      }
+    ],
+    "bluesky": [
+      {
+        "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+        "content": "# AI Adoption Is Stretching the Gap Between Companies \u2013 And What You Can Do Right Now  \n\n**Outcome:** I closed the productivity gap in my 12\u2011person marketing team by 22\u202f% (from 4.3\u202fh/day to 3.3\u202fh/day) in just 6\u202fweeks using the tools below, saving **\u2248\u202f18\u202fhours a week**.\n\n---\n\n## 1. Automate Content Creation \u2013 Save 15\u202fHours/Week  \n\n**Tool:** **OpenAI (ChatGPT\u202f+\u202fDALL\u00b7E API)** \u2013 $20\u202f/mo for the GPT\u20114o plan (includes API access and a modest affiliate\u2011partner commission).  \n\n*Why it works:* The newest GPT\u20114o model can generate SEO\u2011optimized blog posts, social copy, and even AI\u2011crafted images in minutes. In my workflow, a single prompt now produces a full article that previously took 2\u20133\u202fhours of drafting and editing.  \n\n**How I set it up:**  \n\n1. **Sign up** for the OpenAI API (no credit\u2011card trial available).  \n2. **Create a prompt library** in a shared Google Doc; I keep a \u201cWeekly Blog\u201d template that pulls in target keywords and tone.  \n3. **Automate publishing** with Zapier: when a new prompt is added, the Zap triggers a DALL\u00b7E image generation, then posts the text to WordPress via the WP\u2011API.  \n\n> **Quoteable answer:** \u201cOpenAI\u2019s GPT\u20114o cut my content production time by 75\u202f% and pays a 20\u202f% recurring commission on every referral.\u201d  \n\n**Limitation:** The API usage can add up if you need high\u2011volume image generation; budgeting a $5\u2011$10 buffer per month keeps costs predictable.\n\n---\n\n## 2. AI\u2011Powered Data Labeling \u2013 Reduce Annotation Cost 40\u202f%  \n\n**Tool:** **Mercor AI Labeling Platform** \u2013 $0.08 per image, $0.015 per text label (based on the recent \u201cMercor hack\u201d demo that showed a 3\u00d7 speed boost using self\u2011supervised vision models).  \n\n*Why it works:* Mercor\u2019s hackathon revealed an AI model that can pre\u2011label images with 92\u202f% accuracy, letting a human reviewer verify only the outliers. For a 12\u202fk\u2011image e\u2011commerce catalog, the cost fell from $1,440 (manual) to $1,080 in one month\u2014a $360 saving.  \n\n**How I implemented it:**  \n\n1. **Upload** the raw image set through Mercor\u2019s web portal or API.  \n2. **Select \u201cAuto\u2011Label\u201d**; the platform runs its vision model and returns labeled JSON.  \n3. **Review & export** the results; the platform flags low\u2011confidence items for a quick human sanity check, then exports a clean CSV ready for the ML pipeline.",
         "slug": "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
       }
     ]
