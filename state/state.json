@@ -3,6 +3,7 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
+<<<<<<< Updated upstream
     "report": 1797396232.9516459,
     "social": 1797396232.9516459,
     "article": 1797396232.9516459,
@@ -71,4 +72,15 @@
       }
     ]
   }
+=======
+    "devto": 1797396740.590829,
+    "bluesky": 1797396740.590829,
+    "mastodon": 1797396740.590829,
+    "nostr": 1797396740.590829,
+    "hashnode": 1797396740.590829,
+    "pinterest": 1797396740.590829
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section"
+>>>>>>> Stashed changes
 }
