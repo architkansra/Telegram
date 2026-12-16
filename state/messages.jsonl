@@ -1,91 +1,3 @@
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T23:03:59Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T23:03:59Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4566 -> 2450 chars)", "ts": "2026-12-15T23:05:33Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T23:06:13Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T23:10:01Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T23:11:12Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-15T23:11:59Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 6/30, queue total 6, bank total 3", "ts": "2026-12-15T23:11:59Z"}
->>>>>>> Stashed changes
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T23:12:10Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T23:12:10Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T23:12:10Z"}
-{"type": "last_brain_guard", "id": "zai", "work": "zai", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T23:13:21Z"}
-{"type": "post_gate_pass", "id": "social", "work": "social", "detail": "final gate approve", "ts": "2026-12-15T23:13:21Z"}
-{"type": "drafted", "id": "social", "work": "social", "detail": "Post to social: Apple ghosted a researcher for months, so they dro", "ts": "2026-12-15T23:13:21Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qlazj7uo2x (6/6 keywords, 355 chars)", "ts": "2026-12-15T23:13:23Z"}
-{"type": "message", "id": "261215-231323-591b", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Post to social: Apple ghosted a researcher for months, so they dro", "ok": true, "detail": "", "ts": "2026-12-15T23:13:24Z"}
->>>>>>> Stashed changes
-{"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-15T23:14:28Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: AI use is accelerating. So is the gap between comp - 6h window, sab content works isko use karenge", "ts": "2026-12-15T23:14:28Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:14:28Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:14:38Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Freelancing with AI agents (posting nahi rukegi)", "ts": "2026-12-15T23:14:58Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Freelancing with AI agents", "ts": "2026-12-15T23:14:58Z"}
-{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-15T23:14:58Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-23g (8/8 keywords, 3728 chars)", "ts": "2026-12-15T23:15:00Z"}
-{"type": "platform_ok", "id": "devto", "work": "devto", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-23g", "ts": "2026-12-15T23:15:00Z"}
-{"type": "message", "id": "261215-231500-1d5d", "target": "6168543054", "title": "✅ Manager approved + auto-posted: dev.to article: My Zero-Cost AI Automation Stack (Free Tiers Only)", "ok": true, "detail": "", "ts": "2026-12-15T23:15:01Z"}
-{"type": "bank_publish", "id": "bluesky", "work": "bluesky", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): AI agents", "ts": "2026-12-15T23:15:02Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:15:02Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:15:02Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:15:13Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Automation tips (posting nahi rukegi)", "ts": "2026-12-15T23:15:33Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation tips", "ts": "2026-12-15T23:15:33Z"}
-{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: AI agents", "ts": "2026-12-15T23:15:33Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qlexgo5k2q (8/8 keywords, 557 chars)", "ts": "2026-12-15T23:15:35Z"}
-{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qlexgo5k2q", "ts": "2026-12-15T23:15:35Z"}
-{"type": "message", "id": "261215-231535-c399", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: AI agents", "ok": true, "detail": "", "ts": "2026-12-15T23:15:36Z"}
-{"type": "requirement_skip", "id": "mastodon", "work": "mastodon", "detail": "secrets missing: MASTODON_TOKEN", "ts": "2026-12-15T23:15:37Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:15:39Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:15:39Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:15:49Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T23:16:10Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:16:10Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:16:20Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T23:16:40Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T23:16:40Z"}
-=======
->>>>>>> Stashed changes
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T23:16:50Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T23:17:11Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T23:17:11Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T23:17:21Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T23:17:41Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: India's prime minister calls for ‘concrete steps’ ", "ts": "2026-12-15T23:17:41Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: India's prime minister calls for ‘concrete steps’ ", "ts": "2026-12-15T23:17:51Z"}
-{"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T23:18:12Z"}
-{"type": "bank_publish", "id": "hashnode", "work": "hashnode", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Developer productivity with AI", "ts": "2026-12-15T23:18:13Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:18:13Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:18:13Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:18:24Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-15T23:18:44Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-15T23:18:44Z"}
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Developer productivity with AI", "ts": "2026-12-15T23:18:44Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-231844-dev", "ts": "2026-12-15T23:18:46Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-231851-dev", "ts": "2026-12-15T23:18:52Z"}
-{"type": "message", "id": "261215-231904-e63a", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: Developer productivity with AI", "ok": true, "detail": "", "ts": "2026-12-15T23:19:05Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-15T23:19:06Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-15T23:19:08Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:19:10Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:19:10Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:19:20Z"}
-{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-15T23:19:40Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:19:40Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:19:51Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T23:20:11Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T23:20:11Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T23:20:21Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T23:20:41Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T23:20:41Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T23:20:52Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T23:21:12Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: India's prime minister calls for ‘concrete steps’ ", "ts": "2026-12-15T23:21:12Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: India's prime minister calls for ‘concrete steps’ ", "ts": "2026-12-15T23:21:22Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T23:21:42Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Google DeepMind chief urges No 10 to expand use of", "ts": "2026-12-15T23:21:42Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Google DeepMind chief urges No 10 to expand use of", "ts": "2026-12-15T23:21:52Z"}
 {"type": "gate_bridge_stop", "id": "telegram_channel", "work": "telegram_channel", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T23:22:13Z"}
@@ -469,3 +381,20 @@
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T03:08:52Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 0, bank total 17", "ts": "2026-12-16T03:08:52Z"}
 >>>>>>> Stashed changes
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T03:09:10Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T03:09:10Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T03:09:10Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: AI use is accelerating. So is the gap between comp - 6h window, sab content works isko use karenge", "ts": "2026-12-16T03:09:10Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4867 -> 2716 chars)", "ts": "2026-12-16T03:10:41Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:11:52Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-16T03:13:10Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-16T03:14:08Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-16T03:17:10Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3393 -> 3393 chars)", "ts": "2026-12-16T03:17:38Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:20:10Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:24:05Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Duplicate/recycled content: The phrase 'AI-powered side hustle' and 'future is voice-activated, AI-powered, and sustaina - usi waqt remake", "ts": "2026-12-16T03:24:26Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-16T03:25:10Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3587 -> 3582 chars)", "ts": "2026-12-16T03:25:34Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T03:29:10Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 15", "ts": "2026-12-16T03:29:10Z"}
