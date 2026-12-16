@@ -2,7 +2,9 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-  "last_run": {},
+  "last_run": {
+    "report": 1797392977.598641
+  },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
@@ -41,5 +43,17 @@
     "bank_posts": 8
   },
   "posting_pause": false,
-  "initial_fill_done": true
+  "initial_fill_done": true,
+  "today": {
+    "date": "2026-12-16",
+    "counts": {
+      "report": 1
+    },
+    "posted": {},
+    "failed": {},
+    "draft": {},
+    "last_link": {}
+  },
+  "heartbeat": 1797392972.2683086,
+  "pending_reminders": {}
 }
