@@ -1,14 +1,3 @@
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Generic filler: The content relies on broad statements like 'seismic shift' and 'obsolete' without specific, research-ba - usi waqt remake", "ts": "2026-12-16T05:17:12Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation merch quote", "ts": "2026-12-16T05:17:36Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T05:17:36Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 1, bank total 5", "ts": "2026-12-16T05:17:36Z"}
->>>>>>> Stashed changes
-{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-16T05:17:58Z"}
-{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-16T05:17:58Z"}
-{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-16T05:17:58Z"}
-{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-16T05:17:58Z"}
-{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-16T05:17:58Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-16T05:17:58Z"}
 {"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-16T05:17:58Z"}
 {"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-16T05:18:17Z"}
 {"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-16T05:18:18Z"}
@@ -398,3 +387,14 @@
 {"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-16T08:10:53Z"}
 {"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-16T08:10:53Z"}
 {"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-16T08:10:53Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T08:14:05Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T08:14:05Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T08:14:05Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Meta launches Muse AI agent in India, days after b - 6h window, sab content works isko use karenge", "ts": "2026-12-16T08:14:05Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4778 -> 3893 chars)", "ts": "2026-12-16T08:14:42Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Generic filler instead of research-based specifics: The article claims Muse has 'Task Management', 'Information Retrieva - usi waqt remake", "ts": "2026-12-16T08:16:02Z"}
+{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T08:17:56Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T08:21:56Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5291 -> 5156 chars)", "ts": "2026-12-16T08:22:52Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T08:25:56Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 0, bank total 2", "ts": "2026-12-16T08:25:56Z"}

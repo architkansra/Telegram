@@ -27,5 +27,22 @@
     "mini_app": 1797408653.6719303
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section"
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
+    "until": 1797430445.8840125,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 08:25",
+    "spent": 0,
+    "queue_posts": 0,
+    "bank_posts": 2
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
 }

@@ -1,14 +1,3 @@
-{"type": "error", "work": "no_draft", "detail": "apify: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:56:11Z"}
-{"type": "error", "work": "no_draft", "detail": "rapidapi: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:56:43Z"}
-{"type": "error", "work": "no_draft", "detail": "github_sponsors: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:57:15Z"}
-{"type": "error", "work": "no_draft", "detail": "mini_app: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:57:47Z"}
-{"type": "error", "work": "auditor", "detail": "bomb file stale: 53 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-15T22:58:23Z"}
-{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T22:58:30Z"}
-{"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T22:58:30Z"}
-{"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-15T22:58:30Z"}
-{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T22:59:05Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 53 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T22:59:12Z"}
-<<<<<<< Updated upstream
 =======
 =======
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-15T22:09:53Z"}
@@ -398,3 +387,14 @@
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article claims to be based on specific research (Meta's Muse, Microsoft's 'neuralese', Trump's guardrails, etc.) but the content is generic advice - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T08:04:02Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The draft focuses almost exclusively on point #1 (Meta's Muse in India) while ignoring points #2-8 (OpenAI, Microsoft's 'n - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T08:06:20Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is generic filler rather than research-based; the provided research brief (Muse AI, Neuralese, Trump, iOS zero-day, etc.) is completely ig - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T08:09:25Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-16T08:14:05Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T08:14:42Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T08:15:10Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-16T08:15:33Z"}
+{"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-16T08:17:32Z"}
+{"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-16T08:17:48Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Robotic and generic tone: The content reads like a standard AI-generated summary rather than a fresh, human-written article. Phrases like 'signaling a - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T08:17:56Z"}
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-16T08:17:57Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-16T08:20:39Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T08:21:56Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T08:22:28Z"}
