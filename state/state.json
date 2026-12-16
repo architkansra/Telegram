@@ -2,69 +2,14 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
   "last_run": {
-    "devto": 1797460095.541771,
-    "bluesky": 1797460095.541771,
-    "mastodon": 1797460095.541771,
-    "nostr": 1797460095.541771,
-    "hashnode": 1797460095.541771,
-    "pinterest": 1797460095.541771,
-    "medium": 1797460115.2497294,
-    "telegram_channel": 1797460115.2497294,
-    "affiliate_deals": 1797460115.2497294,
-    "telegraph": 1797460115.2497294,
-    "stars_paid_media": 1797460115.2497294,
-    "wordpress": 1797460115.2497294,
-    "buttondown": 1797460160.4325204,
-    "star_subscriptions": 1797460160.4325204,
-    "suggested_posts": 1797460160.4325204,
-    "ads_revenue": 1797460160.4325204,
-    "teepublic": 1797460160.4325204,
-    "itchio": 1797460160.4325204,
-    "apify": 1797460198.0643764,
-    "rapidapi": 1797460198.0643764,
-    "github_sponsors": 1797460198.0643764,
-    "mini_app": 1797460198.0643764
+    "devto": 1797461641.9233472,
+    "bluesky": 1797461641.9233472,
+    "mastodon": 1797461641.9233472,
+    "nostr": 1797461641.9233472,
+    "hashnode": 1797461641.9233472,
+    "pinterest": 1797461641.9233472
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section"
-=======
-  "last_run": {},
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
-    "until": 1797481691.9078634,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest"
-    ]
-  },
-  "content_hashes": {
-    "pinterest": []
-  },
-  "posted_slugs": {
-    "pinterest": []
-  },
-  "ready_queue": {
-    "pinterest": [
-      {
-        "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
-        "content": "**PINTEREST PIN DESIGN BRIEF: GOOGLE $1B FTC SETTLEMENT**  \n*Vertical 2:3 ratio (1000x1500px) | Visual-first, text-overlay optimized*\n\n---\n\n### **HEADLINE (Large, Bold, Top 12%)**\n# Google's $1B Fine Is the Headline. The Opt-Out Clause Is the Story. \ud83c\udfaf\n\n---\n\n### **VISUAL HOOK (Center, 45% of frame)**\n**Three-panel \"Before / Settlement / After\" timeline:**  \n**PANEL 1 (Before):** Chromebook screen showing \"Gemini AI: ON by default\" \u2192 Student icon with data streams flowing *to* Google cloud  \n**PANEL 2 (Settlement):** FTC document stamp overlay: **\"Consent Order \u00a7IV.B.2\"** \u2192 Arrow pointing to new \"AI Services\" toggle in Admin Console  \n**PANEL 3 (After):** Same Chromebook \u2192 Toggle reads **\"AI Services: OFF\"** \u2192 Data streams stop at school firewall icon  \n*Micro-copy under panels:* **\"Default-on \u2192 Opt-out \u2192 Data stays local\"**\n\n---\n\n### **3 KEY TAKEAWAYS (Icon + specific micro-copy, stacked vertically)**\n\n| ICON | TEXT (Max 14 words each) |\n|------|---------------------------|\n| \ud83d\udd27 **Admin Console Gear** | **New \"AI Services\" toggle in Workspace Admin Console\u2014disabled by default for K-12** |\n| \ud83d\udccb **Clipboard Check** | **Parents get *annual* notice + opt-out form before *any* student data trains models** |\n| \ud83d\udcdc **Contract Stamp** | **Settlement binds *all* Google edtech products\u2014Classroom, Gemini, Workspace, Chromebooks** |\n\n---\n\n### **CONTEXT BAR (Bottom 18%, semi-transparent dark overlay)**\n**Why this changes procurement:** FTC Consent Order \u00a7IV.B.2 forces *affirmative consent*\u2014not just notice\u2014for model training on student data. First time a federal order treats \"AI feature\" as separate licensable service schools can reject.  \n**Primary Source:** FTC.gov *In re Google LLC* (Docket 9423), Consent Order \u00a7\u00a7IV.B.2, IV.C.1, IV.D.3 | #EdTechProcurement #AICompliance #StudentData\n\n---\n\n### **PIN DESCRIPTION (For Pinterest SEO)**\nThe $1B fine grabs headlines, but **\u00a7IV.B.2 of the FTC Consent Order** is what changes school buying. Google must now: (1) Add a dedicated \"AI Services\" toggle in the Admin Console defaulted OFF for K-12, (2) Send parents an *annual* opt-out form before *any* student interaction trains models, (3) Apply this across Classroom, Gemini, Workspace, and ChromeOS\u2014not just one product. This is the first federal order treating \"AI\" as a separable, rejectable service. Save this for your next vendor review cycle\u2014ask for the toggle location in writing.\n\n#EdTechProcurement #AICompliance #StudentDataPrivacy #FTCConsentOrder #GoogleWorkspace #K12Tech #VendorManagement #DataGovernance\n\n---\n\n### **ALT TEXT (Accessibility)**\nThree-panel infographic: Panel 1 shows Chromebook with \"Gemini AI: ON by default\" and student data flowing to Google cloud. Panel 2 shows FTC Consent Order stamp highlighting Section IV.B.2 with arrow to new \"AI Services\" toggle in Admin Console. Panel 3 shows same Chromebook with \"AI Services: OFF\" and data stopped at school firewall. Three takeaway icons: Admin Console gear for K-12 default-off toggle, clipboard for annual parental opt-out form, contract stamp for settlement covering all Google edtech products. Bottom bar cites FTC.gov In re Google LLC Docket 9423 Consent Order sections.",
-        "slug": "exclusive-google-to-pay-1-billion-let-schools-opt-out-of-ai-"
-      }
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-16 22:51",
-    "spent": 1,
-    "queue_posts": 1,
-    "bank_posts": 5
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
->>>>>>> Stashed changes
 }
