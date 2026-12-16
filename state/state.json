@@ -26,7 +26,8 @@
     "github_sponsors": 1797408653.6719303,
     "mini_app": 1797408653.6719303,
     "report": 1797409564.0076663,
-    "social": 1797409564.0076663
+    "social": 1797409564.0076663,
+    "article": 1797409564.0076663
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -51,10 +52,12 @@
     "date": "2026-12-16",
     "counts": {
       "report": 1,
-      "social": 1
+      "social": 1,
+      "article": 1
     },
     "posted": {
-      "social": 1
+      "social": 1,
+      "article": 1
     },
     "failed": {},
     "draft": {},
@@ -62,7 +65,8 @@
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4rk7j5kfz26"
     },
     "last_result_ts": {
-      "social": "2026-12-16T08:27:18Z"
+      "social": "2026-12-16T08:27:18Z",
+      "article": "2026-12-16T08:29:58Z"
     }
   },
   "heartbeat": 1797409558.7411673,
@@ -70,6 +74,10 @@
   "content_hashes": {
     "social": [
       "23c4a58ec6ded766"
+    ],
+    "article": [
+      "cb786311dda4cafe",
+      "66f33b09ee835380"
     ]
   }
 }
