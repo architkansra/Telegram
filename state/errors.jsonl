@@ -1,38 +1,3 @@
-<<<<<<< Updated upstream
-=======
-{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-15T22:25:25Z"}
-{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-15T22:25:25Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-15T22:25:25Z"}
-{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-15T22:25:25Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T22:25:25Z"}
-{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T22:25:26Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T22:25:26Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-15T22:25:26Z"}
-{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-15T22:25:26Z"}
-{"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-15T22:26:55Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-15T22:26:55Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T22:26:56Z"}
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T22:34:39Z"}
-{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-15T22:35:09Z"}
-{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T22:35:22Z"}
-{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The research brief lists 8 specific sources (including specific reports like OpenAI's Enterprise AI Adoption Report, Anthropic's State of AI, McKinsey - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T22:35:31Z"}
-{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:37:12Z"}
-{"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_9M9AiC1V4i", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:39:44Z"}
-{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-224002-developer-productivity-with-ai.md", "heal": "", "ts": "2026-12-15T22:40:03Z"}
-{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:41:09Z"}
-{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:43:46Z"}
-{"type": "error", "work": "no_draft", "detail": "stars_paid_media: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:46:54Z"}
-{"type": "error", "work": "wordpress", "detail": "WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/saanchitagents.wordpress.com/post", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:47:26Z"}
-{"type": "error", "work": "wordpress", "detail": "WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-224744-creator-economy.md", "heal": "", "ts": "2026-12-15T22:47:46Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T22:47:58Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T22:48:00Z"}
-{"type": "error", "work": "buttondown", "detail": "brains ne approve nahi kiya (topic: AI use is accelerating. So is the gap between companies. - O) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T22:48:14Z"}
-{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:49:14Z"}
-{"type": "error", "work": "no_draft", "detail": "star_subscriptions: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:51:49Z"}
-{"type": "error", "work": "no_draft", "detail": "suggested_posts: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:52:21Z"}
-{"type": "error", "work": "no_draft", "detail": "ads_revenue: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:52:52Z"}
-{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:53:39Z"}
 {"type": "error", "work": "no_draft", "detail": "apify: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:56:11Z"}
 {"type": "error", "work": "no_draft", "detail": "rapidapi: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:56:43Z"}
 {"type": "error", "work": "no_draft", "detail": "github_sponsors: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T22:57:15Z"}
@@ -420,3 +385,16 @@
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The content relies on high-level buzzwords ('data sovereignty', 'walled-garden', 'geopolitical str - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:45:32Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T07:47:54Z"}
 >>>>>>> Stashed changes
+{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-16T07:48:24Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T07:49:43Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T07:50:34Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-16T07:50:34Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-16T07:53:54Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T07:54:54Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-16T07:57:55Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-16T07:57:56Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-16T07:58:29Z"}
+{"type": "error", "work": "brain", "detail": "kilo: HTTP 404", "heal": "", "ts": "2026-12-16T08:03:35Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article claims to be based on specific research (Meta's Muse, Microsoft's 'neuralese', Trump's guardrails, etc.) but the content is generic advice - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T08:04:02Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The draft focuses almost exclusively on point #1 (Meta's Muse in India) while ignoring points #2-8 (OpenAI, Microsoft's 'n - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T08:06:20Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is generic filler rather than research-based; the provided research brief (Muse AI, Neuralese, Trump, iOS zero-day, etc.) is completely ig - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T08:09:25Z"}
