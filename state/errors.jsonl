@@ -1,3 +1,8 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-16T12:35:51Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-16T12:35:51Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T12:35:57Z"}
 {"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T12:35:57Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 40 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-16T12:35:58Z"}
@@ -388,6 +393,7 @@
 {"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-16T15:23:11Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): {\"verdict\": \"reject\", \"issues\": [\"Process miss: none of the provided research (AI agents, cyber attacks, Meta/OpenAI policy, neuralese, iOS zero-day,  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T15:29:47Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T15:30:22Z"}
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T15:37:29Z"}
 {"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-16T15:37:49Z"}
@@ -398,3 +404,13 @@
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T15:42:09Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T15:45:01Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T15:45:20Z"}
+=======
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T15:30:06Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Meta launches Muse AI agent in India, days after booting riv) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T15:32:51Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T15:39:46Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T15:39:46Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T15:40:40Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T15:43:38Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T15:45:59Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T15:52:37Z"}
+>>>>>>> Stashed changes

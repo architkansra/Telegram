@@ -2,6 +2,7 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
+<<<<<<< Updated upstream
   "last_run": {
     "devto": 1797435022.505236,
     "bluesky": 1797435022.505236,
@@ -56,6 +57,28 @@
     "spent": 4,
     "queue_posts": 1,
     "bank_posts": 3
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Burnham warns AI-led cyber attacks could target bank accounts - BBC",
+    "until": 1797457011.5758574,
+    "started_by": "hashnode",
+    "used_by": [
+      "hashnode",
+      "pinterest"
+    ]
+  },
+  "topic_blocklist": {
+    "meta-launches-muse-ai-agent-in-india-days-after-booting-riva": 1797435171.5634866
+  },
+  "warmup": {
+    "last_run": "2026-12-16 15:52",
+    "spent": 0,
+    "queue_posts": 0,
+    "bank_posts": 5
+>>>>>>> Stashed changes
   },
   "posting_pause": false,
   "initial_fill_done": true
