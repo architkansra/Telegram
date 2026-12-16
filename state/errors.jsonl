@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 {"type": "error", "work": "managers", "detail": "report commit fail social: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T15:57:22Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail pages: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T15:57:22Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail suggestion_manager: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T15:57:22Z"}
@@ -11,6 +12,8 @@
 {"type": "error", "work": "pages", "detail": "commit fail state/pending_manual.json: HTTP 409", "heal": "", "ts": "2026-12-16T16:07:54Z"}
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-16T16:08:01Z"}
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-16T16:08:01Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T16:08:07Z"}
 {"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T16:08:10Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 31 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-16T16:08:10Z"}
@@ -402,6 +405,7 @@
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): {\n  \"verdict\": \"reject\",\n 1\",\n  \"issues\": [\n    \"The draft claims to be 'backed by the latest industry shifts' and specifically references Google's $1 - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T19:59:03Z"}
 <<<<<<< Updated upstream
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T20:03:24Z"}
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T20:02:27Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The article cuts off mid-sentence in the 'Data Usage Controls' section ('Specifically, it allows'), making it unusable for publicat - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T20:08:32Z"}
@@ -409,4 +413,16 @@
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T20:12:56Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T20:13:54Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T20:14:54Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T20:15:24Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 429", "heal": "", "ts": "2026-12-16T20:15:25Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-16T20:15:25Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T20:15:33Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T20:18:04Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T20:18:04Z"}
+{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-16T20:19:27Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-16T20:20:07Z"}
+{"type": "error", "work": "brain", "detail": "freeai: ReadTimeout", "heal": "", "ts": "2026-12-16T20:21:37Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T20:22:41Z"}
 >>>>>>> Stashed changes
