@@ -1,28 +1,3 @@
-<<<<<<< Updated upstream
-=======
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:46:23Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:46:43Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:46:53Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:47:13Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:47:23Z"}
->>>>>>> Stashed changes
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:47:44Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:47:54Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:48:15Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:48:25Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:48:45Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:48:55Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 16, bank total 0", "ts": "2026-12-15T14:49:15Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T14:49:25Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:49:25Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:49:25Z"}
-{"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-15T14:49:30Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Even AI agents get distracted by video games, stud - 6h window, sab content works isko use karenge", "ts": "2026-12-15T14:49:30Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:49:30Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:49:40Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Freelancing with AI agents (posting nahi rukegi)", "ts": "2026-12-15T14:50:00Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Freelancing with AI agents", "ts": "2026-12-15T14:50:00Z"}
-{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-15T14:50:00Z"}
 {"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2a88 (8/8 keywords, 3728 chars)", "ts": "2026-12-15T14:50:02Z"}
 {"type": "platform_ok", "id": "devto", "work": "devto", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2a88", "ts": "2026-12-15T14:50:02Z"}
 {"type": "message", "id": "261215-145002-3549", "target": "6168543054", "title": "✅ Manager approved + auto-posted: dev.to article: My Zero-Cost AI Automation Stack (Free Tiers Only)", "ok": true, "detail": "", "ts": "2026-12-15T14:50:02Z"}
@@ -422,3 +397,4 @@
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6307 -> 4160 chars)", "ts": "2026-12-16T16:40:23Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 3, bank total 2", "ts": "2026-12-16T16:45:46Z"}
 >>>>>>> Stashed changes
+{"type": "prospect_cycle", "id": "prospector", "work": "prospector", "detail": "examined 12, added 0, total known 20 (budget left 1)", "ts": "2026-12-16T21:25:32Z"}
