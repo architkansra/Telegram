@@ -2,84 +2,22 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
-  "last_run": {
-    "devto": 1797435022.505236,
-    "bluesky": 1797435022.505236,
-    "mastodon": 1797435022.505236,
-    "nostr": 1797435022.505236,
-    "hashnode": 1797435022.505236,
-    "pinterest": 1797435022.505236,
-    "medium": 1797435042.3091595,
-    "telegram_channel": 1797435042.3091595,
-    "affiliate_deals": 1797435042.3091595,
-    "telegraph": 1797435042.3091595,
-    "stars_paid_media": 1797435042.3091595,
-    "wordpress": 1797435042.3091595,
-    "buttondown": 1797435061.3812976,
-    "star_subscriptions": 1797435061.3812976,
-    "suggested_posts": 1797435061.3812976,
-    "ads_revenue": 1797435061.3812976,
-    "teepublic": 1797435061.3812976,
-    "itchio": 1797435061.3812976,
-    "apify": 1797435078.3313465,
-    "rapidapi": 1797435078.3313465,
-    "github_sponsors": 1797435078.3313465,
-    "mini_app": 1797435078.3313465
-  },
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
-    "until": 1797457029.0374353,
-    "started_by": "devto",
-    "used_by": [
-      "devto"
-    ]
-  },
-  "content_hashes": {
-    "devto": []
-  },
-  "posted_slugs": {
-    "devto": []
-  },
-  "ready_queue": {
-    "devto": [
-      {
-        "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
-        "content": "# Meta Launches Muse AI Agent in India, Tightening Control Over WhatsApp's AI Ecosystem  \n\nMeta\u2019s rollout of **Muse**, its new conversational AI agent, marks a decisive step in shaping how artificial intelligence works inside one of the world\u2019s largest messaging platforms. By embedding Muse directly into WhatsApp, Meta is sending a clear signal to competitors: **WhatsApp is Meta\u2019s territory**.  \n\nThe news was first reported by **Reuters**, and it arrives just days after Meta removed third\u2011party AI agents that let users tap external AI services\u2014such as those from OpenAI, Anthropic, or smaller startups\u2014through WhatsApp chats.  \n\n---  \n\n## What Muse Actually Does  \n\nMuse is a built\u2011in AI assistant that lives **inside WhatsApp chats**. Its core capabilities include:  \n\n* **Drafting messages** \u2013 users can ask Muse to compose replies to vendors, friends, or colleagues.  \n* **Answering questions** \u2013 from quick fact\u2011checks to troubleshooting tips, Muse provides instant answers without leaving the conversation.  \n* **Navigating services** \u2013 it can help users book appointments, locate nearby businesses, or get product recommendations, all while staying within the same chat thread.  \n\nFor **WhatsApp Business**, Muse adds automation features that previously required separate third\u2011party integrations. Meta frames this as a convenience upgrade; critics argue it creates a \u201cclosed garden\u201d where Meta controls every layer of the AI experience.  \n\n---  \n\n## Why Meta Booted the Rivals  \n\nRemoving rival AI agents is part of a broader strategy of **vertical integration**:  \n\n* **Fragmented experience** \u2013 External AI tools accessed via WhatsApp gave users a patchwork of services, diluting the platform\u2019s unified experience.  \n* **Data advantage** \u2013 By routing AI interactions through its own systems, Meta can capture every conversation, enriching its model\u2011training pipelines.  \n* **Revenue control** \u2013 Any AI\u2011powered commerce, booking, or service can be monetized directly within Meta\u2019s ecosystem, rather than through competing platforms.  \n* **Platform leverage** \u2013 WhatsApp already enjoys deep user trust and habit; embedding Muse capitalizes on that foundation, making it easier for users to adopt the new AI features.  \n\nThe move echoes Apple\u2019s earlier restrictions on third\u2011party access to iPhone features when it launched its own competing services, but Meta\u2019s rollout is faster and currently faces fewer regulatory hurdles.  \n\n---  \n\n## What This Means for Indian Users  \n\nIndia is Meta\u2019s **most strategic market**, with **over 400\u202fmillion monthly active WhatsApp users**\u2014the largest user base of any country on the platform. Deploying Muse at scale here yields a wealth of real\u2011world data that can accelerate AI improvements globally.  \n\nFor **everyday users**, Muse can simplify routine tasks:  \n\n* Quickly drafting messages to merchants or service providers.  \n* Getting instant answers to everyday questions without opening a new app.  \n* Receiving personalized product or service recommendations while chatting.  \n\nFor **small businesses using WhatsApp Business**, the built\u2011in AI may reduce reliance on external automation tools, lowering costs and streamlining operations.  \n\n---  \n\n### Bottom Line  \n\nBy launching Muse and withdrawing rival AI agents, Meta is cementing its control over the AI layer of WhatsApp, enriching its data assets, and opening new revenue streams\u2014all while delivering a smoother, more integrated experience for India\u2019s massive WhatsApp community. The next few months will reveal how users adapt to this tighter ecosystem and whether competing AI services can find a foothold elsewhere.",
-        "slug": "meta-launches-muse-ai-agent-in-india-days-after-booting-riva"
-      }
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-16 15:47",
-    "spent": 4,
-    "queue_posts": 1,
-    "bank_posts": 3
-=======
   "last_run": {},
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "Burnham warns AI-led cyber attacks could target bank accounts - BBC",
-    "until": 1797457011.5758574,
-    "started_by": "hashnode",
-    "used_by": [
-      "hashnode",
-      "pinterest"
+  "content_bank_used": {
+    "devto": [
+      "freelancing-with-ai-agents"
     ]
   },
-  "topic_blocklist": {
-    "meta-launches-muse-ai-agent-in-india-days-after-booting-riva": 1797435171.5634866
+  "posted_slugs": {
+    "devto": [
+      "freelancing-with-ai-agents"
+    ]
   },
-  "warmup": {
-    "last_run": "2026-12-16 15:52",
-    "spent": 0,
-    "queue_posts": 0,
-    "bank_posts": 5
->>>>>>> Stashed changes
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
+  "content_hashes": {
+    "devto": [
+      "c62ca458f627002f"
+    ]
+  }
 }
