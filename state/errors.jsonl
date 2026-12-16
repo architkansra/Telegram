@@ -1,3 +1,12 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-15T22:25:25Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-15T22:25:25Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-15T22:25:25Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-15T22:25:25Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T22:25:25Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T22:25:26Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T22:25:26Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-15T22:25:26Z"}
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-15T22:25:26Z"}
@@ -383,6 +392,7 @@
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The draft contains a factual hallucination regarding the product name and platform: the research brief explicitly states Meta launched 'Muse AI agent  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:23:36Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): {\"verdict\": \"reject\", \"issues\": [\"Process miss: claims to be backed by 2026 research but none of the 8 cited sources relate to Pinterest, pin design,  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:26:22Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-16T07:19:17Z"}
 {"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-16T07:21:23Z"}
@@ -398,3 +408,15 @@
 {"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_9M9AiC1V4i", "heal": "agle run me auto-retry", "ts": "2026-12-16T07:30:41Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-073059-ai-agent-workflows.md", "heal": "", "ts": "2026-12-16T07:31:00Z"}
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T07:32:02Z"}
+=======
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-16T07:27:36Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-16T07:29:46Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-16T07:31:01Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('Response time dropped by 40% in the first month—b'), making it unusable as a final post without s - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:32:49Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T07:35:50Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content feels generic and recycled, lacking the specific, research-based depth promised by the brief (e.g., 'neuralese', 'zero-day', 'open source' - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:36:30Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The excerpt claims Muse uses 'neuralese' and exploits 'iOS vulnerabilities', but the research sources only mention Microsoft's 'neuralese' and a separ - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:39:23Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('making them terrible at maintaining strict data structure'), making it unusable as a final post. - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:42:42Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The content relies on high-level buzzwords ('data sovereignty', 'walled-garden', 'geopolitical str - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:45:32Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T07:47:54Z"}
+>>>>>>> Stashed changes
