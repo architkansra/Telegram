@@ -2,7 +2,14 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-  "last_run": {},
+  "last_run": {
+    "devto": 1797436937.4651449,
+    "bluesky": 1797436937.4651449,
+    "mastodon": 1797436937.4651449,
+    "nostr": 1797436937.4651449,
+    "hashnode": 1797436937.4651449,
+    "pinterest": 1797436937.4651449
+  },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "content_bank_used": {
