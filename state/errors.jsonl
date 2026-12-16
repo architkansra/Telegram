@@ -1,8 +1,11 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T23:37:33Z"}
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-15T23:37:34Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T23:38:15Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T23:38:22Z"}
 {"type": "error", "work": "auditor", "detail": "bomb file stale: 37 min", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-15T23:38:22Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 38 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T23:39:20Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - The post text cuts off abruptly at the end with 'Start with two platforms, n', indicating it is incomplete or garbled.", "heal": "Complete the final sentence and ensure the post ends with a proper conclusion before republishing.", "ts": "2026-12-15T23:39:39Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: broken - The post consists entirely of a raw script tag and UI labels without any actual article content or readable text.", "heal": "Replace the script tag with the actual text content of the Telegram post or embed the full readable article.", "ts": "2026-12-15T23:40:17Z"}
@@ -393,8 +396,21 @@
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T09:50:42Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The excerpt cuts off mid-sentence ('intermediate represe') and mid-thought, making it an incomplete and unusable output for a final post gate check.;  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:51:07Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The draft presents a specific, factual narrative (Meta launching 'Muse' in India, removing third-party agents) that is not supported by the provided r - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:54:32Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T10:05:07Z"}
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T10:05:39Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-16T10:05:49Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-16T10:11:14Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T10:11:14Z"}
+=======
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft relies heavily on generic tech-journalism filler ('significant shift', 'strategic move', 'mirrors a common pattern') rather than specific, r - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:58:48Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('along with the client’s b'), making it unusable as a final post.; The article claims to incorpor - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:01:16Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The excerpt abruptly cuts off mid-sentence ('While OpenAI and Microsoft are focusing on enterprise sol'), making the output unusable as a final post.; - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:03:47Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in the final section ('The political landscape of AI is no longer just about big tech; it’s about') - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:05:51Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-16T10:08:41Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T10:08:58Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in section 3 ('...bypasses human language constraints'), making it unusable as a final post.; Robot - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:09:01Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('vecto'), making it unusable as a final post.; The tone is generic and robotic, relying on cliché - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:11:49Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in the final heading ('The Booting of Rival Age'), making it unusable as a final post.; Generic fil - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:12:59Z"}
+{"type": "error", "work": "wordpress_post", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The draft claims Muse handles 'scheduling, information retrieval, and content creation' but provid - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:17:18Z"}
+>>>>>>> Stashed changes
