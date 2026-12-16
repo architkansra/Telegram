@@ -2,6 +2,7 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
+<<<<<<< HEAD
   "last_run": {
     "devto": 1797446910.0578377,
     "bluesky": 1797446910.0578377,
@@ -28,4 +29,28 @@
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
+    "until": 1797468520.42011,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 19:10",
+    "spent": 3,
+    "queue_posts": 0,
+    "bank_posts": 6
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> d762e90 (fill state update)
 }
