@@ -3,55 +3,13 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797406223.423103,
-<<<<<<< Updated upstream
-    "social": 1797406223.423103
-=======
-    "devto": 1797406241.1582522,
-    "bluesky": 1797406241.1582522,
-    "mastodon": 1797406241.1582522,
-    "nostr": 1797406241.1582522,
-    "hashnode": 1797406241.1582522,
-    "pinterest": 1797406241.1582522,
-    "medium": 1797406278.3474023,
-    "telegram_channel": 1797406278.3474023,
-    "affiliate_deals": 1797406278.3474023,
-    "telegraph": 1797406278.3474023,
-    "stars_paid_media": 1797406278.3474023,
-    "wordpress": 1797406278.3474023,
-    "buttondown": 1797406293.9844155,
-    "star_subscriptions": 1797406293.9844155,
-    "suggested_posts": 1797406293.9844155,
-    "ads_revenue": 1797406293.9844155,
-    "teepublic": 1797406293.9844155,
-    "itchio": 1797406293.9844155
->>>>>>> Stashed changes
+    "devto": 1797406322.30716,
+    "bluesky": 1797406322.30716,
+    "mastodon": 1797406322.30716,
+    "nostr": 1797406322.30716,
+    "hashnode": 1797406322.30716,
+    "pinterest": 1797406322.30716
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "today": {
-    "date": "2026-12-16",
-    "counts": {
-      "report": 1,
-      "social": 1
-    },
-    "posted": {
-      "social": 1
-    },
-    "failed": {},
-    "draft": {},
-    "last_link": {
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4rh3qyglp27"
-    },
-    "last_result_ts": {
-      "social": "2026-12-16T07:31:31Z"
-    }
-  },
-  "heartbeat": 1797406218.1432385,
-  "pending_reminders": {},
-  "content_hashes": {
-    "social": [
-      "7f384b74198853ac"
-    ]
-  }
+  "next_action": "Read CHECKPOINT.md pending section"
 }
