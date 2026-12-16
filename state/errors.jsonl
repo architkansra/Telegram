@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T12:02:47Z"}
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T12:02:47Z"}
 {"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T12:02:47Z"}
@@ -13,6 +14,8 @@
 {"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post is a generic, AI-generated summary of a Guardian article with no unique insight, followed by a self-promotional Telegram link and a Hindi tagline that feels out of place for a professional tech/cybersecurity aud", "heal": "Remove the generic summary and the 'Ye content AI agents ne khud banaya...' line; rewrite the post to include a specific, human-written quote or analysis from the study to add value, then keep the Telegram link.", "ts": "2026-12-15T12:05:06Z"}
 {"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-15T12:06:37Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T12:07:16Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "devto", "detail": "live manager: broken - The post content ends abruptly with 'Before: 2-' without completing the sentence or providing the rest of the list, making it incomplete and cut-off.", "heal": "Complete the cut-off sentence and add the remaining items in the list to finish the post.", "ts": "2026-12-15T12:07:16Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T12:08:49Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post is a generic AI-generated summary of a Guardian article with added fluff, promotional links, and a Hindi tagline, lacking unique human insight or specific analysis.", "heal": "Rewrite to include a specific, human perspective on the study's implications for cybersecurity, remove the generic AI-generated disclaimer, and ensure the tone is less robotic and more engaging for the audience.", "ts": "2026-12-15T12:10:21Z"}
@@ -397,4 +400,23 @@
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 8 fail / 21 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-16T03:52:41Z"}
 {"type": "error", "work": "watchdog", "detail": "bot 12h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-16T04:44:47Z"}
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 7 fail / 22 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-16T04:44:48Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 6 fail / 23 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-16T05:36:42Z"}
+=======
+{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-16T05:17:52Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-16T05:18:10Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-16T05:18:56Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T05:19:22Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T05:19:22Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T05:19:22Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-16T05:19:23Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-16T05:20:07Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T05:20:36Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-16T05:20:43Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-16T05:21:52Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T05:26:52Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-16T05:28:44Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T05:33:34Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The draft ignores 5 of the 8 research sources (Amazon AI toys, ElevenLabs/Sarvam, DeepSeek/Nvidia/ - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T05:35:56Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The research sources (OpenAI, Amazon, ElevenLabs, DeepSeek, EU bans, etc.) are completely disconnected from the content, which focuses on Pinterest de - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T05:38:27Z"}
+>>>>>>> Stashed changes

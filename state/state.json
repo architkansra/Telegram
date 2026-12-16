@@ -186,20 +186,13 @@
     ]
   },
   "campaign": {
-    "topic": "Dangerous AI incident could be weeks away, warns Andy Burnham - BBC",
-    "until": 1797374819.0168073,
+    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+    "until": 1797419889.0787344,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "bluesky",
-      "nostr",
       "hashnode",
-      "telegram_channel",
-      "telegraph",
-      "stars_paid_media",
-      "wordpress",
-      "buttondown",
-      "star_subscriptions"
+      "pinterest"
     ]
   },
   "ready_queue": {
@@ -238,5 +231,13 @@
         "slug": "how-i-put-a-content-pipeline-on-autopilot"
       }
     ]
-  }
+  },
+  "warmup": {
+    "last_run": "2026-12-16 05:38",
+    "spent": 1,
+    "queue_posts": 2,
+    "bank_posts": 7
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
 }
