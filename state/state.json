@@ -42,5 +42,22 @@
     "devto": [
       "c62ca458f627002f"
     ]
-  }
+  },
+  "campaign": {
+    "topic": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI - BBC",
+    "until": 1797460524.3316467,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 16:57",
+    "spent": 3,
+    "queue_posts": 0,
+    "bank_posts": 4
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
 }
