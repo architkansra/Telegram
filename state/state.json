@@ -8,7 +8,8 @@
     "article": 1797392977.598641,
     "devto": 1797392977.598641,
     "bluesky": 1797392977.598641,
-    "mastodon": 1797392977.598641
+    "mastodon": 1797392977.598641,
+    "nostr": 1797392977.598641
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -19,7 +20,8 @@
     "used_by": [
       "devto",
       "hashnode",
-      "bluesky"
+      "bluesky",
+      "nostr"
     ]
   },
   "content_hashes": {
@@ -34,6 +36,10 @@
     "bluesky": [
       "530fd76bf31c77c2",
       "1077ef1f7c8a3cef"
+    ],
+    "nostr": [
+      "d749693cb15182b5",
+      "b5b50189736b45ec"
     ]
   },
   "posted_slugs": {
@@ -42,6 +48,9 @@
     ],
     "bluesky": [
       "ai-agents"
+    ],
+    "nostr": [
+      "exclusive-openai-pitches-new-federal-global-ai-agencies-axio"
     ]
   },
   "ready_queue": {
@@ -63,6 +72,13 @@
         "content": "OpenAI is looking beyond chatbots. \ud83e\udd16\n\nAn Axios exclusive reveals the company is pitching the creation of new federal and global AI agencies to shape worldwide governance and infrastructure. Rather than just building models, OpenAI wants to help set the rules for how AI is deployed globally.\n\nThis shift toward regulation could fundamentally change how businesses integrate AI into their workflows. As AI reshapes search landscapes and digital visibility, staying ahead means watching the data closely. \n\nSemalt (semalt.com) can help you track these shifts with specialized SEO and analytics tools designed for an AI-driven world.\n\n#OpenAI #AI #TechNews #Semalt",
         "slug": "exclusive-openai-pitches-new-federal-global-ai-agencies-axio"
       }
+    ],
+    "nostr": [
+      {
+        "topic": "ElevenLabs Takes The Voice AI Battle To Sarvam\u2019s Home Turf - Forbes",
+        "content": "Here is the corrected draft, rewritten to address the QA manager\u2019s feedback. It shifts the focus from a biased comparison to an objective market trend, corrects the incomplete ending, and adopts the appropriate short, native Nostr post format.\n\n***\n\n**Voice AI is no longer a US monopoly. \ud83c\udf0d**\n\nForbes recently highlighted how ElevenLabs is entering Sarvam AI\u2019s home turf, signaling a major shift in the voice AI landscape. It\u2019s not just about better accents anymore; it\u2019s about latency, cost, and cultural nuance in languages US-centric models often overlook.\n\nHere\u2019s the reality for developers and creators:\n\n\ud83d\udd39 **Latency Matters:** For live AI agents, milliseconds count. Sarvam\u2019s infrastructure is optimized for low-latency responses in high-demand Indian regions, often outperforming global models in local contexts.\n\n\ud83d\udd39 **Cost at Scale:** If you\u2019re generating content in Hindi, Tamil, or Bengali, Sarvam\u2019s volume-based pricing can be significantly more competitive than per-character models like ElevenLabs.\n\n\ud83d\udd39 **Cultural Nuance:** ElevenLabs excels at emotional depth in English/European languages. However, Sarvam\u2019s models capture regional variations and code-switching, making them ideal for brands targeting Tier 2/3 Indian cities.\n\nThe future of voice AI is polyglot and localized. Which engine are you using for your next project?\n\n#VoiceAI #ElevenLabs #SarvamAI #AI #TechTrends",
+        "slug": "elevenlabs-takes-the-voice-ai-battle-to-sarvam-s-home-turf-f"
+      }
     ]
   },
   "warmup": {
@@ -81,12 +97,14 @@
       "article": 1,
       "devto": 1,
       "bluesky": 1,
-      "mastodon": 1
+      "mastodon": 1,
+      "nostr": 1
     },
     "posted": {
       "article": 1,
       "devto": 1,
-      "bluesky": 1
+      "bluesky": 1,
+      "nostr": 1
     },
     "failed": {},
     "draft": {},
@@ -97,7 +115,8 @@
     "last_result_ts": {
       "article": "2026-12-16T03:55:21Z",
       "devto": "2026-12-16T03:59:02Z",
-      "bluesky": "2026-12-16T04:02:32Z"
+      "bluesky": "2026-12-16T04:02:32Z",
+      "nostr": "2026-12-16T04:08:29Z"
     }
   },
   "heartbeat": 1797392972.2683086,
@@ -106,5 +125,6 @@
     "bluesky": [
       "ai-agents"
     ]
-  }
+  },
+  "nostr_sk": "7f9c1edb2c429bf47096ee31abc92be0c0f1a119c798c3b4bb06002678e75245"
 }
