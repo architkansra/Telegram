@@ -24,7 +24,8 @@
     "apify": 1797408653.6719303,
     "rapidapi": 1797408653.6719303,
     "github_sponsors": 1797408653.6719303,
-    "mini_app": 1797408653.6719303
+    "mini_app": 1797408653.6719303,
+    "report": 1797409564.0076663
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -44,5 +45,17 @@
     "bank_posts": 2
   },
   "posting_pause": false,
-  "initial_fill_done": true
+  "initial_fill_done": true,
+  "today": {
+    "date": "2026-12-16",
+    "counts": {
+      "report": 1
+    },
+    "posted": {},
+    "failed": {},
+    "draft": {},
+    "last_link": {}
+  },
+  "heartbeat": 1797409558.7411673,
+  "pending_reminders": {}
 }
