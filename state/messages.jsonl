@@ -1,9 +1,3 @@
-{"type": "draft_retry", "id": "github_sponsors", "work": "github_sponsors", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:35:31Z"}
-{"type": "draft_retry", "id": "github_sponsors", "work": "github_sponsors", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:35:41Z"}
-{"type": "draft_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:36:04Z"}
-{"type": "draft_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:36:14Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-15T23:38:19Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1166 chars, full 11115 archived)", "ts": "2026-12-15T23:38:22Z"}
 {"type": "pace_behind", "id": "2026-12-15", "work": "2026-12-15", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor error", "ts": "2026-12-15T23:38:33Z"}
 {"type": "pace_behind", "id": "2026-12-15", "work": "2026-12-15", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me executor error", "ts": "2026-12-15T23:41:14Z"}
 {"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-aut", "ts": "2026-12-15T23:42:22Z"}
@@ -398,3 +392,9 @@
 {"type": "approval_needed", "id": "wordpress", "work": "wordpress", "detail": "poster: ⚠️ Post FAIL (agle run me retry): WordPress post: How I Put a Content Pipeline o", "ts": "2026-12-16T04:27:38Z"}
 {"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 5/6", "ts": "2026-12-16T04:27:38Z"}
 {"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 6/6", "ts": "2026-12-16T04:27:38Z"}
+{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 1/6", "ts": "2026-12-16T04:27:54Z"}
+{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 2/6", "ts": "2026-12-16T04:27:55Z"}
+{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 3/6", "ts": "2026-12-16T04:27:55Z"}
+{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 4/6", "ts": "2026-12-16T04:27:55Z"}
+{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 5/6", "ts": "2026-12-16T04:27:55Z"}
+{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 6/6", "ts": "2026-12-16T04:27:55Z"}
