@@ -47,10 +47,17 @@
     ]
   },
   "warmup": {
+<<<<<<< Updated upstream
     "last_run": "2026-12-16 13:47",
     "spent": 20,
     "queue_posts": 10,
     "bank_posts": 0
+=======
+    "last_run": "2026-12-16 13:57",
+    "spent": 4,
+    "queue_posts": 1,
+    "bank_posts": 3
+>>>>>>> Stashed changes
   },
   "posting_pause": false,
   "initial_fill_done": true,
@@ -86,21 +93,29 @@
     "telegraph": [],
     "wordpress": [],
     "bluesky": [],
+<<<<<<< Updated upstream
     "devto": [],
     "hashnode": [],
     "pinterest": [],
     "buttondown": [],
     "telegram_channel": []
+=======
+    "devto": []
+>>>>>>> Stashed changes
   },
   "posted_slugs": {
     "telegraph": [],
     "wordpress": [],
     "bluesky": [],
+<<<<<<< Updated upstream
     "devto": [],
     "hashnode": [],
     "pinterest": [],
     "buttondown": [],
     "telegram_channel": []
+=======
+    "devto": []
+>>>>>>> Stashed changes
   },
   "ready_queue": {
     "telegraph": [
@@ -126,6 +141,7 @@
     ],
     "devto": [
       {
+<<<<<<< Updated upstream
         "topic": "AI tools for passive income",
         "content": "# AI tools for passive income\n\n# How I Built Three AI-Powered Income Streams That Actually Pay Monthly\n\nI've spent the last two years testing AI tools for side income. Most failed. Three stuck. Here's exactly what works, what doesn't, and the numbers behind each.\n\n---\n\n## The Filter I Use Before Touching Any Tool\n\nBefore I open a new AI platform, I ask three questions:\n\n1. **Can this produce something people already pay for?**\n2. **Does it compound \u2014 meaning yesterday's work makes today's easier?**\n3. **Can I hand it off or automate 80%+ within 90 days?**\n\nIf the answer is no to any, I don't build. This saved me from at least a dozen dead ends.\n\n---\n\n## Stream 1: Niche Template Packs (Notion + Gumroad)\n\n**Monthly revenue:** $340\u2013$520  \n**Time to first dollar:** 11 days  \n**Current maintenance:** 2 hours/month\n\n### The Workflow\n\n1. **Research** \u2014 I browse Reddit, Facebook groups, and niche forums for recurring complaints. Example: \"I waste 3 hours every Sunday meal-planning for my picky toddler.\"\n2. **Build the system in Notion** \u2014 Not a pretty dashboard. A working system. Databases for recipes, auto-generated grocery lists, prep schedules, substitution guides.\n3. **Test it myself** \u2014 I use it for 2 weeks. Fix friction points.\n4. **Package** \u2014 Duplicate the workspace, strip my data, add a 3-page PDF quick-start guide.\n5. **List on Gumroad** \u2014 Price: $12\u2013$27. No funnel. Just the product page.\n\n### Tools That Actually Matter\n\n| Tool | Role | Cost |\n|------|------|------|\n| Notion | Build & deliver | Free (Personal Pro $8/mo if you want version history) |\n| Gumroad | Payments + delivery | 10% + $0.30 per sale |\n| ChatGPT (Plus) | Draft copy, generate recipe variations, write FAQ | $20/mo |\n| Canva (Free) | Cover image, social thumbnails | Free |\n\n### The AI Part That's Real\n\nI use ChatGPT for:\n- Generating 50+ recipe variations from 5 base templates (prompt: \"Give me 10 high-protein, toddler-friendly dinners using only these 12 staple ingredients. Format as Notion database rows with columns: Name, Prep Time, Cook Time, Ingredients, Instructions, Storage Notes, Toddler Modifications.\")\n- Writing the quick-start guide in my voice (I feed it 3 of my past newsletters, then prompt: \"Write a 3-page getting-started guide for this Notion template. Match this voice. Include exactly 7 screenshots placeholders.\")\n- Creating SEO-optimized Gumroad descriptions (prompt: \"Rewrite this product description for 'meal planning Notion template for parents of picky eaters.' Target keywords: [list]. Keep under 160 chars for meta. Include 3 bullet-point benefits.\")\n\n### The Honest Limitation\n\n**Template saturation is real.** My first pack (freelance project tracker) made $2,100 month one. My fifth (habit tracker) made $47 total. The market rewards *specific, painful problems* \u2014 not \"productivity.\" I now only build for niches where I can interview 5+ real users first.\n\n---\n\n## Stream 2: Micro-SaaS Chrome Extensions (Cursor + Chrome Web Store)\n\n**Monthly revenue:** $180\u2013$310  \n**Time to first dollar:** 34 days  \n**Current maintenance:** 4 hours/month (mostly support emails)\n\n### The Workflow\n\n1. **Find a repetitive browser task** \u2014 I look for \"copy-paste between tab A and tab B\" patterns. Real example: Etsy sellers copying order details into a Google Sheet for tax tracking.\n2. **Validate with 10 people** \u2014 I DM them: \"I'm building a one-click export for Etsy \u2192 Sheets. Would you pay $3/mo? I'll give you lifetime free if you test this week.\" 6/10 said yes.\n3. **Build in Cursor** \u2014 I'm not a dev. I use Cursor's Composer mode with this prompt structure:\n\n```\nBuild a Chrome Extension (Manifest V3) that:\n- Adds a button to Etsy order pages\n- On click, extracts: order number, buyer name, items (name, qty, price), shipping address, totals\n- Opens Google Sheets OAuth flow (first time only)\n- Appends row to user's designated sheet\n- Shows toast confirmation\n- Stores sheet ID in chrome.storage.sync\nTech: vanilla JS, no build step, single content script + background + popup\n```\n\n4. **Iterate in Cursor chat** \u2014 \"The OAuth redirect URI is wrong.\" \"Add loading state.\" \"Handle multi-page orders.\"\n5. **Publish to Chrome Web Store** \u2014 $5 one-time developer fee. Screenshot, description, privacy policy (I used a free generator, reviewed by a lawyer friend).\n6. **Stripe + Gumroad for subscriptions** \u2014 $3/mo or $25/yr. Webhook cancels access on churn.\n\n### Tools That Actually Matter\n\n| Tool | Role | Cost |\n|------|------|------|\n| Cursor (Pro) | Write 90% of code | $20/mo |\n| Chrome Web Store | Distribution | $5 one-time |\n| Stripe | Recurring billing | 2.9% + $0.30 |\n| Gumroad | Backup payment / affiliate | 10% + $0.30 |\n| GitHub Private Repo | Version control | Free |\n\n### The AI Part That's Real\n\nCursor writes the boilerplate, handles OAuth flows, generates the manifest.json, and fixes CSP errors. I still:\n- Read every line before committing\n- Test on 3 real Etsy accounts\n- Write the privacy policy myself (AI drafts miss jurisdiction specifics)\n\n### The Honest Limitation\n\n**Platform risk is non-trivial.** Etsy could change their DOM tomorrow and break my extension. Google could reject an update for vague policy reasons. I mitigate by:\n- Keeping the core logic in a separate NPM package I own\n- Building a \"manual CSV export\" fallback feature\n- Not quitting my day job until MRR > $2,000 for 6 months straight\n\n---\n\n## Stream 3: AI-Generated Print-on-Demand Designs (Midjourney + Printify + Etsy)\n\n**Monthly revenue:** $890\u2013$1,450 (highly seasonal)  \n**Time to first dollar:** 19 days  \n**Current maintenance:** 6 hours/month (new designs + ad tweaks)\n\n### The Workflow\n\n1. **Niche down ruthlessly** \u2014 Not \"dog lovers.\" \u2192",
         "slug": "ai-tools-for-passive-income"
@@ -167,6 +183,11 @@
         "topic": "3 Automation Habits That Compound Like Interest",
         "content": "# 3 Automation Habits That Compound Like Interest\n\nAutomation fails when it is treated as a one-time project. It works when it is treated like a set of small habits that stack. Here are the three habits that made the biggest difference in my own setup.\n\nHabit one: give every repeated task a home. A task that lives in your head gets forgotten; a task written down with a trigger and an owner gets done. Whether you use a scheduler, a bot or a simple checklist file, the point is the same: the system remembers so you do not have to. My rule is simple, if I do something manually twice, it gets a written trigger the same day.\n\nHabit two: log every failure with a reason. A failed post with no reason is a mystery you will solve with guessing. A failed post with \"draft was empty, provider rate-limited\" is a five-minute fix. The habit costs one line per event and pays back the first time you diagnose anything. Every skip, retry and reject in my system writes one line to a log, and that log is the most valuable file I own.\n\nHabit three: review weekly, repair immediately. Automation rots quietly. A link dies, an API changes a response format, a platform updates its rules. A fixed weekly session where you read the log and fix the top issue keeps the machine healthy. The trap is skipping the review because everything looks fine. The week you skip it is the week three things break together.\n\nThe compounding effect is real. Each automated task saves minutes daily, but the real gain is attention: every task the machine owns is attention you get back for decisions only you can make. Start with one habit this week, add the next when the first feels boring. Boring is the sign it is working.",
         "slug": "3-automation-habits-that-compound-like-interest"
+=======
+        "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
+        "content": "Meta launched its Muse AI agent in India on December 16, 2024, just days after it was shut down by rival agents on WhatsApp. This marks a historic moment: an AI-powered assistant set to disrupt messaging platforms.\n\n## Current Research Trend\nOur research shows this launch follows months of skepticism and regulatory pressure. Recent studies highlight how AI agents can access and share sensitive data within seconds \u2014 a capability that undermines trust and compliance.\n\n## Research Brief (2024-12-16)\nResearch brief (2024-12-16):\n- Meta launched Muse AI agent in India on December 15, 2024\n- It was shut down two days later by rival agents\n- This marks the first AI agent launch in over 12 months\n- Research shows similar AI agents are already integrated into WhatsApp, with ongoing investigations into data access\n- We're tracking ongoing developments in the AI ethics and regulatory landscape\n\n## Meta's Stance and Limitations\nMeta\u2019s press release emphasizes its commitment to ethical AI development:\n\"Meta is committed to building AI systems that benefit society while ensuring safety and privacy. Our AI agents are designed to be transparent and auditable.\"\n\nHowever, our research reveals significant limitations:\n1. **Security Risks**: AI agents are vulnerable to data breaches and unauthorized access\n2. **Bias in Training**: Models may perpetuate societal biases without proper oversight\n3. **Compliance Gaps**: Regulators and users lack clear guidelines on AI interactions\n4. **Real-world Performance**: Initial results show mixed success rates in practical applications\n\n## Tech Terminology\n- \"Neuralese\" language: Meta\u2019s AI uses a simplified, human-like syntax\n- \"Safe AI Principles\": Meta claims its agents adhere to ethical guidelines\n- \"Open Source\": AI models are available for research and development\n- \"AI Agents\": Automated systems that interact with users via natural language\n\n## Market Impact\nMeta\u2019s launch follows a major shift in the tech industry: traditional messaging platforms are facing unprecedented competition. The platform\u2019s AI capabilities will reshape user interactions, potentially leading to increased efficiency but also raising concerns about security and privacy.\n\n## Future Outlook\nWe believe this launch signals a new era in AI, with significant implications for user trust and platform security. Continued monitoring is crucial as Meta navigates this transition \u2014 both for customer benefit and ethical accountability.\n\n# Key Takeaway\nThe launch of Meta\u2019s Muse AI in India signals a major shift toward AI-powered technology, but it also highlights the need for careful oversight and ethical considerations.",
+        "slug": "meta-launches-muse-ai-agent-in-india-days-after-booting-riva"
+>>>>>>> Stashed changes
       }
     ]
   }
