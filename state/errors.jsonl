@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
 <<<<<<< Updated upstream
 =======
@@ -48,6 +49,8 @@
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-16T04:57:28Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T04:57:29Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-16T04:57:31Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-16T04:57:32Z"}
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-16T04:57:32Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T04:57:33Z"}
@@ -438,6 +441,7 @@
 {"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T10:54:47Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail telegraph_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:54:47Z"}
 {"type": "error", "work": "brain", "detail": "dream: HTTP 503", "heal": "", "ts": "2026-12-16T10:58:13Z"}
+<<<<<<< Updated upstream
 =======
 =======
 =======
@@ -475,4 +479,17 @@
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Forced Content: The draft forces unrelated AI news (Meta's Muse, Microsoft's 'neuralese', Trump's guardrails, Global South labor) into a Pint - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:55:21Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T10:56:59Z"}
 {"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-16T11:01:43Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T11:01:31Z"}
+{"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-16T11:01:49Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T11:01:49Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-16T11:01:50Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-16T11:03:19Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T11:03:45Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T11:04:12Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T11:04:13Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-16T11:04:18Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T11:05:18Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T11:05:18Z"}
 >>>>>>> Stashed changes
