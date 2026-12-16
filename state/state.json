@@ -3,12 +3,27 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
+<<<<<<< Updated upstream
     "report": 1797406223.423103,
     "social": 1797406223.423103,
     "article": 1797406223.423103,
     "devto": 1797406223.423103,
     "bluesky": 1797406223.423103,
     "mastodon": 1797406223.423103
+=======
+    "devto": 1797407300.8487694,
+    "bluesky": 1797407300.8487694,
+    "mastodon": 1797407300.8487694,
+    "nostr": 1797407300.8487694,
+    "hashnode": 1797407300.8487694,
+    "pinterest": 1797407300.8487694,
+    "medium": 1797407319.2086334,
+    "telegram_channel": 1797407319.2086334,
+    "affiliate_deals": 1797407319.2086334,
+    "telegraph": 1797407319.2086334,
+    "stars_paid_media": 1797407319.2086334,
+    "wordpress": 1797407319.2086334
+>>>>>>> Stashed changes
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
