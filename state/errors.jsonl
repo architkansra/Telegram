@@ -1,33 +1,4 @@
 =======
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler: The description and design direction rely on vague phrases like 'analyze the specifics' and 'potential impact' without citing any conc - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T03:39:10Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T03:40:45Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-16T03:52:39Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-16T03:53:23Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T03:53:56Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T03:54:59Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The content mentions 'ElevenLabs' and 'open-source advocacy' but fails to connect them to the spec - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:07:12Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled content: The draft relies on generic 'passive income' and 'Pinterest automation' tropes without integrating the specific research provided (O - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:09:43Z"}
-{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('...while the U.S. political cli') at the end, failing to deliver a complete article as requested.; - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:12:33Z"}
-<<<<<<< Updated upstream
-{"type": "error", "work": "wordpress", "detail": "WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/saanchitagents.wordpress.com/post", "heal": "agle run me auto-retry", "ts": "2026-12-16T04:27:19Z"}
-{"type": "error", "work": "wordpress", "detail": "WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-16-042737-how-i-put-a-content-pipeline-on-autopilot.md", "heal": "", "ts": "2026-12-16T04:27:38Z"}
-<<<<<<< Updated upstream
-=======
-{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The article cuts off mid-sentence ('Workers are Tea') at the end of the preview, making it unusable as a final post.; Robotic/AI-so - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:16:40Z"}
-{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The final section cuts off mid-sentence ('it analyzes'), making the draft unusable for publication without significant editing.; Ro - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:19:24Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete/cut off mid-sentence ('allowing less experie'), making it unusable as a final post.; The tone is generic and robotic, relyin - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:24:03Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/irrelevant content: The research brief focuses on AI ethics, voice AI battles, EU bans, and open-source AI, but the content pivots to 'Merch  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:27:38Z"}
-{"type": "error", "work": "wordpress_post", "detail": "post gate dono baar reject (remake ke baad bhi): The content cuts off mid-sentence ('Could it personalize your marke'), making it an incomplete and unusable output for publication.; The tone is gener - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:34:33Z"}
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
-{"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_9M9AiC1V4i", "heal": "agle run me auto-retry", "ts": "2026-12-16T04:35:03Z"}
-{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-043520-developer-productivity-with-ai.md", "heal": "", "ts": "2026-12-16T04:35:22Z"}
-{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-16T04:36:02Z"}
-{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-16T04:36:19Z"}
-{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T04:36:19Z"}
-{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:39:22Z"}
-=======
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-16T04:37:58Z"}
 {"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-16T04:37:58Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('I can see exactly how m') and lacks a conclusion, making it unusable as a final post.; Robotic/AI - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:39:45Z"}
@@ -398,3 +369,32 @@
 {"type": "error", "work": "managers", "detail": "report commit fail telegraph_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:44:40Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail wordpress_post: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:44:40Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail managers: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:44:40Z"}
+{"type": "error", "work": "pages", "detail": "overrides commit fail: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail devto: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail hashnode: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail pinterest: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegraph: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail wordpress: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail bluesky: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail medium: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail mastodon: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail nostr: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail buttondown: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegram_channel: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail stars_paid_media: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail star_subscriptions: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail suggested_posts: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail ads_revenue: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail affiliate_deals: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail teepublic: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail itchio: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail apify: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail rapidapi: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail github_sponsors: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail mini_app: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail brain: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail expiry: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail setup: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail auditor: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail watchdog: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail suggestion_manager: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:45:26Z"}
