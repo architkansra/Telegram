@@ -1,7 +1,3 @@
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T22:46:06Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T22:46:16Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T22:46:36Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T22:46:36Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T22:46:46Z"}
 {"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T22:47:06Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T22:47:06Z"}
@@ -398,3 +394,7 @@
 {"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "post pehle se gone: delete API fail: Bad Request: message to delete not found", "ts": "2026-12-16T00:09:58Z"}
 {"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-W", "ts": "2026-12-16T00:10:06Z"}
 {"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "telegraph token nahi - repair skip", "ts": "2026-12-16T00:10:06Z"}
+{"type": "new_day", "id": "2026-12-16", "work": "2026-12-16", "detail": "naya posting circle shuru - kal ka score: 5 posted, 2 failed", "ts": "2026-12-16T00:10:58Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T00:11:49Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T00:11:49Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T00:11:49Z"}
