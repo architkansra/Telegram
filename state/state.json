@@ -10,24 +10,7 @@
     "bluesky": 1797396232.9516459,
     "mastodon": 1797396232.9516459,
     "nostr": 1797396232.9516459,
-    "hashnode": 1797397065.5926752,
-    "pinterest": 1797397065.5926752,
-    "medium": 1797397065.5926752,
-    "telegram_channel": 1797397065.5926752,
-    "affiliate_deals": 1797397065.5926752,
-    "telegraph": 1797397065.5926752,
-    "stars_paid_media": 1797397084.0436664,
-    "wordpress": 1797397084.0436664,
-    "buttondown": 1797397084.0436664,
-    "star_subscriptions": 1797397084.0436664,
-    "suggested_posts": 1797397084.0436664,
-    "ads_revenue": 1797397084.0436664,
-    "teepublic": 1797397100.2051919,
-    "itchio": 1797397100.2051919,
-    "apify": 1797397100.2051919,
-    "rapidapi": 1797397100.2051919,
-    "github_sponsors": 1797397100.2051919,
-    "mini_app": 1797397100.2051919
+    "hashnode": 1797396232.9516459
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -40,7 +23,8 @@
       "devto": 1,
       "bluesky": 1,
       "mastodon": 1,
-      "nostr": 1
+      "nostr": 1,
+      "hashnode": 1
     },
     "posted": {
       "article": 1,
@@ -48,7 +32,9 @@
       "bluesky": 1,
       "nostr": 1
     },
-    "failed": {},
+    "failed": {
+      "hashnode": 1
+    },
     "draft": {},
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-2e75",
@@ -58,7 +44,8 @@
       "article": "2026-12-16T04:49:27Z",
       "devto": "2026-12-16T04:52:15Z",
       "bluesky": "2026-12-16T04:55:03Z",
-      "nostr": "2026-12-16T04:57:13Z"
+      "nostr": "2026-12-16T04:57:13Z",
+      "hashnode": "2026-12-16T05:07:03Z"
     }
   },
   "heartbeat": 1797396227.6788213,
@@ -79,6 +66,9 @@
     "nostr": [
       "7979620a47d82ee5",
       "0a99a16415fdd8eb"
+    ],
+    "hashnode": [
+      "6d9644fe79f121b5"
     ]
   },
   "content_bank_used": {
@@ -87,6 +77,9 @@
     ],
     "bluesky": [
       "automation-tips"
+    ],
+    "hashnode": [
+      "ai-agent-workflows"
     ]
   },
   "posted_slugs": {
@@ -98,6 +91,9 @@
     ],
     "nostr": [
       "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
+    ],
+    "hashnode": [
+      "ai-agent-workflows"
     ]
   },
   "campaign": {
@@ -107,7 +103,8 @@
     "used_by": [
       "devto",
       "bluesky",
-      "nostr"
+      "nostr",
+      "hashnode"
     ]
   },
   "ready_queue": {
