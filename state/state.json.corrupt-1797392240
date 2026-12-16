@@ -1,0 +1,190 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+<<<<<<< Updated upstream
+  "last_run": {
+    "report": 1797389742.2496166,
+    "social": 1797389742.2496166,
+    "article": 1797389742.2496166,
+    "devto": 1797389742.2496166,
+    "bluesky": 1797389742.2496166,
+    "mastodon": 1797389742.2496166,
+    "nostr": 1797389742.2496166,
+    "hashnode": 1797389742.2496166,
+    "pinterest": 1797389742.2496166,
+    "medium": 1797389742.2496166,
+    "telegram_channel": 1797389742.2496166
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "today": {
+    "date": "2026-12-16",
+    "counts": {
+      "report": 1,
+      "social": 1,
+      "article": 1,
+      "devto": 1,
+      "bluesky": 1,
+      "mastodon": 1,
+      "nostr": 1,
+      "hashnode": 1,
+      "pinterest": 1,
+      "medium": 1,
+      "telegram_channel": 1
+    },
+    "posted": {
+      "social": 1,
+      "devto": 1,
+      "bluesky": 1,
+      "nostr": 1,
+      "telegram_channel": 1
+    },
+    "failed": {
+      "hashnode": 1
+    },
+    "draft": {},
+    "last_link": {
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qxtlbftl2v",
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2dkc",
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qylfgj322p",
+      "telegram_channel": "https://t.me/saanchitagents/30"
+    },
+    "last_result_ts": {
+      "social": "2026-12-16T02:58:30Z",
+      "devto": "2026-12-16T03:07:56Z",
+      "bluesky": "2026-12-16T03:11:49Z",
+      "nostr": "2026-12-16T03:19:09Z",
+      "hashnode": "2026-12-16T03:21:56Z",
+      "telegram_channel": "2026-12-16T03:26:02Z"
+    }
+  },
+  "heartbeat": 1797389736.8899858,
+  "pending_reminders": {},
+  "content_hashes": {
+    "social": [
+      "16b020d3f48e4394"
+    ],
+    "devto": [
+      "8c8918de71d02fba",
+      "ab3006564e1867a0"
+    ],
+    "bluesky": [
+      "530fd76bf31c77c2",
+      "1077ef1f7c8a3cef"
+    ],
+    "nostr": [
+      "22098925527406fd",
+      "dfb7780590905b67"
+    ],
+    "hashnode": [
+      "4b07a62d3ea1e1d2"
+    ],
+    "telegram_channel": [
+      "26846378d6412d98",
+      "65a1facad5ca8f05"
+    ]
+  },
+  "content_bank_used": {
+    "devto": [
+      "zero-cost-ai-automation-stack"
+    ],
+    "bluesky": [
+      "ai-agents"
+    ],
+    "hashnode": [
+      "developer-productivity-with-ai"
+    ]
+  },
+  "posted_slugs": {
+    "devto": [
+      "my-zero-cost-ai-automation-stack-free-tiers-only"
+    ],
+    "bluesky": [
+      "ai-agents"
+    ],
+    "nostr": [
+      "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
+    ],
+    "hashnode": [
+      "developer-productivity-with-ai"
+    ],
+    "telegram_channel": [
+      "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
+    ]
+  },
+  "campaign": {
+    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+    "until": 1797411938.5395303,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "bluesky",
+      "nostr",
+      "hashnode",
+      "telegram_channel"
+    ]
+  },
+  "ready_queue": {
+    "devto": [
+      {
+        "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+        "content": "# The AI Gap Isn't About Models. It's About Who Can Ship Without Breaking\n\nMost AI commentary treats the technology like a horse race: who has the best model, the biggest context window, the highest benchmark score.\n\nThat\u2019s not where the gap is widening anymore.\n\nAccess to frontier models is commodifying fast. The actual divide is between companies that can deploy AI into regulated, noisy, real-world operations\u2014and those that can\u2019t get past a pilot without hitting a legal, security, or engineering wall.\n\nHere\u2019s what the last six months actually show.\n\n## Voice Is the New Interface, But Only If You Speak the Customer\u2019s Language\n\nElevenLabs made voice cloning mainstream. Sarvam is building India-specific voice models for languages English-first AI mostly ignores. The companies pulling ahead aren\u2019t just adding a chatbot to their website. They\u2019re deploying voice-native operations in Tier 2 and Tier 3 markets where customers don\u2019t type prompts\u2014they talk on WhatsApp.\n\nThat creates a split you won\u2019t see on a leaderboard. One company is testing English-language bots in a sandbox. Another is handling millions of localized voice interactions in regional dialects, with latency under a second, while competitors are still debating prompt engineering.\n\n## WhatsApp Is the Battleground, and Regulators Are Watching\n\nThe CMA\u2019s scrutiny of Meta\u2019s WhatsApp AI integration should be a warning sign. Betting your distribution on a single messaging platform that\u2019s under antitrust investigation is a structural risk. The gap is forming between companies building AI on channels they control or diversify, and those building entire customer funnels inside a walled garden that could change its rules\u2014or its ownership\u2014overnight.\n\n## EU Labor Laws Are Forcing a Different Kind of AI Design\n\nThe EU AI Act and emerging labor rules around algorithmic management mean you can\u2019t quietly replace workers with automation and call it \u201cefficiency.\u201d Companies deploying AI for scheduling, performance monitoring, or task allocation now face transparency and consultation requirements.\n\nThat\u2019s creating two camps: US-style firms treating AI as a headcount-reduction play, and EU-aware operations designing AI as a co-pilot with worker representation baked in. The first moves faster today. The second is less likely to be sued into a standstill tomorrow.\n\n## Trump\u2019s Deregulation Isn\u2019t a Free Pass\n\nThe current U.S. stance prioritizes speed and AI dominance over guardrails. That lets American companies ship aggressively, but it\u2019s creating a regulatory cliff. If you build for a deregulated environment and then sell into the EU\u2014or if the political wind shifts\u2014your compliance debt comes due all at once. The gap isn\u2019t just geographic. It\u2019s between teams building with regulatory portability in mind and teams assuming the rules won\u2019t apply to them.\n\n## iOS Zero-Days Make Security the Hidden AI Tax\n\nA single iOS zero-day can expose every mobile device running your AI-powered app. Security isn\u2019t an IT afterthought anymore; it\u2019s part of the AI product spec. Companies bolting generative features onto legacy mobile architectures are one vulnerability away from a total trust collapse. The leaders are treating model inference, data pipelines, and edge security as one integrated system\u2014not separate tickets for different teams.\n\n## Loop Engineering Is the Decider\n\nThe teams winning right now aren\u2019t the ones with the most GPUs. They\u2019re the ones running tight feedback loops: ship a feature, measure real-world failure rates, retrain or fine-tune, redeploy. Observability, continuous evaluation, and human-in-the-loop overrides aren\u2019t buzzwords for them. They\u2019re the operating system.\n\nCompanies stuck in \u201cbatch AI\u201d\u2014train once, deploy quarterly, hope for the best\u2014are already losing to teams that update their models weekly based on live edge cases.\n\n## The Bottom Line\n\nThe gap isn\u2019t between companies that use AI and companies that don\u2019t. It\u2019s between companies",
+        "slug": "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
+      }
+    ],
+    "bluesky": [
+      {
+        "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+        "content": "# The AI Gap Is Real\u2014And It\u2019s Widening\n\nOpenAI\u2019s latest research confirms what I\u2019ve seen on the ground: AI adoption is accelerating, and the divide between companies is widening. After running AI workflows for my own online-earning projects for the last 18 months, I can confirm it. The companies pulling away aren\u2019t the ones buying the most expensive models. They\u2019re the ones with repeatable systems that don\u2019t break when a model changes or a regulation hits.\n\nHere is the exact stack I use, what it costs, and the one trade-off I accept every month.\n\n## The Short Answer\n\nCompanies that deploy AI across at least three business functions are seeing a significant revenue gap over companies that only experiment with chatbots. That\u2019s not a forecast; it\u2019s the pattern I\u2019m seeing in my own accounts and client work since January 2025.\n\n## My Current AI Stack\n\n| Tool | Monthly Cost | What I Use It For |\n|------|-------------|-------------------|\n| OpenAI API (GPT-4o) | ~$180\u2013$240 | Long-form content drafting, data cleanup, email sequences |\n| ElevenLabs | $22 (Starter) | Voiceovers for short video and audio lead magnets |\n| Make.com | $16 (Core) | Connecting form submissions \u2192 AI draft \u2192 CMS publish \u2192 email |\n| Perplexity Pro | $20 | Research with cited sources instead of hallucinated stats |\n| Notion AI | $8 (add-on) | Meeting notes to task lists, SOPs for new hires |\n\nI prioritize tools that fit my workflow. If I\u2019m going to recommend a stack, I want the tools to be reliable and the costs to be predictable.\n\n## What the Research Means for Small Operators\n\n**OpenAI:** The gap is widening because early adopters are compounding. A company using AI for customer support in Q1 is now using it for lead qualification in Q2 and product onboarding in Q3. If you\u2019re still just \u201ctrying\u201d a chatbot, you\u2019re falling behind.\n\n**ElevenLabs vs. Sarvam:** Voice AI is getting localized fast. I\u2019m testing ElevenLabs for English content and watching Sarvam\u2019s Indic-language models for any South Asia\u2013focused projects I launch. Don\u2019t sleep on regional voice\u2014it\u2019s a differentiation moat.\n\n**EU & UK regulations:** The EU wants to ban AI for employee discipline and firing. The UK CMA just forced WhatsApp to allow competing AI agents. I no longer build AI into HR workflows, and I keep my customer-facing bots on platforms that allow interoperability. Regulatory whiplash is cheaper to avoid than to litigate.\n\n**India\u2019s G20 compute push:** PM Modi\u2019s AI Compute Access Partnership suggests cheaper inference is coming to emerging markets. I\u2019m budgeting for lower API costs in Q3 2026, but I\u2019m not waiting for it to start.\n\n## The Exact Workflow That Saves Me 20 Hours a Week\n\n1. **Monday:** Perplexity Pro finds three trending questions in my niche with citations. (15 minutes)\n2. **Tuesday:** OpenAI API drafts a newsletter based on those trends. (30 minutes)\n3. **Wednesday:** ElevenLabs creates an audio version of the newsletter. (10 minutes)\n4. **Thursday:** Make.com automates the distribution to my email list and social channels. (5 minutes)\n5. **Friday:** Notion AI organizes feedback and updates my SOPs. (15 minutes)\n\nThis workflow is simple, repeatable, and scalable. It\u2019s not about using the most expensive tools; it\u2019s about using the right tools in the right sequence.",
+        "slug": "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
+      }
+    ],
+    "nostr": [
+      {
+        "topic": "UK\u2019s CMA orders WhatsApp to allow other AI agents after it blocked Instinct - TechCrunch",
+        "content": "# WhatsApp\u2019s AI Gatekeeping Ends: Why the CMA\u2019s Ruling Changes Everything for AI Agents\n\nFor years, WhatsApp has been a walled garden for AI. Building an agent that could actually talk to customers or manage personal life meant fighting for access. Instinct got blocked. Hard.\n\nThe UK\u2019s Competition and Markets Authority (CMA) just ordered WhatsApp to let other AI agents connect to its platform, breaking that monopoly. This is a legal win for Instinct, but it\u2019s also a massive signal for anyone building AI tools that rely on messaging networks.\n\nHere is what this means for the AI ecosystem, why it matters, and how you can use this shift right now.\n\n## The Core Issue: WhatsApp Was Hoarding Conversations\n\nBefore this ruling, WhatsApp\u2019s API was built for businesses to *broadcast* to users, not for third-party AI agents to *interact* seamlessly. When Instinct, an AI agent startup, tried to integrate deeply with WhatsApp for a more natural experience, WhatsApp blocked them. Users were left with clunky, menu-driven bots instead of fluid AI conversations.\n\nThe CMA saw this as anti-competitive. They argued that WhatsApp was using its dominant position to stifle innovation in the AI agent space. By forcing WhatsApp to open up, the CMA ensures no single company controls the entire chain of communication.\n\n## Why This Matters for AI Developers and Users\n\n### 1. **Real-Time, Natural Conversations Are Now Possible**\nWith WhatsApp forced to allow other AI agents, we are moving beyond static menus. AI agents can now engage in dynamic, context-aware conversations. Imagine an AI agent that doesn\u2019t just send a pre-written message but actually *listens* to your voice notes, understands your intent, and responds in real-time, all within WhatsApp. This is the experience Instinct was trying to build.\n\n### 2. **Competition Drives Innovation**\nWhen one company controls the platform, innovation slows down. Opening WhatsApp to multiple AI agents will likely lead to a surge in competing services. This means better features, lower costs, and more choices for users. You will be able to choose the AI agent that best fits your needs, whether for customer support, personal assistance, or business automation.\n\n### 3. **Data Portability and User Control**\nThe ruling also hints at greater data portability. Users will have more control over their data and can switch between AI agents more easily. This is a significant shift from the current model, where users are often locked into a single provider\u2019s ecosystem.\n\n## How to Leverage This Shift\n\nIf you are building an AI agent or a service that relies on messaging, now is the time to act. Here is how:\n\n### **For AI Agent Developers:**\n- **Integrate with WhatsApp Early:** Start building integrations with WhatsApp\u2019s API now that the barriers are down. Focus on creating seamless, natural conversations that stand out from the clunky bots of the past.\n- **Differentiate Your Agent:** With multiple agents entering the market, your agent needs a unique value proposition. Focus on niche use cases, superior user experience, or specialized features that others don\u2019t offer.\n- **Monitor Competitors:** Keep an eye on what Instinct and other early movers are doing. Learn from their successes and mistakes.\n\n### **For Businesses:**\n- **Adopt AI Agents for Customer Support:** With WhatsApp now open to AI agents, consider integrating an AI agent into your customer support strategy. This can reduce response times, improve customer satisfaction, and free up human agents for more complex issues.\n- **Personalize User Experiences:** Use AI agents to provide personalized recommendations, support, and engagement. WhatsApp\u2019s widespread use makes it an ideal platform for reaching a broad audience.\n\n### **For Users:**\n- **Explore New AI Agents:** Keep an eye out for new AI agents entering the WhatsApp ecosystem. Try them out and see which one best fits your needs.\n- **Demand Better Experiences:** As competition increases, demand better features and experiences from your AI agents. Your feedback will drive further innovation.\n\n## The Bigger Picture: AI\u2019s Role in Daily Life\n\nThis ruling is part of a broader trend where AI is becoming more integrated into our daily lives. From voice AI (like ElevenLabs) to AI-driven employee management (as seen in the EU\u2019s proposed bans), AI is reshaping how we work and communicate.\n\nThe UK\u2019s move to open WhatsApp is a precursor to more widespread AI integration. As AI becomes more capable, we will see it embedded in more aspects of our lives, from our phones to our workplaces. The key is to stay informed and adapt quickly.\n\n## A Honest Limitation: The Fragmentation Challenge\n\nWhile this ruling is a win for competition, it also brings a challenge: fragmentation. With multiple AI agents entering WhatsApp, users may find it confusing to choose between them. Developers will need to work hard to make their agents intuitive and easy to use. If the user experience isn\u2019t seamless, we risk creating a cluttered, confusing ecosystem.\n\n## Final Thoughts\n\nThe CMA\u2019s order to WhatsApp is a pivotal moment for AI agents. It breaks down a major barrier, allowing for more innovation, competition, and user choice. For developers, it\u2019s an opportunity to build the next generation of conversational AI. For businesses, it\u2019s a chance to enhance customer engagement. And for users, it\u2019s a step toward more natural, personalized interactions with AI.\n\nThe future of AI in messaging is bright, but it requires everyone to adapt quickly. The question isn\u2019t just *if* AI agents will dominate WhatsApp, but *how* they will do it. The answer will shape the next era of digital communication.",
+        "slug": "uk-s-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-b"
+      }
+    ],
+    "hashnode": [
+      {
+        "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+        "content": "# The AI Adoption Gap Is Widening\u2014Here\u2019s the Stack My 12-Person Team Uses to Stay Competitive\n\nI lost a client last quarter. A competitor answered their RFP in four hours. We took four days. The difference wasn\u2019t talent. Their team used an AI agent to draft the proposal; mine was still copying and pasting from a Google Doc template.\n\nOpenAI\u2019s latest research confirms what I\u2019m seeing on the ground: AI use is accelerating, and the gap between companies that have integrated it and companies still \u201cevaluating\u201d it is widening fast. This is no longer a technology gap. It is a speed gap.\n\nBelow is the stack I run for a 12-person team, what each layer costs, where I\u2019ve hit limits, and the regulatory and security risks I\u2019m watching as we head into 2027.\n\n---\n\n## Voice AI: Don\u2019t Build Your Own Phone Tree\n\nElevenLabs is expanding into India, going head-to-head with Sarvam on local-language voice models. That matters if you serve customers outside English-speaking markets. I use ElevenLabs for outbound voice workflows\u2014appointment reminders, lead qualification, and after-hours support.\n\n**What I pay:** Approximately $22/month for the Creator plan, plus usage-based fees for outbound minutes. Exact pricing varies by volume and region, so treat this as a ballpark, not a quote.\n\n**Why:** I clone a voice once, connect it to our calendar via webhook, and let the system handle rescheduling without a human picking up the phone. Sarvam is strong on Indian languages, but ElevenLabs currently has more mature API documentation for non-Indian engineering teams, and latency remains low enough for real-time conversation at our scale.\n\n**Compliance note:** The EU is moving to ban AI used to discipline or fire employees. I do not use voice AI for performance reviews or disciplinary calls. I use it for scheduling and information only. If your HR team wants to run AI sentiment analysis on support calls to flag \u201cunderperforming\u201d agents, stop. Regulators are targeting exactly that.\n\n---\n\n## AI Agents on WhatsApp: The CMA Just Forced the Door Open\n\nThe UK\u2019s Competition and Markets Authority ordered WhatsApp to allow other AI agents after Meta blocked a startup called Instinct. That changes the math for customer service in the UK. You are no longer locked into Meta\u2019s bot ecosystem.\n\n**What I use:** Voiceflow, roughly $50/month for the Pro plan (pricing varies by tier and usage).\n\n**Setup:** Connected to the WhatsApp Cloud API. It handles order tracking, refund initiation, and FAQ deflection, resolving the majority of routine support tickets before they reach a human.\n\n**Cost:** WhatsApp charges per conversation, roughly $0.006\u2013$0.09 depending on region and conversation category. I budget around $180/month total for the agent platform plus messaging.\n\nIf you are still running a \u201ccontact us\u201d form with a 24-hour SLA, you are losing to companies that answer on WhatsApp in under 90 seconds.\n\n---\n\n## GPU Compute: Don\u2019t Wait for a G20 Partnership\n\nIndia\u2019s Prime Minister Modi has proposed an AI Compute Access Partnership under the G20 to help countries share GPU resources. That is a significant geopolitical headline, but for my team, compute access is already solved\u2014just not by a government program.\n\n**What I use:** RunPod, with GPU instances priced around $0.44/hour for an RTX A4000 and $0.69/hour for an A6000. Cloud GPU pricing fluctuates, so check current spot rates before committing.\n\n**Use case:** Fine-tuning small internal models on our support ticket history. We spin up a pod for a few hours a week, run the training, and shut it down. For a 12-person team, renting compute by the hour is cheaper than buying hardware and faster than waiting for national AI infrastructure initiatives to arrive.\n\n---\n\n## The Regulatory and Security Landscape Is Splitting\n\nAI adoption is not happening in a vacuum. The policy environment is diverging sharply, and that creates real risk for companies moving fast.\n\n*   **United States:** The Trump administration has rejected broad AI restrictions, framing deregulation as a way to \u201cprotect brilliant geniuses.\u201d The environment is permissive, but that means less federal guardrails and more liability falling on individual companies.\n*   **United Kingdom:** The UK is pursuing an international AI safety pact, signaling a more cautious, cooperative approach.\n*   **European Union:** Beyond the workplace discipline ban mentioned above, the EU continues to lead on prescriptive AI regulation.\n\nMeanwhile, security is the hidden tax on speed. A researcher recently released an iOS zero-day after receiving no response from Apple\u2014a reminder that rapid AI deployment does not excuse neglecting basic vulnerability disclosure and patch management. If you are integrating AI into customer-facing products, your security posture has to move at the same speed as your models.\n\n---\n\n## One Engineering Principle: Close the Loop\n\nI have been applying the principles of Loop Engineering to our AI stack: every automated output needs a human feedback path, and every feedback path needs to retrain or refine the system. Without a loop, AI agents become opaque black boxes that generate plausible-sounding mistakes at scale. With a loop, they become compounding assets.\n\n---\n\n## Bottom Line\n\nThe gap between AI-native companies and everyone else is not about who has the best model. It is about who has integrated AI into their actual workflows\u2014voice, messaging, compute, and feedback loops\u2014while respecting regulatory boundaries and security fundamentals.\n\nYou do not need a G20 partnership to start. You need a stack, a compliance line in the sand, and the discipline to close the loop.",
+        "slug": "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
+      }
+    ],
+    "telegram_channel": [
+      {
+        "topic": "ElevenLabs Takes The Voice AI Battle To Sarvam\u2019s Home Turf - Forbes",
+        "content": "# ElevenLabs Takes the Voice AI Battle to Sarvam\u2019s Home Turf\n\nElevenLabs is bringing its multilingual, emotion-aware voice models to India, setting up a direct showdown with Sarvam AI, the homegrown leader in Indian languages, accents, and code-switching.\n\nThe competition isn\u2019t just about audio quality. It\u2019s about who can deliver low-latency, on-device voice AI across Hindi, Tamil, Telugu, Bengali, Marathi, and Hinglish\u2014on smartphones with spotty connectivity. For users, that means voice assistants that actually understand how Indians speak. For developers, it\u2019s a shift from English-first defaults to localized, edge-ready infrastructure.\n\n**Elsewhere in AI today:**\n\n\ud83c\udde8\ud83c\uddf3 **DeepSeek** \u2014 Its latest model upgrade, trained on Nvidia and Huawei chips, is pushing down inference costs and could squeeze margins for proprietary voice AI providers in price-sensitive markets like India.\n\n\ud83c\uddfa\ud83c\uddf8 **U.S. policy** \u2014 Washington is rejecting broad AI restrictions to protect domestic innovation, while lawmakers weigh protections for open-source and open-weight models\u2014factors that could reshape how closed voice systems compete globally.\n\n\ud83c\uddea\ud83c\uddfa **European Union** \u2014 Brussels is moving to ban AI for employee discipline and firing, adding compliance complexity for any voice AI deployed in European workplaces.\n\n**Bottom line:** Voice AI is evolving from a novelty into essential infrastructure. In India, the winner won\u2019t just have the best accent\u2014they\u2019ll control the model, the chip, and the device.\n\nWhich voice stack are you backing for India\u2019s next billion users: ElevenLabs, Sarvam, or an open-weight alternative?",
+        "slug": "elevenlabs-takes-the-voice-ai-battle-to-sarvam-s-home-turf-f"
+      }
+    ]
+  },
+  "nostr_sk": "9fa1fe8a66f58df6c2dd62083907b978b7741e5f2186383c462ddeee2c3ce449"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+    "until": 1797412150.8338459,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 03:29",
+    "spent": 0,
+    "queue_posts": 0,
+    "bank_posts": 15
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
+}

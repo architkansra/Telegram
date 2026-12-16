@@ -1,21 +1,3 @@
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Google DeepMind chief urges No 10 to expand use of", "ts": "2026-12-15T23:21:42Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Google DeepMind chief urges No 10 to expand use of", "ts": "2026-12-15T23:21:52Z"}
-{"type": "gate_bridge_stop", "id": "telegram_channel", "work": "telegram_channel", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T23:22:13Z"}
-{"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: 3 Automation Habits That Compound Like Interest", "ts": "2026-12-15T23:22:13Z"}
-{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-15T23:22:13Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/28 (auth-wall, status-only ok)", "ts": "2026-12-15T23:22:16Z"}
-{"type": "platform_ok", "id": "telegram_channel", "work": "telegram_channel", "detail": "https://t.me/saanchitagents/28", "ts": "2026-12-15T23:22:16Z"}
-{"type": "message", "id": "261215-232216-c58b", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: 3 Automation Habits That Compound Like Interest", "ok": true, "detail": "", "ts": "2026-12-15T23:22:17Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:22:18Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T23:22:29Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T23:22:49Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T23:22:49Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: UK’s CMA orders WhatsApp to allow other AI agents ", "ts": "2026-12-15T23:22:59Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T23:23:19Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T23:23:19Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Point at which humans can no longer keep pace with", "ts": "2026-12-15T23:23:30Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T23:23:50Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: India's prime minister calls for ‘concrete steps’ ", "ts": "2026-12-15T23:23:50Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: India's prime minister calls for ‘concrete steps’ ", "ts": "2026-12-15T23:24:00Z"}
 {"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T23:24:20Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Google DeepMind chief urges No 10 to expand use of", "ts": "2026-12-15T23:24:20Z"}
@@ -398,3 +380,21 @@
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3587 -> 3582 chars)", "ts": "2026-12-16T03:25:34Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T03:29:10Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 15", "ts": "2026-12-16T03:29:10Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T03:37:20Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T03:37:20Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T03:37:20Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Exclusive: OpenAI pitches new federal, global AI a - 6h window, sab content works isko use karenge", "ts": "2026-12-16T03:37:20Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5874 -> 3913 chars)", "ts": "2026-12-16T03:38:12Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:39:09Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Generic filler: The article relies on high-level summaries ('AI adoption is accelerating', 'security vulnerabilities...  - usi waqt remake", "ts": "2026-12-16T03:39:09Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T03:39:41Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3869 -> 3869 chars)", "ts": "2026-12-16T03:40:16Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The draft cuts off mid-sentence ('This signals that compute access—not just safety—is b'), making it an incomplete and u - usi waqt remake", "ts": "2026-12-16T03:40:28Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T03:43:15Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2445 -> 1237 chars)", "ts": "2026-12-16T03:44:13Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - usi waqt remake", "ts": "2026-12-16T03:45:10Z"}
+{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T03:45:29Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T03:45:29Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-16T03:46:26Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T03:49:29Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 2, bank total 8", "ts": "2026-12-16T03:49:29Z"}
