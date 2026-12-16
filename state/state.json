@@ -3,29 +3,36 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "devto": 1797406322.30716,
-    "bluesky": 1797406322.30716,
-    "mastodon": 1797406322.30716,
-    "nostr": 1797406322.30716,
-    "hashnode": 1797406322.30716,
-    "pinterest": 1797406322.30716,
-    "medium": 1797406343.299146,
-    "telegram_channel": 1797406343.299146,
-    "affiliate_deals": 1797406343.299146,
-    "telegraph": 1797406343.299146,
-    "stars_paid_media": 1797406343.299146,
-    "wordpress": 1797406343.299146,
-    "buttondown": 1797406360.7107844,
-    "star_subscriptions": 1797406360.7107844,
-    "suggested_posts": 1797406360.7107844,
-    "ads_revenue": 1797406360.7107844,
-    "teepublic": 1797406360.7107844,
-    "itchio": 1797406360.7107844,
-    "apify": 1797406377.0392807,
-    "rapidapi": 1797406377.0392807,
-    "github_sponsors": 1797406377.0392807,
-    "mini_app": 1797406377.0392807
+    "report": 1797406223.423103,
+    "social": 1797406223.423103,
+    "article": 1797406223.423103
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section"
+  "next_action": "Read CHECKPOINT.md pending section",
+  "today": {
+    "date": "2026-12-16",
+    "counts": {
+      "report": 1,
+      "social": 1,
+      "article": 1
+    },
+    "posted": {
+      "social": 1
+    },
+    "failed": {},
+    "draft": {},
+    "last_link": {
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4rh3qyglp27"
+    },
+    "last_result_ts": {
+      "social": "2026-12-16T07:31:31Z"
+    }
+  },
+  "heartbeat": 1797406218.1432385,
+  "pending_reminders": {},
+  "content_hashes": {
+    "social": [
+      "7f384b74198853ac"
+    ]
+  }
 }
