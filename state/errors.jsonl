@@ -1,3 +1,17 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T20:58:05Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - The post text ends abruptly with 'A cron j', indicating it is cut off mid-sentence.", "heal": "Complete the final sentence regarding the cron job/invoice automation and ensure the rest of the article is present and properly formatted.", "ts": "2026-12-15T20:58:20Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: broken - Post shows raw Telegram embed script tag instead of actual post content", "heal": "Replace with actual Telegram post content (text, media, link) or properly rendered embed", "ts": "2026-12-15T20:59:08Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 46 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:01:08Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T21:01:14Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post contains a self-referential AI disclaimer ('Ye content AI agents ne khud banaya...') and repetitive bullet points ('Membership sites' listed twice with slightly different wording), making it feel like an unedite", "heal": "Remove the AI disclaimer line and merge the duplicate 'Membership sites' bullet point into a single, clear entry; rewrite the intro to be more engaging and less generic.", "ts": "2026-12-15T21:01:25Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - The post text cuts off abruptly mid-sentence at 'A cron j', indicating the content is incomplete.", "heal": "Complete the sentence and publish the full article, ensuring the cron job description and subsequent sections are included.", "ts": "2026-12-15T21:01:47Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (garbled) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T21:02:15Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T21:03:47Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T21:03:47Z"}
+{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T21:03:47Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 49 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:04:28Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 51 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:06:12Z"}
 <<<<<<< Updated upstream
@@ -385,6 +399,7 @@
 <<<<<<< Updated upstream
 {"type": "error", "work": "wordpress", "detail": "WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/saanchitagents.wordpress.com/post", "heal": "agle run me auto-retry", "ts": "2026-12-16T04:27:19Z"}
 {"type": "error", "work": "wordpress", "detail": "WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-16-042737-how-i-put-a-content-pipeline-on-autopilot.md", "heal": "", "ts": "2026-12-16T04:27:38Z"}
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The article cuts off mid-sentence ('Workers are Tea') at the end of the preview, making it unusable as a final post.; Robotic/AI-so - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:16:40Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The final section cuts off mid-sentence ('it analyzes'), making the draft unusable for publication without significant editing.; Ro - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:19:24Z"}
@@ -398,3 +413,8 @@
 {"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-16T04:36:19Z"}
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T04:36:19Z"}
 {"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:39:22Z"}
+=======
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-16T04:37:58Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-16T04:37:58Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('I can see exactly how m') and lacks a conclusion, making it unusable as a final post.; Robotic/AI - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:39:45Z"}
+>>>>>>> Stashed changes
