@@ -397,4 +397,4 @@
 {"type": "error", "work": "managers", "detail": "report commit fail social: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:39:01Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail blog_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:39:01Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail auditor: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:39:01Z"}
-{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T21:43:41Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 34 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-16T21:43:49Z"}
