@@ -3,14 +3,16 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797396232.9516459
+    "report": 1797396232.9516459,
+    "social": 1797396232.9516459
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "today": {
     "date": "2026-12-16",
     "counts": {
-      "report": 1
+      "report": 1,
+      "social": 1
     },
     "posted": {},
     "failed": {},
