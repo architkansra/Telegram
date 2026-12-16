@@ -178,14 +178,13 @@
     ]
   },
   "campaign": {
-    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
-    "until": 1797420493.5111892,
+    "topic": "Burnham warns AI-led cyber attacks could target bank accounts - BBC",
+    "until": 1797459273.3612251,
     "started_by": "devto",
     "used_by": [
       "devto",
       "hashnode",
-      "bluesky",
-      "nostr"
+      "pinterest"
     ]
   },
   "ready_queue": {
@@ -233,10 +232,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-16 05:40",
-    "spent": 0,
+    "last_run": "2026-12-16 16:34",
+    "spent": 1,
     "queue_posts": 2,
-    "bank_posts": 4
+    "bank_posts": 7
   },
   "posting_pause": false,
   "initial_fill_done": true,
