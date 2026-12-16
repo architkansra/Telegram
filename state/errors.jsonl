@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T23:09:13Z"}
 >>>>>>> Stashed changes
 =======
@@ -7,6 +8,8 @@
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T23:05:57Z"}
 >>>>>>> Stashed changes
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T23:12:02Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T23:12:02Z"}
 {"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T23:12:02Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T23:12:42Z"}
@@ -393,8 +396,26 @@
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The title and intro mention '8 critical shifts', but the body only details 4 distinct topics (Meta, OpenAI/Microsoft, DeepSeek, Trump/Xi). The count i - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:12:14Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is cut off mid-sentence ('cyberpu'), making it an incomplete and unusable output for a final post.; The research integration is superficia - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:14:50Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-16T09:12:24Z"}
 {"type": "error", "work": "brain", "detail": "dream: HTTP 503", "heal": "", "ts": "2026-12-16T09:12:24Z"}
 >>>>>>> Stashed changes
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T09:21:43Z"}
+=======
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-16T09:16:22Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Meta launches Muse AI agent in India, days after booting riv) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:16:22Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-16T09:16:59Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-16T09:19:17Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Enterprise Signals - OpenAI) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:21:23Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-16T09:25:14Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:26:28Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Trump says US attitude to AI guardrails depends on China as ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:28:44Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T09:29:59Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Trump open to AI guardrails, but only with China as other le) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:31:40Z"}
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: The Workers Teaching AI How to Run a Factory - WSJ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:33:04Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T09:33:34Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T09:34:04Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T09:34:34Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T09:35:37Z"}
+>>>>>>> Stashed changes
