@@ -2,54 +2,14 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
   "last_run": {
-    "devto": 1797423022.9106789,
-    "bluesky": 1797423022.9106789,
-    "mastodon": 1797423022.9106789,
-    "nostr": 1797423022.9106789,
-    "hashnode": 1797423022.9106789,
-    "pinterest": 1797423022.9106789,
-    "medium": 1797423042.5577157,
-    "telegram_channel": 1797423042.5577157,
-    "affiliate_deals": 1797423042.5577157,
-    "telegraph": 1797423042.5577157,
-    "stars_paid_media": 1797423042.5577157,
-    "wordpress": 1797423042.5577157,
-    "buttondown": 1797423059.9050183,
-    "star_subscriptions": 1797423059.9050183,
-    "suggested_posts": 1797423059.9050183,
-    "ads_revenue": 1797423059.9050183,
-    "teepublic": 1797423059.9050183,
-    "itchio": 1797423059.9050183,
-    "apify": 1797423077.0404634,
-    "rapidapi": 1797423077.0404634,
-    "github_sponsors": 1797423077.0404634,
-    "mini_app": 1797423077.0404634
+    "devto": 1797424315.5202255,
+    "bluesky": 1797424315.5202255,
+    "mastodon": 1797424315.5202255,
+    "nostr": 1797424315.5202255,
+    "hashnode": 1797424315.5202255,
+    "pinterest": 1797424315.5202255
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section"
-=======
-  "last_run": {},
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
-    "until": 1797444624.4133475,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest"
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-16 12:31",
-    "spent": 2,
-    "queue_posts": 0,
-    "bank_posts": 5
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
->>>>>>> Stashed changes
 }
