@@ -1,42 +1,41 @@
-📊 MASTER REPORT — 16 Dec 2026, 23:12 IST (har ghanta, sab merged) | build 0c214ee
+📊 MASTER REPORT — 17 Dec 2026, 02:04 IST (har ghanta, sab merged) | build 40b7fc9
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
-   • Aaj posted: 2 ↓ | failed: 0
-   • 🧮 Engines: bot 2m | fill 3m | posting ON
-   • 📦 Tanki: queue 3 + bank 12 fresh ↓
-   • 🧠 Brains zinda: 4/31 (cooldown me 27)
-   • 💣 Bombs 24h: 381 ↑ | Manual: 11
+   • Aaj posted: 0 ↓ | failed: 0
+   • 🧮 Engines: bot 8m | fill 9m | posting ON
+   • 📦 Tanki: queue 0 + bank 10 fresh ↓
+   • 🧠 Brains zinda: 5/31 (cooldown me 26)
+   • 💣 Bombs 24h: 379 ↑ | Manual: 11
    ⚠️ ACTION:
-      → brains gir gaye: sirf 4/31 zinda
       → manual kaam 11 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (2 min pehle run)
-⚙️ Last Actions: in_progress, 14 min pehle
+🤖 Bot: ALIVE (8 min pehle run)
+⚙️ Last Actions: in_progress, 21 min pehle
 🔁 Runs 24h: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua
 ⏳ Queued: 0
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 2 / failed 0 / draft 0 (planned ~72)
+📊 Aaj: posted 0 / failed 0 / draft 0 (planned ~72)
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 105 fail - 🔴 content ruk sakta hai
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
+🧠 Brain 24h: 🔴 113 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 381 errors (managers x199, brain x105, deal_radar x13) - auto-heal/repost cycle me
+🧯 Error budget (24h): 379 errors (managers x187, brain x113, no_draft x13) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
    ⚠️ pending manual kaam: 11 (/reminders se list)
-   ⚠️ escalations pending (human/manual): managers x3, hashnode_article x3, pinterest_design_pin x3, dev_to_article x3, hashnode x2, social x2
+   ⚠️ escalations pending (human/manual): managers x3, brain x3, hashnode_article x3, dev_to_article x3, pinterest_design_pin x3, telegraph_article x3
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -49,68 +48,68 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | #   | WORK                | POSTS   | ATTEMPTED     | QUEUE IN  | FAIL   | WAJAH (HAR FAIL KA REASON)                 |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 1   | devto               | 0/6     | -             | ~2h       | -      | gate reject x3                             |
+   | 1   | devto               | 0/6     | -             | ~4h       | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 2   | hashnode            | 0/5     | -             | ~3h       | -      | queue me - agli run time pe hogi           |
+   | 2   | hashnode            | 0/5     | -             | ~5h       | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 3   | pinterest           | 0/5     | -             | ~3h       | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
+   | 3   | pinterest           | 0/5     | -             | ~5h       | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 4   | telegraph           | 0/4     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 4   | telegraph           | 0/4     | -             | ~6h       | -      | draft retry x8                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 5   | wordpress           | 0/1     | -             | ~22h      | -      | queue me - agli run time pe hogi           |
+   | 5   | wordpress           | 0/1     | -             | ~24h      | -      | draft retry x8                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 6   | bluesky             | 0/6     | -             | ~2h       | -      | queue me - agli run time pe hogi           |
+   | 6   | bluesky             | 0/6     | -             | ~4h       | -      | draft retry x8                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 7   | medium              | 0/5     | -             | ~3h       | -      | queue me - agli run time pe hogi           |
+   | 7   | medium              | 0/5     | -             | ~5h       | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 8   | mastodon            | 0/6     | -             | ~2h       | -      | queue me - agli run time pe hogi           |
+   | 8   | mastodon            | 0/6     | -             | ~4h       | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 9   | nostr               | 0/6     | -             | ~2h       | -      | queue me - agli run time pe hogi           |
+   | 9   | nostr               | 0/6     | -             | ~4h       | -      | draft retry x3; gate reject x3             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 10  | buttondown          | 0/1     | -             | ~22h      | -      | queue me - agli run time pe hogi           |
+   | 10  | buttondown          | 0/1     | -             | ~24h      | -      | draft retry x8                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 11  | telegram_channel    | 0/5     | -             | ~3h       | -      | queue me - agli run time pe hogi           |
+   | 11  | telegram_channel    | 0/5     | -             | ~5h       | -      | draft retry x8                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 12  | stars_paid_media    | 0/4     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 12  | stars_paid_media    | 0/4     | -             | ~6h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 13  | star_subscriptions  | 0/1     | -             | ~22h      | -      | queue me - agli run time pe hogi           |
+   | 13  | star_subscriptions  | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 14  | suggested_posts     | 0/1     | -             | ~22h      | -      | queue me - agli run time pe hogi           |
+   | 14  | suggested_posts     | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 15  | ads_revenue         | 0/1     | -             | ~22h      | -      | queue me - agli run time pe hogi           |
+   | 15  | ads_revenue         | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 16  | affiliate_deals     | 0/5     | -             | ~3h       | -      | queue me - agli run time pe hogi           |
+   | 16  | affiliate_deals     | 0/5     | -             | ~5h       | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 17  | teepublic           | 0/1     | -             | ~22h      | -      | queue me - agli run time pe hogi           |
+   | 17  | teepublic           | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 18  | itchio              | 0/1     | -             | ~22h      | -      | queue me - agli run time pe hogi           |
+   | 18  | itchio              | 0/1     | -             | ~24h      | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 19  | apify               | 0/1     | -             | ~22h      | -      | queue me - agli run time pe hogi           |
+   | 19  | apify               | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 20  | rapidapi            | 0/1     | -             | ~22h      | -      | queue me - agli run time pe hogi           |
+   | 20  | rapidapi            | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 21  | github_sponsors     | 0/1     | -             | ~22h      | -      | queue me - agli run time pe hogi           |
+   | 21  | github_sponsors     | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 22  | mini_app            | 0/1     | -             | ~22h      | -      | queue me - agli run time pe hogi           |
+   | 22  | mini_app            | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    |     | TOTAL DIN           | 0       | -             | -         | -      | aaj ka total (sab 19 works)                |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - managers x38, brain x10, hashnode_article x3
-   events: deal_radar x100, manager_escalate x22, radar_source x15, post_gate_remake x10, last_brain_guard x8
+💣 BOMBS 24h: 59 total - managers x39, brain x11, deal_radar x3
+   events: poster_tick x66, manager_escalate x33, last_brain_guard x19, radar_source x12, post_gate_remake x9
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 3/3 works full process follow kar rahe hain
+Score: 0/0 works full process follow kar rahe hain
 Violations: 0 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👁️ ACCOUNT WATCHER (har account ka error/duplicate nazar):
-Accounts: 3 checked
+Accounts: 0 checked
 Issues: 0 aaj (delete/fix-repost reminders pending_manual me add)
 
 ━━━━━━━━━━━━━━━━━━━━
@@ -126,16 +125,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 23:12 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/33 | Round: 161
+Updated: 02:04 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/33 | Round: 161
 
-### kilo
-1. Link aur disclosure guard: har post se pehle sab links/images auto-check karein (404/broken = block)
+### zai
+1. Automated content quality verification guard jo grammar, spelling aur factual accuracy check kare before posting.  
+2. Duplicate content prevention guard jo hashing algorithm use karke similar content pehle se posted hai ya nahi check kare.  
+3. Platform-specific compliance guard jo har platform (blogs, devto, hashnode etc.) ki rules ko automatically verify kare before post.  
+Most broken right now: Manager reports inconsistent timing hai - ek 20 min purani hai, baki sab fresh hai, is inconsistency ne timing system ko weak kar diya hai.
 ### apillmfree
-Here is my independent report as Brain #1 of Saanchit Agents.
-**Priority Suggestions:**
-1. Implement a deterministic "Hash-Check" pre-flight validator that compares the generated post content against a local cache of the last 50 posts to instantly reject exact duplicates before the API call.
-2. Add a mandatory "Keyword Density & Readability" score filter (min score 70/100) that runs in the background; if the score is low, auto-reject and trigger a re-generation loop without human intervention.
-3. Integrate a real-time "Platform Uptime Monitor" that pings the target platform's status page every 5 minutes; if any platform is down, pause all posting queues for that specific platform to prevent 404/500 errors.
+1. Implement an automated "Dry-Run" phase where each post is drafted, checked against a negative keyword list, and validated for broken links/typos in a sandbox before the final auto-post command is triggered.
+2. Add a real-time "Uptime & API Health" monitor that instantly pauses the cycle and alerts if any of the 21 target platforms (Dev.to, Hashnode, etc.) return 5xx errors or rate-limit responses, preventing wasted posts.
 
 ━━━━━━━━━━━━━━━━━━━━
 
