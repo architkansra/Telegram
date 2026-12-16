@@ -1,7 +1,10 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 502", "heal": "", "ts": "2026-12-15T12:39:03Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2026-12-15T12:43:43Z"}
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-15T12:49:47Z"}
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 24 fail / 5 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-15T12:52:38Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Even AI agents get distracted by video games, study finds - ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T11:02:45Z"}
 {"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T11:03:15Z"}
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T11:06:50Z"}
@@ -393,8 +396,20 @@
 {"type": "error", "work": "watchdog", "detail": "bot 8h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-16T13:41:04Z"}
 {"type": "error", "work": "watchdog", "detail": "bot 9h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-16T14:58:41Z"}
 {"type": "error", "work": "watchdog", "detail": "bot 10h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-16T15:51:12Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T16:15:21Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T16:17:54Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Content is generic filler rather than research-based: The draft focuses heavily on Dean Burnham/BBC (Source 1) but ignores 7 other specific research s - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T16:32:53Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled content: The 'Stop Trading Time for Money' headline and '9-to-5 is obsolete' hook are generic AI tropes not grounded in the specific research - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T16:34:51Z"}
 {"type": "error", "work": "watchdog", "detail": "bot 11h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-16T16:42:44Z"}
+=======
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-16T16:32:35Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T16:33:57Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T16:33:58Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T16:34:08Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T16:34:49Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-16T16:36:33Z"}
+{"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-16T16:37:22Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 503", "heal": "", "ts": "2026-12-16T16:37:23Z"}
+{"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-16T16:39:46Z"}
+>>>>>>> Stashed changes
