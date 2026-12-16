@@ -147,6 +147,9 @@ jobs:
           POSTING_WEBHOOK_URL: ${{ secrets.POSTING_WEBHOOK_URL }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          MASTODON_BASE: ${{ secrets.MASTODON_BASE }}
+          NOSTR_NSEC: ${{ secrets.NOSTR_NSEC }}
           SHOP_LINK: ${{ secrets.SHOP_LINK }}
           SHOP_STARS: ${{ secrets.SHOP_STARS || '350' }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
