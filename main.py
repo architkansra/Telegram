@@ -1387,6 +1387,13 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("campaign radar fail")
         errorbox.record_error("campaign_radar", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
+    try:
+        import source_capture as source_capture_mod
+
+        await source_capture_mod.run_once()
+    except Exception as exc:
+        logging.exception("source capture fail")
+        errorbox.record_error("source_capture", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
 
     last_run = state.get("last_run", {})
     now = time.time()
@@ -1771,10 +1778,16 @@ def main() -> None:
     if "--campaign-radar" in sys.argv:
         import campaign_radar as campaign_radar_mod
 
-        result = asyncio.run(campaign_radar_mod.run_once())
-        print(f"campaign radar: new={result['new']} eligible={result['eligible']} digest_sent={result['digest_sent']} sites={result['sites']}")
         for line in result.get("top", []):
             print(f"  {line}")
+        return
+    if "--source-capture" in sys.argv:
+        import source_capture as source_capture_mod
+
+        result = asyncio.run(source_capture_mod.run_once())
+        print(f"source capture: sources={result['sources']} new_videos={result['new_videos']} kind={result['per_kind']}")
+        for vid in source_capture_mod.ready_videos(3):
+            print(f"  ready: {vid['campaign']} | {vid['title']} | {vid['url']}")
         return
     if not config.TELEGRAM_BOT_TOKEN:
         raise SystemExit("TELEGRAM_BOT_TOKEN is not set. Copy .env.example to .env and fill it.")

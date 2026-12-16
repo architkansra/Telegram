@@ -5102,3 +5102,13 @@ Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
 **India-pay filter (Part B hardening)**: campaign_radar me INDIA_PAY_SITES = {content_rewards} — sirf India-supported payout wali sites scan hoti hain (CR/Whop = India bank payout ₹ ✅). Future adapters (RAE-capture) bina India-pay proof ke skip: "skip (india payout supported nahi)". Rules file me "India payout: haan" note.
 
 **Tests**: compile ✅, 22 campaigns live ✅, india note in rules ✅, non-india skip ✅.
+
+## R255 — SOURCE CAPTURE (Part B complete)
+
+**Naya file**: `source_capture.py` — Part B ka aakhri tukda. Campaign radar ke source links se NAYE videos auto-capture: YouTube @handle → channel page se channelId (SOCS=CAI cookie — EU consent wall bypass, Actions-US me waise bhi clean) → official RSS feed (youtube.com/feeds/videos.xml, public) → latest 3 videos per source, "ready" status, state/source_capture/videos.jsonl. Kick public API try (fail = honest "unresolved"). IG/TikTok/X = "manual" mark (jhooth nahi — bina login public fetch nahi).
+
+**Wire**: main.py cycle (campaign_radar ke baad) + CLI `--source-capture`. ready_videos() = clipping queue ka source (Part C use karega).
+
+**Live proof**: 14 sources, 9 real YouTube videos captured (Reach/TJR campaign ke channels se — asli video IDs + titles), second run dedupe 0 new. yt-dlp dependency NAHI lagayi (metadata RSS se hi mil gaya; download Part C decide karega).
+
+**Part B ab POORA**: multi-site registry ✅ Telegram neat digest ✅ rules auto-record ✅ video-source capture ✅. Part C bacha: YT official API upload + IG Graph API + clip pipeline.
