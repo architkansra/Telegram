@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-16T14:45:47Z"}
 {"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-16T14:45:47Z"}
 =======
@@ -29,6 +30,8 @@
 {"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-16T14:55:18Z"}
 {"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-16T14:55:18Z"}
 {"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-16T14:55:18Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-16T14:55:18Z"}
 {"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-16T14:55:18Z"}
 {"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-16T14:55:18Z"}
@@ -384,6 +387,7 @@
 {"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The content is incomplete and cuts off mid-sentence ('hol'), making it unusable as a final post.; The tone is generic an - usi waqt remake", "ts": "2026-12-16T17:19:35Z"}
 {"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): US states sue OpenAI, Anthropic and Google to stop", "ts": "2026-12-16T17:19:46Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 2, bank total 7", "ts": "2026-12-16T17:19:48Z"}
+<<<<<<< Updated upstream
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T17:27:48Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T17:27:48Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T17:27:48Z"}
@@ -398,3 +402,50 @@
 {"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Robotic and generic tone: The opening anecdote about the 'brilliant intern with the memory of a goldfish' is a cliché AI - usi waqt remake", "ts": "2026-12-16T17:39:04Z"}
 {"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T17:39:25Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 2, bank total 4", "ts": "2026-12-16T17:39:25Z"}
+=======
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T17:20:09Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T17:20:09Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T17:20:09Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T17:20:09Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3425 -> 3425 chars)", "ts": "2026-12-16T17:21:26Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The article claims to use research from 8 specific sources (Guardian, BBC, IBM, Reuters, IAPP, CNBC, iOS zero-day, Rting - usi waqt remake", "ts": "2026-12-16T17:27:22Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T17:27:56Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-16T17:27:56Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3991 -> 3931 chars)", "ts": "2026-12-16T17:28:40Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T17:29:19Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T17:30:14Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The article claims to be based on 8 specific research sources but only explicitly integrates Source 1 (Trump/Xi) and vag - usi waqt remake", "ts": "2026-12-16T17:30:14Z"}
+{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T17:30:38Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T17:31:23Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T17:31:44Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The title claims to cover 'OpenAI, Anthropic, Google, Meta, and IBM’s Latest Moves' but the content only briefly lists t - usi waqt remake", "ts": "2026-12-16T17:32:28Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T17:32:43Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-16T17:32:43Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4382 -> 4300 chars)", "ts": "2026-12-16T17:33:16Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Recycled/Outdated Content: The draft focuses on Trump's G20 stance, but the research brief includes 7 other distinct, hi - usi waqt remake", "ts": "2026-12-16T17:33:58Z"}
+{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T17:34:11Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T17:37:00Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The draft claims to incorporate 'latest shifts in AI-driven search, mobile behavior, and platform-specific agent behavio - usi waqt remake", "ts": "2026-12-16T17:37:00Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Earning motivation design", "ts": "2026-12-16T17:37:31Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: US states sue OpenAI, Anthropic and Google to stop", "ts": "2026-12-16T17:37:31Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-16T17:37:48Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T17:38:14Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: US states sue OpenAI, Anthropic and Google to stop 'ultrahaz) - post BLOCK", "ts": "2026-12-16T17:38:14Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: US states sue OpenAI, Anthropic and Google to stop", "ts": "2026-12-16T17:38:14Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): US states sue OpenAI, Anthropic and Google to stop", "ts": "2026-12-16T17:38:14Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: Trump says US attitude to AI guardrails depends on - 6h window, sab content works isko use karenge", "ts": "2026-12-16T17:38:14Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T17:38:14Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T17:38:24Z"}
+{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-16T17:38:44Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-16T17:38:44Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T17:38:46Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T17:38:56Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T17:39:16Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T17:39:16Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T17:39:26Z"}
+{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-16T17:39:46Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-16T17:39:46Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T17:39:48Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T17:39:58Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 7/40, queue total 4, bank total 8", "ts": "2026-12-16T17:40:18Z"}
+>>>>>>> Stashed changes

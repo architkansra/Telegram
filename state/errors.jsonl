@@ -1,6 +1,9 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T13:13:04Z"}
 {"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T13:13:05Z"}
 {"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T13:16:10Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-16T13:27:20Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T13:31:57Z"}
 {"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-16T13:32:27Z"}
@@ -392,9 +395,21 @@
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article claims to use research from 8 specific sources (including legal suits against OpenAI/Anthropic, Meta's Muse launch, IBM memory research, e - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T17:07:59Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T17:13:55Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T17:14:03Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-16T17:28:49Z"}
 {"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-16T17:30:31Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-16T17:30:50Z"}
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T17:31:00Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence ('## The R'), making it an incomplete and unusable output for a final post gate check.; The content feels generic and  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T17:35:36Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Robotic and generic tone: The opening anecdote about the 'brilliant intern with a goldfish memory' is a cliché AI writing trope that feels synthetic r - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T17:39:25Z"}
+=======
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article claims to be based on specific research (Trump/Xi, US lawsuits, IBM memory, Meta Muse, etc.) but the content is generic 'side hustle' advi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T17:27:56Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft is incomplete, cutting off mid-sentence ('The Bigger'), making it unusable as a final post.; The content is generic filler; it repeats the s - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T17:30:38Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article claims to address specific research points (Trump/Xi, lawsuits, IBM memory, Meta Muse, iOS zero-day, Rtings) but the provided excerpt only - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T17:32:43Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Robotic tone: The pin description reads like a generic summary list rather than engaging, viewer-friendly copy; it lacks a human hook or narrative flo - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T17:34:11Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The draft claims to incorporate 'latest shifts in AI-driven search, mobile behavior, and platform-specific agent behaviors' but the content is generic - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T17:37:31Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-16T17:37:48Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: US states sue OpenAI, Anthropic and Google to stop 'ultrahaz) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T17:38:14Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T17:39:16Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T17:40:18Z"}
+>>>>>>> Stashed changes

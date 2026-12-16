@@ -31,6 +31,12 @@
   "content_bank_used": {
     "devto": [
       "freelancing-with-ai-agents"
+    ],
+    "wordpress": [
+      "creator-economy"
+    ],
+    "bluesky": [
+      "micro-automation-tips"
     ]
   },
   "posted_slugs": {
@@ -38,30 +44,46 @@
       "freelancing-with-ai-agents"
     ],
     "pinterest": [],
+<<<<<<< Updated upstream
     "hashnode": []
+=======
+    "wordpress": [],
+    "bluesky": []
+>>>>>>> Stashed changes
   },
   "content_hashes": {
     "devto": [
       "c62ca458f627002f"
     ],
     "pinterest": [],
+<<<<<<< Updated upstream
     "hashnode": []
+=======
+    "wordpress": [],
+    "bluesky": []
+>>>>>>> Stashed changes
   },
   "campaign": {
-    "topic": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI - BBC",
-    "until": 1797460524.3316467,
-    "started_by": "devto",
+    "topic": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 - The Guardian",
+    "until": 1797464294.130731,
+    "started_by": "wordpress",
     "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest"
+      "wordpress",
+      "bluesky"
     ]
   },
   "warmup": {
+<<<<<<< Updated upstream
     "last_run": "2026-12-16 17:39",
     "spent": 2,
     "queue_posts": 2,
     "bank_posts": 4
+=======
+    "last_run": "2026-12-16 17:40",
+    "spent": 7,
+    "queue_posts": 4,
+    "bank_posts": 8
+>>>>>>> Stashed changes
   },
   "posting_pause": false,
   "initial_fill_done": true,
@@ -80,12 +102,30 @@
         "slug": "us-states-sue-openai-anthropic-and-google-to-stop-ultrahazar"
       }
     ],
+<<<<<<< Updated upstream
     "hashnode": [
       {
         "topic": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 - The Guardian",
         "content": "# Trump Ties U.S. AI Guardrails to China\u2019s Moves at G20 Summit\n\n*By Publishing System \u2022 December 16, 2026*\n\nAt the close of the G20 summit, President Donald Trump signaled that the United States\u2019 approach to AI safety regulations will be shaped by China\u2019s actions, according to reporting from The Guardian. Meeting with Chinese President Xi Jinping, Trump framed AI guardrails not as a standalone domestic priority, but as a variable in a broader geopolitical equation.\n\nThe comment lands at a moment when artificial intelligence is simultaneously being sued, deployed, weaponized, and regulated across multiple continents. Here is what the G20 exchange means\u2014and why the broader regulatory landscape matters more than any single summit statement.\n\n## The Core Message: U.S. AI Policy Is Conditional on China\n\nTrump\u2019s remarks reflect a strategic calculation: if Washington imposes strict safety standards on American AI developers while Beijing pursues rapid, unconstrained development, the U.S. could cede economic and military advantage. By tying guardrails to China\u2019s behavior, the administration is treating AI safety as a negotiating lever rather than a fixed principle.\n\nThis is not merely rhetorical. It suggests that any U.S. AI safety framework\u2014whether concerning model testing, export controls on advanced chips, or transparency requirements for frontier systems\u2014could be loosened, tightened, or delayed based on what China does next.\n\n## Why Guardrails Have Become a Geopolitical Pawn\n\nAI guardrails generally refer to technical and policy safeguards designed to prevent advanced models from enabling cyberattacks, building biological weapons, evading human control, or causing mass disruption. In a vacuum, most governments agree such safeguards are desirable. In practice, they are caught in a classic security dilemma:\n\n- If the U.S. regulates first, American companies may face higher compliance costs and slower time-to-market.\n- If China moves faster with fewer restrictions, Washington fears a strategic gap in AI-driven intelligence, automation, and defense.\n- If both sides race to the bottom, the world gets powerful AI systems with minimal oversight.\n\nTrump\u2019s G20 stance essentially says the U.S. will not unilaterally disarm in that race.\n\n## The Domestic Lawsuit Front\n\nGeopolitics is not the only pressure on AI regulation. As reported by the BBC, multiple U.S. states have filed lawsuits against OpenAI, Anthropic, and Google, seeking to classify certain AI development practices as \u201cultrahazardous.\u201d The suits aim to impose strict liability on developers whose systems cause harm, regardless of intent.\n\nThese cases signal a bifurcated American approach: on one hand, the federal government is using AI policy as a tool of great-power competition; on the other, state-level courts are pushing for tougher liability standards. Companies caught in the middle face the prospect of navigating both geopolitical exemptions and domestic tort exposure.\n\n## AI Is Already Being Weaponized\n\nThe urgency of the guardrail debate is underscored by real-world incidents. Forbes has reported on AI-powered cyberattacks targeting the U.S. Justice Department, demonstrating that adversaries\u2014state or criminal\u2014are already using generative AI to scale phishing, write malware, and analyze vulnerabilities.\n\nIf the Justice Department is a target, no institution is immune. This strengthens the argument for some baseline of AI safety standards, even as the Trump administration weighs those standards against China\u2019s posture.\n\n## The Technology Is Moving Faster Than the Policy\n\nWhile policymakers debate, AI capabilities continue to advance. IBM Research has explored how \u201cmemory sharing\u201d between AI systems could make them smarter by allowing models to retain and transfer context more effectively. Such architectural improvements could accelerate the development of more autonomous, capable systems\u2014precisely the kind that safety advocates want to constrain.\n\nMeanwhile, Meta\u2019s launch of its Muse AI agent in India, reported by Reuters, shows that frontier AI is being deployed directly to consumers in emerging markets, sometimes days after rival agents are removed from platforms like WhatsApp. The global rollout is uneven, fast, and lightly regulated.\n\n## AI in the Professions: Adoption Amid Uncertainty\n\nThe legal profession offers a case study in how quickly AI is being absorbed despite regulatory ambiguity. The International Association of Privacy Professionals (IAPP) has published guidance on AI use in legal workflows, addressing confidentiality, accuracy, and ethical obligations. Lawyers are using AI for research, drafting, and discovery, even as the underlying models face \u201cultrahazardous\u201d lawsuits and cybersecurity threats.\n\nThis gap\u2014rapid professional adoption versus slow, geopolitically tethered regulation\u2014is where most businesses and individuals will live over the next few years.\n\n## What Comes Next\n\nTrump\u2019s G20 comments do not establish a new U.S. AI law. They signal a posture. The actual shape of American AI guardrails will depend on:\n\n1. **China\u2019s next moves:** Whether Beijing adopts its own safety framework or accelerates deployment.\n2. **Court rulings:** How the state lawsuits against OpenAI, Anthropic, and Google proceed.\n3. **Incident response:** Whether AI-driven cyberattacks on government or private targets escalate.\n4. **Corporate deployment:** How quickly firms like Meta, Google, and Anthropic roll out agents globally.\n\nFor now, the message from the G20 is clear: in the Trump administration\u2019s view, AI safety is not just a technical",
         "slug": "trump-says-us-attitude-to-ai-guardrails-depends-on-china-as-"
+=======
+    "wordpress": [
+      {
+        "topic": "Creator economy",
+        "content": "# Creator economy\n\n# Creator Economy: Building a Sustainable Business Model\n\nCreating a successful creator economy today requires careful planning and strategic execution. The foundation lies in understanding your audience and building a community that values your work while generating income.\n\n## Understanding the Core Principles\n\nA creator economy is not just about monetizing content\u2014it's about building a sustainable business that supports your passion and community. From defining your target audience to choosing the right revenue streams, every decision should serve the long-term health and growth of your platform.\n\n## Building Your Platform\n\nStart by creating a professional website that showcases your work while providing clear calls to action. Consider using platforms like WordPress, Wix, or Squarespace that offer easy integration with e-commerce tools for payment processing. Ensure your site is mobile-friendly and optimized for search engines to maximize visibility.\n\n## Revenue Streams\n\nConsider multiple revenue models: subscription services, memberships, sponsorships, and one-time payments. The key is diversifying your income sources while maintaining transparency with your audience. For example, a creator might offer exclusive content for premium members while maintaining a free tier for basic access.\n\n## Community Engagement\n\nBuilding a loyal community is crucial for long-term success. Encourage fan interaction through forums, social media groups, and live streaming. Foster genuine relationships by responding to comments, offering feedback, and celebrating milestones with your audience.\n\n## Limitations and Trade-offs\n\nOne honest limitation is balancing community needs with financial goals. Creators must prioritize quality content over quantity to maintain audience trust. Platforms and tools can also serve as limitations\u2014using them effectively requires creativity and time management.\n\n## Staying Ethical\n\nAlways focus on providing value to your audience rather than chasing quick profits. Avoid conflicts of interest and ensure your content aligns with your brand values.\n\nA creator economy requires patience, creativity, and ongoing adaptation to changing audience preferences and platform dynamics.",
+        "slug": "creator-economy"
+      }
+    ],
+    "bluesky": [
+      {
+        "topic": "Micro-Automation Tips: Small Scripts, Big Hours Saved",
+        "content": "# Micro-Automation Tips: Small Scripts, Big Hours Saved\n\nYou do not need a platform team to automate your work. You need small scripts that each remove one repeated action. These are the micro-automations that gave me back the most hours, in order of impact.\n\nOne: scheduled posting. Writing is creative, posting is mechanical, and mechanical work belongs to machines. A scheduler that publishes at fixed times removes the daily \"did I post yet\" anxiety and keeps output consistent even on your worst weeks. Every platform worth using has an official API for this.\n\nTwo: a drafts folder with a review step. Nothing goes from generation to publication in one hop. A second pass, even an automated one that checks for cut-off text and generic openings, catches most of the garbage before an audience sees it. The cost is seconds; the saved reputation is real.\n\nThree: a content fingerprint. Keep a small hash of everything you have published and check new drafts against it. Duplicates are the fastest way to look like a bot, and this is a ten-line fix.\n\nFour: a fail-open design. When a tool errors, skip that run and continue, instead of crashing the whole flow. Pipelines that stop on first failure get abandoned within a month. Pipelines that skip and log keep running and tell you exactly what to repair.\n\nFive: a weekly digest of what ran. A short summary of posts made, posts skipped and errors seen. Read it with your morning coffee once a week. This single message replaces most dashboards people never open.\n\nNone of these require paid tools. All of them require consistency: set the trigger once, then leave it alone. The goal is not a clever system, it is a boring one that quietly does its job every single day. Start with scheduled posting today, add one script per week, and in a month your workflow will feel unfair to everyone still doing it by hand.",
+        "slug": "micro-automation-tips-small-scripts-big-hours-saved"
+>>>>>>> Stashed changes
       }
     ]
+  },
+  "topic_blocklist": {
+    "us-states-sue-openai-anthropic-and-google-to-stop-ultrahazar": 1797442694.121504
   }
 }
