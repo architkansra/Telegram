@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "devto", "detail": "live manager: broken - The post cuts off mid-sentence at \"A cron j\" in the invoice-generation section, with no ending, no trade-offs section it promised, and no closing.", "heal": "Republish the full post: finish the invoice automation paragraph, then add the promised \"what broke\" and \"what I tell clients\" sections, and end with a complete closing paragraph. Keep the same title, author, and all exi", "ts": "2026-12-15T21:56:23Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: garbled - The published post shows only interface debris and an embed script tag ('Download Context Embed View In Channel <script async src=...telegram-widget.js...> Copy') instead of the actual message text or media.", "heal": "Replace the post content with the real channel message: remove the widget script tag and the 'Download Context Embed View In Channel ... Copy' UI strings, and publish the actual readable post text (and its media/link if ", "ts": "2026-12-15T21:56:43Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 48 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:58:10Z"}
@@ -7,6 +8,8 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 51 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T22:01:12Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T22:01:20Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 53 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T22:03:37Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T22:03:46Z"}
 {"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-15T22:03:46Z"}
 {"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T22:05:18Z"}
@@ -397,4 +400,17 @@
 {"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-16T06:48:32Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T06:52:25Z"}
 {"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-16T06:53:50Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-16T07:12:32Z"}
+=======
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-16T07:06:23Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-16T07:07:14Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-16T07:11:51Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-16T07:12:49Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-16T07:13:24Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-16T07:14:39Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T07:15:16Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T07:21:51Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The draft contains a factual hallucination regarding the product name and platform: the research brief explicitly states Meta launched 'Muse AI agent  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:23:36Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): {\"verdict\": \"reject\", \"issues\": [\"Process miss: claims to be backed by 2026 research but none of the 8 cited sources relate to Pinterest, pin design,  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:26:22Z"}
+>>>>>>> Stashed changes
