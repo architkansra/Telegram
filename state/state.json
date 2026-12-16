@@ -2,69 +2,14 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
   "last_run": {
-    "devto": 1797451404.8443563,
-    "bluesky": 1797451404.8443563,
-    "mastodon": 1797451404.8443563,
-    "nostr": 1797451404.8443563,
-    "hashnode": 1797451404.8443563,
-    "pinterest": 1797451404.8443563,
-    "medium": 1797451429.4372134,
-    "telegram_channel": 1797451429.4372134,
-    "affiliate_deals": 1797451429.4372134,
-    "telegraph": 1797451429.4372134,
-    "stars_paid_media": 1797451429.4372134,
-    "wordpress": 1797451429.4372134,
-    "buttondown": 1797451468.568326,
-    "star_subscriptions": 1797451468.568326,
-    "suggested_posts": 1797451468.568326,
-    "ads_revenue": 1797451468.568326,
-    "teepublic": 1797451468.568326,
-    "itchio": 1797451468.568326,
-    "apify": 1797451486.863189,
-    "rapidapi": 1797451486.863189,
-    "github_sponsors": 1797451486.863189,
-    "mini_app": 1797451486.863189
+    "devto": 1797452610.1280372,
+    "bluesky": 1797452610.1280372,
+    "mastodon": 1797452610.1280372,
+    "nostr": 1797452610.1280372,
+    "hashnode": 1797452610.1280372,
+    "pinterest": 1797452610.1280372
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section"
-=======
-  "last_run": {},
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
-    "until": 1797472956.1490498,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest"
-    ]
-  },
-  "content_hashes": {
-    "devto": []
-  },
-  "posted_slugs": {
-    "devto": []
-  },
-  "ready_queue": {
-    "devto": [
-      {
-        "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
-        "content": "# Google\u2019s $1 Billion FTC Settlement: A New Era of Control for Schools and Parents\n\nIf you are an educator or a parent worried about AI tools creeping into your child\u2019s classroom, you now have a concrete lever to pull. Google has agreed to a landmark settlement with the Federal Trade Commission (FTC) that includes a **$1 billion payment** and, crucially for the education sector, the right for schools to **opt out of AI modes** in Google\u2019s educational products.\n\nThis isn\u2019t just about money; it\u2019s about control. Here is what the settlement means for schools, parents, and the future of AI in education, updated for the current landscape in December 2026.\n\n## The Core of the Settlement\n\nThe FTC\u2019s complaint alleged that Google used deceptive practices to gather student data to train its AI models, violating the Children\u2019s Online Privacy Protection Act (COPPA). The resulting agreement, which remains a live and active enforcement action as of December 2026, has two major components:\n\n1.  **$1 Billion Penalty:** Google will pay the largest fine in FTC history for violating COPPA.\n2.  **Parental and School Controls:** Google must provide clear ways for schools and parents to control how AI features are used in Google Workspace for Education.\n\n## What Schools Can Opt Out Of\n\nThe most significant part of this deal for educators is the **opt-out mechanism**. Google is required to give schools the ability to disable AI-generated features in their Google Workspace for Education accounts. This includes:\n\n*   **AI-powered writing assistants** (like the AI features in Google Docs).\n*   **Smart Compose** and other predictive text features.\n*   **AI-driven search results** within Google Workspace.\n\n### How It Works in Practice\n\n1.  **School Administrators Set the Policy:** District IT admins can now choose to disable AI features at the district or school level.\n2.  **Parents Can Also Opt Out:** Even if a school allows AI, parents can individually opt their children out of AI features.\n3.  **Clear Notifications:** Google must clearly notify users when AI is being used to generate content or analyze data.\n\n## Why This Matters for Educators\n\nFor years, educators have been divided on AI. Some see it as a powerful tool for personalization and efficiency; others worry about academic integrity, data privacy, and the quality of AI-generated content. This settlement gives schools the **technical and legal backing** to make that choice without fearing Google will force AI on them.\n\n### The Trade-Off\n\nWhile the opt-out is a win for privacy advocates, it\u2019s not without trade-offs. If a school opts out, they lose access to some of the efficiency gains AI can provide. For example, teachers might spend more time manually editing student essays instead of using AI to suggest improvements. However, for districts concerned about data privacy or those who want to ensure students are developing critical thinking skills without AI assistance, this is a necessary step.\n\n## The Broader Context: A Shifting Landscape\n\nThis settlement does not happen in a vacuum. As of December 2026, the regulatory environment for AI is more complex than ever.\n\n*   **State-Level Action:** Several US states have sued major AI providers, including OpenAI, Anthropic, and Google, arguing that current AI models are \"ultrahazardous\" and require a moratorium on development without stricter safeguards.\n*   **Global Tensions:** Internationally, the US attitude toward AI guardrails is increasingly influenced by geopolitical dynamics, particularly regarding China. Recent high-level meetings between US and Chinese leaders have highlighted the diverging approaches to AI safety and data governance.\n*   **Cybersecurity Risks:** The rise of AI-driven attack tools has also raised concerns about tech debt and cybersecurity. Recent incidents, including a major cyberattack where AI involvement was confirmed by a principal CEO, underscore the need for robust data governance in educational settings.\n\n## What\u2019s Next?\n\nThe FTC settlement sets a precedent for how tech giants must handle student data. As AI continues to evolve, schools and parents will need to stay informed about their rights and the tools available to them. The opt-out mechanism is just the beginning; future regulations may require even more granular controls over how AI is used in education.\n\nFor now, the message is clear: **You have the power to decide how AI is used in your child\u2019s education.**",
-        "slug": "exclusive-google-to-pay-1-billion-let-schools-opt-out-of-ai-"
-      }
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-16 20:23",
-    "spent": 2,
-    "queue_posts": 1,
-    "bank_posts": 5
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
->>>>>>> Stashed changes
 }
