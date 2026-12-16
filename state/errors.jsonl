@@ -1,3 +1,12 @@
+<<<<<<< Updated upstream
+=======
+<<<<<<< Updated upstream
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 41 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T20:01:07Z"}
+{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-15T20:02:44Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post contains explicit self-referential AI metadata ('🤖 *Ye content AI agents ne khud banaya aur publish kiya.*') and repetitive, generic phrasing that breaks the illusion of a human practitioner's guide.", "heal": "Remove the AI disclosure line and the repetitive 'Membership sites' bullet; rewrite the intro to be more specific and less generic.", "ts": "2026-12-15T20:02:47Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T20:03:04Z"}
+{"type": "error", "work": "devto", "detail": "live manager: broken - The post content cuts off abruptly mid-sentence at 'A cron j', indicating the article is incomplete.", "heal": "Complete the cut-off sentence and ensure the full article is published without truncation.", "ts": "2026-12-15T20:03:05Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T20:03:26Z"}
 {"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T20:03:30Z"}
 {"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-15T20:05:06Z"}
@@ -388,6 +397,7 @@
 {"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-16T00:30:24Z"}
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T00:30:25Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T00:30:25Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-16T00:35:00Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-16T00:35:01Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-16T00:37:18Z"}
@@ -398,3 +408,9 @@
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/recycled-feeling content – headline and sub‑headline repeat phrasing from earlier draft without fresh angle; Process miss – generic filler s - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T00:50:38Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T00:53:56Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('After tra') in the final step, making the design process unusable as a final post.; Robotic/AI-sou - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T00:54:23Z"}
+=======
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-16T00:53:58Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T00:55:29Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2026-12-16T00:56:22Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-16T00:56:22Z"}
+>>>>>>> Stashed changes
