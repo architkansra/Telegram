@@ -1,17 +1,3 @@
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-16T14:45:11Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-16T14:45:11Z"}
-{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-16T14:45:11Z"}
-{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-16T14:45:11Z"}
-{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-16T14:45:11Z"}
-{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-16T14:45:11Z"}
-{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 1/6", "ts": "2026-12-16T14:45:27Z"}
-{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 2/6", "ts": "2026-12-16T14:45:27Z"}
-{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 3/6", "ts": "2026-12-16T14:45:27Z"}
-{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-16T14:45:27Z"}
-{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-16T14:45:27Z"}
-{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-16T14:45:27Z"}
-{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 1/6", "ts": "2026-12-16T14:45:47Z"}
-{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-16T14:45:47Z"}
 {"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-16T14:45:47Z"}
 {"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-16T14:45:47Z"}
 =======
@@ -398,3 +384,17 @@
 {"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The content is incomplete and cuts off mid-sentence ('hol'), making it unusable as a final post.; The tone is generic an - usi waqt remake", "ts": "2026-12-16T17:19:35Z"}
 {"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): US states sue OpenAI, Anthropic and Google to stop", "ts": "2026-12-16T17:19:46Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 2, bank total 7", "ts": "2026-12-16T17:19:48Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T17:27:48Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T17:27:48Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T17:27:48Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T17:27:48Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3433 -> 3457 chars)", "ts": "2026-12-16T17:28:49Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Incomplete output: The draft cuts off mid-sentence in the final section ('## A Con'), making it unusable as a final post - usi waqt remake", "ts": "2026-12-16T17:35:13Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-16T17:35:36Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1909 -> 1909 chars)", "ts": "2026-12-16T17:35:43Z"}
+{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-16T17:37:27Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T17:37:27Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5418 -> 5291 chars)", "ts": "2026-12-16T17:37:53Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Robotic and generic tone: The opening anecdote about the 'brilliant intern with the memory of a goldfish' is a cliché AI - usi waqt remake", "ts": "2026-12-16T17:39:04Z"}
+{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T17:39:25Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 2, bank total 4", "ts": "2026-12-16T17:39:25Z"}
