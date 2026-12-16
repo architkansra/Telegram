@@ -1,3 +1,60 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-16T09:19:17Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Enterprise Signals - OpenAI) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:21:23Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-16T09:25:14Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:26:28Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Trump says US attitude to AI guardrails depends on China as ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:28:44Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T09:29:59Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Trump open to AI guardrails, but only with China as other le) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:31:40Z"}
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: The Workers Teaching AI How to Run a Factory - WSJ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:33:04Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T09:33:34Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T09:34:04Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T09:34:34Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T09:35:37Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-16T09:35:56Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T09:37:04Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-16T09:38:36Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T09:38:36Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-16T09:39:32Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-16T09:39:33Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-16T09:39:33Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T09:41:06Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-16T09:41:06Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-16T09:42:36Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-16T09:42:36Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-16T09:42:38Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-16T09:44:28Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T09:50:42Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The excerpt cuts off mid-sentence ('intermediate represe') and mid-thought, making it an incomplete and unusable output for a final post gate check.;  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:51:07Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The draft presents a specific, factual narrative (Meta launching 'Muse' in India, removing third-party agents) that is not supported by the provided r - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:54:32Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T10:05:07Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T10:05:39Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-16T10:05:49Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-16T10:11:14Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T10:11:14Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-16T10:16:50Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-16T10:16:50Z"}
+{"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T10:16:56Z"}
+{"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T10:16:57Z"}
+{"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T10:16:57Z"}
+{"type": "error", "work": "brain", "detail": "apillmfree: HTTP 429", "heal": "", "ts": "2026-12-16T10:17:01Z"}
+{"type": "error", "work": "social", "detail": "social post gate dono baar reject: Generic filler: The post claims 'OpenAI’s new enterprise signals are live' but provides no specific details from the res", "heal": "agli cycle fresh topic auto-try karegi", "ts": "2026-12-16T10:18:08Z"}
+{"type": "error", "work": "pages", "detail": "overrides commit fail: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail devto: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail hashnode: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail pinterest: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegraph: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail wordpress: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail bluesky: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail medium: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail mastodon: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail nostr: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail buttondown: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegram_channel: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail stars_paid_media: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "managers", "detail": "report commit fail star_subscriptions: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail suggested_posts: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail ads_revenue: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:19:16Z"}
@@ -307,6 +364,7 @@
 {"type": "error", "work": "managers", "detail": "report commit fail telegraph_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T11:23:18Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail wordpress_post: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T11:23:18Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-16T11:23:44Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-16T11:23:58Z"}
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-16T11:23:58Z"}
 {"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T11:24:04Z"}
@@ -398,3 +456,41 @@
 {"type": "error", "work": "managers", "detail": "report commit fail radar: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T11:44:34Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail pinterest_design_pin: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T11:44:34Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T11:44:41Z"}
+=======
+=======
+{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-16T11:06:24Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T11:11:08Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence ('I re'), making it an incomplete and unusable output for a final post gate check.; The research integration is generi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T11:11:42Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T11:14:26Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-16T11:18:50Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Meta launches Muse AI agent in India, days after booting riv) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T11:19:22Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T11:20:24Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T11:21:26Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T11:22:29Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T11:22:59Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T11:23:29Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T11:23:59Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T11:24:22Z"}
+{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-16T11:24:23Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T11:25:38Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-16T11:25:42Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T11:25:42Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-16T11:25:43Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T11:25:43Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-16T11:28:07Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-16T11:28:22Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-16T11:29:27Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T11:29:44Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-16T11:30:34Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-16T11:31:45Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-16T11:31:45Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-16T11:31:56Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-16T11:32:22Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T11:33:27Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-16T11:33:28Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-16T11:34:01Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T11:34:01Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-16T11:34:01Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The description lists topics (e.g., 'Big moves from OpenAI and Microsoft') without citing the spec - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T11:46:39Z"}
+>>>>>>> Stashed changes
