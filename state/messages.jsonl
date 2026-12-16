@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 {"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-16T05:18:56Z"}
 {"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 1/6", "ts": "2026-12-16T05:23:15Z"}
 {"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 2/6", "ts": "2026-12-16T05:23:15Z"}
@@ -6,6 +7,8 @@
 {"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 4/6", "ts": "2026-12-16T05:23:16Z"}
 {"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 5/6", "ts": "2026-12-16T05:23:16Z"}
 {"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 6/6", "ts": "2026-12-16T05:23:16Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 1/6", "ts": "2026-12-16T05:23:33Z"}
 {"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 2/6", "ts": "2026-12-16T05:23:33Z"}
 {"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 3/6", "ts": "2026-12-16T05:23:33Z"}
@@ -402,6 +405,7 @@
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T08:52:10Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T08:52:10Z"}
 {"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T08:52:10Z"}
+<<<<<<< Updated upstream
 =======
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T08:33:13Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T08:33:13Z"}
@@ -426,4 +430,13 @@
 {"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The content is cut off mid-sentence ('generate 10–20 v'), making it an incomplete and unusable output for a final post.; - usi waqt remake", "ts": "2026-12-16T09:14:34Z"}
 {"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-16T09:14:50Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 0, bank total 5", "ts": "2026-12-16T09:14:50Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T09:09:23Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T09:09:24Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T09:09:24Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T09:09:24Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5399 -> 4384 chars)", "ts": "2026-12-16T09:11:29Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4597 -> 4383 chars)", "ts": "2026-12-16T09:20:01Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 0, bank total 2", "ts": "2026-12-16T09:21:23Z"}
 >>>>>>> Stashed changes
