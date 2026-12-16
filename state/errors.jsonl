@@ -1,3 +1,16 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "managers", "detail": "report commit fail dev_to_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:28:58Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail hashnode_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:28:58Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail pinterest_design_pin: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:28:58Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegraph_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:28:58Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail wordpress_post: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:28:58Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail state: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:28:58Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail social: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:28:58Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail auditor: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:28:58Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegram: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:28:58Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail blog_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:28:58Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T12:29:07Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T12:30:07Z"}
 {"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-16T12:30:37Z"}
@@ -385,6 +398,7 @@
 {"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T13:46:49Z"}
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-16T13:47:19Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-16T13:46:11Z"}
 {"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-16T13:46:27Z"}
@@ -398,3 +412,9 @@
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T13:54:56Z"}
 >>>>>>> Stashed changes
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T13:58:06Z"}
+=======
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-16T13:48:36Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Meta launches Muse AI agent in India, days after booting riv) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T13:48:39Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-16T13:53:42Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Burnham warns AI-led cyber attacks could target bank account) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T13:56:33Z"}
+>>>>>>> Stashed changes
