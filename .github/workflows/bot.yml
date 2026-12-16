@@ -40,6 +40,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Ensure WordPress privacy policy page (Pinterest reapply)
+        continue-on-error: true
+        run: python setup_privacy_page.py
+        env:
+          WORDPRESS_SITE_URL: ${{ secrets.WORDPRESS_SITE_URL }}
+          WORDPRESS_ACCESS_TOKEN: ${{ secrets.WORDPRESS_ACCESS_TOKEN }}
       - name: Warm-up stores (queue + bank top-up)
         continue-on-error: true
         run: python warmup.py
@@ -147,6 +153,9 @@ jobs:
           POSTING_WEBHOOK_URL: ${{ secrets.POSTING_WEBHOOK_URL }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          MASTODON_BASE: ${{ secrets.MASTODON_BASE }}
+          NOSTR_NSEC: ${{ secrets.NOSTR_NSEC }}
           SHOP_LINK: ${{ secrets.SHOP_LINK }}
           SHOP_STARS: ${{ secrets.SHOP_STARS || '350' }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
@@ -189,6 +198,14 @@ jobs:
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
           RAPIDAPI_OWNER_ID: ${{ secrets.RAPIDAPI_OWNER_ID }}
           MINI_APP_URL: ${{ secrets.MINI_APP_URL }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          LINKUP_API_KEY: ${{ secrets.LINKUP_API_KEY }}
+          SERPSEARCH_API_KEY: ${{ secrets.SERPSEARCH_API_KEY }}
+          PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
+          QSTASH_TOKEN: ${{ secrets.QSTASH_TOKEN }}
       - name: Commit state
         run: |
           git config user.name "earning-bot"

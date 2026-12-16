@@ -11,6 +11,7 @@
 | [ ] | **PINTEREST_TOKEN re-auth** | Pinterest developer app → naya long-life token → GitHub Secrets update | token 12-10 ko mara; re-auth pe isko AMAR banao (refresh-token flow) |
 | [ ] | **MEDIUM_TOKEN** add karo | medium.com → Settings → Integration tokens → GitHub Secrets `MEDIUM_TOKEN` | Day-2 poster ka gate |
 | [ ] | **MASTODON_TOKEN + MASTODON_BASE** add karo | mastodon.social → Preferences → Development → new app → GitHub Secrets | Day-2 poster ka gate |
+| [ ] | **Trend Engine search keys** (R242, optional but recommended) | GitHub Secrets me ye 8 daalo (jo mile, jitne mile — sab optional): `TAVILY_API_KEY`, `BRAVE_API_KEY`, `EXA_API_KEY`, `FIRECRAWL_API_KEY`, `LINKUP_API_KEY`, `SERPSEARCH_API_KEY`, `PARALLEL_API_KEY`, `QSTASH_TOKEN` (qstash queue hai, search nahi — rakhna ho to) | bina keys Trend Engine khali chalega (crash nahi); keys dalté hi radar/suggestion feeds me live search topics aa jayenge |
 | [ ] | **telegramgroups.co retry** | unki maintenance khatam hone pe channel submit | directory #1, paused tha |
 | [ ] | **Digital product UPLOAD karo** (draft READY ✅) | `products/zero-cost-ai-earning-guide/` me GUIDE + SHOP_LISTING + TELEGRAM_LAUNCH_POST ready — adminhub Shop/Gumroad pe upload karo, price ₹99 launch, Telegram post me [AAPKA_SHOP_LINK_YAHAN] badlo | sirf upload tera kaam, baaki sab taiyar |
 | [ ] | **Day-3: Meta app** (Threads/Instagram/FB) | developers.facebook.com → app banao → keys GitHub Secrets me | 3 channels ek app se |

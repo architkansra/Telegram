@@ -209,14 +209,64 @@ def _mark_brain_timeout(name: str) -> None:
     _save_cooldowns()
 
 
+def _clean_header_value(value: str) -> str:
+    """R241b: CSV-imported keys/models me \r\n aata hai - httpx LocalProtocolError deta hai (139x/run)."""
+    return " ".join(str(value).replace("\r", " ").replace("\n", " ").split())
+
+
 def _mark_brain_status(name: str, status_code: int) -> None:
     if status_code in _QUOTA_STATUSES:
+        _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_QUOTA_COOLDOWN_S
+    elif status_code in {401, 403}:
         _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_QUOTA_COOLDOWN_S
     elif status_code in _RATE_LIMIT_STATUSES:
         _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
     else:
         _BRAIN_COOLDOWN[name] = time.time() + _BRAIN_COOLDOWN_S
     _save_cooldowns()
+
+
+_DEAD_MODELS_FILE = os.path.join(str(getattr(config, "STATE_DIR", "state")), "dead_models.json")
+_DEAD_MODELS: dict = {}
+_MODEL_DEAD_S = 24 * 3600
+
+
+def _load_dead_models() -> None:
+    try:
+        with open(_DEAD_MODELS_FILE, encoding="utf-8") as handle:
+            data = json.load(handle)
+        now = time.time()
+        for key, until in (data or {}).items():
+            try:
+                if float(until) > now:
+                    _DEAD_MODELS[key] = float(until)
+            except (TypeError, ValueError):
+                continue
+    except (OSError, ValueError):
+        pass
+
+
+def _model_dead(model: str) -> bool:
+    until = _DEAD_MODELS.get(model)
+    if not until:
+        return False
+    if float(until) < time.time():
+        _DEAD_MODELS.pop(model, None)
+        return False
+    return True
+
+
+def _mark_model_dead(model: str) -> None:
+    _DEAD_MODELS[model] = time.time() + _MODEL_DEAD_S
+    try:
+        os.makedirs(os.path.dirname(_DEAD_MODELS_FILE) or ".", exist_ok=True)
+        with open(_DEAD_MODELS_FILE, "w", encoding="utf-8") as handle:
+            json.dump(_DEAD_MODELS, handle)
+    except OSError:
+        pass
+
+
+_load_dead_models()
 
 
 def _content(payload: dict) -> str:
@@ -344,11 +394,13 @@ async def _openrouter(messages: list, temperature: float, max_tokens: int) -> st
     try:
         async with httpx.AsyncClient(timeout=90) as client:
             for model in OPENROUTER_MODELS:
+                if _model_dead(model):
+                    continue
                 try:
                     response = await client.post(
                         OPENROUTER_URL,
                         headers={
-                            "Authorization": f"Bearer {config.OPENROUTER_API_KEY}",
+                            "Authorization": f"Bearer {_clean_header_value(config.OPENROUTER_API_KEY)}",
                             "HTTP-Referer": "https://github.com/architkansra/Telegram",
                             "X-Title": "Saanchit Agents",
                         },
@@ -369,7 +421,8 @@ async def _openrouter(messages: list, temperature: float, max_tokens: int) -> st
                 if response.status_code == 200:
                     return _content(response.json())
                 if response.status_code in (400, 404):
-                    logging.warning("openrouter model %s unavailable (%s), next", model, response.status_code)
+                    _mark_model_dead(model)
+                    logging.warning("openrouter model %s unavailable (%s) - 24h bench, next", model, response.status_code)
                     continue
                 import errorbox
 
@@ -665,7 +718,8 @@ async def _generic_brain(name: str, url: str, key: str, model: str, messages: li
     try:
         headers = {"Content-Type": "application/json"}
         if key:
-            headers["Authorization"] = f"Bearer {key}"
+            headers["Authorization"] = f"Bearer {_clean_header_value(key)}"
+        model = _clean_header_value(model)
         async with httpx.AsyncClient(timeout=90) as client:
             response = await client.post(
                 url,
@@ -1130,9 +1184,12 @@ async def _rotated_head(messages: list, temperature: float, max_tokens: int) -> 
     if not _cooldown_ok(name):
         return ""
     try:
-        return await _BRAIN_CALLS[name](messages, temperature, max_tokens) or ""
+        text = await _BRAIN_CALLS[name](messages, temperature, max_tokens) or ""
+        _record_call(name, ok=bool(text))
+        return text
     except Exception as exc:
         logging.warning("rotated head fail (%s): %s", name, type(exc).__name__)
+        _record_call(name, ok=False)
         return ""
 
 

@@ -7,6 +7,7 @@ import re
 import os
 import time
 from datetime import datetime, timezone
+from urllib.parse import quote
 
 import httpx
 
@@ -62,7 +63,7 @@ async def commit_draft(job: str, slug: str, content: str) -> str:
     stamp = datetime.now(timezone.utc).strftime("%H%M%S")
     path = f"drafts/{job}/{date}-{stamp}-{slug}.md"
     encoded = base64.b64encode(content.encode()).decode()
-    url = f"https://api.github.com/repos/{config.GITHUB_REPO}/contents/{path}"
+    url = f"https://api.github.com/repos/{config.GITHUB_REPO}/contents/{quote(path, safe='/')}"
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     body = {
         "message": f"draft archive: {job}",
@@ -1378,7 +1379,7 @@ async def _commit_binary(path: str, data: bytes, label: str) -> str:
     if not token:
         return ""
     encoded = base64.b64encode(data).decode()
-    url = f"https://api.github.com/repos/{config.GITHUB_REPO}/contents/{path}"
+    url = f"https://api.github.com/repos/{config.GITHUB_REPO}/contents/{quote(path, safe='/')}"
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     body = {"message": f"draft archive: {label}", "content": encoded, "branch": config.GITHUB_BRANCH}
     try:
@@ -1539,7 +1540,7 @@ async def commit_site_file(path: str, content: str) -> bool:
     if not token:
         return False
     encoded = base64.b64encode(content.encode()).decode()
-    url = f"https://api.github.com/repos/{config.GITHUB_REPO}/contents/{path}"
+    url = f"https://api.github.com/repos/{config.GITHUB_REPO}/contents/{quote(path, safe='/')}"
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     body = {"message": f"site update: {path}", "content": encoded, "branch": config.GITHUB_BRANCH}
     try:
@@ -1657,5 +1658,8 @@ EXECUTORS = {
     "medium": exec_medium,
     "mastodon": exec_mastodon,
     "nostr": exec_nostr,
+    "suggested_posts": exec_telegraph,
+    "ads_revenue": exec_telegraph,
+    "github_sponsors": exec_telegraph,
 }
 DRAFT_EXECUTOR = exec_draft

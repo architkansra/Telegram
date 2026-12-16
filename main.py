@@ -80,6 +80,75 @@ task_counter = {"n": 0}
 _trackers = {}
 
 
+def _owner_chat_ids() -> set:
+    owners = set()
+    primary = load_chat_id()
+    if primary is not None:
+        try:
+            owners.add(int(primary))
+        except (TypeError, ValueError):
+            pass
+    state = state_store.load()
+    if state.get("chat_id"):
+        try:
+            owners.add(int(state["chat_id"]))
+        except (TypeError, ValueError):
+            pass
+    return owners
+
+
+def _is_owner(update) -> bool:
+    chat = getattr(update, "effective_chat", None)
+    if chat is None or getattr(chat, "id", None) is None:
+        return False
+    owners = _owner_chat_ids()
+    if not owners:
+        return False
+    try:
+        return int(chat.id) in owners
+    except (TypeError, ValueError):
+        return False
+
+
+def _is_owner_press(query) -> bool:
+    user = getattr(query, "from_user", None)
+    owners = _owner_chat_ids()
+    if not owners:
+        return False
+    if user is None or getattr(user, "id", None) is None:
+        return False
+    try:
+        return int(user.id) in owners
+    except (TypeError, ValueError):
+        return False
+
+
+async def _reject_stranger(update) -> None:
+    import errorbox
+
+    chat = getattr(update, "effective_chat", None)
+    who = chat.id if chat is not None and getattr(chat, "id", None) is not None else "?"
+    errorbox.record_event(
+        "security", "unauthorized_command", f"chat {who} ne admin command try kiya - reject"
+    )
+    try:
+        if getattr(update, "message", None) is not None:
+            await update.message.reply_text(
+                "\U0001f512 Ye bot sirf apne owner ke commands sunta hai."
+            )
+    except Exception:
+        pass
+
+
+def _reject_stranger_button(query, bot=None) -> None:
+    import errorbox
+
+    who = getattr(getattr(query, "from_user", None), "id", "?")
+    errorbox.record_event(
+        "security", "unauthorized_button", f"user {who} ne approval button dabaya - reject"
+    )
+
+
 def _card_tag(job: str) -> str:
     return "\U0001f7e2 <b>ZERO-CLICK</b> \u2014 Yes dabao, publish automatic"
 
@@ -200,6 +269,9 @@ async def notify(proposal) -> None:
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     try:
+        if _owner_chat_ids() and not _is_owner(update):
+            await _reject_stranger(update)
+            return
         save_chat_id(update.effective_chat.id)
         await update.message.reply_text(
             "Bot live. Agents are running 24/7.\n"
@@ -223,6 +295,10 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def pending(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         ids = approval_queue.pending_ids()
         if not ids:
@@ -242,6 +318,10 @@ async def pending(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         registered = ", ".join(sorted(approval_queue.pending_ids())) or "none"
         await update.message.reply_text(
@@ -257,6 +337,10 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def jobs_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         lines = [f"{name}: every {agent.interval_seconds}s" for name, agent in agents_by_name.items()]
         await update.message.reply_text(
@@ -273,6 +357,10 @@ async def jobs_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def addtopic(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         text = " ".join(context.args).strip()
         agent = agents_by_name.get("article")
@@ -291,6 +379,10 @@ async def addtopic(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def setinterval(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     if len(context.args) != 2:
         await update.message.reply_text("Usage: /setinterval <job> <seconds>")
         return
@@ -362,6 +454,10 @@ async def regenerate_after_reject(old) -> None:
 
 
 async def track_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     import errorbox
 
     try:
@@ -391,6 +487,13 @@ async def track_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def resolve_and_reply(query, action: str, proposal_id: str, bot) -> None:
+    if not _is_owner_press(query):
+        _reject_stranger_button(query)
+        try:
+            await query.answer("\U0001f512 Sirf owner approve kar sakta hai", show_alert=False)
+        except Exception:
+            pass
+        return
     import errorbox
 
     errorbox.record_event("button", proposal_id, f"{action} dabaya gaya")
@@ -437,6 +540,10 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def master_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import master as master_mod
 
@@ -449,6 +556,10 @@ async def master_cmd(update, context) -> None:
 
 
 async def reminders_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import reminder as reminder_mod
 
@@ -461,6 +572,10 @@ async def reminders_cmd(update, context) -> None:
 
 
 async def remind_add_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import reminder as reminder_mod
 
@@ -477,6 +592,10 @@ async def remind_add_cmd(update, context) -> None:
 
 
 async def remind_done_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import reminder as reminder_mod
 
@@ -496,6 +615,10 @@ async def remind_done_cmd(update, context) -> None:
 
 
 async def auditor_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import auditor as auditor_mod
 
@@ -510,6 +633,10 @@ async def auditor_cmd(update, context) -> None:
 
 
 async def processaudit_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import audit_manager as audit_manager_mod
 
@@ -533,6 +660,10 @@ async def processaudit_cmd(update, context) -> None:
 
 
 async def accountwatch_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import account_watcher as account_watcher_mod
 
@@ -556,6 +687,10 @@ async def accountwatch_cmd(update, context) -> None:
 
 
 async def livemanager_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import live_manager as live_manager_mod
 
@@ -579,6 +714,10 @@ async def livemanager_cmd(update, context) -> None:
 
 
 async def suggestions_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import suggestion_manager as suggestion_manager_mod
 
@@ -602,6 +741,10 @@ async def suggestions_cmd(update, context) -> None:
 
 
 async def manager_cmd(update, context) -> None:
+
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
     try:
         import managers as managers_mod
 
@@ -929,6 +1072,32 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         errorbox.record_error("telegram_cmd", f"/{cmd} fail (run-once): {type(exc).__name__}: {str(exc)[:120]}")
 
 
+STRANGER_MSG_CAP = 10
+
+
+def _stranger_allow(update) -> bool:
+    chat = getattr(update, "effective_chat", None)
+    if chat is None or getattr(chat, "id", None) is None:
+        return False
+    state = state_store.load()
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    entry = (
+        state.setdefault("stranger_msgs", {})
+        .setdefault(str(chat.id), {"date": today, "n": 0})
+    )
+    if entry.get("date") != today:
+        entry.update({"date": today, "n": 0})
+    if int(entry.get("n", 0)) >= STRANGER_MSG_CAP:
+        state_store.save(state)
+        errorbox.record_event(
+            "security", "stranger_rate_limited", f"chat {chat.id} ne aaj ka {STRANGER_MSG_CAP}-msg cap khatam kiya"
+        )
+        return False
+    entry["n"] = int(entry.get("n", 0)) + 1
+    state_store.save(state)
+    return True
+
+
 async def process_update(update: Update, bot) -> None:
     if update.callback_query:
         query = update.callback_query
@@ -957,6 +1126,8 @@ async def process_update(update: Update, bot) -> None:
         if text.startswith("/"):
             await _dispatch_command(update, bot, text)
         else:
+            if not _is_owner(update) and not _stranger_allow(update):
+                return
             await _maybe_lead_magnet(update, bot, text)
             await _maybe_conversion(update, bot, text)
             await _maybe_shop(update, bot, text)
@@ -1025,6 +1196,40 @@ def _save_cycle_state(state: dict, consumed_resend: list) -> None:
             pid for pid in fresh.get("resend_cards", []) if pid not in used
         ]
     state_store.save(fresh)
+
+
+def _content_changed(path: str, content: str) -> bool:
+    """R241b: same-content commits skip - 422-retry churn (48 PUT/file/cycle) khatam.
+    R245: volatile lines (Updated: HH:MM timestamps) strip karke compare - warna
+    manager reports har cycle me 'nayi' lagti thi aur 20x PUT/file hote the (55-min killer)."""
+    import hashlib
+
+    normalized = re.sub(
+        r"Updated: \d{1,2}:\d{2}(:\d{2})?(\s*IST)?",
+        "Updated: <t>",
+        str(content),
+    )
+    normalized = re.sub(
+        r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})?",
+        "<t>",
+        normalized,
+    )
+    cache_path = os.path.join(config.STATE_DIR, "commit_cache.json")
+    digest = hashlib.sha256(f"{path}:{normalized}".encode()).hexdigest()
+    try:
+        with open(cache_path, encoding="utf-8") as handle:
+            cache = json.load(handle)
+    except (OSError, ValueError):
+        cache = {}
+    if cache.get(path) == digest:
+        return False
+    cache[path] = digest
+    try:
+        with open(cache_path, "w", encoding="utf-8") as handle:
+            json.dump(cache, handle)
+    except OSError:
+        pass
+    return True
 
 
 async def run_once() -> None:
@@ -1161,6 +1366,13 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("shop link sync fail")
         errorbox.record_error("shop_link", f"sync crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
+    try:
+        import deal_radar as deal_radar_mod
+
+        await deal_radar_mod.run_once()
+    except Exception as exc:
+        logging.exception("deal radar fail")
+        errorbox.record_error("deal_radar", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
 
     last_run = state.get("last_run", {})
     now = time.time()
@@ -1169,9 +1381,11 @@ async def run_once() -> None:
         key=lambda a: (now - last_run.get(a.name, 0)) - a.interval_seconds,
         reverse=True,
     )
+    due_agent_count = 0
     for agent in agents:
         if now - last_run.get(agent.name, 0) < agent.interval_seconds:
             continue
+        due_agent_count += 1
         try:
             await agent.tick()
             last_run[agent.name] = now
@@ -1188,14 +1402,15 @@ async def run_once() -> None:
         except Exception as exc:
             logging.exception("mid-run state save fail")
             errorbox.record_error("state", f"mid-run state save fail: {type(exc).__name__}: {str(exc)[:120]}")
-        try:
-            import json as json_mod
-            await executors.commit_site_file(
-                "state/state.json", json_mod.dumps(state_store.load(), indent=2)
-            )
-        except Exception as exc:
-            logging.exception("mid-run state commit fail for %s", agent.name)
-            errorbox.record_error("pages", f"mid-run state commit fail: {type(exc).__name__}: {str(exc)[:120]}")
+        if due_agent_count % 8 == 0:
+            try:
+                import json as json_mod
+                await executors.commit_site_file(
+                    "state/state.json", json_mod.dumps(state_store.load(), indent=2)
+                )
+            except Exception as exc:
+                logging.exception("mid-run state commit fail for %s", agent.name)
+                errorbox.record_error("pages", f"mid-run state commit fail: {type(exc).__name__}: {str(exc)[:120]}")
     state["last_commit"] = os.getenv("GITHUB_SHA", state.get("last_commit"))
 
     state["update_offset"] = offset
@@ -1212,7 +1427,9 @@ async def run_once() -> None:
     if os.path.exists(settings.path):
         try:
             with open(settings.path, encoding="utf-8") as handle:
-                await executors.commit_site_file("state/overrides.json", handle.read())
+                overrides_content = handle.read()
+            if _content_changed("state/overrides.json", overrides_content):
+                await executors.commit_site_file("state/overrides.json", overrides_content)
         except Exception as exc:
             logging.exception("overrides commit fail")
             errorbox.record_error("pages", f"overrides commit fail: {type(exc).__name__}: {str(exc)[:120]}")
@@ -1223,9 +1440,13 @@ async def run_once() -> None:
         for rep in reports:
             try:
                 with open(rep["path"], encoding="utf-8") as handle:
-                    await executors.commit_site_file(
-                        rep["path"], handle.read()
-                    )
+                    report_content = handle.read()
+                remote_path = os.path.join("state", "managers", f"{rep['work']}.md")
+                if not _content_changed(remote_path, report_content):
+                    continue
+                await executors.commit_site_file(
+                    rep["path"], report_content
+                )
             except Exception as exc:
                 logging.exception("manager report commit fail: %s", rep["work"])
                 errorbox.record_error(
@@ -1499,6 +1720,12 @@ async def post_init(application: Application) -> None:
 
 def main() -> None:
     global application
+    if "--changes" in sys.argv:
+        import deal_radar as deal_radar_mod
+
+        result = asyncio.run(deal_radar_mod.run_once())
+        print(f"deal radar: checked {result['checked']}, changed {result['changed']}")
+        return
     if not config.TELEGRAM_BOT_TOKEN:
         raise SystemExit("TELEGRAM_BOT_TOKEN is not set. Copy .env.example to .env and fill it.")
     if "--run-once" in sys.argv:

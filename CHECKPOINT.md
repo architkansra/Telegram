@@ -1,5 +1,41 @@
 # CHECKPOINT — Telegram Earning Bot (Project Diary)
 
+## R250 PINTEREST policy-compliant (2026-12-16) — owner-approval gate
+
+**User ka case:** Pinterest API application email pe REJECT hua. Deep policy study (developer-guidelines + access-tiers official pages): Pinterest **full-autopilot pin posting mana karta hai** — "end users must specifically consider EACH action" (scheduling me bhi har pin pe human choice), spam apps not permitted, privacy policy + detailed app description = common Trial denial reasons, business account required (Sept 14 2026 ke baad personal = 403 PINNER_DATA_ACCESS_DENIED), Standard access = OAuth video demo chahiye.
+**FIX:** `Work` dataclass me `owner_approval: bool = False` field; CATALOG me sirf pinterest `owner_approval=True`; works.py ke sab 4 proposal-construction sites ab `requires_approval=self.work.owner_approval`. Flow: pin draft banta hai → Telegram pe owner ko Yes/No approval buttons → Yes pe hi exec_pin publish. Policy-compliant human-in-loop, baaki 11 accounts untouched.
+**User manual (pinterest reapply):** app description me "human-approved pin scheduler for my own business account" likhna, privacy policy page apne domain pe live karo, business account confirm, Standard ke liye OAuth video demo (Postman recording bhi chalega).
+
+## R249 (2026-12-16) — nostr/mastodon zero-post root cause FIXED
+
+**Root cause:** bot.yml me `MASTODON_TOKEN`/`NOSTR_NSEC` sirf WARMUP env block me the (lines 110/112), MAIN bot cycle env block me zero — posting cycle me keys khali pahunchti thi ("secrets missing: MASTODON_TOKEN" requirement_skip, 14:50:39). **FIX:** teen lines main cycle env me insert (MASTODON_TOKEN, MASTODON_BASE, NOSTR_NSEC). Baaki zero-post causes: medium = MEDIUM_TOKEN exist nahi (route DEAD), pinterest = token expired (ab owner-approval mode), itchio = quality gate 5/5 reject, x = executor hi nahi, apify/rapidapi/mini_app/suggested_posts/ads_revenue/github_sponsors = draft-gen 3/3 fail (brain-down windows, vaaya 403 x135, no_draft x89) — SENTINEL inpe nazar rakh raha hai.
+
+## R248 ANYTHING-API wired (2026-12-15) — goodnight000/api-anything, reads-only
+
+**User ka order:** "api-anything wali repo bhi jor do taki brains use kar sake jo chahiye ho."
+**Wire:** naya `anything_api.py` — `call(site, op, args, fields)` async subprocess wrapper (`npx -y api-anything call ... --max-tier 1`), 6h TTL cache, errorbox fail events, `radar_lines()` curated ops. **Route decision HOLDS: tier-1 (plain HTTP) READS ONLY** — reddit tier-1 403 pe tier-2 (browser) maangta hai = REJECT, reddit radar ke apne source se aata hai. `_RADAR_OPS`: hn frontPage + hn search "AI side income" + arxiv listRecent cs.AI. radar.py SOURCES me `("anything", _anything)` add — research_brief → trending_topics → ab 8 sources (news/hn/trends/reddit/devto/github/trendkeys/anything). Brains (llm.py research_brief) ke paas ab 122 sites ka catalog open hai via import.
+**Live-verified locally:** HN se "AI Side Hustle Revolution", "Ask HN: How are you building side income streams with AI?" jaisi ICP-gold lines aa rahi hain. Tests: cache, tier guard, radar wiring — pass.
+
+## R247 SENTINEL (2026-12-15, latest commit) — God-Eye error-hunter LIVE
+
+**User ka order:** Studio nahi — bot ke APNE 33 brains milke har 20 min errors dekhen, ek decision pe aake jad se fix karen, Telegram pe "found this error + resolved it" aaye 24/7.
+
+**Sentinel.py flow:** errors.jsonl scan (last_ts ke baad) → dedupe (same digest 2+ baar = skip) → group (max 10) → llm.council() sab brains independent JSON verdict (root_cause + fix_type safe|patch|manual + fix_action + patch) → _majority() tally → apply:
+- **safe** = brain 1h cooldown (llm._mark_brain_fail) YA work interval +30min (state/overrides.json, reversible) → direct apply
+- **patch** = unified diff ≤120 lines, .github/|secret|token|NSEC reject → sentinel/auto-fix-<ts> branch → draft PR → Telegram link
+- **manual** = owner message with root cause
+- Daily summary UTC din ka pehla run. Guards: council gap 60 min, max 1 fix/run.
+
+**sentinel.yml:** cron */20, permissions contents+pull-requests+actions write, concurrency sentinel, pip install -r requirements.txt (import main needs python-telegram-bot), STATE_DIR=state-sentinel.
+
+**security-audit methodology wired (cloudflare/security-audit-skill):** (1) confidence gate — council verdict me `confidence: confirmed|needs_validation`; needs_validation majority ya missing confidence = koi fix nahi, sirf manual report; (2) root_cause evidence-bound (error-log lines se, guess nahi); (3) `_second_check()` — safe/patch apply se pehle fresh council verify vote, majority-no ya council-down = fix drop; (4) patch prompt = smallest effective fix (last trusted decision point, generic hardening nahi).
+
+**FULL POWER (R247c):** **THREAT-MODEL.md repo root pe** (skill ka format, threat-model-format: 1) — principals P1-P4 (owner/buyer/stranger/CI), assets A1-A5 (secrets, revenue state, admin control, reputation, quota), WANTED W1-W6 (admin bypass, secret leak, BUY funnel logic, injection, CI abuse, resource exhaustion), NOT-WANTED N1-N3 (post quality, DM text abuse, third-party platform bugs), validation V1-V3, surfaces S1-S3. Sentinel `_threat_focus()` isko padh ke council prompt me dalta hai (WANTED 500c + NOT-WANTED 250c cap) — brains ab owners' priorities pe hunt karte hain. Severity anchors + attack-class hints (W1-W6 mapped classes) bhi prompt me; verdict me `severity` field — **sirf confirmed pe** (needs_validation = severity none), tally majority se, Telegram message + recommendations.jsonl dono me.
+
+**Tests:** py_compile + 6 logic tests pass (majority tally, grouping, dedupe threshold, patch guards, Settings instance safe-action 1800→3600s). Gotcha fixed: settings module-level get nahi hai — Settings() instance chahiye. Council gap me last_ts update SHIFTED to post-council (warna gap-window errors council tak pahunchti hi nahi).
+
+**Pending verify:** pehla sentinel cron run (gh workflow run 403, dispatch nahi kar sakte) — R245 wala bot run 49648063225 bhi 55min me cancelled hua (superseded), R245 duration-fix abhi bhi pending verify.
+
 ## >>> SESSION HANDOFF (2026-12-15, ~11:00 UTC) - NAYA SESSION YAHI SE SHURU KARE <<<
 
 **Repo/branch:** architkansra/Telegram, branch `vibe/telegram-earning-bot-3c4ce3` (main pe synced). Latest R241 fix sha: 9f37cc02 (baad me bot autocommits aage badh sakte hain - main sha gh api se verify karo, cached mat maano).
@@ -4952,3 +4988,83 @@ EVOLVE ROUND flow:
 4. Agli Evolve Round me progress dikhao.
 
 Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
+
+## R241b - 55-MIN KILLER KA ASLI COST MODEL + 4 FIXES (2026-12-15, log-autopsy se)
+
+**Autopsy (cancelled run 49578372672, 55m18s):** warmup 13m + main cycle 42m. Cycle ke andar:
+- ~250 successful brain POSTs (live-peek/repair/gates) = asli kaam
+- openrouter 93x 404 (3 dead models HAR call pe retry) + LocalProtocolError 139x (dream/electronhub/freeai header me \r\n - CSV keys) + modelscope 14x/vaaya 7x/router9 3x 403 (cooldown-class me nahi) + 1584 GitHub contents calls (managers reports + overrides har cycle commit, 422-retry churn fill-engine race se)
+- manager-report commits poore cycle me phaile (24 batches) - har ek slow contents API
+
+**4 fixes:**
+1. llm.py `_clean_header_value()` - key/model sanitize (LocalProtocolError khatam)
+2. llm.py dead-model cache (`state/dead_models.json`, 24h) - openrouter 404/400 model bench; 401/403 ab 6h bench (_mark_brain_status)
+3. main.py `_content_changed()` - manager reports + overrides changed-only commit (1584 calls -> ~changed-only)
+4. main.py mid-run state.json commit har 3rd agent-tick (24 -> 8 commits, race churn 72 -> 24 calls)
+
+**Verify (pending):** agli bot run COMPLETE ho (conclusion success), duration < 45min, heartbeat fresh; openrouter 404 count near-0, LocalProtocolError 0, contents calls < 200/cycle.
+
+## R242 (2026-12-15) — TREND ENGINE + DEAL RADAR (roadmap ka dono item wire)
+
+**TREND ENGINE (`trend_engine.py`)** — 7 search-provider lane jo LLM nahi, sirf search:
+- tavily (POST api.tavily.com/search, topic=news), brave (X-Subscription-Token, freshness=pw), exa (x-api-key), firecrawl (v1→v2 fallback), linkup (outputType=searchResults), serpsearch + parallel (endpoints unverified — live log me event milega, fail = graceful skip, crash nahi)
+- qstash jaan-boojh ke SKIP (queue hai search nahi — galat use spam karta; ek baar note-event, phir silent)
+- 3 money/AI queries fan-out, 6h TTL cache (state/trend_engine/latest.json + daily jsonl), dedupe (>25 char, 60-char key)
+- **radar.py SOURCES me `trendkeys` source merge** → trending_topics → works._produce ke pools + suggestion_manager market_update brief me AUTO-FLOW (koi extra wiring nahi)
+- keys missing = sources -1, khali return, koi crash nahi
+
+**DEAL RADAR (`deal_radar.py`)** — product/deal page change-watch:
+- 4 public pages: Amazon.in goldbox, AppSumo deals, itch.io sales, Product Hunt
+- fingerprint = ETag/Last-Modified header, warna body-hash (20KB) — cheap HEAD-level change detect
+- change pakda → `state/deal_radar/drafts.jsonl` me draft (7-day TTL) + event
+- **works.py affiliate_deals hook**: deal drafts topic-pool me sabse PEHLE (slug-taken filter ke saath)
+- main.py run_once cycle me auto (errorbox-guarded) + standalone `python main.py --changes` CLI (token ki zarurat nahi)
+
+**config.py** += TAVILY/BRAVE/EXA/FIRECRAWL/LINKUP/SERPSEARCH/PARALLEL/QSTASH (+alias fallback names, QSTASH_TOKEN||QSTASH_API_KEY). **bot.yml** main-cycle env += 8 secret lines (warmup block nahi — usse zarurat nahi). **MANUAL_ONCE.md** += 8 secrets ki open line (sab optional, bina keys khali-chalna safe).
+
+**Tests**: py_compile 6 files OK; no-key run (topics 0, sources -1, no crash); live-net deal radar sandbox run (2/4 pages 200 — GitHub runner pe zyada khulenge); fingerprint hdr/body dono; dedupe logic; test-state git-restore kiya (koi fake state commit nahi).
+
+**Pending verify (agli bot run)**: trendkeys event (keys dali ya missing), affiliate_deals me deal_radar_topic event (jab page change ho), trend_engine daily jsonl bane.
+
+## R243 (2026-12-15) — SECURITY AUDIT (cloudflare/security-audit-skill methodology) — 2 fixes
+
+**Audit**: cloudflare/security-audit-skill (⭐88k) ka advise.cjs + plan-units.cjs chalaya — 9 units, 62 files, 79 routes. Sandbox = disposable container (skill ki requirement poori). Saare units khud review kiye (koi sub-agent nahi): dangerous-pattern sweep (eval/exec/pickle/shell=True/yaml.load — sirf safe_load, list-form subprocess — clean), secret-leak sweep (keys headers me, errorbox truncates — clean), git ops (fixed paths — clean), state_store/settings (atomic os.replace + corrupt backup — clean).
+
+**FINDING #1 (HIGH — FIX HO GAYA): Telegram par zero authorization thi**
+- Koi bhi stranger bot username dekh ke `/addtopic` (content poison), `/setinterval article 60` (50x posting → platform ban + quota burn), `/start` (owner ka chat_id hijack → proposals/approvals/BUY notifications stranger ko), `/pending` (content leak), aur **Yes/No approval buttons** (full posting control) daba sakta tha. Polling + run-once dono paths me gate zero tha.
+- **Fix (main.py)**: `_owner_chat_id()` (config.CHAT_ID → state → chat_id file), `_is_owner(update)`, `_is_owner_press(query)`, `_reject_stranger/_reject_stranger_button` (security event ledger me log). 16/16 admin handlers + `resolve_and_reply` (donon button paths) gated. `/start` bootstrap: owner registered nahi hai to pehla /start register karta hai; registered hai to stranger reject (hijack block). BUY funnel (pre_checkout, successful_payment, _deliver_bundle, lead/conversion/shop) PUBLIC rakha — customer funnel nahi toda.
+- Tests: authz logic standalone (config priority, no-owner = sab reject, int/str compare, button press) — ALL PASS.
+
+**FINDING #2 (MEDIUM — FIX HO GAYA): executors GitHub contents URL me path unquoted tha** (commit_draft, _commit_binary, commit_site_file) — topic-se slug me special chars → URL break/injection surface. Fix: `quote(path, safe='/')` teeno URLs me.
+
+**Notes (needs_validation / hardening, abhi fix nahi)**: stranger DM text se brain-call quota burn possible (earning funnel ke liye public chhoda — per-user rate limit R244 candidate). CHAT_ID secret SET hai (proven) — isliye owner enforcement live strong hai.
+
+**Pending verify (agli bot run)**: security events sirf real strangers pe aayein; owner ke saare commands/buttons pehle jaise chalain; BUY test kaam kare.
+
+**R243 addendum (usi commit ke turant baad)**: `_owner_chat_id()` → `_owner_chat_ids()` set — config.CHAT_ID (channel ho sakta hai) + state-registered personal chat DONO owner. Warna agar CHAT_ID secret channel ID hota to owner khud apne DM commands se lockout ho jata (bricked bot edge-case). Tests: multi-owner (personal + channel dono pass, stranger fail, no-owner = sab fail) — PASS.
+
+## R244 (2026-12-15) — FULL SECURITY AUDIT PIPELINE (cloudflare/security-audit-skill, full-power run) — 2 naye fixes
+
+**Run**: skill ka poora unit-review pipeline chalaya — advise.cjs → plan-units.cjs (9 units, 62 files) → build-packet.cjs (9 packets, 19.3k lines) → attack classes (injection, access control, resource/file, crypto/secrets, AI-LLM action binding, resource exhaustion) → har unit ki deep review → findings.json (5 records) + FINAL-REPORT.md (/tmp/audit-run).
+
+**F3 (low, FIXED): stranger DM quota burn** — non-owner text pe brain calls bina limit the. Fix: `_stranger_allow()` — 10 msg/din/chat (state-persisted, date reset), owner exempt, funnel users ke liye 10/din kaafi. process_update ke public-text path pe gate. Tests: cap/reset/per-chat isolation PASS.
+
+**F4 (low, FIXED): brain usage ledger me head-call missing** — `brain()` ka pehla call `_rotated_head` se jata tha aur `_record_call` hota hi nahi tha → 40-calls/brain/day budget under-count → ek brain pe extra load. Fix: `_rotated_head` me success+fail dono pe `_record_call`. (LLM rotation accounting ab sahi.)
+
+**F5 (needs_validation)**: `_parse_verdict` bare-substring "reject" pe fire karta hai — negated phrasing ("nothing to reject") false-reject de sakta hai. Live gate events dekh ke tabhi change karenge (gate behavior risky hai bina evidence ke).
+
+**Verified clean**: injection (subprocess list-form, yaml safe_load, no eval/exec/pickle/SQL), secrets (headers me, log nahi), git argv, atomic state writes, nostr BIP340 signing, static storefront, sanitized file slugs.
+
+**Findings ledger**: /tmp/audit-run/findings.json (F1-F5, F1/F2 = R243 commits). Pending verify: stranger_rate_limited events live me aayein (sirf real flood pe), brain_load ledger ab head-calls bhi gine.
+
+## R246 (2026-15) — HAR KAAM RESOLVE (Pinterest excluded, user order)
+
+**Log autopsy (run 49625685751)**: 55-min killer ka ASLI root cause pakda — manager reports me "Updated: HH:MM" timestamp har cycle content badalta tha → `_content_changed` gate har baar True → **20x PUT/file/cycle (699 PUTs total, 45-min sirf commits)**. R241b ka gate sahi tha par volatile timestamp nigal nahi raha tha.
+
+**R245 fix (8a5c47a4f8)**: `_content_changed` ab timestamp-normalized compare karta hai (`Updated:` + ISO timestamps → `<t>`) + state.json mid-run commit 3rd → 8th agent. Test: same body+alag timestamp = no commit, body change = commit PASS.
+
+**R246 fix (ye commit)**: suggested_posts, ads_revenue, github_sponsors — teeno checklist works ka executor HI nahi tha (DRAFT_EXECUTOR = hamesha archive, kabhi publish nahi). Teeno → `exec_telegraph` (free, no-key, public page + link). Ab 3 dead lanes live.
+
+**Resolution status (Pinterest excluded)**:
+- AUTO-RESOLVED (code): suggested_posts, ads_revenue, github_sponsors (executor wire), itchio/apify/rapidapi/mini_app/affiliate_deals/stars_paid_media/star_subscriptions/article-lane (sirf 55-min killer pe atke the — R245 se cycle complete hoga), telegram_channel (repeat-flag live-manager khud theek karega)
+- USER KE 2 SECRETS BAAKI: NOSTR_NSEC (nostr lane), MASTODON_TOKEN (mastodon lane) — bina key posting IMPOSSIBLE (signing/account auth), ye code se resolve nahi ho sakta
