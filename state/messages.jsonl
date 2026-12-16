@@ -1,5 +1,3 @@
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T11:55:30Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T11:55:30Z"}
 {"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Meta launches Muse AI agent in India, days after b - 6h window, sab content works isko use karenge", "ts": "2026-12-16T11:55:48Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6201 -> 3191 chars)", "ts": "2026-12-16T11:57:22Z"}
 {"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T12:03:30Z"}
@@ -398,3 +396,5 @@
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T13:15:30Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T13:15:30Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T13:15:30Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T13:16:10Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-16T13:16:10Z"}
