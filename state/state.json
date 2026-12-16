@@ -189,10 +189,10 @@
   },
   "nostr_sk": "92f8b6d085ecb90ff770c88fc554330d11354a73cfc0050f3f52fda354260f7b",
   "warmup": {
-    "last_run": "2026-12-16 05:59",
-    "spent": 3,
+    "last_run": "2026-12-16 06:21",
+    "spent": 1,
     "queue_posts": 1,
-    "bank_posts": 6
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true
