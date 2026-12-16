@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-16T05:18:56Z"}
 {"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 1/6", "ts": "2026-12-16T05:23:15Z"}
 {"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 2/6", "ts": "2026-12-16T05:23:15Z"}
@@ -17,6 +18,8 @@
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T05:38:45Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5134 -> 3846 chars)", "ts": "2026-12-16T05:39:37Z"}
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T05:41:05Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Incomplete output: The text cuts off mid-sentence ('raising the question of wh') at the end of section 3, making it unus - usi waqt remake", "ts": "2026-12-16T05:41:56Z"}
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T05:42:18Z"}
 {"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T05:42:18Z"}
@@ -394,7 +397,33 @@
 {"type": "message", "id": "261216-082958-9c94", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Publish article: The Workers Teaching AI How to Run a Factory - WSJ", "ok": true, "detail": "", "ts": "2026-12-16T08:29:59Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-16T08:30:59Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1142 chars, full 10990 archived)", "ts": "2026-12-16T08:31:02Z"}
+<<<<<<< Updated upstream
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T08:52:10Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T08:52:10Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T08:52:10Z"}
 {"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T08:52:10Z"}
+=======
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T08:33:13Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T08:33:13Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T08:33:13Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6707 -> 5834 chars)", "ts": "2026-12-16T08:43:36Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T08:48:31Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T08:49:13Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5293 -> 4779 chars)", "ts": "2026-12-16T08:51:30Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 5", "ts": "2026-12-16T08:53:13Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T08:53:32Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T08:53:32Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T08:53:32Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5114 -> 4801 chars)", "ts": "2026-12-16T08:56:02Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete output: The article cuts off mid-sentence ('The launch, however, was preceded by a controversial platform cle - usi waqt remake", "ts": "2026-12-16T09:04:42Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T09:08:38Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4329 -> 4039 chars)", "ts": "2026-12-16T09:10:03Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T09:10:45Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T09:11:58Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The content is generic filler rather than research-based specifics; it summarizes the headlines without adding unique in - usi waqt remake", "ts": "2026-12-16T09:11:58Z"}
+{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T09:12:14Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T09:14:34Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The content is cut off mid-sentence ('generate 10–20 v'), making it an incomplete and unusable output for a final post.; - usi waqt remake", "ts": "2026-12-16T09:14:34Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-16T09:14:50Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 0, bank total 5", "ts": "2026-12-16T09:14:50Z"}
+>>>>>>> Stashed changes
