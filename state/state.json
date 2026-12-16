@@ -27,5 +27,28 @@
     "mini_app": 1797446150.2456315
   },
   "last_commit": null,
+<<<<<<< Updated upstream
   "next_action": "Read CHECKPOINT.md pending section"
+=======
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "What if sharing memory could make AI smarter? - IBM Research",
+    "until": 1797465769.5500693,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 18:48",
+    "spent": 1,
+    "queue_posts": 0,
+    "bank_posts": 6
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }
