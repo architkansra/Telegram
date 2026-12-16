@@ -1535,7 +1535,12 @@ async def _exec_teepublic_batch(proposal: Proposal, topics: list) -> str:
     return "\n".join(msg)
 
 
-async def commit_site_file(path: str, content: str) -> bool:
+_state_flush_interval = 300
+_state_flush_ts: dict = {}
+_state_pending: dict = {}
+
+
+async def _put_contents(path: str, content: str) -> bool:
     token = config.GITHUB_TOKEN
     if not token:
         return False
@@ -1561,6 +1566,27 @@ async def commit_site_file(path: str, content: str) -> bool:
 
         errorbox.record_error("pages", f"commit_site_file fail {path}: {type(exc).__name__}: {str(exc)[:120]}")
         return False
+
+
+async def flush_pending_state() -> int:
+    flushed = 0
+    for path, content in list(_state_pending.items()):
+        if await _put_contents(path, content):
+            _state_flush_ts[path] = time.time()
+            _state_pending.pop(path, None)
+            flushed += 1
+    return flushed
+
+
+async def commit_site_file(path: str, content: str) -> bool:
+    if path.startswith("state/") and not path.endswith("state.json"):
+        now = time.time()
+        if now - _state_flush_ts.get(path, 0.0) < _state_flush_interval:
+            _state_pending[path] = content
+            return True
+        _state_flush_ts[path] = now
+        _state_pending.pop(path, None)
+    return await _put_contents(path, content)
 
 
 def _pages_url() -> str:

@@ -1527,6 +1527,13 @@ async def run_once() -> None:
                 logging.exception("ledger commit fail: %s", ledger_path)
                 errorbox.record_error("pages", f"ledger commit fail {ledger_path}: {type(exc).__name__}: {str(exc)[:120]}")
     try:
+        flushed = await executors.flush_pending_state()
+        if flushed:
+            errorbox.record_event("state_flush", "cycle_end", f"{flushed} state files flush (R251 throttle)")
+    except Exception as exc:
+        logging.exception("pending state flush fail")
+        errorbox.record_error("pages", f"flush fail: {type(exc).__name__}: {str(exc)[:120]}")
+    try:
         await application.shutdown()
     except Exception as exc:
         logging.exception("telegram shutdown fail")
