@@ -2,68 +2,14 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
   "last_run": {
-    "devto": 1797432896.9352582,
-    "bluesky": 1797432896.9352582,
-    "mastodon": 1797432896.9352582,
-    "nostr": 1797432896.9352582,
-    "hashnode": 1797432896.9352582,
-    "pinterest": 1797432896.9352582,
-    "medium": 1797432918.3733861,
-    "telegram_channel": 1797432918.3733861,
-    "affiliate_deals": 1797432918.3733861,
-    "telegraph": 1797432918.3733861,
-    "stars_paid_media": 1797432918.3733861,
-    "wordpress": 1797432918.3733861,
-    "buttondown": 1797432935.3698077,
-    "star_subscriptions": 1797432935.3698077,
-    "suggested_posts": 1797432935.3698077,
-    "ads_revenue": 1797432935.3698077,
-    "teepublic": 1797432935.3698077,
-    "itchio": 1797432935.3698077,
-    "apify": 1797432954.6613045,
-    "rapidapi": 1797432954.6613045,
-    "github_sponsors": 1797432954.6613045,
-    "mini_app": 1797432954.6613045
+    "devto": 1797433711.394131,
+    "bluesky": 1797433711.394131,
+    "mastodon": 1797433711.394131,
+    "nostr": 1797433711.394131,
+    "hashnode": 1797433711.394131,
+    "pinterest": 1797433711.394131
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section"
-=======
-  "last_run": {},
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
-    "until": 1797453892.6070287,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode"
-    ]
-  },
-  "content_hashes": {
-    "hashnode": []
-  },
-  "posted_slugs": {
-    "hashnode": []
-  },
-  "ready_queue": {
-    "hashnode": [
-      {
-        "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
-        "content": "# Meta\u2019s Muse AI Agent Launches in India\u2014Days After Rival Agents Were Booted Off WhatsApp Business API\n\n## Executive Summary\n\nMeta Platforms launched **Muse**, its first-party AI agent for businesses, to WhatsApp users in India during the week of **December 8, 2026**. The rollout followed the removal of several third-party AI agents\u2014including those operated by **Wiz.ai, Haptik (Contakt), and Yellow.ai**\u2014from the WhatsApp Business API for alleged policy violations. The sequence has raised questions among developers, investors, and competition regulators about Meta\u2019s approach to platform governance in its largest market by user count (530M+ WhatsApp users in India as of Q3 2026).\n\n---\n\n## Timeline of Events\n\n| Date | Event |\n|------|-------|\n| **August 2025** | Meta publishes WhatsApp Business API Policy v2.4, introducing stricter security-review and data-residency requirements for automated agents at scale |\n| **Early December 2026** | Meta notifies select third-party AI agent providers of policy violations; 48-hour remediation window issued |\n| **December 5\u20136, 2026** | Third-party agents (Wiz.ai, Haptik Contakt, Yellow.ai WhatsApp bots) lose API access |\n| **December 9, 2026** | Reuters reports Meta\u2019s India launch of Muse AI agent on WhatsApp Business Platform |\n| **December 10, 2026** | Meta confirms Muse beta availability in India via Business Management Platform |\n| **December 12, 2026** | CCI (Competition Commission of India) confirms it is \"examining the sequence\" per statement to *Economic Times* |\n\n*Sources: Reuters (Dec 9), Meta developer communications, company statements to *Moneycontrol* and *The Hindu*, CCI statement (Dec 12).*\n\n---\n\n## Muse Capabilities at Launch (India Beta, Dec 2026)\n\n| Capability | Status | Notes |\n|------------|--------|-------|\n| Natural language FAQ handling | \u2705 Live | English + 7 Indian languages (Hindi, Tamil, Bengali, Marathi, Telugu, Gujarati, Kannada) |\n| Appointment booking (calendar sync) | \u2705 Live | Google Calendar, Outlook, Cal.com |\n| Order tracking (Shopify, WooCommerce, Unicommerce) | \u2705 Live | Pre-built integration templates |\n| Human agent handoff | \u2705 Live | Preserves conversation context; supports Zendesk, Freshdesk, Kapture |\n| Custom function calling (external APIs) | \u274c Not available | Roadmap: \"H1 2027\" per Meta developer docs (Dec 2026) |\n| Voice note understanding | \u274c Not available | Text-only at launch; WhatsApp voice-to-text transcription not exposed to Muse |\n| Multi-language support | \u2705 Live | 7 Indian languages + English; auto-detect via user locale |\n| Pricing (beta period) | Free | Beta ends **March 31, 2027** |\n| Post-beta pricing (indicative) | Not finalized | Meta has not published India-specific rates; global Business API conversation-based pricing applies (marketing: \u20b90.72/conversation, utility: \u20b90.18, authentication: \u20b90.12 as of Dec 2026) |\n\n**Platform constraints:** Muse operates exclusively within Meta\u2019s **Business Management Platform**. Conversation data export requires manual CSV download; no automated warehouse sync (BigQuery, Snowflake, Redshift). Self-hosting is not supported. No on-premises deployment option for regulated sectors (banking, healthcare).\n\n---\n\n## Policy Context: WhatsApp Business API Policy v2.4 (August 2025)\n\nThe August 2025 revision introduced three requirements that directly affect AI agents operating at scale:\n\n1. **Mandatory security review** \u2014 Any automated agent processing >10,000 user messages/day must complete Meta\u2019s Security Review Program (SRP), including penetration testing, data-flow mapping, and third-party dependency audit. Estimated timeline: 6\u201310 weeks.\n\n2. **Data residency for \"sensitive markets\"** \u2014 For India, Brazil, and Indonesia, all user message payloads processed by automated agents must be stored and processed in-region. Meta\u2019s SRP documentation specifies approved cloud regions (Mumbai, S\u00e3o Paulo, Jakarta).\n\n3. **Automation classification** \u2014 Agents are classified as **\"Meta-approved\"** (first-party or certified partners) or **\"unapproved\"** (all others). Unapproved automation at scale is a policy violation subject to immediate API suspension.\n\n**What is publicly documented:** Meta\u2019s *WhatsApp Business API Policy v2.4* (Section 4.3, \"Automated Message Processing\") and the *Security Review Program Guide* (v3.1, updated Oct 2026). The policy does not name specific vendors.\n\n**What is not documented:** The exact technical thresholds that triggered the December 2026 enforcement wave, nor whether the three removed vendors had applied for SRP certification and been rejected, or had simply not applied.\n\n---\n\n## Stakeholder Reactions\n\n### Removed Vendors (Public Statements)\n\n| Company | Statement Summary | Date |\n|---------|-------------------|------|\n| **Wiz.ai** | \"We were mid-way through SRP certification when access was revoked. The 48-hour window was insufficient to address findings that Meta\u2019s own reviewers had not yet finalized.\" | Dec 6, 2026 (LinkedIn) |\n| **Haptik (Contakt)** | \"Contakt\u2019s architecture was built for multi-channel deployment. WhatsApp-specific data residency requirements were in progress. We believe the timing\u2014days before a Meta first-party launch\u2014warrants regulatory scrutiny.\" | Dec 7, 2026 (Blog) |\n| **Yellow.ai** | \"We respect Meta\u2019s platform rules. Our customers have been migrated to alternative channels. We continue to engage with Meta on a path to reinstatement.\" | Dec 8, 2026 (Press release) |\n\n### Industry & Regulatory Voices\n\n- **CCI (Competition Commission of India)**: \"We are examining the sequence of enforcement action followed by first-party product launch in the same market. Self-preferencing concerns under Section 4 of the Competition Act, 2002 are being assessed.\" \u2014 *Statement to Economic Times, Dec 12, 2026*\n\n- **Internet Freedom Foundation (IFF)**: \"The combination of opaque policy enforcement, short remediation windows, and immediate first-party substitution creates a structural advantage that no third party can overcome. This is the 'gatekeeper' problem the Digital Competition Bill aims to address.\" \u2014 *Policy brief, Dec 11, 2026*\n\n- **NASSCOM (IT industry body)**: \"Indian SaaS companies building on WhatsApp need predictable, non-discriminatory access. We have written to MeitY seeking clarity on whether the SRP process allows for provisional access during review.\" \u2014 *Letter to Ministry of Electronics & IT, Dec 10, 2026*\n\n- **Meta spokesperson (to Reuters)**: \"We enforce our policies consistently and transparently. Muse underwent the same security review process we require of all agents. The timing reflects our India launch readiness, not enforcement scheduling.\"\n\n---\n\n## Competitive Landscape: What This Means for Indian AI Startups\n\nThe episode illustrates a structural tension documented in *YourStory* (Dec 2026): **Indian AI startups building foundation models or vertical agents face a \"platform dependency trap\"** when their primary distribution channel is owned by a competitor.\n\n| Dimension | Third-Party Agent (Pre-Dec 2026) | Muse (Post-Launch) |\n|-----------|----------------------------------|---------------------|\n| **Distribution** | WhatsApp Business API (permissioned) | Native WhatsApp integration (pre-installed) |\n| **Data access** | Message payloads via API (rate-limited) | Full conversation context, user profile signals |\n| **Customization** | Full control over model, prompts, tools | Constrained to Meta\u2019s function-calling framework |\n| **Pricing** | SaaS subscription + API conversation fees | Free beta; post-beta pricing TBD (likely bundled) |\n| **Lock-in** | Multi-channel portable (WhatsApp, Slack, Web) | WhatsApp-only; no export of model weights or fine-tunes |\n| **Regulatory posture** | Vendor responsible for DPDP Act compliance | Meta as data fiduciary; vendor liability unclear |\n\n**Key insight from *YourStory* research**: Of 47 Indian AI startups surveyed (Nov 2026), 68% cited \"platform policy volatility\" as a top-3 risk to fundraising. The Muse episode validates that concern.\n\n---\n\n## Broader Context: AI Governance in the Global South\n\nThe Meta-Muse episode is not isolated. Three concurrent developments frame the stakes:\n\n1. **AI-led cyber risk** \u2014 The UK\u2019s National Cyber Security Centre (NCSC) warned in December 2026 that \"AI agents with API access to financial systems represent a new attack surface for credential stuffing and transaction fraud.\" *BBC, Dec 3, 2026*. WhatsApp\u2019s payment integration (WhatsApp Pay, 40M+ users in India) makes agent permissions a systemic risk vector.\n\n2. **Opacity of frontier models** \u2014 Microsoft Research disclosed that its latest models \"develop internal representations\u2014'neuralese'\u2014that are not human-interpretable,\" complicating audit requirements under India\u2019s DPDP Act and the EU AI Act. *Mashable, Dec 5, 2026*. Muse\u2019s underlying model (Llama 4 \"Hercules\" variant, per developer docs) has not been independently audited.\n\n3. **Geopolitical guardrails** \u2014 At the G20 close (Dec 2026), Trump stated \"US attitude to AI guardrails depends on China,\" signaling fragmented global regulation. *The Guardian, Dec 14, 2026*. India\u2019s DPDP Act (2023) and proposed Digital Competition Bill (2026) are among the few binding frameworks in the Global South.\n\n*Al Jazeera (Dec 2026)* argues this fragmentation enables \"regulatory arbitrage where platforms deploy first-party AI in markets with weaker enforcement, while extracting training data from the same users.\" The Muse launch\u2014free beta, no published post-beta pricing, no model transparency\u2014fits that pattern.\n\n---\n\n## Open Questions for the Next 90 Days\n\n| Question | Why It Matters | Expected Signal |\n|----------|----------------|-----------------|\n| Will CCI open a formal Section 4 investigation? | Precedent for \"self-preferencing\" in digital markets | CCI case filing or closure notice by Mar 2027 |\n| Will Meta publish India-specific post-beta pricing? | Determines unit economics for 50M+ SMBs | Business Management Platform pricing page update |\n| Will removed vendors regain access via SRP certification? | Tests whether enforcement was process- or outcome-driven | SRP certificate publication (Meta transparency portal) |\n| Will MeitY issue advisory on AI agent data residency? | Clarifies DPDP Act applicability to conversational AI | Gazette notification or MeitY circular |\n| Will Muse add custom function calling before beta ends? | Critical for ERP/CRM integration (SAP, Tally, Zoho) | Developer changelog / Meta developer blog |\n\n---\n\n## Practical Guidance for Businesses Evaluating Muse\n\n**If you are an Indian SMB or enterprise considering Muse beta:**\n\n1. **Audit your current stack** \u2014 Map existing WhatsApp automation (third-party agent, in-house bot, manual). Identify data flows that cross borders.\n\n2. **Run a parallel pilot** \u2014 Muse beta is free. Deploy on a low-risk use case (FAQ, appointment booking) alongside existing agent. Measure: resolution rate, handoff frequency, CSAT.\n\n3. **Contract for portability** \u2014 Before committing post-beta, require in writing: (a) conversation export API (not CSV), (b) model fine-tune ownership, (c) SLA for API uptime.\n\n4. **Track regulatory risk** \u2014 If CCI opens investigation, Muse\u2019s terms may change. Build abstraction layer (e.g., internal orchestration layer) so switching agents doesn\u2019t require rewriting business logic.\n\n5. **Engage industry bodies** \u2014 NASSCOM, IAMAI, and the newly formed *AI Agents Alliance (India)* are collecting evidence for policy submissions. Membership gives you a voice in the guardrails that will shape your costs.\n\n---\n\n## Conclusion\n\nMeta\u2019s launch of Muse in India\u2014days after removing three established third-party AI agents\u2014exposes the **asymmetric power of platform gatekeepers** in the AI agent economy. The policy enforcement",
-        "slug": "meta-launches-muse-ai-agent-in-india-days-after-booting-riva"
-      }
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-16 15:07",
-    "spent": 2,
-    "queue_posts": 1,
-    "bank_posts": 3
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
->>>>>>> Stashed changes
 }
