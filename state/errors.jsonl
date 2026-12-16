@@ -1,4 +1,7 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:01:51Z"}
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-15T20:02:12Z"}
 {"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T20:02:12Z"}
@@ -394,7 +397,16 @@
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T01:26:43Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler: The content relies on broad, recycled AI tropes ('AI can generate a thousand designs', 'trust gap') rather than specific, actionable i - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T01:32:23Z"}
 {"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Generic, recycled phrasing without concrete research-based specifics; Lacks concrete data or citations from the provided research briefs; Robotic, AI‑ - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T01:35:36Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-16T01:49:39Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-16T01:50:10Z"}
 {"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-16T01:54:07Z"}
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T01:56:43Z"}
+=======
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Excerpt ends abruptly with an incomplete table row, indicating the full article is not fully provided and is unusable as posted.; Content relies on ge - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T01:43:14Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output – the excerpt ends abruptly mid-sentence, making the content unusable; Process miss – while some specific examples are provided, the - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T01:50:04Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-16T01:51:56Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The research brief provided (AI acceleration, EU bans, WSJ factory workers, India PM, Trump, iOS zero-day, Loop Engineering) is completely disconnecte - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T01:53:10Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Generic, recycled phrasing without concrete, research‑based specifics (e.g., repeated claims about AI as a strategic differentiator).; Incomplete sent - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T01:56:49Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-16T01:59:31Z"}
+>>>>>>> Stashed changes
