@@ -1,5 +1,3 @@
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-16T08:25:58Z"}
-{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-16T08:25:58Z"}
 {"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-16T08:25:58Z"}
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-16T08:28:57Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog report missing: file bani hi nahi", "heal": "watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo", "ts": "2026-12-16T08:30:40Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "pages", "detail": "commit fail state/errors.jsonl: HTTP 409", "heal": "", "ts": "2026-12-16T11:24:35Z"}
 {"type": "error", "work": "deal_radar", "detail": "itchio_sales: fetch fail: ReadTimeout: ", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T11:25:03Z"}
 {"type": "error", "work": "brain", "detail": "dream: HTTP 503", "heal": "", "ts": "2026-12-16T11:26:18Z"}
+{"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T11:35:25Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 35 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-16T11:35:25Z"}
