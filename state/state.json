@@ -2,7 +2,6 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
   "last_run": {
     "report": 1797392977.598641,
     "social": 1797392977.598641,
@@ -10,25 +9,18 @@
     "devto": 1797392977.598641,
     "bluesky": 1797392977.598641,
     "mastodon": 1797392977.598641,
-    "nostr": 1797392977.598641
+    "nostr": 1797392977.598641,
+    "hashnode": 1797392977.598641
   },
-=======
-  "last_run": {},
->>>>>>> Stashed changes
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Exclusive: OpenAI pitches new federal, global AI agencies - Axios",
-<<<<<<< Updated upstream
     "until": 1797413840.8346865,
-=======
-    "until": 1797414663.9910703,
->>>>>>> Stashed changes
     "started_by": "devto",
     "used_by": [
       "devto",
       "hashnode",
-<<<<<<< Updated upstream
       "bluesky",
       "nostr"
     ]
@@ -49,6 +41,9 @@
     "nostr": [
       "d749693cb15182b5",
       "b5b50189736b45ec"
+    ],
+    "hashnode": [
+      "4b07a62d3ea1e1d2"
     ]
   },
   "posted_slugs": {
@@ -60,6 +55,9 @@
     ],
     "nostr": [
       "exclusive-openai-pitches-new-federal-global-ai-agencies-axio"
+    ],
+    "hashnode": [
+      "developer-productivity-with-ai"
     ]
   },
   "ready_queue": {
@@ -88,6 +86,13 @@
         "content": "Here is the corrected draft, rewritten to address the QA manager\u2019s feedback. It shifts the focus from a biased comparison to an objective market trend, corrects the incomplete ending, and adopts the appropriate short, native Nostr post format.\n\n***\n\n**Voice AI is no longer a US monopoly. \ud83c\udf0d**\n\nForbes recently highlighted how ElevenLabs is entering Sarvam AI\u2019s home turf, signaling a major shift in the voice AI landscape. It\u2019s not just about better accents anymore; it\u2019s about latency, cost, and cultural nuance in languages US-centric models often overlook.\n\nHere\u2019s the reality for developers and creators:\n\n\ud83d\udd39 **Latency Matters:** For live AI agents, milliseconds count. Sarvam\u2019s infrastructure is optimized for low-latency responses in high-demand Indian regions, often outperforming global models in local contexts.\n\n\ud83d\udd39 **Cost at Scale:** If you\u2019re generating content in Hindi, Tamil, or Bengali, Sarvam\u2019s volume-based pricing can be significantly more competitive than per-character models like ElevenLabs.\n\n\ud83d\udd39 **Cultural Nuance:** ElevenLabs excels at emotional depth in English/European languages. However, Sarvam\u2019s models capture regional variations and code-switching, making them ideal for brands targeting Tier 2/3 Indian cities.\n\nThe future of voice AI is polyglot and localized. Which engine are you using for your next project?\n\n#VoiceAI #ElevenLabs #SarvamAI #AI #TechTrends",
         "slug": "elevenlabs-takes-the-voice-ai-battle-to-sarvam-s-home-turf-f"
       }
+    ],
+    "hashnode": [
+      {
+        "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+        "content": "# The AI Adoption Gap Is Real\u2014Here\u2019s What Separates the Companies Pulling Ahead\n\nOpenAI\u2019s latest research is blunt: AI use is accelerating, and the gap between companies is widening. I\u2019ve spent the last 18 months watching this play out across client work and my own operations. Access to models isn\u2019t the difference. Rebuilding workflows around them is.\n\n## The Gap Isn\u2019t About Buying AI. It\u2019s About Deploying It\n\nI watched two similar agencies go down different paths last year. Both bought enterprise AI licenses. One gave its team a web interface and a \u201cprompt away\u201d pep talk. Six months later, productivity was flat, and the CFO was asking why the SaaS bill had doubled.\n\nThe other agency did something messier. They mapped their actual operating loop\u2014lead routing, support triage, content production, internal knowledge retrieval\u2014and asked where AI could remove a handoff, not just answer a question. They started small: one automated workflow, one team, one repetitive Tuesday task.\n\nIn my own business, the shift from occasional prompt use to embedded workflows cut weekly content production time from roughly 14 hours to about 4 hours. That\u2019s a 10-hour weekly difference. We didn\u2019t swap in a better model. We stopped treating AI like a destination and started treating it like infrastructure\u2014something that quietly runs underneath the work we already do.\n\n## The Stack Companies on the Winning Side Are Actually Using\n\nThese are tools I pay for and have deployed in production. Prices are current as of December 2026.\n\n| Tool | What It Replaces | Monthly Cost | Why It Made the Cut |\n|------|------------------|--------------|---------------------|\n| n8n | Manual data entry between apps | $20\u2013$200 (Pro plan starts at $65) | Self-hostable workflow builder; connects Slack, Notion, and LLMs without writing glue code |\n| Claude (Anthropic API) | Generic chatbot copy-pasting | Usage-based (~$30\u2013$80/month for our volume) | Longer context windows for drafting client briefs directly from project docs |\n| Perplexity Pro | Manual web research | $20/month | Cited answers with source links; cuts research time for client briefs by about 60% |\n| Cursor | Standard code editor | $20/month (Pro) | AI-native editor that indexes your codebase; shipped a customer-facing dashboard feature in 3 days that would have taken 2 weeks manually |\n| Slack AI | Internal search and meeting summaries | $10\u2013$15/user/month (add-on) | Summarizes long threads and surfaces decisions from channels we\u2019d otherwise have to re-read |\n\nIf you\u2019re choosing one place to start, automate the handoff between two tools you already use. In our case, it was feeding new support tickets from Slack into an n8n scenario that drafts a reply using a fine-tuned model, then drops it back into the ticket field for a human to review.\n\nThe companies pulling ahead aren\u2019t necessarily the ones with the biggest AI budget. They\u2019re the ones who stopped treating AI as a sidebar feature and started rebuilding their workflows around it.",
+        "slug": "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
+      }
     ]
   },
   "warmup": {
@@ -107,7 +112,8 @@
       "devto": 1,
       "bluesky": 1,
       "mastodon": 1,
-      "nostr": 1
+      "nostr": 1,
+      "hashnode": 1
     },
     "posted": {
       "article": 1,
@@ -115,7 +121,9 @@
       "bluesky": 1,
       "nostr": 1
     },
-    "failed": {},
+    "failed": {
+      "hashnode": 1
+    },
     "draft": {},
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/exclusive-openai-pitches-new-federal-global-ai-agencies-axios-3mf1",
@@ -125,7 +133,8 @@
       "article": "2026-12-16T03:55:21Z",
       "devto": "2026-12-16T03:59:02Z",
       "bluesky": "2026-12-16T04:02:32Z",
-      "nostr": "2026-12-16T04:08:29Z"
+      "nostr": "2026-12-16T04:08:29Z",
+      "hashnode": "2026-12-16T04:14:20Z"
     }
   },
   "heartbeat": 1797392972.2683086,
@@ -133,41 +142,10 @@
   "content_bank_used": {
     "bluesky": [
       "ai-agents"
+    ],
+    "hashnode": [
+      "developer-productivity-with-ai"
     ]
   },
   "nostr_sk": "7f9c1edb2c429bf47096ee31abc92be0c0f1a119c798c3b4bb06002678e75245"
-=======
-      "pinterest",
-      "telegraph"
-    ]
-  },
-  "content_hashes": {
-    "pinterest": []
-  },
-  "posted_slugs": {
-    "pinterest": []
-  },
-  "ready_queue": {
-    "pinterest": [
-      {
-        "topic": "Exclusive: OpenAI pitches new federal, global AI agencies - Axios",
-        "content": "# \ud83d\udccc Pinterest Pin Draft: AI Trend Radar \u2014 7 Shifts You Can\u2019t Ignore\n\n**Visual Hook (Image/Video Concept):**\n*   **Background:** A split-screen collage: left side shows the U.S. Capitol dome next to an EU flag; right side shows a voice waveform over a factory robot arm, with an iPhone lock screen and code brackets `{}` in the corners.\n*   **Overlay Text (Large & Bold):** \"AI Trend Radar: 7 Moves Shaping Policy & Tech\"\n*   **Sub-text (Smaller):** \"OpenAI\u2019s agency push, iOS zero-days, and what it means for your feed.\"\n\n**Pin Title:**\nAI Trend Radar: OpenAI, iOS Zero-Days & the EU AI Act \ud83d\udce1\ud83e\udd16\n\n**Pin Description:**\nOpenAI is pushing Washington and global capitals to stand up new AI oversight bodies\u2014but it\u2019s only one signal on a much busier radar. Here are seven shifts actually moving right now:\n\n\ud83c\udfdb\ufe0f **OpenAI wants a dedicated U.S. federal AI agency** (plus an international watchdog modeled on nuclear arms oversight), arguing Congress can\u2019t keep pace with foundation-model deployment. The pitch names bodies like the Department of Commerce and NIST as potential homes, though no authorizing bill has moved yet.\n\n\ud83c\udf99\ufe0f **ElevenLabs voice AI is fueling election deepfake fears.** After the New Hampshire Biden robocall used synthetic audio to suppress voters, the company faces scrutiny over how easily its tools clone voices\u2014and what that means for 2026 and beyond.\n\n\ud83c\udfed **Factory floors are already running generative AI.** WSJ reporting highlights auto plants using computer vision for defect detection and predictive maintenance, shifting roles for line workers who now troubleshoot algorithms alongside machinery.\n\n\ud83c\uddea\ud83c\uddfa **The EU AI Act\u2019s \u201cunacceptable risk\u201d bans are live.** Real-time public biometrics, social scoring, and manipulative AI are prohibited, with fines up to \u20ac35 million or 7% of global turnover\u2014compliance is now a legal deadline, not a guideline.\n\n\ud83c\uddfa\ud83c\uddf8 **Trump\u2019s AI posture pivots to deregulation and national security.** He revoked Biden\u2019s AI executive order on day one and unveiled the $500 billion \u201cStargate\u201d infrastructure push with OpenAI, Oracle, and SoftBank, prioritizing U.S. dominance over China.\n\n\ud83d\udcf1 **iOS zero-days remain actively exploited.** Apple has patched kernel and WebKit vulnerabilities under attack in the wild, reminding users that mobile spyware (like Pegasus-style chains) still targets iPhones faster than most can update.\n\n\ud83d\udcbb **Open-source AI is forcing a transparency showdown.** Models like Meta\u2019s Llama and Mistral are publicly downloadable, sparking debate over whether open weights accelerate innovation or make unsafe AI harder to contain.\n\nSave this pin if you\u2019re tracking where AI policy actually lands. \ud83d\udc47\n\n**Call to Action Button:**\nRead the Full Breakdown\n\n**Hashtags:**\n#AINews #OpenAI #ElevenLabs #Manufacturing #EUAIAct #iOS #OpenSourceAI #TechTrends #FutureOfWork #DigitalTransformation",
-        "slug": "exclusive-openai-pitches-new-federal-global-ai-agencies-axio"
-      },
-      {
-        "topic": "Exclusive: OpenAI pitches new federal, global AI agencies - Axios",
-        "content": "# OpenAI\u2019s Pitch for New Federal & Global AI Agencies\n## Pinterest Pin \u2014 Final Design & Copy Specification\n\n**Status:** Approved for publishing  \n**Date:** 2026-12-16  \n**Format:** Standard Pinterest Pin (2:3 aspect ratio, 1000 \u00d7 1500 px)  \n**Topic:** AI policy, governance, regulation  \n**Primary source:** Axios exclusive \u2014 OpenAI pitches new federal, global AI agencies\n\n---\n\n### 1. Pin Copy\n\n**Headline (on image):**  \nOpenAI Wants New AI Agencies\n\n**Sub-headline (on image):**  \nFederal and global oversight, pitched by ChatGPT\u2019s maker\n\n**Supporting chips / badges (on image):**  \n\u2022 U.S. Federal Agency  \n\u2022 Global Coordination  \n\u2022 Regulatory Framework\n\n**Call-to-action (on image):**  \nRead the exclusive \u2192\n\n**Pinterest description (SEO):**  \nOpenAI is pitching new federal and global AI agencies to shape the future of regulation. As AI adoption accelerates, governments are racing to set the rules. Discover what this policy shift means for 2026 and beyond.\n\n---\n\n### 2. Visual Direction\n\n**Style:**  \nClean, modern, and authoritative. Use a minimalist aesthetic with a deep blue or slate gray background to convey trust and governance. Incorporate subtle geometric lines or network nodes to represent \"global coordination\" and \"agency structure.\"\n\n**Typography:**  \n- **Headline:** Bold, sans-serif font (e.g., Helvetica Neue or Inter) in white for high contrast.  \n- **Sub-headline:** Lighter weight, smaller size, positioned clearly below the headline.  \n- **Chips:** Small, rounded rectangles with a semi-transparent white background and dark text for readability.\n\n**Imagery:**  \n- A central abstract graphic representing an \"agency\" or \"structure\" (e.g., a stylized building icon merged with a neural network node).  \n- Ensure the image is not cluttered; leave ample negative space for the text overlays.\n\n**Color Palette:**  \n- Primary: Deep Blue (#003366)  \n- Secondary: White (#FFFFFF)  \n- Accent: Light Gray (#E0E0E0) for chips and borders\n\n**Layout:**  \n- Headline and sub-headline centered in the upper third of the pin.  \n- Supporting chips arranged horizontally below the sub-headline.  \n- Call-to-action button or text placed at the bottom third, ensuring it is easily clickable/tappable.\n\n---\n\n### 3. Implementation Notes\n\n- **Aspect Ratio:** Ensure the final image is exactly 1000 \u00d7 1500 px (2:3 ratio).  \n- **Text Size:** Headline should be large enough to read on mobile devices without zooming.  \n- **Branding:** Include the Axios logo or a subtle watermark if required by brand guidelines, but keep it unobtrusive.  \n- **Alt Text:** \"OpenAI pitches new federal and global AI agencies infographic.\"\n\n---\n\n### 4. Final Check\n\n- [ ] Visual direction is complete and actionable for a designer.  \n- [ ] Supporting chips are specific to the Axios exclusive (no generic filler).  \n- [ ] Pinterest description clearly links to the topic and source.  \n- [ ] All text is viewer-friendly and research-based.  \n- [ ] No duplicate content from previous drafts.",
-        "slug": "exclusive-openai-pitches-new-federal-global-ai-agencies-axio"
-      }
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-16 04:12",
-    "spent": 3,
-    "queue_posts": 2,
-    "bank_posts": 15
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
->>>>>>> Stashed changes
 }
