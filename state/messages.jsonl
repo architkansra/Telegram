@@ -1,73 +1,3 @@
-<<<<<<< Updated upstream
-=======
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:39:18Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: AI agents tee design (posting nahi rukegi)", "ts": "2026-12-16T13:39:38Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agents tee design", "ts": "2026-12-16T13:39:38Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Burnham warns AI-led cyber attacks could target ba", "ts": "2026-12-16T13:39:40Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Burnham warns AI-led cyber attacks could target ba", "ts": "2026-12-16T13:39:50Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-16T13:40:10Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-16T13:40:10Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Gujarat CM Inaugurates Gujarat AI Summit at GIFT C", "ts": "2026-12-16T13:40:12Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Gujarat CM Inaugurates Gujarat AI Summit at GIFT C", "ts": "2026-12-16T13:40:22Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-16T13:40:42Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-16T13:40:42Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T13:40:44Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T13:40:54Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:41:14Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:41:24Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:41:44Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:41:54Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:42:14Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:42:24Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:42:44Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:42:44Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:42:54Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:43:14Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:43:14Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:43:24Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:43:44Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:43:44Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:43:55Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:44:15Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:44:15Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:44:25Z"}
-{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-16T13:44:45Z"}
-{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-16T13:44:45Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:44:47Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:44:57Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:45:17Z"}
->>>>>>> Stashed changes
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:45:17Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:45:27Z"}
-{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-16T13:45:47Z"}
-{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-16T13:45:47Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:45:49Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:45:59Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:46:19Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:46:29Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:46:49Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:46:59Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 20/40, queue total 10, bank total 0", "ts": "2026-12-16T13:47:19Z"}
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
-=======
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T13:46:11Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T13:46:11Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T13:46:11Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T13:46:11Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3709 -> 2648 chars)", "ts": "2026-12-16T13:47:19Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-16T13:47:49Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T13:47:49Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4937 -> 3952 chars)", "ts": "2026-12-16T13:49:25Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T13:51:40Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-16T13:52:48Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation side hustles", "ts": "2026-12-16T13:52:48Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-16T13:55:21Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Freelancing with AI agents", "ts": "2026-12-16T13:55:21Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-16T13:57:09Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation side hustles", "ts": "2026-12-16T13:57:09Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 4/30, queue total 1, bank total 3", "ts": "2026-12-16T13:57:11Z"}
->>>>>>> Stashed changes
 {"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Freelancing with AI agents", "ts": "2026-12-16T13:58:06Z"}
 {"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Freelancing with AI agents", "ts": "2026-12-16T13:58:06Z"}
 {"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-1phe (8/8 keywords, 7029 chars)", "ts": "2026-12-16T13:58:08Z"}
@@ -461,3 +391,10 @@
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T15:29:47Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 0, bank total 6", "ts": "2026-12-16T15:29:47Z"}
 >>>>>>> Stashed changes
+{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-16T15:30:22Z"}
+{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-16T15:30:22Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-16T15:30:22Z"}
+{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-16T15:30:22Z"}
+{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-16T15:30:22Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-16T15:30:22Z"}
+{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-16T15:30:22Z"}
