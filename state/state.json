@@ -2,6 +2,7 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
+<<<<<<< Updated upstream
   "last_run": {
     "report": 1797432883.4240985,
     "social": 1797432883.4240985,
@@ -29,6 +30,9 @@
     "github_sponsors": 1797434756.0928774,
     "mini_app": 1797434756.0928774
   },
+=======
+  "last_run": {},
+>>>>>>> Stashed changes
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "today": {
@@ -187,6 +191,7 @@
     ]
   },
   "campaign": {
+<<<<<<< Updated upstream
     "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
     "until": 1797454783.3007832,
     "started_by": "devto",
@@ -275,4 +280,26 @@
       }
     ]
   }
+=======
+    "topic": "Burnham warns AI-led cyber attacks could target bank accounts - BBC",
+    "until": 0,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest"
+    ]
+  },
+  "topic_blocklist": {
+    "burnham-warns-ai-led-cyber-attacks-could-target-bank-account": 1797434813.1527371
+  },
+  "warmup": {
+    "last_run": "2026-12-16 15:29",
+    "spent": 2,
+    "queue_posts": 0,
+    "bank_posts": 6
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }
