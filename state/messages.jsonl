@@ -1,3 +1,34 @@
+<<<<<<< Updated upstream
+=======
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Burnham warns AI-led cyber attacks could target ba", "ts": "2026-12-16T15:23:11Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3534 -> 3501 chars)", "ts": "2026-12-16T15:24:31Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: Burnham warns AI-led cyber attacks could target bank account) - post BLOCK", "ts": "2026-12-16T15:26:53Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Burnham warns AI-led cyber attacks could target ba", "ts": "2026-12-16T15:26:53Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Burnham warns AI-led cyber attacks could target ba", "ts": "2026-12-16T15:26:53Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T15:27:57Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T15:29:20Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: {\"verdict\": \"reject\", \"issues\": [\"Process miss: draft ignores all 8 research sources provided (AI cyber attacks, Meta Mu - usi waqt remake", "ts": "2026-12-16T15:29:31Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation merch quote", "ts": "2026-12-16T15:29:47Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T15:29:47Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 0, bank total 6", "ts": "2026-12-16T15:29:47Z"}
+>>>>>>> Stashed changes
+{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-16T15:30:22Z"}
+{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-16T15:30:22Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-16T15:30:22Z"}
+{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-16T15:30:22Z"}
+{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-16T15:30:22Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-16T15:30:22Z"}
+{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-16T15:30:22Z"}
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-16T15:30:42Z"}
+{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-16T15:30:42Z"}
+{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-16T15:30:42Z"}
+{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-16T15:30:42Z"}
+{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-16T15:30:42Z"}
+{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-16T15:30:42Z"}
+{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-16T15:30:42Z"}
+{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 1/6", "ts": "2026-12-16T15:31:01Z"}
+{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 2/6", "ts": "2026-12-16T15:31:01Z"}
+>>>>>>> Stashed changes
 {"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 3/6", "ts": "2026-12-16T15:31:01Z"}
 {"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-16T15:31:01Z"}
 {"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-16T15:31:01Z"}
@@ -334,6 +365,7 @@
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T18:00:47Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T18:00:48Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T18:00:48Z"}
+<<<<<<< Updated upstream
 {"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/4, hashnode 0/3, pinterest 0/3, telegraph 0/3, wordpress 0/3, bluesky 0/4, mastodon 0/4, nostr 0/4, telegram_channel 0/3, stars_paid_media 0/3, affiliate_deals 0/3", "ts": "2026-12-16T18:01:52Z"}
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T18:01:58Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T18:01:59Z"}
@@ -398,3 +430,41 @@
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T18:20:01Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T18:20:01Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T18:20:01Z"}
+=======
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T18:02:37Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T18:02:37Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T18:02:37Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T18:02:37Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: What if sharing memory could make AI smarter? - IB - 6h window, sab content works isko use karenge", "ts": "2026-12-16T18:02:49Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4967 -> 4967 chars)", "ts": "2026-12-16T18:05:43Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T18:09:49Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Generic process description without concrete research-based specifics (e.g., no details on how open-weight models were s - usi waqt remake", "ts": "2026-12-16T18:09:49Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-16T18:10:16Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: What if sharing memory could make AI smarter? - IB", "ts": "2026-12-16T18:10:16Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4719 -> 3930 chars)", "ts": "2026-12-16T18:10:46Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T18:12:49Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The excerpt cuts off mid-sentence ('shared memo'), making the output incomplete and unusable as a final post.; The conte - usi waqt remake", "ts": "2026-12-16T18:12:49Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T18:13:09Z"}
+{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T18:13:09Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T18:15:55Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete output: The draft cuts off mid-sentence ('For developers, this has impl') in the final section, making it unu - usi waqt remake", "ts": "2026-12-16T18:15:55Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-16T18:16:17Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: What if sharing memory could make AI smarter? - IB", "ts": "2026-12-16T18:16:17Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3968 -> 3393 chars)", "ts": "2026-12-16T18:16:42Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The content is generic filler rather than research-based; it ignores 6 of the 8 research sources (OpenAI/Anthropic lawsu - usi waqt remake", "ts": "2026-12-16T18:18:39Z"}
+{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T18:18:54Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T18:19:54Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The connection between the research sources (IBM memory, US lawsuits, Trump/Xi, Meta Muse, Google cyber-AI, DOJ attacks, - usi waqt remake", "ts": "2026-12-16T18:21:47Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Earning motivation design", "ts": "2026-12-16T18:22:09Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: What if sharing memory could make AI smarter? - IB", "ts": "2026-12-16T18:22:09Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3826 -> 2814 chars)", "ts": "2026-12-16T18:22:30Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T18:22:40Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T18:23:04Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T18:23:33Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T18:23:55Z"}
+{"type": "post_gate_remake", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate reject: Incomplete output: The text cuts off mid-sentence ('...enterprise') without a conclusion, making it unusable as a final  - usi waqt remake", "ts": "2026-12-16T18:24:52Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T18:25:25Z"}
+{"type": "polish_empty", "id": "telegraph", "work": "telegraph", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T18:25:25Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T18:25:25Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 0, bank total 7", "ts": "2026-12-16T18:25:25Z"}
+>>>>>>> Stashed changes
