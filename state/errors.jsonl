@@ -1,7 +1,3 @@
-=======
-{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T21:10:08Z"}
-{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T21:10:18Z"}
-{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-15T21:13:01Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T21:13:11Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T21:15:08Z"}
 {"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T21:15:08Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-16T04:45:46Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T04:46:06Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-044655-ai-agent-workflows.md", "heal": "", "ts": "2026-12-16T04:46:57Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-16T04:48:52Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T04:49:38Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T04:51:20Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-045201-designing-an-agent-workflow-that-never-stops.md", "heal": "", "ts": "2026-12-16T04:52:02Z"}
