@@ -1,4 +1,3 @@
-{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-15T12:15:48Z"}
 {"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-15T12:15:48Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T12:15:48Z"}
 {"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T12:15:49Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 5 fail / 24 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-16T06:27:32Z"}
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 4 fail / 25 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-16T07:18:48Z"}
 {"type": "error", "work": "watchdog", "detail": "bot 2h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-16T07:44:48Z"}
+{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 3 fail / 25 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-16T08:10:07Z"}
