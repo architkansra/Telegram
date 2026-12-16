@@ -5068,3 +5068,15 @@ Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
 **Resolution status (Pinterest excluded)**:
 - AUTO-RESOLVED (code): suggested_posts, ads_revenue, github_sponsors (executor wire), itchio/apify/rapidapi/mini_app/affiliate_deals/stars_paid_media/star_subscriptions/article-lane (sirf 55-min killer pe atke the — R245 se cycle complete hoga), telegram_channel (repeat-flag live-manager khud theek karega)
 - USER KE 2 SECRETS BAAKI: NOSTR_NSEC (nostr lane), MASTODON_TOKEN (mastodon lane) — bina key posting IMPOSSIBLE (signing/account auth), ye code se resolve nahi ho sakta
+
+## R252 — CR CAMPAIGN RADAR (zero-cost, no login)
+
+**Kya mila**: reverse-api-engineer repo se idea, par uski zaroorat hi nahi padi — Content Rewards ka `/campaigns` page Next.js flight payload me poore campaign objects deta hai (budget, ratePer1kLabel, platforms, maxPayoutCents). Simple HTTP GET se 22 campaigns live parse ho jate hain — bina browser, bina login, bina RAE, ₹0.
+
+**Naya file**: `cr_radar.py` — har cycle me CR campaigns scan → naya campaign dikhe to `state/cr_radar/drafts.jsonl` me "CR campaign join karo: Brand — $X bacha, Y/1k, platforms" draft → errorbox events. Dedupe by campaign id (MAX_SEEN 500). Standalone CLI: `python3 main.py --cr-radar`.
+
+**Wire**: main.py cycle hook (deal_radar ke baad) + `--cr-radar` CLI. Koi naya secret NAHI chahiye.
+
+**Live proof (sandbox, 2026-12-16)**: 22 campaigns, top: Clipping Culture $31,311 @ 2.00/1k (ig/tiktok/yt), dedupe second-run 0 new. RAE install sandbox me kiya (0.17.0) par radar uske bina chalta hai.
+
+**User flow**: radar alert → user CR pe campaign join kare → clips (AutoClip free/semi-auto) → submit manual (30-min window) → approval → payout. Submit automation = ban-risk REJECT (standing rule).

@@ -1373,6 +1373,13 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("deal radar fail")
         errorbox.record_error("deal_radar", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
+    try:
+        import cr_radar as cr_radar_mod
+
+        await cr_radar_mod.run_once()
+    except Exception as exc:
+        logging.exception("cr radar fail")
+        errorbox.record_error("cr_radar", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
 
     last_run = state.get("last_run", {})
     now = time.time()
@@ -1732,6 +1739,14 @@ def main() -> None:
 
         result = asyncio.run(deal_radar_mod.run_once())
         print(f"deal radar: checked {result['checked']}, changed {result['changed']}")
+        return
+    if "--cr-radar" in sys.argv:
+        import cr_radar as cr_radar_mod
+
+        result = asyncio.run(cr_radar_mod.run_once())
+        print(f"cr radar: fetched={result['fetched']} count={result.get('count', 0)} new={result.get('new', 0)}")
+        for line in result.get("top", []):
+            print(f"  {line}")
         return
     if not config.TELEGRAM_BOT_TOKEN:
         raise SystemExit("TELEGRAM_BOT_TOKEN is not set. Copy .env.example to .env and fill it.")
