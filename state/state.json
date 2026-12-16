@@ -2,18 +2,14 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
   "last_run": {
-    "report": 1797392977.598641
+    "report": 1797392977.598641,
+    "social": 1797392977.598641
   },
-=======
-  "last_run": {},
->>>>>>> Stashed changes
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Exclusive: OpenAI pitches new federal, global AI agencies - Axios",
-<<<<<<< Updated upstream
     "until": 1797413840.8346865,
     "started_by": "devto",
     "used_by": [
@@ -52,7 +48,8 @@
   "today": {
     "date": "2026-12-16",
     "counts": {
-      "report": 1
+      "report": 1,
+      "social": 1
     },
     "posted": {},
     "failed": {},
@@ -61,23 +58,4 @@
   },
   "heartbeat": 1797392972.2683086,
   "pending_reminders": {}
-=======
-    "until": 1797413367.5453014,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph"
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-16 03:50",
-    "spent": 1,
-    "queue_posts": 0,
-    "bank_posts": 15
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
->>>>>>> Stashed changes
 }
