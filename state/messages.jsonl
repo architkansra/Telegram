@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-16T04:35:02Z"}
 {"type": "bank_publish", "id": "hashnode", "work": "hashnode", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Developer productivity with AI", "ts": "2026-12-16T04:35:02Z"}
 {"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Developer productivity with AI", "ts": "2026-12-16T04:35:02Z"}
@@ -9,6 +10,8 @@
 {"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-16T04:35:22Z"}
 {"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-16T04:35:46Z"}
 {"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-16T04:35:46Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-16T04:35:46Z"}
 {"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-16T04:35:46Z"}
 {"type": "bank_publish", "id": "telegraph", "work": "telegraph", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Online earning basics", "ts": "2026-12-16T04:35:46Z"}
@@ -383,6 +386,7 @@
 {"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T06:16:28Z"}
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T06:20:22Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 1, bank total 5", "ts": "2026-12-16T06:21:56Z"}
+<<<<<<< Updated upstream
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T06:23:22Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T06:23:22Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T06:23:22Z"}
@@ -398,3 +402,31 @@
 {"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1157 chars, full 11970 archived)", "ts": "2026-12-16T06:38:48Z"}
 {"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "repeat-flag auto-delete: deleted @saanchitagents/31", "ts": "2026-12-16T06:39:52Z"}
 {"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai", "ts": "2026-12-16T06:39:57Z"}
+=======
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T06:22:13Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T06:22:13Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T06:22:14Z"}
+{"type": "last_brain_guard", "id": "kilo", "work": "kilo", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T06:23:19Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T06:24:20Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T06:27:01Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Incomplete output: The text cuts off mid-sentence ('exemplified by Goo') at the end of the 'Open Source' section, making - usi waqt remake", "ts": "2026-12-16T06:29:37Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T06:30:02Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-16T06:30:02Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3924 -> 3924 chars)", "ts": "2026-12-16T06:30:42Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T06:30:54Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T06:32:33Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T06:35:31Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T06:36:22Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The content is generic and lacks the specific research insights from the provided brief (e.g., OpenAI's gap analysis, Am - usi waqt remake", "ts": "2026-12-16T06:36:22Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-16T06:37:41Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4337 -> 3874 chars)", "ts": "2026-12-16T06:38:08Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T06:39:11Z"}
+{"type": "post_gate_pass", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-16T06:40:03Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI use is accelerating. So is the gap between comp", "ts": "2026-12-16T06:40:03Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4377 -> 4377 chars)", "ts": "2026-12-16T06:40:37Z"}
+{"type": "last_brain_guard", "id": "groq", "work": "groq", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T06:40:59Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Incomplete output: The draft cuts off mid-sentence ('You may not') at the end, making it unusable as a final post.; Gene - usi waqt remake", "ts": "2026-12-16T06:42:14Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T06:42:49Z"}
+{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T06:42:49Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 2, bank total 5", "ts": "2026-12-16T06:42:49Z"}
+>>>>>>> Stashed changes
