@@ -1380,6 +1380,13 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("cr radar fail")
         errorbox.record_error("cr_radar", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
+    try:
+        import campaign_radar as campaign_radar_mod
+
+        await campaign_radar_mod.run_once(bot=bot, chat_id=load_chat_id())
+    except Exception as exc:
+        logging.exception("campaign radar fail")
+        errorbox.record_error("campaign_radar", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
 
     last_run = state.get("last_run", {})
     now = time.time()
@@ -1745,6 +1752,14 @@ def main() -> None:
 
         result = asyncio.run(cr_radar_mod.run_once())
         print(f"cr radar: fetched={result['fetched']} count={result.get('count', 0)} new={result.get('new', 0)}")
+        for line in result.get("top", []):
+            print(f"  {line}")
+        return
+    if "--campaign-radar" in sys.argv:
+        import campaign_radar as campaign_radar_mod
+
+        result = asyncio.run(campaign_radar_mod.run_once())
+        print(f"campaign radar: new={result['new']} eligible={result['eligible']} digest_sent={result['digest_sent']} sites={result['sites']}")
         for line in result.get("top", []):
             print(f"  {line}")
         return

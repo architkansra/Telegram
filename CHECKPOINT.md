@@ -5080,3 +5080,15 @@ Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
 **Live proof (sandbox, 2026-12-16)**: 22 campaigns, top: Clipping Culture $31,311 @ 2.00/1k (ig/tiktok/yt), dedupe second-run 0 new. RAE install sandbox me kiya (0.17.0) par radar uske bina chalta hai.
 
 **User flow**: radar alert → user CR pe campaign join kare → clips (AutoClip free/semi-auto) → submit manual (30-min window) → approval → payout. Submit automation = ban-risk REJECT (standing rule).
+
+## R253 — CAMPAIGN RADAR Part B (multi-site + Telegram digest + rules record)
+
+**Naya file**: `campaign_radar.py` — Part B. Adapter registry (abhi content_rewards live; Whop JS-wall hai, baad me RAE-capture client isi registry judga). Har campaign normalize: id/brand/title/budget/rate/platforms/join_url (`/c/campaigns/<id>` format pakda)/rules/sources (description se video links auto-nikaale).
+
+**Auto-record**: har campaign ka rules file `state/campaign_radar/rules/<id>.md` — join link, rate, budget, platforms, video sources, poora description. Bot khud record karta hai.
+
+**Telegram digest**: naye eligible campaigns (budget ≥ $500, IG/YT preferred, TikTok-only filtered) pe EK neat card (gaps ke saath, max 5 + "+X aur"), 3h cooldown, dedupe by id. Wire: main.py cycle me `campaign_radar_mod.run_once(bot=bot, chat_id=load_chat_id())`. CLI: `--campaign-radar`.
+
+**Live proof**: 22 campaigns, 20 eligible, 22 rules files bane, digest preview clean, dedupe 0 new. Koi secret nahi chahiye.
+
+**Part C (baaki, user-approved direction)**: YouTube official Data API upload (legal, OAuth token user dega) + Instagram official Graph API (Business account chahiye) — posting automation official APIs se hi, logged-in automation REJECT rule waisa hi. Video-source download+clip pipeline AutoClip free/manual ke saath decide hoga.

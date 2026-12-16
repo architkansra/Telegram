@@ -1,0 +1,213 @@
+"""CAMPAIGN RADAR — Part B (multi-site clipping-campaign scanner).
+
+Part A (cr_radar.py) = Content Rewards ka engine.
+Part B (ye file) = saare sites ke campaigns ek jagah, rules + video-sources
+auto-record, aur Telegram pe ek neat digest (gaps ke saath, spam nahi).
+
+Site adapters ek pattern follow karte hain: har adapter fetch+parse karke
+normalized dicts deta hai. Jis site ka public data nahi hai (jaise Whop),
+wo baad me reverse-api-engineer capture se client ban ke isi registry me
+jud jayega — bina is file ke structure chhede.
+"""
+
+import json
+import os
+import re
+from datetime import datetime, timezone
+
+import cr_radar
+
+import config
+
+STATE_DIR = os.path.join(config.STATE_DIR, "campaign_radar")
+RULES_DIR = os.path.join(STATE_DIR, "rules")
+STATE_PATH = os.path.join(STATE_DIR, "state.json")
+DIGEST_MAX = 5
+DIGEST_COOLDOWN_MIN = 180
+MIN_BUDGET_USD = 500.0
+
+CR_JOIN = "https://contentrewards.com/c/campaigns/{}"
+
+
+def _norm_cr(camp: dict) -> dict:
+    cid = str(camp.get("id") or camp.get("brand") or "")
+    platforms = camp.get("platforms") or []
+    plats = [p if isinstance(p, str) else str(p.get("name", "")) for p in platforms]
+    desc = str(camp.get("description") or "")
+    sources = re.findall(r"https?://[^\s|)\]]+", desc)
+    return {
+        "site": "content_rewards",
+        "id": cid,
+        "brand": (camp.get("brand") or "?"),
+        "title": str(camp.get("title") or "").replace("$$", "$"),
+        "budget_left": camp.get("availableBudgetRaw") or 0,
+        "budget_total": camp.get("budgetTotalRaw") or 0,
+        "rate": (camp.get("ratePer1kLabel") or "").lstrip("$") or "?",
+        "platforms": plats,
+        "category": camp.get("category") or "",
+        "creators": camp.get("creatorCountRaw") or 0,
+        "join_url": CR_JOIN.format(cid),
+        "rules": desc,
+        "sources": sources,
+        "needs_application": bool(camp.get("requiresApplication")),
+    }
+
+
+async def _fetch_content_rewards() -> tuple[list[dict], str]:
+    import httpx
+
+    async with httpx.AsyncClient(timeout=cr_radar.TIMEOUT, follow_redirects=True, headers={"User-Agent": cr_radar.UA}) as client:
+        response = await client.get(cr_radar.CAMPAIGNS_URL)
+    if response.status_code != 200:
+        return [], f"non-200 ({response.status_code})"
+    camps = [c for c in cr_radar._parse_campaigns(response.text) if c.get("id")]
+    return [_norm_cr(c) for c in camps], ""
+
+
+ADAPTERS = {
+    "content_rewards": _fetch_content_rewards,
+}
+
+
+def _safe_name(cid: str) -> str:
+    return re.sub(r"[^a-zA-Z0-9_-]", "_", cid)[:80]
+
+
+def _save_rules_file(camp: dict) -> str:
+    try:
+        os.makedirs(RULES_DIR, exist_ok=True)
+        path = os.path.join(RULES_DIR, f"{_safe_name(camp['id'])}.md")
+        plats = ", ".join(camp["platforms"]) or "?"
+        srcs = "\n".join(f"- {s}" for s in camp["sources"]) or "- (description me link nahi)"
+        body = (
+            f"# {camp['brand']} — {camp['title']}\n\n"
+            f"- Site: {camp['site']}\n"
+            f"- Join: {camp['join_url']}\n"
+            f"- Rate: {camp['rate']} / 1k views\n"
+            f"- Budget: ${camp['budget_left']:,.0f} bacha / ${camp['budget_total']:,.0f} total\n"
+            f"- Platforms: {plats}\n"
+            f"- Category: {camp['category']} | Creators: {camp['creators']}\n"
+            f"- Application required: {'haan' if camp['needs_application'] else 'nahi'}\n"
+            f"- Recorded: {datetime.now(timezone.utc).isoformat()}\n\n"
+            f"## Video sources (description se)\n{srcs}\n\n"
+            f"## Rules (campaign description)\n{camp['rules'] or '(khaali)'}\n"
+        )
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(body)
+        return path
+    except OSError:
+        return ""
+
+
+def _load_state() -> dict:
+    try:
+        with open(STATE_PATH, encoding="utf-8") as handle:
+            return json.load(handle)
+    except Exception:
+        return {}
+
+
+def _save_state(state: dict) -> None:
+    try:
+        os.makedirs(STATE_DIR, exist_ok=True)
+        with open(STATE_PATH, "w", encoding="utf-8") as handle:
+            json.dump(state, handle)
+    except OSError:
+        pass
+
+
+def _digest(camps: list[dict], extra: int) -> str:
+    parts = [f"🎯 CAMPAIGN RADAR — {len(camps)} naye campaign{'s' if len(camps) != 1 else ''} mile", ""]
+    for n, c in enumerate(camps, 1):
+        plats = ", ".join(c["platforms"]) or "?"
+        parts.append(f"{n}) {c['brand']}" + (f" — {c['title']}" if c["title"] else ""))
+        parts.append(f"   💰 ${c['budget_left']:,.0f} bacha · {c['rate']}/1k · {plats}")
+        parts.append(f"   🔗 {c['join_url']}")
+        if c["sources"]:
+            parts.append(f"   🎬 {c['sources'][0]}")
+        parts.append("")
+    if extra:
+        parts.append(f"+ {extra} aur bache — contentrewards.com/campaigns pe dekho")
+        parts.append("")
+    parts.append("Join karne ke baad bolo — clips ka plan banega.")
+    return "\n".join(parts)
+
+
+def _eligible(camp: dict) -> bool:
+    if camp["budget_left"] < MIN_BUDGET_USD:
+        return False
+    yt_ig = {"instagram", "youtube"}
+    return yt_ig.intersection(p.lower() for p in camp["platforms"]) or not camp["platforms"]
+
+
+def _record(note: str, error: bool = False) -> None:
+    try:
+        import errorbox
+
+        if error:
+            errorbox.record_error("campaign_radar", note, heal="agle run me dobara try hoga")
+        else:
+            errorbox.record_event("campaign_radar", "digest", note)
+    except Exception:
+        pass
+
+
+async def run_once(bot=None, chat_id: int | None = None) -> dict:
+    state = _load_state()
+    seen = state.get("seen") or {}
+    last_digest = state.get("last_digest_ts") or ""
+    all_new: list[dict] = []
+    site_status = {}
+    for name, adapter in ADAPTERS.items():
+        try:
+            camps, err = await adapter()
+        except Exception as exc:
+            camps, err = [], f"{type(exc).__name__}: {str(exc)[:80]}"
+        if err:
+            site_status[name] = f"skip ({err})"
+            _record(f"{name}: {err}", error=True)
+            continue
+        site_status[name] = f"{len(camps)} campaigns"
+        for camp in camps:
+            if camp["id"] in seen:
+                continue
+            all_new.append(camp)
+            seen[camp["id"]] = {
+                "brand": camp["brand"],
+                "budget": camp["budget_left"],
+                "ts": datetime.now(timezone.utc).isoformat(),
+            }
+    all_new.sort(key=lambda c: c["budget_left"], reverse=True)
+    for camp in all_new:
+        _save_rules_file(camp)
+    eligible = [c for c in all_new if _eligible(c)]
+    sent = 0
+    if eligible and bot is not None and chat_id:
+        cooldown_ok = True
+        if last_digest:
+            try:
+                age_min = (datetime.now(timezone.utc) - datetime.fromisoformat(last_digest)).total_seconds() / 60
+                cooldown_ok = age_min >= DIGEST_COOLDOWN_MIN
+            except Exception:
+                cooldown_ok = True
+        if cooldown_ok:
+            digest = _digest(eligible[:DIGEST_MAX], max(0, len(eligible) - DIGEST_MAX))
+            try:
+                await bot.send_message(chat_id=chat_id, text=digest)
+                sent = len(eligible[:DIGEST_MAX])
+                state["last_digest_ts"] = datetime.now(timezone.utc).isoformat()
+                _record(f"digest bheja: {sent} campaigns")
+            except Exception as exc:
+                _record(f"digest send fail: {type(exc).__name__}: {str(exc)[:80]}", error=True)
+    state["seen"] = seen
+    state["last_run"] = datetime.now(timezone.utc).isoformat()
+    state["last_new"] = len(all_new)
+    state["sites"] = site_status
+    _save_state(state)
+    return {
+        "new": len(all_new),
+        "eligible": len(eligible),
+        "digest_sent": sent,
+        "sites": site_status,
+        "top": [f"{c['brand']} — ${c['budget_left']:,.0f} @ {c['rate']}/1k" for c in all_new[:3]],
+    }
