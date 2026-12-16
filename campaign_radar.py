@@ -28,6 +28,8 @@ MIN_BUDGET_USD = 500.0
 
 CR_JOIN = "https://contentrewards.com/c/campaigns/{}"
 
+INDIA_PAY_SITES = {"content_rewards"}
+
 
 def _norm_cr(camp: dict) -> dict:
     cid = str(camp.get("id") or camp.get("brand") or "")
@@ -86,6 +88,7 @@ def _save_rules_file(camp: dict) -> str:
             f"- Rate: {camp['rate']} / 1k views\n"
             f"- Budget: ${camp['budget_left']:,.0f} bacha / ${camp['budget_total']:,.0f} total\n"
             f"- Platforms: {plats}\n"
+            f"- India payout: haan ({camp['site']} INDIA_PAY_SITES me hai)\n"
             f"- Category: {camp['category']} | Creators: {camp['creators']}\n"
             f"- Application required: {'haan' if camp['needs_application'] else 'nahi'}\n"
             f"- Recorded: {datetime.now(timezone.utc).isoformat()}\n\n"
@@ -159,6 +162,9 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
     all_new: list[dict] = []
     site_status = {}
     for name, adapter in ADAPTERS.items():
+        if name not in INDIA_PAY_SITES:
+            site_status[name] = "skip (india payout supported nahi)"
+            continue
         try:
             camps, err = await adapter()
         except Exception as exc:

@@ -1396,7 +1396,20 @@ async def run_once() -> None:
         reverse=True,
     )
     due_agent_count = 0
+    cycle_deadline = time.monotonic() + int(os.getenv("BOT_CYCLE_BUDGET_SEC", "1500"))
+    skipped_agents = 0
     for agent in agents:
+        if time.monotonic() > cycle_deadline:
+            skipped_agents = sum(
+                1
+                for a in agents[agents.index(agent):]
+                if now - last_run.get(a.name, 0) >= a.interval_seconds
+            )
+            errorbox.record_event(
+                "runs",
+                f"cycle budget khatam ({os.getenv('BOT_CYCLE_BUDGET_SEC', '1500')}s) — {skipped_agents} due agents agli cycle me (overdue-order pehle chale)",
+            )
+            break
         if now - last_run.get(agent.name, 0) < agent.interval_seconds:
             continue
         due_agent_count += 1

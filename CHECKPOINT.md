@@ -5092,3 +5092,13 @@ Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
 **Live proof**: 22 campaigns, 20 eligible, 22 rules files bane, digest preview clean, dedupe 0 new. Koi secret nahi chahiye.
 
 **Part C (baaki, user-approved direction)**: YouTube official Data API upload (legal, OAuth token user dega) + Instagram official Graph API (Business account chahiye) — posting automation official APIs se hi, logged-in automation REJECT rule waisa hi. Video-source download+clip pipeline AutoClip free/manual ke saath decide hoga.
+
+## R254 — CYCLE DEADLINE (root cause #2) + India-pay filter
+
+**Autopsy (run 49905339486)**: R251 ne PUT churn 842→0 kar diya (github-api 0 in log) — par runs ab bhi 55-min timeout pe mari. Time-distribution me koi ek bada gap NAHI — 40+ min = hazaron chhoti brain-calls (429/timeouts) ka jod. Asli bug: run_once ke agent-loop me KOI DEADLINE HI NAHI — saare due agents sequentially nibhta hai, chahe jitna time lage. bot.yml 55-min pe kill karta hai → conclusion "cancelled".
+
+**Fix**: run_once agent-loop me hard budget — `BOT_CYCLE_BUDGET_SEC` (default 1500s = 25 min, bot.yml env me set). Deadline cross → loop break, skipped due agents agli cycle me chalenge (overdue-order already unhe pehle uthata hai). Loop ke BAAD ka sab (state save, flush, commit, shutdown) phir bhi chalta hai = run SUCCESS hogi, cancelled nahi. bot.yml timeout 55 rehne diya (safe margin).
+
+**India-pay filter (Part B hardening)**: campaign_radar me INDIA_PAY_SITES = {content_rewards} — sirf India-supported payout wali sites scan hoti hain (CR/Whop = India bank payout ₹ ✅). Future adapters (RAE-capture) bina India-pay proof ke skip: "skip (india payout supported nahi)". Rules file me "India payout: haan" note.
+
+**Tests**: compile ✅, 22 campaigns live ✅, india note in rules ✅, non-india skip ✅.
