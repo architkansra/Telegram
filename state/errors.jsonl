@@ -1,3 +1,4 @@
+{"type": "error", "work": "managers", "detail": "report commit fail state: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T20:59:30Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail no_draft: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T20:59:30Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail blog_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T20:59:30Z"}
 {"type": "error", "work": "brain", "detail": "dream: HTTP 429", "heal": "", "ts": "2026-12-16T20:59:38Z"}
@@ -397,4 +398,3 @@
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T22:50:37Z"}
 {"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T22:52:59Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T22:53:07Z"}
-{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T22:54:01Z"}
