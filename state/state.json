@@ -3,7 +3,13 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797406223.423103
+    "report": 1797406223.423103,
+    "devto": 1797406241.1582522,
+    "bluesky": 1797406241.1582522,
+    "mastodon": 1797406241.1582522,
+    "nostr": 1797406241.1582522,
+    "hashnode": 1797406241.1582522,
+    "pinterest": 1797406241.1582522
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
