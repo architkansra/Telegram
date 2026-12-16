@@ -1,5 +1,15 @@
 # CHECKPOINT — Telegram Earning Bot (Project Diary)
 
+## R250 PINTEREST policy-compliant (2026-12-16) — owner-approval gate
+
+**User ka case:** Pinterest API application email pe REJECT hua. Deep policy study (developer-guidelines + access-tiers official pages): Pinterest **full-autopilot pin posting mana karta hai** — "end users must specifically consider EACH action" (scheduling me bhi har pin pe human choice), spam apps not permitted, privacy policy + detailed app description = common Trial denial reasons, business account required (Sept 14 2026 ke baad personal = 403 PINNER_DATA_ACCESS_DENIED), Standard access = OAuth video demo chahiye.
+**FIX:** `Work` dataclass me `owner_approval: bool = False` field; CATALOG me sirf pinterest `owner_approval=True`; works.py ke sab 4 proposal-construction sites ab `requires_approval=self.work.owner_approval`. Flow: pin draft banta hai → Telegram pe owner ko Yes/No approval buttons → Yes pe hi exec_pin publish. Policy-compliant human-in-loop, baaki 11 accounts untouched.
+**User manual (pinterest reapply):** app description me "human-approved pin scheduler for my own business account" likhna, privacy policy page apne domain pe live karo, business account confirm, Standard ke liye OAuth video demo (Postman recording bhi chalega).
+
+## R249 (2026-12-16) — nostr/mastodon zero-post root cause FIXED
+
+**Root cause:** bot.yml me `MASTODON_TOKEN`/`NOSTR_NSEC` sirf WARMUP env block me the (lines 110/112), MAIN bot cycle env block me zero — posting cycle me keys khali pahunchti thi ("secrets missing: MASTODON_TOKEN" requirement_skip, 14:50:39). **FIX:** teen lines main cycle env me insert (MASTODON_TOKEN, MASTODON_BASE, NOSTR_NSEC). Baaki zero-post causes: medium = MEDIUM_TOKEN exist nahi (route DEAD), pinterest = token expired (ab owner-approval mode), itchio = quality gate 5/5 reject, x = executor hi nahi, apify/rapidapi/mini_app/suggested_posts/ads_revenue/github_sponsors = draft-gen 3/3 fail (brain-down windows, vaaya 403 x135, no_draft x89) — SENTINEL inpe nazar rakh raha hai.
+
 ## R248 ANYTHING-API wired (2026-12-15) — goodnight000/api-anything, reads-only
 
 **User ka order:** "api-anything wali repo bhi jor do taki brains use kar sake jo chahiye ho."

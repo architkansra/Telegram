@@ -21,6 +21,7 @@ class Work:
     kind: str
     requires: list = field(default_factory=list)
     topics: list = field(default_factory=list)
+    owner_approval: bool = False
 
 
 PROMO_FOOTER = (
@@ -45,7 +46,8 @@ CATALOG = [
     Work("hashnode", "Hashnode article", 17280, "article", ["HASHNODE_API_KEY"],
          ["AI agent workflows", "Zero-cost automation", "Developer productivity with AI"]),
     Work("pinterest", "Pinterest design pin", 17280, "design", ["PINTEREST_TOKEN"],
-         ["Automation merch quote", "AI agents tee design", "Earning motivation design"]),
+         ["Automation merch quote", "AI agents tee design", "Earning motivation design"],
+         owner_approval=True),
     Work("telegraph", "Telegraph article", 21600, "article", [],
          ["Passive income systems", "AI workflows", "Online earning basics"]),
     Work("wordpress", "WordPress post", 17280, "article",
@@ -443,7 +445,7 @@ class GenericWorkAgent(BaseAgent):
             title=f"{self.work.label}: {topic}",
             body=body_p,
             payload={"slug": slug, "content": body_p, "topic": topic},
-            requires_approval=False,
+            requires_approval=self.work.owner_approval,
         )
         try:
             extra = await self._produce_with_bridge(bake=True)
@@ -575,7 +577,7 @@ class GenericWorkAgent(BaseAgent):
             title=f"{self.work.label}: {topic}",
             body=body,
             payload={"slug": slug, "content": body, "topic": topic},
-            requires_approval=False,
+            requires_approval=self.work.owner_approval,
         )
         try:
             extra = await self._produce_with_bridge(bake=True)
@@ -959,7 +961,7 @@ class GenericWorkAgent(BaseAgent):
                 title=f"{self.work.label}: {topic}",
                 body=content,
                 payload={"slug": slug, "content": content, "topic": topic, "raw_content": raw_content},
-                requires_approval=False,
+                requires_approval=self.work.owner_approval,
             )
         ]
 
@@ -1007,7 +1009,7 @@ class GenericWorkAgent(BaseAgent):
                 title=f"{self.work.label} x{len(topics)}",
                 body=body,
                 payload={"slug": slugs[0], "topics": topics, "slugs": slugs, "topic": topics[0], "content": body},
-                requires_approval=False,
+                requires_approval=self.work.owner_approval,
             )
         ]
 
