@@ -1,3 +1,42 @@
+<<<<<<< Updated upstream
+=======
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The article cuts off mid-sentence ('Workers are Tea') at the end of the preview, making it unusable as a final post.; Robotic/AI-so - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:16:40Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The final section cuts off mid-sentence ('it analyzes'), making the draft unusable for publication without significant editing.; Ro - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:19:24Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete/cut off mid-sentence ('allowing less experie'), making it unusable as a final post.; The tone is generic and robotic, relyin - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:24:03Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/irrelevant content: The research brief focuses on AI ethics, voice AI battles, EU bans, and open-source AI, but the content pivots to 'Merch  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:27:38Z"}
+{"type": "error", "work": "wordpress_post", "detail": "post gate dono baar reject (remake ke baad bhi): The content cuts off mid-sentence ('Could it personalize your marke'), making it an incomplete and unusable output for publication.; The tone is gener - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:34:33Z"}
+>>>>>>> Stashed changes
+<<<<<<< Updated upstream
+{"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_9M9AiC1V4i", "heal": "agle run me auto-retry", "ts": "2026-12-16T04:35:03Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-043520-developer-productivity-with-ai.md", "heal": "", "ts": "2026-12-16T04:35:22Z"}
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-16T04:36:02Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-16T04:36:19Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T04:36:19Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:39:22Z"}
+=======
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-16T04:37:58Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-16T04:37:58Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('I can see exactly how m') and lacks a conclusion, making it unusable as a final post.; Robotic/AI - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:39:45Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T04:44:01Z"}
+{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-16T04:44:29Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-16T04:44:30Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-16T04:44:41Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-16T04:44:53Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-16T04:45:38Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-16T04:45:38Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-16T04:45:46Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T04:46:06Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-044655-ai-agent-workflows.md", "heal": "", "ts": "2026-12-16T04:46:57Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-16T04:48:52Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T04:49:38Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T04:51:20Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-045201-designing-an-agent-workflow-that-never-stops.md", "heal": "", "ts": "2026-12-16T04:52:02Z"}
+=======
+{"type": "error", "work": "brain", "detail": "kilo: HTTP 429", "heal": "", "ts": "2026-12-16T04:36:09Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete table causing unusable output; Premature cut-off leaves content unfinished - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:38:30Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('serve custome') and lacks a conclusion, making it unusable as a final post.; Robotic/AI-sounding t - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:44:43Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Process miss — generic filler instead of research-based specifics; no references to the provided AI research sources (OpenAI, ElevenLabs, DeepSeek, EU - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:47:56Z"}
@@ -325,6 +364,7 @@
 {"type": "error", "work": "managers", "detail": "report commit fail watchdog: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:37:38Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail radar: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:38:20Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail suggestion_manager: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:38:20Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T10:39:20Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T10:41:23Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail pinterest_design_pin: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:42:29Z"}
@@ -398,3 +438,41 @@
 {"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T10:54:47Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail telegraph_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:54:47Z"}
 {"type": "error", "work": "brain", "detail": "dream: HTTP 503", "heal": "", "ts": "2026-12-16T10:58:13Z"}
+=======
+=======
+=======
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft relies heavily on generic tech-journalism filler ('significant shift', 'strategic move', 'mirrors a common pattern') rather than specific, r - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T09:58:48Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('along with the client’s b'), making it unusable as a final post.; The article claims to incorpor - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:01:16Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The excerpt abruptly cuts off mid-sentence ('While OpenAI and Microsoft are focusing on enterprise sol'), making the output unusable as a final post.; - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:03:47Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in the final section ('The political landscape of AI is no longer just about big tech; it’s about') - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:05:51Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-16T10:08:41Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T10:08:58Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in section 3 ('...bypasses human language constraints'), making it unusable as a final post.; Robot - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:09:01Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('vecto'), making it unusable as a final post.; The tone is generic and robotic, relying on cliché - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:11:49Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in the final heading ('The Booting of Rival Age'), making it unusable as a final post.; Generic fil - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:12:59Z"}
+{"type": "error", "work": "wordpress_post", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The draft claims Muse handles 'scheduling, information retrieval, and content creation' but provid - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:17:18Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T10:17:33Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-16T10:20:30Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T10:24:32Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-16T10:26:30Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article claims Muse is built on Meta's 'Neuralese' research framework, but the provided research sources list 'Neuralese' as a Microsoft discovery - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:29:12Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence at the end ('Now, I force every agent to return structured data, usually JSON.'), making it an incomplete and unusable - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:32:15Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The draft repeats the same 'closed ecosystem' and 'clearing the field' narrative across multiple sections without adding n - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:34:47Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Disconnected Content: The research brief focuses on high-level AI topics (Meta's Muse, Microsoft's 'neuralese', AI alignment, Trump/Xi, iOS z - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:36:45Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence ('OpenAI and Microsoft continue to pu'), making it an incomplete and unusable output.; The content feels generic and r - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:39:19Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-16T10:39:37Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-16T10:43:03Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft claims Meta launched 'Muse' in India and booted rivals from WhatsApp, but the research brief only lists 'Meta launches Muse AI agent in Indi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:43:23Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The article mentions 'Meta launches Muse AI agent in India' and 'Microsoft says AI speaks in a sec - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:45:39Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft is incomplete and cuts off mid-sentence ('...leading to fears that it m'), making it unusable as a final post.; The content feels generic an - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:47:35Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content cuts off mid-sentence ('...subject to future restr'), making it an incomplete and unusable output for publication.; The tone is generic an - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:50:08Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T10:50:35Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T10:51:38Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The draft claims to integrate 'Microsoft’s Neuralese' and 'Global South dynamic' but the Pin Description is generic marketing fluff that fails to expl - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:51:42Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T10:54:18Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Forced Content: The draft forces unrelated AI news (Meta's Muse, Microsoft's 'neuralese', Trump's guardrails, Global South labor) into a Pint - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T10:55:21Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T10:56:59Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-16T11:01:43Z"}
+>>>>>>> Stashed changes
