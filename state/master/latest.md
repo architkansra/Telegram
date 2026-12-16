@@ -1,42 +1,41 @@
-📊 MASTER REPORT — 16 Dec 2026, 14:00 IST (har ghanta, sab merged) | build f80f82c
+📊 MASTER REPORT — 16 Dec 2026, 15:50 IST (har ghanta, sab merged) | build 4a026cb
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
-   • Aaj posted: 2 ↓ | failed: 0
-   • 🧮 Engines: bot 5m | fill 5m | posting ON
+   • Aaj posted: 1 ↓ | failed: 0
+   • 🧮 Engines: bot 3m | fill 4m | posting ON
    • 📦 Tanki: queue 0 + bank 10 fresh ↓
-   • 🧠 Brains zinda: 7/31 (cooldown me 24)
-   • 💣 Bombs 24h: 360 ↑ | Manual: 12
+   • 🧠 Brains zinda: 5/31 (cooldown me 26)
+   • 💣 Bombs 24h: 355 ↑ | Manual: 11
    ⚠️ ACTION:
-      → manual kaam 12 pending (neeche list)
+      → manual kaam 11 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (5 min pehle run)
-⚙️ Last Actions: in_progress, 17 min pehle
+🤖 Bot: ALIVE (3 min pehle run)
+⚙️ Last Actions: in_progress, 15 min pehle
 🔁 Runs 24h: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua
-⏳ Queued: 1
+⏳ Queued: 0
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 2 / failed 0 / draft 0 (planned ~72)
+📊 Aaj: posted 1 / failed 0 / draft 0 (planned ~72)
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
-🧠 Brain 24h: sab theek ✅
-🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
+🧠 Brain 24h: 🔴 184 fail - 🔴 content ruk sakta hai
+🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai ✅ | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, DeepSeek, Jina, Ollama, Plugsky)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 360 errors (brain x194, auditor x23, pinterest_design_pin x23) - auto-heal/repost cycle me
+🧯 Error budget (24h): 355 errors (brain x184, managers x43, pinterest_design_pin x26) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
-   🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
-   ⚠️ pending manual kaam: 12 (/reminders se list)
-   🔴 bomb tracker file missing - rebuild nahi ho raha
+   ⚠️ pending manual kaam: 11 (/reminders se list)
+   ⚠️ escalations pending (human/manual): devto x3, hashnode x3, telegraph x3, wordpress x3, telegram_channel x3, auditor x3
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -49,27 +48,27 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | #   | WORK                | POSTS   | ATTEMPTED     | QUEUE IN  | FAIL   | WAJAH (HAR FAIL KA REASON)                 |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 1   | devto               | 0/6     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 1   | devto               | 0/6     | -             | ~4h       | -      | kharab live post x4; gate reject x3        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 2   | hashnode            | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 2   | hashnode            | 0/5     | -             | ~4h       | -      | gate reject x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 3   | pinterest           | 0/5     | -             | ~4h       | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 4   | telegraph           | 0/4     | -             | ~6h       | -      | queue me - agli run time pe hogi           |
+   | 4   | telegraph           | 0/4     | -             | ~6h       | -      | gate reject x3; kharab live post x3        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 5   | wordpress           | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
+   | 5   | wordpress           | 0/1     | -             | ~24h      | -      | gate reject x3                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 6   | bluesky             | 0/6     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 6   | bluesky             | 0/6     | -             | ~4h       | -      | gate reject x3                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 7   | medium              | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 7   | medium              | 0/5     | -             | ~4h       | -      | draft retry x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 8   | mastodon            | 0/6     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 8   | mastodon            | 0/6     | -             | ~4h       | -      | draft retry x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 9   | nostr               | 0/6     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 9   | nostr               | 0/6     | -             | ~4h       | -      | draft retry x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 10  | buttondown          | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
+   | 10  | buttondown          | 0/1     | -             | ~24h      | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 11  | telegram_channel    | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 11  | telegram_channel    | 0/5     | -             | ~4h       | -      | kharab live post x3                        |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 12  | stars_paid_media    | 0/4     | -             | ~6h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -98,7 +97,8 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: koi error nahi (24h) ✅
+💣 BOMBS 24h: 60 total - managers x43, brain x7, deal_radar x3
+   events: poster_tick x61, manager_escalate x53, draft_retry x10, last_brain_guard x9, radar_source x9
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -125,27 +125,27 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 14:00 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/33 | Round: 161
+Updated: 15:50 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 5/33 | Round: 161
 
-### apillmfree
-1. Add a mandatory "content-length and keyword-density" check in the pre-flight validator to catch thin or spammy drafts before they hit the API, ensuring quality without human eyes.
-2. Implement a "duplicate content hash" check against the last 50 posts of each platform to prevent self-plagiarism and ensure unique value for each automated post.
-3. Integrate a "live URL accessibility" ping immediately after posting to verify the content is actually live and indexable, triggering an auto-retry if the status is 404 or 500.
-Most broken right now: The lack of pre-publish validation means low-quality or broken content can slip through to live platforms, damaging domain authority.
-### apiaifree
-1. Implement an automated "Dry-Run" phase where every post is simulated in a sandbox environment to catch syntax or API errors before the final live publish.
-2. Add a real-time content quality scanner that checks for spam keywords and broken links instantly, rejecting any post that fails the readability score.
+### zai
+1. AI content scanner jo grammar, relevance aur platform-specific standards check kare before posting.
+2. Real-time content registry jo duplicate content pakde aur platform quotas maintain kare.
+3. Performance analytics system jo engagement metrics track kare automatically strategy adjust kare.
+4. Automated A/B testing system jo borderline content test kare optimal performance ke liye.
+Sabse broken: System zero activity dikha raha hai (0 posted works) despite managers reporting functional.
+### kilo
+1. Pehle target blog/social API ka health check (HEAD/GET) karo; agar 200 nahi aata toh us work ko auto-requeue karo aur is cycle mein skip karo — dead platform par content bhejne se pehle rokega.
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 12 items (0 remind hone wale)
+🔔 PENDING MANUAL: 11 items (0 remind hone wale)
    • [fix_order] [live:telegram_channel] Replace the raw script tags with the actual text or summary of the
    • [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN
    • [fix_order] [live:telegraph] Complete the final sentence (e.g., '...run it for ninety days before eval
    • [fix_order] [live:devto] Complete the final sentence regarding the cron job/invoice automation and add
    • [setup] medium: setup/secret fail - secrets missing: MEDIUM_TOKEN
    • [key] medium: secret MEDIUM_TOKEN missing - add karo
-   +6 more (/reminders)
+   +5 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -153,9 +153,8 @@ Most broken right now: The lack of pre-publish validation means low-quality or b
    ☝️ mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN
    ☝️ medium: setup/secret fail - secrets missing: MEDIUM_TOKEN
    ☝️ medium: secret MEDIUM_TOKEN missing - add karo
-   ☝️ mastodon: secret MASTODON_TOKEN missing - add karo
    ☝️ PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo
    ☝️ Telegram channel ki DP banao/set karo
    ☝️ Channel subscriber-unlock monetization setup
    ☝️ Channel/site promotion karo (audience badhao)
-   +1 more (/reminders)
+   ☝️ [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo
