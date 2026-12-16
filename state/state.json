@@ -2,6 +2,7 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
+<<<<<<< Updated upstream
   "last_run": {
     "devto": 1797456204.5023954,
     "bluesky": 1797456204.5023954,
@@ -28,4 +29,27 @@
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
+    "until": 1797477803.8176138,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 21:43",
+    "spent": 0,
+    "queue_posts": 0,
+    "bank_posts": 5
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }
