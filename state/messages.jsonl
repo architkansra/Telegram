@@ -1,3 +1,216 @@
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T20:02:27Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T20:02:27Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: EXCLUSIVE: Google to pay $1 billion, let schools o - 6h window, sab content works isko use karenge", "ts": "2026-12-16T20:02:36Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4793 -> 4795 chars)", "ts": "2026-12-16T20:03:19Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:04:18Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:05:03Z"}
+{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-16T20:05:03Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T20:05:03Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5531 -> 5314 chars)", "ts": "2026-12-16T20:05:49Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:07:43Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:08:21Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The content is heavily recycled and repetitive, particularly regarding the 'opt-out' mechanism which is mentioned in the - usi waqt remake", "ts": "2026-12-16T20:08:21Z"}
+{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T20:08:32Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Duplicate/Recycled Content: The draft explicitly references 'The previous draft focused on basic email automation,' indi - usi waqt remake", "ts": "2026-12-16T20:10:39Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-16T20:11:04Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T20:11:04Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4549 -> 4551 chars)", "ts": "2026-12-16T20:12:07Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:12:18Z"}
+{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:15:54Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:17:29Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T20:19:04Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3330 -> 3157 chars)", "ts": "2026-12-16T20:19:30Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The content cuts off mid-sentence ('...but are exi'), making it an incomplete and unusable output.; The tone is overly f - usi waqt remake", "ts": "2026-12-16T20:22:49Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T20:23:04Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 1, bank total 5", "ts": "2026-12-16T20:23:04Z"}
+>>>>>>> Stashed changes
+{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-16T20:23:30Z"}
+{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-16T20:23:30Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-16T20:23:30Z"}
+{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-16T20:23:30Z"}
+{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-16T20:23:30Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-16T20:23:30Z"}
+{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-16T20:23:30Z"}
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-16T20:23:46Z"}
+{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-16T20:23:46Z"}
+{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-16T20:23:46Z"}
+{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-16T20:23:46Z"}
+{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-16T20:23:46Z"}
+{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-16T20:23:46Z"}
+{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-16T20:23:46Z"}
+{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 1/6", "ts": "2026-12-16T20:24:17Z"}
+{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 2/6", "ts": "2026-12-16T20:24:18Z"}
+{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 3/6", "ts": "2026-12-16T20:24:18Z"}
+{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-16T20:24:18Z"}
+{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-16T20:24:18Z"}
+{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-16T20:24:18Z"}
+{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 1/6", "ts": "2026-12-16T20:24:37Z"}
+{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-16T20:24:37Z"}
+{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-16T20:24:37Z"}
+{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-16T20:24:37Z"}
+=======
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T20:13:41Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T20:13:41Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T20:13:42Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T20:13:42Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: EXCLUSIVE: Google to pay $1 billion, let schools o - 6h window, sab content works isko use karenge", "ts": "2026-12-16T20:13:49Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-16T20:15:24Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:16:17Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T20:21:41Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4779 -> 4779 chars)", "ts": "2026-12-16T20:23:29Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T20:25:41Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 0, bank total 2", "ts": "2026-12-16T20:25:41Z"}
+>>>>>>> Stashed changes
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 0 change pakde", "ts": "2026-12-16T20:25:55Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T20:25:55Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T20:25:56Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T20:25:56Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T20:25:56Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Complete disconnect between the research brief (AI regulation, FTC settlements, ", "ts": "2026-12-16T20:26:39Z"}
+{"type": "last_brain_guard", "id": "groq", "work": "groq", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:27:19Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Draft lacks specific details and context from the cited sources, making it vague", "ts": "2026-12-16T20:27:19Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:28:57Z"}
+{"type": "post_gate_remake", "id": "social", "work": "social", "detail": "final gate reject: Complete disconnect between research and content: The research focuses on major regulatory battles ( - remake", "ts": "2026-12-16T20:28:57Z"}
+{"type": "post_gate_remake", "id": "blog_article", "work": "blog_article", "detail": "final gate reject: Complete mismatch between research and content: The research brief focuses on AI regulation, FTC settlements, and state  - usi waqt remake", "ts": "2026-12-16T20:33:33Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><htm", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-183440-ai-agent-workflows.md", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: EXCLUSIVE: Google to pay $1 billion, let schools opt out of ) - post BLOCK", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail radar: NameError: name 're' is not defined", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail pinterest_design_pin: NameError: name 're' is not defined", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail hashnode_article: NameError: name 're' is not defined", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/account_watcher/2026-12-16.md: HTTP 409", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: overrides commit fail: NameError: name 're' is not defined", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: synap: HTTP 402", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "gonka: HTTP 403 -> human/manual", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "router9: HTTP 403 -> human/manual", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "expiry", "work": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MEDIUM_TOKEN for work medium", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: appsumo: non-200 (404) - is run me skip", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: producthunt: non-200 (403) - is run me skip", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The final section cuts off mid-sentence ('...affecti", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The article title and core thesis ('Zero-Cost Automation') do not align", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Robotic and generic tone: The opening anecdote about the 'brilliant int", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The article claims to use research from 8 specific sources (including l", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence ('## The R'), making it an incomplete a", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence ('I chose 7B–13B parameter models'), ma", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Volumetric clouds in WebGL 2, rendered in r", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post gate dono baar reject: Generic filler with zero research-based specifics from the provided brief — no mentio", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: watchdog stale: 30 min", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is generic filler rather than research-based; it ignores 6 ", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: frames a 2023 settlement as a 2026 retrospe", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft claims Google agreed to pay $1 billion in an FTC settlement, ", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The excerpt cuts off mid-sentence ('This w'), making the output incompl", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The article cuts off mid-sentence in the 'Geopolitic", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The article cuts off mid-sentence ('conflicting regu') and mid-thought,", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "state", "work": "state", "detail": "unknown fail: state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Complete mismatch between research and content: The research brief focu", "ts": "2026-12-16T20:34:00Z"}
+{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "1 pending items remind kiye", "ts": "2026-12-16T20:34:36Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-16T20:34:40Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1162 chars, full 11136 archived)", "ts": "2026-12-16T20:34:43Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:34:51Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:34:58Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 1 change pakde", "ts": "2026-12-16T20:34:58Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:35:53Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:36:00Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-16T20:36:00Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:36:53Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:37:00Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:37:00Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:37:00Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:38:23Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:38:29Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:38:29Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:38:29Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:39:34Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:39:41Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:39:41Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:39:41Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:40:42Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:40:48Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-16T20:40:48Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:42:02Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:42:09Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:42:09Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:42:09Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:43:29Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:43:35Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-16T20:43:36Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:44:23Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:44:30Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:44:31Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:44:31Z"}
+{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/errors.jsonl: HTTP 409", "ts": "2026-12-16T20:44:31Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:45:44Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:45:50Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:45:50Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:45:50Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:46:53Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:47:00Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:47:00Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:47:00Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:47:43Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:47:49Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-16T20:47:50Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:48:49Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:48:55Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:48:55Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:48:55Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:49:38Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:49:45Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:49:46Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:49:46Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:50:39Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:50:45Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:50:46Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:50:46Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:51:38Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:51:44Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:51:44Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:51:44Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T20:51:52Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T20:51:52Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T20:51:52Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T20:51:52Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:52:30Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:52:36Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:52:36Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:52:36Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:53:16Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:53:22Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:53:23Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:53:23Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:54:08Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:54:15Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:54:15Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:54:15Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:55:18Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:55:25Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:55:25Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:55:25Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:56:09Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:56:15Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:56:16Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:56:16Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:57:01Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:57:07Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:57:08Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:57:08Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:58:24Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:58:31Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:58:31Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:58:31Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T20:59:23Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T20:59:29Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T20:59:30Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T20:59:30Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T21:00:16Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T21:00:22Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T21:00:24Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T21:00:24Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T21:01:18Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T21:01:25Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T21:01:25Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T21:01:25Z"}
 {"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T21:02:18Z"}
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T21:02:24Z"}
@@ -179,222 +392,9 @@
 {"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T21:42:09Z"}
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T21:42:16Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-16T21:42:16Z"}
-<<<<<<< Updated upstream
 {"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T21:43:01Z"}
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T21:43:07Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-16T21:43:07Z"}
-=======
-=======
-=======
-=======
-=======
-=======
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T20:23:27Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T20:23:27Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T20:23:27Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T20:23:27Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: EXCLUSIVE: Google to pay $1 billion, let schools o - 6h window, sab content works isko use karenge", "ts": "2026-12-16T20:23:37Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:24:28Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:25:04Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:26:00Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:29:07Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T20:31:27Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5824 -> 5803 chars)", "ts": "2026-12-16T20:32:05Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:33:48Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:36:20Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:37:09Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:38:31Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T20:39:27Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5278 -> 5202 chars)", "ts": "2026-12-16T20:40:32Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:41:15Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:43:13Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T20:43:27Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 5", "ts": "2026-12-16T20:43:27Z"}
->>>>>>> Stashed changes
->>>>>>> d0edf14 (fill state update)
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T20:43:57Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T20:43:57Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T20:43:57Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T20:43:57Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: EXCLUSIVE: Google to pay $1 billion, let schools o - 6h window, sab content works isko use karenge", "ts": "2026-12-16T20:44:06Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4485 -> 3365 chars)", "ts": "2026-12-16T20:46:20Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:49:44Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:51:31Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: {\"verdict\": \"reject\", \"issues\": [\"Incomplete/unusable output: Section 3 cuts off mid-sentence at \\\"You don't need a law  - usi waqt remake", "ts": "2026-12-16T20:51:31Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-16T20:51:53Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T20:51:53Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3819 -> 3705 chars)", "ts": "2026-12-16T20:52:23Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:53:00Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: EXCLUSIVE: Google to pay $1 billion, let schools opt out of ) - post BLOCK", "ts": "2026-12-16T20:53:00Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T20:53:00Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T20:53:00Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T20:53:55Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-16T20:56:40Z"}
-{"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: Trump says US attitude to AI guardrails depends on - 6h window, sab content works isko use karenge", "ts": "2026-12-16T20:56:40Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:56:40Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:56:50Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-16T20:57:10Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-16T20:57:10Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:57:12Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:57:22Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-16T20:57:42Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-16T20:57:42Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: US states sue OpenAI, Anthropic and Google to stop", "ts": "2026-12-16T20:57:44Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: US states sue OpenAI, Anthropic and Google to stop", "ts": "2026-12-16T20:57:54Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: AI agents tee design (posting nahi rukegi)", "ts": "2026-12-16T20:58:14Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agents tee design", "ts": "2026-12-16T20:58:14Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: US states seek moratorium on AI development withou", "ts": "2026-12-16T20:58:16Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: US states seek moratorium on AI development withou", "ts": "2026-12-16T20:58:26Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:58:46Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:58:46Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:58:56Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-16T20:59:16Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-16T20:59:16Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:59:18Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:59:28Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:59:48Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:59:48Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:59:58Z"}
-{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-16T21:00:18Z"}
-{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-16T21:00:18Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:00:20Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:00:30Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:00:50Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:00:50Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:01:00Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-16T21:01:20Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-16T21:01:20Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:01:22Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:01:32Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:01:52Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:01:52Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:02:02Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:02:22Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:02:22Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:02:33Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:02:53Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:02:53Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:03:03Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:03:23Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:03:23Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:03:33Z"}
-{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-16T21:03:53Z"}
-{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-16T21:03:53Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:03:55Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:04:05Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T21:04:25Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 16/40, queue total 7, bank total 2", "ts": "2026-12-16T21:04:25Z"}
->>>>>>> Stashed changes
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T21:04:49Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T21:04:49Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T21:04:50Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T21:04:50Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: EXCLUSIVE: Google to pay $1 billion, let schools o - 6h window, sab content works isko use karenge", "ts": "2026-12-16T21:05:03Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:05:03Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:05:13Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-16T21:05:33Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-16T21:05:33Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:05:36Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:05:46Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:06:06Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:06:06Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:06:16Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-16T21:06:36Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-16T21:06:36Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:06:38Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:06:48Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:07:08Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:07:08Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:07:18Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: AI agents tee design (posting nahi rukegi)", "ts": "2026-12-16T21:07:38Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agents tee design", "ts": "2026-12-16T21:07:38Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:07:40Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:07:50Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-16T21:08:10Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-16T21:08:10Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:08:12Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:08:22Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-16T21:08:42Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-16T21:08:42Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: US states sue OpenAI, Anthropic and Google to stop", "ts": "2026-12-16T21:08:44Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: US states sue OpenAI, Anthropic and Google to stop", "ts": "2026-12-16T21:08:54Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:09:14Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:09:14Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:09:24Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-16T21:09:44Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-16T21:09:44Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:09:46Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:09:56Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:10:16Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:10:16Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:10:26Z"}
-{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-16T21:10:46Z"}
-{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-16T21:10:46Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:10:48Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:10:58Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:11:18Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:11:18Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:11:28Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-16T21:11:48Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-16T21:11:49Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:11:51Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:12:01Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:12:21Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:12:21Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:12:31Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:12:51Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:12:51Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:13:01Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:13:21Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:13:21Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:13:31Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:13:51Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:13:51Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:14:01Z"}
-{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-16T21:14:21Z"}
-{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-16T21:14:21Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:14:23Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:14:33Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:14:53Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:14:53Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:15:03Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4601 -> 3454 chars)", "ts": "2026-12-16T21:16:28Z"}
-{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T21:17:52Z"}
-{"type": "bank_bake_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI earning tips", "ts": "2026-12-16T21:20:58Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:21:59Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:22:09Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:22:29Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:22:39Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T21:22:59Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 22/40, queue total 9, bank total 1", "ts": "2026-12-16T21:22:59Z"}
->>>>>>> Stashed changes
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T21:23:16Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T21:23:16Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T21:23:16Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T21:23:16Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: EXCLUSIVE: Google to pay $1 billion, let schools o - 6h window, sab content works isko use karenge", "ts": "2026-12-16T21:23:23Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-16T21:25:02Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T21:29:06Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:31:16Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4184 -> 3904 chars)", "ts": "2026-12-16T21:32:13Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T21:39:00Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T21:39:16Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4348 -> 2407 chars)", "ts": "2026-12-16T21:40:20Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T21:43:16Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 5", "ts": "2026-12-16T21:43:16Z"}
->>>>>>> Stashed changes
-{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-16T21:43:41Z"}
-{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-16T21:43:41Z"}
-{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-16T21:43:41Z"}
-{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-16T21:43:41Z"}
-{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-16T21:43:41Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-16T21:43:41Z"}
-{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-16T21:43:41Z"}
->>>>>>> Stashed changes
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-16T21:43:59Z"}
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-16T21:43:59Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-16T21:43:59Z"}
-{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-16T21:43:59Z"}
-{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-16T21:43:59Z"}
-{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-16T21:43:59Z"}
-{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-16T21:43:59Z"}
+{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T21:43:42Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T21:43:48Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-16T21:43:49Z"}
