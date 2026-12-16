@@ -1,6 +1,3 @@
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-16T10:20:16Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1180 chars, full 10825 archived)", "ts": "2026-12-16T10:20:20Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T10:20:35Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 1 change pakde", "ts": "2026-12-16T10:20:35Z"}
 {"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail pinterest_design_pin: NameError: name 're' is not defined", "ts": "2026-12-16T10:20:35Z"}
 {"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail dev_to_article: NameError: name 're' is not defined", "ts": "2026-12-16T10:20:35Z"}
@@ -398,3 +395,6 @@
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T11:37:46Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T11:37:46Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T11:37:46Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T11:38:25Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T11:38:29Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T11:38:29Z"}
