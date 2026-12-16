@@ -1,7 +1,3 @@
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-16T19:29:51Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-16T19:29:51Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T19:29:53Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T19:30:03Z"}
 {"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T19:30:23Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T19:30:23Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T19:30:33Z"}
@@ -398,3 +394,7 @@
 {"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-16T21:06:03Z"}
 {"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-16T21:06:03Z"}
 {"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-16T21:06:03Z"}
+{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 1/6", "ts": "2026-12-16T21:06:20Z"}
+{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-16T21:06:21Z"}
+{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-16T21:06:21Z"}
+{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-16T21:06:21Z"}
