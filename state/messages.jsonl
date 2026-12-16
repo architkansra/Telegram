@@ -1,9 +1,3 @@
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The draft cuts off mid-sentence ('This signals that compute access—not just safety—is b'), making it an incomplete and u - usi waqt remake", "ts": "2026-12-16T03:40:28Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T03:43:15Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2445 -> 1237 chars)", "ts": "2026-12-16T03:44:13Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - usi waqt remake", "ts": "2026-12-16T03:45:10Z"}
-{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T03:45:29Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T03:45:29Z"}
 {"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-16T03:46:26Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T03:49:29Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 2, bank total 8", "ts": "2026-12-16T03:49:29Z"}
@@ -398,3 +392,9 @@
 {"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 4/6", "ts": "2026-12-16T05:11:38Z"}
 {"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 5/6", "ts": "2026-12-16T05:11:38Z"}
 {"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 6/6", "ts": "2026-12-16T05:11:38Z"}
+{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 1/6", "ts": "2026-12-16T05:11:52Z"}
+{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 2/6", "ts": "2026-12-16T05:11:53Z"}
+{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 3/6", "ts": "2026-12-16T05:11:53Z"}
+{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 4/6", "ts": "2026-12-16T05:11:53Z"}
+{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 5/6", "ts": "2026-12-16T05:11:53Z"}
+{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 6/6", "ts": "2026-12-16T05:11:53Z"}
