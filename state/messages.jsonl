@@ -1,10 +1,3 @@
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:47:33Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 16, bank total 0", "ts": "2026-12-15T14:47:53Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T14:42:39Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:42:39Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T14:42:39Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:42:39Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:42:49Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:43:10Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:43:20Z"}
 {"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:43:40Z"}
@@ -398,3 +391,10 @@
 {"type": "anything_api", "id": "reddit:hot", "work": "reddit:hot", "detail": "fail: tier 1 was blocked (HTTP 403 with no login or challenge markers: <body class=theme-beta><div><style>", "ts": "2026-12-15T22:23:39Z"}
 {"type": "anything_api", "id": "reddit:hot", "work": "reddit:hot", "detail": "fail: tier 1 was blocked (HTTP 403 with no login or challenge markers: <body class=theme-beta><div><style>", "ts": "2026-12-15T22:23:41Z"}
 {"type": "anything_api", "id": "reddit:hot", "work": "reddit:hot", "detail": "fail: tier 1 was blocked (HTTP 403 with no login or challenge markers: <body class=theme-beta><div><style>", "ts": "2026-12-15T22:23:48Z"}
+{"type": "prospect_found", "id": "freelancer.com", "work": "freelancer.com", "detail": "score 85 - Expand your freelance AI content services with our automated", "ts": "2026-12-16T12:35:38Z"}
+{"type": "prospect_found", "id": "freelancer.ca", "work": "freelancer.ca", "detail": "score 65 - Hinglish/English mix mein unke AI content creation skills ko", "ts": "2026-12-16T12:35:57Z"}
+{"type": "prospect_found", "id": "enovatetrainings.com", "work": "enovatetrainings.com", "detail": "score 85 - Unke business coaching services ke liye AI-driven content au", "ts": "2026-12-16T12:36:04Z"}
+{"type": "prospect_found", "id": "careerbuildingschool.com", "work": "careerbuildingschool.com", "detail": "score 85 - Unke digital coaching business ke liye content creation aur ", "ts": "2026-12-16T12:36:13Z"}
+{"type": "prospect_found", "id": "newscms.badabusiness.com", "work": "newscms.badabusiness.com", "detail": "score 85 - Unke coaching business ke liye AI automation se content crea", "ts": "2026-12-16T12:36:16Z"}
+{"type": "prospect_found", "id": "palify.io", "work": "palify.io", "detail": "score 85 - Unke Telegram earning content ke liye AI automation setup ka", "ts": "2026-12-16T12:36:25Z"}
+{"type": "prospect_cycle", "id": "prospector", "work": "prospector", "detail": "examined 12, added 6, total known 13 (budget left 2)", "ts": "2026-12-16T12:36:28Z"}
