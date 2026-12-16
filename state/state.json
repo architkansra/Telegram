@@ -3,7 +3,7 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797376328.2559779,
+    "report": 1797379959.283487,
     "social": 1797376328.2559779,
     "article": 1797376328.2559779,
     "devto": 1797376328.2559779,
@@ -29,72 +29,19 @@
     "github_sponsors": 1797376328.2559779,
     "mini_app": 1797376328.2559779
   },
-  "last_commit": null,
+  "last_commit": "c66f859bbef104225f9c5094e4c00e723c2bc1e3",
   "next_action": "Read CHECKPOINT.md pending section",
   "today": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "counts": {
-      "report": 1,
-      "social": 1,
-      "article": 1,
-      "devto": 1,
-      "bluesky": 1,
-      "mastodon": 1,
-      "nostr": 1,
-      "hashnode": 1,
-      "pinterest": 1,
-      "medium": 1,
-      "telegram_channel": 1,
-      "affiliate_deals": 1,
-      "telegraph": 1,
-      "stars_paid_media": 1,
-      "wordpress": 1,
-      "buttondown": 1,
-      "star_subscriptions": 1,
-      "suggested_posts": 1,
-      "ads_revenue": 1,
-      "teepublic": 1,
-      "itchio": 1,
-      "apify": 1,
-      "rapidapi": 1,
-      "github_sponsors": 1,
-      "mini_app": 1
+      "report": 1
     },
-    "posted": {
-      "social": 1,
-      "devto": 1,
-      "bluesky": 1,
-      "telegram_channel": 1,
-      "telegraph": 1
-    },
-    "failed": {
-      "hashnode": 1,
-      "wordpress": 1
-    },
-    "draft": {
-      "buttondown": 1,
-      "teepublic": 1
-    },
-    "last_link": {
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qlazj7uo2x",
-      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-23g",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qlexgo5k2q",
-      "telegram_channel": "https://t.me/saanchitagents/28",
-      "telegraph": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-15-7"
-    },
-    "last_result_ts": {
-      "social": "2026-12-15T23:13:23Z",
-      "devto": "2026-12-15T23:15:00Z",
-      "bluesky": "2026-12-15T23:15:35Z",
-      "hashnode": "2026-12-15T23:19:04Z",
-      "telegram_channel": "2026-12-15T23:22:15Z",
-      "telegraph": "2026-12-15T23:25:25Z",
-      "wordpress": "2026-12-15T23:26:50Z",
-      "buttondown": "2026-12-15T23:29:57Z",
-      "teepublic": "2026-12-15T23:31:50Z"
-    }
+    "posted": {},
+    "failed": {},
+    "draft": {},
+    "last_link": {}
   },
-  "heartbeat": 1797376322.8637536,
+  "heartbeat": 1797379953.935626,
   "pending_reminders": {},
   "content_hashes": {
     "social": [
@@ -203,8 +150,7 @@
       "stars_paid_media",
       "wordpress",
       "buttondown",
-      "star_subscriptions",
-      "pinterest"
+      "star_subscriptions"
     ]
   },
   "ready_queue": {
@@ -213,11 +159,6 @@
         "topic": "Freelancing with AI agents",
         "content": "# Freelancing with AI agents\n\n# How I Use AI Agents to Handle ~35% of My Freelance Workload Without Losing Clients\n\nI've been freelancing full-time for six years. In mid-2025, I started delegating specific tasks to AI agents\u2014not just prompting ChatGPT, but building small automated workflows that run without me babysitting them. As of mid-December 2026 (18 months in), they handle roughly **35% of my billable hours**\u2014a figure I track weekly in Toggl, not a rounded estimate. That number didn't happen overnight, and it came with trade-offs I didn't see coming. Here's the breakdown of what works, what broke, and what I tell clients before they sign.\n\n## What I Actually Automated\n\n**Client onboarding questionnaires.** I built a Typeform that feeds into a Notion database, which triggers a GPT-4o prompt to generate a project brief, timeline, and risk assessment. I review the output (takes 5 minutes), then send it to the client. Used to take 45 minutes per project. **Time saved: ~40 min/project \u00d7 2\u20133 projects/month = 1.5\u20132 hrs/month.**\n\n**Recurring status reports.** Every Friday at 4 PM, a GitHub Action pulls my commit history, Jira tickets moved to \"Done,\" and time entries from Toggl. An agent formats this into the exact template each client expects\u2014some want bullet points, others want narrative paragraphs. I skim and send. **Saves 2 hours weekly (8\u20139 hrs/month).**\n\n**First-pass code reviews.** For a long-term React/TypeScript client, I configured a GitHub Action that runs on every PR. It checks for: missing tests, `console.log` statements, TypeScript `any` types, accessibility violations via axe-core, and bundle size increases over 5 KB. The agent comments directly on the PR. I only step in for architectural decisions. **Catches ~60% of nitpick issues; saves ~3 hrs/week on this account (12\u201313 hrs/month).**\n\n**Invoice generation and follow-up.** A cron job runs the 1st and 15th. It pulls completed milestones from Notion, generates PDFs via a template, emails them via SendGrid, and schedules polite nudges at day 10 and day 25 if unpaid. **Zero late payments since implementing; saves ~1 hr/month admin.**\n\n**Total tracked savings: ~23\u201325 hours/month against ~70 billable hours/month = ~33\u201336%.** The \"40%\" claim was aspirational; the data says 35%.\n\n## The Stack That Actually Works\n\n| Task | Tools | Monthly Cost |\n|------|-------|--------------|\n| Onboarding | Typeform + Notion + OpenAI API (GPT-4o) | $12 |\n| Status reports | GitHub Actions + Toggl API + Jira API + OpenAI | $8 |\n| Code review | GitHub Actions + axe-core + custom scripts | $0 (included in GH) |\n| Invoicing | Notion API + PDFKit + SendGrid + cron | $15 |\n\n**Total: ~$35/month.** I bill that back indirectly\u2014clients pay for outcomes, not my tooling.\n\n## The Specific Prompt Patterns That Matter\n\nFor the onboarding brief generator, I use a system prompt that includes:\n\n```\nYou are a senior technical project manager. Output a markdown document with these sections: Executive Summary, Technical Approach, Timeline (with 20% buffer), Risks & Mitigations, Assumptions, Questions for Client. Tone: direct, no fluff. Use the client's industry terminology where obvious. Flag any scope ambiguity as a risk. If timeline exceeds 8 weeks, require phased milestones.\n```\n\nFor status reports, each client gets a few-shot prompt with 3 examples of their preferred format. The agent learns the voice from those examples better than any style instruction.\n\n## Where It Broke (And How I Fixed It)\n\n**The invoice agent once sent a duplicate.** A Notion webhook fired twice during a brief API outage. The cron job picked up the same milestone ID both times. Fixed by adding idempotency keys (milestone ID + invoice date hash) to the Notion record before generation. Added a unique constraint in the SendGrid template ID. Zero duplicates since.\n\n**The code review agent flagged a false positive on bundle size.** A legitimate dependency upgrade added 6 KB gzipped. The agent blocked the PR. I added a \"budget override\" label that maintainers can apply to silence the check for that PR only\u2014auditable, not a bypass.\n\n**The status report agent hallucinated a Jira ticket.** It invented \"JIRA-1472\" because the prompt said \"include 3\u20135 completed items\" and only 2 were in \"Done\" that week. Fixed by adding a hard constraint: `Only reference tickets present in the provided JSON. If fewer than 3, say \"Light week\u2014focused on [X].\"` No hallucinations in 4 months.\n\n**Onboarding brief missed a compliance requirement.** A healthcare client needed HIPAA BAAs before data access. The agent didn't know because the Typeform didn't ask. Added a mandatory \"Regulatory/Compliance\" field to the intake form. The agent now flags it as a risk if blank.\n\n## What I Tell Clients Before They Sign\n\n1. **\"I use automation for repetitive deliverables\u2014status reports, invoices, first-pass code checks. You'll always get my eyes on strategy, architecture, and anything involving your users or revenue.\"** No one has objected.\n\n2. **\"If an agent makes an error, it's my error. I review every output.\"** This is in my MSA now",
         "slug": "freelancing-with-ai-agents"
-      },
-      {
-        "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
-        "content": "# The AI Adoption Gap Is Widening\u2014Here's How We're Closing It at My Company\n\n*Last quarter, our 12-person engineering team shipped 3x more features than the same period last year. The difference wasn't hiring\u2014it was systematically closing the AI adoption gap that's now separating market leaders from everyone else.*\n\n---\n\n## The Gap Is Real and Measurable\n\nOpenAI's latest research confirms what I'm seeing across the industry: companies using AI effectively are pulling away from those that aren't. The divergence isn't subtle\u2014it's compounding monthly.\n\n**Three signals from the past month alone:**\n\n| Signal | Source | What It Means for Practitioners |\n|--------|--------|--------------------------------|\n| UK CMA forced WhatsApp to open up to third-party AI agents after blocking Instinct | TechCrunch | Platform gatekeepers are losing control; interoperability is becoming a regulatory requirement |\n| Anthropic CEO: \"The point at which humans can no longer keep pace with AI has begun\" | BBC | The window for *human-only* workflows is closing\u2014hybrid workflows are now table stakes |\n| EU moving to ban AI for disciplinary/firing decisions | Al Jazeera | Compliance risk is real; you need audit trails for every AI-assisted decision |\n\n---\n\n## 5 Concrete Steps We Took to Close Our Gap\n\n### 1. Adopted a \"Human-in-the-Loop\" Standard for Every AI Tool\n\n**Tool:** [LangSmith](https://www.langchain.com/langsmith) ($39/user/month for teams)  \n**Outcome:** 94% reduction in unreviewed AI outputs reaching production\n\nWe stopped treating AI as autocomplete and started treating it as a junior developer who needs code review. Every LLM call in our stack logs to LangSmith with:\n- Input/output pairs\n- Latency and token costs\n- Human approval status (required before merge)\n\n**Trade-off:** Adds ~15% latency to our CI pipeline. Worth it\u2014we caught three hallucinated API calls last sprint that would've broken production.\n\n---\n\n### 2. Built an Internal AI Router Instead of Picking One Model\n\n**Tools:** [LiteLLM](https://github.com/BerriAI/litellm) (self-hosted, free) + [Helicone](https://helicone.ai/) ($49/month for observability)  \n**Outcome:** 40% cost reduction vs. single-provider strategy\n\nWe route tasks by capability, not brand loyalty:\n- **Code generation:** Claude 3.5 Sonnet (best reasoning)\n- **SQL writing:** GPT-4o (better schema awareness)\n- **Summarization:** Llama 3.1 70B via Together AI ($0.88/M tokens)\n- **Embeddings:** Voyage AI (best retrieval quality per dollar)\n\n**Honest limitation:** Managing fallbacks and version pinning across 4+ providers is operational overhead. We spend ~2 hours/week on router maintenance.\n\n---\n\n### 3. Made AI Usage Visible in Our Sprint Metrics\n\n**Dashboard:** Custom Grafana panel pulling from LangSmith + GitHub API  \n**Metrics we track weekly:**\n- % of PRs with AI-assisted commits (target: >80%)\n- AI token cost per story point (trending down 22% QoQ)\n- Time from \"AI suggestion\" to \"merged code\" (median: 4.2 hours)\n\n**Why this matters:** When leadership asks \"what's our AI ROI?\", we show a chart, not a vibe.\n\n---\n\n### 4. Created a \"Red Team Friday\" Practice\n\n**Time investment:** 2 hours every other Friday, whole team  \n**Process:** \n1. Pick one AI-assisted feature shipped that sprint\n2. Attempt to break it with adversarial prompts, edge cases, data leakage attempts\n3. Document findings in our `SECURITY.md` and create follow-up tickets\n\n**Results in 8 weeks:** Found 11 vulnerabilities (3 critical, 4 high) before users did. The critical ones: PII leakage in logs, prompt injection in a customer-facing chatbot, and an authorization bypass via crafted context.\n\n---\n\n### 5. Invested in Local-First Development for Sensitive Work\n\n**Tools:** [Ollama](https://ollama.com/) (free) + [Continue](https://continue.dev/) (VS Code extension, free) + local models (Qwen2.5-Coder-32B, CodeLlama-70B)  \n**Hardware:** 2\u00d7 Mac Studio M2 Ultra (96GB RAM each) \u2014 $7,999 total, amortized over 3 years = $222/month\n\n**Use cases where we *never* send data to APIs:**\n- Customer PII processing\n- Proprietary algorithm work\n- Pre-patent R&D code\n\n**Trade-off:** Local models still lag frontier models on complex reasoning. We accept 15-20% lower quality for zero data egress risk.\n\n---\n\n## The Compliance Reality Check\n\nThree regulatory developments you can't ignore:\n\n| Regulation | Status | Action Required |\n|------------|--------|-----------------|\n| EU AI Act (Article 5) | Bans AI for employee monitoring/disciplinary decisions | Audit your HR tech stack *now*\u2014Workday, Greenhouse, and custom tools may have non-compliant features |\n| UK CMA WhatsApp ruling | Precedent for \"must allow third-party AI agents\" | If you build on WhatsApp Business API, plan for multi-agent interoperability |\n| India's child-safe AI push | \"Concrete steps\" demanded by PM Modi | If you serve Indian users under 18, you need age-gating and content filters by Q2 2025 |\n\n**My team's compliance stack:**\n- [Trustible](https://trustible.ai/) ($2,000/month) \u2014 AI governance platform, maps our models to EU AI Act categories\n- Custom data classification tags in GitHub (enforced via pre-commit hooks)\n- Quarterly third-party penetration test ($8,500/engagement)\n\n---\n\n## What's Not Working (Honest Section)\n\n1.",
-        "slug": "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
       }
     ],
     "bluesky": [
@@ -249,7 +190,6 @@
       }
     ]
   },
-<<<<<<< Updated upstream
   "topic_blocklist": {
     "exclusive-openai-pitches-new-federal-global-ai-agencies-axio": 1797379104.0853286
   },
@@ -258,14 +198,13 @@
     "spent": 0,
     "queue_posts": 2,
     "bank_posts": 4
-=======
-  "warmup": {
-    "last_run": "2026-12-16 00:10",
-    "spent": 1,
-    "queue_posts": 3,
-    "bank_posts": 7
->>>>>>> Stashed changes
   },
   "posting_pause": false,
-  "initial_fill_done": true
+  "initial_fill_done": true,
+  "repost_queue": [
+    "devto",
+    "telegram_channel",
+    "telegraph"
+  ],
+  "last_master": 1797379729.4182668
 }
