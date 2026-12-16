@@ -2,54 +2,14 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
   "last_run": {
-    "devto": 1797456204.5023954,
-    "bluesky": 1797456204.5023954,
-    "mastodon": 1797456204.5023954,
-    "nostr": 1797456204.5023954,
-    "hashnode": 1797456204.5023954,
-    "pinterest": 1797456204.5023954,
-    "medium": 1797456224.5078115,
-    "telegram_channel": 1797456224.5078115,
-    "affiliate_deals": 1797456224.5078115,
-    "telegraph": 1797456224.5078115,
-    "stars_paid_media": 1797456224.5078115,
-    "wordpress": 1797456224.5078115,
-    "buttondown": 1797456247.727243,
-    "star_subscriptions": 1797456247.727243,
-    "suggested_posts": 1797456247.727243,
-    "ads_revenue": 1797456247.727243,
-    "teepublic": 1797456247.727243,
-    "itchio": 1797456247.727243,
-    "apify": 1797456264.8691447,
-    "rapidapi": 1797456264.8691447,
-    "github_sponsors": 1797456264.8691447,
-    "mini_app": 1797456264.8691447
+    "devto": 1797457421.6297565,
+    "bluesky": 1797457421.6297565,
+    "mastodon": 1797457421.6297565,
+    "nostr": 1797457421.6297565,
+    "hashnode": 1797457421.6297565,
+    "pinterest": 1797457421.6297565
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section"
-=======
-  "last_run": {},
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
-    "until": 1797477803.8176138,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest"
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-16 21:43",
-    "spent": 0,
-    "queue_posts": 0,
-    "bank_posts": 5
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
->>>>>>> Stashed changes
 }
