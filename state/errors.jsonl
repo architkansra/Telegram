@@ -1,8 +1,11 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 {"type": "error", "work": "managers", "detail": "report commit fail telegram_channel: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:34:29Z"}
 =======
 >>>>>>> Stashed changes
 {"type": "error", "work": "managers", "detail": "report commit fail stars_paid_media: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:34:29Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "managers", "detail": "report commit fail star_subscriptions: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:34:29Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail suggested_posts: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:34:29Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail ads_revenue: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T12:34:29Z"}
@@ -402,6 +405,7 @@
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft claims the author 'spent the last month stress-testing' their security, but the excerpt provides no specific personal anecdotes, tools, or d - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T14:33:54Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T14:35:10Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Robotic/AI-sounding tone: The opening anecdote about the $47,000 invoice is a classic AI-generated 'hook' that feels generic and recycled rather than  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T14:36:26Z"}
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T14:42:29Z"}
 {"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-16T14:44:43Z"}
@@ -409,4 +413,8 @@
 {"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-16T14:45:03Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T14:46:23Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T14:54:18Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence ('black bo'), making it an incomplete and unusable output for publication.; The tone feels slightly robotic and formul - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T14:48:05Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T14:52:03Z"}
 >>>>>>> Stashed changes
