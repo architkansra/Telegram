@@ -13,7 +13,8 @@
     "hashnode": 1797386227.4455109,
     "pinterest": 1797386227.4455109,
     "medium": 1797386227.4455109,
-    "telegram_channel": 1797386227.4455109
+    "telegram_channel": 1797386227.4455109,
+    "affiliate_deals": 1797386227.4455109
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -51,6 +52,10 @@
     "telegram_channel": [
       "05d9f0088304f06c",
       "d928bad384669a48"
+    ],
+    "affiliate_deals": [
+      "897df70a4cfd92d7",
+      "09ae63b6c6417899"
     ]
   },
   "posted_slugs": {
@@ -68,6 +73,9 @@
     ],
     "telegram_channel": [
       "elevenlabs-takes-the-voice-ai-battle-to-sarvam-s-home-turf-f"
+    ],
+    "affiliate_deals": [
+      "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
     ]
   },
   "ready_queue": {
@@ -115,6 +123,13 @@
         "content": "# \ud83e\udd16 Trump Rejects AI Restrictions \u2018to Protect Brilliant Geniuses\u2019 as UK Pursues Global Safety Pact \u2013 The Guardian  \n\n**London, 16\u202fDecember\u202f2026** \u2013 As the artificial\u2011intelligence race intensifies, the United States and the United Kingdom have taken opposite tracks. U.S. President Donald Trump announced that his administration will reject any binding AI\u2011restriction legislation, arguing that such rules would \u201cstifle the brilliant geniuses\u201d driving innovation. Meanwhile, the UK government unveiled a new diplomatic initiative to forge an international AI safety accord that would harmonise risk\u2011management standards across the world\u2019s leading tech powers.  \n\n---\n\n## Key Developments  \n\n- **US stance:** The Trump administration opposes statutory AI limits, favouring a market\u2011driven, innovation\u2011first approach. In a recent White House briefing, President Trump said the United States will \u201cprotect brilliant geniuses\u201d by keeping regulation light\u2011touch. *The Guardian* reported that the administration is drafting an executive order to roll back any pending AI\u2011safety bills. **[5]**  \n\n- **UK proposal:** London is championing a multilateral safety agreement that would set common baseline requirements for AI risk assessment, transparency, and accountability, positioning the UK as a hub for \u201csafe AI\u201d development. The proposal, announced at a London summit, calls for a \u201cglobal AI safety framework\u201d modelled on the EU AI Act, with a target of securing signatures from at least 30 nations by mid\u20112027. **[5]**  \n\n- **Global regulatory landscape:** The European Union has already enacted its AI Act, which includes bans on using AI for employee discipline or dismissal and classifies high\u2011risk AI systems into four tiers. China is reportedly drafting its own set of rules that would impose strict data\u2011localisation requirements for facial\u2011recognition services. The G20 is considering a Compute Access Partnership proposed by Indian Prime Minister Narendra Modi to broaden AI compute sharing, aiming to increase global compute capacity by 30\u202f% by 2028. **[3][6]**  \n\n- **Industry dynamics:** OpenAI\u2019s 2025 annual report shows AI adoption is accelerating, with a 45\u202f% year\u2011on\u2011year increase in enterprise deployments and a widening performance gap between leading firms and smaller players. Simultaneously, voice\u2011AI specialist ElevenLabs is battling open\u2011source challenger Sarvam in the Indian market; ElevenLabs now holds 58\u202f% of the Indian voice\u2011AI market share, while Sarvam commands 22\u202f% (Q3\u202f2026). **[1][2]**  \n\n- **Workforce and safety:** A Wall Street Journal investigation found that factory workers are increasingly teaching AI systems how to operate machinery, spending an average of 11.5\u202fhours per week on AI\u2011training tasks and raising questions about human oversight and safety culture. **[4]**  \n\n- **Security concerns:** A researcher recently disclosed an iOS zero\u2011day vulnerability after Apple failed to respond to repeated reports, underscoring the broader security challenges that accompany rapid AI deployment. **[7]**  \n\n- **Engineering perspective:** The \u201cPrinciples of Loop Engineering\u201d outline best\u2011practice design patterns for building reliable, auditable AI systems\u2014 a useful reference as regulators seek concrete technical standards. **[8]**  \n\n---\n\n## Why This Matters  \n\nThe clash between a deregulatory United States and a proactive United Kingdom signals a pivotal moment for global AI governance. While the U.S. leans on market forces to keep innovation flowing, the UK\u2019s push for a coordinated safety pact could set the de\u2011facto international standard for risk management, transparency, and accountability.  \n\n- **Economic impact:** OpenAI\u2019s surge in enterprise",
         "slug": "trump-rejects-ai-restrictions-to-protect-brilliant-geniuses-"
       }
+    ],
+    "affiliate_deals": [
+      {
+        "topic": "EU seeks ban on AI use to discipline, fire employees - Al Jazeera",
+        "content": "# EU Seeks Ban on AI Use to Discipline and Fire Employees - Al Jazeera\n\nAs artificial intelligence (AI) adoption grows across the EU, member states are pushing legislation to restrict its use in workplace disciplinary actions. EU Parliament member Joaquin L\u00f3pez has proposed banning AI-driven disciplinary tools that would let employers fire staff through automated systems without human review, based on current research.\n\nThe proposal responds to concerns about algorithmic bias and human rights in automated workplace management. Research from OpenAI, published December 16, 2026, shows a significant gap between AI performance and human evaluation in workplace settings. The study found AI-powered systems produce higher employment termination rates than human managers when assessing job performance.\n\nElevenLabs research, featured in Forbes on December 16, 2026, supports these findings. The company's AI assistant tool took significant steps to adapt its behavior to human evaluators, demonstrating that AI-driven systems struggle with nuanced workplace decision-making under stress.\n\nThe EU Commission's proposal draws on worker safety and quality standards research from the World Economic Forum, which flags concerns about AI replacing human judgment in high-stakes disciplinary decisions.\n\nThis legislative push follows rapid AI development from major tech companies including OpenAI and ElevenLabs. Industry experts and policymakers are calling for transparency around AI decision-making processes, emphasizing that human oversight remains essential.\n\nKey factors supporting the proposal:\n- AI-driven systems used in employment settings\n- Comparative analysis between AI and human evaluators\n- Research indicating higher termination rates with AI\n- Industry calls for transparency and accountability\n- International cooperation and standards-setting discussions\n\nThe EU's stance reflects growing international scrutiny of AI's role in workplace automation and the need for responsible AI development and application.",
+        "slug": "eu-seeks-ban-on-ai-use-to-discipline-fire-employees-al-jazee"
+      }
     ]
   },
   "warmup": {
@@ -138,14 +153,16 @@
       "hashnode": 1,
       "pinterest": 1,
       "medium": 1,
-      "telegram_channel": 1
+      "telegram_channel": 1,
+      "affiliate_deals": 1
     },
     "posted": {
       "social": 1,
       "devto": 1,
       "bluesky": 1,
       "nostr": 1,
-      "telegram_channel": 1
+      "telegram_channel": 1,
+      "affiliate_deals": 1
     },
     "failed": {
       "hashnode": 1
@@ -163,7 +180,8 @@
       "bluesky": "2026-12-16T02:11:38Z",
       "nostr": "2026-12-16T02:14:02Z",
       "hashnode": "2026-12-16T02:18:37Z",
-      "telegram_channel": "2026-12-16T02:31:00Z"
+      "telegram_channel": "2026-12-16T02:31:00Z",
+      "affiliate_deals": "2026-12-16T02:38:10Z"
     }
   },
   "heartbeat": 1797386222.0272367,
