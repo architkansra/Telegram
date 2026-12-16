@@ -2,118 +2,14 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
   "last_run": {
-    "devto": 1797419030.7762005,
-    "bluesky": 1797419030.7762005,
-    "mastodon": 1797419030.7762005,
-    "nostr": 1797419030.7762005,
-    "hashnode": 1797419030.7762005,
-    "pinterest": 1797419030.7762005,
-    "medium": 1797419051.3012376,
-    "telegram_channel": 1797419051.3012376,
-    "affiliate_deals": 1797419051.3012376,
-    "telegraph": 1797419051.3012376,
-    "stars_paid_media": 1797419051.3012376,
-    "wordpress": 1797419051.3012376,
-    "buttondown": 1797419079.1075866,
-    "star_subscriptions": 1797419079.1075866,
-    "suggested_posts": 1797419079.1075866,
-    "ads_revenue": 1797419079.1075866,
-    "teepublic": 1797419079.1075866,
-    "itchio": 1797419079.1075866,
-    "apify": 1797419098.998709,
-    "rapidapi": 1797419098.998709,
-    "github_sponsors": 1797419098.998709,
-    "mini_app": 1797419098.998709
+    "devto": 1797420255.4103851,
+    "bluesky": 1797420255.4103851,
+    "mastodon": 1797420255.4103851,
+    "nostr": 1797420255.4103851,
+    "hashnode": 1797420255.4103851,
+    "pinterest": 1797420255.4103851
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
-    "until": 1797440423.7564178,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode"
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-16 11:12",
-    "spent": 0,
-    "queue_posts": 0,
-    "bank_posts": 2
-=======
-  "last_run": {},
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "'Things Will Get Worse': Anthropic CEO Dario Amodei Warns Rogue AI Could Take Over Internet In 2027 - NDTV",
-    "until": 1797441562.6928763,
-    "started_by": "telegraph",
-    "used_by": [
-      "telegraph",
-      "wordpress",
-      "bluesky",
-      "medium",
-      "mastodon",
-      "nostr"
-    ]
-  },
-  "topic_blocklist": {
-    "meta-launches-muse-ai-agent-in-india-days-after-booting-riva": 1797419962.6892312
-  },
-  "content_bank_used": {
-    "telegraph": [
-      "ai-workflows"
-    ],
-    "wordpress": [
-      "creator-economy"
-    ],
-    "bluesky": [
-      "micro-automation-tips"
-    ]
-  },
-  "content_hashes": {
-    "telegraph": [],
-    "wordpress": [],
-    "bluesky": []
-  },
-  "posted_slugs": {
-    "telegraph": [],
-    "wordpress": [],
-    "bluesky": []
-  },
-  "ready_queue": {
-    "telegraph": [
-      {
-        "topic": "AI workflows",
-        "content": "# AI workflows\n\n# AI Workflows: The Foundation of Modern Automation\n\nAt the heart of virtually every modern AI system is sophisticated workflows that enable machines to perform complex tasks with precision and efficiency. These automated processes are designed to handle repetitive workloads, integrate multiple data sources, and continuously improve performance without human intervention.\n\n## The Building Blocks of AI Workflows\n\nModern AI workflows typically involve several core components: data ingestion, preprocessing, model training, inference, and post-processing. During training, models learn patterns from labeled datasets, which are then used to predict outcomes or make decisions. During inference, the learned models generate outputs based on input data. Post-processing involves refining the model's parameters and evaluating its accuracy.\n\nA typical workflow might include:\n- Data collection from various sources\n- Preprocessing steps like cleaning, normalization, and feature engineering\n- Model training using algorithms like deep learning or gradient descent\n- Inference to evaluate model performance\n- Post-processing to refine predictions\n\n## Tools and Technologies Enabling Workflows\n\nNumerous tools and platforms support AI workflows, from programming languages like Python with libraries such as TensorFlow or PyTorch to specialized frameworks like Apache Spark for distributed processing. Cloud-based services like AWS SageMaker or Google Cloud AI Platform provide scalable infrastructure for deploying and managing AI models.\n\n## Limitations and Trade-offs\n\nWhile AI workflows excel in many scenarios, they come with limitations. Data quality, model accuracy, and computational resources remain critical factors. Workflows that perform well today may degrade over time due to changes in data patterns or model architectures.\n\nThe key limitation is the need for ongoing maintenance and monitoring. Unlike human systems that require periodic updates, AI workflows may need constant refinement to remain effective as new data becomes available or as the environment changes.\n\nIn conclusion, AI workflows are essential for modern automation, enabling organizations to process vast amounts of data efficiently and reliably. While they present challenges, the foundation of continuous improvement and optimization makes them indispensable tools in the digital age.",
-        "slug": "ai-workflows"
-      }
-    ],
-    "wordpress": [
-      {
-        "topic": "Creator economy",
-        "content": "# Creator economy\n\n# Creator Economy: Building a Sustainable Business Model\n\nCreating a successful creator economy today requires careful planning and strategic execution. The foundation lies in understanding your audience and building a community that values your work while generating income.\n\n## Understanding the Core Principles\n\nA creator economy is not just about monetizing content\u2014it's about building a sustainable business that supports your passion and community. From defining your target audience to choosing the right revenue streams, every decision should serve the long-term health and growth of your platform.\n\n## Building Your Platform\n\nStart by creating a professional website that showcases your work while providing clear calls to action. Consider using platforms like WordPress, Wix, or Squarespace that offer easy integration with e-commerce tools for payment processing. Ensure your site is mobile-friendly and optimized for search engines to maximize visibility.\n\n## Revenue Streams\n\nConsider multiple revenue models: subscription services, memberships, sponsorships, and one-time payments. The key is diversifying your income sources while maintaining transparency with your audience. For example, a creator might offer exclusive content for premium members while maintaining a free tier for basic access.\n\n## Community Engagement\n\nBuilding a loyal community is crucial for long-term success. Encourage fan interaction through forums, social media groups, and live streaming. Foster genuine relationships by responding to comments, offering feedback, and celebrating milestones with your audience.\n\n## Limitations and Trade-offs\n\nOne honest limitation is balancing community needs with financial goals. Creators must prioritize quality content over quantity to maintain audience trust. Platforms and tools can also serve as limitations\u2014using them effectively requires creativity and time management.\n\n## Staying Ethical\n\nAlways focus on providing value to your audience rather than chasing quick profits. Avoid conflicts of interest and ensure your content aligns with your brand values.\n\nA creator economy requires patience, creativity, and ongoing adaptation to changing audience preferences and platform dynamics.",
-        "slug": "creator-economy"
-      }
-    ],
-    "bluesky": [
-      {
-        "topic": "Micro-Automation Tips: Small Scripts, Big Hours Saved",
-        "content": "# Micro-Automation Tips: Small Scripts, Big Hours Saved\n\nYou do not need a platform team to automate your work. You need small scripts that each remove one repeated action. These are the micro-automations that gave me back the most hours, in order of impact.\n\nOne: scheduled posting. Writing is creative, posting is mechanical, and mechanical work belongs to machines. A scheduler that publishes at fixed times removes the daily \"did I post yet\" anxiety and keeps output consistent even on your worst weeks. Every platform worth using has an official API for this.\n\nTwo: a drafts folder with a review step. Nothing goes from generation to publication in one hop. A second pass, even an automated one that checks for cut-off text and generic openings, catches most of the garbage before an audience sees it. The cost is seconds; the saved reputation is real.\n\nThree: a content fingerprint. Keep a small hash of everything you have published and check new drafts against it. Duplicates are the fastest way to look like a bot, and this is a ten-line fix.\n\nFour: a fail-open design. When a tool errors, skip that run and continue, instead of crashing the whole flow. Pipelines that stop on first failure get abandoned within a month. Pipelines that skip and log keep running and tell you exactly what to repair.\n\nFive: a weekly digest of what ran. A short summary of posts made, posts skipped and errors seen. Read it with your morning coffee once a week. This single message replaces most dashboards people never open.\n\nNone of these require paid tools. All of them require consistency: set the trigger once, then leave it alone. The goal is not a clever system, it is a boring one that quietly does its job every single day. Start with scheduled posting today, add one script per week, and in a month your workflow will feel unfair to everyone still doing it by hand.",
-        "slug": "micro-automation-tips-small-scripts-big-hours-saved"
-      }
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-16 11:23",
-    "spent": 10,
-    "queue_posts": 3,
-    "bank_posts": 5
->>>>>>> Stashed changes
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
+  "next_action": "Read CHECKPOINT.md pending section"
 }

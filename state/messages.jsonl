@@ -1,107 +1,3 @@
-<<<<<<< Updated upstream
-=======
-{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-16T09:56:50Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-16T09:57:09Z"}
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-16T09:57:09Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-16T09:57:09Z"}
-{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-16T09:57:09Z"}
-{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-16T09:57:09Z"}
-{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-16T09:57:09Z"}
-{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-16T09:57:09Z"}
-{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 1/6", "ts": "2026-12-16T09:57:25Z"}
-{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 2/6", "ts": "2026-12-16T09:57:25Z"}
-{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 3/6", "ts": "2026-12-16T09:57:25Z"}
-{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-16T09:57:25Z"}
-{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-16T09:57:25Z"}
-{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-16T09:57:25Z"}
-{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 1/6", "ts": "2026-12-16T09:57:43Z"}
-{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-16T09:57:43Z"}
-{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-16T09:57:43Z"}
-{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-16T09:57:43Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T10:04:48Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T10:04:48Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T10:04:48Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T10:04:48Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Meta launches Muse AI agent in India, days after b - 6h window, sab content works isko use karenge", "ts": "2026-12-16T10:05:06Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T10:12:48Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4697 -> 4502 chars)", "ts": "2026-12-16T10:13:59Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T10:16:48Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 0, bank total 2", "ts": "2026-12-16T10:16:48Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 0 change pakde", "ts": "2026-12-16T10:16:57Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T10:16:57Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T10:16:57Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T10:16:57Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T10:16:57Z"}
-{"type": "post_gate_remake", "id": "social", "work": "social", "detail": "final gate reject: Content is generic filler with no research-based specifics from the provided brief (e.g., no mention - remake", "ts": "2026-12-16T10:17:44Z"}
-{"type": "post_gate_pass", "id": "blog_article", "work": "blog_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-16T10:19:14Z"}
-{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: Trump open to AI guardrails, but only with China as other leaders voice concerns - The Hindu", "ts": "2026-12-16T10:19:14Z"}
-{"type": "message", "id": "261216-101915-0c4a", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Publish article: Trump open to AI guardrails, but only with China as other leaders voi", "ok": true, "detail": "", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: broken - The post text ends abruptly mid-sentence ('Start with two platforms, n') without a conclusion or ", "ts": "2026-12-16T10:19:16Z"}
->>>>>>> Stashed changes
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: brains ne approve nahi kiya (topic: Exclusive: OpenAI pitches new federal, global AI agencies - ) - post BLOCK", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: broken - The post text ends abruptly with 'Start with two platforms, n' without completing the sentence or", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><htm", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-043520-developer-productivity-", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-044655-ai-agent-workflows.md", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) - post BLOCK -> human/manual", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: live manager: broken - The post ends abruptly mid-sentence ('Pick one category, run it for ninety') without a conclusion", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: live manager: broken - The post ends abruptly with 'run it for ninety' without completing the sentence or thought.", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: Trump says US attitude to AI guardrails depends on China as ) - post BLOCK", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-16-042737-how-i-put-a-content-p", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: Trump open to AI guardrails, but only with China as other le) - post BLOCK", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: The Workers Teaching AI How to Run a Factory - WSJ) - post BLOCK", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: robotic - The post reads like a generic bot description rather than a human-curated tip or guide, lacking ", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: repeat-flag 2x (robotic) - brains ke bina auto-delete", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: audit_manager stale: file bani hi nahi", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: account_watcher stale: file bani hi nahi", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: live_manager stale: file bani hi nahi", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: typhoon: HTTP 400", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: zen: HTTP 400", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: synap: HTTP 402", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "expiry", "work": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MEDIUM_TOKEN for work medium", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MASTODON_TOKEN for work mastodon", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "radar", "work": "radar", "detail": "unknown fail: source devto fail: list index out of range", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "master", "work": "master", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "account_watcher", "work": "account_watcher", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "live_manager", "work": "live_manager", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The final section '5 Tools to Help You Stay Complian", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The final section cuts off mid-sentence ('it analyze", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Robotic tone and generic filler: The introduction relies on clichés lik", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The final section ('The EU Ban on AI in Employee Dis", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('encrypted co') at t", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft contains a factual hallucination regarding the product name a", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('I can see exactly ", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete table causing unusable output; Premature cut-off leaves cont", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in the final section", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "state", "work": "state", "detail": "unknown fail: state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic, recycled phrasing without concrete research-based specifics; L", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic, recycled phrasing without concrete, research‑based specifics (", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The article cuts off mid-sentence ('...increasingly determi') and mid-t", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "wordpress_post", "work": "wordpress_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler: The section 'What’s Driving the Gap?' relies on broad p", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "wordpress_post", "work": "wordpress_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content cuts off mid-sentence ('Could it personalize your marke'), ", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "runs", "work": "runs", "detail": "unknown fail: heartbeat gap 1h - beech ke runs miss/cancel hue", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/managers/apify.md: HTTP 409", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: overrides commit fail: NameError: name 're' is not defined", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: appsumo: non-200 (404) - is run me skip", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: producthunt: non-200 (403) - is run me skip", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post gate dono baar reject: Generic filler: The post claims 'OpenAI’s new enterprise signals are live' but provid", "ts": "2026-12-16T10:19:16Z"}
-{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "5 pending items remind kiye", "ts": "2026-12-16T10:20:11Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-16T10:20:16Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1180 chars, full 10825 archived)", "ts": "2026-12-16T10:20:20Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T10:20:35Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 1 change pakde", "ts": "2026-12-16T10:20:35Z"}
-{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail pinterest_design_pin: NameError: name 're' is not defined", "ts": "2026-12-16T10:20:35Z"}
-{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail dev_to_article: NameError: name 're' is not defined", "ts": "2026-12-16T10:20:35Z"}
-{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail state: NameError: name 're' is not defined", "ts": "2026-12-16T10:20:35Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T10:21:52Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T10:21:53Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T10:21:53Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T10:23:08Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T10:23:09Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T10:23:09Z"}
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T10:25:02Z"}
@@ -495,3 +391,10 @@
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T11:23:59Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 10/40, queue total 3, bank total 5", "ts": "2026-12-16T11:23:59Z"}
 >>>>>>> Stashed changes
+{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-16T11:24:15Z"}
+{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-16T11:24:15Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-16T11:24:15Z"}
+{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-16T11:24:15Z"}
+{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-16T11:24:15Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-16T11:24:15Z"}
+{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-16T11:24:15Z"}
