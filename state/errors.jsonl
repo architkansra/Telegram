@@ -1,4 +1,3 @@
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-15T19:54:50Z"}
 {"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T19:54:50Z"}
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-15T19:54:51Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T19:56:21Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "devto", "detail": "live manager: broken - The post text ends abruptly with 'Start with two platforms, n' without completing the sentence or providing a conclusion.", "heal": "Complete the final sentence and add a concluding remark to ensure the post is fully readable.", "ts": "2026-12-16T00:09:51Z"}
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-16T00:09:52Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (robotic) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-16T00:09:58Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T00:27:54Z"}
