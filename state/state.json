@@ -2,6 +2,7 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
+<<<<<<< Updated upstream
   "last_run": {
     "report": 1797396232.9516459,
     "social": 1797396232.9516459,
@@ -169,4 +170,42 @@
     ]
   },
   "nostr_sk": "92f8b6d085ecb90ff770c88fc554330d11354a73cfc0050f3f52fda354260f7b"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+    "until": 1797418531.1662745,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest"
+    ]
+  },
+  "content_hashes": {
+    "pinterest": []
+  },
+  "posted_slugs": {
+    "pinterest": []
+  },
+  "ready_queue": {
+    "pinterest": [
+      {
+        "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+        "content": "Here is the corrected draft. I have aligned the Pin Description and Visual Layout to explicitly connect the specific research briefs (Amazon AI toys, EU bans, iOS zero-day) to the strategic advice, ensuring the \"Laggards vs. Leaders\" narrative is grounded in these concrete examples rather than generic advice.\n\n***\n\n# Pinterest Pin Design: The AI Gap Strategy\n\n**Pin Title:** The AI Gap: Why Competitors Are Winning (And How to Catch Up)\n\n**Visual Layout & Image Suggestions:**\n\n*   **Primary Image (Split Screen):**\n    *   *Left Side (The Laggers):* A grayscale, slightly blurred image of a person frantically typing on a laptop. Overlay text: \"The Laggers: Just Creating.\"\n    *   *Right Side (The Leaders):* A crisp, high-contrast image of a dashboard showing data analytics, with a sleek AI interface overlay. Overlay text: \"The Leaders: Optimizing & Analyzing.\"\n    *   *Center Divider:* A bold arrow pointing from Left to Right with the text \"Close the Gap.\"\n\n*   **Secondary Image (Carousel Slide 1 - The Context):**\n    *   *Visual:* A collage of three specific news headlines: \"Amazon Launches AI Toys,\" \"EU AI Act Bans Passed,\" and \"iOS Zero-Day Exploit Found.\"\n    *   *Caption:* \"The landscape is shifting fast. Here\u2019s what\u2019s happening *right now*.\"\n\n*   **Secondary Image (Carousel Slide 2 - The Strategy):**\n    *   *Visual:* A simple 3-step infographic icon set:\n        1.  \ud83d\udcca Data Icon (Label: \"Feed Your Data\")\n        2.  \ud83d\udee1\ufe0f Shield Icon (Label: \"Build Trust\")\n        3.  \ud83d\ude80 Rocket Icon (Label: \"Optimize Workflows\")\n\n**Pin Description (Text Overlay on Image):**\n\n> **The AI Gap Isn\u2019t Just About Using AI. It\u2019s About Integrating It.**\n>\n> While competitors are just drafting emails, you should be analyzing data.\n>\n> \ud83d\udcc9 **The Laggers:** Basic tasks (emails, simple content).\n> \ud83d\udcc8 **The Leaders:** Optimized workflows & data analysis.\n>\n> **3 Ways to Close the Gap:**\n> 1\ufe0f\u20e3 **Stop Just Creating.** Use AI to analyze top-performing content and build editorial calendars based on pain points.\n> 2\ufe0f\u20e3 **Trust Is Currency.** Label AI-assisted support (B2C) and document \"human-in-the-loop\" processes (B2B).\n> 3\ufe0f\u20e3 **Your Data Is Your Moat.** Feed AI your unique institutional knowledge, not just generic prompts.\n>\n> \ud83d\udc49 **Swipe to see the current AI landscape (Amazon, EU, iOS) & how to adapt.**\n\n**Link to Website:**\nhttps://semalt.com\n\n**Alt Text:**\nInfographic showing the gap between AI laggards and leaders, featuring strategies for optimizing workflows, building trust, and leveraging proprietary data. Includes news on Amazon AI toys, EU bans, and iOS zero-day exploits.\n\n**Hashtags:**\n#AIstrategy #BusinessGrowth #DigitalMarketing #AItools #CompetitiveAdvantage #SmallBusinessTips #Semalt #AIgap #DataStrategy",
+        "slug": "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
+      }
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 05:17",
+    "spent": 2,
+    "queue_posts": 1,
+    "bank_posts": 5
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }
