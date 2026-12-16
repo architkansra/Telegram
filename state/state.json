@@ -11,7 +11,8 @@
     "mastodon": 1797383037.8818307,
     "nostr": 1797383037.8818307,
     "hashnode": 1797383037.8818307,
-    "pinterest": 1797383037.8818307
+    "pinterest": 1797383037.8818307,
+    "medium": 1797383037.8818307
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -26,7 +27,8 @@
       "mastodon": 1,
       "nostr": 1,
       "hashnode": 1,
-      "pinterest": 1
+      "pinterest": 1,
+      "medium": 1
     },
     "posted": {
       "social": 1,
