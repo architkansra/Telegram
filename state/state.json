@@ -3,129 +3,13 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "devto": 1797436937.4651449,
-    "bluesky": 1797436937.4651449,
-    "mastodon": 1797436937.4651449,
-    "nostr": 1797436937.4651449,
-    "hashnode": 1797436937.4651449,
-    "pinterest": 1797436937.4651449,
-    "medium": 1797437272.325872,
-    "telegram_channel": 1797437272.325872,
-    "affiliate_deals": 1797437272.325872,
-    "telegraph": 1797437272.325872,
-    "stars_paid_media": 1797437272.325872,
-    "wordpress": 1797437272.325872,
-    "buttondown": 1797437365.8866558,
-    "star_subscriptions": 1797437365.8866558,
-    "suggested_posts": 1797437365.8866558,
-    "ads_revenue": 1797437365.8866558,
-    "teepublic": 1797437365.8866558,
-    "itchio": 1797437365.8866558,
-    "apify": 1797437401.603088,
-    "rapidapi": 1797437401.603088,
-    "github_sponsors": 1797437401.603088,
-    "mini_app": 1797437401.603088
+    "devto": 1797442836.5316086,
+    "bluesky": 1797442836.5316086,
+    "mastodon": 1797442836.5316086,
+    "nostr": 1797442836.5316086,
+    "hashnode": 1797442836.5316086,
+    "pinterest": 1797442836.5316086
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "content_bank_used": {
-    "devto": [
-      "freelancing-with-ai-agents"
-    ],
-    "wordpress": [
-      "creator-economy"
-    ],
-    "bluesky": [
-      "micro-automation-tips"
-    ]
-  },
-  "posted_slugs": {
-    "devto": [
-      "freelancing-with-ai-agents"
-    ],
-    "pinterest": [],
-<<<<<<< Updated upstream
-    "hashnode": []
-=======
-    "wordpress": [],
-    "bluesky": []
->>>>>>> Stashed changes
-  },
-  "content_hashes": {
-    "devto": [
-      "c62ca458f627002f"
-    ],
-    "pinterest": [],
-<<<<<<< Updated upstream
-    "hashnode": []
-=======
-    "wordpress": [],
-    "bluesky": []
->>>>>>> Stashed changes
-  },
-  "campaign": {
-    "topic": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 - The Guardian",
-    "until": 1797464294.130731,
-    "started_by": "wordpress",
-    "used_by": [
-      "wordpress",
-      "bluesky"
-    ]
-  },
-  "warmup": {
-<<<<<<< Updated upstream
-    "last_run": "2026-12-16 17:39",
-    "spent": 2,
-    "queue_posts": 2,
-    "bank_posts": 4
-=======
-    "last_run": "2026-12-16 17:40",
-    "spent": 7,
-    "queue_posts": 4,
-    "bank_posts": 8
->>>>>>> Stashed changes
-  },
-  "posting_pause": false,
-  "initial_fill_done": true,
-  "ready_queue": {
-    "devto": [
-      {
-        "topic": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI - BBC",
-        "content": "# The Ultrahazardous AI Precedent: States Sue OpenAI, Anthropic, and Google \u2014 What It Means for Developers\n\nA coalition of U.S. states has filed a landmark lawsuit against OpenAI, Anthropic, and Google, asking courts to classify the training and deployment of advanced AI models as an **\"ultrahazardous\"** activity. If the states prevail, the decision could rewrite liability rules for the entire AI industry\u2014shifting from a negligence-based standard to strict liability, where companies pay for harm even when they followed every safety protocol.\n\nHere is what the lawsuit alleges, why the legal theory matters, and how it fits into a wider global push to regulate artificial intelligence.\n\n## What \"Ultrahazardous\" Actually Means\n\nIn tort law, an \"ultrahazardous\" (or abnormally dangerous) activity is one that:\n\n- Poses a significant risk of serious harm even when reasonable care is taken;\n- Cannot be made safe through ordinary precautions; and\n- Is not a matter of common usage.\n\nClassic examples include blasting with dynamite, storing explosives, or keeping wild animals. The doctrine exists because society decides certain activities are so dangerous that the party conducting them should bear the cost of any resulting damage, regardless of fault.\n\nThe suing states argue that frontier AI models meet this test for three reasons:\n\n1. **Inherent risk.** Large language models can hallucinate, leak private data, or be repurposed for malicious ends\u2014even with robust alignment and safety tuning.\n2. **Scale of harm.** A single model failure can affect millions of users at once across healthcare, finance, legal services, and infrastructure.\n3. **Uncommon activity.** Only a handful of organizations worldwide train and deploy models at this scale, placing the practice outside ordinary commercial activity.\n\n## Strict Liability: The Core Stakes\n\nIf a court accepts the ultrahazardous classification, the practical effect is **strict liability**. Under current product-liability law, plaintiffs usually must prove that an AI company was negligent\u2014failed to test properly, ignored a known risk, or released a defective system. Strict liability removes that burden. Harm alone could be enough to trigger damages.\n\nThe states are reportedly seeking:\n\n- Court-ordered safety oversight before further model releases; and\n- Financial reserves or insurance mechanisms to cover potential mass-scale damages.\n\nFor OpenAI, Anthropic, and Google, this changes the risk calculus of frontier AI development. It is no longer enough to demonstrate reasonable care; the companies may have to prove their systems can be deployed without creating systemic risk.\n\n## Who Is Being Sued\n\nThe complaint names three leading AI labs:\n\n| Company | Flagship Product(s) |\n|---------|---------------------|\n| OpenAI | ChatGPT, GPT-series models |\n| Anthropic | Claude, constitutional AI research |\n| Google | Gemini, DeepMind systems |\n\nThe suit does not allege that these companies acted with intent to harm. Rather, it contends that the activity itself\u2014building and releasing general-purpose foundation models\u2014is dangerous enough to warrant heightened legal responsibility.\n\n## This Is Not an Isolated Lawsuit\n\nThe action against OpenAI, Anthropic, and Google is part of a broader regulatory wave:\n\n- **Parallel state action:** According to The Guardian, a separate group of four states has sued U.S. and Chinese AI companies demanding safety oversight, suggesting the legal pressure is multi-jurisdictional.\n- **Global legal guidance:** The IAPP reports accelerating international guidance on AI use in the legal profession, signaling that courts and bar associations worldwide are grappling with AI liability and evidence rules.\n- **Public preparedness:** Canada has issued an AI \"doomsday checklist,\" urging citizens to prepare for disruptions including potential internet outages, reflecting how mainstream anxiety about AI risk has become.\n- **Corporate",
-        "slug": "us-states-sue-openai-anthropic-and-google-to-stop-ultrahazar"
-      }
-    ],
-    "pinterest": [
-      {
-        "topic": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI - BBC",
-        "content": "# US States Sue OpenAI, Anthropic, and Google to Halt \u2018Ultrahazardous\u2019 AI\n\nA coalition of U.S. states has filed a landmark lawsuit against OpenAI, Anthropic, and Google, seeking to halt the development and deployment of their most advanced artificial intelligence models. By labeling these systems \u201cultrahazardous,\u201d the states are not merely seeking oversight; they are demanding an injunction to stop the companies from releasing models that pose profound risks to public safety and democratic processes.\n\n## The Legal Strategy: Seeking an Injunction, Not Just Oversight\n\nThe core of the lawsuit is a request for a court order to **stop** the rollout of next-generation AI models until specific safety criteria are met. This distinguishes the case from typical regulatory complaints, which often seek fines or guidelines after the fact.\n\nThe states argue that the current pace of AI development is akin to an \u201cultrahazardous\u201d activity\u2014a legal concept reserved for inherently dangerous operations (like storing explosives) where strict liability applies. This means the companies could be held liable for damages regardless of whether they were negligent, provided the harm resulted from their activities.\n\n### Key Defendants\n*   **OpenAI:** Creator of ChatGPT and GPT-4.\n*   **Anthropic:** Creator of Claude.\n*   **Google:** Creator of the Gemini family of models.\n\n### The Argument for \u2018Ultrahazardous\u2019 Classification\nThe complaint asserts that advanced AI models possess the potential for widespread, irreversible harm due to:\n*   **Misuse:** The ability to generate convincing disinformation, deepfakes, or automated cyberattacks.\n*   **Emergent Behaviors:** Unpredictable actions that arise from complex model interactions, which developers may not fully understand until deployment.\n*   **Lack of Safeguards:** The rapid release of models without sufficient testing for bias, privacy violations, or physical safety risks.\n\n## What This Means for the AI Industry\n\nThe push for an injunction marks a significant escalation in the legal battle over AI. Here\u2019s how this could reshape the landscape:\n\n1.  **A Pause in Innovation?** If the court grants the injunction, it could force major AI labs to halt the training or release of new models until safety protocols are verified. This could slow the pace of technological advancement but increase confidence in AI safety.\n2.  **Strict Liability Precedent:** Winning the \u201cultrahazardous\u201d classification could set a legal precedent that holds AI developers strictly liable for damages, fundamentally changing how companies approach risk management.\n3.  **Global Ripple Effects:** The outcome of this case could influence regulatory frameworks worldwide, as other countries look to the U.S. legal system for guidance on AI governance.\n\n## Broader Context: Global AI Regulation Trends\n\nWhile the U.S. lawsuit focuses on domestic concerns, similar efforts are underway globally. For instance, **Meta\u2019s Muse AI agent** in India is being scrutinized for its potential impact on local markets and data privacy. Meanwhile, **IBM\u2019s memory re**search initiatives are exploring ways to enhance AI transparency and accountability, which could inform future regulatory standards.\n\n## Conclusion\n\nThe lawsuit against OpenAI, Anthropic, and Google represents a critical juncture in the evolution of AI regulation. By invoking the \u201cultrahazardous\u201d label, the states are making a bold statement about the need for stringent safety measures in the AI era. The outcome of this case will likely have far-reaching implications for the tech industry, potentially setting the stage for a new era of AI governance.",
-        "slug": "us-states-sue-openai-anthropic-and-google-to-stop-ultrahazar"
-      }
-    ],
-<<<<<<< Updated upstream
-    "hashnode": [
-      {
-        "topic": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 - The Guardian",
-        "content": "# Trump Ties U.S. AI Guardrails to China\u2019s Moves at G20 Summit\n\n*By Publishing System \u2022 December 16, 2026*\n\nAt the close of the G20 summit, President Donald Trump signaled that the United States\u2019 approach to AI safety regulations will be shaped by China\u2019s actions, according to reporting from The Guardian. Meeting with Chinese President Xi Jinping, Trump framed AI guardrails not as a standalone domestic priority, but as a variable in a broader geopolitical equation.\n\nThe comment lands at a moment when artificial intelligence is simultaneously being sued, deployed, weaponized, and regulated across multiple continents. Here is what the G20 exchange means\u2014and why the broader regulatory landscape matters more than any single summit statement.\n\n## The Core Message: U.S. AI Policy Is Conditional on China\n\nTrump\u2019s remarks reflect a strategic calculation: if Washington imposes strict safety standards on American AI developers while Beijing pursues rapid, unconstrained development, the U.S. could cede economic and military advantage. By tying guardrails to China\u2019s behavior, the administration is treating AI safety as a negotiating lever rather than a fixed principle.\n\nThis is not merely rhetorical. It suggests that any U.S. AI safety framework\u2014whether concerning model testing, export controls on advanced chips, or transparency requirements for frontier systems\u2014could be loosened, tightened, or delayed based on what China does next.\n\n## Why Guardrails Have Become a Geopolitical Pawn\n\nAI guardrails generally refer to technical and policy safeguards designed to prevent advanced models from enabling cyberattacks, building biological weapons, evading human control, or causing mass disruption. In a vacuum, most governments agree such safeguards are desirable. In practice, they are caught in a classic security dilemma:\n\n- If the U.S. regulates first, American companies may face higher compliance costs and slower time-to-market.\n- If China moves faster with fewer restrictions, Washington fears a strategic gap in AI-driven intelligence, automation, and defense.\n- If both sides race to the bottom, the world gets powerful AI systems with minimal oversight.\n\nTrump\u2019s G20 stance essentially says the U.S. will not unilaterally disarm in that race.\n\n## The Domestic Lawsuit Front\n\nGeopolitics is not the only pressure on AI regulation. As reported by the BBC, multiple U.S. states have filed lawsuits against OpenAI, Anthropic, and Google, seeking to classify certain AI development practices as \u201cultrahazardous.\u201d The suits aim to impose strict liability on developers whose systems cause harm, regardless of intent.\n\nThese cases signal a bifurcated American approach: on one hand, the federal government is using AI policy as a tool of great-power competition; on the other, state-level courts are pushing for tougher liability standards. Companies caught in the middle face the prospect of navigating both geopolitical exemptions and domestic tort exposure.\n\n## AI Is Already Being Weaponized\n\nThe urgency of the guardrail debate is underscored by real-world incidents. Forbes has reported on AI-powered cyberattacks targeting the U.S. Justice Department, demonstrating that adversaries\u2014state or criminal\u2014are already using generative AI to scale phishing, write malware, and analyze vulnerabilities.\n\nIf the Justice Department is a target, no institution is immune. This strengthens the argument for some baseline of AI safety standards, even as the Trump administration weighs those standards against China\u2019s posture.\n\n## The Technology Is Moving Faster Than the Policy\n\nWhile policymakers debate, AI capabilities continue to advance. IBM Research has explored how \u201cmemory sharing\u201d between AI systems could make them smarter by allowing models to retain and transfer context more effectively. Such architectural improvements could accelerate the development of more autonomous, capable systems\u2014precisely the kind that safety advocates want to constrain.\n\nMeanwhile, Meta\u2019s launch of its Muse AI agent in India, reported by Reuters, shows that frontier AI is being deployed directly to consumers in emerging markets, sometimes days after rival agents are removed from platforms like WhatsApp. The global rollout is uneven, fast, and lightly regulated.\n\n## AI in the Professions: Adoption Amid Uncertainty\n\nThe legal profession offers a case study in how quickly AI is being absorbed despite regulatory ambiguity. The International Association of Privacy Professionals (IAPP) has published guidance on AI use in legal workflows, addressing confidentiality, accuracy, and ethical obligations. Lawyers are using AI for research, drafting, and discovery, even as the underlying models face \u201cultrahazardous\u201d lawsuits and cybersecurity threats.\n\nThis gap\u2014rapid professional adoption versus slow, geopolitically tethered regulation\u2014is where most businesses and individuals will live over the next few years.\n\n## What Comes Next\n\nTrump\u2019s G20 comments do not establish a new U.S. AI law. They signal a posture. The actual shape of American AI guardrails will depend on:\n\n1. **China\u2019s next moves:** Whether Beijing adopts its own safety framework or accelerates deployment.\n2. **Court rulings:** How the state lawsuits against OpenAI, Anthropic, and Google proceed.\n3. **Incident response:** Whether AI-driven cyberattacks on government or private targets escalate.\n4. **Corporate deployment:** How quickly firms like Meta, Google, and Anthropic roll out agents globally.\n\nFor now, the message from the G20 is clear: in the Trump administration\u2019s view, AI safety is not just a technical",
-        "slug": "trump-says-us-attitude-to-ai-guardrails-depends-on-china-as-"
-=======
-    "wordpress": [
-      {
-        "topic": "Creator economy",
-        "content": "# Creator economy\n\n# Creator Economy: Building a Sustainable Business Model\n\nCreating a successful creator economy today requires careful planning and strategic execution. The foundation lies in understanding your audience and building a community that values your work while generating income.\n\n## Understanding the Core Principles\n\nA creator economy is not just about monetizing content\u2014it's about building a sustainable business that supports your passion and community. From defining your target audience to choosing the right revenue streams, every decision should serve the long-term health and growth of your platform.\n\n## Building Your Platform\n\nStart by creating a professional website that showcases your work while providing clear calls to action. Consider using platforms like WordPress, Wix, or Squarespace that offer easy integration with e-commerce tools for payment processing. Ensure your site is mobile-friendly and optimized for search engines to maximize visibility.\n\n## Revenue Streams\n\nConsider multiple revenue models: subscription services, memberships, sponsorships, and one-time payments. The key is diversifying your income sources while maintaining transparency with your audience. For example, a creator might offer exclusive content for premium members while maintaining a free tier for basic access.\n\n## Community Engagement\n\nBuilding a loyal community is crucial for long-term success. Encourage fan interaction through forums, social media groups, and live streaming. Foster genuine relationships by responding to comments, offering feedback, and celebrating milestones with your audience.\n\n## Limitations and Trade-offs\n\nOne honest limitation is balancing community needs with financial goals. Creators must prioritize quality content over quantity to maintain audience trust. Platforms and tools can also serve as limitations\u2014using them effectively requires creativity and time management.\n\n## Staying Ethical\n\nAlways focus on providing value to your audience rather than chasing quick profits. Avoid conflicts of interest and ensure your content aligns with your brand values.\n\nA creator economy requires patience, creativity, and ongoing adaptation to changing audience preferences and platform dynamics.",
-        "slug": "creator-economy"
-      }
-    ],
-    "bluesky": [
-      {
-        "topic": "Micro-Automation Tips: Small Scripts, Big Hours Saved",
-        "content": "# Micro-Automation Tips: Small Scripts, Big Hours Saved\n\nYou do not need a platform team to automate your work. You need small scripts that each remove one repeated action. These are the micro-automations that gave me back the most hours, in order of impact.\n\nOne: scheduled posting. Writing is creative, posting is mechanical, and mechanical work belongs to machines. A scheduler that publishes at fixed times removes the daily \"did I post yet\" anxiety and keeps output consistent even on your worst weeks. Every platform worth using has an official API for this.\n\nTwo: a drafts folder with a review step. Nothing goes from generation to publication in one hop. A second pass, even an automated one that checks for cut-off text and generic openings, catches most of the garbage before an audience sees it. The cost is seconds; the saved reputation is real.\n\nThree: a content fingerprint. Keep a small hash of everything you have published and check new drafts against it. Duplicates are the fastest way to look like a bot, and this is a ten-line fix.\n\nFour: a fail-open design. When a tool errors, skip that run and continue, instead of crashing the whole flow. Pipelines that stop on first failure get abandoned within a month. Pipelines that skip and log keep running and tell you exactly what to repair.\n\nFive: a weekly digest of what ran. A short summary of posts made, posts skipped and errors seen. Read it with your morning coffee once a week. This single message replaces most dashboards people never open.\n\nNone of these require paid tools. All of them require consistency: set the trigger once, then leave it alone. The goal is not a clever system, it is a boring one that quietly does its job every single day. Start with scheduled posting today, add one script per week, and in a month your workflow will feel unfair to everyone still doing it by hand.",
-        "slug": "micro-automation-tips-small-scripts-big-hours-saved"
->>>>>>> Stashed changes
-      }
-    ]
-  },
-  "topic_blocklist": {
-    "us-states-sue-openai-anthropic-and-google-to-stop-ultrahazar": 1797442694.121504
-  }
+  "next_action": "Read CHECKPOINT.md pending section"
 }
