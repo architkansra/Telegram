@@ -1,8 +1,11 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "managers", "detail": "report commit fail social: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T15:57:22Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail pages: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T15:57:22Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail suggestion_manager: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T15:57:22Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail auditor: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T15:57:22Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-16T15:57:54Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T15:58:18Z"}
 {"type": "error", "work": "pages", "detail": "commit fail state/errors.jsonl: HTTP 409", "heal": "", "ts": "2026-12-16T16:01:53Z"}
 {"type": "error", "work": "pages", "detail": "commit fail state/pending_manual.json: HTTP 409", "heal": "", "ts": "2026-12-16T16:07:54Z"}
@@ -397,4 +400,13 @@
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The excerpt cuts off mid-sentence ('...stabiliz'), making the output incomplete and unusable as a final post.; The research brief lists 8 specific new - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T19:49:23Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content cuts off mid-sentence ('Are stud') and mid-thought, making it an incomplete and unusable output for publication.; The tone is generic and  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T19:56:04Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): {\n  \"verdict\": \"reject\",\n 1\",\n  \"issues\": [\n    \"The draft claims to be 'backed by the latest industry shifts' and specifically references Google's $1 - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T19:59:03Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T20:03:24Z"}
+=======
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T20:02:27Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The article cuts off mid-sentence in the 'Data Usage Controls' section ('Specifically, it allows'), making it unusable for publicat - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T20:08:32Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The draft explicitly references 'The previous draft focused on basic email automation,' indicating this is a revised versi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T20:11:04Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T20:12:56Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T20:13:54Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T20:14:54Z"}
+>>>>>>> Stashed changes
