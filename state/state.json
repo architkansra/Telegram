@@ -242,5 +242,16 @@
         "slug": "creator-economy"
       }
     ]
-  }
+  },
+  "topic_blocklist": {
+    "exclusive-openai-pitches-new-federal-global-ai-agencies-axio": 1797379104.0853286
+  },
+  "warmup": {
+    "last_run": "2026-12-16 00:06",
+    "spent": 0,
+    "queue_posts": 2,
+    "bank_posts": 4
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
 }
