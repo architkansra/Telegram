@@ -1,7 +1,3 @@
-{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:38:13Z"}
-{"type": "error", "work": "no_draft", "detail": "stars_paid_media: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:41:23Z"}
-{"type": "error", "work": "wordpress", "detail": "WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/saanchitagents.wordpress.com/post", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:41:56Z"}
-{"type": "error", "work": "wordpress", "detail": "WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-214214-creator-economy.md", "heal": "", "ts": "2026-12-15T21:42:15Z"}
 {"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:43:18Z"}
 {"type": "error", "work": "no_draft", "detail": "star_subscriptions: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:46:06Z"}
 {"type": "error", "work": "no_draft", "detail": "suggested_posts: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T21:46:38Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('toward build') without a conclusion, call to action, or final summary, making it unusable as a fi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T06:03:28Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft claims to use research from 8 specific sources (OpenAI, Guardian, Mashable, Google, Al Jazeera, Reuters, iOS zero-day, Congress), but the co - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T06:06:52Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): duplicate/recycled-feeling content: The section 'The Two Types of Companies' is generic filler. It describes 'Accelerators' vs 'Observers' in a very s - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T06:09:56Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T06:24:00Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T06:24:01Z"}
+{"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-16T06:25:27Z"}
+{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-16T06:25:28Z"}
