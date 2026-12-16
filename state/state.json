@@ -27,5 +27,22 @@
     "mini_app": 1797458792.9973893
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section"
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
+    "until": 1797480298.084898,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 22:16",
+    "spent": 0,
+    "queue_posts": 0,
+    "bank_posts": 2
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
 }

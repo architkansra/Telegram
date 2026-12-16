@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-16T18:05:24Z"}
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-16T18:05:24Z"}
@@ -95,6 +96,8 @@
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-16T19:42:48Z"}
 {"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-16T19:45:21Z"}
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-16T19:45:21Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-16T19:45:21Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T19:45:35Z"}
 {"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-16T19:45:35Z"}
@@ -484,6 +487,7 @@
 {"type": "error", "work": "managers", "detail": "report commit fail setup: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:56:13Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail pages: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:56:13Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail runs: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:56:13Z"}
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T21:43:35Z"}
 {"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-16T21:45:51Z"}
@@ -497,4 +501,18 @@
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T21:58:48Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Major research miss: The draft completely ignores the specific, high-impact research provided (Google's $1B FTC settlement allowing school opt-outs, A - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T21:58:57Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('...defined by safety concerns, government'), making it unusable as a final post.; Significant re - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T22:04:44Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-16T22:05:31Z"}
+{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-16T22:05:32Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T22:06:31Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-16T22:06:49Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T22:08:27Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 429", "heal": "", "ts": "2026-12-16T22:08:27Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T22:08:27Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T22:08:35Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T22:10:10Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T22:11:03Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T22:11:03Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T22:16:25Z"}
 >>>>>>> Stashed changes
