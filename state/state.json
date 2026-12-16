@@ -150,7 +150,8 @@
       "stars_paid_media",
       "wordpress",
       "buttondown",
-      "star_subscriptions"
+      "star_subscriptions",
+      "pinterest"
     ]
   },
   "ready_queue": {
@@ -194,10 +195,10 @@
     "exclusive-openai-pitches-new-federal-global-ai-agencies-axio": 1797379104.0853286
   },
   "warmup": {
-    "last_run": "2026-12-16 00:06",
-    "spent": 0,
+    "last_run": "2026-12-16 00:54",
+    "spent": 2,
     "queue_posts": 2,
-    "bank_posts": 4
+    "bank_posts": 7
   },
   "posting_pause": false,
   "initial_fill_done": true,
