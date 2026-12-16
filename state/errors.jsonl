@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "managers", "detail": "report commit fail pinterest: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:37:21Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail telegraph: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:37:21Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail wordpress: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:37:21Z"}
@@ -9,6 +10,8 @@
 {"type": "error", "work": "managers", "detail": "report commit fail telegram_channel: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:37:21Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail stars_paid_media: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:37:21Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail star_subscriptions: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:37:21Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "managers", "detail": "report commit fail suggested_posts: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:37:21Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail ads_revenue: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:37:21Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail affiliate_deals: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:37:21Z"}
@@ -394,7 +397,24 @@
 {"type": "error", "work": "managers", "detail": "report commit fail blog_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T23:33:22Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail dev_to_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T23:33:22Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-16T23:34:01Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-16T23:34:09Z"}
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-16T23:34:09Z"}
 {"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T23:34:15Z"}
 {"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T23:34:16Z"}
+=======
+=======
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The draft relies heavily on sources 1, 6, and 7 which are effectively the same story (Google's $1B FTC settlement). The co - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T23:15:28Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('You lose t'), making it unusable as a final post.; The research provided (Google FTC settlement, - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T23:18:38Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T23:20:35Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-16T23:29:00Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The draft treats sources 1, 6, and 7 (Google's $1B FTC settlement) as distinct events, but they are the same story. This c - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T23:31:49Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The draft repeats the same core facts (Google paying $1B, schools opting out) across multiple paragraphs without adding ne - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T23:34:07Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T23:41:41Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled content: The article relies heavily on generic 'automation side hustle' tropes (Zapier, Carrd, $200 setup) without integrating the specific r - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T23:42:11Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('...most common anxiet') at the end, making it unusable as a final post.; Robotic/AI-sounding tone - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T23:44:35Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content is cut off mid-sentence ('verify that the prev'), making it an incomplete and unusable output.; The research integration is superficial; t - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T23:47:34Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The draft relies heavily on the same core fact (Google's $1B settlement) found in sources 1, 6, and 7, without adding uniq - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T23:48:55Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Major process miss: The research brief contains specific, high-value news about Google's $1B FTC settlement, Trump's G20 stance, and lawsuits against  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T23:51:07Z"}
+>>>>>>> Stashed changes
