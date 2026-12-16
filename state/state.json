@@ -2,67 +2,14 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
   "last_run": {
-    "devto": 1797421619.540139,
-    "bluesky": 1797421619.540139,
-    "mastodon": 1797421619.540139,
-    "nostr": 1797421619.540139,
-    "hashnode": 1797421619.540139,
-    "pinterest": 1797421619.540139,
-    "medium": 1797422016.773669,
-    "telegram_channel": 1797422016.773669,
-    "affiliate_deals": 1797422016.773669,
-    "telegraph": 1797422016.773669,
-    "stars_paid_media": 1797422016.773669,
-    "wordpress": 1797422016.773669,
-    "buttondown": 1797422036.9772084,
-    "star_subscriptions": 1797422036.9772084,
-    "suggested_posts": 1797422036.9772084,
-    "ads_revenue": 1797422036.9772084,
-    "teepublic": 1797422036.9772084,
-    "itchio": 1797422036.9772084,
-    "apify": 1797422053.1703596,
-    "rapidapi": 1797422053.1703596,
-    "github_sponsors": 1797422053.1703596,
-    "mini_app": 1797422053.1703596
+    "devto": 1797423022.9106789,
+    "bluesky": 1797423022.9106789,
+    "mastodon": 1797423022.9106789,
+    "nostr": 1797423022.9106789,
+    "hashnode": 1797423022.9106789,
+    "pinterest": 1797423022.9106789
   },
-=======
-  "last_run": {},
->>>>>>> Stashed changes
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
-<<<<<<< Updated upstream
-    "until": 1797443748.4611182,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode"
-=======
-    "until": 1797443236.5306742,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph"
->>>>>>> Stashed changes
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-16 12:09",
-<<<<<<< Updated upstream
-    "spent": 0,
-    "queue_posts": 0,
-    "bank_posts": 2
-=======
-    "spent": 1,
-    "queue_posts": 0,
-    "bank_posts": 7
->>>>>>> Stashed changes
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
+  "next_action": "Read CHECKPOINT.md pending section"
 }
