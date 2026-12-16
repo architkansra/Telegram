@@ -1,25 +1,25 @@
-📊 MASTER REPORT — 16 Dec 2026, 12:08 IST (har ghanta, sab merged) | build 93e0267
+📊 MASTER REPORT — 16 Dec 2026, 14:00 IST (har ghanta, sab merged) | build f80f82c
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
-   • Aaj posted: 6 ↓ | failed: 1
-   • 🧮 Engines: bot 3m | fill 3m | posting ON
-   • 📦 Tanki: queue 7 + bank 10 fresh →
-   • 🧠 Brains zinda: 9/31 (cooldown me 22)
-   • 💣 Bombs 24h: 365 ↑ | Manual: 12
+   • Aaj posted: 2 ↓ | failed: 0
+   • 🧮 Engines: bot 5m | fill 5m | posting ON
+   • 📦 Tanki: queue 0 + bank 10 fresh ↓
+   • 🧠 Brains zinda: 7/31 (cooldown me 24)
+   • 💣 Bombs 24h: 360 ↑ | Manual: 12
    ⚠️ ACTION:
       → manual kaam 12 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (3 min pehle run)
-⚙️ Last Actions: in_progress, 15 min pehle
-🔁 Runs 24h: 0 ok / 5 fail / 24 cancel (24h) - 🔴 failures dekho
-⏳ Queued: 0
+🤖 Bot: ALIVE (5 min pehle run)
+⚙️ Last Actions: in_progress, 17 min pehle
+🔁 Runs 24h: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua
+⏳ Queued: 1
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 6 / failed 1 / draft 0 (planned ~72)
+📊 Aaj: posted 2 / failed 0 / draft 0 (planned ~72)
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
 🧠 Brain 24h: sab theek ✅
@@ -29,7 +29,7 @@
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 365 errors (brain x178, no_draft x36, auditor x31) - auto-heal/repost cycle me
+🧯 Error budget (24h): 360 errors (brain x194, auditor x23, pinterest_design_pin x23) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -40,64 +40,60 @@
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🧑‍💼 MANAGERS (1 works me dikkat, 5 theek):
-   🔴 hashnode (5/day): 0✓/1✗
-   🟢 Theek: devto (6/day), bluesky (6/day), nostr (6/day), telegram_channel (5/day), affiliate_deals (5/day)
-   🔗 devto (6/day): 1✓ - https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-2e
-   🔗 bluesky (6/day): 1✓ - https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4r6dxqhmf2
+🧑‍💼 MANAGERS: sab 22 works theek ✅
 
 ━━━━━━━━━━━━━━━━━━━━
 
 POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
-   🟢 0 target-pura | ⏳ 13 queue me | 🔴 4 attempt-fail | ❌ 1 fail
+   🟢 0 target-pura | ⏳ 22 queue me | 🔴 0 attempt-fail | ❌ 0 fail
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | #   | WORK                | POSTS   | ATTEMPTED     | QUEUE IN  | FAIL   | WAJAH (HAR FAIL KA REASON)                 |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 1   | devto               | 1/6     | 1 of 1        | -         | -      | theek chal raha hai                        |
+   | 1   | devto               | 0/6     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 2   | hashnode            | 0/5     | 🔴 0 of 1      | -         | x1     | run fail - upar wajah dekho                |
+   | 2   | hashnode            | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 3   | pinterest           | 0/5     | 🔴 0 of 1      | -         | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
+   | 3   | pinterest           | 0/5     | -             | ~4h       | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 4   | telegraph           | 0/4     | -             | ~5h       | -      | queue me - agli run time pe hogi           |
+   | 4   | telegraph           | 0/4     | -             | ~6h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 5   | wordpress           | 0/1     | -             | ~23h      | -      | queue me - agli run time pe hogi           |
+   | 5   | wordpress           | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 6   | bluesky             | 1/6     | 1 of 1        | -         | -      | theek chal raha hai                        |
+   | 6   | bluesky             | 0/6     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 7   | medium              | 0/5     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 7   | medium              | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 8   | mastodon            | 0/6     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 8   | mastodon            | 0/6     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 9   | nostr               | 1/6     | 1 of 1        | -         | -      | theek chal raha hai                        |
+   | 9   | nostr               | 0/6     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 10  | buttondown          | 0/1     | -             | ~23h      | -      | queue me - agli run time pe hogi           |
+   | 10  | buttondown          | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 11  | telegram_channel    | 1/5     | 1 of 1        | -         | -      | theek chal raha hai                        |
+   | 11  | telegram_channel    | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 12  | stars_paid_media    | 0/4     | -             | ~5h       | -      | queue me - agli run time pe hogi           |
+   | 12  | stars_paid_media    | 0/4     | -             | ~6h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 13  | star_subscriptions  | 0/1     | -             | ~23h      | -      | queue me - agli run time pe hogi           |
+   | 13  | star_subscriptions  | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 14  | suggested_posts     | 0/1     | -             | ~23h      | -      | queue me - agli run time pe hogi           |
+   | 14  | suggested_posts     | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 15  | ads_revenue         | 0/1     | -             | ~23h      | -      | queue me - agli run time pe hogi           |
+   | 15  | ads_revenue         | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 16  | affiliate_deals     | 1/5     | 1 of 1        | -         | -      | theek chal raha hai                        |
+   | 16  | affiliate_deals     | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 17  | teepublic           | 0/1     | -             | ~23h      | -      | queue me - agli run time pe hogi           |
+   | 17  | teepublic           | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 18  | itchio              | 0/1     | -             | ~23h      | -      | queue me - agli run time pe hogi           |
+   | 18  | itchio              | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 19  | apify               | 0/1     | -             | ~23h      | -      | queue me - agli run time pe hogi           |
+   | 19  | apify               | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 20  | rapidapi            | 0/1     | -             | ~23h      | -      | queue me - agli run time pe hogi           |
+   | 20  | rapidapi            | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 21  | github_sponsors     | 0/1     | -             | ~23h      | -      | queue me - agli run time pe hogi           |
+   | 21  | github_sponsors     | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 22  | mini_app            | 0/1     | -             | ~23h      | -      | queue me - agli run time pe hogi           |
+   | 22  | mini_app            | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   |     | TOTAL DIN           | 5       | 5 of 9        | -         | x1     | aaj ka total (sab 19 works)                |
+   |     | TOTAL DIN           | 0       | -             | -         | -      | aaj ka total (sab 19 works)                |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
 
 ━━━━━━━━━━━━━━━━━━━━
@@ -107,24 +103,18 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 7/7 works full process follow kar rahe hain
+Score: 0/0 works full process follow kar rahe hain
 Violations: 0 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👁️ ACCOUNT WATCHER (har account ka error/duplicate nazar):
-Accounts: 7 checked
+Accounts: 0 checked
 Issues: 0 aaj (delete/fix-repost reminders pending_manual me add)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
-Works: 3 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 2 fix/delete (bombs + reminders me bhi gaye)
-
-🔴 Theek-karo/hatao orders:
-- [telegram_channel]: FIX (broken): The post consists entirely of raw HTML script tags and metadata without any actual readable content or c
-- [devto]: FIX (broken): The post text ends abruptly with 'A cron j' without completing the sentence or providing a conclusion, making it an
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -135,16 +125,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 12:08 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 5/33 | Round: 161
+Updated: 14:00 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/33 | Round: 161
 
 ### apillmfree
-1. Add a mandatory "dry-run" simulation step before posting where the agent drafts the content and checks for duplicate URLs or broken links in a temporary sandbox, auto-approving only if the simulation passes without errors.
-2. Implement a real-time "content freshness" check that verifies the target platform's API status and rate limits before initiating any post, preventing failures due to external downtime or quota exhaustion.
-3. Introduce a "cross-verification" guard where a secondary lightweight agent reviews the generated content against the original brief for tone and keyword accuracy, auto-rejecting if the match score is below 90%.
-Most broken right now: The lack of pre-post validation means the 1 failed work out of 6 posted indicates a blind spot in content quality or platform compatibility checks before the final commit.
-### blockrun
-1. Pre-post link + affiliate ID validator: har draft ko auto-render karke saare links aur affiliate IDs check karein; 404 ya wrong ID aaye toh post block karke Telegram par alert bheje, koi manual step nahi.
-2. Duplicate content fingerprint guard: post karne se pehle title+body ka hash pichle 50 works se match karein; agar duplicate ya near-duplicate hai toh auto-skip aur log karein.
+1. Add a mandatory "content-length and keyword-density" check in the pre-flight validator to catch thin or spammy drafts before they hit the API, ensuring quality without human eyes.
+2. Implement a "duplicate content hash" check against the last 50 posts of each platform to prevent self-plagiarism and ensure unique value for each automated post.
+3. Integrate a "live URL accessibility" ping immediately after posting to verify the content is actually live and indexable, triggering an auto-retry if the status is 404 or 500.
+Most broken right now: The lack of pre-publish validation means low-quality or broken content can slip through to live platforms, damaging domain authority.
+### apiaifree
+1. Implement an automated "Dry-Run" phase where every post is simulated in a sandbox environment to catch syntax or API errors before the final live publish.
+2. Add a real-time content quality scanner that checks for spam keywords and broken links instantly, rejecting any post that fails the readability score.
 
 ━━━━━━━━━━━━━━━━━━━━
 
