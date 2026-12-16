@@ -1,35 +1,3 @@
-<<<<<<< Updated upstream
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:57:12Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:57:22Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-16T20:57:42Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-16T20:57:42Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: US states sue OpenAI, Anthropic and Google to stop", "ts": "2026-12-16T20:57:44Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: US states sue OpenAI, Anthropic and Google to stop", "ts": "2026-12-16T20:57:54Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: AI agents tee design (posting nahi rukegi)", "ts": "2026-12-16T20:58:14Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agents tee design", "ts": "2026-12-16T20:58:14Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: US states seek moratorium on AI development withou", "ts": "2026-12-16T20:58:16Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: US states seek moratorium on AI development withou", "ts": "2026-12-16T20:58:26Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:58:46Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:58:46Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:58:56Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-16T20:59:16Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-16T20:59:16Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:59:18Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:59:28Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:59:48Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:59:48Z"}
-=======
->>>>>>> Stashed changes
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T20:59:58Z"}
-{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-16T21:00:18Z"}
-{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-16T21:00:18Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:00:20Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:00:30Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:00:50Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:00:50Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:01:00Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-16T21:01:20Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-16T21:01:20Z"}
 {"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:01:22Z"}
 {"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:01:32Z"}
 {"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-16T21:01:52Z"}
@@ -426,3 +394,7 @@
 {"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-16T22:55:15Z"}
 {"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-16T22:55:15Z"}
 >>>>>>> Stashed changes
+{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 1/6", "ts": "2026-12-16T22:55:33Z"}
+{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-16T22:55:33Z"}
+{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-16T22:55:33Z"}
+{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-16T22:55:33Z"}
