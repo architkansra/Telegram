@@ -1,10 +1,3 @@
-{"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-16T03:38:12Z"}
-{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-16T03:38:13Z"}
-{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-16T03:39:25Z"}
-{"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-16T03:41:58Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T03:41:59Z"}
-{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-16T03:44:38Z"}
-{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('What AI l') at the end, making it unusable as a final post.; Robotic/AI-sounding tone: Phrases lik - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T03:45:29Z"}
 =======
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler: The description and design direction rely on vague phrases like 'analyze the specifics' and 'potential impact' without citing any conc - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T03:39:10Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T03:40:45Z"}
@@ -398,3 +391,10 @@
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T10:43:23Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T10:44:23Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-16T10:44:25Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-16T10:44:32Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-16T10:44:32Z"}
+{"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T10:44:39Z"}
+{"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-16T10:44:40Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegraph_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:44:40Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail wordpress_post: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:44:40Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail managers: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T10:44:40Z"}
