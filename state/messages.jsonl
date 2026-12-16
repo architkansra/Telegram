@@ -1,6 +1,3 @@
-{"type": "drafted", "id": "social", "work": "social", "detail": "Post to social: Google AI Studio now shows usage metrics & data vi", "ts": "2026-12-16T08:27:16Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4rk7j5kfz26 (8/8 keywords, 427 chars)", "ts": "2026-12-16T08:27:19Z"}
-{"type": "message", "id": "261216-082719-a89c", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Post to social: Google AI Studio now shows usage metrics & data vi", "ok": true, "detail": "", "ts": "2026-12-16T08:27:19Z"}
 {"type": "post_gate_pass", "id": "blog_article", "work": "blog_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-16T08:29:57Z"}
 {"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: The Workers Teaching AI How to Run a Factory - WSJ", "ts": "2026-12-16T08:29:57Z"}
 {"type": "message", "id": "261216-082958-9c94", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Publish article: The Workers Teaching AI How to Run a Factory - WSJ", "ok": true, "detail": "", "ts": "2026-12-16T08:29:59Z"}
@@ -398,3 +395,6 @@
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T10:48:49Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T10:48:49Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T10:48:49Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T10:49:19Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T10:49:19Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T10:49:19Z"}
