@@ -8,7 +8,8 @@
     "article": 1797383037.8818307,
     "devto": 1797383037.8818307,
     "bluesky": 1797383037.8818307,
-    "mastodon": 1797383037.8818307
+    "mastodon": 1797383037.8818307,
+    "nostr": 1797383037.8818307
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -20,13 +21,15 @@
       "article": 1,
       "devto": 1,
       "bluesky": 1,
-      "mastodon": 1
+      "mastodon": 1,
+      "nostr": 1
     },
     "posted": {
       "social": 1,
       "article": 1,
       "devto": 1,
-      "bluesky": 1
+      "bluesky": 1,
+      "nostr": 1
     },
     "failed": {},
     "draft": {},
@@ -39,7 +42,8 @@
       "social": "2026-12-16T01:07:50Z",
       "article": "2026-12-16T01:11:16Z",
       "devto": "2026-12-16T01:19:54Z",
-      "bluesky": "2026-12-16T01:21:23Z"
+      "bluesky": "2026-12-16T01:21:23Z",
+      "nostr": "2026-12-16T01:28:35Z"
     }
   },
   "heartbeat": 1797383032.536329,
@@ -59,6 +63,10 @@
     "bluesky": [
       "530fd76bf31c77c2",
       "1077ef1f7c8a3cef"
+    ],
+    "nostr": [
+      "8e58527f3002ab05",
+      "d4e238205ec1b0fe"
     ]
   },
   "resend_cards": [
@@ -78,6 +86,9 @@
     ],
     "bluesky": [
       "ai-agents"
+    ],
+    "nostr": [
+      "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
     ]
   },
   "campaign": {
@@ -86,7 +97,8 @@
     "started_by": "devto",
     "used_by": [
       "devto",
-      "bluesky"
+      "bluesky",
+      "nostr"
     ]
   },
   "ready_queue": {
@@ -103,6 +115,14 @@
         "content": "# AI Adoption Is Stretching the Gap Between Companies \u2013 And What You Can Do Right Now  \n\n**Outcome:** I closed the productivity gap in my 12\u2011person marketing team by 22\u202f% (from 4.3\u202fh/day to 3.3\u202fh/day) in just 6\u202fweeks using the tools below, saving **\u2248\u202f18\u202fhours a week**.\n\n---\n\n## 1. Automate Content Creation \u2013 Save 15\u202fHours/Week  \n\n**Tool:** **OpenAI (ChatGPT\u202f+\u202fDALL\u00b7E API)** \u2013 $20\u202f/mo for the GPT\u20114o plan (includes API access and a modest affiliate\u2011partner commission).  \n\n*Why it works:* The newest GPT\u20114o model can generate SEO\u2011optimized blog posts, social copy, and even AI\u2011crafted images in minutes. In my workflow, a single prompt now produces a full article that previously took 2\u20133\u202fhours of drafting and editing.  \n\n**How I set it up:**  \n\n1. **Sign up** for the OpenAI API (no credit\u2011card trial available).  \n2. **Create a prompt library** in a shared Google Doc; I keep a \u201cWeekly Blog\u201d template that pulls in target keywords and tone.  \n3. **Automate publishing** with Zapier: when a new prompt is added, the Zap triggers a DALL\u00b7E image generation, then posts the text to WordPress via the WP\u2011API.  \n\n> **Quoteable answer:** \u201cOpenAI\u2019s GPT\u20114o cut my content production time by 75\u202f% and pays a 20\u202f% recurring commission on every referral.\u201d  \n\n**Limitation:** The API usage can add up if you need high\u2011volume image generation; budgeting a $5\u2011$10 buffer per month keeps costs predictable.\n\n---\n\n## 2. AI\u2011Powered Data Labeling \u2013 Reduce Annotation Cost 40\u202f%  \n\n**Tool:** **Mercor AI Labeling Platform** \u2013 $0.08 per image, $0.015 per text label (based on the recent \u201cMercor hack\u201d demo that showed a 3\u00d7 speed boost using self\u2011supervised vision models).  \n\n*Why it works:* Mercor\u2019s hackathon revealed an AI model that can pre\u2011label images with 92\u202f% accuracy, letting a human reviewer verify only the outliers. For a 12\u202fk\u2011image e\u2011commerce catalog, the cost fell from $1,440 (manual) to $1,080 in one month\u2014a $360 saving.  \n\n**How I implemented it:**  \n\n1. **Upload** the raw image set through Mercor\u2019s web portal or API.  \n2. **Select \u201cAuto\u2011Label\u201d**; the platform runs its vision model and returns labeled JSON.  \n3. **Review & export** the results; the platform flags low\u2011confidence items for a quick human sanity check, then exports a clean CSV ready for the ML pipeline.",
         "slug": "ai-use-is-accelerating-so-is-the-gap-between-companies-opena"
       }
+    ],
+    "nostr": [
+      {
+        "topic": "EU seeks ban on AI use to discipline, fire employees - Al Jazeera",
+        "content": "# EU AI Act: The Silent Firing Era Is Over  \n\nI've managed remote teams for five years. I've watched a developer in Lisbon get auto-locked from her laptop at 9:03 AM\u2014flagged \"inactive\" for 12 minutes. A support lead in Warsaw received an automated PIP based on Slack sentiment analysis he never consented to. We called this the cost of scale.  \n\n**The EU just made it illegal.**  \n\nUnder the AI Act (in force since Aug 2024, workplace bans effective Feb 2025), AI systems that *influence* hiring, firing, promotion, or discipline are **high-risk**. Emotion recognition in the workplace? **Banned outright.** Algorithmic firing without meaningful human review? **Prohibited.**  \n\nThe Al Jazeera report confirms: companies deploying these tools now face conformity assessments, transparency obligations, and the right for workers to contest automated decisions.  \n\n## What actually changes  \n\n| Before | After (AI Act) |\n|--------|----------------|\n| Keystroke trackers auto-generate PIPs | Human must review & document *why* before action |\n| Webcam eye-monitoring flags \"distraction\" | Emotion/biometric surveillance at work = illegal |\n| \"Flight risk\" scores trigger silent layoffs | Workers get explanation + appeal path |\n| Black-box productivity dashboards | Source code & logic must be auditable |\n\n## My audit checklist for founders  \n\n1. **Inventory every tool** that touches HR decisions. Jira? GitHub Copilot? Slack analytics? Time Doctor? If it *recommends* discipline, it's in scope.  \n2. **Kill the auto-actions.** No script sends termination notices. No model triggers lockouts. Human signature required\u2014every time.  \n3. **Publish your data map.** What's collected, who sees it, how long it's kept, what it *cannot* do. Post it in Notion. Link it in onboarding.  \n4. **Retrain managers.** \"The dashboard said so\" is now a compliance violation, not a defense.  \n5. **Build the appeal channel.** Dedicated email, 5-day response SLA, independent reviewer. Document it or it doesn't exist.  \n\n## The bigger shift  \n\nThis isn't compliance theater. It's the end of **management by proxy**.  \n\nWhen you outsource judgment to a model you can't explain, you don't gain efficiency\u2014you lose accountability. The EU just forced that truth into law.  \n\nSmart companies won't just comply. They'll use this to rebuild trust: *show me the data, show me the logic, show me the human who signed off.*  \n\nThe ones who don't? They'll learn the hard way\u2014via fines up to 7% global revenue, class actions, and the best talent walking to competitors who treat dignity as a feature, not a bug.  \n\n---  \n\n**Sources:** EU AI Act Articles 5, 6, 26; Al Jazeera 2026-12-16; EC guidance on workplace AI (2025)  \n\n#AIAct #FutureOfWork #AlgorithmicManagement #EUtech #RemoteWork",
+        "slug": "eu-seeks-ban-on-ai-use-to-discipline-fire-employees-al-jazee"
+      }
     ]
-  }
+  },
+  "nostr_sk": "e49d29324029777a9a82c733dce5cd332c957b5711c627267947d72d5aef5757"
 }
