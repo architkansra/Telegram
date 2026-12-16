@@ -29,6 +29,7 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
+<<<<<<< Updated upstream
     "topic": "What if sharing memory could make AI smarter? - IBM Research",
     "until": 1797465769.5500693,
     "started_by": "devto",
@@ -44,6 +45,21 @@
     "spent": 3,
     "queue_posts": 0,
     "bank_posts": 7
+=======
+    "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
+    "until": 1797467000.488484,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 18:33",
+    "spent": 1,
+    "queue_posts": 0,
+    "bank_posts": 3
+>>>>>>> Stashed changes
   },
   "posting_pause": false,
   "initial_fill_done": true
