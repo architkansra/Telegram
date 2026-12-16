@@ -1,7 +1,3 @@
-{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:17:54Z"}
-{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:18:24Z"}
-{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:18:54Z"}
->>>>>>> Stashed changes
 =======
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-15T20:14:48Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-15T20:15:49Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout", "heal": "", "ts": "2026-12-16T02:16:47Z"}
 {"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article cuts off mid-sentence ('...increasingly determi') and mid-thought, making it an incomplete and unusable output.; The content feels generic - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T02:19:27Z"}
 {"type": "error", "work": "wordpress_post", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler: The section 'What’s Driving the Gap?' relies on broad platitudes ('Speed of Implementation', 'Data Moats') rather than specific, resea - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T02:22:10Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): {\n  \"verdict\": \"reject\",\n  \"issues\": [\n    \"Incomplete output: The text cuts off mid-sentence ('They should only access the d') at the end, making it  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T02:26:13Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The final section cuts off mid-sentence ('...will impact a'), making the draft unusable for immediate posting without significant e - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T02:30:13Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-16T02:38:13Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T02:42:01Z"}
