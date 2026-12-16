@@ -1,5 +1,6 @@
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 {"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-15T22:47:36Z"}
 {"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-15T22:47:36Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T22:47:38Z"}
@@ -45,6 +46,8 @@
 {"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Developer productivity with AI (posting nahi rukegi)", "ts": "2026-12-15T22:52:34Z"}
 {"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Developer productivity with AI", "ts": "2026-12-15T22:52:34Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T22:52:36Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI use is accelerating. So is the gap between comp", "ts": "2026-12-15T22:52:46Z"}
 {"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-15T22:53:06Z"}
 {"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-15T22:53:06Z"}
@@ -427,6 +430,7 @@
 {"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-16T00:54:23Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 2, bank total 7", "ts": "2026-12-16T00:54:23Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 =======
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T00:51:18Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T00:51:18Z"}
@@ -439,4 +443,25 @@
 {"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation side hustles", "ts": "2026-12-16T00:59:48Z"}
 {"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The excerpt ends abruptly mid‑sentence, indicating the full article is incomplete and unusable.; The content relies on g - usi waqt remake", "ts": "2026-12-16T01:03:09Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 2, bank total 2", "ts": "2026-12-16T01:03:50Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T00:54:45Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T00:54:45Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T00:54:45Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5588 -> 5571 chars)", "ts": "2026-12-16T00:55:31Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Incomplete output: The article cuts off mid-sentence in section 2 ('## 2.') without any content, making it unusable for  - usi waqt remake", "ts": "2026-12-16T00:58:16Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T01:01:27Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The draft relies on generic 'how-to' filler rather than leveraging the specific, high-impact research provided (e.g., th - usi waqt remake", "ts": "2026-12-16T01:01:27Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI tools for passive income", "ts": "2026-12-16T01:02:05Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6993 -> 5863 chars)", "ts": "2026-12-16T01:03:05Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The content feels generic and recycled, relying on broad statements like 'AI adoption is accelerating' without the speci - usi waqt remake", "ts": "2026-12-16T01:05:05Z"}
+{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T01:05:26Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T01:07:11Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The draft relies on generic filler ('hype cycle', 'nuanced understanding') rather than specific research insights from t - usi waqt remake", "ts": "2026-12-16T01:07:48Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T01:08:37Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-16T01:08:37Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5302 -> 5302 chars)", "ts": "2026-12-16T01:09:49Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T01:12:00Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T01:15:27Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 2, bank total 7", "ts": "2026-12-16T01:16:37Z"}
 >>>>>>> Stashed changes

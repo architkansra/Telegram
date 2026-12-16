@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
 <<<<<<< Updated upstream
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 41 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T20:01:07Z"}
@@ -10,6 +11,8 @@
 {"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T20:03:26Z"}
 {"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T20:03:30Z"}
 {"type": "error", "work": "brain", "detail": "gonka: ReadTimeout", "heal": "", "ts": "2026-12-15T20:05:06Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T20:05:18Z"}
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T20:05:18Z"}
 {"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T20:05:18Z"}
@@ -408,9 +411,15 @@
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/recycled-feeling content – headline and sub‑headline repeat phrasing from earlier draft without fresh angle; Process miss – generic filler s - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T00:50:38Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T00:53:56Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('After tra') in the final step, making the design process unusable as a final post.; Robotic/AI-sou - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T00:54:23Z"}
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-16T00:53:58Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-16T00:55:29Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2026-12-16T00:56:22Z"}
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-16T00:56:22Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content is heavily recycled and generic, relying on the standard 'AI writes, human edits' trope without adding unique insights or specific data fr - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T01:02:05Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The excerpt contains fabricated or unverifiable specific data points (e.g., '2.3 million records exposed after the Mercor ransomware breach', 'EU AI A - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T01:05:26Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The excerpt introduces 'Vietnam AI export boom' and 'Anthropic point of no return' as primary drivers for engineering resilient agent workflows, but t - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T01:08:37Z"}
 >>>>>>> Stashed changes
