@@ -1,26 +1,3 @@
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2a88 (8/8 keywords, 3728 chars)", "ts": "2026-12-15T14:50:02Z"}
-{"type": "platform_ok", "id": "devto", "work": "devto", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-2a88", "ts": "2026-12-15T14:50:02Z"}
-{"type": "message", "id": "261215-145002-3549", "target": "6168543054", "title": "✅ Manager approved + auto-posted: dev.to article: My Zero-Cost AI Automation Stack (Free Tiers Only)", "ok": true, "detail": "", "ts": "2026-12-15T14:50:02Z"}
-{"type": "bank_publish", "id": "bluesky", "work": "bluesky", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): AI agents", "ts": "2026-12-15T14:50:04Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:04Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:04Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:14Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Automation tips (posting nahi rukegi)", "ts": "2026-12-15T14:50:34Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation tips", "ts": "2026-12-15T14:50:34Z"}
-{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: AI agents", "ts": "2026-12-15T14:50:34Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pp5yftoa2p (8/8 keywords, 557 chars)", "ts": "2026-12-15T14:50:37Z"}
-{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pp5yftoa2p", "ts": "2026-12-15T14:50:37Z"}
-{"type": "message", "id": "261215-145037-85de", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: AI agents", "ok": true, "detail": "", "ts": "2026-12-15T14:50:37Z"}
-{"type": "requirement_skip", "id": "mastodon", "work": "mastodon", "detail": "secrets missing: MASTODON_TOKEN", "ts": "2026-12-15T14:50:39Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:41Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:41Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:51Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:51:11Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:51:11Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:51:21Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:51:41Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T14:51:42Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T14:51:52Z"}
 {"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:52:12Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T14:52:12Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T14:52:22Z"}
@@ -398,3 +375,26 @@
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 3, bank total 2", "ts": "2026-12-16T16:45:46Z"}
 >>>>>>> Stashed changes
 {"type": "prospect_cycle", "id": "prospector", "work": "prospector", "detail": "examined 12, added 0, total known 20 (budget left 1)", "ts": "2026-12-16T21:25:32Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T22:52:07Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T22:52:07Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T22:52:07Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T22:52:07Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-16T22:53:39Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T22:55:48Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T22:59:39Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: EXCLUSIVE: Google to pay $1 billion, let schools o - 6h window, sab content works isko use karenge", "ts": "2026-12-16T23:00:07Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5123 -> 5085 chars)", "ts": "2026-12-16T23:01:50Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Content is completely disconnected from the research brief (Google/FTC/AI safety) and reads like a generic 'how to save  - usi waqt remake", "ts": "2026-12-16T23:07:17Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-16T23:07:40Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T23:07:40Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4778 -> 4628 chars)", "ts": "2026-12-16T23:08:16Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T23:08:57Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T23:10:03Z"}
+{"type": "post_gate_pass", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-16T23:10:03Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-16T23:10:03Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3335 -> 3234 chars)", "ts": "2026-12-16T23:10:30Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T23:10:39Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Recycled content: The draft relies heavily on the same core fact (Google's $1B settlement and school opt-out) found in s - usi waqt remake", "ts": "2026-12-16T23:12:14Z"}
+{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T23:12:29Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T23:12:29Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 3, bank total 9", "ts": "2026-12-16T23:12:29Z"}
