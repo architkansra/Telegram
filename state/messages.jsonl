@@ -1,6 +1,3 @@
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T12:09:28Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Factual currency mismatch: The draft references '2024' as the current timeframe,", "ts": "2026-12-16T12:11:05Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Completely ignores all 8 research items provided in the brief; no factual curren", "ts": "2026-12-16T12:11:40Z"}
 {"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): The draft is completely disconnected from the provided research brief, which cov", "ts": "2026-12-16T12:12:08Z"}
 {"type": "post_gate_remake", "id": "blog_article", "work": "blog_article", "detail": "final gate reject: The draft claims the vulnerability affects iOS 16.0–16.5, but the current date is December 2026; iOS 16 is obsolete (cur - usi waqt remake", "ts": "2026-12-16T12:15:11Z"}
 {"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: trending tool: freefall — The #1 open-sourc", "ts": "2026-12-16T12:15:44Z"}
@@ -398,3 +395,6 @@
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T13:18:39Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T13:18:40Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T13:18:40Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T13:19:20Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T13:19:21Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T13:19:21Z"}
