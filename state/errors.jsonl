@@ -1,33 +1,3 @@
-<<<<<<< Updated upstream
-=======
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-15T20:58:05Z"}
-{"type": "error", "work": "devto", "detail": "live manager: broken - The post text ends abruptly with 'A cron j', indicating it is cut off mid-sentence.", "heal": "Complete the final sentence regarding the cron job/invoice automation and ensure the rest of the article is present and properly formatted.", "ts": "2026-12-15T20:58:20Z"}
-{"type": "error", "work": "telegram_channel", "detail": "live manager: broken - Post shows raw Telegram embed script tag instead of actual post content", "heal": "Replace with actual Telegram post content (text, media, link) or properly rendered embed", "ts": "2026-12-15T20:59:08Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 46 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:01:08Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-15T21:01:14Z"}
-{"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post contains a self-referential AI disclaimer ('Ye content AI agents ne khud banaya...') and repetitive bullet points ('Membership sites' listed twice with slightly different wording), making it feel like an unedite", "heal": "Remove the AI disclaimer line and merge the duplicate 'Membership sites' bullet point into a single, clear entry; rewrite the intro to be more engaging and less generic.", "ts": "2026-12-15T21:01:25Z"}
-{"type": "error", "work": "devto", "detail": "live manager: broken - The post text cuts off abruptly mid-sentence at 'A cron j', indicating the content is incomplete.", "heal": "Complete the sentence and publish the full article, ensuring the cron job description and subsequent sections are included.", "ts": "2026-12-15T21:01:47Z"}
-{"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (garbled) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T21:02:15Z"}
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T21:03:47Z"}
-{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T21:03:47Z"}
-{"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T21:03:47Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 49 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:04:28Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 51 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:06:12Z"}
-<<<<<<< Updated upstream
-<<<<<<< HEAD
-{"type": "error", "work": "auditor", "detail": "watchdog stale: 53 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:07:57Z"}
-{"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T21:08:05Z"}
-{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-15T21:09:35Z"}
-=======
-=======
-=======
-{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:25:19Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-15T21:03:38Z"}
-{"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The opening paragraph rehashes common automation tropes ('writing clever scripts', 'deciding what not to do') without fres - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-15T21:09:37Z"}
->>>>>>> Stashed changes
->>>>>>> f52b345 (fill state update)
 =======
 {"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T21:10:08Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T21:10:18Z"}
@@ -418,3 +388,13 @@
 {"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-16T04:37:58Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('I can see exactly how m') and lacks a conclusion, making it unusable as a final post.; Robotic/AI - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:39:45Z"}
 >>>>>>> Stashed changes
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-16T04:44:01Z"}
+{"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-16T04:44:29Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-16T04:44:30Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-16T04:44:41Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-16T04:44:53Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-16T04:45:38Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-16T04:45:38Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-16T04:45:46Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-16T04:46:06Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-16-044655-ai-agent-workflows.md", "heal": "", "ts": "2026-12-16T04:46:57Z"}
