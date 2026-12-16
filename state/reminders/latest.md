@@ -1,9 +1,8 @@
 # 🔔 REMINDER MANAGER — 2026-12-16
 
-Updated: 02:04 IST | Pending manual: 12 | Naye scan me: 27
+Updated: 02:05 IST | Pending manual: 11 | Naye scan me: 27
 
 - [key] medium: secret MEDIUM_TOKEN missing - add karo (since 2026-12-13, id: key:medium:MEDIUM_TOKEN)
-- [setup] brain: setup/secret fail - gonka: HTTP 403 (since 2026-12-16, id: setup:brain:gonka: http 403)
 - [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN (since 2026-12-15, id: user:9a955c98630e)
 - [setup] medium: setup/secret fail - secrets missing: MEDIUM_TOKEN (since 2026-12-15, id: user:097d8d53381b)
 - [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo (since 2026-12-11, id: expiry:PINTEREST_TOKEN)
