@@ -1,24 +1,3 @@
-<<<<<<< Updated upstream
-=======
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-15T20:55:08Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-15T20:55:08Z"}
-{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-15T20:55:08Z"}
-{"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-15T20:55:08Z"}
-{"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T20:55:08Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-15T20:55:08Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-15T20:55:08Z"}
-{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-15T20:55:08Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-15T20:55:08Z"}
-{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-15T20:55:09Z"}
-{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-15T20:55:09Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-15T20:55:09Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-15T20:55:09Z"}
-{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-15T20:55:09Z"}
-{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-15T20:55:09Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T20:55:09Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-15T20:55:10Z"}
-{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-15T20:55:10Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-15T20:56:38Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T20:56:40Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 42 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T20:56:49Z"}
@@ -412,3 +391,10 @@
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler: The description and design direction rely on vague phrases like 'analyze the specifics' and 'potential impact' without citing any conc - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T03:39:10Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-16T03:40:45Z"}
 >>>>>>> Stashed changes
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-16T03:52:39Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-16T03:53:23Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-16T03:53:56Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T03:54:59Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The content mentions 'ElevenLabs' and 'open-source advocacy' but fails to connect them to the spec - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:07:12Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled content: The draft relies on generic 'passive income' and 'Pinterest automation' tropes without integrating the specific research provided (O - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:09:43Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('...while the U.S. political cli') at the end, failing to deliver a complete article as requested.; - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T04:12:33Z"}
