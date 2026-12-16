@@ -1,0 +1,54 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+  "last_run": {
+    "devto": 1797446062.1358855,
+    "bluesky": 1797446062.1358855,
+    "mastodon": 1797446062.1358855,
+    "nostr": 1797446062.1358855,
+    "hashnode": 1797446062.1358855,
+    "pinterest": 1797446062.1358855,
+    "medium": 1797446100.1251771,
+    "telegram_channel": 1797446100.1251771,
+    "affiliate_deals": 1797446100.1251771,
+    "telegraph": 1797446100.1251771,
+    "stars_paid_media": 1797446100.1251771,
+    "wordpress": 1797446100.1251771,
+    "buttondown": 1797446132.229658,
+    "star_subscriptions": 1797446132.229658,
+    "suggested_posts": 1797446132.229658,
+    "ads_revenue": 1797446132.229658,
+    "teepublic": 1797446132.229658,
+    "itchio": 1797446132.229658,
+    "apify": 1797446150.2456315,
+    "rapidapi": 1797446150.2456315,
+    "github_sponsors": 1797446150.2456315,
+    "mini_app": 1797446150.2456315
+  },
+  "last_commit": null,
+<<<<<<< Updated upstream
+  "next_action": "Read CHECKPOINT.md pending section"
+=======
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "What if sharing memory could make AI smarter? - IBM Research",
+    "until": 1797465769.5500693,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 18:48",
+    "spent": 1,
+    "queue_posts": 0,
+    "bank_posts": 6
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
+}
