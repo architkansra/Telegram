@@ -30,6 +30,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
+<<<<<<< Updated upstream
     "until": 1797426325.08562,
     "started_by": "devto",
     "used_by": [
@@ -43,6 +44,20 @@
     "spent": 1,
     "queue_posts": 0,
     "bank_posts": 5
+=======
+    "until": 1797427126.5240548,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 07:30",
+    "spent": 3,
+    "queue_posts": 0,
+    "bank_posts": 3
+>>>>>>> Stashed changes
   },
   "posting_pause": false,
   "initial_fill_done": true

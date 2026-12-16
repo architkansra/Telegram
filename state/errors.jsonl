@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 {"type": "error", "work": "devto", "detail": "live manager: broken - The post cuts off mid-sentence at \"A cron j\" in the invoice-generation section, with no ending, no trade-offs section it promised, and no closing.", "heal": "Republish the full post: finish the invoice automation paragraph, then add the promised \"what broke\" and \"what I tell clients\" sections, and end with a complete closing paragraph. Keep the same title, author, and all exi", "ts": "2026-12-15T21:56:23Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: garbled - The published post shows only interface debris and an embed script tag ('Download Context Embed View In Channel <script async src=...telegram-widget.js...> Copy') instead of the actual message text or media.", "heal": "Replace the post content with the real channel message: remove the widget script tag and the 'Download Context Embed View In Channel ... Copy' UI strings, and publish the actual readable post text (and its media/link if ", "ts": "2026-12-15T21:56:43Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 48 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T21:58:10Z"}
@@ -11,6 +12,8 @@
 =======
 >>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "electronhub: LocalProtocolError", "heal": "", "ts": "2026-12-15T22:03:46Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "dream: LocalProtocolError", "heal": "", "ts": "2026-12-15T22:03:46Z"}
 {"type": "error", "work": "radar", "detail": "source devto fail: list index out of range", "heal": "", "ts": "2026-12-15T22:05:18Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-15T22:07:24Z"}
@@ -402,6 +405,7 @@
 {"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-16T06:53:50Z"}
 <<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-16T07:12:32Z"}
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-16T07:06:23Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-16T07:07:14Z"}
@@ -413,4 +417,16 @@
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T07:21:51Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The draft contains a factual hallucination regarding the product name and platform: the research brief explicitly states Meta launched 'Muse AI agent  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:23:36Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): {\"verdict\": \"reject\", \"issues\": [\"Process miss: claims to be backed by 2026 research but none of the 8 cited sources relate to Pinterest, pin design,  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:26:22Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-16T07:19:17Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-16T07:21:23Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-16T07:21:24Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-16T07:21:37Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-16T07:22:47Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-16T07:23:41Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-16T07:24:11Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('markdo') at the end, making it unusable as a final post without significant editing.; Robotic/AI-s - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:24:22Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:25:45Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft is cut off mid-sentence ('invoice.payment_succeeded *an'), making it an incomplete and unusable output.; The content feels generic and recyc - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T07:30:15Z"}
 >>>>>>> Stashed changes

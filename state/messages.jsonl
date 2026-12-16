@@ -1,3 +1,9 @@
+<<<<<<< Updated upstream
+=======
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/Online-earning-basics-12-16 (8/8 keywords, 2595 chars)", "ts": "2026-12-16T04:39:24Z"}
+{"type": "platform_ok", "id": "telegraph", "work": "telegraph", "detail": "https://telegra.ph/Online-earning-basics-12-16", "ts": "2026-12-16T04:39:24Z"}
+{"type": "approval_needed", "id": "telegraph", "work": "telegraph", "detail": "poster: ✅ Manager approved + auto-posted: Telegraph article: Online earning basics", "ts": "2026-12-16T04:39:24Z"}
+>>>>>>> Stashed changes
 {"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-16T04:39:24Z"}
 {"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-16T04:39:24Z"}
 {"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-16T04:39:24Z"}
@@ -378,6 +384,7 @@
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T06:42:02Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T06:42:02Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T06:42:02Z"}
+<<<<<<< Updated upstream
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T07:05:24Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T07:05:24Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T07:05:24Z"}
@@ -398,3 +405,22 @@
 {"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Earning motivation design", "ts": "2026-12-16T07:26:22Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T07:26:22Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 0, bank total 5", "ts": "2026-12-16T07:26:22Z"}
+=======
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T07:18:46Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T07:18:46Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T07:18:46Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Meta launches Muse AI agent in India, days after b - 6h window, sab content works isko use karenge", "ts": "2026-12-16T07:18:46Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4862 -> 4745 chars)", "ts": "2026-12-16T07:21:36Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Incomplete ending – the excerpt cuts off mid-sentence, making the output unusable; Process miss – relies on generic desc - usi waqt remake", "ts": "2026-12-16T07:23:52Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-16T07:24:22Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Meta launches Muse AI agent in India, days after b", "ts": "2026-12-16T07:24:22Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3502 -> 3483 chars)", "ts": "2026-12-16T07:24:49Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Draft cuts off mid-sentence at \"| **I\" — incomplete and unusable as published output; Table includes a \"Commission Type\" - usi waqt remake", "ts": "2026-12-16T07:25:03Z"}
+{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T07:25:45Z"}
+{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-16T07:28:05Z"}
+{"type": "bank_bake", "id": "hashnode", "work": "hashnode", "detail": "freezer me fresh evergreen roti (koi date/time nahi): AI agent workflows", "ts": "2026-12-16T07:28:05Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete output: The draft cuts off mid-sentence ('Use the existing t') in the final section, making it unusable as a  - usi waqt remake", "ts": "2026-12-16T07:29:06Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-16T07:30:15Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T07:30:15Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/30, queue total 0, bank total 3", "ts": "2026-12-16T07:30:15Z"}
+>>>>>>> Stashed changes
