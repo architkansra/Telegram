@@ -1,6 +1,3 @@
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Recycled/Robotic Tone: The content reads like a generic 'how-to' template rather than a specific, research-backed insigh - usi waqt remake", "ts": "2026-12-16T08:09:14Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation merch quote", "ts": "2026-12-16T08:09:25Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T08:09:25Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 0, bank total 5", "ts": "2026-12-16T08:09:25Z"}
 >>>>>>> Stashed changes
 {"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-16T08:09:45Z"}
@@ -398,3 +395,6 @@
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T10:36:10Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T10:36:10Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T10:36:10Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T10:36:58Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T10:36:59Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T10:36:59Z"}
