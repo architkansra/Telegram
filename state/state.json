@@ -4,7 +4,28 @@
   "pending": [],
   "last_run": {
     "report": 1797406223.423103,
+<<<<<<< Updated upstream
     "social": 1797406223.423103
+=======
+    "devto": 1797406241.1582522,
+    "bluesky": 1797406241.1582522,
+    "mastodon": 1797406241.1582522,
+    "nostr": 1797406241.1582522,
+    "hashnode": 1797406241.1582522,
+    "pinterest": 1797406241.1582522,
+    "medium": 1797406278.3474023,
+    "telegram_channel": 1797406278.3474023,
+    "affiliate_deals": 1797406278.3474023,
+    "telegraph": 1797406278.3474023,
+    "stars_paid_media": 1797406278.3474023,
+    "wordpress": 1797406278.3474023,
+    "buttondown": 1797406293.9844155,
+    "star_subscriptions": 1797406293.9844155,
+    "suggested_posts": 1797406293.9844155,
+    "ads_revenue": 1797406293.9844155,
+    "teepublic": 1797406293.9844155,
+    "itchio": 1797406293.9844155
+>>>>>>> Stashed changes
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
