@@ -1,0 +1,55 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+<<<<<<< Updated upstream
+  "last_run": {
+    "devto": 1797424315.5202255,
+    "bluesky": 1797424315.5202255,
+    "mastodon": 1797424315.5202255,
+    "nostr": 1797424315.5202255,
+    "hashnode": 1797424315.5202255,
+    "pinterest": 1797424315.5202255,
+    "medium": 1797424331.190566,
+    "telegram_channel": 1797424331.190566,
+    "affiliate_deals": 1797424331.190566,
+    "telegraph": 1797424331.190566,
+    "stars_paid_media": 1797424331.190566,
+    "wordpress": 1797424331.190566,
+    "buttondown": 1797424347.7135844,
+    "star_subscriptions": 1797424347.7135844,
+    "suggested_posts": 1797424347.7135844,
+    "ads_revenue": 1797424347.7135844,
+    "teepublic": 1797424347.7135844,
+    "itchio": 1797424347.7135844,
+    "apify": 1797424365.8467658,
+    "rapidapi": 1797424365.8467658,
+    "github_sponsors": 1797424365.8467658,
+    "mini_app": 1797424365.8467658
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
+    "until": 1797445934.855513,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 12:54",
+    "spent": 3,
+    "queue_posts": 0,
+    "bank_posts": 6
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
+}
