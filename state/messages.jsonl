@@ -1,89 +1,3 @@
-<<<<<<< Updated upstream
-=======
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:01:52Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:02:17Z"}
-{"type": "post_gate_remake", "id": "wordpress_post", "work": "wordpress_post", "detail": "final gate reject: Incomplete output: The draft cuts off mid-sentence ('...label edge') at the end of the last section, making it unusable  - usi waqt remake", "ts": "2026-12-16T03:04:20Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:05:57Z"}
-{"type": "post_gate_remake", "id": "wordpress_post", "work": "wordpress_post", "detail": "final gate reject: Incomplete output: The draft cuts off mid-sentence ('drafts resp') in the final section, making it unusable as a final p - usi waqt remake", "ts": "2026-12-16T03:08:29Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T03:08:52Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 0, bank total 17", "ts": "2026-12-16T03:08:52Z"}
->>>>>>> Stashed changes
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T03:09:10Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T03:09:10Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T03:09:10Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: AI use is accelerating. So is the gap between comp - 6h window, sab content works isko use karenge", "ts": "2026-12-16T03:09:10Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4867 -> 2716 chars)", "ts": "2026-12-16T03:10:41Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:11:52Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-16T03:13:10Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-16T03:14:08Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-16T03:17:10Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3393 -> 3393 chars)", "ts": "2026-12-16T03:17:38Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:20:10Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:24:05Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Duplicate/recycled content: The phrase 'AI-powered side hustle' and 'future is voice-activated, AI-powered, and sustaina - usi waqt remake", "ts": "2026-12-16T03:24:26Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: AI use is accelerating. So is the gap between comp", "ts": "2026-12-16T03:25:10Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3587 -> 3582 chars)", "ts": "2026-12-16T03:25:34Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T03:29:10Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 15", "ts": "2026-12-16T03:29:10Z"}
-<<<<<<< Updated upstream
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T03:37:20Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T03:37:20Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T03:37:20Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Exclusive: OpenAI pitches new federal, global AI a - 6h window, sab content works isko use karenge", "ts": "2026-12-16T03:37:20Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5874 -> 3913 chars)", "ts": "2026-12-16T03:38:12Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:39:09Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Generic filler: The article relies on high-level summaries ('AI adoption is accelerating', 'security vulnerabilities...  - usi waqt remake", "ts": "2026-12-16T03:39:09Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T03:39:41Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3869 -> 3869 chars)", "ts": "2026-12-16T03:40:16Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The draft cuts off mid-sentence ('This signals that compute access—not just safety—is b'), making it an incomplete and u - usi waqt remake", "ts": "2026-12-16T03:40:28Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T03:43:15Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2445 -> 1237 chars)", "ts": "2026-12-16T03:44:13Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - usi waqt remake", "ts": "2026-12-16T03:45:10Z"}
-{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T03:45:29Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T03:45:29Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-16T03:46:26Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T03:49:29Z"}
->>>>>>> Stashed changes
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 2, bank total 8", "ts": "2026-12-16T03:49:29Z"}
-=======
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T03:29:27Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T03:29:27Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T03:29:27Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Exclusive: OpenAI pitches new federal, global AI a - 6h window, sab content works isko use karenge", "ts": "2026-12-16T03:29:27Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5033 -> 4919 chars)", "ts": "2026-12-16T03:30:43Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:31:56Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T03:33:26Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6585 -> 6000 chars)", "ts": "2026-12-16T03:35:34Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T03:37:26Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4303 -> 3927 chars)", "ts": "2026-12-16T03:37:52Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:38:05Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The description is generic filler ('visionary move or power grab', 'redefine the digital landscape') rather than summari - usi waqt remake", "ts": "2026-12-16T03:38:58Z"}
-{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T03:39:10Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:41:00Z"}
-{"type": "post_gate_pass", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-16T03:42:40Z"}
-{"type": "bank_bake", "id": "pinterest", "work": "pinterest", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Earning motivation design", "ts": "2026-12-16T03:42:40Z"}
-{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:43:40Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:46:39Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The research sources (OpenAI federal pitches, ElevenLabs vs Sarvam, iOS zero-day, Congress open-source push) are complet - usi waqt remake", "ts": "2026-12-16T03:46:39Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T03:46:42Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-16T03:48:23Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:49:40Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T03:50:42Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 0, bank total 15", "ts": "2026-12-16T03:50:42Z"}
->>>>>>> Stashed changes
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T03:51:03Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T03:51:03Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T03:51:03Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Exclusive: OpenAI pitches new federal, global AI a - 6h window, sab content works isko use karenge", "ts": "2026-12-16T03:51:03Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5284 -> 5541 chars)", "ts": "2026-12-16T03:52:38Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T03:55:03Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5908 -> 4118 chars)", "ts": "2026-12-16T03:55:33Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T03:56:46Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T03:59:03Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3246 -> 2852 chars)", "ts": "2026-12-16T04:00:26Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Generic filler instead of research-based specifics: The pin lists 7 trends but provides only one-sentence summaries with - usi waqt remake", "ts": "2026-12-16T04:01:01Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Exclusive: OpenAI pitches new federal, global AI a", "ts": "2026-12-16T04:01:27Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4744 -> 4483 chars)", "ts": "2026-12-16T04:02:07Z"}
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T04:02:20Z"}
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T04:02:41Z"}
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T04:03:17Z"}
@@ -477,3 +391,10 @@
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-16T05:17:36Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 1, bank total 5", "ts": "2026-12-16T05:17:36Z"}
 >>>>>>> Stashed changes
+{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-16T05:17:58Z"}
+{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-16T05:17:58Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-16T05:17:58Z"}
+{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-16T05:17:58Z"}
+{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-16T05:17:58Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-16T05:17:58Z"}
+{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-16T05:17:58Z"}
