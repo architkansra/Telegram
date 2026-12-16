@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-15T20:14:48Z"}
 =======
@@ -8,6 +9,8 @@
 {"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-15T20:15:50Z"}
 {"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:18:31Z"}
 {"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:21:12Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-15T20:23:21Z"}
 >>>>>>> Stashed changes
 <<<<<<< Updated upstream
@@ -402,6 +405,7 @@
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The final section cuts off mid-sentence ('...will impact a'), making the draft unusable for immediate posting without significant e - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T02:30:13Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-16T02:38:13Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T02:42:01Z"}
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-16T02:42:03Z"}
 {"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-16T02:42:19Z"}
@@ -409,4 +413,13 @@
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-16T02:45:45Z"}
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-16T02:45:54Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The final section '5 Tools to Help You Stay Compliant' cuts off mid-sentence ('I’ve evaluated these tools with t'), making the post - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T02:54:33Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-16T02:50:09Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-16T02:54:28Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content relies on generic filler rather than the specific research provided. For instance, the draft mentions 'ElevenLabs & Sarvam' using voice AI - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T02:56:12Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content cuts off mid-sentence ('no single globa') in the final section, making it an incomplete and unusable output for publication.; The 'Researc - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T02:58:23Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete/unusable output — article cuts off mid-sentence at \"factory\" with no conclusion, making it unpublishable as-is.; Missing research integrati - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T03:00:52Z"}
+{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-16T03:04:09Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T03:08:23Z"}
 >>>>>>> Stashed changes
