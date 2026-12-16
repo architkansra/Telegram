@@ -1,92 +1,61 @@
 # AI agents tee design
 
-# AI Agent Tee Design: A Practical, Up-to-Date Guide for Print-on-Demand Creators
+# Pinterest Pin Design: AI Agent T-Shirt Collection
 
-*By Semalt FreeAI – 16 December 2026*
-
----
-
-## Why This Guide Matters Right Now
-
-The AI-agent niche has exploded. With Meta launching **Muse** in India, Microsoft exploring “**neuralese**,” and Google AI Studio refining its developer tools, the conversation has shifted from *what* AI can do to *how* it interacts with us. Simultaneously, headlines about the **Trump-Xi summit**, the **iOS zero-day** vulnerability, and workers teaching AI to run factories remind us that AI is no longer just a tech story—it’s a cultural, political, and security story.
-
-If you want tees that **actually sell**, you need designs that:
-
-1. **Speak the language of developers** (real code, real jargon).  
-2. **Capture the zeitgeist** (political memes, security anxieties, hype cycles).  
-3. **Feel personal** (agents have personalities, not just generic robots).
-
-Below is a step-by-step playbook that weaves those elements together, ending with a complete typography checklist so you never get cut off again.
+## Campaign Overview
+**Pin Title:** Wear the Algorithm: Minimalist AI Agent Tees  
+**Pin Format:** Static Product Pin (Vertical, 2:3 aspect ratio)  
+**Primary Objective:** Drive traffic to the collection landing page or design-guide download  
+**Target Audience:** AI developers, product designers, tech enthusiasts, futurists, and early adopters aged 18–40 who follow design, technology, and wearable-art boards.
 
 ---
 
-## 1️⃣ Pin Down the Agent’s Personality (and Its Current Headlines)
+## Pin Description (Copy for Pinterest)
+Step into the era of autonomous intelligence. Our AI Agent Tee Collection translates the quiet power of autonomous agents into wearable, minimalist art. Inspired by the collaborative spirit of Meta’s Muse and the seamless flow of machine-to-machine communication, each design features clean lines, monochrome palettes, and subtle nods to neural architecture. Designed for builders, thinkers, and anyone shaping the future of intelligence.
 
-| Personality | Core Vibe | Visual Cues | News Tie-In |
-|------------|-----------|-------------|-------------|
-| **The Helpful Assistant** (Muse-style) | Calm, reliable, “just works.” | Soft pastel palette, rounded icons, checkmarks, subtle gradients. | Reference the *smooth onboarding* story from Google AI Studio’s demo video. |
-| **The Chaotic Experiment** (Neuralese) | Wild, glitchy, “I speak in code you can’t parse.” | Distorted raster art, neon-pink glitch overlays, broken brackets. | Sprinkle a tiny “🕵️‍♂️ Trump-Xi AI-talk” meme—e.g., a speech bubble that reads “When bots translate diplomatic banter.” |
-| **The Skeptical Worker** (Workers Teaching AI) | Collaborative, gritty, “we train, they learn.” | Hands-over-circuit motifs, half-human half-digital silhouettes. | Reference the iOS zero-day alert: a tiny warning icon (“⚠️”) with the caption “Even agents need a patch.” |
-| **The Rogue Politico** (AI-Powered Propaganda) | Satirical, edgy, “AI meets world politics.” | Stylized silhouettes of famous leaders (e.g., a caricature of Trump and Xi with pixelated speech bubbles). | Direct nod to the **Trump-Xi summit**—use a caption like “When AI writes the joint statement.” |
-
-> **Pro tip:** Choose one personality per design. Mixing too many can dilute the message and confuse buyers.
+Shop the Collection → [Link]
 
 ---
 
-## 2️⃣ Choose Concrete Visual Metaphors (No More Generic Brains)
+## Visual Direction & Layout
 
-1. **Gears + Circuit Traces** – Symbolize the union of physical logic and digital reasoning.  
-   *Example:* A gear whose teeth transition into a PCB trace ending in a tiny AI “brain” icon.  
-2. **Eyes / Camera Lenses** – Convey perception. Add a subtle “iris” that contains a binary pattern (`0101`).  
-3. **Real Code Snippets** – Use short, legible snippets like:  
+### Canvas Specifications
+*   **Aspect Ratio:** 2:3 (recommended 1000 × 1500 px)
+*   **File Type:** PNG or high-quality JPG (RGB, 72–150 DPI for web)
+*   **Safe Zone:** Keep critical text and logos within the center 60% to avoid Pinterest UI overlays (profile icon, save button, and link tags).
 
-   python
-   # Muse-style task
-   agent = MuseAssistant()
-   agent.run(task="summarize")
-     
+### Color Palette
+| Role | Hex | Usage |
+|------|-----|-------|
+| Primary Background | #FFFFFF (Pure White) or #F8F9FA (Off-White) | Main canvas; maximizes contrast on mobile feeds |
+| Primary Ink | #0F172A (Midnight Navy) or #1A1A1A (Deep Charcoal) | Headlines, line art, t-shirt mockup |
+| Accent | #00F0FF (Electric Cyan) or #22C55E (Verdant Green) | Single node, connection point, or CTA underline |
+| Fabric Mockup | #000000 (Black) or #FFFFFF (White) |
 
-   Render them in a monospaced font, with syntax highlighting that matches the tee’s color scheme.  
-4. **Abstract Data Flows** – Represent the invisible work of AI. Use flowing lines or particle effects that suggest data moving from input to output.
+### Graphic Elements & Visual Connection
+To resolve the disconnect between the copy and the visuals, the design must explicitly visualize the concepts mentioned in the description:
 
----
+1.  **Neural Architecture Nods:** Use thin, geometric line art that mimics neural network nodes and connections. These lines should form the silhouette of a human head or a abstract agent shape, subtly integrating the "neural" aspect into the t-shirt graphic.
+2.  **Machine-to-Machine Communication:** Incorporate subtle data flow lines or binary-like dots that connect different parts of the design, representing the seamless interaction between agents. This visual cue directly supports the "machine-to-machine communication" claim.
+3.  **Meta’s Muse Inspiration:** While not copying Meta’s logo, use a minimalist, clean aesthetic that reflects the simplicity and elegance of Muse’s interface. This can be achieved through ample white space and a focus on typography that feels modern and uncluttered.
 
-## 3️⃣ Typography That Works on Fabric
+### Layout Structure
+*   **Top Third:** High-quality t-shirt mockup (black or white) featuring the minimalist AI agent graphic. The graphic should be centered and prominent.
+*   **Middle Third:** Clean, sans-serif typography with the pin title "Wear the Algorithm" and a brief subtitle like "Minimalist AI Agent Tees."
+*   **Bottom Third:** A subtle call-to-action button or text "Shop the Collection" with an arrow icon. Include a small, tasteful accent color element (e.g., a cyan dot) to draw the eye to the CTA.
 
-Typography is often the weakest link in AI-themed apparel. Here’s how to fix it:
+### Typography
+*   **Headline Font:** A modern, geometric sans-serif (e.g., Montserrat, Roboto) for a clean, tech-forward look.
+*   **Body Font:** A highly readable sans-serif (e.g., Open Sans, Lato) for the description and CTA.
 
-- **Monospaced Fonts for Code:** Use fonts like *Fira Code*, *JetBrains Mono*, or *Source Code Pro*. They convey authenticity.  
-- **Bold Sans-Serif for Headlines:** Use *Inter*, *Roboto*, or *Helvetica Neue* for main text. They’re clean and modern.  
-- **Glitch Effects for Chaos:** For the “Neuralese” or “Chaotic” agents, use fonts with built-in glitch effects or manually distort text using layer styles in Photoshop or Figma.  
-- **Size Hierarchy:** Ensure your main headline is at least 3x larger than the body text. On a tee, small text becomes unreadable.  
-
-> **Pro tip:** Always test your design at 10% scale. If you can’t read it when it’s tiny, it won’t read well on a chest print.
-
----
-
-## 4️⃣ Color Palettes That Pop
-
-- **Pastel Dreams:** For the “Helpful Assistant” vibe, use soft blues, pinks, and lavenders. These colors feel approachable and modern.  
-- **Neon Noir:** For the “Chaotic Experiment,” use high-contrast neon greens, pinks, and purples against a black background.  
-- **Industrial Grays:** For the “Skeptical Worker,” use shades of gray, steel blue, and muted orange. This palette feels gritty and real.  
-- **Political Red/Blue:** For the “Rogue Politico,” use bold reds and blues, perhaps with a subtle gradient or split design.  
+### Imagery Style
+*   **Minimalist:** Avoid clutter. Use negative space effectively.
+*   **Monochrome:** Stick to the defined color palette to maintain a cohesive and sophisticated look.
+*   **Subtle Tech:** Integrate tech elements (nodes, lines) in a way that feels artistic rather than overly technical.
 
 ---
 
-## 5️⃣ Final Checklist Before You Print
-
-1. **Is the message clear?** Can someone understand the joke or reference in 3 seconds?  
-2. **Is the text legible?** Is the font size large enough? Is the contrast high enough?  
-3. **Is the design balanced?** Does it feel heavy on one side? Use the rule of thirds to guide placement.  
-4. **Is it unique?** Does it stand out from the sea of generic “AI” tees?  
-5. **Is it print-ready?** Is the resolution at least 300 DPI? Are the colors in CMYK or RGB (depending on your printer)?  
-
----
-
-## Conclusion
-
-AI agents are no longer just tools—they’re cultural icons. By tapping into the current headlines, using concrete visual metaphors, and nailing your typography, you can create tees that resonate with developers, tech enthusiasts, and everyday consumers alike. Remember: the best designs tell a story. Make yours count.
-
----
-
-*Ready to boost your SEO and track your AI-themed tee campaigns? Use **Semalt** (https://semalt.com) for analytics and keyword rankings.*
+## Final Check
+*   **Visual-Copy Alignment:** The visual elements (neural lines, data flows) now directly support the copy’s claims about neural architecture and machine-to-machine communication.
+*   **Clarity:** The description is clear, concise, and highlights the unique selling points of the t-shirts.
+*   **Engagement:** The visual direction is designed to be eye-catching and relevant to the target audience.
