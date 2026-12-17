@@ -5290,3 +5290,19 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Tests:** compile ✅; offline 4/4 — json deep-merge (dono sides ke keys union), md scrub (local side), jsonl scrub, idempotent.
 
 **Seekh:** `--autostash` + unconditional `git add state/` = markers commit guarantee. Har autocommit se pehle scrub mandatory.
+
+## R272 — GROUPS MESSAGING KILLER: owner-check bug + routehere dispatch gap
+
+**User complaint:** har bar messages groups me nahi aa rahe. Root-cause chain:
+
+**Killer #1 — `_is_owner` chat.id compare:** group me `update.effective_chat.id` = GROUP id (negative -100...), owner ka DM id nahi → owner ka `/routehere <lane>` group se bheja to `_reject_stranger` → **binding kabhi save hi nahi hui** → `message_routes.json` exist hi nahi karta → `send_lane` har lane message DM fallback (ya drop) pe gaya. Fix: `_is_owner` ab pehle `effective_user.id` check (user id DM id same hota hai), phir chat.id fallback. Stranger group member ab bhi reject (T2).
+
+**Killer #2 — run-once dispatch me /routehere gayab:** runs ke beech bheje commands manual `get_updates` loop se aate hain → `_dispatch_command` ke handlers map me `/routehere` + `/routeoff` listed hi nahi the → silently drop. Fix: dono handlers map me add.
+
+**Killer #3 — silent message drop:** `send_lane` no-route + no-fallback pe bina log ke False. Fix: ab `config.CHAT_ID` (DM) ultimate fallback + DROP log.
+
+**Bonus fix:** `import json` main.py me missing tha — `_content_changed` har call pe NameError (overrides commit fail errors.jsonl me evidence). Added.
+
+**Tests:** compile ✅; offline 6/6 — owner-in-group pass, stranger reject, DM owner, dispatch map, send_lane DM fallback, _content_changed.
+
+**User action (agli bot run ke baad):** har group me `/routehere <lane>` dobara bhejo — ab accept hoga, `state/message_routes.json` banega, autocommit persist karega, aur us lane ke messages usi group me aayenge.

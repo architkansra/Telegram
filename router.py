@@ -110,6 +110,9 @@ def send_lane(lane: str, text: str, token: str = "", fallback_chat: str = "") ->
     chat_id = get_route(lane)
     if not chat_id:
         if not fallback_chat:
+            fallback_chat = config.CHAT_ID or ""
+        if not fallback_chat:
+            print(f"router {lane}: DROP (no route, no fallback) — text log me:\n{text[:300]}")
             return False
         chat_id = fallback_chat
     token = token or os.environ.get("TELEGRAM_BOT_TOKEN", "")

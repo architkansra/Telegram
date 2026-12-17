@@ -1,5 +1,6 @@
 import asyncio
 import html
+import json
 import logging
 import os
 import re
@@ -99,11 +100,18 @@ def _owner_chat_ids() -> set:
 
 
 def _is_owner(update) -> bool:
-    chat = getattr(update, "effective_chat", None)
-    if chat is None or getattr(chat, "id", None) is None:
-        return False
     owners = _owner_chat_ids()
     if not owners:
+        return False
+    user = getattr(getattr(update, "effective_user", None), "id", None)
+    if user is not None:
+        try:
+            if int(user) in owners:
+                return True
+        except (TypeError, ValueError):
+            pass
+    chat = getattr(update, "effective_chat", None)
+    if chat is None or getattr(chat, "id", None) is None:
         return False
     try:
         return int(chat.id) in owners
@@ -1172,6 +1180,8 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         "/reminders": reminders_cmd,
         "/remind": remind_add_cmd,
         "/reminddone": remind_done_cmd,
+        "/routehere": route_here_cmd,
+        "/routeoff": route_off_cmd,
     }
     handler = handlers.get(cmd)
     if handler is None:
