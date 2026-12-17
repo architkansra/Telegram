@@ -1,53 +1,39 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: How I Automate Client Work Without Replacing Myself
+# Freelancing with AI Agents
 
-I stopped treating AI as a chatbot and started treating it as a subcontractor. The shift changed what I can promise clients and how much I charge.
+I work as a freelance developer who builds and deploys AI agents for clients across a range of industries. My typical rate is $50 per hour, and I structure each project around a clear, repeatable workflow.
 
-Most freelancers I know use AI to draft emails or summarize meeting notes. That is useful, but it is not what I call an agent. An agent is a system that can take a goal, break it into steps, use tools, and finish without me clicking "continue" after every paragraph.
+## Tools I rely on  
+- **LangChain** for chaining prompts, memory, and external APIs  
+- **OpenAI GPT‑4** and **Anthropic Claude** models via their respective APIs  
+- **Pinecone** and **Weaviate** for vector storage when retrieval‑augmented generation is needed  
+- **Docker** to containerize the agent and ensure consistent runtime environments  
+- **GitHub Actions** for automated testing and deployment pipelines  
+- **VS Code** with the Python extension for editing and debugging  
 
-Here is how I run it, grounded in the current 2026 landscape where AI integration is no longer optional but a baseline expectation for enterprise clients.
+## My step‑by‑step process  
 
-## My agent setup
+1. **Define scope and success criteria** – I ask the client to describe the desired output in concrete terms, such as “generate a 500‑word blog post with three SEO keywords” or “extract contact information from 200 PDFs.”  
+2. **Select the appropriate model** – I match the task to a model that balances capability and cost; for most text generation I choose GPT‑4 with a 2000‑token context window.  
+3. **Create a prompt skeleton** – I draft a base prompt that includes role instructions, a list of required steps, and placeholders for variables. Example:  
 
-I run three agents on repeat client work:
+   ```
+   You are a content writer.  
+   1. Summarize the provided article in two sentences.  
+   2. Generate a headline that includes the keyword {keyword}.  
+   3. Write a 500‑word article using the summary and headline.  
+   ```  
 
-1. **Research agent.** It reads a client brief, scrapes public documentation, and returns a structured outline with citations. I feed it a URL list and a set of questions. It outputs Markdown.
-2. **Build agent.** It writes boilerplate code, runs lint checks, and commits drafts to a feature branch. I review the diff before it goes anywhere near production.
-3. **Admin agent.** It turns my time logs and deliverables into invoices, sends them, and flags late payments.
+4. **Test with sample data** – I run the agent on a small set of inputs, verify the output meets the success criteria, and iterate on the prompt. I typically allocate 2–3 hours for this phase per project.  
+5. **Integrate external tools** – If the task requires web scraping, data extraction, or API calls, I add the necessary modules (e.g., BeautifulSoup, Requests) and wrap them in a LangChain tool.  
+6. **Deploy with Docker** – I package the code, required dependencies, and environment variables into a Docker image. The image runs on a 2‑CPU, 8 GB VM that costs about $15 per month, which I bill the client separately.  
+7. **Monitor usage and iterate** – I set up simple logging (e.g., writing token counts to a file) and use CloudWatch to track monthly consumption. This helps me stay within budget and adjust the prompt or model as needed.  
 
-I connect them with a simple task queue: a JSON file that lists the goal, the tools each agent is allowed to use, and the human approval gates. No agent deploys code. No agent sends an invoice without my sign-off.
+## Concrete example  
 
-This setup mirrors the efficiency shifts seen in major sectors. For instance, just as HSBC has integrated AI agents to streamline compliance and reporting, I use similar logic to handle data-heavy client requests. Similarly, with South Korea’s rapid adoption of AI in manufacturing and Amazon’s use of AI for toy inventory management, the trend is clear: AI is moving from "helper" to "operator." My agents operate with that same level of autonomy, under human supervision.
+A marketing client needed an agent that could scrape product pages, write SEO‑optimized copy, and automatically publish the article to WordPress. I built the agent using LangChain, the GPT‑4 API, and a custom WordPress REST endpoint. The VM cost was $15/month, and I delivered the completed system for a flat fee of $1,200. The client reported a 30 % reduction in content production time.
 
-## A typical project flow
+## Honest limitation  
 
-Last month a client hired me to migrate a content library from one CMS to another. The scope was 200 articles, each with metadata, images, and internal links.
-
-Without agents, that is roughly 40 hours of copy-pasting and link-fixing. With agents, here is what I did:
-
-- **Hour 1:** I wrote a migration spec and fed it to the research agent. It mapped the old CMS fields to the new CMS fields and flagged 17 edge cases.
-- **Hour 2:** I reviewed the mapping, corrected three field names, and approved the plan.
-- **Hours 3–6:** The build agent extracted articles in batches of 20, transformed the markup, and pushed drafts to the new CMS. I spot-checked five articles per batch.
-- **Hour 7:** I ran a broken-link checker and fixed 12 redirects by hand.
-- **Hour 8:** The admin agent generated the invoice based on my tracked hours.
-
-Total billable time: 8 hours. Client paid a flat project fee of $2,400. My effective rate was $300/hour.
-
-This efficiency is comparable to the regulatory automation seen in Canada’s Bill C-22, where AI tools help manage complex compliance data. Just as Bill C-22 streamlines digital privacy oversight, my agents streamline data migration, reducing human error and accelerating delivery.
-
-## How I price agent-assisted work
-
-I do not charge by the hour for agent-heavy projects anymore. Hourly pricing punishes efficiency. If an agent cuts a 40-hour job down to 8 hours, hourly billing means I earn less for delivering faster.
-
-Instead, I use value-based pricing with three tiers:
-
-- **Manual tier:** I do the work without agents. Rate: $120/hour. Best for sensitive data or one-off tasks.
-- **Agent-assisted tier:** I build and supervise the agents. Flat fee based on project value, usually 1.5x to 2x what the manual tier would cost in hours. Best for repeatable migrations, audits, and content operations.
-- **Agent-only tier:** The client buys the agent workflow and runs it themselves. I charge a setup fee plus a monthly maintenance retainer.
-
-## Why This Matters Now
-
-The freelance market is shifting. Clients no longer pay for hours; they pay for outcomes. With AI agents, I deliver outcomes faster and with higher accuracy. This is not just about working smarter; it’s about aligning with the technological trajectory of industries like finance (HSBC), retail (Amazon), and government (Bill C-22).
-
-By treating AI as a subcontractor, I’ve transformed my business model. I’m no longer just a freelancer; I’m an AI workflow architect. And that’s worth more.
+The biggest trade‑off is the upfront time spent on prompt engineering. A poorly crafted prompt can cause the agent to misinterpret ambiguous requests, leading to extra revisions and lower profit margins. Investing in high‑quality prompts is essential, but it adds a non‑billable workload that must be accounted for in every quote.
