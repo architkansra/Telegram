@@ -2,6 +2,7 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
+<<<<<<< Updated upstream
   "last_run": {
     "devto": 1797511278.7938592,
     "bluesky": 1797511278.7938592,
@@ -28,4 +29,43 @@
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT? - Al Jazeera",
+    "until": 1797532863.8281944,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph"
+    ]
+  },
+  "content_hashes": {
+    "pinterest": []
+  },
+  "posted_slugs": {
+    "pinterest": []
+  },
+  "ready_queue": {
+    "pinterest": [
+      {
+        "topic": "What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT? - Al Jazeera",
+        "content": "Here is the corrected draft. I have removed the disconnected references to Microsoft\u2019s \u2018neuralese\u2019 and China\u2019s military AI, which were causing the \"keyword stuffing\" feel. Instead, I focused on the specific value proposition of **AI for All** (South Korea\u2019s free alternative) as requested by the topic, while keeping the tone human, concise, and Pinterest-friendly.\n\n***\n\n**Pin Title:** AI for All: South Korea\u2019s Free ChatGPT Alternative \ud83c\uddf0\ud83c\uddf7\u2728\n\n**Pin Description:**\nTired of login walls and subscription fees? Meet **AI for All**, South Korea\u2019s powerful, free alternative to ChatGPT. \ud83c\udf0f\n\nWhy switch?\n\u2705 **100% Free** \u2013 No hidden paywalls or premium tiers\n\u2705 **No Login Required** \u2013 Start chatting instantly\n\u2705 **High Performance** \u2013 Access advanced AI models without the cost\n\nPerfect for students, researchers, and creators looking for a seamless, accessible AI experience.\n\n\ud83d\udc47 **Try AI for All today!**\n[Link to AIforall.ai]\n\n#FreeAI #AIforall #ChatGPTAlternative #SouthKoreaTech #NoLoginAI #ProductivityHacks #AItools #TechTrends",
+        "slug": "what-is-ai-for-all-south-korea-s-free-alternative-to-chatgpt"
+      }
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 13:02",
+    "spent": 5,
+    "queue_posts": 1,
+    "bank_posts": 6
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }
