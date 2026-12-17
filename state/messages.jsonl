@@ -1,38 +1,3 @@
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T17:44:24Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:45:00Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): AI tools for passive income", "ts": "2026-12-17T17:45:00Z"}
-{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: AI tools for passive income", "ts": "2026-12-17T17:45:00Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/ai-tools-for-passive-income-33a5 (8/8 keywords, 4573 chars)", "ts": "2026-12-17T17:45:02Z"}
-{"type": "platform_ok", "id": "devto", "work": "devto", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/ai-tools-for-passive-income-33a5", "ts": "2026-12-17T17:45:02Z"}
-{"type": "message", "id": "261217-174502-7daa", "target": "6168543054", "title": "✅ Manager approved + auto-posted: dev.to article: AI tools for passive income", "ok": true, "detail": "", "ts": "2026-12-17T17:45:02Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T17:45:02Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1443 -> 1708 chars)", "ts": "2026-12-17T17:45:06Z"}
-{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:45:30Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2097 -> 1892 chars)", "ts": "2026-12-17T17:45:34Z"}
-{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:46:05Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T17:46:05Z"}
-{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T17:46:05Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4uzvny6dw2d (8/8 keywords, 551 chars)", "ts": "2026-12-17T17:46:08Z"}
-{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4uzvny6dw2d", "ts": "2026-12-17T17:46:08Z"}
-{"type": "message", "id": "261217-174608-9135", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ok": true, "detail": "", "ts": "2026-12-17T17:46:08Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T17:46:08Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1587 -> 1587 chars)", "ts": "2026-12-17T17:46:11Z"}
-{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:46:39Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1318 -> 1318 chars)", "ts": "2026-12-17T17:46:41Z"}
-{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:47:13Z"}
-{"type": "ready_queue_fill", "id": "mastodon", "work": "mastodon", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T17:47:13Z"}
-{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:49:17Z"}
-{"type": "bank_bake", "id": "mastodon", "work": "mastodon", "detail": "freezer me fresh evergreen roti (koi date/time nahi): AI agents", "ts": "2026-12-17T17:49:17Z"}
-{"type": "drafted", "id": "mastodon", "work": "mastodon", "detail": "Mastodon post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T17:49:17Z"}
-{"type": "post_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/3: Mastodon post FAIL (API error) - agli run me retry\nArchive: drafts/mastodon/2026-12-17-174917-hsbc-p", "ts": "2026-12-17T17:49:19Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://mastodon.social/@Sanchitkansra_1/117802910687774836 (6/8 keywords, 234 chars)", "ts": "2026-12-17T17:49:27Z"}
-{"type": "message", "id": "261217-174927-51cc", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Mastodon post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ok": true, "detail": "", "ts": "2026-12-17T17:49:27Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T17:49:27Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1628 -> 1628 chars)", "ts": "2026-12-17T17:49:31Z"}
-{"type": "post_gate_pass", "id": "nostr_post", "work": "nostr_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:50:00Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2952 -> 1858 chars)", "ts": "2026-12-17T17:50:04Z"}
-{"type": "post_gate_pass", "id": "nostr_post", "work": "nostr_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:50:33Z"}
-{"type": "ready_queue_fill", "id": "nostr", "work": "nostr", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T17:50:33Z"}
 {"type": "post_gate_pass", "id": "nostr_post", "work": "nostr_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:50:56Z"}
 {"type": "bank_bake", "id": "nostr", "work": "nostr", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Earning online", "ts": "2026-12-17T17:50:56Z"}
 {"type": "drafted", "id": "nostr", "work": "nostr", "detail": "Nostr post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T17:50:56Z"}
@@ -398,3 +363,38 @@
 {"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "5 pending items remind kiye", "ts": "2026-12-17T22:34:38Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T22:34:42Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1220 chars, full 12602 archived)", "ts": "2026-12-17T22:34:45Z"}
+{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, telegram_channel 1/4, affiliate_deals 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:34:55Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:35:01Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T22:35:02Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:35:02Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:35:04Z"}
+{"type": "ready_slot_stale", "id": "hashnode", "work": "hashnode", "detail": "slot content purana ho chuka - discard, fresh generate: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T22:35:07Z"}
+{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T22:35:07Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2474 -> 2317 chars)", "ts": "2026-12-17T22:35:13Z"}
+{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:35:42Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T22:35:42Z"}
+{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - Al Jazeera", "ts": "2026-12-17T22:35:42Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-223542-wha", "ts": "2026-12-17T22:35:44Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-223549-wha", "ts": "2026-12-17T22:35:51Z"}
+{"type": "message", "id": "261217-223603-ca68", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - A", "ok": true, "detail": "", "ts": "2026-12-17T22:36:04Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T22:36:04Z"}
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T22:36:04Z"}
+{"type": "ready_queue_pop", "id": "telegram_channel", "work": "telegram_channel", "detail": "pre-gated content instant publish (zero brains wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T22:36:04Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3844 -> 2829 chars)", "ts": "2026-12-17T22:36:50Z"}
+{"type": "post_gate_pass", "id": "telegram_channel_post", "work": "telegram_channel_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:37:14Z"}
+{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T22:37:14Z"}
+{"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - Al Jazeera", "ts": "2026-12-17T22:37:14Z"}
+{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-17T22:37:14Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/57 (auth-wall, status-only ok)", "ts": "2026-12-17T22:37:17Z"}
+{"type": "platform_ok", "id": "telegram_channel", "work": "telegram_channel", "detail": "https://t.me/saanchitagents/57", "ts": "2026-12-17T22:37:17Z"}
+{"type": "message", "id": "261217-223717-aa9b", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: What is ‘AI for All’, South Korea’s free alternative to ChatGPT", "ok": true, "detail": "", "ts": "2026-12-17T22:37:18Z"}
+{"type": "ready_queue_pop", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "pre-gated content instant publish (zero brains wait): Amazon removes AI toys after outcry over safety - ", "ts": "2026-12-17T22:37:18Z"}
+{"type": "deal_radar_topic", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "deal radar ke fresh drafts pehle: deal watch: Amazon India gold-box deals", "ts": "2026-12-17T22:37:18Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1926 -> 1594 chars)", "ts": "2026-12-17T22:37:32Z"}
+{"type": "post_gate_pass", "id": "affiliate_deal_post", "work": "affiliate_deal_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:37:53Z"}
+{"type": "ready_queue_fill", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): deal watch: Amazon India gold-box deals", "ts": "2026-12-17T22:37:53Z"}
+{"type": "drafted", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "Affiliate deal post: Amazon removes AI toys after outcry over safety - Mashable", "ts": "2026-12-17T22:37:53Z"}
+{"type": "message", "id": "261217-223755-b12f", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Affiliate deal post: Amazon removes AI toys after outcry over safety - Mashable", "ok": true, "detail": "", "ts": "2026-12-17T22:37:55Z"}
+{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-cu", "ts": "2026-12-17T22:38:04Z"}
+{"type": "live_delete_fail", "id": "suggested_posts", "work": "suggested_posts", "detail": "TypeError", "ts": "2026-12-17T22:38:04Z"}
+{"type": "live_delete_fail", "id": "ads_revenue", "work": "ads_revenue", "detail": "TypeError", "ts": "2026-12-17T22:38:27Z"}
