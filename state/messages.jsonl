@@ -1,6 +1,3 @@
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:40:56Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:41:16Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:41:16Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:41:26Z"}
 {"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-17T11:41:46Z"}
 {"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-17T11:41:46Z"}
@@ -398,3 +395,6 @@
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:33:25Z"}
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:34:02Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T12:34:02Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:34:42Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:34:42Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:34:42Z"}
