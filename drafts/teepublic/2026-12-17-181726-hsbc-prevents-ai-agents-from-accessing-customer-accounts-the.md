@@ -1,0 +1,1 @@
+batch designs: HSBC prevents AI agents from accessing customer accounts - T | What is ‘AI for All’, South Korea’s free alternative to Chat | Amazon removes AI toys after outcry over safety - Mashable | When propaganda becomes entertainment: How AI is changing fo
