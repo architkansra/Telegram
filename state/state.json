@@ -27,5 +27,22 @@
     "mini_app": 1797539308.47144
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section"
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "HSBC prevents AI agents from accessing customer accounts - The Guardian",
+    "until": 1797560307.1485984,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 20:30",
+    "spent": 0,
+    "queue_posts": 0,
+    "bank_posts": 2
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
 }

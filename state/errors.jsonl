@@ -174,5 +174,9 @@
 {"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-17T19:57:41Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_BssXFjiB57", "heal": "agle run me auto-retry", "ts": "2026-12-17T19:57:43Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-195801-zero-cost-automation.md", "heal": "", "ts": "2026-12-17T19:58:02Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-17T20:14:57Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: HSBC prevents AI agents from accessing customer accounts - T) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T20:22:39Z"}
+=======
+{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-17T20:21:01Z"}
+>>>>>>> Stashed changes
