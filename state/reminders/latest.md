@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-17
 
-Updated: 17:48 IST | Pending manual: 12 | Naye scan me: 22
+Updated: 17:49 IST | Pending manual: 12 | Naye scan me: 22
 
 - [key] medium: secret MEDIUM_TOKEN missing - add karo (since 2026-12-13, id: key:medium:MEDIUM_TOKEN)
 - [setup] social: setup/secret fail - 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Microsoft says AI speak (since 2026-12-17, id: setup:social:3 qa rounds ke baad bhi reject - post skip (junk public nahi)
