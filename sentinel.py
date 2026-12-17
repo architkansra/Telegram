@@ -302,6 +302,14 @@ def _telegram_send(text: str) -> None:
         return
     chat = None
     try:
+        import router
+
+        if router.get_route("errors") is not None:
+            router.send_lane("errors", text.replace("<b>", "").replace("</b>", ""))
+            return
+    except Exception:
+        pass
+    try:
         from main import load_chat_id
 
         chat = load_chat_id()
