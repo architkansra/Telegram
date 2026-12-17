@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {
   "cursor": 17,
   "usage": {
@@ -141,3 +142,6 @@
     }
   }
 }
+=======
+{"cursor": 19, "usage": {"openrouter": {"date": "2026-12-17", "calls": 21, "ok": 0, "fail": 21}, "cloudflare": {"date": "2026-12-17", "calls": 18, "ok": 0, "fail": 18}, "sambanova": {"date": "2026-12-17", "calls": 18, "ok": 0, "fail": 18}, "cohere": {"date": "2026-12-17", "calls": 18, "ok": 0, "fail": 18}, "zai": {"date": "2026-12-17", "calls": 17, "ok": 3, "fail": 14}, "deepseek": {"date": "2026-12-17", "calls": 15, "ok": 0, "fail": 15}, "jina": {"date": "2026-12-17", "calls": 15, "ok": 0, "fail": 15}, "ollama": {"date": "2026-12-17", "calls": 15, "ok": 0, "fail": 15}, "plugsky": {"date": "2026-12-17", "calls": 15, "ok": 0, "fail": 15}, "ovh": {"date": "2026-12-17", "calls": 15, "ok": 1, "fail": 14}, "pollinations": {"date": "2026-12-17", "calls": 15, "ok": 0, "fail": 15}, "typhoon": {"date": "2026-12-17", "calls": 15, "ok": 0, "fail": 15}, "zen": {"date": "2026-12-17", "calls": 15, "ok": 0, "fail": 15}, "apillmfree": {"date": "2026-12-17", "calls": 11, "ok": 11, "fail": 0}, "blockrun": {"date": "2026-12-17", "calls": 5, "ok": 3, "fail": 2}, "apiaifree": {"date": "2026-12-17", "calls": 6, "ok": 6, "fail": 0}, "gonka": {"date": "2026-12-17", "calls": 3, "ok": 0, "fail": 3}, "anyapi": {"date": "2026-12-17", "calls": 3, "ok": 0, "fail": 3}, "modelscope": {"date": "2026-12-17", "calls": 14, "ok": 0, "fail": 14}, "modelscope_kimi": {"date": "2026-12-17", "calls": 14, "ok": 0, "fail": 14}, "llm7": {"date": "2026-12-17", "calls": 14, "ok": 0, "fail": 14}, "moondream": {"date": "2026-12-17", "calls": 3, "ok": 0, "fail": 3}, "electronhub": {"date": "2026-12-17", "calls": 3, "ok": 0, "fail": 3}}}
+>>>>>>> Stashed changes
