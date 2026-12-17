@@ -2,34 +2,6 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
-  "last_run": {
-    "devto": 1797460095.541771,
-    "bluesky": 1797460095.541771,
-    "mastodon": 1797460095.541771,
-    "nostr": 1797460095.541771,
-    "hashnode": 1797460095.541771,
-    "pinterest": 1797460095.541771,
-    "medium": 1797460115.2497294,
-    "telegram_channel": 1797460115.2497294,
-    "affiliate_deals": 1797460115.2497294,
-    "telegraph": 1797460115.2497294,
-    "stars_paid_media": 1797460115.2497294,
-    "wordpress": 1797460115.2497294,
-    "buttondown": 1797460160.4325204,
-    "star_subscriptions": 1797460160.4325204,
-    "suggested_posts": 1797460160.4325204,
-    "ads_revenue": 1797460160.4325204,
-    "teepublic": 1797460160.4325204,
-    "itchio": 1797460160.4325204,
-    "apify": 1797460198.0643764,
-    "rapidapi": 1797460198.0643764,
-    "github_sponsors": 1797460198.0643764,
-    "mini_app": 1797460198.0643764
-  },
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section"
-=======
   "last_run": {},
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -66,5 +38,5 @@
   },
   "posting_pause": false,
   "initial_fill_done": true
->>>>>>> Stashed changes
+Stashed changes
 }

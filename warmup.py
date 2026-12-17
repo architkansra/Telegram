@@ -18,6 +18,9 @@ def _autocommit(reason: str) -> None:
     if not AUTOCOMMIT:
         return
     try:
+        import state_guard
+
+        state_guard.scrub_all()
         subprocess.run(
             ["git", "add", "state/", "bank/"],
             check=False, capture_output=True, timeout=30,

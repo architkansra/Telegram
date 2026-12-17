@@ -27,9 +27,6 @@
     "mini_app": 1797490129.3608913
   },
   "last_commit": null,
-<<<<<<< Updated upstream
-  "next_action": "Read CHECKPOINT.md pending section"
-=======
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 - The Guardian",
@@ -79,5 +76,5 @@
       }
     ]
   }
->>>>>>> Stashed changes
+Stashed changes
 }

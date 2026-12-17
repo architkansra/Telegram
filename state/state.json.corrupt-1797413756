@@ -27,9 +27,6 @@
     "mini_app": 1797412956.7747805
   },
   "last_commit": null,
-<<<<<<< Updated upstream
-  "next_action": "Read CHECKPOINT.md pending section"
-=======
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Researcher releases iOS zero-day after no response from Apple",
@@ -108,5 +105,5 @@
       }
     ]
   }
->>>>>>> Stashed changes
+Stashed changes
 }

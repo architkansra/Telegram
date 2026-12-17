@@ -2,48 +2,6 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
-  "last_run": {
-    "devto": 1797495530.5991254,
-    "bluesky": 1797495530.5991254,
-    "mastodon": 1797495530.5991254,
-    "nostr": 1797495530.5991254,
-    "hashnode": 1797495530.5991254,
-    "pinterest": 1797495530.5991254,
-    "medium": 1797495548.9693394,
-    "telegram_channel": 1797495548.9693394,
-    "affiliate_deals": 1797495548.9693394,
-    "telegraph": 1797495548.9693394,
-    "stars_paid_media": 1797495548.9693394,
-    "wordpress": 1797495548.9693394,
-    "buttondown": 1797495566.5258064,
-    "star_subscriptions": 1797495566.5258064,
-    "suggested_posts": 1797495566.5258064,
-    "ads_revenue": 1797495566.5258064,
-    "teepublic": 1797495566.5258064,
-    "itchio": 1797495566.5258064,
-    "apify": 1797495588.2129676,
-    "rapidapi": 1797495588.2129676,
-    "github_sponsors": 1797495588.2129676,
-    "mini_app": 1797495588.2129676
-  },
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "Farmer Interaction and Farm Household-Level Validation of SukhaRakshak AI in Karnataka, India (July 2026) - ReliefWeb",
-    "until": 1797517124.924799,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode"
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-17 08:30",
-    "spent": 1,
-    "queue_posts": 0,
-    "bank_posts": 2
-=======
   "last_run": {},
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -77,7 +35,7 @@
     "spent": 2,
     "queue_posts": 1,
     "bank_posts": 6
->>>>>>> Stashed changes
+Stashed changes
   },
   "posting_pause": false,
   "initial_fill_done": true

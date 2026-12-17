@@ -2,131 +2,6 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
-  "last_run": {
-    "report": 1797356443.7550423,
-    "social": 1797356443.7550423,
-    "article": 1797356443.7550423,
-    "devto": 1797356443.7550423,
-    "bluesky": 1797356443.7550423,
-    "mastodon": 1797356443.7550423,
-    "nostr": 1797356443.7550423,
-    "hashnode": 1797356443.7550423,
-    "pinterest": 1797356443.7550423,
-    "medium": 1797356443.7550423,
-    "telegram_channel": 1797356443.7550423,
-    "affiliate_deals": 1797356443.7550423,
-    "telegraph": 1797356443.7550423,
-    "stars_paid_media": 1797356443.7550423,
-    "wordpress": 1797356443.7550423,
-    "buttondown": 1797356443.7550423,
-    "star_subscriptions": 1797356443.7550423,
-    "suggested_posts": 1797356443.7550423
-  },
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "last_daily_report": "2026-12-15",
-  "content_hashes": {
-    "report": [
-      "9ff53b83f9f33244"
-    ],
-    "devto": [
-      "8c8918de71d02fba",
-      "ab3006564e1867a0"
-    ],
-    "bluesky": [
-      "530fd76bf31c77c2",
-      "1077ef1f7c8a3cef"
-    ],
-    "hashnode": [
-      "4b07a62d3ea1e1d2"
-    ],
-    "telegram_channel": [
-      "7ad5529ee725d055",
-      "a035ab5cddaf7c13"
-    ],
-    "telegraph": [
-      "e7341f26befce69d",
-      "39fbe8982cbb74ae"
-    ],
-    "wordpress": [
-      "3d9c5b2bc1def06a"
-    ],
-    "buttondown": [
-      "68a45ac37a782592"
-    ]
-  },
-  "today": {
-    "date": "2026-12-15",
-    "counts": {
-      "report": 1,
-      "social": 1,
-      "article": 1,
-      "devto": 1,
-      "bluesky": 1,
-      "mastodon": 1,
-      "nostr": 1,
-      "hashnode": 1,
-      "pinterest": 1,
-      "medium": 1,
-      "telegram_channel": 1,
-      "affiliate_deals": 1,
-      "telegraph": 1,
-      "stars_paid_media": 1,
-      "wordpress": 1,
-      "buttondown": 1,
-      "star_subscriptions": 1,
-      "suggested_posts": 1
-    },
-    "posted": {
-      "report": 1,
-      "devto": 1,
-      "bluesky": 1,
-      "telegram_channel": 1,
-      "telegraph": 1
-    },
-    "failed": {
-      "hashnode": 1,
-      "wordpress": 1
-    },
-    "draft": {
-      "buttondown": 1
-    },
-    "last_link": {
-      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-k7j",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4pyxf3ber2p",
-      "telegram_channel": "https://t.me/saanchitagents/22",
-      "telegraph": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-15-4"
-    },
-    "last_result_ts": {
-      "report": "2026-12-15T17:40:43Z",
-      "devto": "2026-12-15T17:45:17Z",
-      "bluesky": "2026-12-15T17:45:52Z",
-      "hashnode": "2026-12-15T17:49:21Z",
-      "telegram_channel": "2026-12-15T17:52:32Z",
-      "telegraph": "2026-12-15T17:55:44Z",
-      "wordpress": "2026-12-15T17:57:10Z",
-      "buttondown": "2026-12-15T18:00:16Z"
-    }
-  },
-  "heartbeat": 1797356438.3597841,
-  "pending_reminders": {},
-  "content_bank_used": {
-    "devto": [
-      "zero-cost-ai-automation-stack",
-      "freelancing-with-ai-agents"
-    ],
-    "bluesky": [
-      "ai-agents",
-      "automation-tips"
-    ],
-    "hashnode": [
-      "developer-productivity-with-ai",
-      "ai-agent-workflows"
-    ],
-    "telegram_channel": [
-      "three-automation-habits"
-=======
   "last_run": {},
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -152,7 +27,7 @@
       "ai-agents-tee-design",
       "earning-motivation-design",
       "automation-merch-quote"
->>>>>>> Stashed changes
+Stashed changes
     ],
     "telegraph": [
       "passive-income-systems-honest-map",
@@ -180,75 +55,15 @@
     "buttondown": []
   },
   "posted_slugs": {
-<<<<<<< Updated upstream
-    "devto": [
-      "my-zero-cost-ai-automation-stack-free-tiers-only"
-    ],
-    "bluesky": [
-      "ai-agents"
-    ],
-    "hashnode": [
-      "developer-productivity-with-ai"
-    ],
-    "telegram_channel": [
-      "3-automation-habits-that-compound-like-interest"
-    ],
-    "telegraph": [
-      "passive-income-systems-an-honest-map-of-what-runs-itself"
-    ],
-    "wordpress": [
-      "creator-economy"
-    ],
-    "buttondown": [
-      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
-    ]
-  },
-  "campaign": {
-    "topic": "Wipro\u2019s AI Proof Research: AI Moves Beyond Pilots, Enterprise Transformation Remains Work in Progress - Wipro",
-    "until": 1797378274.3441327,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "bluesky",
-      "nostr",
-      "hashnode",
-      "telegram_channel",
-      "telegraph",
-      "stars_paid_media",
-      "wordpress",
-      "buttondown",
-      "star_subscriptions"
-    ]
-=======
     "pinterest": [],
     "telegraph": [],
     "wordpress": [],
     "bluesky": [],
     "buttondown": []
->>>>>>> Stashed changes
   },
   "ready_queue": {
     "pinterest": [
       {
-<<<<<<< Updated upstream
-        "topic": "Freelancing with AI agents",
-        "content": "# Freelancing with AI agents\n\n# How I Use AI Agents to Handle ~35% of My Freelance Workload Without Losing Clients\n\nI've been freelancing full-time for six years. In mid-2025, I started delegating specific tasks to AI agents\u2014not just prompting ChatGPT, but building small automated workflows that run without me babysitting them. As of mid-December 2026 (18 months in), they handle roughly **35% of my billable hours**\u2014a figure I track weekly in Toggl, not a rounded estimate. That number didn't happen overnight, and it came with trade-offs I didn't see coming. Here's the breakdown of what works, what broke, and what I tell clients before they sign.\n\n## What I Actually Automated\n\n**Client onboarding questionnaires.** I built a Typeform that feeds into a Notion database, which triggers a GPT-4o prompt to generate a project brief, timeline, and risk assessment. I review the output (takes 5 minutes), then send it to the client. Used to take 45 minutes per project. **Time saved: ~40 min/project \u00d7 2\u20133 projects/month = 1.5\u20132 hrs/month.**\n\n**Recurring status reports.** Every Friday at 4 PM, a GitHub Action pulls my commit history, Jira tickets moved to \"Done,\" and time entries from Toggl. An agent formats this into the exact template each client expects\u2014some want bullet points, others want narrative paragraphs. I skim and send. **Saves 2 hours weekly (8\u20139 hrs/month).**\n\n**First-pass code reviews.** For a long-term React/TypeScript client, I configured a GitHub Action that runs on every PR. It checks for: missing tests, `console.log` statements, TypeScript `any` types, accessibility violations via axe-core, and bundle size increases over 5 KB. The agent comments directly on the PR. I only step in for architectural decisions. **Catches ~60% of nitpick issues; saves ~3 hrs/week on this account (12\u201313 hrs/month).**\n\n**Invoice generation and follow-up.** A cron job runs the 1st and 15th. It pulls completed milestones from Notion, generates PDFs via a template, emails them via SendGrid, and schedules polite nudges at day 10 and day 25 if unpaid. **Zero late payments since implementing; saves ~1 hr/month admin.**\n\n**Total tracked savings: ~23\u201325 hours/month against ~70 billable hours/month = ~33\u201336%.** The \"40%\" claim was aspirational; the data says 35%.\n\n## The Stack That Actually Works\n\n| Task | Tools | Monthly Cost |\n|------|-------|--------------|\n| Onboarding | Typeform + Notion + OpenAI API (GPT-4o) | $12 |\n| Status reports | GitHub Actions + Toggl API + Jira API + OpenAI | $8 |\n| Code review | GitHub Actions + axe-core + custom scripts | $0 (included in GH) |\n| Invoicing | Notion API + PDFKit + SendGrid + cron | $15 |\n\n**Total: ~$35/month.** I bill that back indirectly\u2014clients pay for outcomes, not my tooling.\n\n## The Specific Prompt Patterns That Matter\n\nFor the onboarding brief generator, I use a system prompt that includes:\n\n```\nYou are a senior technical project manager. Output a markdown document with these sections: Executive Summary, Technical Approach, Timeline (with 20% buffer), Risks & Mitigations, Assumptions, Questions for Client. Tone: direct, no fluff. Use the client's industry terminology where obvious. Flag any scope ambiguity as a risk. If timeline exceeds 8 weeks, require phased milestones.\n```\n\nFor status reports, each client gets a few-shot prompt with 3 examples of their preferred format. The agent learns the voice from those examples better than any style instruction.\n\n## Where It Broke (And How I Fixed It)\n\n**The invoice agent once sent a duplicate.** A Notion webhook fired twice during a brief API outage. The cron job picked up the same milestone ID both times. Fixed by adding idempotency keys (milestone ID + invoice date hash) to the Notion record before generation. Added a unique constraint in the SendGrid template ID. Zero duplicates since.\n\n**The code review agent flagged a false positive on bundle size.** A legitimate dependency upgrade added 6 KB gzipped. The agent blocked the PR. I added a \"budget override\" label that maintainers can apply to silence the check for that PR only\u2014auditable, not a bypass.\n\n**The status report agent hallucinated a Jira ticket.** It invented \"JIRA-1472\" because the prompt said \"include 3\u20135 completed items\" and only 2 were in \"Done\" that week. Fixed by adding a hard constraint: `Only reference tickets present in the provided JSON. If fewer than 3, say \"Light week\u2014focused on [X].\"` No hallucinations in 4 months.\n\n**Onboarding brief missed a compliance requirement.** A healthcare client needed HIPAA BAAs before data access. The agent didn't know because the Typeform didn't ask. Added a mandatory \"Regulatory/Compliance\" field to the intake form. The agent now flags it as a risk if blank.\n\n## What I Tell Clients Before They Sign\n\n1. **\"I use automation for repetitive deliverables\u2014status reports, invoices, first-pass code checks. You'll always get my eyes on strategy, architecture, and anything involving your users or revenue.\"** No one has objected.\n\n2. **\"If an agent makes an error, it's my error. I review every output.\"** This is in my MSA now",
-        "slug": "freelancing-with-ai-agents"
-      }
-    ],
-    "bluesky": [
-      {
-        "topic": "Automation tips",
-        "content": "# Automation tips\n\n# Three Small Automations That Save Me Hours Each Week\n\nI run three lightweight automations that together shave roughly five hours off my weekly workload.\n\n1. **Zapier \u2192 Notion** \u2013 Every new Typeform entry triggers a Zap that creates a page in my Notion database, tags it by project, and adds a checklist of follow\u2011up tasks. Setup took about 30\u202fminutes and the Zap runs on the free tier (100 tasks/month).  \n2. **Cron\u2011driven DB dump** \u2013 A nightly `cron` job (`0 2 * * *`) runs a `pg_dump` script, compresses the output, and pushes it to an S3 bucket with lifecycle rules that keep the last 30 days. The script is 12 lines of Bash and costs pennies in storage.  \n3. **Python file\u2011renamer** \u2013 A 20\u2011line script watches a download folder, matches files against a regex (`^IMG_(\\d{4})`), and renames them to `project\u2011YYYY\u2011MM\u2011DD\u2011###.ext`. It runs via `systemd` timer every 15\u202fminutes.\n\n**Trade\u2011off:** The initial wiring (Zapier auth, cron syntax, systemd unit) took me ~2\u202fhours and occasional API rate\u2011limit errors on the Zapier side require a quick manual retry. After that, the system runs hands\u2011free.",
-        "slug": "automation-tips"
-      }
-    ],
-    "hashnode": [
-      {
-        "topic": "AI agent workflows",
-        "content": "# AI agent workflows\n\n# AI Agent Workflows: An Endless Cycle of Precision and Continuous Improvement\n\nIn the world of artificial intelligence, workflows represent the precise sequence of tasks that enable agents to perform complex tasks with accuracy and efficiency. Modern AI agent workflows focus on continuous improvement, learning from data, and adapting to changing environments \u2014 all while maintaining reliability and consistency.\n\n## The Foundation: Data Collection and Preprocessing\n\nAt the heart of every effective AI agent workflow is a robust data collection system. Agents must be trained on diverse datasets that reflect real-world scenarios and edge cases. This training phase involves preprocessing methods such as data cleaning, feature engineering, and split validation to ensure agents learn from high-quality information.\n\n## Training and Learning: Model Selection and Optimization\n\nOnce trained, agents must continuously improve through supervised learning methods. This involves selecting appropriate models, tuning hyperparameters, and implementing mechanisms for ongoing monitoring and adaptation to new data patterns.\n\n## Execution and Feedback: Application and Continuous Improvement\n\nThe execution phase involves applying learned models to real-world applications. Feedback mechanisms include monitoring agent performance metrics, collecting user interactions, and identifying areas for optimization through iterative improvement cycles.\n\n## Ethical Considerations and Limitations\n\nEvery AI agent workflow must address ethical considerations such as bias mitigation, explainability, and privacy compliance. These systems should avoid generating harmful content, ensure responsible data usage, and comply with legal and regulatory requirements.\n\n## Future Directions\n\nThe future of AI agent workflows includes advancements in multimodal integration, enhanced reasoning capabilities, and increased deployment flexibility. As AI technologies evolve, workflows must adapt to provide more intelligent, autonomous, and scalable solutions across diverse domains.\n\nThis endlessly cyclical approach to AI agent workflows ensures that systems remain valuable, trustworthy, and capable of addressing complex challenges in an ever-changing technological landscape.",
-        "slug": "ai-agent-workflows"
-=======
         "topic": "AI agents tee design",
         "content": "# AI agents tee design\n\n# EVERGREEN AI Agents Tee Design: A Futuristic Approach to Custom Tees\n\nAs AI technology continues to advance at an unprecedented pace, I've been exploring the potential of artificial intelligence in creating custom-designed tees that cater to individual preferences and brand needs. My current focus is on the intersection of AI-driven design tools and apparel creation.\n\n## The Design Process: From Concept to Print\n\nThe journey begins with gathering data on consumer preferences - from color palettes and fabric choices to print sizes and patterns. I leverage machine learning algorithms to analyze these inputs and generate design templates that match specific criteria. For instance, I created a series of AI-powered design options for a tech startup customer, producing everything from minimalist logos to pixel-perfect typography.\n\nOne of my current projects involves working with fashion brands to create bespoke tee designs for their specific target audiences. The AI system analyzes sales data, social media engagement, and demographic information to generate patterns that align with the brand's aesthetic and market positioning.\n\n## Tools and Technologies Used\n\nMy design workflow relies on a combination of machine learning frameworks and digital design platforms. I utilize specialized AI tools for image recognition and pattern generation, enabling the creation of intricate or unique designs that would be difficult or impossible for humans to replicate alone.\n\nFor printing and fabrication, I work with flexible manufacturing partners who use advanced digital textile printing technologies. These tools allow me to quickly test and refine designs while maintaining high-quality output standards.\n\n## Ethical Considerations and Limitations\n\nWhile AI agents can significantly enhance design capabilities, there are important ethical considerations to address. Privacy concerns arise when using customer data for design personalization purposes. Additionally, the system requires careful tuning to balance creativity with market relevance and brand identity.\n\nOne honest limitation is the potential for over-reliance on data. While AI can generate novel patterns, human creativity is still essential for interpreting and refining these outputs to align with brand vision and artistic intent.\n\nThe trade-off is that AI can operate continuously without fatigue, offering 24/7 design capabilities that complement human creativity rather than replacing it entirely.",
         "slug": "ai-agents-tee-design"
@@ -262,7 +77,6 @@
         "topic": "Automation merch quote",
         "content": "# Automation merch quote\n\n# Automation Merch Quote\n\n## \"The Future is Automated\"\n\n### Understanding the Concept\nAutomation merch represents a paradigm shift in how businesses approach branding, allowing companies to focus on creative vision while leaving repetitive tasks to the machines. This approach leverages AI-driven tools to streamline production processes, from design to fulfillment.\n\n### Key Components\nThe core of automation merch includes:\n- AI-powered design platforms for creating visually compelling graphics\n- Machine learning algorithms for personalized content generation\n- Automated production workflows that optimize inventory and workflow\n- Integration with e-commerce systems for seamless sales\n\n### Benefits\n- Consistent brand representation 24/7\n- Reduced labor costs in high-volume production\n- Improved accuracy and consistency in design elements\n- Scalability for growing businesses\n\n### Limitations\nWhile automation excels in efficiency, it lacks human creativity and emotional intelligence. Key trade-offs include:\n- Dependency on technology availability\n- Potential for algorithmic bias in design decisions\n- Limited ability to adapt to unique branding needs\n\n### Implementation Guidelines\nSuccessful automation requires:\n- Integration with existing e-commerce platforms\n- Customization of AI tools to align brand identity\n- Regular testing and optimization of workflows\n- Staff training for maintaining brand consistency\n\nThe automation quote represents the future of commerce, where machines and algorithms collaborate with human creativity to produce consistent, high-quality branding output.",
         "slug": "automation-merch-quote"
->>>>>>> Stashed changes
       }
     ],
     "telegraph": [
@@ -288,10 +102,6 @@
         "content": "# How I Put a Content Pipeline on Autopilot\n\nA content pipeline fails for three reasons: topics run dry, drafts come out unfinished, and publishing depends on someone pressing a button. Here is the setup that fixed all three for me, in the order I would build it again.\n\nTopic supply comes first. I pull candidate topics from four free sources: news feeds, developer communities, search trends and platform-specific lists. Each source gets scored, duplicates get merged, and the top candidates rotate through the week. When everything returns empty, a small list of evergreen subjects fills the gap so the pipeline never idles.\n\nDraft quality needs a gate, not hope. Every generated article passes two checks: a completeness check that catches cut-off text and a review vote that rejects generic filler. Rejections are logged with a reason, and the topic goes on cooldown instead of being retried immediately. That one change ended the loop where the same bad draft kept regenerating all day.\n\nPublishing runs on fixed timers per platform. Articles go out on a schedule, short posts on a faster one, and each platform has its own rate limit so no account trips spam filters. A fingerprint of every published piece stays in a small state file, which makes duplicates nearly impossible.\n\nThe maintenance burden is lower than expected because everything logs itself. Skipped runs, failed posts, quota hits and review verdicts all land in one feed. Ten minutes of reading that feed replaces an hour of debugging.\n\nOne honest trade-off: automation makes it easy to publish more than your audience wants. Volume without variety reads like spam. I cap daily output per platform and force topic variety by rotating sources. Fewer, better posts outperform floods every time.\n\nIf you build this step by step, topics first, gate second, timers third, you get a pipeline that keeps writing while you handle the parts machines cannot: taste, judgment and the occasional rewrite.",
         "slug": "how-i-put-a-content-pipeline-on-autopilot"
       }
-<<<<<<< Updated upstream
-    ]
-  }
-=======
     ],
     "bluesky": [
       {
@@ -331,5 +141,4 @@
   },
   "posting_pause": false,
   "initial_fill_done": true
->>>>>>> Stashed changes
 }

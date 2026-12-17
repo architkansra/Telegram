@@ -26,17 +26,6 @@
       "article": "2026-12-15T13:04:00Z"
     }
   },
-<<<<<<< Updated upstream
-  "heartbeat": 1797339615.640057,
-<<<<<<< HEAD
-  "pending_reminders": {},
-  "content_hashes": {
-    "article": [
-      "7b3ec569d9bf8bc0",
-      "5b30ff11775d8af6"
-    ]
-  }
-=======
   "pending_reminders": {}
 =======
   "content_bank_used": {
@@ -245,6 +234,6 @@
   },
   "posting_pause": false,
   "initial_fill_done": true
->>>>>>> Stashed changes
+Stashed changes
 >>>>>>> 3c552aadc0 (fill state update)
 }

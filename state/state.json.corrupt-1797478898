@@ -110,19 +110,12 @@
   },
   "campaign": {
     "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
-<<<<<<< Updated upstream
-    "until": 1797483607.4967349,
-    "started_by": "hashnode",
-    "used_by": [
-      "hashnode",
-      "pinterest"
-=======
     "until": 1797487224.6725838,
     "started_by": "devto",
     "used_by": [
       "devto",
       "hashnode"
->>>>>>> Stashed changes
+Stashed changes
     ]
   },
   "ready_queue": {
@@ -175,17 +168,10 @@
     ]
   },
   "warmup": {
-<<<<<<< Updated upstream
-    "last_run": "2026-12-16 23:12",
-    "spent": 2,
-    "queue_posts": 3,
-    "bank_posts": 9
-=======
     "last_run": "2026-12-17 00:11",
     "spent": 1,
     "queue_posts": 3,
     "bank_posts": 6
->>>>>>> Stashed changes
   },
   "posting_pause": false,
   "initial_fill_done": true

@@ -28,10 +28,6 @@
       "report": "2026-12-15T17:40:43Z"
     }
   },
-<<<<<<< Updated upstream
-  "heartbeat": 1797356438.3597841,
-  "pending_reminders": {}
-=======
   "heartbeat": 1797353013.2915707,
   "pending_reminders": {},
   "content_bank_used": {
@@ -227,5 +223,5 @@
   },
   "posting_pause": false,
   "initial_fill_done": true
->>>>>>> Stashed changes
+Stashed changes
 }

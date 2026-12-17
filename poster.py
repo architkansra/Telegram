@@ -22,6 +22,9 @@ def _git_sync(reason: str) -> None:
     import subprocess
 
     try:
+        import state_guard
+
+        state_guard.scrub_all()
         subprocess.run(["git", "add", "state/", "bank/"], check=False, capture_output=True, timeout=30)
         r = subprocess.run(
             ["git", "commit", "-m", f"poster autocommit: {reason}"],

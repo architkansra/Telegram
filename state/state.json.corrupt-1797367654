@@ -77,20 +77,6 @@
     ],
     "bluesky": [
       "micro-automation-tips",
-<<<<<<< Updated upstream
-      "ai-agents"
-    ],
-    "hashnode": [
-      "zero-cost-automation",
-      "developer-productivity-with-ai"
-    ],
-    "telegram_channel": [
-      "three-automation-habits"
-    ],
-    "telegraph": [
-      "online-earning-basics",
-      "passive-income-systems"
-=======
       "ai-agents",
       "automation-tips",
       "earning-online"
@@ -111,20 +97,17 @@
       "passive-income-systems",
       "ai-workflows",
       "online-earning-basics"
->>>>>>> Stashed changes
+Stashed changes
     ],
     "wordpress": [
       "creator-economy",
       "content-pipeline-on-autopilot"
-<<<<<<< Updated upstream
-=======
     ],
     "buttondown": [
       "evergreen-weekly-digest"
     ],
     "telegram_channel": [
       "three-automation-habits"
->>>>>>> Stashed changes
     ]
   },
   "posted_slugs": {
@@ -134,27 +117,12 @@
     "bluesky": [
       "micro-automation-tips-small-scripts-big-hours-saved"
     ],
-<<<<<<< Updated upstream
-    "hashnode": [
-      "zero-cost-automation"
-    ],
-    "telegram_channel": [
-      "3-automation-habits-that-compound-like-interest"
-    ],
-    "telegraph": [
-      "online-earning-basics"
-    ],
-    "wordpress": [
-      "creator-economy"
-    ]
-=======
     "hashnode": [],
     "pinterest": [],
     "telegraph": [],
     "wordpress": [],
     "buttondown": [],
     "telegram_channel": []
->>>>>>> Stashed changes
   },
   "content_hashes": {
     "devto": [
@@ -165,29 +133,12 @@
       "733bd8ba0bb027bf",
       "7db32a5a37823272"
     ],
-<<<<<<< Updated upstream
-    "hashnode": [
-      "fb7d47223785d569"
-    ],
-    "telegram_channel": [
-      "7ad5529ee725d055",
-      "a035ab5cddaf7c13"
-    ],
-    "telegraph": [
-      "31ad5573e95f0126",
-      "1e093f24ba01f97d"
-    ],
-    "wordpress": [
-      "3d9c5b2bc1def06a"
-    ]
-=======
     "hashnode": [],
     "pinterest": [],
     "telegraph": [],
     "wordpress": [],
     "buttondown": [],
     "telegram_channel": []
->>>>>>> Stashed changes
   },
   "campaign": {
     "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
@@ -196,14 +147,6 @@
     "used_by": [
       "devto",
       "bluesky",
-<<<<<<< Updated upstream
-      "nostr",
-      "hashnode",
-      "telegram_channel",
-      "telegraph",
-      "stars_paid_media",
-      "wordpress"
-=======
       "hashnode",
       "pinterest",
       "telegraph",
@@ -213,7 +156,6 @@
       "nostr",
       "buttondown",
       "telegram_channel"
->>>>>>> Stashed changes
     ]
   },
   "ready_queue": {

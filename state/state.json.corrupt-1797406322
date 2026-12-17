@@ -4,9 +4,6 @@
   "pending": [],
   "last_run": {
     "report": 1797406223.423103,
-<<<<<<< Updated upstream
-    "social": 1797406223.423103
-=======
     "devto": 1797406241.1582522,
     "bluesky": 1797406241.1582522,
     "mastodon": 1797406241.1582522,
@@ -25,7 +22,7 @@
     "ads_revenue": 1797406293.9844155,
     "teepublic": 1797406293.9844155,
     "itchio": 1797406293.9844155
->>>>>>> Stashed changes
+Stashed changes
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",

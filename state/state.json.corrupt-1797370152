@@ -2,27 +2,6 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
-  "last_run": {
-    "report": 1797369637.9558575,
-    "social": 1797369637.9558575
-  },
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "today": {
-    "date": "2026-12-15",
-    "counts": {
-      "report": 1,
-      "social": 1
-    },
-    "posted": {},
-    "failed": {},
-    "draft": {},
-    "last_link": {}
-  },
-  "heartbeat": 1797369632.478394,
-  "pending_reminders": {}
-=======
   "last_run": {},
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -246,5 +225,5 @@
   },
   "posting_pause": false,
   "initial_fill_done": true
->>>>>>> Stashed changes
+Stashed changes
 }

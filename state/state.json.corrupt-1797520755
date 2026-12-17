@@ -27,9 +27,6 @@
     "mini_app": 1797519554.1534233
   },
   "last_commit": null,
-<<<<<<< Updated upstream
-  "next_action": "Read CHECKPOINT.md pending section"
-=======
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT? - Al Jazeera",
@@ -64,5 +61,5 @@
   },
   "posting_pause": false,
   "initial_fill_done": true
->>>>>>> Stashed changes
+Stashed changes
 }

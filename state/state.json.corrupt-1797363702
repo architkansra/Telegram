@@ -2,65 +2,6 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
-  "last_run": {
-    "report": 1797362984.6447225,
-    "social": 1797362984.6447225,
-    "article": 1797362984.6447225,
-    "devto": 1797362984.6447225,
-    "bluesky": 1797362984.6447225,
-    "mastodon": 1797362984.6447225,
-    "nostr": 1797362984.6447225,
-    "hashnode": 1797362984.6447225,
-    "pinterest": 1797362984.6447225,
-    "medium": 1797362984.6447225,
-    "telegram_channel": 1797362984.6447225
-  },
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "today": {
-    "date": "2026-12-15",
-    "counts": {
-      "report": 1,
-      "social": 1,
-      "article": 1,
-      "devto": 1,
-      "bluesky": 1,
-      "mastodon": 1,
-      "nostr": 1,
-      "hashnode": 1,
-      "pinterest": 1,
-      "medium": 1,
-      "telegram_channel": 1
-    },
-    "posted": {
-      "devto": 1,
-      "bluesky": 1,
-      "telegram_channel": 1
-    },
-    "failed": {
-      "hashnode": 1
-    },
-    "draft": {},
-    "last_link": {
-      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-4o88",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4q6xuypha2x",
-      "telegram_channel": "https://t.me/saanchitagents/24"
-    },
-    "last_result_ts": {
-      "devto": "2026-12-15T19:32:57Z",
-      "bluesky": "2026-12-15T19:33:31Z",
-      "hashnode": "2026-12-15T19:36:56Z",
-      "telegram_channel": "2026-12-15T19:40:04Z"
-    }
-  },
-  "heartbeat": 1797362979.3886318,
-  "pending_reminders": {},
-  "content_bank_used": {
-    "devto": [
-      "freelancing-with-ai-agents",
-      "automation-side-hustles"
-=======
   "last_run": {},
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -243,7 +184,7 @@
         "content": "# How I Put a Content Pipeline on Autopilot\n\nA content pipeline fails for three reasons: topics run dry, drafts come out unfinished, and publishing depends on someone pressing a button. Here is the setup that fixed all three for me, in the order I would build it again.\n\nTopic supply comes first. I pull candidate topics from four free sources: news feeds, developer communities, search trends and platform-specific lists. Each source gets scored, duplicates get merged, and the top candidates rotate through the week. When everything returns empty, a small list of evergreen subjects fills the gap so the pipeline never idles.\n\nDraft quality needs a gate, not hope. Every generated article passes two checks: a completeness check that catches cut-off text and a review vote that rejects generic filler. Rejections are logged with a reason, and the topic goes on cooldown instead of being retried immediately. That one change ended the loop where the same bad draft kept regenerating all day.\n\nPublishing runs on fixed timers per platform. Articles go out on a schedule, short posts on a faster one, and each platform has its own rate limit so no account trips spam filters. A fingerprint of every published piece stays in a small state file, which makes duplicates nearly impossible.\n\nThe maintenance burden is lower than expected because everything logs itself. Skipped runs, failed posts, quota hits and review verdicts all land in one feed. Ten minutes of reading that feed replaces an hour of debugging.\n\nOne honest trade-off: automation makes it easy to publish more than your audience wants. Volume without variety reads like spam. I cap daily output per platform and force topic variety by rotating sources. Fewer, better posts outperform floods every time.\n\nIf you build this step by step, topics first, gate second, timers third, you get a pipeline that keeps writing while you handle the parts machines cannot: taste, judgment and the occasional rewrite.",
         "slug": "how-i-put-a-content-pipeline-on-autopilot"
       }
->>>>>>> Stashed changes
+Stashed changes
     ],
     "bluesky": [
       "ai-agents",
@@ -322,9 +263,6 @@
         "slug": "developer-productivity-with-ai"
       }
     ]
-<<<<<<< Updated upstream
-  }
-=======
   },
   "warmup": {
     "last_run": "2026-12-15 19:41",
@@ -334,5 +272,4 @@
   },
   "posting_pause": false,
   "initial_fill_done": true
->>>>>>> Stashed changes
 }

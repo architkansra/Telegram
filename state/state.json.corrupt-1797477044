@@ -27,9 +27,6 @@
     "mini_app": 1797476362.400283
   },
   "last_commit": null,
-<<<<<<< Updated upstream
-  "next_action": "Read CHECKPOINT.md pending section"
-=======
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
@@ -176,5 +173,5 @@
       "three-automation-habits"
     ]
   }
->>>>>>> Stashed changes
+Stashed changes
 }

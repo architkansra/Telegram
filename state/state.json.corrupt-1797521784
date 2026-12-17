@@ -3,33 +3,6 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-<<<<<<< HEAD
-    "devto": 1797520774.9883242,
-    "bluesky": 1797520774.9883242,
-    "mastodon": 1797520774.9883242,
-    "nostr": 1797520774.9883242,
-    "hashnode": 1797520774.9883242,
-    "pinterest": 1797520774.9883242,
-    "medium": 1797520805.344808,
-    "telegram_channel": 1797520805.344808,
-    "affiliate_deals": 1797520805.344808,
-    "telegraph": 1797520805.344808,
-    "stars_paid_media": 1797520805.344808,
-    "wordpress": 1797520805.344808,
-    "buttondown": 1797520825.9023132,
-    "star_subscriptions": 1797520825.9023132,
-    "suggested_posts": 1797520825.9023132,
-    "ads_revenue": 1797520825.9023132,
-    "teepublic": 1797520825.9023132,
-    "itchio": 1797520825.9023132,
-    "apify": 1797520846.3007288,
-    "rapidapi": 1797520846.3007288,
-    "github_sponsors": 1797520846.3007288,
-    "mini_app": 1797520846.3007288
-  },
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section"
-=======
     "devto": 1797515879.8803854,
     "bluesky": 1797515879.8803854,
     "mastodon": 1797515879.8803854,
@@ -86,5 +59,5 @@
   },
   "posting_pause": false,
   "initial_fill_done": true
->>>>>>> a1ca616cf0 (watchdog: 15-min report + bomb tracker update)
+a1ca616cf0 (watchdog: 15-min report + bomb tracker update)
 }

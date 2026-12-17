@@ -5275,3 +5275,18 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Tests:** compile ✅; offline 5/5 — alarm posts+manual lanes, pending ledger, mark_submitted, no-join_url → no CR reminder, posters wired.
 
 **NEXT:** real post hone pe alarm live. DRY_RUN flags user bole tabhi false.
+
+## R271 — STATE CORRUPTION KILLER: autostash conflict markers + state_guard scrubber
+
+**Round report (user demand):** current run 50091418696 in-progress 23m+ (pehli 4 runs 55m pe cancel). State files check karte hi BOMB mila: `state/state.json` me git conflict markers (`<<<<<<< Updated upstream` / `>>>>>>> Stashed changes`) — **176 corrupt backups** ban chuke the.
+
+**Root cause (evidence):** `poster.py` + `warmup.py` `_git_sync`: push fail → `git pull --rebase --autostash origin main` → autostash pop conflict → markers seedha working files me → agli line ka `git add state/` wahi markers commit. Loop har tick repeat.
+
+**Fix:**
+1. Naya `state_guard.py`: `scrub_all()` — state/ + bank/ me markers scan; JSON = dono sides comma-join karke `object_pairs_hook` deep-merge (duplicate keys merge, local scalar wins); text/jsonl = "Stashed changes" (local fresher) side keep.
+2. `poster._git_sync` + `warmup._autocommit` ab add se PEHLE `state_guard.scrub_all()` — markers kabhi commit nahi honge.
+3. Working tree saaf: 4 JSON deep-merge fix (state.json, brain_load, brain_cooldowns, trend_engine/latest), ~60 text/jsonl scrub, sab VALID.
+
+**Tests:** compile ✅; offline 4/4 — json deep-merge (dono sides ke keys union), md scrub (local side), jsonl scrub, idempotent.
+
+**Seekh:** `--autostash` + unconditional `git add state/` = markers commit guarantee. Har autocommit se pehle scrub mandatory.

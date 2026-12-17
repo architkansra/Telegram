@@ -2,62 +2,19 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
-  "last_run": {
-    "report": 1797359647.1733296,
-    "social": 1797359647.1733296,
-    "article": 1797359647.1733296,
-    "devto": 1797359647.1733296,
-    "bluesky": 1797359647.1733296,
-    "mastodon": 1797359647.1733296,
-    "nostr": 1797359647.1733296,
-    "hashnode": 1797359647.1733296,
-    "pinterest": 1797359647.1733296,
-    "medium": 1797359647.1733296,
-    "telegram_channel": 1797359647.1733296,
-    "affiliate_deals": 1797359647.1733296,
-    "telegraph": 1797359647.1733296,
-    "stars_paid_media": 1797359647.1733296,
-    "wordpress": 1797359647.1733296,
-    "buttondown": 1797359647.1733296,
-    "star_subscriptions": 1797359647.1733296,
-    "suggested_posts": 1797359647.1733296,
-    "ads_revenue": 1797359647.1733296,
-    "teepublic": 1797359647.1733296,
-    "itchio": 1797359647.1733296,
-    "apify": 1797359647.1733296,
-    "rapidapi": 1797359647.1733296,
-    "github_sponsors": 1797359647.1733296,
-    "mini_app": 1797359647.1733296
-  },
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
-    "until": 1797380634.679993,
-=======
   "last_run": {},
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
     "until": 1797382877.185137,
->>>>>>> Stashed changes
+Stashed changes
     "started_by": "devto",
     "used_by": [
       "devto",
       "hashnode",
       "pinterest",
       "telegraph",
-<<<<<<< Updated upstream
-      "bluesky",
-      "nostr",
-      "telegram_channel",
-      "stars_paid_media",
-      "wordpress",
-      "buttondown",
-      "star_subscriptions"
-=======
       "wordpress",
       "bluesky",
       "medium",
@@ -65,7 +22,6 @@
       "nostr",
       "buttondown",
       "telegram_channel"
->>>>>>> Stashed changes
     ]
   },
   "content_bank_used": {
@@ -91,94 +47,12 @@
       "passive-income-systems",
       "ai-workflows",
       "online-earning-basics"
-<<<<<<< Updated upstream
-    ],
-    "bluesky": [
-      "ai-agents",
-      "automation-tips"
-    ],
-    "telegram_channel": [
-      "three-automation-habits"
-=======
->>>>>>> Stashed changes
+
     ],
     "wordpress": [
       "creator-economy",
       "content-pipeline-on-autopilot"
     ],
-<<<<<<< Updated upstream
-    "buttondown": [
-      "evergreen-weekly-digest"
-    ]
-  },
-  "content_hashes": {
-    "devto": [
-      "8c8918de71d02fba",
-      "ab3006564e1867a0"
-    ],
-    "hashnode": [
-      "4b07a62d3ea1e1d2"
-    ],
-    "pinterest": [],
-    "telegraph": [
-      "e7341f26befce69d",
-      "39fbe8982cbb74ae"
-    ],
-    "bluesky": [
-      "530fd76bf31c77c2",
-      "1077ef1f7c8a3cef"
-    ],
-    "telegram_channel": [
-      "7ad5529ee725d055",
-      "a035ab5cddaf7c13"
-    ],
-    "wordpress": [
-      "3d9c5b2bc1def06a"
-    ],
-    "buttondown": [
-      "68a45ac37a782592"
-    ],
-    "teepublic": [
-      "6ee6d54ac1b404f9",
-      "6ba0f4b8dd4fc7ef",
-      "0c6abb2b48722e5b",
-      "8db81cb2da951b50"
-    ]
-  },
-  "posted_slugs": {
-    "devto": [
-      "my-zero-cost-ai-automation-stack-free-tiers-only"
-    ],
-    "hashnode": [
-      "developer-productivity-with-ai"
-    ],
-    "pinterest": [],
-    "telegraph": [
-      "passive-income-systems-an-honest-map-of-what-runs-itself"
-    ],
-    "bluesky": [
-      "ai-agents"
-    ],
-    "telegram_channel": [
-      "3-automation-habits-that-compound-like-interest"
-    ],
-    "wordpress": [
-      "creator-economy"
-    ],
-    "buttondown": [
-      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
-    ],
-    "teepublic": [
-      "ai-use-is-accelerating-so-is-the-gap-between-companies-opena",
-      "wipro-s-ai-proof-research-ai-moves-beyond-pilots-enterprise-",
-      "uk-s-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-b",
-      "why-we-will-not-publish-ai-writing-the-new-atlantis"
-    ]
-  },
-  "ready_queue": {
-    "devto": [
-      {
-=======
     "bluesky": [
       "ai-agents",
       "automation-tips",
@@ -220,7 +94,6 @@
         "slug": "my-zero-cost-ai-automation-stack-free-tiers-only"
       },
       {
->>>>>>> Stashed changes
         "topic": "Freelancing with AI agents",
         "content": "# Freelancing with AI agents\n\n# How I Use AI Agents to Handle ~35% of My Freelance Workload Without Losing Clients\n\nI've been freelancing full-time for six years. In mid-2025, I started delegating specific tasks to AI agents\u2014not just prompting ChatGPT, but building small automated workflows that run without me babysitting them. As of mid-December 2026 (18 months in), they handle roughly **35% of my billable hours**\u2014a figure I track weekly in Toggl, not a rounded estimate. That number didn't happen overnight, and it came with trade-offs I didn't see coming. Here's the breakdown of what works, what broke, and what I tell clients before they sign.\n\n## What I Actually Automated\n\n**Client onboarding questionnaires.** I built a Typeform that feeds into a Notion database, which triggers a GPT-4o prompt to generate a project brief, timeline, and risk assessment. I review the output (takes 5 minutes), then send it to the client. Used to take 45 minutes per project. **Time saved: ~40 min/project \u00d7 2\u20133 projects/month = 1.5\u20132 hrs/month.**\n\n**Recurring status reports.** Every Friday at 4 PM, a GitHub Action pulls my commit history, Jira tickets moved to \"Done,\" and time entries from Toggl. An agent formats this into the exact template each client expects\u2014some want bullet points, others want narrative paragraphs. I skim and send. **Saves 2 hours weekly (8\u20139 hrs/month).**\n\n**First-pass code reviews.** For a long-term React/TypeScript client, I configured a GitHub Action that runs on every PR. It checks for: missing tests, `console.log` statements, TypeScript `any` types, accessibility violations via axe-core, and bundle size increases over 5 KB. The agent comments directly on the PR. I only step in for architectural decisions. **Catches ~60% of nitpick issues; saves ~3 hrs/week on this account (12\u201313 hrs/month).**\n\n**Invoice generation and follow-up.** A cron job runs the 1st and 15th. It pulls completed milestones from Notion, generates PDFs via a template, emails them via SendGrid, and schedules polite nudges at day 10 and day 25 if unpaid. **Zero late payments since implementing; saves ~1 hr/month admin.**\n\n**Total tracked savings: ~23\u201325 hours/month against ~70 billable hours/month = ~33\u201336%.** The \"40%\" claim was aspirational; the data says 35%.\n\n## The Stack That Actually Works\n\n| Task | Tools | Monthly Cost |\n|------|-------|--------------|\n| Onboarding | Typeform + Notion + OpenAI API (GPT-4o) | $12 |\n| Status reports | GitHub Actions + Toggl API + Jira API + OpenAI | $8 |\n| Code review | GitHub Actions + axe-core + custom scripts | $0 (included in GH) |\n| Invoicing | Notion API + PDFKit + SendGrid + cron | $15 |\n\n**Total: ~$35/month.** I bill that back indirectly\u2014clients pay for outcomes, not my tooling.\n\n## The Specific Prompt Patterns That Matter\n\nFor the onboarding brief generator, I use a system prompt that includes:\n\n```\nYou are a senior technical project manager. Output a markdown document with these sections: Executive Summary, Technical Approach, Timeline (with 20% buffer), Risks & Mitigations, Assumptions, Questions for Client. Tone: direct, no fluff. Use the client's industry terminology where obvious. Flag any scope ambiguity as a risk. If timeline exceeds 8 weeks, require phased milestones.\n```\n\nFor status reports, each client gets a few-shot prompt with 3 examples of their preferred format. The agent learns the voice from those examples better than any style instruction.\n\n## Where It Broke (And How I Fixed It)\n\n**The invoice agent once sent a duplicate.** A Notion webhook fired twice during a brief API outage. The cron job picked up the same milestone ID both times. Fixed by adding idempotency keys (milestone ID + invoice date hash) to the Notion record before generation. Added a unique constraint in the SendGrid template ID. Zero duplicates since.\n\n**The code review agent flagged a false positive on bundle size.** A legitimate dependency upgrade added 6 KB gzipped. The agent blocked the PR. I added a \"budget override\" label that maintainers can apply to silence the check for that PR only\u2014auditable, not a bypass.\n\n**The status report agent hallucinated a Jira ticket.** It invented \"JIRA-1472\" because the prompt said \"include 3\u20135 completed items\" and only 2 were in \"Done\" that week. Fixed by adding a hard constraint: `Only reference tickets present in the provided JSON. If fewer than 3, say \"Light week\u2014focused on [X].\"` No hallucinations in 4 months.\n\n**Onboarding brief missed a compliance requirement.** A healthcare client needed HIPAA BAAs before data access. The agent didn't know because the Typeform didn't ask. Added a mandatory \"Regulatory/Compliance\" field to the intake form. The agent now flags it as a risk if blank.\n\n## What I Tell Clients Before They Sign\n\n1. **\"I use automation for repetitive deliverables\u2014status reports, invoices, first-pass code checks. You'll always get my eyes on strategy, architecture, and anything involving your users or revenue.\"** No one has objected.\n\n2. **\"If an agent makes an error, it's my error. I review every output.\"** This is in my MSA now",
         "slug": "freelancing-with-ai-agents"
@@ -297,17 +170,6 @@
         "slug": "online-earning-basics"
       }
     ],
-<<<<<<< Updated upstream
-    "bluesky": [
-      {
-        "topic": "Automation tips",
-        "content": "# Automation tips\n\n# Three Small Automations That Save Me Hours Each Week\n\nI run three lightweight automations that together shave roughly five hours off my weekly workload.\n\n1. **Zapier \u2192 Notion** \u2013 Every new Typeform entry triggers a Zap that creates a page in my Notion database, tags it by project, and adds a checklist of follow\u2011up tasks. Setup took about 30\u202fminutes and the Zap runs on the free tier (100 tasks/month).  \n2. **Cron\u2011driven DB dump** \u2013 A nightly `cron` job (`0 2 * * *`) runs a `pg_dump` script, compresses the output, and pushes it to an S3 bucket with lifecycle rules that keep the last 30 days. The script is 12 lines of Bash and costs pennies in storage.  \n3. **Python file\u2011renamer** \u2013 A 20\u2011line script watches a download folder, matches files against a regex (`^IMG_(\\d{4})`), and renames them to `project\u2011YYYY\u2011MM\u2011DD\u2011###.ext`. It runs via `systemd` timer every 15\u202fminutes.\n\n**Trade\u2011off:** The initial wiring (Zapier auth, cron syntax, systemd unit) took me ~2\u202fhours and occasional API rate\u2011limit errors on the Zapier side require a quick manual retry. After that, the system runs hands\u2011free.",
-        "slug": "automation-tips"
-      }
-    ],
-    "wordpress": [
-      {
-=======
     "wordpress": [
       {
         "topic": "Creator economy",
@@ -315,85 +177,10 @@
         "slug": "creator-economy"
       },
       {
->>>>>>> Stashed changes
         "topic": "How I Put a Content Pipeline on Autopilot",
         "content": "# How I Put a Content Pipeline on Autopilot\n\nA content pipeline fails for three reasons: topics run dry, drafts come out unfinished, and publishing depends on someone pressing a button. Here is the setup that fixed all three for me, in the order I would build it again.\n\nTopic supply comes first. I pull candidate topics from four free sources: news feeds, developer communities, search trends and platform-specific lists. Each source gets scored, duplicates get merged, and the top candidates rotate through the week. When everything returns empty, a small list of evergreen subjects fills the gap so the pipeline never idles.\n\nDraft quality needs a gate, not hope. Every generated article passes two checks: a completeness check that catches cut-off text and a review vote that rejects generic filler. Rejections are logged with a reason, and the topic goes on cooldown instead of being retried immediately. That one change ended the loop where the same bad draft kept regenerating all day.\n\nPublishing runs on fixed timers per platform. Articles go out on a schedule, short posts on a faster one, and each platform has its own rate limit so no account trips spam filters. A fingerprint of every published piece stays in a small state file, which makes duplicates nearly impossible.\n\nThe maintenance burden is lower than expected because everything logs itself. Skipped runs, failed posts, quota hits and review verdicts all land in one feed. Ten minutes of reading that feed replaces an hour of debugging.\n\nOne honest trade-off: automation makes it easy to publish more than your audience wants. Volume without variety reads like spam. I cap daily output per platform and force topic variety by rotating sources. Fewer, better posts outperform floods every time.\n\nIf you build this step by step, topics first, gate second, timers third, you get a pipeline that keeps writing while you handle the parts machines cannot: taste, judgment and the occasional rewrite.",
         "slug": "how-i-put-a-content-pipeline-on-autopilot"
       }
-<<<<<<< Updated upstream
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-15 18:33",
-    "spent": 18,
-    "queue_posts": 15,
-    "bank_posts": 0
-  },
-  "posting_pause": false,
-  "initial_fill_done": true,
-  "today": {
-    "date": "2026-12-15",
-    "counts": {
-      "report": 1,
-      "social": 1,
-      "article": 1,
-      "devto": 1,
-      "bluesky": 1,
-      "mastodon": 1,
-      "nostr": 1,
-      "hashnode": 1,
-      "pinterest": 1,
-      "medium": 1,
-      "telegram_channel": 1,
-      "affiliate_deals": 1,
-      "telegraph": 1,
-      "stars_paid_media": 1,
-      "wordpress": 1,
-      "buttondown": 1,
-      "star_subscriptions": 1,
-      "suggested_posts": 1,
-      "ads_revenue": 1,
-      "teepublic": 1,
-      "itchio": 1,
-      "apify": 1,
-      "rapidapi": 1,
-      "github_sponsors": 1,
-      "mini_app": 1
-    },
-    "posted": {
-      "devto": 1,
-      "bluesky": 1,
-      "telegram_channel": 1,
-      "telegraph": 1
-    },
-    "failed": {
-      "hashnode": 1,
-      "wordpress": 1
-    },
-    "draft": {
-      "buttondown": 1,
-      "teepublic": 1
-    },
-    "last_link": {
-      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3lm8",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4q3teslh62k",
-      "telegram_channel": "https://t.me/saanchitagents/23",
-      "telegraph": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-15-5"
-    },
-    "last_result_ts": {
-      "devto": "2026-12-15T18:36:45Z",
-      "bluesky": "2026-12-15T18:37:19Z",
-      "hashnode": "2026-12-15T18:42:48Z",
-      "telegram_channel": "2026-12-15T18:45:56Z",
-      "telegraph": "2026-12-15T18:51:05Z",
-      "wordpress": "2026-12-15T18:59:57Z",
-      "buttondown": "2026-12-15T19:03:02Z",
-      "teepublic": "2026-12-15T19:04:51Z"
-    }
-  },
-  "heartbeat": 1797359641.8655741,
-  "pending_reminders": {}
-=======
     ],
     "bluesky": [
       {
@@ -443,5 +230,4 @@
   },
   "posting_pause": false,
   "initial_fill_done": true
->>>>>>> Stashed changes
 }

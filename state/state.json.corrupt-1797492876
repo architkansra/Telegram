@@ -17,9 +17,6 @@
     "wordpress": 1797492857.4482265
   },
   "last_commit": null,
-<<<<<<< Updated upstream
-  "next_action": "Read CHECKPOINT.md pending section"
-=======
   "next_action": "Read CHECKPOINT.md pending section",
   "today": {
     "date": "2026-12-17",
@@ -158,5 +155,5 @@
   },
   "posting_pause": false,
   "initial_fill_done": true
->>>>>>> Stashed changes
+Stashed changes
 }

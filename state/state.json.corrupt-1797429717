@@ -27,9 +27,6 @@
     "mini_app": 1797429566.235842
   },
   "last_commit": null,
-<<<<<<< Updated upstream
-  "next_action": "Read CHECKPOINT.md pending section"
-=======
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Gujarat CM Inaugurates Gujarat AI Summit at GIFT City, Latest News - CMO Gujarat",
@@ -174,5 +171,5 @@
     "meta-launches-muse-ai-agent-in-india-days-after-booting-riva": 1797428919.774927,
     "burnham-warns-ai-led-cyber-attacks-could-target-bank-account": 1797429393.6930237
   }
->>>>>>> Stashed changes
+Stashed changes
 }
