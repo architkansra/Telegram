@@ -1,24 +1,3 @@
-<<<<<<< Updated upstream
-=======
-{"type": "error", "work": "managers", "detail": "report commit fail brain: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:32:12Z"}
-{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-17T02:33:51Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail managers: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:34:08Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T02:34:17Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T02:34:17Z"}
-{"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T02:34:54Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail hashnode_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:34:55Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail state: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:34:55Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail pinterest_design_pin: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:34:55Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail deal_radar: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:34:55Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail pages: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:34:55Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail master: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:34:55Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail watchdog: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:34:55Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail account_watcher: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:34:55Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail live_manager: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:34:55Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail suggestion_manager: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:34:55Z"}
-{"type": "error", "work": "auditor", "detail": "watchdog report missing: file bani hi nahi", "heal": "watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo", "ts": "2026-12-17T02:34:55Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail dev_to_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:35:42Z"}
->>>>>>> Stashed changes
 {"type": "error", "work": "managers", "detail": "report commit fail expiry: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:35:42Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail setup: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:35:42Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail auditor: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T02:35:42Z"}
@@ -363,7 +342,6 @@
 {"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-17T05:41:00Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T05:42:00Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft ignores 5 of the 8 research sources (Oracle, UN guidelines, US state lawsuits, 'I don't want your goddamn Claude output', and the general 'S - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T05:43:28Z"}
-<<<<<<< Updated upstream
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-17T05:43:30Z"}
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-17T05:43:30Z"}
 {"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T05:43:37Z"}
@@ -420,42 +398,3 @@
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-17T05:49:53Z"}
 {"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T05:50:00Z"}
 {"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T05:50:00Z"}
-=======
-=======
-=======
-{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-17T05:00:26Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-17T05:01:38Z"}
-{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-17T05:02:08Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T05:02:08Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T05:02:08Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-17T05:02:20Z"}
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T05:03:20Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T05:03:20Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-17T05:04:12Z"}
-{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-17T05:05:56Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T05:05:57Z"}
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-17T05:05:57Z"}
-{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-17T05:06:05Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-17T05:06:32Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-17T05:06:33Z"}
-{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-17T05:06:33Z"}
-{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-17T05:06:53Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-17T05:06:59Z"}
-{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate content: The phrase 'the key isn't the technology itself—it's how you integrate it into your workflow without losing the human element' appe - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T05:07:00Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T05:07:00Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T05:07:40Z"}
-{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('...because of') at the end, making it unusable as a final post.; Robotic/AI-sounding tone: Phrase - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T05:10:56Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-17T05:14:14Z"}
-{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article claims to be based on research from 8 specific sources (including GAO, WSJ, BBC, Medscape, etc.), but the content only vaguely references  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T05:14:44Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The post mentions 'EUV lithography' and 'geopolitical fragmentation' but fails to cite the specifi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T05:16:23Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('I focus'), making it unusable as a final post.; The connection between the research sources (e.g - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T05:19:15Z"}
-{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('At the internatio') without a conclusion, making it unusable as a final post.; Robotic/AI-sounding - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T05:21:48Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Factual error: The G20 summit in November 2026 was held in Rio de Janeiro, Brazil, but the draft implies a specific 'US-China pivot' narrative that fe - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T05:28:28Z"}
-{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The final content is a generic identity statement ('My task is to help people...') rather than a dev.to article derived from the provided research bri - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T05:31:01Z"}
-{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft fails to incorporate the majority of the provided research sources, specifically ignoring the critical context of the 'Semiconductor and AI  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T05:38:59Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content feels generic and robotic, lacking the specific, fresh insights expected from the provided research sources (e.g., specific details from t - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T05:41:34Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The draft is incomplete — cuts off mid-sentence at 'Creativity belongs in the' with no closure, making it unusable as a final post.; The research cite - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T05:45:04Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-17T05:48:40Z"}
->>>>>>> Stashed changes
