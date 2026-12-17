@@ -1,3 +1,11 @@
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2938 -> 4912 chars)", "ts": "2026-12-17T13:17:36Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T13:17:44Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T13:18:43Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T13:22:28Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Robotic or AI-sounding tone: The narrative voice feels synthetic and overly polished, lacking the gritty, specific anecd - usi waqt remake", "ts": "2026-12-17T13:22:28Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-17T13:22:47Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:22:47Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5043 -> 4896 chars)", "ts": "2026-12-17T13:23:18Z"}
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T13:23:49Z"}
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T13:24:13Z"}
 {"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete output: The draft cuts off mid-sentence ('reducing the \"') without a conclusion, making it unusable as a fina - usi waqt remake", "ts": "2026-12-17T13:24:52Z"}
@@ -316,7 +324,6 @@
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T14:52:35Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 1, bank total 5", "ts": "2026-12-17T14:55:14Z"}
 >>>>>>> Stashed changes
-<<<<<<< Updated upstream
 =======
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T14:45:51Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T14:45:51Z"}
@@ -331,70 +338,63 @@
 {"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Duplicate/recycled-feeling content: the opening anecdote about a lead-capture workflow is generic and resembles common f - usi waqt remake", "ts": "2026-12-17T14:56:34Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/30, queue total 2, bank total 1", "ts": "2026-12-17T14:57:17Z"}
 >>>>>>> Stashed changes
-{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-17T14:58:04Z"}
-{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-17T14:58:04Z"}
-{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-17T14:58:04Z"}
-{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-17T14:58:04Z"}
-{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-17T14:58:04Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T14:58:04Z"}
-{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-17T14:58:04Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T14:58:24Z"}
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-17T14:58:24Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-17T14:58:24Z"}
-{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-17T14:58:24Z"}
-{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-17T14:58:24Z"}
-{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-17T14:58:24Z"}
-{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-17T14:58:24Z"}
-{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 1/6", "ts": "2026-12-17T14:58:44Z"}
-{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 2/6", "ts": "2026-12-17T14:58:45Z"}
-{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 3/6", "ts": "2026-12-17T14:58:45Z"}
-{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-17T14:58:45Z"}
-{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-17T14:58:45Z"}
-{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-17T14:58:45Z"}
-{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 1/6", "ts": "2026-12-17T14:59:14Z"}
-{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-17T14:59:14Z"}
-{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-17T14:59:14Z"}
-{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-17T14:59:14Z"}
-=======
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T14:55:49Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T14:55:49Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T14:55:49Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T14:55:49Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4837 -> 2690 chars)", "ts": "2026-12-17T14:58:35Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T15:03:14Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3073 -> 3008 chars)", "ts": "2026-12-17T15:05:13Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T15:09:07Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The connection to the research is forced and superficial; mentioning South Korea's 'AI for All' initiative in a technica - usi waqt remake", "ts": "2026-12-17T15:11:40Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4690 -> 4648 chars)", "ts": "2026-12-17T15:12:38Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T15:13:02Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T15:13:54Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Recycled/Generic Content: The description relies on standard marketing fluff ('premier', 'zero friction', 'privacy-first - usi waqt remake", "ts": "2026-12-17T15:14:21Z"}
-{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T15:14:40Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T15:15:52Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T15:16:58Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 1, bank total 5", "ts": "2026-12-17T15:18:40Z"}
->>>>>>> Stashed changes
-{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-17T15:19:34Z"}
-{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-17T15:19:35Z"}
-{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-17T15:19:35Z"}
-{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-17T15:19:35Z"}
-{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-17T15:19:35Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T15:19:35Z"}
-{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-17T15:19:35Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T15:20:05Z"}
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-17T15:20:05Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-17T15:20:05Z"}
-{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-17T15:20:05Z"}
-{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-17T15:20:05Z"}
-{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-17T15:20:05Z"}
-{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-17T15:20:05Z"}
-{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 1/6", "ts": "2026-12-17T15:20:25Z"}
-{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 2/6", "ts": "2026-12-17T15:20:26Z"}
-{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 3/6", "ts": "2026-12-17T15:20:26Z"}
-{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-17T15:20:26Z"}
-{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-17T15:20:26Z"}
-{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-17T15:20:26Z"}
-{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 1/6", "ts": "2026-12-17T15:20:46Z"}
-{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-17T15:20:46Z"}
-{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-17T15:20:46Z"}
-{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-17T15:20:46Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-17T14:57:40Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $22,876 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,140 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,417 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $15,007 bacha, 2/1k, instagram,tiktok", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $13,522 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $12,812 bacha, 0.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $12,471 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $12,471 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,014 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $9,898 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $9,815 bacha, ⁦$0.80–$1.25⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $9,235 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $9,002 bacha, 2.25/1k, instagram,tiktok,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $8,905 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,390 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,612 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Canadian National Pickleball League — $2,266 bacha, 1.50/1k, instagram,tiktok,youtube [application required]", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClipLaunch — $1,894 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T14:57:41Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "21 campaigns live, 21 naye, 20 bade-budget", "ts": "2026-12-17T14:57:41Z"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja: 5 campaigns (clip chat=owner)", "ts": "2026-12-17T14:57:42Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T14:57:43Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T14:57:48Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T14:57:48Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T14:57:48Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T14:57:48Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): robotic; template-like; AI-generated", "ts": "2026-12-17T14:59:37Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): {\"verdict\": \"reject\", \"issues\": [\"Clickbait-style phrasing ('Turns out', 'secret", "ts": "2026-12-17T15:00:29Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): The draft ignores 7 out of 8 provided research briefs, failing to reflect the br", "ts": "2026-12-17T15:02:12Z"}
+{"type": "runs", "id": "tick budget se kata (420s): article — agli cycle me wahi se continue", "work": "tick budget se kata (420s): article — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-17T15:09:53Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: What is ‘AI for All’, South Korea’s free alternati - 6h window, sab content works isko use karenge", "ts": "2026-12-17T15:09:53Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2190 -> 2182 chars)", "ts": "2026-12-17T15:10:04Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The article claims 'AI for All' hosts open-source models like Llama and proprietary models like Gemini, which is factual - usi waqt remake", "ts": "2026-12-17T15:12:26Z"}
+{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T15:12:46Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T15:12:46Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5190 -> 5050 chars)", "ts": "2026-12-17T15:13:33Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Duplicate content: The phrase 'genuinely free, government-backed alternative' is recycled from the research brief's desc - usi waqt remake", "ts": "2026-12-17T15:15:50Z"}
+{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T15:16:20Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T15:16:20Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1968 -> 1869 chars)", "ts": "2026-12-17T15:16:29Z"}
+{"type": "runs", "id": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "work": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-17T15:16:53Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T15:16:53Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3760 -> 3581 chars)", "ts": "2026-12-17T15:17:14Z"}
+{"type": "post_gate_remake", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate reject: Robotic and AI-sounding tone: Phrases like 'Here’s what I’ve found after testing it against the current landscape' and ' - usi waqt remake", "ts": "2026-12-17T15:18:51Z"}
+{"type": "polish_empty", "id": "bluesky", "work": "bluesky", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T15:19:00Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T15:19:00Z"}
+{"type": "post_gate_remake", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate reject: Generic filler: The post describes 'AI for All' as a 'free alternative to ChatGPT' and mentions 'local language optimiza - usi waqt remake", "ts": "2026-12-17T15:20:02Z"}
+{"type": "polish_empty", "id": "bluesky", "work": "bluesky", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T15:20:51Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T15:20:51Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2716 -> 2297 chars)", "ts": "2026-12-17T15:21:01Z"}
+{"type": "post_gate_remake", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate reject: Major factual hallucination: The draft claims IBM Research says its models use transformers similar to OpenAI and that I - usi waqt remake", "ts": "2026-12-17T15:21:55Z"}
+{"type": "polish_empty", "id": "bluesky", "work": "bluesky", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T15:22:12Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T15:22:12Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2929 -> 2478 chars)", "ts": "2026-12-17T15:22:23Z"}
+{"type": "runs", "id": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "work": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-17T15:22:48Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 20 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 20 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-17T15:22:48Z"}
+{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-17T15:22:48Z"}
