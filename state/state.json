@@ -2,55 +2,14 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
   "last_run": {
-    "devto": 1797483649.3170655,
-    "bluesky": 1797483649.3170655,
-    "mastodon": 1797483649.3170655,
-    "nostr": 1797483649.3170655,
-    "hashnode": 1797483649.3170655,
-    "pinterest": 1797483649.3170655,
-    "medium": 1797483666.8844655,
-    "telegram_channel": 1797483666.8844655,
-    "affiliate_deals": 1797483666.8844655,
-    "telegraph": 1797483666.8844655,
-    "stars_paid_media": 1797483666.8844655,
-    "wordpress": 1797483666.8844655,
-    "buttondown": 1797483684.6801212,
-    "star_subscriptions": 1797483684.6801212,
-    "suggested_posts": 1797483684.6801212,
-    "ads_revenue": 1797483684.6801212,
-    "teepublic": 1797483684.6801212,
-    "itchio": 1797483684.6801212,
-    "apify": 1797483707.0109148,
-    "rapidapi": 1797483707.0109148,
-    "github_sponsors": 1797483707.0109148,
-    "mini_app": 1797483707.0109148
+    "devto": 1797484956.789752,
+    "bluesky": 1797484956.789752,
+    "mastodon": 1797484956.789752,
+    "nostr": 1797484956.789752,
+    "hashnode": 1797484956.789752,
+    "pinterest": 1797484956.789752
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section"
-=======
-  "last_run": {},
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "Semiconductor and AI Revolution - Press Information Bureau",
-    "until": 1797505240.8565145,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph"
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-17 05:21",
-    "spent": 3,
-    "queue_posts": 0,
-    "bank_posts": 6
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
->>>>>>> Stashed changes
 }
