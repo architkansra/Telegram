@@ -1,184 +1,3 @@
-<<<<<<< Updated upstream
-=======
-{"type": "message", "id": "261215-145037-85de", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: AI agents", "ok": true, "detail": "", "ts": "2026-12-15T14:50:37Z"}
-{"type": "requirement_skip", "id": "mastodon", "work": "mastodon", "detail": "secrets missing: MASTODON_TOKEN", "ts": "2026-12-15T14:50:39Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:41Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:41Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:50:51Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:51:11Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:51:11Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:51:21Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:51:41Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T14:51:42Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T14:51:52Z"}
->>>>>>> Stashed changes
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:52:12Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T14:52:12Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T14:52:22Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:52:42Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T14:52:42Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T14:52:53Z"}
-{"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T14:53:13Z"}
-{"type": "bank_publish", "id": "hashnode", "work": "hashnode", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Developer productivity with AI", "ts": "2026-12-15T14:53:15Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:53:15Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:53:15Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:53:25Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-15T14:53:45Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-15T14:53:45Z"}
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Developer productivity with AI", "ts": "2026-12-15T14:53:45Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-145345-dev", "ts": "2026-12-15T14:53:46Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-145352-dev", "ts": "2026-12-15T14:53:53Z"}
-{"type": "message", "id": "261215-145405-f284", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: Developer productivity with AI", "ok": true, "detail": "", "ts": "2026-12-15T14:54:05Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-15T14:54:07Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-15T14:54:08Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:54:10Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:54:10Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:54:20Z"}
-{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-15T14:54:40Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:54:41Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:54:51Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:55:11Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T14:55:11Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T14:55:21Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:55:41Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T14:55:41Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T14:55:51Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:56:11Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T14:56:11Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T14:56:21Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T14:56:42Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Q&A: How close is AI to helping criminals expose y", "ts": "2026-12-15T14:56:42Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Q&A: How close is AI to helping criminals expose y", "ts": "2026-12-15T14:56:52Z"}
-{"type": "gate_bridge_stop", "id": "telegram_channel", "work": "telegram_channel", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T14:57:12Z"}
-{"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: 3 Automation Habits That Compound Like Interest", "ts": "2026-12-15T14:57:12Z"}
-{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-15T14:57:13Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/20 (auth-wall, status-only ok)", "ts": "2026-12-15T14:57:15Z"}
-{"type": "platform_ok", "id": "telegram_channel", "work": "telegram_channel", "detail": "https://t.me/saanchitagents/20", "ts": "2026-12-15T14:57:15Z"}
-{"type": "message", "id": "261215-145715-6e2a", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: 3 Automation Habits That Compound Like Interest", "ok": true, "detail": "", "ts": "2026-12-15T14:57:16Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:57:18Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T14:57:28Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-15T14:58:50Z"}
-{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:00:52Z"}
-{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: Even AI agents get distracted by video games, study finds - ) - post BLOCK", "ts": "2026-12-15T15:00:52Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Even AI agents get distracted by video games, stud", "ts": "2026-12-15T15:00:52Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Even AI agents get distracted by video games, stud", "ts": "2026-12-15T15:00:52Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:00:52Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T15:00:52Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T15:01:02Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:01:22Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T15:01:22Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T15:01:32Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:01:53Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Q&A: How close is AI to helping criminals expose y", "ts": "2026-12-15T15:01:53Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Q&A: How close is AI to helping criminals expose y", "ts": "2026-12-15T15:02:03Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:02:23Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: ‘Unmasking Umar Khalid’ turns police allegations i", "ts": "2026-12-15T15:02:23Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: ‘Unmasking Umar Khalid’ turns police allegations i", "ts": "2026-12-15T15:02:33Z"}
-{"type": "gate_bridge_stop", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T15:02:53Z"}
-{"type": "bank_publish", "id": "telegraph", "work": "telegraph", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Passive Income Systems: An Honest Map of What Runs", "ts": "2026-12-15T15:02:55Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Dangerous AI incident could be weeks away, warns A - 6h window, sab content works isko use karenge", "ts": "2026-12-15T15:02:55Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:02:55Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:03:05Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: Passive income systems (posting nahi rukegi)", "ts": "2026-12-15T15:03:25Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Passive income systems", "ts": "2026-12-15T15:03:25Z"}
-{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: Passive Income Systems: An Honest Map of What Runs Itself", "ts": "2026-12-15T15:03:25Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-15-2 (8/8 keywords, 2796 chars)", "ts": "2026-12-15T15:03:28Z"}
-{"type": "platform_ok", "id": "telegraph", "work": "telegraph", "detail": "https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-Itself-12-15-2", "ts": "2026-12-15T15:03:28Z"}
-{"type": "message", "id": "261215-150328-0d0e", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegraph article: Passive Income Systems: An Honest Map of What Runs Itself", "ok": true, "detail": "", "ts": "2026-12-15T15:03:28Z"}
-{"type": "campaign_join", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:03:30Z"}
-{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:03:30Z"}
-{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:03:40Z"}
-{"type": "bank_publish", "id": "wordpress", "work": "wordpress", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Creator economy", "ts": "2026-12-15T15:04:02Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:04:02Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:04:02Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:04:13Z"}
-{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: How I Put a Content Pipeline on Autopilot (posting nahi rukegi)", "ts": "2026-12-15T15:04:33Z"}
-{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): How I Put a Content Pipeline on Autopilot", "ts": "2026-12-15T15:04:33Z"}
-{"type": "drafted", "id": "wordpress", "work": "wordpress", "detail": "WordPress post: Creator economy", "ts": "2026-12-15T15:04:33Z"}
-{"type": "post_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 1/3: WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-150433-c", "ts": "2026-12-15T15:04:34Z"}
-{"type": "post_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-150439-c", "ts": "2026-12-15T15:04:41Z"}
-{"type": "message", "id": "261215-150452-e81c", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): WordPress post: Creator economy", "ok": true, "detail": "", "ts": "2026-12-15T15:04:53Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:04:54Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:04:54Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:05:05Z"}
-{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-15T15:05:25Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:05:25Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:05:35Z"}
-{"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:05:55Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T15:05:55Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T15:06:05Z"}
-{"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:06:25Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T15:06:25Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T15:06:36Z"}
-{"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:06:56Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Q&A: How close is AI to helping criminals expose y", "ts": "2026-12-15T15:06:56Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Q&A: How close is AI to helping criminals expose y", "ts": "2026-12-15T15:07:06Z"}
-{"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:07:26Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: ‘Unmasking Umar Khalid’ turns police allegations i", "ts": "2026-12-15T15:07:26Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: ‘Unmasking Umar Khalid’ turns police allegations i", "ts": "2026-12-15T15:07:36Z"}
-{"type": "gate_bridge_stop", "id": "buttondown", "work": "buttondown", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T15:07:56Z"}
-{"type": "drafted", "id": "buttondown", "work": "buttondown", "detail": "Newsletter issue: The Evergreen Weekly: Automation Ideas That Do Not Expire", "ts": "2026-12-15T15:07:56Z"}
-{"type": "message", "id": "261215-150758-0bfb", "target": "6168543054", "title": "📝 Draft ready (review karo): Newsletter issue: The Evergreen Weekly: Automation Ideas That Do Not Expire", "ok": true, "detail": "", "ts": "2026-12-15T15:07:58Z"}
-{"type": "campaign_join", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:08:00Z"}
-{"type": "draft_retry", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:08:00Z"}
-{"type": "draft_retry", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:08:11Z"}
-{"type": "draft_retry", "id": "suggested_posts", "work": "suggested_posts", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:08:33Z"}
-{"type": "draft_retry", "id": "suggested_posts", "work": "suggested_posts", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:08:43Z"}
-{"type": "draft_retry", "id": "ads_revenue", "work": "ads_revenue", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:09:05Z"}
-{"type": "draft_retry", "id": "ads_revenue", "work": "ads_revenue", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:09:15Z"}
-{"type": "teepublic_batch", "id": "teepublic", "work": "teepublic", "detail": "4 designs: Dangerous AI incident could be weeks awa ...", "ts": "2026-12-15T15:09:37Z"}
-{"type": "drafted", "id": "teepublic", "work": "teepublic", "detail": "TeePublic design x4", "ts": "2026-12-15T15:09:37Z"}
-{"type": "message", "id": "261215-150950-8b1c", "target": "6168543054", "title": "📝 Draft ready (review karo): TeePublic design x4", "ok": true, "detail": "", "ts": "2026-12-15T15:09:50Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:09:52Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:10:02Z"}
-{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:10:22Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T15:10:23Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: The singularity has started: evidence for the majo", "ts": "2026-12-15T15:10:33Z"}
-{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:10:53Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T15:10:53Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI is a good scientific tool – no more, but also n", "ts": "2026-12-15T15:11:03Z"}
-{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:11:23Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Q&A: How close is AI to helping criminals expose y", "ts": "2026-12-15T15:11:23Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Q&A: How close is AI to helping criminals expose y", "ts": "2026-12-15T15:11:33Z"}
-{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-15T15:11:53Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: ‘Unmasking Umar Khalid’ turns police allegations i", "ts": "2026-12-15T15:11:53Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: ‘Unmasking Umar Khalid’ turns police allegations i", "ts": "2026-12-15T15:12:04Z"}
-{"type": "gate_bridge_stop", "id": "itchio", "work": "itchio", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-15T15:12:24Z"}
-{"type": "draft_retry", "id": "apify", "work": "apify", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:12:25Z"}
-{"type": "draft_retry", "id": "apify", "work": "apify", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:12:36Z"}
-{"type": "draft_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:12:58Z"}
-{"type": "draft_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:13:08Z"}
-{"type": "draft_retry", "id": "github_sponsors", "work": "github_sponsors", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:13:30Z"}
-{"type": "draft_retry", "id": "github_sponsors", "work": "github_sponsors", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:13:40Z"}
-{"type": "draft_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 2/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:14:02Z"}
-{"type": "draft_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 3/3: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:14:12Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T15:14:32Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T15:14:32Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T15:14:32Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-15T15:17:07Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1127 chars, full 11140 archived)", "ts": "2026-12-15T15:17:13Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-W", "ts": "2026-12-15T15:20:36Z"}
-{"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "matching full article nahi mila - repair skip", "ts": "2026-12-15T15:20:36Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-aut", "ts": "2026-12-15T15:20:42Z"}
-{"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "repeat-flag auto-delete: deleted @saanchitagents/20", "ts": "2026-12-15T15:20:47Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-15T15:37:55Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T15:37:55Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T15:37:55Z"}
-{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: Dangerous AI incident could be weeks away, warns A", "ts": "2026-12-15T15:37:55Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5309 -> 4167 chars)", "ts": "2026-12-15T15:38:23Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:40:06Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:41:12Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:42:59Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:43:57Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:45:03Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:45:47Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-15T15:45:52Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Freelancing with AI agents", "ts": "2026-12-15T15:45:52Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:46:45Z"}
-{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:46:55Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-15T15:46:55Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): AI tools for passive income", "ts": "2026-12-15T15:46:55Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:47:46Z"}
 {"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:48:24Z"}
 {"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:48:53Z"}
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-15T15:49:51Z"}
@@ -427,3 +246,155 @@
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T00:11:07Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/30, queue total 3, bank total 6", "ts": "2026-12-17T00:11:07Z"}
 >>>>>>> Stashed changes
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-17T00:11:16Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $31,267 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,148 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,705 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $17,560 bacha, 0.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $15,421 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $14,060 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $13,474 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,421 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $10,097 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $10,063 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $9,096 bacha, 2.25/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,498 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $4,462 bacha, 1.25/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,629 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Canadian National Pickleball League — $2,266 bacha, 1.50/1k, instagram,tiktok,youtube [application required]", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClipLaunch — $1,963 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,440 bacha, 1.50/1k, tiktok", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClipMatrix — $1,000 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T00:11:17Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 22 naye, 19 bade-budget", "ts": "2026-12-17T00:11:17Z"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja: 5 campaigns", "ts": "2026-12-17T00:11:18Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "14 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 10}", "ts": "2026-12-17T00:11:19Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T00:11:19Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T00:11:19Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T00:11:19Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T00:11:19Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): The draft is completely disconnected from the provided research brief, which foc", "ts": "2026-12-17T00:11:38Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Incorrect settlement amount: states $170M while sources indicate $1 billion; Out", "ts": "2026-12-17T00:12:04Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): Fabricates '$170M' comparison not present in any source; Invents 'EU AI Act enfo", "ts": "2026-12-17T00:12:58Z"}
+{"type": "post_gate_remake", "id": "blog_article", "work": "blog_article", "detail": "final gate reject: Complete mismatch between research sources and article content — the 8 research sources cover Google's $1B FTC settlemen - usi waqt remake", "ts": "2026-12-17T00:20:27Z"}
+{"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-17T00:20:54Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: EXCLUSIVE: Google to pay $1 billion, let schools o - 6h window, sab content works isko use karenge", "ts": "2026-12-17T00:20:54Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3960 -> 3270 chars)", "ts": "2026-12-17T00:21:15Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The article claims the settlement was 'first reported by Reuters and confirmed by the BBC, NPR, and Google's own blog,'  - usi waqt remake", "ts": "2026-12-17T00:23:18Z"}
+{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:23:41Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T00:23:41Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2326 -> 2219 chars)", "ts": "2026-12-17T00:23:55Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Duplicate/recycled-feeling content – the article repeats generic statements about FTC settlements and AI controls withou - usi waqt remake", "ts": "2026-12-17T00:25:08Z"}
+{"type": "gate_bridge_pass", "id": "devto", "work": "devto", "detail": "attempt 2/5 pe pass - queue ka rasta khul gaya", "ts": "2026-12-17T00:25:20Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T00:25:20Z"}
+{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-17T00:25:20Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3b0h (8/8 keywords, 3795 chars)", "ts": "2026-12-17T00:25:22Z"}
+{"type": "platform_ok", "id": "devto", "work": "devto", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3b0h", "ts": "2026-12-17T00:25:22Z"}
+{"type": "message", "id": "261217-002522-6e94", "target": "6168543054", "title": "✅ Manager approved + auto-posted: dev.to article: My Zero-Cost AI Automation Stack (Free Tiers Only)", "ok": true, "detail": "", "ts": "2026-12-17T00:25:22Z"}
+{"type": "bank_publish", "id": "bluesky", "work": "bluesky", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): AI agents", "ts": "2026-12-17T00:25:22Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T00:25:22Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4260 -> 3541 chars)", "ts": "2026-12-17T00:25:46Z"}
+{"type": "post_gate_remake", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate reject: The draft ignores key research sources: it omits the Amazon AI toy recall (Mashable) and the geopolitical context of Tru - usi waqt remake", "ts": "2026-12-17T00:28:12Z"}
+{"type": "polish_empty", "id": "bluesky", "work": "bluesky", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:28:53Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T00:28:53Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2740 -> 3919 chars)", "ts": "2026-12-17T00:29:14Z"}
+{"type": "post_gate_remake", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate reject: Hallucinated technical details: The draft claims specific navigation paths ('Settings → AI & Data → AI Mode') and a '10% - usi waqt remake", "ts": "2026-12-17T00:29:31Z"}
+{"type": "gate_bridge_pass", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/5 pe pass - queue ka rasta khul gaya", "ts": "2026-12-17T00:29:55Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T00:29:55Z"}
+{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: AI agents", "ts": "2026-12-17T00:29:55Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4t7yuissu26 (8/8 keywords, 557 chars)", "ts": "2026-12-17T00:29:57Z"}
+{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4t7yuissu26", "ts": "2026-12-17T00:29:57Z"}
+{"type": "message", "id": "261217-002957-5ca5", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: AI agents", "ok": true, "detail": "", "ts": "2026-12-17T00:29:58Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T00:29:58Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4451 -> 4451 chars)", "ts": "2026-12-17T00:30:53Z"}
+{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T00:32:41Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2122 -> 1827 chars)", "ts": "2026-12-17T00:32:48Z"}
+{"type": "post_gate_remake", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate reject: The content is a long-form article, not a Mastodon post (character limit exceeded, lacks thread structure or concise sum - usi waqt remake", "ts": "2026-12-17T00:34:28Z"}
+{"type": "polish_empty", "id": "mastodon", "work": "mastodon", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:34:37Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T00:34:37Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3893 -> 3725 chars)", "ts": "2026-12-17T00:35:24Z"}
+{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T00:35:53Z"}
+{"type": "gate_bridge_pass", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/5 pe pass - queue ka rasta khul gaya", "ts": "2026-12-17T00:35:53Z"}
+{"type": "ready_queue_fill", "id": "mastodon", "work": "mastodon", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Google to pay record $1bn over 'pushing' AI tools ", "ts": "2026-12-17T00:35:53Z"}
+{"type": "drafted", "id": "mastodon", "work": "mastodon", "detail": "Mastodon post: EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters", "ts": "2026-12-17T00:35:53Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://mastodon.social/@Sanchitkansra_1/117798846702406243 (3/8 keywords, 234 chars)", "ts": "2026-12-17T00:35:55Z"}
+{"type": "message", "id": "261217-003555-4a3b", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Mastodon post: EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in ", "ok": true, "detail": "", "ts": "2026-12-17T00:35:55Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T00:35:55Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4990 -> 4941 chars)", "ts": "2026-12-17T00:36:46Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T00:36:46Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T00:36:46Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T00:36:46Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T00:36:46Z"}
+{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: Duplicate or recycled-feeling content – the language mirrors typical press‑release boilerplate and repeats generic state - usi waqt remake", "ts": "2026-12-17T00:38:20Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2805 -> 5561 chars)", "ts": "2026-12-17T00:39:17Z"}
+{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: The content is heavily generic and reads like a standard AI summary rather than a specific Nostr post; it lacks the 'hum - usi waqt remake", "ts": "2026-12-17T00:41:20Z"}
+{"type": "polish_empty", "id": "nostr", "work": "nostr", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:41:26Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T00:41:26Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4313 -> 4217 chars)", "ts": "2026-12-17T00:41:55Z"}
+{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: Incomplete output: The text cuts off mid-sentence ('...in th') at the end, making it unusable as a final post.; Robotic/ - usi waqt remake", "ts": "2026-12-17T00:42:39Z"}
+{"type": "polish_empty", "id": "nostr", "work": "nostr", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:42:47Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T00:42:47Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4574 -> 4586 chars)", "ts": "2026-12-17T00:43:28Z"}
+{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: The draft is incomplete and cuts off mid-sentence ('Keep an eye on an'), making it unusable as a final post.; The conten - usi waqt remake", "ts": "2026-12-17T00:44:11Z"}
+{"type": "polish_empty", "id": "nostr", "work": "nostr", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:44:18Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T00:44:18Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3001 -> 2923 chars)", "ts": "2026-12-17T00:45:05Z"}
+{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: Recycled/Outdated Research: The core news (Google's $1B settlement and Amazon's toy removal) is from December 2023/2024, - usi waqt remake", "ts": "2026-12-17T00:45:31Z"}
+{"type": "polish_empty", "id": "nostr", "work": "nostr", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:45:59Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T00:45:59Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2657 -> 1383 chars)", "ts": "2026-12-17T00:46:22Z"}
+{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: Duplicate/recycled content: The DeepSeek model description (Issue 1) reuses phrasing from prior AI regulatory coverage ( - usi waqt remake", "ts": "2026-12-17T00:52:37Z"}
+{"type": "polish_empty", "id": "nostr", "work": "nostr", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:53:02Z"}
+{"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-17T00:53:02Z"}
+{"type": "drafted", "id": "nostr", "work": "nostr", "detail": "Nostr post: EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters", "ts": "2026-12-17T00:53:02Z"}
+{"type": "message", "id": "261217-005315-7734", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Nostr post: EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC", "ok": true, "detail": "", "ts": "2026-12-17T00:53:16Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 18 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 18 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: brains ne approve nahi kiya (topic: Dangerous AI incident could be weeks away, warns PM - BBC) - post BLOCK", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: broken - The post text cuts off abruptly at the end with 'Start with two platforms, n', indicating it is i", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: broken - The post text ends abruptly with 'Start with two platforms, n' without completing the sentence or", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><htm", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-130836-developer-productivity-", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI is a good scientific tool – no more, but also no less - A) - post BLOCK", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: live manager: broken - The post ends abruptly mid-sentence ('Pick one category, run it for ninety') without a conclusion", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: live manager: broken - The post cuts off abruptly at the end with 'run it for ninety' without completing the sentence or", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-131621-creator-economy.md", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: Why We Will Not Publish AI Writing - The New Atlantis) - post BLOCK", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: broken - Post consists solely of an iframe script tag with no visible text content or context for the read", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: robotic - The post reads like a generic bot description ('100% hands-free system', 'automated earning') ra", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "unknown fail: brains ne approve nahi kiya (topic: Even AI agents get distracted by video games, study finds - ) - post BLOCK", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: synap: HTTP 402", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: watchdog stale: 51 min", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "state", "work": "state", "detail": "unknown fail: state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "expiry", "work": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MEDIUM_TOKEN for work medium", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MASTODON_TOKEN for work mastodon", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post gate dono baar reject: Unsubstantiated performance claims (4K video in 30 ms, 3D meshes in under 5 sec) not ", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: The Third Cup Has a New Door: Now on GitHub", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "reminder", "work": "reminder", "detail": "unknown fail: pending_manual.json CORRUPT - salvage ok: Expecting property name enclosed in double quotes: line 4 column 1 (char 21)", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: bot 5h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: GitHub Actions 24h me failed runs: 0 ok / 0 fail / 26 cancel (24h) - 🔴 koi run success nahi hua", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: bot DEAD (koi heartbeat nahi - state file missing/broken)", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "radar", "work": "radar", "detail": "unknown fail: source devto fail: list index out of range", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The draft ignores 5", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The research sources (OpenAI, Amazon, ElevenLabs, DeepSeek, EU bans, et", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content is generic filler rather than research-based: The draft focuses", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The draft cites 'Google to pay $1 billion..", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: appsumo: non-200 (404) - is run me skip", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: producthunt: non-200 (403) - is run me skip", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The opening paragraph repeats the same clai", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The article relies heavily on standard pres", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "bluesky_post", "work": "bluesky_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('Com') in the fina", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "mastodon_post", "work": "mastodon_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The headline and first sentence are nearly ", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "nostr_post", "work": "nostr_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft claims to be based on 8 specific research sources but fails t", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "nostr_post", "work": "nostr_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('...in th') at the ", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "nostr_post", "work": "nostr_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('Keep an eye on an'", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: overrides commit fail: NameError: name 're' is not defined", "ts": "2026-12-17T00:53:16Z"}
+{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "16 pending items remind kiye", "ts": "2026-12-17T00:53:37Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T00:53:41Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1155 chars, full 12384 archived)", "ts": "2026-12-17T00:53:44Z"}
