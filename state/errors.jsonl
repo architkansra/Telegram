@@ -1,20 +1,3 @@
-{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-17T14:47:01Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T14:47:02Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T14:47:33Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-17T14:47:33Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-17T14:47:37Z"}
-{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-17T14:47:38Z"}
-{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-17T14:47:40Z"}
-{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-17T14:47:40Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T14:47:40Z"}
-{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-17T14:47:54Z"}
-{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T14:47:54Z"}
-{"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-17T14:47:54Z"}
-{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-17T14:48:34Z"}
-{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-17T14:48:34Z"}
-{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-17T14:48:35Z"}
-{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-17T14:48:44Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-17T14:48:45Z"}
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-17T14:49:13Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in the final paragraph ('...where technology, policy, infrastructure, a'), making it unusable as a  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T14:53:17Z"}
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-17T14:57:33Z"}
@@ -398,3 +381,20 @@
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T22:41:08Z"}
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T22:41:08Z"}
 {"type": "error", "work": "github_sponsors", "detail": "live manager: duplicate - The post is a verbatim copy of the suggested post from telegra.ph, including repeated title lines and identical content.", "heal": "delete", "ts": "2026-12-17T22:41:15Z"}
+{"type": "error", "work": "managers", "detail": "manager dev_to_article run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
+{"type": "error", "work": "managers", "detail": "manager state run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
+{"type": "error", "work": "managers", "detail": "manager ig_poster run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
+{"type": "error", "work": "managers", "detail": "manager yt_poster run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
+{"type": "error", "work": "managers", "detail": "manager social run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
+{"type": "error", "work": "managers", "detail": "manager bluesky_post run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
+{"type": "error", "work": "managers", "detail": "manager pinterest_design_pin run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
+{"type": "error", "work": "managers", "detail": "manager wrong_platform run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
+{"type": "error", "work": "managers", "detail": "manager report run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
+{"type": "error", "work": "managers", "detail": "manager runs run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
+{"type": "error", "work": "devto", "detail": "account watcher: published link dead/nahi khul raha (HTTP 404): https://dev.to/saanchit_kannsra_bbc5b7df/ai-tools-for-passive-income-33a5", "heal": "post delete/fix karo - agli cycle repost karegi", "ts": "2026-12-17T22:42:12Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T22:42:13Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T22:42:14Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-17T22:42:14Z"}
+{"type": "error", "work": "telegram_channel", "detail": "live manager: broken - Only a script tag with no meaningful content, garbled and incomplete.", "heal": "Replace with proper post content about HSBC preventing AI agents from accessing customer accounts.", "ts": "2026-12-17T22:42:24Z"}
+{"type": "error", "work": "telegraph", "detail": "live manager: off_topic - Content discusses Microsoft AI 'neuralese' while the work's campaign is about HSBC preventing AI agents from accessing customer accounts.", "heal": "Replace the post with a new article about HSBC preventing AI agents from accessing customer accounts.", "ts": "2026-12-17T22:42:31Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T22:42:55Z"}
