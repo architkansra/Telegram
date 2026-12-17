@@ -522,8 +522,41 @@ async def resolve_and_reply(query, action: str, proposal_id: str, bot) -> None:
 async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     query = update.callback_query
     try:
-        action, proposal_id = query.data.split(":", 1)
-        await resolve_and_reply(query, action, proposal_id, context.bot)
+        action, target_id = query.data.split(":", 1)
+    except Exception:
+        logging.exception("button press fail")
+        return
+    if action in ("crjoin", "crskip"):
+        if not _is_owner_press(query):
+            _reject_stranger_button(query)
+            try:
+                await query.answer("\U0001f512 Sirf owner select kar sakta hai", show_alert=False)
+            except Exception:
+                pass
+            return
+        import campaign_radar as campaign_radar_mod
+
+        try:
+            reply = campaign_radar_mod.handle_button(target_id, action == "crjoin")
+            await query.answer()
+            if query.message is not None:
+                try:
+                    await query.edit_message_reply_markup(reply_markup=None)
+                except Exception:
+                    pass
+                await context.bot.send_message(chat_id=query.message.chat_id, text=reply)
+        except Exception as exc:
+            logging.exception("campaign button fail")
+            import errorbox
+
+            errorbox.record_error(
+                "campaign_radar",
+                f"button fail ({action}): {type(exc).__name__}: {str(exc)[:120]}",
+                heal="digest agli cycle me dobara aayega",
+            )
+        return
+    try:
+        await resolve_and_reply(query, action, target_id, context.bot)
     except Exception as exc:
         logging.exception("button press fail")
         import errorbox

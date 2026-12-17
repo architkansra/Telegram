@@ -5120,3 +5120,15 @@ Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
 **Fix**: har agent tick ab `asyncio.wait_for(tick, min(remaining, BOT_TICK_BUDGET_SEC=420))` — per-agent max 7 min cap. Timeout pe clean event ("tick budget se kata: <agent>") + agli cycle wahi agent dobara (overdue). Cycle deadline (25 min) ab asli me kaam karega.
 
 **Tests**: compile ✅, structure assert ✅ (wait_for → TimeoutError branch → generic).
+
+## R257 — JOIN TRACKING (Yes/No buttons on digest)
+
+**User flow final**: digest ab ✅/➖ buttons ke saath aata hai (per campaign row: "✅ Brand · Title" = crjoin:<id>, "➖" = crskip:<id>). Site pe join karke button dabao → bot record karta hai.
+
+**Naya in campaign_radar.py**: `_keyboard()` (InlineKeyboard, ImportError pe None — sandbox-safe), `state["recent"]` cache (60 campaigns, brand/title/rate/budget/join_url/sources), `joined.jsonl` (pipeline targets ledger), `joined_campaigns()`, `handle_button(cid, joined)` — duplicate-join safe, skip list, unknown-id guard. Digest footer: "Site pe JOIN karo, phir ✅ dabao".
+
+**main.py on_button**: crjoin/crskip intercept (owner-check `_is_owner_press` wala hi), reply edit-markup none + confirmation message.
+
+**Live test**: 20 recent cached, JOIN → joined.jsonl 1 entry (Clipping Culture Spyro), duplicate safe, skip recorded, unknown guard — sab PASS.
+
+**Pipeline targets = joined.jsonl.** Part C ka clipper (ffmpeg) + YT/IG official-API posting inhi targets pe chalega — tokens user dene pe.

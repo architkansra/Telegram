@@ -22,6 +22,7 @@ import config
 STATE_DIR = os.path.join(config.STATE_DIR, "campaign_radar")
 RULES_DIR = os.path.join(STATE_DIR, "rules")
 STATE_PATH = os.path.join(STATE_DIR, "state.json")
+JOINED_PATH = os.path.join(STATE_DIR, "joined.jsonl")
 DIGEST_MAX = 5
 DIGEST_COOLDOWN_MIN = 180
 MIN_BUDGET_USD = 500.0
@@ -132,8 +133,70 @@ def _digest(camps: list[dict], extra: int) -> str:
     if extra:
         parts.append(f"+ {extra} aur bache — contentrewards.com/campaigns pe dekho")
         parts.append("")
-    parts.append("Join karne ke baad bolo — clips ka plan banega.")
+    parts.append("Site pe JOIN karo, phir neeche ✅ dabao — clip+post pipeline start ho jayegi.")
     return "\n".join(parts)
+
+
+def _keyboard(camps: list[dict]):
+    try:
+        from telegram import InlineKeyboardButton, InlineKeyboardMarkup
+    except ImportError:
+        return None
+    rows = []
+    for c in camps:
+        label = f"{c['brand'][:18]} · {(c['title'] or c['id'][:8])[:18]}"
+        rows.append([
+            InlineKeyboardButton(f"✅ {label}", callback_data=f"crjoin:{c['id']}"),
+            InlineKeyboardButton("➖", callback_data=f"crskip:{c['id']}"),
+        ])
+    return InlineKeyboardMarkup(rows)
+
+
+def _append_joined(entry: dict) -> None:
+    try:
+        os.makedirs(STATE_DIR, exist_ok=True)
+        with open(JOINED_PATH, "a", encoding="utf-8") as handle:
+            handle.write(json.dumps(entry) + "\n")
+    except OSError:
+        pass
+
+
+def joined_campaigns() -> list[dict]:
+    try:
+        with open(JOINED_PATH, encoding="utf-8") as handle:
+            return [json.loads(ln) for ln in handle if ln.strip()]
+    except OSError:
+        return []
+
+
+def handle_button(cid: str, joined: bool) -> str:
+    state = _load_state()
+    camp = (state.get("recent") or {}).get(cid)
+    if not camp:
+        return "❌ Ye campaign abhi list me nahi hai — naya digest aane pe wahi dabao"
+    if joined:
+        seen_joined = {j.get("id") for j in joined_campaigns()}
+        if cid not in seen_joined:
+            _append_joined({
+                "id": cid,
+                "ts": datetime.now(timezone.utc).isoformat(),
+                "status": "joined",
+                **camp,
+            })
+            _record(f"JOINED: {camp['brand']} — clip pipeline target ban gaya")
+        return (
+            f"✅ JOINED: {camp['brand']} — {camp['title']}\n\n"
+            f"🎬 Pipeline target ban gaya. Bot ab isi campaign ke source videos se\n"
+            f"clips banayega aur IG/YT pe post karega.\n\n"
+            f"⚠️ Posting ke liye 2 tokens chahiye (ek baar):\n"
+            f"1. YouTube OAuth token\n2. Instagram Business token\n"
+            f"Jab tak wo nahi — bot clips draft-ready queue me rakhega."
+        )
+    skipped = state.get("skipped") or {}
+    skipped[cid] = datetime.now(timezone.utc).isoformat()
+    state["skipped"] = skipped
+    _save_state(state)
+    return f"➖ Skip: {camp['brand']} — agli baar nahi bhejunga"
 
 
 def _eligible(camp: dict) -> bool:
@@ -187,6 +250,17 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
     for camp in all_new:
         _save_rules_file(camp)
     eligible = [c for c in all_new if _eligible(c)]
+    recent = state.get("recent") or {}
+    for camp in all_new:
+        recent[camp["id"]] = {
+            "brand": camp["brand"],
+            "title": camp["title"],
+            "rate": camp["rate"],
+            "budget_left": camp["budget_left"],
+            "join_url": camp["join_url"],
+            "sources": camp["sources"][:3],
+        }
+    state["recent"] = dict(sorted(recent.items(), key=lambda kv: kv[1].get("budget_left") or 0, reverse=True)[:60])
     sent = 0
     if eligible and bot is not None and chat_id:
         cooldown_ok = True
@@ -198,11 +272,12 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
                 cooldown_ok = True
         if cooldown_ok:
             digest = _digest(eligible[:DIGEST_MAX], max(0, len(eligible) - DIGEST_MAX))
+            keyboard = _keyboard(eligible[:DIGEST_MAX])
             try:
-                await bot.send_message(chat_id=chat_id, text=digest)
+                await bot.send_message(chat_id=chat_id, text=digest, reply_markup=keyboard)
                 sent = len(eligible[:DIGEST_MAX])
                 state["last_digest_ts"] = datetime.now(timezone.utc).isoformat()
-                _record(f"digest bheja: {sent} campaigns")
+                _record(f"digest bheja: {sent} campaigns (Yes/No buttons ke saath)")
             except Exception as exc:
                 _record(f"digest send fail: {type(exc).__name__}: {str(exc)[:80]}", error=True)
     state["seen"] = seen
