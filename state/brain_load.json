@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {
   "cursor": 25,
   "usage": {
@@ -171,3 +172,6 @@
     }
   }
 }
+=======
+{"cursor": 23, "usage": {"openrouter": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "cloudflare": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "sambanova": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "cohere": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "zai": {"date": "2026-12-17", "calls": 40, "ok": 4, "fail": 36}, "deepseek": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "jina": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "ollama": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "plugsky": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "ovh": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "pollinations": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "typhoon": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "modelscope": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "modelscope_kimi": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "zen": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "llm7": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "apillmfree": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "blockrun": {"date": "2026-12-17", "calls": 40, "ok": 4, "fail": 36}, "apiaifree": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "vaaya": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "synap": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "anyapi": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "dream": {"date": "2026-12-17", "calls": 45, "ok": 0, "fail": 45}, "moondream": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "freeai": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "electronhub": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "router9": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}, "gonka": {"date": "2026-12-17", "calls": 40, "ok": 0, "fail": 40}}}
+>>>>>>> Stashed changes
