@@ -1,52 +1,3 @@
-{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-17T14:47:40Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T14:47:40Z"}
-{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-17T14:47:54Z"}
-{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T14:47:54Z"}
-{"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-17T14:47:54Z"}
-{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-17T14:48:34Z"}
-{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-17T14:48:34Z"}
-{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-17T14:48:35Z"}
-{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-17T14:48:44Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-17T14:48:45Z"}
-{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-17T14:49:13Z"}
-{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in the final paragraph ('...where technology, policy, infrastructure, a'), making it unusable as a  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T14:53:17Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-17T14:57:33Z"}
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-17T14:57:33Z"}
-{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-17T14:57:33Z"}
-{"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T14:57:40Z"}
-{"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T14:57:40Z"}
-{"type": "error", "work": "ig_poster", "detail": "verify fail: kisi FB page se IG Business account linked nahi mila", "heal": "token regenerate ya permissions re-check — agli run me dobara", "ts": "2026-12-17T14:57:46Z"}
-{"type": "error", "work": "yt_poster", "detail": "verify fail: Request had insufficient authentication scopes.", "heal": "refresh token/client creds re-check — agli run me dobara", "ts": "2026-12-17T14:57:47Z"}
-{"type": "error", "work": "social", "detail": "3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Microsoft says AI speaks in a secret 'neuralese' language - ", "heal": "agle cycle me fresh topic + fresh draft auto-try hoga", "ts": "2026-12-17T15:02:53Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-17T15:07:37Z"}
-{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-17T15:09:07Z"}
-{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article claims 'AI for All' hosts proprietary models like Gemini and Llama, which is factually incorrect; South Korea's 'AI for All' is a domestic - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T15:12:46Z"}
-{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate content: The phrase 'AI for All' appears in the title and first paragraph, creating redundancy.; Process miss: Generic claims like '92% accu - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T15:16:20Z"}
-{"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output — content is cut off mid-sentence ('Limited Memory: Since you’re not logged in, your c'); Process miss — generic filler instead of r - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T15:19:00Z"}
-{"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The draft relies on broad platitudes about 'democratization' and 'walled gardens' rather than citi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T15:20:51Z"}
-{"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): The draft claims to be sourced from 6 outlets but lists 8 distinct items, creating a factual inconsistency.; The content is a generic summary of press - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T15:22:12Z"}
-{"type": "error", "work": "pages", "detail": "overrides commit fail: NameError: name 'json' is not defined", "heal": "", "ts": "2026-12-17T15:22:48Z"}
-=======
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T14:56:57Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T14:56:59Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T15:02:13Z"}
-{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-17T15:06:43Z"}
-{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-17T15:07:49Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-17T15:11:34Z"}
-{"type": "error", "work": "brain", "detail": "apillmfree: RemoteProtocolError", "heal": "", "ts": "2026-12-17T15:14:11Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Generalized Content: The description relies on generic marketing fluff ('democratize AI access', 'privacy-first architecture') rather than sp - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T15:14:40Z"}
-{"type": "error", "work": "brain", "detail": "apiaifree: ConnectError", "heal": "", "ts": "2026-12-17T15:17:46Z"}
-{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-17T15:21:57Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-17T15:28:45Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Robotic Tone: The draft uses cliché metaphors ('drawing a line in the sand', 'digital fortresses', 'ghost', 'signal flare') and generic fille - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T15:37:08Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in the final section ('Physical AI'), making it unusable as a final post.; Robotic/AI-sounding tone - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T15:40:22Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T15:42:23Z"}
-{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-17T15:42:23Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T15:42:23Z"}
-{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-17T15:45:10Z"}
-{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-17T15:45:10Z"}
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-17T15:46:41Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T15:46:41Z"}
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-17T15:46:43Z"}
@@ -398,3 +349,52 @@
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T21:01:07Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T21:01:07Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T21:01:31Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-17T21:01:49Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-17T21:01:49Z"}
+{"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T21:01:56Z"}
+{"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T21:01:56Z"}
+{"type": "error", "work": "ig_poster", "detail": "verify fail: kisi FB page se IG Business account linked nahi mila", "heal": "token regenerate ya permissions re-check — agli run me dobara", "ts": "2026-12-17T21:01:58Z"}
+{"type": "error", "work": "yt_poster", "detail": "verify fail: Request had insufficient authentication scopes.", "heal": "refresh token/client creds re-check — agli run me dobara", "ts": "2026-12-17T21:01:59Z"}
+{"type": "error", "work": "pages", "detail": "overrides commit fail: NameError: name 'json' is not defined", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager devto run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager hashnode run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager pinterest run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager telegraph run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager wordpress run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager bluesky run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager medium run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager mastodon run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager nostr run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager buttondown run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager telegram_channel run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager stars_paid_media run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager star_subscriptions run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager suggested_posts run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager ads_revenue run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager affiliate_deals run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager teepublic run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager itchio run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager apify run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager rapidapi run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager github_sponsors run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager mini_app run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager brain run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager dev_to_article run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager state run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager expiry run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager setup run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager deal_radar run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager ig_poster run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager yt_poster run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager social run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager bluesky_post run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager pages run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager pinterest_design_pin run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager blog_article run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager mastodon_post run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager nostr_post run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager no_draft run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager managers run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager suggestion_manager run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "managers", "detail": "manager auditor run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:02:00Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T21:02:00Z"}
