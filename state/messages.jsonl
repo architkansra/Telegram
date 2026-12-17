@@ -1,179 +1,3 @@
-<<<<<<< Updated upstream
-=======
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T11:12:54Z"}
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-17T11:12:54Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-17T11:12:54Z"}
-{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-17T11:12:54Z"}
-{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-17T11:12:54Z"}
-{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-17T11:12:54Z"}
-{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-17T11:12:54Z"}
-{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 1/6", "ts": "2026-12-17T11:13:19Z"}
-{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 2/6", "ts": "2026-12-17T11:13:20Z"}
-{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 3/6", "ts": "2026-12-17T11:13:20Z"}
-{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-17T11:13:20Z"}
-{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-17T11:13:20Z"}
-{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-17T11:13:20Z"}
-{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 1/6", "ts": "2026-12-17T11:13:52Z"}
-{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-17T11:13:52Z"}
-{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-17T11:13:52Z"}
-{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-17T11:13:52Z"}
-=======
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T11:12:37Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T11:12:37Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T11:12:37Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T11:12:37Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: What is ‘AI for All’, South Korea’s free alternati - 6h window, sab content works isko use karenge", "ts": "2026-12-17T11:12:46Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5135 -> 5135 chars)", "ts": "2026-12-17T11:13:19Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T11:13:30Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T11:14:12Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T11:14:31Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Incomplete output: The text cuts off mid-sentence ('How It Co') at the end, making it unusable as a final post.; Robotic - usi waqt remake", "ts": "2026-12-17T11:15:22Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T11:15:39Z"}
-{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T11:15:39Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:15:39Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:15:39Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:15:49Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-17T11:16:09Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-17T11:16:09Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:16:11Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:16:21Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:16:41Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:16:41Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:16:51Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-17T11:17:11Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-17T11:17:11Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:17:13Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:17:23Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-17T11:17:43Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-17T11:17:43Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:17:45Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:17:55Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: AI agents tee design (posting nahi rukegi)", "ts": "2026-12-17T11:18:15Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agents tee design", "ts": "2026-12-17T11:18:15Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T11:18:17Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T11:18:27Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:18:47Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:18:47Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:18:57Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-17T11:19:17Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-17T11:19:17Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:19:19Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:19:29Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:19:49Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:19:49Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:19:59Z"}
-{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-17T11:20:19Z"}
-{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-17T11:20:19Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:20:21Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:20:31Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:20:51Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:20:51Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:21:01Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-17T11:21:21Z"}
->>>>>>> Stashed changes
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-17T11:21:21Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:21:23Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:21:33Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:21:53Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:21:53Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:22:03Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:22:23Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:22:23Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:22:33Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:22:54Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:22:54Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:23:04Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:23:24Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:23:24Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:23:34Z"}
-{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-17T11:23:54Z"}
-{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-17T11:23:54Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:23:56Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:24:06Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:24:26Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:24:26Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:24:36Z"}
-{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-17T11:24:56Z"}
-{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-17T11:24:56Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:24:58Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:25:08Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:25:28Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:25:38Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:25:58Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:26:08Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T11:26:28Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 22/40, queue total 9, bank total 1", "ts": "2026-12-17T11:26:28Z"}
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
-{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-17T11:27:01Z"}
-{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-17T11:27:01Z"}
-{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-17T11:27:01Z"}
-{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-17T11:27:01Z"}
-{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-17T11:27:01Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T11:27:01Z"}
-{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-17T11:27:01Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T11:27:23Z"}
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-17T11:27:23Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-17T11:27:23Z"}
-{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-17T11:27:23Z"}
-{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-17T11:27:23Z"}
-{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-17T11:27:23Z"}
-{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-17T11:27:23Z"}
-{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 1/6", "ts": "2026-12-17T11:27:50Z"}
-{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 2/6", "ts": "2026-12-17T11:27:50Z"}
-{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 3/6", "ts": "2026-12-17T11:27:50Z"}
-{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-17T11:27:50Z"}
-{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-17T11:27:50Z"}
-{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-17T11:27:50Z"}
-{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 1/6", "ts": "2026-12-17T11:28:09Z"}
-{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-17T11:28:10Z"}
-{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-17T11:28:10Z"}
-{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-17T11:28:10Z"}
-=======
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T11:26:45Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T11:26:46Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T11:26:46Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T11:26:46Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: What is ‘AI for All’, South Korea’s free alternati - 6h window, sab content works isko use karenge", "ts": "2026-12-17T11:26:53Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:26:53Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:27:03Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-17T11:27:23Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-17T11:27:23Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:27:25Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:27:35Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:27:56Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:27:56Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:28:06Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-17T11:28:26Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-17T11:28:26Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:28:28Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-17T11:28:40Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T11:28:57Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: What is ‘AI for All’, South Korea’s free alternative to Chat) - post BLOCK", "ts": "2026-12-17T11:28:57Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:28:57Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:28:57Z"}
-{"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: Microsoft says AI speaks in a secret 'neuralese' l - 6h window, sab content works isko use karenge", "ts": "2026-12-17T11:28:57Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:28:57Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:29:07Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: AI agents tee design (posting nahi rukegi)", "ts": "2026-12-17T11:29:27Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agents tee design", "ts": "2026-12-17T11:29:27Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:29:29Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:30:39Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-17T11:30:59Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-17T11:30:59Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Global AI Impact Commons Stories: Shamba Records -", "ts": "2026-12-17T11:31:01Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Global AI Impact Commons Stories: Shamba Records -", "ts": "2026-12-17T11:31:11Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-17T11:31:31Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-17T11:31:31Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: From AI Adoption to Autonomous Operations: SAP Exp", "ts": "2026-12-17T11:31:33Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: From AI Adoption to Autonomous Operations: SAP Exp", "ts": "2026-12-17T11:31:43Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:32:03Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:32:03Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:32:13Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-17T11:32:33Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-17T11:32:33Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:32:35Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:32:45Z"}
 {"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:33:05Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:33:05Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:33:15Z"}
@@ -523,3 +347,54 @@
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T12:09:47Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/30, queue total 1, bank total 2", "ts": "2026-12-17T12:09:47Z"}
 >>>>>>> Stashed changes
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-17T12:09:57Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T12:09:57Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T12:09:57Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T12:09:57Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T12:09:57Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): The draft ignores 5 out of 8 provided research briefs, failing to reflect the fu", "ts": "2026-12-17T12:11:17Z"}
+{"type": "post_gate_pass", "id": "social", "work": "social", "detail": "final gate approve", "ts": "2026-12-17T12:11:39Z"}
+{"type": "drafted", "id": "social", "work": "social", "detail": "Post to social: AI is shifting from code to chips. From South Kore", "ts": "2026-12-17T12:11:39Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4uh7ng7kp2i (8/8 keywords, 481 chars)", "ts": "2026-12-17T12:11:42Z"}
+{"type": "message", "id": "261217-121142-b0a2", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Post to social: AI is shifting from code to chips. From South Kore", "ok": true, "detail": "", "ts": "2026-12-17T12:11:42Z"}
+{"type": "post_gate_remake", "id": "blog_article", "work": "blog_article", "detail": "final gate reject: The connection between the specific research sources (e.g., Canada's Bill C-22, SAP's portfolio) and the product 'is-kit - usi waqt remake", "ts": "2026-12-17T12:14:52Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><htm", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-092526-developer-productivity-", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: What is ‘AI for All’, South Korea’s free alternative to Chat) - post BLOCK", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: What is ‘AI for All’, South Korea’s free alternative to Chat) - post BLOCK", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: What is ‘AI for All’, South Korea’s free alternative to Chat) - post BLOCK", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "mastodon", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) - post BLOCK -> human/manual", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail managers: NameError: name 're' is not defined", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail brain: NameError: name 're' is not defined", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail auditor: NameError: name 're' is not defined", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: jina: HTTP 402", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: ollama: HTTP 402", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: pollinations: HTTP 400", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: bomb file missing: file bani hi nahi", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: appsumo: non-200 (404) - is run me skip", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: producthunt: non-200 (403) - is run me skip", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "state", "work": "state", "detail": "unknown fail: state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is generic filler rather than research-based; it fails to m", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete content: The article cuts off mid-sentence at 'Regulatory an", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The article starts mid-sentence with 'Without' — incomplete and unusabl", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Recycled/Robotic Tone: The content reads like generic AI-generated fill", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in the final section", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('Hardware AI is just", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft is incomplete and cuts off mid-sentence ('robots that can p')", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Date mismatch: The title claims '2024' but the research brief and conte", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft claims to use 8 specific research sources but fails to integr", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "expiry", "work": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MEDIUM_TOKEN for work medium", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "social", "work": "social", "detail": "3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Microsoft says AI speaks in a secret 'neura -> human/manual", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content mismatch: The research brief lists 8 specific AI/tech news sour", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Robotic and AI-sounding tone: The article relies heavily on generic buz", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: overrides commit fail: NameError: name 're' is not defined", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/errors.jsonl: HTTP 409", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft is incomplete and cuts off mid-sentence ('...integrate with o", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The article title promises 'The New Rules of Online Earning' but the co", "ts": "2026-12-17T12:15:32Z"}
+{"type": "manager_escalate", "id": "wordpress_post", "work": "wordpress_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The draft claims AI", "ts": "2026-12-17T12:15:32Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T12:15:58Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1169 chars, full 11645 archived)", "ts": "2026-12-17T12:16:02Z"}
