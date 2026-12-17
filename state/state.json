@@ -3,8 +3,8 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797479685.8611774,
-    "social": 1797479685.8611774,
+    "report": 1797506195.99904,
+    "social": 1797506195.99904,
     "article": 1797479685.8611774,
     "devto": 1797479685.8611774,
     "bluesky": 1797479685.8611774,
@@ -18,15 +18,20 @@
     "telegraph": 1797481403.5715544,
     "stars_paid_media": 1797481403.5715544,
     "wordpress": 1797481403.5715544,
-    "buttondown": 1797481403.5715544
+    "buttondown": 1797481403.5715544,
+    "star_subscriptions": 1797506195.99904,
+    "suggested_posts": 1797506195.99904,
+    "ads_revenue": 1797506195.99904,
+    "teepublic": 1797506195.99904,
+    "apify": 1797506195.99904
   },
   "last_commit": "96eb9529cedbdaf736ce022e19abe2c7fb71f241",
   "next_action": "R260 done (clip factory + join buttons + radars). Monitor: bot runs R256 tick-budget se success hone chahiye. User pending: CR campaign join + \u2705 button, YT OAuth + IG Business tokens, \u20b999 GUIDE Instamojo upload.",
   "today": {
     "date": "2026-12-17",
     "counts": {
-      "report": 1,
-      "social": 1,
+      "report": 2,
+      "social": 2,
       "article": 1,
       "devto": 1,
       "bluesky": 1,
@@ -40,7 +45,12 @@
       "telegraph": 1,
       "stars_paid_media": 1,
       "wordpress": 1,
-      "buttondown": 1
+      "buttondown": 1,
+      "star_subscriptions": 1,
+      "suggested_posts": 1,
+      "ads_revenue": 1,
+      "teepublic": 1,
+      "apify": 1
     },
     "posted": {
       "article": 1,
@@ -58,7 +68,8 @@
       "wordpress": 1
     },
     "draft": {
-      "buttondown": 1
+      "buttondown": 1,
+      "teepublic": 1
     },
     "last_link": {
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3ljg",
@@ -80,10 +91,11 @@
       "telegraph": "2026-12-17T04:27:52Z",
       "stars_paid_media": "2026-12-17T04:28:33Z",
       "wordpress": "2026-12-17T04:33:52Z",
-      "buttondown": "2026-12-17T04:35:30Z"
+      "buttondown": "2026-12-17T04:35:30Z",
+      "teepublic": "2026-12-17T11:22:07Z"
     }
   },
-  "heartbeat": 1797481393.6409607,
+  "heartbeat": 1797506186.320193,
   "pending_reminders": {},
   "content_hashes": {
     "article": [
@@ -129,6 +141,12 @@
     ],
     "buttondown": [
       "708e490e754c0ab6"
+    ],
+    "teepublic": [
+      "bebf3c8ab104d05b",
+      "426357658b44b560",
+      "0151ef29d9be6491",
+      "876a08cd0de23a15"
     ]
   },
   "content_bank_used": {
@@ -181,6 +199,12 @@
     ],
     "buttondown": [
       "semiconductor-and-ai-revolution-press-information-bureau"
+    ],
+    "teepublic": [
+      "what-is-ai-for-all-south-korea-s-free-alternative-to-chatgpt",
+      "microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash",
+      "semiconductor-and-ai-revolution-press-information-bureau",
+      "signs-of-the-times-how-ai-tools-are-taking-takeaway-posters-"
     ]
   },
   "campaign": {
@@ -189,7 +213,8 @@
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode"
+      "hashnode",
+      "star_subscriptions"
     ]
   },
   "ready_queue": {
