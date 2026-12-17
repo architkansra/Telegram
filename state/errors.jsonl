@@ -1,8 +1,11 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "telegram_channel", "detail": "live manager: garbled - Post shows raw Telegram widget embed code instead of rendered post content", "heal": "Replace embed code with actual Telegram post content from saanchitagents/20", "ts": "2026-12-15T15:18:46Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:20:25Z"}
 {"type": "error", "work": "devto", "detail": "live manager: broken - Post ends abruptly mid-sentence: 'Start with two platforms, n' — content is cut off.", "heal": "Republish the complete article with the full ending restored.", "ts": "2026-12-15T15:20:42Z"}
 {"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T15:20:46Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 40 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:22:33Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 41 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:24:21Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 43 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:26:00Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 45 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:27:50Z"}
@@ -397,4 +400,13 @@
 {"type": "error", "work": "watchdog", "detail": "bot 3h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-17T07:47:53Z"}
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-17T07:50:59Z"}
 {"type": "error", "work": "watchdog", "detail": "bot 4h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-17T08:39:34Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "watchdog", "detail": "bot 5h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-17T09:31:24Z"}
+=======
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T09:25:00Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T09:27:55Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-17T09:32:50Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft focuses almost exclusively on 'AI for All' (Source 1) but ignores 7 other provided research sources (Stability AI, US lawsuits, Physical AI, - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T09:33:26Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('Why? You d'), making it unusable as a final post.; The tone is generic and robotic, relying on b - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T09:37:11Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler: The content relies on broad, vague statements like 'specialized accelerators' and 'global regulatory frameworks' without citing specif - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T09:38:53Z"}
+>>>>>>> Stashed changes

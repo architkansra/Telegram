@@ -197,7 +197,8 @@
       "telegraph",
       "stars_paid_media",
       "wordpress",
-      "buttondown"
+      "buttondown",
+      "pinterest"
     ]
   },
   "ready_queue": {
@@ -272,5 +273,13 @@
       }
     ]
   },
-  "last_master": 1797481386.37627
+  "last_master": 1797481386.37627,
+  "warmup": {
+    "last_run": "2026-12-17 09:42",
+    "spent": 2,
+    "queue_posts": 2,
+    "bank_posts": 9
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
 }
