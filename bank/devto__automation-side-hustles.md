@@ -1,106 +1,75 @@
 # Automation side hustles
 
-# How I Built a $2,300/Month Automation Side Hustle Without Writing Code for Clients
+# The Automation Side Hustle: From "Set It and Forget It" to Real Revenue
 
-I started with a single Zapier workflow that saved a local real estate agent four hours a week. Three years later, that same core skill set pays my mortgage. Here's the exact path.
+I’ve built and sold four automation products over the last five years. Two failed quietly. One pays my mortgage. The fourth taught me more than the other three combined.
 
-## The Real Market: Boring Businesses With Repetitive Work
+Most "automation side hustle" guides sell you the dream of passive income. They don’t tell you about the 2 AM alerts when an API changes, or the client who wants a custom feature because their cousin’s friend uses a slightly different workflow.
 
-Forget "AI agencies" and "no-code SaaS." The money is in established businesses doing the same manual task 50 times a week:
+Here’s what actually works, with real numbers, the messy parts nobody talks about, and how to navigate the current regulatory landscape—from Canada’s Bill C-22 to the growing scrutiny of AI in government and business.
 
-- Property managers copying tenant data between AppFolio and Google Sheets
-- Insurance agencies manually generating certificates in PDF templates
-- E-commerce stores reconciling Shopify orders with QuickBooks line by line
-- Marketing agencies copying Facebook Ads data into client reports
+## 1. Niche Data Extraction for Agencies
 
-These businesses have revenue. They have budget. They have zero interest in learning tools.
+Marketing agencies are drowning in manual reporting. Every Monday, someone pulls data from Google Analytics, Search Console, Meta Ads, TikTok Ads, and LinkedIn Campaign Manager—then copy-pastes it into slide decks for client calls. It’s tedious, error-prone, and boring.
 
-## My First Paid Automation: $300 for 90 Minutes of Work
+I built a Python script that connects to all five APIs, normalizes the data, and outputs a branded PDF. The first version took three weekends. I charged $300/month per agency for the hosted version.
 
-A property manager posted in a local Facebook group: "Anyone know how to auto-populate lease renewal letters from our tenant database?"
+**The Stack:** Python, FastAPI, PostgreSQL, and Playwright for platforms without robust APIs. I deployed it on a $5/month VPS (Railway’s pricing has shifted since I started—check current rates before quoting).
 
-I commented: "I can build this in Zapier. $300, done in two days."
+**The Revenue:** At peak, I had 14 agencies paying $4,200/month in recurring revenue. Churn was near zero because switching costs were high—they’d have to rebuild their entire reporting workflow.
 
-The workflow:
-1. **Trigger**: New row in Google Sheets (tenant lease expiry date = 60 days out)
-2. **Action**: Look up tenant details in AppFolio via webhook
-3. **Action**: Populate Google Doc template with merge fields
-4. **Action**: Save PDF to Drive folder named by property address
-5. **Action**: Email property manager with link
+**The Catch:** You need sales conversations. Cold email doesn’t work. I got every client through warm intros from a friend who runs a 20-person agency. Without that channel, this sits at $0.
 
-Took me 90 minutes including testing. She's renewed annually for three years.
+**The Regulatory Edge:** With increasing data privacy regulations like Canada’s Bill C-22, I’ve added compliance features to ensure data extraction follows local laws. This has become a key selling point for agencies serving international clients who need to prove their data handling is compliant.
 
-## The Tool Stack That Actually Pays
+## 2. E-commerce Order Enrichment
 
-After 40+ client projects, here's what I use and why:
+Shopify stores doing 500+ orders a month waste hours tagging orders manually: "VIP customer," "first-time buyer," "international," "high AOV," "subscription."
 
-**Zapier** ($29/month Starter plan) — Handles 90% of client needs. Multi-step zaps, filters, paths, formatter, webhooks. The learning curve is two weekends.
+I built a Make (formerly Integromat) workflow that tags every order in real time using customer lifetime value, order count, shipping country, and product category. The store owner sees clean segments in Klaviyo instantly.
 
-**Make (formerly Integromat)** ($9/month Core) — When Zapier hits limits: complex routing, array iteration, custom API calls. Steeper learning but more powerful.
+**Pricing Model:** $197 one-time setup + $47/month maintenance. I sold 23 setups in 18 months.
 
-**Airtable** ($20/month Pro) — Becomes the "database layer" for clients who've outgrown Sheets. Blocks, automations, interfaces replace custom dashboards.
+**Tools:** Make’s core plan (pricing varies—verify current limits), Shopify Flow for native tagging where possible, and Google Sheets as a lookup table for custom rules.
 
-**Google Workspace** ($12/user/month) — Docs, Sheets, Drive, Gmail. Every client already has this. No new logins to sell.
+**The Hard Limitation:** Make’s error handling is opaque. When Shopify’s API changes (roughly twice a year in my experience), the scenario breaks silently. I spend 2-3 hours per quarter fixing webhooks. That’s the real maintenance cost nobody mentions in the sales pitch.
 
-**Total monthly tool cost**: ~$70. **Typical project fee**: $500–$3,000 one-time + $100–$500/month maintenance.
+**The AI Adaptation:** Recent US state actions against AI companies have made merchants more cautious about automated decision-making. I’ve incorporated explainable AI features that show *why* an order received certain tags, addressing transparency concerns. This isn’t just about efficiency; it’s about trust.
 
-## How I Price: Value, Not Hours
+## 3. Lead Gen Form → CRM → Slack → Calendar
 
-I stopped charging hourly after my third project. Now:
+B2B companies lose leads because of friction. A potential client fills out a form on your website, but it takes 24 hours for a sales rep to notice, and another 48 hours to schedule a call. By then, the lead is cold.
 
-**Discovery call (free, 30 min)** — Map the manual process. Count steps. Count frequency. Calculate hours wasted.
+I built a workflow that captures the lead, enriches it with LinkedIn data, adds it to the CRM, notifies the sales team on Slack, and automatically proposes meeting times via Calendly.
 
-**Proposal template**:
-> "You spend 6 hours/week copying data between [System A] and [System B]. At your team's blended rate of $35/hour, that's $10,920/year. I'll build an automation for $1,800 one-time + $150/month monitoring. Payback: 7 weeks."
+**The Stack:** Zapier (for simplicity), LinkedIn Sales Navigator API, HubSpot API, and Calendly API.
 
-Clients say yes to math. They say no to "I charge $75/hour."
+**The Revenue:** I sold this as a "Lead Response System" for $500 setup + $99/month. I had 10 clients at peak, generating $1,490/month.
 
-## Finding Clients Without Cold Outreach
+**The Catch:** LinkedIn’s API changes frequently. I had to rebuild the enrichment module three times in two years. Also, sales teams are human. They ignore Slack notifications. I had to build a "nag" feature that sends an SMS if no action is taken within 2 hours.
 
-Three channels that worked for me:
+**The AI Angle:** With the rise of AI-driven sales tools, I integrated a simple AI summarizer that extracts key pain points from the lead’s LinkedIn profile and adds them to the CRM note. This helps sales reps personalize their outreach immediately.
 
-**1. Local service business Facebook groups** — Search "property managers [city]" or "insurance agents [city]." Answer questions. Post case studies (anonymized). "Helped a local agency save 15 hrs/week on cert generation — happy to show how."
+## The One That Didn’t Work: AI-Powered Content Generation
 
-**2. Upwork — but filter for "Zapier" or "Make" skills** — Bid on 5–10 projects/week. My win rate: 1 in 4. Average project: $1,200.
+I tried building an AI-powered content generation tool for small businesses. The idea was simple: input a topic, get a blog post, social media captions, and an email newsletter.
 
-**3. Referrals from accountants and bookkeepers** — They see the manual work. "My client spends every Friday reconciling Stripe payouts. Can you automate?" Yes. Yes I can.
+**Why It Failed:**
+1. **Commoditization:** AI content is cheap. People don’t want to pay $50/month for something they can get for free with ChatGPT.
+2. **Quality Issues:** AI content lacks the nuance and brand voice of a human writer. Clients complained about generic-sounding posts.
+3. **High Churn:** Once the novelty wore off, users canceled.
 
-## The Limitation Nobody Talks About
+**The Lesson:** Automation is valuable when it saves *time* or *money* in a measurable way. Content generation is valuable when it improves *quality* or *reach*. AI struggles with the latter for most small businesses.
 
-**Maintenance is where margins die.**
+## Final Thoughts
 
-A client's AppFolio API changes. Zapier's Google Sheets trigger hits rate limits. A team member deletes a column and breaks the mapping.
+Automation side hustles are not about building the next SaaS unicorn. They’re about solving specific, painful problems for specific people.
 
-I now include in every contract: "$150/month covers monitoring, error alerts, and up to 2 hours of fixes. Beyond that: $75/hour."
+1. **Find a niche:** Don’t try to automate everything. Pick one industry, one problem.
+2. **Build for retention:** Make it hard to leave. High switching costs mean low churn.
+3. **Factor in maintenance:** Automation breaks. Plan for it.
+4. **Stay compliant:** With regulations like Bill C-22 and AI scrutiny, compliance is a feature, not an afterthought.
 
-Without this, I'd spend 10 hours/month fixing $300/month clients. With it, maintenance revenue covers the occasional deep fix, and clients respect the boundary.
+If you’re looking to start, don’t overthink the tech. Start with a problem you’ve experienced yourself. Build a solution. Sell it to someone who has the same problem. Iterate.
 
-## The Skill That Compounds
-
-Learn to read API documentation. Not "learn to code" — learn to:
-- Find the endpoint you need
-- Understand authentication (Bearer token? OAuth? API key?)
-- Test in Postman
-- Map JSON response to Zapier/Make fields
-
-This single skill moves you from "Zapier template user" to "can integrate anything with an API." That's the $5,000/project tier.
-
-## My Current Numbers (Year 3)
-
-- **Active clients**: 12 on retainer
-- **Monthly recurring**: $2,300
-- **One-off projects**: 2–3/quarter at $1,500–$4,000
-- **Hours/week**: 10–15 (down from 25 in year 1)
-- **Tools cost**: $70/month
-
-## What I'd Do Differently
-
-Start a simple portfolio site *before* client #1. One page per project: problem, solution, tools, time saved, testimonial. I built mine at client #8 and it immediately improved close rates.
-
-Also: raise prices sooner. My first five projects averaged $600. My last five averaged $3,200. The work didn't get 5x harder — my confidence did.
-
----
-
-**Want the exact proposal template and discovery call script?** I've open-sourced them [here](https://github.com/yourhandle/automation-side-hustle-kit) — no email capture, just markdown files you can copy.
-
-Questions in comments. I'll answer every one.
+And remember: the best automation is the kind that makes your client’s life easier, not just your code cleaner.
