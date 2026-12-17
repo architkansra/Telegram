@@ -1,0 +1,1 @@
+batch designs: What is ‘AI for All’, South Korea’s free alternative to Chat | Microsoft says AI speaks in a secret 'neuralese' language -  | Semiconductor and AI Revolution - Press Information Bureau | Signs of the times: how AI tools are taking takeaway posters
