@@ -5132,3 +5132,7 @@ Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
 **Live test**: 20 recent cached, JOIN → joined.jsonl 1 entry (Clipping Culture Spyro), duplicate safe, skip recorded, unknown guard — sab PASS.
 
 **Pipeline targets = joined.jsonl.** Part C ka clipper (ffmpeg) + YT/IG official-API posting inhi targets pe chalega — tokens user dene pe.
+
+## R258 — JOIN SIMPLIFIED (ek tap = join)
+
+User feedback: "site pe jao, phir button dabao" wala double-kaam nahi chahiye. Ab: ✅ button hi JOIN hai — bot turant pipeline target bana leta hai. Digest footer: "✅ dabao = join. Bot isi campaign ke clips banayega aur IG/YT pe post karega." Join-reply me submit ke waqt ka join_url link bhi de deta hai (CR submit ek baar manual hoga — ban-risk rule).

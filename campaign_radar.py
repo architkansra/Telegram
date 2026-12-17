@@ -133,7 +133,7 @@ def _digest(camps: list[dict], extra: int) -> str:
     if extra:
         parts.append(f"+ {extra} aur bache — contentrewards.com/campaigns pe dekho")
         parts.append("")
-    parts.append("Site pe JOIN karo, phir neeche ✅ dabao — clip+post pipeline start ho jayegi.")
+    parts.append("✅ dabao = join. Bot isi campaign ke clips banayega aur IG/YT pe post karega.")
     return "\n".join(parts)
 
 
@@ -186,9 +186,11 @@ def handle_button(cid: str, joined: bool) -> str:
             _record(f"JOINED: {camp['brand']} — clip pipeline target ban gaya")
         return (
             f"✅ JOINED: {camp['brand']} — {camp['title']}\n\n"
-            f"🎬 Pipeline target ban gaya. Bot ab isi campaign ke source videos se\n"
-            f"clips banayega aur IG/YT pe post karega.\n\n"
-            f"⚠️ Posting ke liye 2 tokens chahiye (ek baar):\n"
+            f"🎬 Bot ab isi campaign ke source videos se clips banayega\n"
+            f"aur IG/YT pe post karega. Tera kaam khatam.\n\n"
+            f"🔗 {camp['join_url']} — ye link jab submit karna ho tab kaam aayega\n"
+            f"(CR pe clips submit karna ek baar manual hota hai).\n\n"
+            f"⚠️ Auto-post ke liye 2 tokens (ek baar):\n"
             f"1. YouTube OAuth token\n2. Instagram Business token\n"
             f"Jab tak wo nahi — bot clips draft-ready queue me rakhega."
         )
