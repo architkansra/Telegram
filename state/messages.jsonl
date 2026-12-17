@@ -1,14 +1,3 @@
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-175139-hsb", "ts": "2026-12-17T17:51:40Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-175146-hsb", "ts": "2026-12-17T17:51:47Z"}
-{"type": "message", "id": "261217-175158-c2c9", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: HSBC prevents AI agents from accessing customer accounts - The Guard", "ok": true, "detail": "", "ts": "2026-12-17T17:51:59Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T17:52:01Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T17:52:01Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T17:52:01Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (7236 -> 10110 chars)", "ts": "2026-12-17T17:52:10Z"}
-{"type": "post_gate_pass", "id": "telegram_channel_post", "work": "telegram_channel_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:52:38Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1741 -> 1560 chars)", "ts": "2026-12-17T17:52:40Z"}
-{"type": "post_gate_pass", "id": "telegram_channel_post", "work": "telegram_channel_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:53:07Z"}
-{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T17:53:07Z"}
 {"type": "post_gate_pass", "id": "telegram_channel_post", "work": "telegram_channel_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:53:33Z"}
 {"type": "bank_bake", "id": "telegram_channel", "work": "telegram_channel", "detail": "freezer me fresh evergreen roti (koi date/time nahi): AI earning tips", "ts": "2026-12-17T17:53:33Z"}
 {"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T17:53:33Z"}
@@ -398,3 +387,14 @@
 {"type": "live_delete_fail", "id": "github_sponsors", "work": "github_sponsors", "detail": "TypeError", "ts": "2026-12-17T22:39:33Z"}
 {"type": "live_delete", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "repeat-flag auto-delete: deleted @saanchitagents/53", "ts": "2026-12-17T22:39:42Z"}
 {"type": "live_delete", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "repeat-flag auto-delete: deleted @saanchitagents/52", "ts": "2026-12-17T22:39:54Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:40:46Z"}
+{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:40:46Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:40:52Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T22:40:53Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T22:40:53Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:40:53Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:40:55Z"}
+{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-cu", "ts": "2026-12-17T22:41:06Z"}
+{"type": "live_delete_fail", "id": "ads_revenue", "work": "ads_revenue", "detail": "TypeError", "ts": "2026-12-17T22:41:06Z"}
+{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-cu", "ts": "2026-12-17T22:41:15Z"}
+{"type": "live_delete_fail", "id": "github_sponsors", "work": "github_sponsors", "detail": "TypeError", "ts": "2026-12-17T22:41:15Z"}
