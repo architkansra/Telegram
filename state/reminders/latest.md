@@ -1,8 +1,9 @@
 # 🔔 REMINDER MANAGER — 2026-12-17
 
-Updated: 14:42 IST | Pending manual: 11 | Naye scan me: 17
+Updated: 15:54 IST | Pending manual: 12 | Naye scan me: 20
 
 - [key] medium: secret MEDIUM_TOKEN missing - add karo (since 2026-12-13, id: key:medium:MEDIUM_TOKEN)
+- [setup] social: setup/secret fail - 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Microsoft says AI speak (since 2026-12-17, id: setup:social:3 qa rounds ke baad bhi reject - post skip (junk public nahi)
 - [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN (since 2026-12-15, id: user:9a955c98630e)
 - [setup] medium: setup/secret fail - secrets missing: MEDIUM_TOKEN (since 2026-12-15, id: user:097d8d53381b)
 - [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo (since 2026-12-11, id: expiry:PINTEREST_TOKEN)
