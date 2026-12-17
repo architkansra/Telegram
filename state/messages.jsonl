@@ -1,30 +1,3 @@
-<<<<<<< Updated upstream
-=======
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T19:00:01Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T19:00:08Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 12/40, queue total 6, bank total 4", "ts": "2026-12-17T19:00:08Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T19:00:34Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T19:00:34Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T19:00:34Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T19:00:34Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: HSBC prevents AI agents from accessing customer ac - 6h window, sab content works isko use karenge", "ts": "2026-12-17T19:00:42Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5823 -> 3675 chars)", "ts": "2026-12-17T19:01:14Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T19:02:16Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T19:04:34Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T19:04:34Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T19:04:44Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-17T19:05:04Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-17T19:05:04Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T19:05:06Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T19:05:16Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T19:05:36Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T19:05:36Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T19:05:46Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-17T19:06:06Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-17T19:06:06Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T19:06:08Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T19:06:18Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-17T19:06:38Z"}
 {"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-17T19:06:38Z"}
 {"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T19:06:40Z"}
 {"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T19:06:50Z"}
@@ -331,59 +304,6 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T19:56:34Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T19:56:54Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 22/40, queue total 9, bank total 2", "ts": "2026-12-17T19:56:54Z"}
-<<<<<<< Updated upstream
-{"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Automation side hustles", "ts": "2026-12-17T19:57:40Z"}
-{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Automation side hustles", "ts": "2026-12-17T19:57:40Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/automation-side-hustles-3kh8 (8/8 keywords, 6480 chars)", "ts": "2026-12-17T19:57:41Z"}
-{"type": "platform_ok", "id": "devto", "work": "devto", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/automation-side-hustles-3kh8", "ts": "2026-12-17T19:57:41Z"}
-{"type": "approval_needed", "id": "devto", "work": "devto", "detail": "poster: ✅ Manager approved + auto-posted: dev.to article: Automation side hustles", "ts": "2026-12-17T19:57:41Z"}
-{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-17T19:57:41Z"}
-{"type": "ready_queue_pop", "id": "bluesky", "work": "bluesky", "detail": "pre-gated content instant publish (zero brains wait): AI agents", "ts": "2026-12-17T19:57:41Z"}
-{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: AI agents", "ts": "2026-12-17T19:57:41Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vbayfd5a2k (8/8 keywords, 556 chars)", "ts": "2026-12-17T19:57:43Z"}
-{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vbayfd5a2k", "ts": "2026-12-17T19:57:43Z"}
-{"type": "approval_needed", "id": "bluesky", "work": "bluesky", "detail": "poster: ✅ Manager approved + auto-posted: Bluesky post: AI agents", "ts": "2026-12-17T19:57:43Z"}
-{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-17T19:57:43Z"}
-{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-17T19:57:43Z"}
-{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-17T19:57:43Z"}
-{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): Zero-cost automation", "ts": "2026-12-17T19:57:43Z"}
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Zero-cost automation", "ts": "2026-12-17T19:57:43Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-195743-zer", "ts": "2026-12-17T19:57:44Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-195749-zer", "ts": "2026-12-17T19:57:51Z"}
-{"type": "approval_needed", "id": "hashnode", "work": "hashnode", "detail": "poster: ⚠️ Post FAIL (agle run me retry): Hashnode article: Zero-cost automation", "ts": "2026-12-17T19:58:02Z"}
-{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-17T19:58:02Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T19:58:02Z"}
-{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-17T19:58:02Z"}
-{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-17T19:58:29Z"}
-{"type": "bank_publish", "id": "bluesky", "work": "bluesky", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): AI agents", "ts": "2026-12-17T19:58:30Z"}
-{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: AI agents", "ts": "2026-12-17T19:58:30Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vbcgnjmz27 (8/8 keywords, 556 chars)", "ts": "2026-12-17T19:58:32Z"}
-{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vbcgnjmz27", "ts": "2026-12-17T19:58:32Z"}
-{"type": "approval_needed", "id": "bluesky", "work": "bluesky", "detail": "poster: ✅ Manager approved + auto-posted: Bluesky post: AI agents", "ts": "2026-12-17T19:58:32Z"}
-{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-17T19:58:32Z"}
-{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-17T19:58:32Z"}
-{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-17T19:58:32Z"}
-{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-17T19:58:32Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T19:58:32Z"}
-{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-17T19:58:32Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T19:58:59Z"}
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-17T19:58:59Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-17T19:58:59Z"}
-{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-17T19:58:59Z"}
-{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-17T19:58:59Z"}
-{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-17T19:58:59Z"}
-{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-17T19:58:59Z"}
-{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 1/6", "ts": "2026-12-17T19:59:20Z"}
-{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 2/6", "ts": "2026-12-17T19:59:21Z"}
-{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 3/6", "ts": "2026-12-17T19:59:21Z"}
-{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-17T19:59:21Z"}
-{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-17T19:59:21Z"}
-{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-17T19:59:21Z"}
-{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 1/6", "ts": "2026-12-17T19:59:47Z"}
-{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-17T19:59:47Z"}
-{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-17T19:59:47Z"}
-{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-17T19:59:47Z"}
-=======
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T19:57:14Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T19:57:14Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T19:57:14Z"}
@@ -423,4 +343,10 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T20:04:33Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T20:04:43Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 15/40, queue total 11, bank total 0", "ts": "2026-12-17T20:05:03Z"}
->>>>>>> Stashed changes
+{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-17T20:05:46Z"}
+{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-17T20:05:46Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-17T20:05:46Z"}
+{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-17T20:05:46Z"}
+{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-17T20:05:46Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T20:05:46Z"}
+{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-17T20:05:46Z"}
