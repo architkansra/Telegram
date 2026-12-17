@@ -1,31 +1,3 @@
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T21:11:09Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T21:11:09Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T21:11:10Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T21:11:12Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T21:12:17Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T21:12:18Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T21:12:24Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T21:12:24Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T21:12:24Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T21:12:25Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T21:12:27Z"}
-<<<<<<< Updated upstream
-=======
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T20:50:21Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T20:50:21Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T20:50:21Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T20:50:21Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5860 -> 3159 chars)", "ts": "2026-12-17T20:51:38Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T20:53:34Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T20:55:53Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T20:57:21Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5441 -> 3825 chars)", "ts": "2026-12-17T20:59:47Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T21:01:58Z"}
-{"type": "last_brain_guard", "id": "kilo", "work": "kilo", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T21:03:31Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T21:04:02Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Content mismatch: The article is about 'cutting coding time with AI assistants' (Cursor, Claude, Zod, Prisma), but the r - usi waqt remake", "ts": "2026-12-17T21:04:02Z"}
-{"type": "bank_bake", "id": "hashnode", "work": "hashnode", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Developer productivity with AI", "ts": "2026-12-17T21:05:03Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T21:06:18Z"}
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T21:07:20Z"}
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T21:08:13Z"}
 {"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T21:09:06Z"}
@@ -398,3 +370,31 @@
 {"type": "runs", "id": "tick budget se kata (420s): rapidapi — agli cycle me wahi se continue", "work": "tick budget se kata (420s): rapidapi — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-17T23:40:53Z"}
 {"type": "runs", "id": "cycle budget khatam (1500s) — 2 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 2 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-17T23:40:53Z"}
 {"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-17T23:40:55Z"}
+{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 1/5, nostr 1/5, telegram_channel 1/4, affiliate_deals 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T23:41:01Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T23:41:08Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 1 change pakde", "ts": "2026-12-17T23:41:08Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T23:41:09Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T23:41:10Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T23:41:12Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T23:41:12Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T23:41:12Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T23:41:12Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2946 -> 3434 chars)", "ts": "2026-12-17T23:41:30Z"}
+{"type": "post_gate_pass", "id": "rapidapi_listing", "work": "rapidapi_listing", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:42:09Z"}
+{"type": "drafted", "id": "rapidapi", "work": "rapidapi", "detail": "RapidAPI listing: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T23:42:09Z"}
+{"type": "post_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 1/3: RapidAPI listing upload fail (404): {\"message\":\"API doesn't exists\"} Ye Platform API key nahi hai - ", "ts": "2026-12-17T23:42:13Z"}
+{"type": "post_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 2/3: RapidAPI listing upload fail (404): {\"message\":\"API doesn't exists\"} Ye Platform API key nahi hai - ", "ts": "2026-12-17T23:42:25Z"}
+{"type": "message", "id": "261217-234237-eebf", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): RapidAPI listing: HSBC prevents AI agents from accessing customer accounts - The Guard", "ok": true, "detail": "", "ts": "2026-12-17T23:42:38Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4401 -> 4233 chars)", "ts": "2026-12-17T23:43:35Z"}
+{"type": "post_gate_pass", "id": "sponsors_project_update", "work": "sponsors_project_update", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:43:55Z"}
+{"type": "drafted", "id": "github_sponsors", "work": "github_sponsors", "detail": "Sponsors project update: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T23:43:55Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-customer-accounts---The-Guardian-12-17-6 (8/8 keywords, 4734 chars)", "ts": "2026-12-17T23:43:57Z"}
+{"type": "message", "id": "261217-234357-b0a2", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Sponsors project update: HSBC prevents AI agents from accessing customer accounts - Th", "ok": true, "detail": "", "ts": "2026-12-17T23:43:58Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2022 -> 1886 chars)", "ts": "2026-12-17T23:44:11Z"}
+{"type": "post_gate_pass", "id": "mini_app_milestone", "work": "mini_app_milestone", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:44:35Z"}
+{"type": "drafted", "id": "mini_app", "work": "mini_app", "detail": "Mini App milestone: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T23:44:35Z"}
+{"type": "post_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 1/3: Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). ", "ts": "2026-12-17T23:44:38Z"}
+{"type": "post_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 2/3: Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). ", "ts": "2026-12-17T23:44:46Z"}
+{"type": "message", "id": "261217-234459-674c", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Mini App milestone: HSBC prevents AI agents from accessing customer accounts - The Gua", "ok": true, "detail": "", "ts": "2026-12-17T23:44:59Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T23:46:21Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1177 chars, full 12680 archived)", "ts": "2026-12-17T23:46:32Z"}
