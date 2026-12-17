@@ -184,11 +184,15 @@
       "mastodon",
       "nostr",
       "hashnode",
+<<<<<<< Updated upstream
       "telegram_channel",
       "telegraph",
       "stars_paid_media",
       "wordpress",
       "buttondown"
+=======
+      "pinterest"
+>>>>>>> Stashed changes
     ]
   },
   "ready_queue": {
@@ -262,5 +266,13 @@
         "slug": "exclusive-google-to-pay-1-billion-let-schools-opt-out-of-ai-"
       }
     ]
-  }
+  },
+  "warmup": {
+    "last_run": "2026-12-17 01:44",
+    "spent": 2,
+    "queue_posts": 2,
+    "bank_posts": 6
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
 }

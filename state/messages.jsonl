@@ -1,3 +1,15 @@
+<<<<<<< Updated upstream
+=======
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Major research miss: The draft completely ignores the specific, high-im", "ts": "2026-12-16T23:14:46Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The article cuts off mid-sentence ('exclude their st", "ts": "2026-12-16T23:14:46Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('...defined by saf", "ts": "2026-12-16T23:14:46Z"}
+{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content mismatch: The research brief focuses on Google's $1B FTC settle", "ts": "2026-12-16T23:14:46Z"}
+{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content mismatch: The article discusses Micron and Apple's memory partn", "ts": "2026-12-16T23:14:46Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The 'Final content about to post' is a meta-review of a draft, not the ", "ts": "2026-12-16T23:14:46Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Complete disconnect between research and content: The research brief fo", "ts": "2026-12-16T23:14:46Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-16T23:15:12Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1177 chars, full 11324 archived)", "ts": "2026-12-16T23:15:16Z"}
+>>>>>>> Stashed changes
 {"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T23:15:24Z"}
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T23:15:30Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T23:15:30Z"}
@@ -370,6 +382,7 @@
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:22:07Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 15/40, queue total 8, bank total 4", "ts": "2026-12-17T01:22:27Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 {"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T01:23:10Z"}
 {"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 1/6", "ts": "2026-12-17T01:23:10Z"}
 {"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T01:23:11Z"}
@@ -398,3 +411,24 @@
 {"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 1/6", "ts": "2026-12-17T01:30:56Z"}
 {"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 2/6", "ts": "2026-12-17T01:30:56Z"}
 {"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 3/6", "ts": "2026-12-17T01:30:56Z"}
+=======
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T01:22:51Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T01:22:51Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T01:22:51Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T01:22:51Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5353 -> 5215 chars)", "ts": "2026-12-17T01:24:26Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T01:30:16Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3582 -> 3548 chars)", "ts": "2026-12-17T01:31:21Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Generic filler: The Research-Then-Act pattern description is incomplete and lacks concrete details (e.g., no specifics o - usi waqt remake", "ts": "2026-12-17T01:37:24Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T01:38:34Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-17T01:38:34Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-17T01:38:34Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4913 -> 4896 chars)", "ts": "2026-12-17T01:40:01Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Duplicate/Recycled Content: The draft repeats the same core facts (Google's $1B settlement, Amazon toy recall) across mu - usi waqt remake", "ts": "2026-12-17T01:40:44Z"}
+{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T01:40:54Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Incomplete output: The text cuts off mid-sentence ('without seei') at the end, making it unusable as a final post.; Robo - usi waqt remake", "ts": "2026-12-17T01:44:02Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T01:44:38Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-17T01:44:38Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T01:44:38Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 2, bank total 6", "ts": "2026-12-17T01:44:38Z"}
+>>>>>>> Stashed changes
