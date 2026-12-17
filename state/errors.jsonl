@@ -1,8 +1,3 @@
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('It’s not just about sending a quote faster. It’s about having a system tha') and lacks a conclusi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:48:40Z"}
->>>>>>> Stashed changes
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-17T06:50:41Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The final section 'AI in Agriculture: India’s Experience' cuts off mid-sentence ('farmin'), making the post unusable for publishing - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T07:06:50Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Factual error: Bill C-22 is the *Consumer Privacy Protection Act* (replacing PIPEDA), not the 'Artificial Intelligence and Data Act' (which is Bill C- - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T07:10:30Z"}
 <<<<<<< Updated upstream
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article relies heavily on a single source (The Guardian/Trump-G20) for its core thesis, while the other 7 research sources (Stability AI, South Ko - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T07:13:22Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft mentions 'Stable Audio' and 'OpenAI API' but fails to incorporate the specific 2026 context from the research brief, such as South Korea's ' - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T07:16:20Z"}
@@ -398,3 +393,8 @@
 {"type": "error", "work": "managers", "detail": "report commit fail mini_app: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:48:19Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail managers: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:48:19Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T10:48:27Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail brain: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:48:55Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail auditor: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:48:55Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail watchdog: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:48:55Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail suggestion_manager: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:48:55Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T10:49:03Z"}
