@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "id": "setup:reminder:pending_manual.json corrupt - salvage ok: expecting property",
+      "title": "reminder: setup/secret fail - pending_manual.json CORRUPT - salvage ok: Expecting property name enclosed in double quotes: line 40",
+      "category": "setup",
+      "since": "2026-12-17T16:18:17Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "setup:mastodon:brains ne approve nahi kiya (topic: microsoft says ai speaks",
       "title": "mastodon: setup/secret fail - brains ne approve nahi kiya (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) - ",
       "category": "setup",
@@ -151,7 +159,7 @@
       "since": "2026-12-15T11:10:25Z",
       "last_reminded": 1797513882.0234985,
       "status": "open",
-      "last_seen": "2026-12-17T15:53:43Z"
+      "last_seen": "2026-12-17T15:41:20Z"
     },
     {
       "id": "key:devto:DEVTO_API_KEY",
@@ -398,6 +406,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-17T14:45:23Z",
+  "updated": "2026-12-17T16:18:17Z",
   "last_digest": 1797513882.022781
 }
