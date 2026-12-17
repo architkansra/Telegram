@@ -1,9 +1,3 @@
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T18:08:04Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T18:08:04Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $12,263 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T18:08:05Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 1 naye, 22 bade-budget", "ts": "2026-12-17T18:08:05Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 1 naye videos ready, kind={'youtube': 1, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T18:08:07Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T18:08:11Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T18:08:11Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T18:08:11Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T18:08:11Z"}
@@ -398,3 +392,9 @@
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:45:39Z"}
 {"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/Microsoft-says-AI-speaks-in-a-secret-neur", "ts": "2026-12-17T22:45:52Z"}
 {"type": "live_repair", "id": "telegraph", "work": "telegraph", "detail": "telegraph auto-repair: telegraph page full article se repair ho gaya (source: 2026-12-10-microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash.md)", "ts": "2026-12-17T22:45:53Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:46:31Z"}
+{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:46:31Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:46:37Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T22:46:38Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:46:38Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:46:40Z"}
