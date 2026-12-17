@@ -1,20 +1,19 @@
-📊 MASTER REPORT — 17 Dec 2026, 11:19 IST (har ghanta, sab merged) | build 3a10f8c
+📊 MASTER REPORT — 17 Dec 2026, 14:04 IST (har ghanta, sab merged) | build ab87c4a
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
    • Aaj posted: 1 ↓ | failed: 0
-   • 🧮 Engines: bot 5m | fill 6m | posting ON
-   • 📦 Tanki: queue 1 + bank 11 fresh ↓
-   • 🧠 Brains zinda: 4/31 (cooldown me 27)
+   • 🧮 Engines: bot 4m | fill 4m | posting ON
+   • 📦 Tanki: queue 0 + bank 10 fresh ↓
+   • 🧠 Brains zinda: 5/31 (cooldown me 26)
    • 💣 Bombs 24h: 385 ↑ | Manual: 11
    ⚠️ ACTION:
-      → brains gir gaye: sirf 4/31 zinda
       → manual kaam 11 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (5 min pehle run)
+🤖 Bot: ALIVE (4 min pehle run)
 ⚙️ Last Actions: in_progress, 16 min pehle
 🔁 Runs 24h: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua
 ⏳ Queued: 0
@@ -23,14 +22,14 @@
 📊 Aaj: posted 1 / failed 0 / draft 0 (planned ~72)
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 73 fail - 🔴 content ruk sakta hai
+🧠 Brain 24h: 🔴 85 fail - 🔴 content ruk sakta hai
 🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 385 errors (managers x227, brain x73, deal_radar x14) - auto-heal/repost cycle me
+🧯 Error budget (24h): 385 errors (managers x218, brain x85, deal_radar x14) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -38,7 +37,7 @@
    🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
    ⚠️ pending manual kaam: 11 (/reminders se list)
    🔴 bomb tracker file missing - rebuild nahi ho raha
-   ⚠️ escalations pending (human/manual): managers x3, brain x3, dev_to_article x3, hashnode_article x3, pinterest_design_pin x3, devto x2
+   ⚠️ escalations pending (human/manual): managers x3, brain x3, dev_to_article x3, hashnode_article x3, pinterest_design_pin x3, hashnode x2
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -53,17 +52,17 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 1   | devto               | 0/6     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 2   | hashnode            | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 2   | hashnode            | 0/5     | -             | ~5h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 3   | pinterest           | 0/5     | -             | ~4h       | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
+   | 3   | pinterest           | 0/5     | -             | ~5h       | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 4   | telegraph           | 0/4     | -             | ~6h       | -      | gate reject x3                             |
+   | 4   | telegraph           | 0/4     | -             | ~6h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 5   | wordpress           | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 6   | bluesky             | 0/6     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 7   | medium              | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 7   | medium              | 0/5     | -             | ~5h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 8   | mastodon            | 0/6     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -71,7 +70,7 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 10  | buttondown          | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 11  | telegram_channel    | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 11  | telegram_channel    | 0/5     | -             | ~5h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 12  | stars_paid_media    | 0/4     | -             | ~6h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -81,7 +80,7 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 15  | ads_revenue         | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 16  | affiliate_deals     | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 16  | affiliate_deals     | 0/5     | -             | ~5h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 17  | teepublic           | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -100,19 +99,19 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - managers x38, brain x10, dev_to_article x2
-   events: deal_radar x134, manager_escalate x33, radar_source x9, post_gate_remake x4, trend_engine x3
+💣 BOMBS 24h: 60 total - managers x39, brain x8, dev_to_article x2
+   events: poster_tick x82, manager_escalate x32, last_brain_guard x10, radar_source x9, post_gate_remake x9
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 1/1 works full process follow kar rahe hain
+Score: 0/0 works full process follow kar rahe hain
 Violations: 0 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👁️ ACCOUNT WATCHER (har account ka error/duplicate nazar):
-Accounts: 1 checked
+Accounts: 0 checked
 Issues: 0 aaj (delete/fix-repost reminders pending_manual me add)
 
 ━━━━━━━━━━━━━━━━━━━━
@@ -128,16 +127,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 11:18 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/33 | Round: 161
+Updated: 14:04 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 5/33 | Round: 161
 
 ### kilo
-1. Publish-se pehle ek separate "guard brain" chalao jo har draft ko duplicate content, broken links, aur placeholder text ke liye scan kare; fail hone par auto-hold + Telegram alert bhej de.
-2. Har 30-min cycle mein ek headless link-checker worker sabhi outgoing URLs, images, aur embeds ko verify kare; dead link milte hi us work item ko auto-suspend kar de.
-3. Koi bhi work post hone se pehle 3 random brains ka same draft hash match hona zaroori ho; mismatch par auto-reject aur next cycle mein retry.
-Master manager ka report 15 min purana hai jabki cycle 30-min ka hai, aur aaj zero ticks hain — yani central coordinator lag kar raha hai aur auto-publisher stall hone ki kagar par hai.
+1. Pre-post fingerprint guard: har draft ka hash nikal kar pichle 24 ghante ke sabhi 21 works ke published content se auto-match karo; agar duplicate ya near-duplicate hai toh bina manual step ke skip kar do.  
+2. Pre-publish link/asset guard: post hone se pehle system khud har link aur image ko test kare; agar 404 ya dead hai toh auto-fallback laga do ya post hold kar do.  
+3. Account health pre-flight: har 30-min cycle mein post karne se pehle khud platform API se token validity aur rate-limit check kare; agar account unhealthy hai toh auto-dusre account/work par shift kar do.  
+Most broken: Master ka report 16 minute purana hai jabki baki sab 0 minute ke — ye master lag next cycle mein 33 brains ko desync kar sakta hai.
 ### apillmfree
-1. Implement an automated "Dry-Run" phase where every post is published to a private draft folder first, then a lightweight AI agent scans for broken links or formatting errors before the final public push.
-2. Add a mandatory "Uniqueness Check" against the last 100 posts in each network to automatically reject duplicate content or near-duplicate titles before they enter the queue.
+1. Add a mandatory "pre-flight" checksum step in the `master` brain that hashes the final content against a known-good template before the `auto-posting` trigger fires, rejecting any deviation instantly.
+2. Integrate a lightweight, local LLM check in the `account_watcher` to verify that the generated post actually matches the intended platform's formatting rules (e.g., Devto markdown vs. Hashnode) before the API call is made.
 
 ━━━━━━━━━━━━━━━━━━━━
 
