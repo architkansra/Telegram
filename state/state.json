@@ -2,6 +2,7 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
+<<<<<<< Updated upstream
   "last_run": {
     "devto": 1797495530.5991254,
     "bluesky": 1797495530.5991254,
@@ -42,6 +43,41 @@
     "spent": 1,
     "queue_posts": 0,
     "bank_posts": 2
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving",
+    "until": 1797517033.353598,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest"
+    ]
+  },
+  "content_hashes": {
+    "devto": []
+  },
+  "posted_slugs": {
+    "devto": []
+  },
+  "ready_queue": {
+    "devto": [
+      {
+        "topic": "Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving",
+        "content": "# Canada Did Not Pass a \u201cPrivacy-Destroying\u201d Bill C-22: What Developers Actually Need to Know\n\nIf you saw a post claiming that **Canada just passed Bill C-22, the Consumer Privacy Protection Act (CPPA), and that companies are fleeing the country because of it**, you should treat it with skepticism. As of December 2026, **no such law exists**.\n\nThis is not a minor semantic correction. Developers, founders, and engineering leaders are making architectural and incorporation decisions based on a false premise. Below is a fact-checked breakdown of what actually happened, what law governs privacy in Canada today, and what you should do about it.\n\n---\n\n## The Short Correction\n\n- **There is no federal Bill C-22 privacy act.**  \n- The **Consumer Privacy Protection Act (CPPA)** was proposed as part of **Bill C-27**, the *Digital Charter Implementation Act, 2022*.  \n- Bill C-27 **did not pass**. It died on the Order Paper when Parliament was dissolved, and it was never revived as Bill C-22.  \n- Claims that \u201cBill C-22 just passed\u201d and that a privacy-driven corporate exodus is underway are inaccurate.\n\nCanadian private-sector privacy is still governed primarily by **PIPEDA** (the *Personal Information Protection and Electronic Documents Act*), alongside provincial statutes where they apply.\n\n---\n\n## What Actually Governs Privacy in Canada\n\n### Federal: PIPEDA\nPIPEDA remains the baseline federal law for private-sector organizations that collect, use, or disclose personal information in the course of commercial activity. Key obligations include:\n\n- Meaningful consent for collection, use, and disclosure  \n- Purpose limitation (collect only what you need, for stated purposes)  \n- Data minimization and accuracy  \n- Mandatory breach reporting to the Office of the Privacy Commissioner (OPC) and affected individuals  \n- Accountability and access/correction rights for individuals\n\n### Provincial: Quebec\u2019s Law 25, Alberta PIPA, BC PIPA\nSeveral provinces have their own privacy statutes that are \u201csubstantially similar\u201d to PIPEDA and can take precedence within their jurisdictions.\n\n**Quebec\u2019s Act respecting the protection of personal information in the private sector**\u2014modernized by **Law 25**\u2014is particularly relevant. Requirements phased in since 2022 include:\n\n- Designating a privacy officer (by default, the most senior person in the organization)  \n- Conducting privacy impact assessments for certain projects  \n- Obtaining express consent for sensitive information  \n- Providing data portability and automated-decision transparency  \n- Mandatory breach notification and record-keeping\n\nIf your product serves users in Quebec, Law 25 likely imposes stricter obligations than PIPEDA alone.\n\n---\n\n## Why the \u201cBill C-22\u201d Rumor Spread\n\nThe confusion is understandable. Bill C-27 was a high-profile attempt to modernize Canadian privacy law, and it included provisions that alarmed digital rights advocates:\n\n- Broader exceptions for **business contact information** and **publicly available data**  \n- Provisions around **algorithmic transparency** and **automated decision-making** (later spun into the separate AI and Data Act, AIDA)  \n- A new **Personal Information and Data Protection Tribunal**\n\nBecause the bill was widely discussed in tech and policy circles, it became easy for a headline to mutate into \u201cBill C-22 passed\u201d and then into \u201ccompanies are leaving Canada.\u201d That second claim is also unsupported. There is **no documented mass exodus** of tech companies from Canada caused by privacy legislation.\n\n---\n\n## Real Concerns for Developers (Without the Misinformation)\n\nYou don\u2019t need a fake Bill C-22 to have real privacy obligations. If you are building software in Canada or for Canadian users, these are the issues that actually matter in 2026:\n\n### 1. Consent Is Not a Checkbox\nPIPEDA and provincial laws require consent to be meaningful. Pre-ticked boxes, dense legalese, and \u201ctake-it-or-leave-it\u201d terms are increasingly scrutinized by regulators. Consent should be:\n- Specific to the purpose  \n- Withdrawable at any time  \n- Separate from terms of service where possible",
+        "slug": "tell-hn-canada-just-passed-privacy-destroying-bill-c-22-comp"
+      }
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 08:37",
+    "spent": 2,
+    "queue_posts": 1,
+    "bank_posts": 6
+>>>>>>> Stashed changes
   },
   "posting_pause": false,
   "initial_fill_done": true
