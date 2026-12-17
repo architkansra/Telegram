@@ -1,125 +1,3 @@
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-17T01:05:58Z"}
-{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-17T01:05:58Z"}
-{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-17T01:05:58Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T01:05:58Z"}
-{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-17T01:05:58Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T01:06:16Z"}
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-17T01:06:16Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-17T01:06:16Z"}
-{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-17T01:06:16Z"}
-{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-17T01:06:16Z"}
-=======
->>>>>>> Stashed changes
-{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-17T01:06:16Z"}
-{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-17T01:06:16Z"}
-{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 1/6", "ts": "2026-12-17T01:06:53Z"}
-{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 2/6", "ts": "2026-12-17T01:06:53Z"}
-{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 3/6", "ts": "2026-12-17T01:06:53Z"}
-{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-17T01:06:53Z"}
-{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-17T01:06:53Z"}
-{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-17T01:06:53Z"}
-{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 1/6", "ts": "2026-12-17T01:07:16Z"}
-{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-17T01:07:16Z"}
-{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-17T01:07:16Z"}
-{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-17T01:07:16Z"}
-=======
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T01:02:22Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T01:02:22Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T01:02:22Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T01:02:22Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: China’s DeepSeek Releases AI Model Upgrade Trained - 6h window, sab content works isko use karenge", "ts": "2026-12-17T01:02:31Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3273 -> 3230 chars)", "ts": "2026-12-17T01:03:20Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T01:04:02Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T01:04:29Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T01:06:50Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T01:07:03Z"}
-=======
->>>>>>> Stashed changes
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Duplicate or recycled-feeling content: The article relies on generic, overused phrasing about AI content creation and pa - usi waqt remake", "ts": "2026-12-17T01:07:03Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI tools for passive income", "ts": "2026-12-17T01:07:29Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:07:29Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2961 -> 2554 chars)", "ts": "2026-12-17T01:08:06Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: {\"verdict\": \"reject\", \"issues\": [\"Incomplete/unusable output — article cuts off mid-sentence in 'The Bigger Picture' sec - usi waqt remake", "ts": "2026-12-17T01:10:20Z"}
-{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T01:10:42Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T01:11:16Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T01:11:46Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T01:12:43Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:14:42Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:14:42Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:14:52Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: AI agents tee design (posting nahi rukegi)", "ts": "2026-12-17T01:15:12Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agents tee design", "ts": "2026-12-17T01:15:12Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:15:14Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:15:24Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-17T01:15:44Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-17T01:15:44Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: I don't want your goddamn Claude output", "ts": "2026-12-17T01:15:46Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: I don't want your goddamn Claude output", "ts": "2026-12-17T01:15:56Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-17T01:16:16Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-17T01:16:16Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Opensky – Open-source alternative to OpenAI Skydiv", "ts": "2026-12-17T01:16:18Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Opensky – Open-source alternative to OpenAI Skydiv", "ts": "2026-12-17T01:16:28Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:16:48Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:16:48Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:16:58Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-17T01:17:18Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-17T01:17:18Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:17:20Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:17:30Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:17:50Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:17:50Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:18:00Z"}
-{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-17T01:18:20Z"}
-{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-17T01:18:20Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:18:22Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:18:32Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:18:52Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:18:52Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:19:02Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-17T01:19:22Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-17T01:19:22Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:19:24Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:19:34Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:19:54Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:19:54Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:20:04Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:20:24Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:20:24Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:20:34Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:20:54Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:20:54Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:21:04Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:21:24Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:21:24Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:21:35Z"}
-{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-17T01:21:55Z"}
-{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-17T01:21:55Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:21:57Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: China’s DeepSeek Releases AI Model Upgrade Trained", "ts": "2026-12-17T01:22:07Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 15/40, queue total 8, bank total 4", "ts": "2026-12-17T01:22:27Z"}
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T01:23:10Z"}
-{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 1/6", "ts": "2026-12-17T01:23:10Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T01:23:11Z"}
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 2/6", "ts": "2026-12-17T01:23:11Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 3/6", "ts": "2026-12-17T01:23:11Z"}
-{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 4/6", "ts": "2026-12-17T01:23:11Z"}
-{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 5/6", "ts": "2026-12-17T01:23:11Z"}
-{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 6/6", "ts": "2026-12-17T01:23:12Z"}
-{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 1/6", "ts": "2026-12-17T01:23:29Z"}
-{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 2/6", "ts": "2026-12-17T01:23:29Z"}
-{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 3/6", "ts": "2026-12-17T01:23:29Z"}
-{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 4/6", "ts": "2026-12-17T01:23:29Z"}
-{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 5/6", "ts": "2026-12-17T01:23:29Z"}
-{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 6/6", "ts": "2026-12-17T01:23:29Z"}
-{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 1/6", "ts": "2026-12-17T01:23:51Z"}
-{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 2/6", "ts": "2026-12-17T01:23:52Z"}
-{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 3/6", "ts": "2026-12-17T01:23:52Z"}
-{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 4/6", "ts": "2026-12-17T01:23:52Z"}
-{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 5/6", "ts": "2026-12-17T01:23:52Z"}
 {"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 1/6", "ts": "2026-12-17T01:30:37Z"}
 {"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 2/6", "ts": "2026-12-17T01:30:37Z"}
 {"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 3/6", "ts": "2026-12-17T01:30:37Z"}
@@ -503,3 +381,20 @@
 {"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete output: The draft cuts off mid-sentence ('...offers a parallel fr') and lacks the actual article content, mak - usi waqt remake", "ts": "2026-12-17T02:56:45Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/30, queue total 2, bank total 3", "ts": "2026-12-17T02:56:47Z"}
 >>>>>>> Stashed changes
+{"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Freelancing with AI agents", "ts": "2026-12-17T02:57:34Z"}
+{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Freelancing with AI agents", "ts": "2026-12-17T02:57:34Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-17-025734-freelanc", "ts": "2026-12-17T02:57:35Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-17-025740-freelanc", "ts": "2026-12-17T02:57:41Z"}
+{"type": "approval_needed", "id": "devto", "work": "devto", "detail": "poster: ⚠️ Post FAIL (agle run me retry): dev.to article: Freelancing with AI agents", "ts": "2026-12-17T02:57:53Z"}
+{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-17T02:57:53Z"}
+{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-17T02:57:53Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-17T02:57:53Z"}
+{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-17T02:57:53Z"}
+{"type": "bank_publish", "id": "hashnode", "work": "hashnode", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Zero-cost automation", "ts": "2026-12-17T02:57:53Z"}
+{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Zero-cost automation", "ts": "2026-12-17T02:57:53Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-025753-zer", "ts": "2026-12-17T02:57:54Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-025759-zer", "ts": "2026-12-17T02:58:00Z"}
+{"type": "approval_needed", "id": "hashnode", "work": "hashnode", "detail": "poster: ⚠️ Post FAIL (agle run me retry): Hashnode article: Zero-cost automation", "ts": "2026-12-17T02:58:12Z"}
+{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-17T02:58:12Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T02:58:12Z"}
+{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-17T02:58:12Z"}

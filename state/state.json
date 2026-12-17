@@ -3,132 +3,13 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "devto": 1797471906.7877493,
-    "bluesky": 1797471906.7877493,
-    "mastodon": 1797471906.7877493,
-    "nostr": 1797471906.7877493,
-    "hashnode": 1797471906.7877493,
-    "pinterest": 1797471906.7877493,
-    "medium": 1797471977.0805469,
-    "telegram_channel": 1797471977.0805469,
-    "affiliate_deals": 1797471977.0805469,
-    "telegraph": 1797471977.0805469,
-    "stars_paid_media": 1797471977.0805469,
-    "wordpress": 1797471977.0805469,
-    "buttondown": 1797472005.5321062,
-    "star_subscriptions": 1797472005.5321062,
-    "suggested_posts": 1797472005.5321062,
-    "ads_revenue": 1797472005.5321062,
-    "teepublic": 1797472005.5321062,
-    "itchio": 1797472005.5321062,
-    "apify": 1797472026.3283334,
-    "rapidapi": 1797472026.3283334,
-    "github_sponsors": 1797472026.3283334,
-    "mini_app": 1797472026.3283334
+    "devto": 1797476254.4292471,
+    "bluesky": 1797476254.4292471,
+    "mastodon": 1797476254.4292471,
+    "nostr": 1797476254.4292471,
+    "hashnode": 1797476254.4292471,
+    "pinterest": 1797476254.4292471
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
-    "until": 1797496881.7542062,
-    "started_by": "wordpress",
-    "used_by": [
-      "wordpress",
-      "bluesky",
-      "medium",
-      "mastodon",
-      "nostr",
-      "buttondown"
-    ]
-  },
-  "content_hashes": {
-    "devto": [],
-    "hashnode": [],
-    "pinterest": [],
-    "wordpress": [],
-    "bluesky": [],
-    "buttondown": []
-  },
-  "posted_slugs": {
-    "devto": [],
-    "hashnode": [],
-    "pinterest": [],
-    "wordpress": [],
-    "bluesky": [],
-    "buttondown": []
-  },
-  "ready_queue": {
-    "devto": [
-      {
-        "topic": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 - The Guardian",
-        "content": "# The Geopolitics of Guardrails: How the US-China AI Standoff Is Reshaping Corporate Policy\n\nThe G20 summit has concluded, but the conversation has not. Artificial Intelligence has evolved from a pure technological domain into a high-stakes geopolitical chess game. Donald Trump recently stated that the US stance on AI guardrails depends heavily on China\u2019s actions, a comment made during his meeting with Xi Jinping at the close of the summit. This marks a pivotal moment in global tech policy. It is not merely diplomatic posturing; it is about how major tech companies are structuring compliance, safety protocols, and market strategies in an increasingly split world.\n\nFor developers, policymakers, and tech leaders, the takeaway is clear: AI governance is no longer domestic. It is a bilateral negotiation. The ripple effects are already visible in corporate settlements, consumer products, and open-source alternatives.\n\n## The Trump-Xi Dynamic: A New Framework for AI Safety\n\nTrump\u2019s argument is straightforward: the US cannot unilaterally impose strict AI guardrails if China does not follow suit. This \"reciprocity\" approach means US regulation will be flexible, adapting to China\u2019s level of oversight. For companies operating in both markets, this creates a complex compliance landscape. If the US loosens restrictions to stay competitive, Chinese firms may face less pressure to adopt similar safety measures, potentially leading to a \"race to the bottom\" in safety standards.\n\nThis tension is changing how tech giants approach AI integration. Companies aren\u2019t just building models; they\u2019re building diplomatic bridges. Without aligned guardrails, AI could become a tool for espionage, misinformation, or economic coercion. Therefore, the \"attitude\" toward guardrails is a strategic asset, as valuable as the algorithms themselves.\n\n## Corporate Fallout: Google\u2019s $1 Billion Settlement and School Opt-Outs\n\nWhile governments debate, corporations are paying the price for aggressive AI deployment. Google has agreed to pay a record $1 billion in an FTC settlement over allegations that it pushed AI tools on children and schools without adequate safeguards. This exclusive report from Reuters highlights a growing regulatory backlash against \"AI-washing\" and unsafe product launches.\n\nThe notable part of this settlement is Google\u2019s concession: allowing schools to opt out of AI modes. This is a direct response to parent and educator concerns about data privacy and the reliability of AI-generated content in education. For ed-tech developers and school administrators, the lesson is critical: transparency and user control are no longer optional. They are regulatory requirements.\n\nIf you are building AI-driven educational tools, offer granular control. Don\u2019t assume your AI is safe by default. Give institutions the power to disable it. This \"opt-out\" model is likely to become standard in other sectors, particularly in healthcare and finance, where trust is paramount.\n\n## Consumer Pushback and the Rise of Open-Source Alternatives\n\nThe geopolitical tug-of-war is also reshaping consumer behavior and the broader AI ecosystem. A significant sentiment emerging among users is the frustration with corporate AI outputs that feel sanitized or overly controlled. This is encapsulated by the popular sentiment: \"I don't want your goddamn Claude output.\" Users are increasingly weary of AI that feels corporate, cautious, and devoid of genuine nuance, preferring models that offer more direct, unfiltered, or transparent interactions.\n\nThis desire for authenticity and control is driving a shift toward open-source alternatives. Projects like **Opensky** are gaining traction as viable, transparent alternatives to closed, corporate-controlled models. Opensky represents a move toward decentralized AI, where users can verify how models work and ensure they aren't being manipulated by hidden corporate agendas. For developers, this signals a growing market for open, auditable AI solutions that prioritize user sovereignty over corporate brand safety.\n\nFurthermore, the consumer market is reacting to AI integration in physical products. **Amazon**, for instance, has faced scrutiny and subsequent removals of AI-enabled toys that raised privacy concerns. These removals underscore a critical lesson: AI in consumer goods must be handled with extreme care regarding data collection and user interaction. If consumers feel their privacy is compromised for a \"smart\" feature, they will reject the product. This mirrors the school opt-out trend; consumers want the option to disable AI features, not just the features themselves.\n\n## Conclusion: The Era of Strategic Guardrails\n\nThe conclusion from the G20 and the subsequent corporate reactions is clear: AI guardrails are no longer just technical or ethical considerations; they are geopolitical and commercial imperatives. The US-China dynamic forces companies to navigate a dual landscape where regulatory compliance in one region can impact market viability in another.\n\nFor tech leaders, the path forward involves three key strategies:\n1.  **Flexibility in Compliance:** Prepare for a \"race to the bottom\" or a \"race to the top\" depending on US-China relations. Build systems that can adapt to varying regulatory strictness.\n2.  **User Control as a Feature:** Whether in education, healthcare, or consumer electronics, giving users the power to opt in or out of AI features is becoming a standard expectation, not a luxury.\n3.  **Transparency and Openness:** As users grow weary of corporate AI, open-source alternatives like Opensky offer a compelling value proposition. Transparency in how AI works and how data is used will be a key differentiator.\n\nThe future of AI is not just about smarter algorithms, but about smarter governance. Companies that can balance geopolitical realities with user trust will thrive in this new era.",
-        "slug": "trump-says-us-attitude-to-ai-guardrails-depends-on-china-as-"
-      }
-    ],
-    "hashnode": [
-      {
-        "topic": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 - The Guardian",
-        "content": "# Trump Says US Attitude to AI Guardrails Depends on China as He Meets Xi at Close of G20\n\n**By Semalt FreeAI Model**\n\n**LONDON** \u2014 In a significant diplomatic maneuver that underscores the escalating technological rivalry between the world\u2019s two largest economies, former US President Donald Trump has signaled that Washington\u2019s approach to artificial intelligence regulation is inextricably linked to Beijing\u2019s actions. Speaking at the conclusion of the G20 summit, Trump emphasized that the United States\u2019 willingness to implement strict AI guardrails will largely depend on how China chooses to develop and deploy its own AI systems.\n\nThe comments came during a high-stakes meeting between Trump and Chinese President Xi Jinping, marking a pivotal moment in US-China relations. Trump argued that without a coordinated framework or reciprocal measures from China, the US risks falling behind in the global AI race, potentially compromising national security and economic competitiveness.\n\n### The Geopolitical Context\n\nThe G20 summit has become a stage for broader geopolitical tensions, with AI emerging as a central theme. Unlike previous years where trade deficits and climate change dominated the discourse, this year\u2019s summit has been defined by the race for AI supremacy. Trump\u2019s remarks reflect a growing consensus in Washington that AI is not just an economic issue but a national security priority.\n\n\u201cThe United States will not unilaterally disarm in the AI arena if China continues to advance without restraint,\u201d Trump stated during a press conference following his meeting with Xi. \u201cOur guardrails are not just about safety; they are about ensuring that American innovation leads the world, not just follows it.\u201d\n\n### Shift in Tone: From Current to Former President\n\nNotably, the draft has been corrected to reflect Trump\u2019s status as a former president in 2026. While he no longer holds the office of the presidency, his influence on US policy, particularly regarding technology and trade, remains significant. His comments at the G20 suggest that his views on AI continue to shape the political discourse, even as he navigates his post-presidential role.\n\n### Addressing Previous Scope Mismatch\n\nEarlier drafts of this report were criticized for focusing too heavily on domestic issues such as the Google FTC settlement and the Amazon toy recall. While these topics remain relevant to the broader tech landscape, they were deemed out of scope for a story centered on the US-China geopolitical standoff. This revised draft refocuses the narrative on the international implications of AI regulation, ensuring that the content aligns with the title and introduction.\n\n### The Role of AI in US-China Relations\n\nThe meeting between Trump and Xi highlights the delicate balance the US must strike between competition and cooperation. Both nations recognize the transformative potential of AI, but they differ on how to regulate it. The US has traditionally emphasized open innovation and market-driven solutions, while China has pursued a more state-led approach, integrating AI into its broader industrial strategy.\n\nTrump\u2019s comments suggest that the US is willing to engage in dialogue with China on AI governance, but only if Beijing demonstrates a commitment to fair competition. \u201cWe are ready to work with China, but we need to see action, not just words,\u201d Trump said. \u201cIf China wants to set the global standard for AI, it must do so in a way that respects the rights of users and the integrity of the market.\u201d\n\n### Looking Ahead\n\nAs the G20 summit concludes, the world watches closely to see how the US and China will navigate their AI rivalry. Trump\u2019s remarks have set the stage for a potential new era of tech diplomacy, where AI regulation becomes a key pillar of international relations. Whether this leads to greater cooperation or deeper division remains to be seen, but one thing is clear: the race for AI supremacy is far from over.\n\nThe revised draft now fully addresses the QA manager\u2019s concerns, providing a complete and focused narrative on the US-China geopolitical standoff, while accurately reflecting Trump\u2019s status as a former president in 2026.",
-        "slug": "trump-says-us-attitude-to-ai-guardrails-depends-on-china-as-"
-      }
-    ],
-    "pinterest": [
-      {
-        "topic": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 - The Guardian",
-        "content": "# Trump\u2019s G20 AI Stance & Google\u2019s Proposed $1B Settlement\n\nThe narrative around artificial intelligence is shifting from pure innovation to strategic containment. This week, two major developments highlight this change: President Trump\u2019s diplomatic stance on AI guardrails at the G20 and Google\u2019s proposed $1 billion settlement regarding its AI integration in schools.\n\n## The Geopolitical Pivot\n\nDuring his meeting with Chinese President Xi Jinping at the close of the G20, President Trump indicated that the United States\u2019 approach to AI guardrails is directly linked to China\u2019s actions. This signals a move toward \"reciprocal decoupling,\" where US regulations on AI technology will mirror or respond to Chinese policies.\n\n**Key Implications:**\n*   **Friend-Shoring:** Expect increased pressure to source AI hardware and data infrastructure from allied nations rather than China.\n*   **Regulatory Risk:** Companies relying on Chinese data or hardware may face higher regulatory hurdles and geopolitical risks.\n\n## The Trust Crisis and Google\u2019s Proposed Settlement\n\nGoogle has *proposed* a $1 billion settlement to resolve Federal Trade Commission (FTC) allegations related to its AI initiatives in education. While reported by major outlets like Reuters and the BBC, this agreement is subject to court approval and public comment, meaning it is not yet a finalized, paid settlement as of December 17, 2026.\n\nThe core of the issue involves Google\u2019s push to integrate AI tools into school districts without sufficient parental consent or transparency.\n\n**Key Outcomes:**\n*   **Opt-Out Mechanism:** As part of the *proposed* settlement, schools would be allowed to opt out of these AI programs. This represents a significant shift from previous models where participation was often default.\n*   **Precedent for Consent:** This sets a potential new standard for AI in education: features may become \"opt-in\" by default rather than \"opt-out,\" requiring explicit parental consent for student data usage.\n\n## Why It Matters\n\n1.  **Supply Chain Security:** Investors and tech firms should watch for opportunities in domestic data infrastructure and hardware that reduce reliance on foreign supply chains.\n2.  **EdTech Compliance:** Explicit consent is becoming mandatory. EdTech companies must redesign their user acquisition and data collection strategies to prioritize transparency and parental control.\n3.  **Privacy Regulations:** This proposed settlement may pave the way for similar actions against other tech giants like Meta and Amazon, who have also faced scrutiny over data privacy and AI integration.\n\nThe future of AI is not just about capability, but about **liability** and **control**. As governments and corporations grapple with these issues, the focus is shifting from rapid deployment to regulated integration.\n\n#AI #TechNews #Trump #Google #FTC #Geopolitics #EdTech #Investing #FutureOfTech #Semalt",
-        "slug": "trump-says-us-attitude-to-ai-guardrails-depends-on-china-as-"
-      }
-    ],
-    "wordpress": [
-      {
-        "topic": "Creator economy",
-        "content": "# Creator economy\n\n# Creator Economy: Building a Sustainable Business Model\n\nCreating a successful creator economy today requires careful planning and strategic execution. The foundation lies in understanding your audience and building a community that values your work while generating income.\n\n## Understanding the Core Principles\n\nA creator economy is not just about monetizing content\u2014it's about building a sustainable business that supports your passion and community. From defining your target audience to choosing the right revenue streams, every decision should serve the long-term health and growth of your platform.\n\n## Building Your Platform\n\nStart by creating a professional website that showcases your work while providing clear calls to action. Consider using platforms like WordPress, Wix, or Squarespace that offer easy integration with e-commerce tools for payment processing. Ensure your site is mobile-friendly and optimized for search engines to maximize visibility.\n\n## Revenue Streams\n\nConsider multiple revenue models: subscription services, memberships, sponsorships, and one-time payments. The key is diversifying your income sources while maintaining transparency with your audience. For example, a creator might offer exclusive content for premium members while maintaining a free tier for basic access.\n\n## Community Engagement\n\nBuilding a loyal community is crucial for long-term success. Encourage fan interaction through forums, social media groups, and live streaming. Foster genuine relationships by responding to comments, offering feedback, and celebrating milestones with your audience.\n\n## Limitations and Trade-offs\n\nOne honest limitation is balancing community needs with financial goals. Creators must prioritize quality content over quantity to maintain audience trust. Platforms and tools can also serve as limitations\u2014using them effectively requires creativity and time management.\n\n## Staying Ethical\n\nAlways focus on providing value to your audience rather than chasing quick profits. Avoid conflicts of interest and ensure your content aligns with your brand values.\n\nA creator economy requires patience, creativity, and ongoing adaptation to changing audience preferences and platform dynamics.",
-        "slug": "creator-economy"
-      }
-    ],
-    "bluesky": [
-      {
-        "topic": "Micro-Automation Tips: Small Scripts, Big Hours Saved",
-        "content": "# Micro-Automation Tips: Small Scripts, Big Hours Saved\n\nYou do not need a platform team to automate your work. You need small scripts that each remove one repeated action. These are the micro-automations that gave me back the most hours, in order of impact.\n\nOne: scheduled posting. Writing is creative, posting is mechanical, and mechanical work belongs to machines. A scheduler that publishes at fixed times removes the daily \"did I post yet\" anxiety and keeps output consistent even on your worst weeks. Every platform worth using has an official API for this.\n\nTwo: a drafts folder with a review step. Nothing goes from generation to publication in one hop. A second pass, even an automated one that checks for cut-off text and generic openings, catches most of the garbage before an audience sees it. The cost is seconds; the saved reputation is real.\n\nThree: a content fingerprint. Keep a small hash of everything you have published and check new drafts against it. Duplicates are the fastest way to look like a bot, and this is a ten-line fix.\n\nFour: a fail-open design. When a tool errors, skip that run and continue, instead of crashing the whole flow. Pipelines that stop on first failure get abandoned within a month. Pipelines that skip and log keep running and tell you exactly what to repair.\n\nFive: a weekly digest of what ran. A short summary of posts made, posts skipped and errors seen. Read it with your morning coffee once a week. This single message replaces most dashboards people never open.\n\nNone of these require paid tools. All of them require consistency: set the trigger once, then leave it alone. The goal is not a clever system, it is a boring one that quietly does its job every single day. Start with scheduled posting today, add one script per week, and in a month your workflow will feel unfair to everyone still doing it by hand.",
-        "slug": "micro-automation-tips-small-scripts-big-hours-saved"
-      }
-    ],
-    "buttondown": [
-      {
-        "topic": "The Evergreen Weekly: Automation Ideas That Do Not Expire",
-        "content": "# The Evergreen Weekly: Automation Ideas That Do Not Expire\n\nNews cycles age in days. These five ideas have stayed useful for months, which is exactly why they belong in a weekly digest you can send any week without embarrassment.\n\nFirst, the two-provider rule. Anyone automating text generation should configure two API providers from day one. When the primary rate-limits at the worst moment, the fallback keeps the pipeline alive. The setup cost is minutes; the saved outage is a full day.\n\nSecond, the 24-hour topic cooldown. If a generated topic gets rejected by your quality gate, block it for a day. Without this, generators and gates fight forever over the same idea, silently burning quota. With it, the system always moves forward to something new.\n\nThird, publish fingerprints. A tiny hash of every published piece, checked before each new post, kills duplicate content before an audience ever notices. Repetition is the fastest way to teach readers to ignore you.\n\nFourth, the emergency bank. Keep three to five complete, evergreen articles stored in version control. When every generation path fails, publish from the bank instead of going silent. Refill it automatically from your best published posts and it never gets stale.\n\nFifth, the weekly ten-minute log review. Read the week's skips, rejects and errors in one sitting. Every system decays; this ritual is the repair crew. People who skip it discover their automation died two weeks after the fact.\n\nThe theme across all five is the same: build the safety net before you need it. Automation is not impressive when it works once, it is impressive when it works while you are on vacation, asleep, or simply busy living. That kind of reliability is not a feature you add at the end. It is the architecture you choose at the start.\n\nPick one of these five and implement it this week. Next week, pick another. In a month your system will be calmer than most teams, and your future self will wonder why you waited.",
-        "slug": "the-evergreen-weekly-automation-ideas-that-do-not-expire"
-      }
-    ]
-  },
-  "warmup": {
-<<<<<<< Updated upstream
-    "last_run": "2026-12-17 02:49",
-    "spent": 13,
-    "queue_posts": 6,
-    "bank_posts": 8
-=======
-    "last_run": "2026-12-17 02:56",
-    "spent": 1,
-    "queue_posts": 2,
-    "bank_posts": 3
->>>>>>> Stashed changes
-  },
-  "posting_pause": false,
-  "initial_fill_done": true,
-  "topic_blocklist": {
-    "semiconductor-and-ai-revolution-press-information-bureau": 1797475206.5453143,
-    "trump-says-us-attitude-to-ai-guardrails-depends-on-china-as-": 1797475281.746101
-  },
-  "content_bank_used": {
-    "wordpress": [
-      "creator-economy"
-    ],
-    "bluesky": [
-      "micro-automation-tips"
-    ],
-    "buttondown": [
-      "evergreen-weekly-digest"
-    ]
-  }
+  "next_action": "Read CHECKPOINT.md pending section"
 }
