@@ -5136,3 +5136,7 @@ Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
 ## R258 — JOIN SIMPLIFIED (ek tap = join)
 
 User feedback: "site pe jao, phir button dabao" wala double-kaam nahi chahiye. Ab: ✅ button hi JOIN hai — bot turant pipeline target bana leta hai. Digest footer: "✅ dabao = join. Bot isi campaign ke clips banayega aur IG/YT pe post karega." Join-reply me submit ke waqt ka join_url link bhi de deta hai (CR submit ek baar manual hoga — ban-risk rule).
+
+## R259 — JOIN ORDER CLARIFIED
+
+User ne confirm kiya final flow: (1) link kholo → site pe JOIN karo, (2) wapas Telegram pe ✅ dabao, (3) bot clips banayega. Bina site-join ke ✅ dabaya to clips submit nahi ho payenge (CR account me campaign nahi hoga) — footer text ab yahi bolta hai. Bot CR account me dekh nahi sakta (login-wall), isliye ✅ button hi user-ka-signal hai.

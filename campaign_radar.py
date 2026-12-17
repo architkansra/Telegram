@@ -133,7 +133,7 @@ def _digest(camps: list[dict], extra: int) -> str:
     if extra:
         parts.append(f"+ {extra} aur bache — contentrewards.com/campaigns pe dekho")
         parts.append("")
-    parts.append("✅ dabao = join. Bot isi campaign ke clips banayega aur IG/YT pe post karega.")
+    parts.append("Pehle link kholo aur site pe JOIN karo — phir wapas aake ✅ dabao, clips banana shuru.")
     return "\n".join(parts)
 
 
