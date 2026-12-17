@@ -73,6 +73,10 @@ jobs:
           IG_APP_ID: ${{ secrets.IG_APP_ID }}
           IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
           IG_DRY_RUN: ${{ vars.IG_DRY_RUN || 'true' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_DRY_RUN: ${{ vars.YT_DRY_RUN || 'true' }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           SHOP_LINK: ${{ secrets.SHOP_LINK }}
           SHOP_STARS: ${{ secrets.SHOP_STARS || '350' }}
@@ -161,6 +165,10 @@ jobs:
           IG_APP_ID: ${{ secrets.IG_APP_ID }}
           IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
           IG_DRY_RUN: ${{ vars.IG_DRY_RUN || 'true' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_DRY_RUN: ${{ vars.YT_DRY_RUN || 'true' }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
           MASTODON_BASE: ${{ secrets.MASTODON_BASE }}

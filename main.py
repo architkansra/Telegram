@@ -1533,6 +1533,18 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("ig poster fail")
         errorbox.record_error("ig_poster", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
+    try:
+        import yt_poster
+
+        last_yt = state.get("last_yt_verify", 0) or 0
+        if os.environ.get("YT_REFRESH_TOKEN") and time.time() - last_yt > 12 * 3600:
+            rep = await yt_poster.verify()
+            state["last_yt_verify"] = time.time()
+            if rep.get("ok") and yt_poster.dry_run():
+                await yt_poster.dry_run_report()
+    except Exception as exc:
+        logging.exception("yt poster fail")
+        errorbox.record_error("yt_poster", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
 
     last_run = state.get("last_run", {})
     now = time.time()

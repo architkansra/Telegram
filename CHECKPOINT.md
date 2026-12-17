@@ -5218,3 +5218,15 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Offline tests**: crypt round-trip ✅, cached-token preference ✅, dry-run gate ✅, YAML valid ✅.
 
 **NEXT**: bot run pe real verify (live token) → result Manual Work lane. Verify ok + user bole → IG_DRY_RUN=false (repo variable) → real Reels posting.
+
+## R267 — YT POSTER (YouTube auto-post ready; real post gated)
+
+**User setup complete**: YouTube API enabled ("My First Project"), OAuth consent (Reel Bazar, external, testing) — user ko test-users me add kiya gaya (403 access_denied fix), Web-application OAuth client bana (Desktop wale pe redirect_uri_mismatch aaya tha) with redirect `https://developers.google.com/oauthplayground` — refresh token OAuth Playground se nikala (own-credentials mode; pehli baar playground default client se hua tha jo 24h revoke hota hai — dobara apne client se kiya). GitHub secrets: YT_CLIENT_ID + YT_CLIENT_SECRET (naye web wale) + YT_REFRESH_TOKEN.
+
+**Naya `yt_poster.py`**: access_token() = refresh_token grant (har baar fresh 1h token — koi cache nahi). verify() = channels?mine=true → channel title/id/subs/videos → Manual lane report. dry_run_report() = ready clips ka plan clips lane pe — PUBLISH SKIP. post_video() = resumable upload (snippet+status, Shorts title ≤95, caption ≤4900) → mark_posted + posts lane — SIRF YT_DRY_RUN=false pe.
+
+**bot.yml**: YT_* env passthrough dono blocks me; YT_DRY_RUN repo variable se, default 'true'. **main.py**: 12h pe ek verify + dry-run report (IG jaisa). state.last_yt_verify.
+
+**Tests**: compile ✅, 6/6 offline pass (gate default ON, gate=false respect, missing-creds graceful, verify graceful fail, dry-run report no-clips, post fn gated).
+
+**NEXT**: bot run pe real verify → Manual lane me ✅ YT TOKEN VERIFIED. Verify ok + user bole → YT_DRY_RUN=false (repo variable) → real Shorts upload. IG + YT dono lanes ab code-ready.
