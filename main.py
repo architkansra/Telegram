@@ -1420,10 +1420,25 @@ async def run_once() -> None:
         if now - last_run.get(agent.name, 0) < agent.interval_seconds:
             continue
         due_agent_count += 1
+        tick_deadline_left = cycle_deadline - time.monotonic()
+        if tick_deadline_left <= 0:
+            errorbox.record_event(
+                "runs",
+                f"cycle budget khatam ({os.getenv('BOT_CYCLE_BUDGET_SEC', '1500')}s) — {agent.name} agli cycle me",
+            )
+            break
         try:
-            await agent.tick()
+            await asyncio.wait_for(
+                agent.tick(),
+                timeout=min(tick_deadline_left, int(os.getenv("BOT_TICK_BUDGET_SEC", "420"))),
+            )
             last_run[agent.name] = now
             state_store.record_tick(agent.name)
+        except asyncio.TimeoutError:
+            errorbox.record_event(
+                "runs",
+                f"tick budget se kata ({os.getenv('BOT_TICK_BUDGET_SEC', '420')}s): {agent.name} — agli cycle me wahi se continue",
+            )
         except Exception as exc:
             logging.exception("agent %s tick failed", agent.name)
             errorbox.record_error(

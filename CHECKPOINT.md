@@ -5112,3 +5112,11 @@ Niym: suggestion jo MANUAL kaam maange wo reject (hands-free core rule).
 **Live proof**: 14 sources, 9 real YouTube videos captured (Reach/TJR campaign ke channels se — asli video IDs + titles), second run dedupe 0 new. yt-dlp dependency NAHI lagayi (metadata RSS se hi mil gaya; download Part C decide karega).
 
 **Part B ab POORA**: multi-site registry ✅ Telegram neat digest ✅ rules auto-record ✅ video-source capture ✅. Part C bacha: YT official API upload + IG Graph API + clip pipeline.
+
+## R256 — TICK BUDGET (root cause #3: deadline never fired)
+
+**Autopsy (run 50000170973)**: "cycle budget khatam" event log me 0 baar — R254 deadline sirf agents ke BETWEEN check hota tha, par agent ticks individually 30-40 min kha rahe the (brain calls 60-90s ReadTimeout: plugsky ConnectTimeout, gemini/nim ReadTimeout, 429 storms). Loop break tak pahunchta hi nahi tha.
+
+**Fix**: har agent tick ab `asyncio.wait_for(tick, min(remaining, BOT_TICK_BUDGET_SEC=420))` — per-agent max 7 min cap. Timeout pe clean event ("tick budget se kata: <agent>") + agli cycle wahi agent dobara (overdue). Cycle deadline (25 min) ab asli me kaam karega.
+
+**Tests**: compile ✅, structure assert ✅ (wait_for → TimeoutError branch → generic).
