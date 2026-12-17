@@ -300,3 +300,5 @@
 {"type": "error", "work": "managers", "detail": "manager suggestion_manager run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T20:36:57Z"}
 {"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T20:40:51Z"}
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T20:42:51Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog stale: 30 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-17T20:48:32Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T20:49:25Z"}
