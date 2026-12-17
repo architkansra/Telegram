@@ -1,8 +1,3 @@
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post gate dono baar reject: {\"verdict\": \"reject\", \"issues\": [\"Content completely unrelated to research — research", "ts": "2026-12-16T23:14:46Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post gate dono baar reject: The post claims 'Google launches kid-friendly AI', but the research indicates a $1 bi", "ts": "2026-12-16T23:14:46Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-16T23:14:46Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: watchdog stale: 34 min", "ts": "2026-12-16T23:14:46Z"}
-{"type": "manager_escalate", "id": "state", "work": "state", "detail": "unknown fail: state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "ts": "2026-12-16T23:14:46Z"}
 {"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Major research miss: The draft completely ignores the specific, high-im", "ts": "2026-12-16T23:14:46Z"}
 {"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The article cuts off mid-sentence ('exclude their st", "ts": "2026-12-16T23:14:46Z"}
 {"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('...defined by saf", "ts": "2026-12-16T23:14:46Z"}
@@ -398,3 +393,8 @@
 {"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 4/6", "ts": "2026-12-17T01:23:29Z"}
 {"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 5/6", "ts": "2026-12-17T01:23:29Z"}
 {"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 6/6", "ts": "2026-12-17T01:23:29Z"}
+{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 1/6", "ts": "2026-12-17T01:23:51Z"}
+{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 2/6", "ts": "2026-12-17T01:23:52Z"}
+{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 3/6", "ts": "2026-12-17T01:23:52Z"}
+{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 4/6", "ts": "2026-12-17T01:23:52Z"}
+{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 5/6", "ts": "2026-12-17T01:23:52Z"}
