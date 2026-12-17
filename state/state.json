@@ -2,6 +2,7 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
+<<<<<<< Updated upstream
   "last_run": {
     "report": 1797492852.2349856,
     "social": 1797492852.2349856,
@@ -24,6 +25,9 @@
     "ads_revenue": 1797495373.8838344,
     "teepublic": 1797495373.8838344
   },
+=======
+  "last_run": {},
+>>>>>>> Stashed changes
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "today": {
@@ -114,7 +118,11 @@
   },
   "campaign": {
     "topic": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 - The Guardian",
+<<<<<<< Updated upstream
     "until": 1797514886.3633692,
+=======
+    "until": 1797515708.1069593,
+>>>>>>> Stashed changes
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -124,6 +132,7 @@
       "hashnode"
     ]
   },
+<<<<<<< Updated upstream
   "ready_queue": {
     "devto": [
       {
@@ -161,4 +170,29 @@
       }
     ]
   }
+=======
+  "content_hashes": {
+    "pinterest": []
+  },
+  "posted_slugs": {
+    "pinterest": []
+  },
+  "ready_queue": {
+    "pinterest": [
+      {
+        "topic": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 - The Guardian",
+        "content": "# Pinterest Pin Design Brief: The Geopolitics of AI Guardrails\n\n**Pin Title:** Trump\u2019s AI Strategy: How China\u2019s Path Shapes US Rules\n**Pin Description:** Trump signals that US AI guardrails depend on China\u2019s moves. Discover how the Trump-Xi dynamic is reshaping global AI regulation and innovation. \ud83c\uddfa\ud83c\uddf8\ud83c\udde8\ud83c\uddf3\ud83e\udd16\n**Alt Text:** Graphic showing a split background with US and Chinese flags, featuring a central AI chip graphic and text highlighting the geopolitical balance of AI regulation.\n\n---\n\n### Visual Design Instructions\n\n**1. Layout & Composition:**\n*   **Format:** Vertical (2:3 aspect ratio, e.g., 1000x1500px).\n*   **Background:** Split diagonal design. Top-left: Dark blue (US) with subtle circuit board patterns. Bottom-right: Red (China) with subtle dragon scale textures.\n*   **Central Image:** A high-contrast, stylized graphic of a chess piece (King) made of microchips, positioned between the two color fields.\n*   **Overlay Text:** Large, bold, sans-serif font (e.g., Montserrat or Impact) in white with a black drop shadow for readability.\n\n**2. Key Text Elements (On-Pin):**\n*   **Headline:** \"AI RULES: US vs. CHINA\"\n*   **Sub-headline:** \"Trump: 'We Wait for Beijing'\"\n*   **Call to Action (Bottom):** \"Read the Breakdown \u2192\"\n\n**3. Color Palette:**\n*   US Blue: `#002868`\n*   China Red: `#DE2910`\n*   Accent Gold: `#FFD700` (for the chess piece)\n*   Text: `#FFFFFF`\n\n---\n\n### Content Strategy & Copy\n\n**Primary Hook (Headline):**\n> **The AI Game of Chicken: Why Trump\u2019s Guardrails Depend on Xi**\n\n**Supporting Bullet Points (For Pin Description or Carousel Slide 2):**\n*   \ud83c\uddfa\ud83c\uddf8 **US Stance:** \"No unilateral stranglehold on innovation.\"\n*   \ud83c\udde8\ud83c\uddf3 **China\u2019s Role:** \"Running wild without strict guardrails?\"\n*   \u2696\ufe0f **The Result:** A \"Competition-First\" model over \"Safety-First.\"\n\n**Detailed Description (for Pinterest SEO):**\nThe tail end of the G20 summit revealed a stark truth: AI safety isn\u2019t just technical\u2014it\u2019s geopolitical. Donald Trump\u2019s comments to *The Guardian* signal a major shift: the US will not unilaterally slow its AI industry if China continues to expand without strict regulatory friction.\n\nThis \"China-First\" safety strategy means the US is playing a high-stakes game of chicken. While Asian markets like Japan, South Korea, and India are pouring capital into AI infrastructure (from semiconductor hubs to farm-level AI validation in Karnataka), the US is holding its guardrails loosely.\n\n**Key Takeaways:**\n1.  **Semiconductor Wars:** The bifurcated tech ecosystem means supply chains are splitting. US chips offer security; Chinese alternatives offer speed.\n2.  **Market Shift:** Asian stock markets are climbing on AI faith, proving AI\u2019s value extends beyond chatbots to real-world validation.\n3.  **Legal Front:** As governments debate, US states are already suing AI giants like OpenAI and Google over \"ultrahazardous\" tech.\n\n*Click to read the full analysis on how the Trump-Xi dynamic is rewriting the rules of AI innovation.*\n\n---\n\n### Hashtags\n#AI #Geopolitics #Trump #China #TechNews #AIRegulation #G20 #Semiconductors #Innovation #TechTrends #AISafety #GlobalTech #DigitalPolicy #AIChips #FutureOfTech",
+        "slug": "trump-says-us-attitude-to-ai-guardrails-depends-on-china-as-"
+      }
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 08:16",
+    "spent": 3,
+    "queue_posts": 1,
+    "bank_posts": 7
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }
