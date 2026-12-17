@@ -1,6 +1,9 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "telegram_channel", "detail": "live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-15T13:38:19Z"}
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-15T13:39:28Z"}
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T13:39:41Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T13:39:41Z"}
 {"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T13:39:41Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T13:44:00Z"}
@@ -394,7 +397,17 @@
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T00:57:46Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T00:57:47Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-17T03:10:34Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2026-12-17T03:11:38Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-17T03:14:10Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T03:15:35Z"}
+=======
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-17T03:41:38Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2026-12-17T03:42:06Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-17T03:44:00Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-17T03:45:06Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 503", "heal": "", "ts": "2026-12-17T03:46:34Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article claims to be based on research from 6 specific sources (PIB, Guardian, WSJ, BBC, SCC Online, Reuters, etc.), but the content focuses almos - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T03:48:04Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T03:54:31Z"}
+>>>>>>> Stashed changes

@@ -1,7 +1,10 @@
+<<<<<<< Updated upstream
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-15T16:32:29Z"}
 {"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Why We Will Not Publish AI Writing - The New Atlan - 6h window, sab content works isko use karenge", "ts": "2026-12-15T16:32:29Z"}
 {"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T16:33:29Z"}
 {"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T16:33:39Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Automation side hustles (posting nahi rukegi)", "ts": "2026-12-15T16:33:59Z"}
 {"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation side hustles", "ts": "2026-12-15T16:33:59Z"}
 {"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Why We Will Not Publish AI Writing - The New Atlan", "ts": "2026-12-15T16:34:01Z"}
@@ -383,6 +386,7 @@
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T00:53:41Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1155 chars, full 12384 archived)", "ts": "2026-12-17T00:53:44Z"}
 {"type": "prospect_cycle", "id": "prospector", "work": "prospector", "detail": "examined 11, added 0, total known 18 (budget left 3)", "ts": "2026-12-17T01:52:31Z"}
+<<<<<<< Updated upstream
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T03:10:34Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T03:10:35Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T03:10:35Z"}
@@ -398,3 +402,24 @@
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5408 -> 3833 chars)", "ts": "2026-12-17T03:27:09Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T03:30:34Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 15", "ts": "2026-12-17T03:30:34Z"}
+=======
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T03:41:39Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T03:41:39Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T03:41:39Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T03:41:39Z"}
+{"type": "anything_api", "id": "arxiv:listRecent", "work": "arxiv:listRecent", "detail": "fail: no json: ", "ts": "2026-12-17T03:41:43Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Semiconductor and AI Revolution - Press Informatio - 6h window, sab content works isko use karenge", "ts": "2026-12-17T03:41:47Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4845 -> 4775 chars)", "ts": "2026-12-17T03:42:48Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The draft contains a fabricated geopolitical event: the 'Trump-Xi G20 summit in Rio (November 2026)' is factually incorr - usi waqt remake", "ts": "2026-12-17T03:44:12Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T03:45:12Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4569 -> 3301 chars)", "ts": "2026-12-17T03:46:33Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The content cuts off mid-sentence ('Siemens licen') and mid-thought, making it an incomplete and unusable output for a f - usi waqt remake", "ts": "2026-12-17T03:47:11Z"}
+{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T03:48:04Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T03:48:04Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5239 -> 3978 chars)", "ts": "2026-12-17T03:48:40Z"}
+{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T03:50:31Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T03:50:31Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2842 -> 2251 chars)", "ts": "2026-12-17T03:51:03Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T03:54:33Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 2, bank total 8", "ts": "2026-12-17T03:54:33Z"}
+>>>>>>> Stashed changes
