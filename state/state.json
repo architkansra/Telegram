@@ -31,6 +31,7 @@
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
+<<<<<<< Updated upstream
   "today": {
     "date": "2026-12-17",
     "counts": {
@@ -166,4 +167,25 @@
       "ai-agent-workflows"
     ]
   }
+=======
+  "campaign": {
+    "topic": "What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT? - Al Jazeera",
+    "until": 1797522165.7677567,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 10:05",
+    "spent": 1,
+    "queue_posts": 0,
+    "bank_posts": 6
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }
