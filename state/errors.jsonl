@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "managers", "detail": "report commit fail pinterest_design_pin: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T08:53:57Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail telegraph_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T08:53:57Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail state: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T08:53:57Z"}
@@ -7,6 +8,8 @@
 {"type": "error", "work": "watchdog", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-17T08:57:39Z"}
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-17T08:57:44Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T08:58:16Z"}
+=======
+>>>>>>> Stashed changes
 <<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T08:59:21Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T08:59:22Z"}
@@ -391,6 +394,7 @@
 {"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T11:33:05Z"}
 {"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T11:34:07Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T11:58:48Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T11:58:54Z"}
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-17T11:58:54Z"}
@@ -398,3 +402,21 @@
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: What is ‘AI for All’, South Korea’s free alternative to Chat) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T11:59:02Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T12:02:08Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T12:03:20Z"}
+=======
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T12:00:10Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T12:00:13Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-17T12:00:14Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T12:00:14Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T12:00:25Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-17T12:01:16Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-17T12:01:16Z"}
+{"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-17T12:01:16Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T12:01:16Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-17T12:01:16Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-17T12:01:16Z"}
+{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-17T12:01:17Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The article claims 'AI for All' is a specific South Korean free alternative to ChatGPT, but the pr - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T12:03:08Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): {\"verdict\":\"reject\",\"issues\":[\"Draft is incomplete and unusable: it cuts off mid-sentence at 'Ideal for social media scheduling, lea'.\",\"Content is la - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T12:04:53Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Invented Content: The article claims AI for All is 'live from 5 sources' and lists 8 specific research items, but the text only vaguely refer - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T12:08:20Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): {\"verdict\":\"reject\",\"issues\":[\"Draft is incomplete: it ends mid-sentence at '**Act', so the article is unusable as posted.\",\"The piece relies on gener - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T12:09:47Z"}
+>>>>>>> Stashed changes
