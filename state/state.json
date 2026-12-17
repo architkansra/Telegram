@@ -2,6 +2,7 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
+<<<<<<< Updated upstream
   "last_run": {
     "devto": 1797514673.0188847,
     "bluesky": 1797514673.0188847,
@@ -28,4 +29,31 @@
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT? - Al Jazeera",
+    "until": 0,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph"
+    ]
+  },
+  "topic_blocklist": {
+    "what-is-ai-for-all-south-korea-s-free-alternative-to-chatgpt": 1797515852.3826406
+  },
+  "warmup": {
+    "last_run": "2026-12-17 13:57",
+    "spent": 4,
+    "queue_posts": 0,
+    "bank_posts": 7
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }
