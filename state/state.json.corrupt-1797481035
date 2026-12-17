@@ -1,0 +1,55 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+<<<<<<< Updated upstream
+  "last_run": {
+    "devto": 1797479611.6806881,
+    "bluesky": 1797479611.6806881,
+    "mastodon": 1797479611.6806881,
+    "nostr": 1797479611.6806881,
+    "hashnode": 1797479611.6806881,
+    "pinterest": 1797479611.6806881,
+    "medium": 1797479634.3448787,
+    "telegram_channel": 1797479634.3448787,
+    "affiliate_deals": 1797479634.3448787,
+    "telegraph": 1797479634.3448787,
+    "stars_paid_media": 1797479634.3448787,
+    "wordpress": 1797479634.3448787,
+    "buttondown": 1797479652.208205,
+    "star_subscriptions": 1797479652.208205,
+    "suggested_posts": 1797479652.208205,
+    "ads_revenue": 1797479652.208205,
+    "teepublic": 1797479652.208205,
+    "itchio": 1797479652.208205,
+    "apify": 1797479668.93153,
+    "rapidapi": 1797479668.93153,
+    "github_sponsors": 1797479668.93153,
+    "mini_app": 1797479668.93153
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Semiconductor and AI Revolution - Press Information Bureau",
+    "until": 1797501211.1521957,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 04:16",
+    "spent": 0,
+    "queue_posts": 0,
+    "bank_posts": 5
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
+}
