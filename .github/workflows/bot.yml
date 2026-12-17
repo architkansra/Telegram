@@ -69,6 +69,10 @@ jobs:
           PLUGSKY_API_KEY: ${{ secrets.PLUGSKY_API_KEY }}
           POSTING_WEBHOOK_URL: ${{ secrets.POSTING_WEBHOOK_URL }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_APP_ID: ${{ secrets.IG_APP_ID }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+          IG_DRY_RUN: ${{ vars.IG_DRY_RUN || 'true' }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           SHOP_LINK: ${{ secrets.SHOP_LINK }}
           SHOP_STARS: ${{ secrets.SHOP_STARS || '350' }}
@@ -153,6 +157,10 @@ jobs:
           PLUGSKY_API_KEY: ${{ secrets.PLUGSKY_API_KEY }}
           POSTING_WEBHOOK_URL: ${{ secrets.POSTING_WEBHOOK_URL }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_APP_ID: ${{ secrets.IG_APP_ID }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+          IG_DRY_RUN: ${{ vars.IG_DRY_RUN || 'true' }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
           MASTODON_BASE: ${{ secrets.MASTODON_BASE }}

@@ -5204,3 +5204,17 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Tests**: synthetic 1280x720 source → real ffmpeg cut → **1080x1920 verified** ✅, caption #ad ✅, joined-brand filter (non-joined skip) ✅, manifest dedupe ✅, mark_posted queue-exit ✅, compile ✅.
 
 **Real YouTube download sandbox (EU IP) me test nahi hua — Actions-US me karega. Part C ka agla step: YT/IG official-API posting (user tokens ke baad).**
+
+## R266 — IG POSTER (verify + dry-run; real post gated)
+
+**User setup complete**: IG_ACCESS_TOKEN + IG_APP_ID (1888503172336200) + IG_APP_SECRET — GitHub secrets. IG @reelbazaar.clips Business, Meta app "Clipping Agents".
+
+**Naya `ig_poster.py`**: verify() = token valid? /me/accounts se IG user id discover, @username, permissions check (instagram_content_publish). Short→long-lived (60d) exchange (app creds se) → state/ig_token.enc encrypted cache (pinterest wala _pin_crypt pattern, IG_CRYPT_KEY fallback PINTEREST_CRYPT_KEY). dry_run_report() = ready clips ka plan clips lane pe — PUBLISH SKIP. post_reel() = real Reels posting (video_url → media → media_publish → mark_posted + posts lane) — SIRF IG_DRY_RUN=false pe.
+
+**bot.yml**: IG_* env passthrough dono blocks me; IG_DRY_RUN repo variable se, default 'true' (koi real post nahi jab tak user na bole). .gitignore: state/ig_token.enc.
+
+**main.py wiring**: 12h pe ek verify + dry-run report (jab clips ready). state.last_ig_verify.
+
+**Offline tests**: crypt round-trip ✅, cached-token preference ✅, dry-run gate ✅, YAML valid ✅.
+
+**NEXT**: bot run pe real verify (live token) → result Manual Work lane. Verify ok + user bole → IG_DRY_RUN=false (repo variable) → real Reels posting.

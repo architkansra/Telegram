@@ -1521,6 +1521,18 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("clip pipeline fail")
         errorbox.record_error("clip_pipeline", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
+    try:
+        import ig_poster
+
+        last_ig = state.get("last_ig_verify", 0) or 0
+        if os.environ.get("IG_ACCESS_TOKEN") and time.time() - last_ig > 12 * 3600:
+            rep = await ig_poster.verify()
+            state["last_ig_verify"] = time.time()
+            if rep.get("ok") and ig_poster.dry_run():
+                await ig_poster.dry_run_report()
+    except Exception as exc:
+        logging.exception("ig poster fail")
+        errorbox.record_error("ig_poster", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
 
     last_run = state.get("last_run", {})
     now = time.time()

@@ -2,3 +2,4 @@ __pycache__/
 .env
 articles/
 state/telegraph_token.json
+state/ig_token.enc
