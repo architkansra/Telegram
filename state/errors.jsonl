@@ -1,11 +1,3 @@
-{"type": "error", "work": "brain", "detail": "dream: HTTP 503", "heal": "", "ts": "2026-12-17T07:25:21Z"}
-{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('By 2026, major pla') and lacks a conclusion, final checklist, or call-to-action, making it unusab - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T07:34:02Z"}
->>>>>>> Stashed changes
-=======
-{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('...immediate') without a conclusion, making it unusable as a final post.; Robotic/AI-sounding ton - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T07:37:23Z"}
-{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Hallucinated data and sources: The draft cites specific statistics (e.g., '210% YoY increase', '68% of SMBs', '42% growth') and specific reports (e.g. - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T07:41:08Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-17T07:45:03Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is a generic geopolitical analysis of the Trump-Xi meeting, ignoring 6 out of 7 research sources (Karnataka farming AI, Stability Audio, O - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T07:48:25Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T07:52:40Z"}
 >>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T07:56:08Z"}
@@ -398,3 +390,11 @@
 {"type": "error", "work": "managers", "detail": "report commit fail state: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:51:03Z"}
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-17T10:51:12Z"}
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T10:51:12Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail dev_to_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:51:57Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail hashnode_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:51:57Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail social: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:51:57Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail blog_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:51:57Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog report missing: file bani hi nahi", "heal": "watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo", "ts": "2026-12-17T10:51:57Z"}
+{"type": "error", "work": "watchdog", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-17T10:51:58Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-17T10:52:08Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T10:52:24Z"}
