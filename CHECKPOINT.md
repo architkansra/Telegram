@@ -5184,3 +5184,11 @@ User feedback: owner chat clipping-maalse bhara hai — clipping ka maal alag ja
 Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf deleteMessage (user-message nahi), executors L745 = telegram_channel POSTING (customer-facing, lane nahi), master returns text (main bhejta hai), poke/research/post.yml/fill.yml = koi Telegram send nahi. **Gap pakda: sentinel.py** — daily summary + fix-recommendations seedha owner chat me ja rahe the. Fix: `_telegram_send` ab errors lane (bound) pe jata hai, unbound → owner (purana path).
 
 **FINAL COVERAGE**: clips/posts/fails/errors/manual/suggestions/money/status — sab wired. Owner chat me intentional: approval cards, BOSS report, command replies, customer DMs (shop/pitch).
+
+## R264 — POST-LOOP BUDGET (root cause #4: agents ke BAAD unlimited hissa)
+
+**Autopsy**: R256 tick-budget agents loop pe tha, par run_once ka POST-LOOP (managers → main_audit → suggestions council → master) sab me brain calls (60-90s hangs) — unlimited. Run 82 min ki → self-chain supersede → CANCELLED → state/routes/offsets kabhi commit nahi hote → user ke /routehere commands bhi kabhi save nahi hote.
+
+**Fix**: `post_over_budget = monotonic() > cycle_deadline` — budget cross ho to managers/audit/suggestions/master SKIP (event log me), light+critical kaam (reminders, ledger commits, state save, flush) hamesha chalte hain. Run ab max ~30-35 min, success complete.
+
+**User-facing**: group commands (/routehere etc.) agli successful run me process + commit hongi. NOTE: group me bot ko ADMIN banao — privacy mode me non-admin bots ko general commands nahi milti.

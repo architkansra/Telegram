@@ -1600,40 +1600,49 @@ async def run_once() -> None:
         except Exception as exc:
             logging.exception("overrides commit fail")
             errorbox.record_error("pages", f"overrides commit fail: {type(exc).__name__}: {str(exc)[:120]}")
-    try:
-        import managers as managers_mod
+    post_over_budget = time.monotonic() > cycle_deadline
+    if post_over_budget:
+        errorbox.record_event(
+            "runs",
+            f"post-loop budget se kata ({os.getenv('BOT_CYCLE_BUDGET_SEC', '1500')}s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)",
+        )
+    if not post_over_budget:
+        try:
+            import managers as managers_mod
 
-        reports = managers_mod.run_all()
-        for rep in reports:
-            try:
-                with open(rep["path"], encoding="utf-8") as handle:
-                    report_content = handle.read()
-                remote_path = os.path.join("state", "managers", f"{rep['work']}.md")
-                if not _content_changed(remote_path, report_content):
-                    continue
-                await executors.commit_site_file(
-                    rep["path"], report_content
-                )
-            except Exception as exc:
-                logging.exception("manager report commit fail: %s", rep["work"])
-                errorbox.record_error(
-                    "managers",
-                    f"report commit fail {rep['work']}: {type(exc).__name__}: {str(exc)[:100]}",
-                )
-    except Exception as exc:
-        logging.exception("managers run fail")
-        errorbox.record_error("managers", f"run_all fail: {type(exc).__name__}: {str(exc)[:120]}")
+            reports = managers_mod.run_all()
+            for rep in reports:
+                try:
+                    with open(rep["path"], encoding="utf-8") as handle:
+                        report_content = handle.read()
+                    remote_path = os.path.join("state", "managers", f"{rep['work']}.md")
+                    if not _content_changed(remote_path, report_content):
+                        continue
+                    await executors.commit_site_file(
+                        rep["path"], report_content
+                    )
+                except Exception as exc:
+                    logging.exception("manager report commit fail: %s", rep["work"])
+                    errorbox.record_error(
+                        "managers",
+                        f"report commit fail {rep['work']}: {type(exc).__name__}: {str(exc)[:100]}",
+                    )
+        except Exception as exc:
+            logging.exception("managers run fail")
+            errorbox.record_error("managers", f"run_all fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
         import main_audit as main_audit_mod
 
-        await main_audit_mod.run_all(state)
+        if not post_over_budget:
+            await main_audit_mod.run_all(state)
     except Exception as exc:
         logging.exception("main audit umbrella fail")
         errorbox.record_error("main_audit", f"umbrella fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
         import main_audit as main_audit_mod
 
-        await main_audit_mod.run_suggestions_standalone(state)
+        if not post_over_budget:
+            await main_audit_mod.run_suggestions_standalone(state)
     except Exception as exc:
         logging.exception("suggestion manager fail")
         errorbox.record_error("suggestion_manager", f"standalone run fail: {type(exc).__name__}: {str(exc)[:120]}")
@@ -1675,15 +1684,16 @@ async def run_once() -> None:
     try:
         import master as master_mod
 
-        master_text = master_mod.run(state)
-        if master_text:
-            target = load_chat_id()
-            if target is not None:
-                await bot.send_message(chat_id=target, text=master_text[:4000])
-            state["last_master"] = time.time()
-            for path in master_mod.daily_paths():
-                with open(path, encoding="utf-8") as handle:
-                    await executors.commit_site_file(path, handle.read())
+        if not post_over_budget:
+            master_text = master_mod.run(state)
+            if master_text:
+                target = load_chat_id()
+                if target is not None:
+                    await bot.send_message(chat_id=target, text=master_text[:4000])
+                state["last_master"] = time.time()
+                for path in master_mod.daily_paths():
+                    with open(path, encoding="utf-8") as handle:
+                        await executors.commit_site_file(path, handle.read())
     except Exception as exc:
         logging.exception("master report fail")
         errorbox.record_error("master", f"master fail: {type(exc).__name__}: {str(exc)[:120]}")
