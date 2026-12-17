@@ -1,20 +1,3 @@
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T03:09:15Z"}
-{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-17T03:09:35Z"}
-{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-17T03:09:35Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: I don't want your goddamn Claude output", "ts": "2026-12-17T03:09:37Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: I don't want your goddamn Claude output", "ts": "2026-12-17T03:09:47Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 14/40, queue total 11, bank total 4", "ts": "2026-12-17T03:10:07Z"}
->>>>>>> Stashed changes
-{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-17T03:10:44Z"}
-{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-17T03:10:45Z"}
-{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-17T03:10:45Z"}
-{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-17T03:10:45Z"}
-{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-17T03:10:45Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T03:10:45Z"}
-{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-17T03:10:45Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T03:11:07Z"}
-{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-17T03:11:07Z"}
-{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-17T03:11:07Z"}
 {"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-17T03:11:07Z"}
 {"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-17T03:11:07Z"}
 {"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-17T03:11:07Z"}
@@ -398,3 +381,20 @@
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T05:30:42Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T05:30:43Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T05:30:43Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T05:32:30Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T05:32:30Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T05:32:30Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T05:32:30Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Trump says US attitude to AI guardrails depends on - 6h window, sab content works isko use karenge", "ts": "2026-12-17T05:32:44Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5340 -> 4592 chars)", "ts": "2026-12-17T05:33:57Z"}
+{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T05:34:18Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Trump says US attitude to AI guardrails depends on", "ts": "2026-12-17T05:34:18Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3240 -> 3239 chars)", "ts": "2026-12-17T05:34:39Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Recycled content: The article explicitly admits the headline premise is from 2023 and spends significant word count expl - usi waqt remake", "ts": "2026-12-17T05:35:58Z"}
+{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T05:37:06Z"}
+{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T05:39:27Z"}
+{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation side hustles", "ts": "2026-12-17T05:39:27Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The draft mentions specific research sources (Trump-Xi, SukhaRakshak, Oracle, Bill C-22) in the intro but fails to integ - usi waqt remake", "ts": "2026-12-17T05:43:06Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-17T05:43:28Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T05:43:28Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/30, queue total 1, bank total 2", "ts": "2026-12-17T05:43:28Z"}
