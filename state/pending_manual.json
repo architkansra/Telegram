@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "setup:managers:manager setup run fail: typeerror: run_manager() got an unex",
+      "title": "managers: setup/secret fail - manager setup run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'",
+      "category": "setup",
+      "since": "2026-12-17T19:15:03Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
+      "id": "setup:managers:manager no_draft run fail: typeerror: run_manager() got an u",
+      "title": "managers: setup/secret fail - manager no_draft run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'",
+      "category": "setup",
+      "since": "2026-12-17T19:15:03Z",
+      "last_reminded": 0,
+      "status": "open"
+    },
+    {
       "id": "setup:reminder:pending_manual.json corrupt - salvage ok: expecting property",
       "title": "reminder: setup/secret fail - pending_manual.json CORRUPT - salvage ok: Expecting property name enclosed in double quotes: line 40",
       "category": "setup",
@@ -119,12 +135,12 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Replace the raw script tags with the actual text or summary of the Telegram post content being embedded.",
+      "title": "[live:telegram_channel] Replace the post body with the full written content about HSBC preventing AI agents from accessing customer accounts: restore the complete h",
       "category": "fix_order",
       "since": "2026-12-15T13:30:39Z",
       "last_reminded": 1797527740.2974472,
       "status": "open",
-      "last_seen": "2026-12-16T06:37:30Z"
+      "last_seen": "2026-12-17T19:13:54Z"
     },
     {
       "id": "user:9a955c98630e",
@@ -137,21 +153,21 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the final sentence (e.g., '...run it for ninety days before evaluating results') and ensure the article has a proper conclusion.",
+      "title": "[live:telegraph] Edit the article to finish the conclusion, ensuring the final sentence is complete and the article ends coherently.",
       "category": "fix_order",
       "since": "2026-12-15T11:33:51Z",
       "last_reminded": 1797527740.2974472,
       "status": "open",
-      "last_seen": "2026-12-16T00:10:06Z"
+      "last_seen": "2026-12-17T19:11:55Z"
     },
     {
       "id": "user:a1574c625990",
-      "title": "[live:devto] Complete the final sentence regarding the cron job/invoice automation and add a concluding paragraph to summarize the key takeaways or next ",
+      "title": "[live:devto] Restore the complete article content on DEV.to (finish section 2 and include remaining side hustles/conclusion), ensuring the full post rend",
       "category": "fix_order",
       "since": "2026-12-15T11:24:31Z",
       "last_reminded": 1797513882.0234985,
       "status": "open",
-      "last_seen": "2026-12-16T06:39:57Z"
+      "last_seen": "2026-12-17T19:12:24Z"
     },
     {
       "id": "user:097d8d53381b",
@@ -407,6 +423,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-17T18:59:16Z",
+  "updated": "2026-12-17T19:15:03Z",
   "last_digest": 1797527740.2967582
 }
