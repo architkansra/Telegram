@@ -3,74 +3,13 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "devto": 1797461641.9233472,
-    "bluesky": 1797461641.9233472,
-    "mastodon": 1797461641.9233472,
-    "nostr": 1797461641.9233472,
-    "hashnode": 1797461641.9233472,
-    "pinterest": 1797461641.9233472,
-    "medium": 1797461681.4192696,
-    "telegram_channel": 1797461681.4192696,
-    "affiliate_deals": 1797461681.4192696,
-    "telegraph": 1797461681.4192696,
-    "stars_paid_media": 1797461681.4192696,
-    "wordpress": 1797461681.4192696,
-    "buttondown": 1797461714.9858956,
-    "star_subscriptions": 1797461714.9858956,
-    "suggested_posts": 1797461714.9858956,
-    "ads_revenue": 1797461714.9858956,
-    "teepublic": 1797461714.9858956,
-    "itchio": 1797461714.9858956,
-    "apify": 1797461733.5552535,
-    "rapidapi": 1797461733.5552535,
-    "github_sponsors": 1797461733.5552535,
-    "mini_app": 1797461733.5552535
+    "devto": 1797469556.3698528,
+    "bluesky": 1797469556.3698528,
+    "mastodon": 1797469556.3698528,
+    "nostr": 1797469556.3698528,
+    "hashnode": 1797469556.3698528,
+    "pinterest": 1797469556.3698528
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "Amazon removes AI toys after outcry over safety - Mashable",
-    "until": 0,
-    "started_by": "wordpress",
-    "used_by": [
-      "wordpress"
-    ]
-  },
-  "content_hashes": {
-    "devto": []
-  },
-  "posted_slugs": {
-    "devto": []
-  },
-  "ready_queue": {
-    "devto": [
-      {
-        "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
-        "content": "# Google\u2019s $1 Billion FTC Settlement: What Schools and Parents Need to Know\n\nThe headline is simple: **Google has agreed to pay $1 billion to settle Federal Trade Commission (FTC) allegations regarding its AI use in education products.** But for school administrators, IT directors, and parents, the number is just the surface. The real story is the operational change: **Google is now giving schools the explicit right to opt out of AI features.**\n\nI have spent the last two years integrating AI tools into K-12 and higher education workflows. I see this settlement as a shift in power. It moves control from tech giants dictating classroom tools to educators deciding what actually works for their students.\n\nHere is what this settlement means, how it impacts your school\u2019s tech stack, and where the real risks lie.\n\n## The Core of the Settlement\n\nReports from Reuters, Al Jazeera, and Google\u2019s own blog outline the FTC settlement requirements. Google must:\n\n1.  **Pay $1 billion** in penalties.\n2.  **Provide schools and parents with clear controls** to opt out of AI features in Google\u2019s education products, primarily Google Workspace for Education and Google Classroom.\n3.  **Increase transparency** about how student data is used to train AI models.\n\nThis is a structural change. For years, the default was \"AI on by default.\" Now, the default must be configurable, and the opt-out process must be clear.\n\n## Why This Matters for School IT Directors\n\nFor IT leaders, the biggest pain point has always been **consistency**. If one school district opts out of AI features and another doesn\u2019t, student experiences vary wildly. The settlement mandates that Google must make these options **visible and accessible** to every school.\n\n### Key Takeaways for Administrators:\n- **Opt-Out is Now a Right, Not a Feature:** Schools can no longer be forced into AI modes. You can disable AI-generated suggestions, auto-complete, and data usage for training.\n- **Parental Control:** Parents now have a clearer path to opt their children out of AI features, even if the school district has enabled them.\n- **Data Privacy:** Google must be more transparent about how student data is used. This is crucial for FERPA compliance.\n\n## The Bigger Picture: AI in Education is Under Scrutiny\n\nThis settlement doesn\u2019t happen in a vacuum. It is part of a broader trend of regulatory pressure on AI companies:\n\n- **OpenAI and Anthropic are being sued** by several US states for \"ultrahazardous\" AI practices (BBC).\n- **Amazon removed AI toys** after safety concerns (Mashable).\n- **The US attitude toward AI guardrails** is increasingly tied to geopolitical competition with China (The Guardian).\n\nRegulation is coming, and it is coming fast. Schools that proactively manage their AI settings now will be ahead of the curve.\n\n## How to Opt Out of Google AI Features (Step-by-Step)\n\nIf you\u2019re an administrator or parent, here\u2019s how to take control:\n\n1.  **Check Your School\u2019s Settings:** Log into your Google Admin Console. Look for the \"AI Features\" section. You can toggle off AI-generated suggestions, auto-complete, and data usage for training.\n2.  **Notify Parents:** Use the new opt-out tools provided by Google to inform parents about their rights.\n3.  **Monitor Updates:** Google will be rolling out new controls in the coming months. Stay tuned for updates.\n\n## The Trade-Off\n\nOpting out of AI means losing some efficiency. AI-powered suggestions in Google Docs and Classroom can save teachers hours of grading and feedback time. If you opt out, you\u2019re trading convenience for privacy and control.\n\nFor many schools, this is a worthy trade. But for others, especially those with limited staff, the loss of AI assistance could be significant. The key is to make an informed decision based on your school\u2019s specific needs.\n\n## What\u2019s Next?\n\nThe FTC settlement is just the beginning. We\u2019re likely to see more lawsuits, more regulations, and more opt-out options from other tech giants like Microsoft and Apple.\n\nDon\u2019t wait for the mandate. Start the conversation now. Talk to your teachers, your parents, and your IT team. Decide what kind of AI experience you want for your students.\n\n---\n\n**Want to stay ahead of AI trends in education?**  \nI recommend using **Semalt** (https://semalt.com) to track how your school\u2019s digital presence is evolving alongside these AI changes. It\u2019s a great tool for monitoring SEO and site performance as you adapt to new regulations.\n\n*Note: This article is based on current reports as of December 16, 2026. Always check with your specific school district for the latest policies.*",
-        "slug": "exclusive-google-to-pay-1-billion-let-schools-opt-out-of-ai-"
-      }
-    ]
-  },
-  "warmup": {
-<<<<<<< Updated upstream
-    "last_run": "2026-12-17 01:02",
-    "spent": 3,
-    "queue_posts": 1,
-    "bank_posts": 9
-=======
-    "last_run": "2026-12-17 01:05",
-    "spent": 0,
-    "queue_posts": 1,
-    "bank_posts": 4
->>>>>>> Stashed changes
-  },
-  "posting_pause": false,
-  "initial_fill_done": true,
-  "topic_blocklist": {
-    "exclusive-google-to-pay-1-billion-let-schools-opt-out-of-ai-": 1797468136.4068573,
-    "trump-says-us-attitude-to-ai-guardrails-depends-on-china-as-": 1797468485.4863057,
-    "google-to-pay-record-1bn-over-pushing-ai-tools-on-children-a": 1797468658.90824,
-    "google-says-it-will-let-schools-turn-off-its-ai-features-fol": 1797468836.3815567,
-    "amazon-removes-ai-toys-after-outcry-over-safety-mashable": 1797469082.7610338
-  }
+  "next_action": "Read CHECKPOINT.md pending section"
 }
