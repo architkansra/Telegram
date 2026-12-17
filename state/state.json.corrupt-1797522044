@@ -1,0 +1,55 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+<<<<<<< Updated upstream
+  "last_run": {
+    "devto": 1797521784.3911057,
+    "bluesky": 1797521784.3911057,
+    "mastodon": 1797521784.3911057,
+    "nostr": 1797521784.3911057,
+    "hashnode": 1797521784.3911057,
+    "pinterest": 1797521784.3911057,
+    "medium": 1797521819.5408013,
+    "telegram_channel": 1797521819.5408013,
+    "affiliate_deals": 1797521819.5408013,
+    "telegraph": 1797521819.5408013,
+    "stars_paid_media": 1797521819.5408013,
+    "wordpress": 1797521819.5408013,
+    "buttondown": 1797521848.6705556,
+    "star_subscriptions": 1797521848.6705556,
+    "suggested_posts": 1797521848.6705556,
+    "ads_revenue": 1797521848.6705556,
+    "teepublic": 1797521848.6705556,
+    "itchio": 1797521848.6705556,
+    "apify": 1797521880.7435198,
+    "rapidapi": 1797521880.7435198,
+    "github_sponsors": 1797521880.7435198,
+    "mini_app": 1797521880.7435198
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "HSBC prevents AI agents from accessing customer accounts - The Guardian",
+    "until": 1797542367.3287036,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 15:40",
+    "spent": 1,
+    "queue_posts": 0,
+    "bank_posts": 5
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
+}
