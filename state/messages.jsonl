@@ -1,9 +1,3 @@
-{"type": "post_retry", "id": "apify", "work": "apify", "detail": "attempt 2/3: Apify approved, par publish nahi hua: APIFY_TOKEN key(s) missing hai. Repo Settings > Secrets > Acti", "ts": "2026-12-17T18:18:02Z"}
-{"type": "message", "id": "261217-181813-ae76", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Apify actor spec: HSBC prevents AI agents from accessing customer accounts - The Guard", "ok": true, "detail": "", "ts": "2026-12-17T18:18:14Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2700 -> 2700 chars)", "ts": "2026-12-17T18:18:18Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:18:20Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:18:22Z"}
-{"type": "post_gate_pass", "id": "rapidapi_listing", "work": "rapidapi_listing", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T18:18:22Z"}
 {"type": "drafted", "id": "rapidapi", "work": "rapidapi", "detail": "RapidAPI listing: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T18:18:22Z"}
 {"type": "post_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 1/3: RapidAPI listing upload fail (404): {\"message\":\"API doesn't exists\"} Ye Platform API key nahi hai - ", "ts": "2026-12-17T18:18:25Z"}
 {"type": "post_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 2/3: RapidAPI listing upload fail (404): {\"message\":\"API doesn't exists\"} Ye Platform API key nahi hai - ", "ts": "2026-12-17T18:18:35Z"}
@@ -398,3 +392,9 @@
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T22:58:11Z"}
 {"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T22:58:12Z"}
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:58:13Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:58:53Z"}
+{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:58:53Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:58:56Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T22:58:56Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T22:58:57Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:59:00Z"}
