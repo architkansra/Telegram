@@ -1,6 +1,3 @@
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: I don't want your goddamn Claude output", "ts": "2026-12-17T03:08:05Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: I don't want your goddamn Claude output", "ts": "2026-12-17T03:08:15Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: I don't want your goddamn Claude output", "ts": "2026-12-17T03:08:35Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: I don't want your goddamn Claude output", "ts": "2026-12-17T03:08:45Z"}
 {"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T03:09:05Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T03:09:05Z"}
@@ -398,3 +395,6 @@
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T05:29:15Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T05:29:17Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T05:29:17Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T05:29:59Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T05:29:59Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T05:29:59Z"}
