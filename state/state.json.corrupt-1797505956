@@ -1,0 +1,57 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+<<<<<<< Updated upstream
+  "last_run": {
+    "devto": 1797504642.558886,
+    "bluesky": 1797504642.558886,
+    "mastodon": 1797504642.558886,
+    "nostr": 1797504642.558886,
+    "hashnode": 1797504642.558886,
+    "pinterest": 1797504642.558886,
+    "medium": 1797504662.6885893,
+    "telegram_channel": 1797504662.6885893,
+    "affiliate_deals": 1797504662.6885893,
+    "telegraph": 1797504662.6885893,
+    "stars_paid_media": 1797504662.6885893,
+    "wordpress": 1797504662.6885893,
+    "buttondown": 1797504725.8895211,
+    "star_subscriptions": 1797504725.8895211,
+    "suggested_posts": 1797504725.8895211,
+    "ads_revenue": 1797504725.8895211,
+    "teepublic": 1797504725.8895211,
+    "itchio": 1797504725.8895211,
+    "apify": 1797504751.3776586,
+    "rapidapi": 1797504751.3776586,
+    "github_sponsors": 1797504751.3776586,
+    "mini_app": 1797504751.3776586
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT? - Al Jazeera",
+    "until": 1797526235.9802988,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 11:12",
+    "spent": 4,
+    "queue_posts": 0,
+    "bank_posts": 7
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
+}
