@@ -254,23 +254,21 @@ async def post_reel(clip: dict) -> bool:
             pdata = publish.json()
             if pdata.get("error"):
                 raise RuntimeError(pdata["error"].get("message", "?")[:160])
+            post_id = pdata.get("id", "")
+        permalink = ""
+        if post_id:
+            async with httpx.AsyncClient(timeout=30) as client:
+                meta = await _g(client, post_id, fields="permalink")
+                permalink = meta.get("permalink", "")
+        link = permalink or "https://instagram.com/reelbazaar.clips"
         clip_pipeline.mark_posted(clip.get("campaign", ""), clip.get("video_id", ""))
         errorbox.record_event("posted", "ig_poster", f"Reel post: {clip.get('title', '')[:60]}")
-        try:
-            router.send_lane("posts", f"📣 INSTAGRAM REEL POSTED\n🎬 {clip.get('title', '')[:60]}\n🔗 ig.com/@reelbazaar.clips")
-        except Exception:
-            pass
-        if clip.get("join_url"):
-            try:
-                router.send_lane(
-                    "manual",
-                    "🚨 CR SUBMIT — 30 MIN WINDOW\n"
-                    f"🎬 {clip.get('title', '')[:50]} ({clip.get('campaign', '')}) IG pe post ho gaya\n"
-                    f"🔗 Submit: {clip['join_url']}\n"
-                    "⚠️ CR dashboard me is Reel ka link daal ke submit karo — window miss = payout zero",
-                )
-            except Exception:
-                pass
+        import campaign_alarm
+
+        campaign_alarm.posted_alarm(
+            clip.get("campaign", ""), "instagram", link,
+            title=clip.get("title", ""), join_url=clip.get("join_url", ""),
+        )
         return True
     except Exception as exc:
         errorbox.record_error("ig_poster", f"post fail: {type(exc).__name__}: {str(exc)[:140]}", heal="agli cycle me retry")

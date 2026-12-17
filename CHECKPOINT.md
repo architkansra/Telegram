@@ -5258,3 +5258,20 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Tests:** compile ✅; offline 4/4 — tag extraction (#CashKaro #DealsIndia #Ad), IG guard (YouTube-only campaign → skip + error recorded), YT guard (IG-only campaign → skip), manifest fields.
 
 **NEXT:** agli bot run (main pe) = R268 verify bhi (30-35 min complete) + R269 guard live. IG_DRY_RUN/YT_DRY_RUN=false user bole tabhi.
+
+## R270 — POST ALARM SYSTEM: real link + campaign update ledger
+
+**User demand:** post hote hi Telegram pe alarm — post ka REAL link + campaign update.
+
+**Naya `campaign_alarm.py`:**
+- `posted_alarm(campaign, platform, link, title, join_url)` — posts lane pe alarm (platform icon, campaign, REAL link, status) + join_url ho to manual lane pe CR submit 30-min reminder.
+- Ledger `state/campaign_updates.jsonl` — har post ki entry (campaign, platform, link, cr_status=pending/submitted, ts).
+- `pending_submits()` / `mark_submitted()` — CR submit tracking (abhi manual; aage bot command se mark hoga).
+
+**IG poster fix:** pehle fake link tha (`ig.com/@reelbazaar.clips`) — ab publish ke baad Graph API se `permalink` fetch → REAL reel link alarm me.
+
+**YT poster:** `https://youtube.com/shorts/{video_id}` real link.
+
+**Tests:** compile ✅; offline 5/5 — alarm posts+manual lanes, pending ledger, mark_submitted, no-join_url → no CR reminder, posters wired.
+
+**NEXT:** real post hone pe alarm live. DRY_RUN flags user bole tabhi false.

@@ -193,21 +193,12 @@ async def post_video(clip: dict) -> bool:
             video_id = vdata.get("id", "")
         clip_pipeline.mark_posted(clip.get("campaign", ""), clip.get("video_id", ""))
         errorbox.record_event("posted", "yt_poster", f"Short posted: {title[:60]}")
-        try:
-            router.send_lane("posts", f"📺 YOUTUBE SHORT POSTED\n🎬 {title[:60]}\n🔗 youtu.be/{video_id}")
-        except Exception:
-            pass
-        if clip.get("join_url"):
-            try:
-                router.send_lane(
-                    "manual",
-                    "🚨 CR SUBMIT — 30 MIN WINDOW\n"
-                    f"🎬 {title[:50]} ({clip.get('campaign', '')}) YouTube pe post ho gaya\n"
-                    f"🔗 Submit: {clip['join_url']}\n"
-                    "⚠️ CR dashboard me is Short ka link daal ke submit karo — window miss = payout zero",
-                )
-            except Exception:
-                pass
+        import campaign_alarm
+
+        campaign_alarm.posted_alarm(
+            clip.get("campaign", ""), "youtube", f"https://youtube.com/shorts/{video_id}",
+            title=title, join_url=clip.get("join_url", ""),
+        )
         return True
     except Exception as exc:
         errorbox.record_error("yt_poster", f"post fail: {type(exc).__name__}: {str(exc)[:140]}", heal="agli cycle me retry")
