@@ -27,5 +27,24 @@
     "mini_app": 1797486781.7986336
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section"
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 - The Guardian",
+    "until": 1797509192.1660397,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 06:27",
+    "spent": 2,
+    "queue_posts": 0,
+    "bank_posts": 7
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
 }

@@ -1,3 +1,52 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-17T03:34:03Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-17T03:34:54Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-17T03:34:55Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-17T03:34:56Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-17T03:36:08Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T03:36:52Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-17T03:37:17Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-17T03:38:23Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-17T03:38:23Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-17T03:38:32Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-17T03:40:37Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Robotic Tone: The opening hook ('A chatbot can write a poem...') is a cliché AI trope that feels generic and fails to grab attention on Pinte - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T03:50:24Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Process miss: The research brief contains specific, high-impact news about AI regulation, Google's $1B settlement, and privacy concerns (Bill C-22), b - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T03:53:06Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft contains a factual hallucination: it claims President Trump met Xi at the G20 'close of G20' in the context of 2026, but the G20 summit in 2 - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T03:56:58Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-17T04:00:18Z"}
+<<<<<<< Updated upstream
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Robotic/AI-sounding tone: The opening anecdote ('I used to think... Then I started treating AI not as a tool, but as a junior employee') is a cliché A - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T04:24:01Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('According to the Press Information Bureau, Indi') at the end of the excerpt, making it unusable a - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T04:27:21Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The excerpt fails to connect the specific research sources (e.g., SpaceX/Broadcom chip deal, Oracle's position, US states suing OpenAI) to the 'zero-c - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T04:30:27Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('For busine') at the end, making it unusable as a final post.; Robotic/AI-sounding tone: Phrases li - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T04:33:25Z"}
+=======
+{"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-17T04:37:54Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 503", "heal": "", "ts": "2026-12-17T04:37:54Z"}
+{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-17T04:37:56Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-17T04:38:42Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-17T04:40:15Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-17T04:49:09Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-17T04:49:09Z"}
+{"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T04:49:15Z"}
+{"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T04:49:16Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-17T04:49:30Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-17T04:49:42Z"}
+{"type": "error", "work": "social", "detail": "3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: patanjali share price", "heal": "agle cycle me fresh topic + fresh draft auto-try hoga", "ts": "2026-12-17T04:50:20Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T04:51:21Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T04:51:30Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T04:53:00Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T04:53:41Z"}
+{"type": "error", "work": "blog_article", "detail": "post gate dono baar reject (remake ke baad bhi): Major factual hallucination: Apple does not source 'exclusively U.S.-fabricated DRAM and NAND' from Micron; Apple buys memory from Samsung, SK Hynix,  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "pages", "detail": "overrides commit fail: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail devto: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail hashnode: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail pinterest: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegraph: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail wordpress: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail bluesky: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "managers", "detail": "report commit fail medium: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail mastodon: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail nostr: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
@@ -338,6 +387,7 @@
 {"type": "error", "work": "managers", "detail": "report commit fail watchdog: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:04:56Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail suggestion_manager: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:04:56Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail telegram: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:04:56Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "managers", "detail": "report commit fail expiry: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:05:55Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail setup: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:05:55Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail deal_radar: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:05:55Z"}
@@ -398,3 +448,19 @@
 {"type": "error", "work": "managers", "detail": "report commit fail pages: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:13:46Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail dev_to_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:13:46Z"}
 {"type": "error", "work": "brain", "detail": "dream: HTTP 503", "heal": "", "ts": "2026-12-17T06:14:49Z"}
+=======
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-17T06:10:18Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-17T06:13:42Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The article claims to use 8 specific sources (including specific legal cases like the US states su - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:16:22Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T06:16:59Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T06:17:16Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The article mentions 'free-tier infrastructure' and 'open-source models' but fails to integrate th - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:18:26Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T06:19:38Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T06:20:04Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T06:21:04Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T06:21:16Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Major factual hallucination: Donald Trump is not the current US President in December 2026 (assuming standard 2024 election cycle context or general k - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:21:38Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-17T06:25:06Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is cut off mid-sentence ('Think of checklists, verification badges, or cle'), making it an incomplete and unusable output.; The tone is sl - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:25:35Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('...a rights-based ap') in the final section, making it unusable as a final post.; Robotic/AI-soun - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:27:45Z"}
+>>>>>>> Stashed changes
