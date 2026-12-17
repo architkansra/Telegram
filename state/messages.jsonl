@@ -1,74 +1,3 @@
-<<<<<<< HEAD
-=======
-<<<<<<< Updated upstream
-=======
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5703 -> 5703 chars)", "ts": "2026-12-16T23:35:42Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T23:36:15Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Recycled content: The article relies heavily on generic 'automation side hustle' tropes (Zapier, Carrd, $200 setup) with - usi waqt remake", "ts": "2026-12-16T23:41:50Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-16T23:42:11Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5344 -> 5248 chars)", "ts": "2026-12-16T23:42:45Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T23:43:25Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The draft cuts off mid-sentence ('...most common anxiety in educ'), making it an incomplete and unusable output for a fi - usi waqt remake", "ts": "2026-12-16T23:44:13Z"}
-{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T23:44:35Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T23:46:53Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Content mismatch: The article title and body focus on 'AI Agent Workflows' and technical orchestration, but the research - usi waqt remake", "ts": "2026-12-16T23:46:53Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-16T23:47:34Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T23:48:34Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Duplicate/Recycled Content: The draft relies heavily on sources 1, 6, and 7 which are essentially the same story (Google - usi waqt remake", "ts": "2026-12-16T23:48:42Z"}
-{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-16T23:48:55Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Major process miss: The draft discusses AI regulation (FTC, Google, lawsuits) and WebGL clouds, but the title and core c - usi waqt remake", "ts": "2026-12-16T23:50:33Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T23:51:07Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation merch quote", "ts": "2026-12-16T23:51:07Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5694 -> 3377 chars)", "ts": "2026-12-16T23:52:06Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T23:52:48Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T23:54:39Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 1, bank total 8", "ts": "2026-12-16T23:55:07Z"}
->>>>>>> Stashed changes
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T23:55:25Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T23:55:25Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T23:55:25Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T23:55:25Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-16T23:57:25Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T23:57:50Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4688 -> 4150 chars)", "ts": "2026-12-17T00:03:57Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete output: The article cuts off mid-sentence ('...core productivity tools—documents, spreadsheets, presentations - usi waqt remake", "ts": "2026-12-17T00:07:00Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T00:07:58Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The draft cuts off mid-sentence ('...if the stakes are'), making it an incomplete and unusable output for a final post.; - usi waqt remake", "ts": "2026-12-17T00:10:57Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-17T00:11:19Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3828 -> 3639 chars)", "ts": "2026-12-17T00:11:40Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The content cuts off mid-sentence ('Ensure Transparen') and mid-thought, making it an incomplete and unusable output for - usi waqt remake", "ts": "2026-12-17T00:14:18Z"}
-{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:15:13Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 1, bank total 7", "ts": "2026-12-17T00:19:13Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T00:19:30Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T00:19:30Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T00:19:30Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T00:19:30Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5346 -> 5050 chars)", "ts": "2026-12-17T00:20:17Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The draft ignores 5 of the 8 research sources (Trump/Xi, Amazon toys, Volumetric clouds, Opensky), making the content fe - usi waqt remake", "ts": "2026-12-17T00:21:42Z"}
-{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:22:03Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Robotic and AI-sounding tone: The text reads like a generic template ('Passive income isn’t just about lying on a beach' - usi waqt remake", "ts": "2026-12-17T00:25:40Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5903 -> 5691 chars)", "ts": "2026-12-17T00:26:46Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T00:26:50Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Recycled filler: The intro and 'Why This Matters' sections rely on generic ed-tech tropes ('educators have felt the weig - usi waqt remake", "ts": "2026-12-17T00:28:13Z"}
-{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:28:45Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T00:30:58Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The article claims to be based on research from 7 specific sources (including Google's $1B settlement, Amazon's toy remo - usi waqt remake", "ts": "2026-12-17T00:30:58Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-17T00:31:31Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4958 -> 3646 chars)", "ts": "2026-12-17T00:32:49Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T00:33:36Z"}
->>>>>>> Stashed changes
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 1, bank total 7", "ts": "2026-12-17T00:39:31Z"}
-<<<<<<< Updated upstream
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T00:39:48Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T00:39:48Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T00:39:48Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T00:39:48Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4856 -> 4856 chars)", "ts": "2026-12-17T00:40:32Z"}
->>>>>>> ab8c8c5 (fill state update)
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: EXCLUSIVE: Google to pay $1 billion, let schools opt out of ) - post BLOCK", "ts": "2026-12-17T00:42:16Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T00:42:16Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T00:42:16Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T00:45:07Z"}
 {"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: Trump says US attitude to AI guardrails depends on - 6h window, sab content works isko use karenge", "ts": "2026-12-17T00:46:16Z"}
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5117 -> 3784 chars)", "ts": "2026-12-17T00:47:26Z"}
 {"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Trump says US attitude to AI guardrails depends on China as ) - post BLOCK", "ts": "2026-12-17T00:48:05Z"}
@@ -382,7 +311,6 @@
 {"type": "manager_escalate", "id": "live_manager", "work": "live_manager", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-17T02:05:15Z"}
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T02:05:55Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T02:05:55Z"}
-<<<<<<< Updated upstream
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T02:06:43Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T02:06:44Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T02:06:44Z"}
@@ -459,7 +387,6 @@
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T02:26:00Z"}
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T02:27:04Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T02:27:05Z"}
-<<<<<<< HEAD
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T02:28:01Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T02:28:02Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T02:28:02Z"}
@@ -467,29 +394,7 @@
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T02:28:11Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T02:28:11Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T02:28:11Z"}
-=======
-=======
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T02:07:10Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T02:07:10Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T02:07:10Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T02:07:10Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Article is incomplete — cuts off mid-sentence at 'For developers: Profile for target' with no conclusion, no actionable  - usi waqt remake", "ts": "2026-12-17T02:09:46Z"}
-{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T02:10:18Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2404 -> 2360 chars)", "ts": "2026-12-17T02:14:45Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Duplicate/generic filler content lacking concrete, research‑based specifics from the provided sources; Process miss: rel - usi waqt remake", "ts": "2026-12-17T02:18:04Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete output: The text cuts off mid-sentence ('I then run my test sui') and lacks a conclusion, making it unusable  - usi waqt remake", "ts": "2026-12-17T02:21:19Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-17T02:21:47Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Trump says US attitude to AI guardrails depends on", "ts": "2026-12-17T02:21:47Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5575 -> 5558 chars)", "ts": "2026-12-17T02:22:24Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T02:23:17Z"}
-{"type": "post_gate_pass", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T02:23:25Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Trump says US attitude to AI guardrails depends on", "ts": "2026-12-17T02:23:25Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3249 -> 3215 chars)", "ts": "2026-12-17T02:24:22Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T02:25:27Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Generic filler instead of research-based specifics: The post mentions 'safety concerns' and 'regulatory friction' but fa - usi waqt remake", "ts": "2026-12-17T02:25:27Z"}
-{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T02:25:40Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The research integration feels forced and generic; citing Trump's G20 remarks and Amazon's AI toys as direct drivers of  - usi waqt remake", "ts": "2026-12-17T02:28:17Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: Earning motivation design", "ts": "2026-12-17T02:28:38Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 3, bank total 6", "ts": "2026-12-17T02:28:38Z"}
->>>>>>> Stashed changes
->>>>>>> ab8c8c5 (fill state update)
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T02:28:48Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T02:28:48Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T02:28:48Z"}
+{"type": "manager_escalate", "id": "telegram", "work": "telegram", "detail": "unknown fail: get_updates fail: httpx.ConnectError:  - is cycle approvals skip", "ts": "2026-12-17T02:28:48Z"}
