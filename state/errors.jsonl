@@ -1,3 +1,4 @@
+{"type": "error", "work": "managers", "detail": "report commit fail mastodon: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T05:25:28Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail nostr: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T05:25:28Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail buttondown: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T05:25:28Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail telegram_channel: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T05:25:28Z"}
@@ -397,4 +398,3 @@
 {"type": "error", "work": "auditor", "detail": "bomb file missing: file bani hi nahi", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-17T08:34:27Z"}
 {"type": "error", "work": "watchdog", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-17T08:34:29Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T08:34:52Z"}
-{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-17T08:38:21Z"}
