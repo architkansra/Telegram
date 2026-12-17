@@ -1,3 +1,8 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "managers", "detail": "report commit fail social: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:39:01Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail blog_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:39:01Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "managers", "detail": "report commit fail auditor: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-16T21:39:01Z"}
 <<<<<<< Updated upstream
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 34 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-16T21:43:49Z"}
@@ -390,6 +395,7 @@
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Significant content mismatch: The article focuses almost entirely on the Google FTC settlement, but the research brief includes unrelated topics like  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T00:28:45Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article claims to be based on specific research (Google's $1B settlement, Amazon's toy removal, etc.) but the content is generic 'how-to' advice t - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T00:31:31Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-17T00:37:50Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: EXCLUSIVE: Google to pay $1 billion, let schools opt out of ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T00:42:16Z"}
 {"type": "error", "work": "brain", "detail": "apillmfree: HTTP 403", "heal": "", "ts": "2026-12-17T00:47:06Z"}
 {"type": "error", "work": "brain", "detail": "apiaifree: HTTP 403", "heal": "", "ts": "2026-12-17T00:48:05Z"}
@@ -398,3 +404,11 @@
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Google says it will let schools turn off its AI features fol) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T00:53:56Z"}
 {"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T00:58:02Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Amazon removes AI toys after outcry over safety - Mashable) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T00:58:02Z"}
+=======
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-17T00:56:14Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-17T00:56:15Z"}
+{"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-17T00:56:47Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 429", "heal": "", "ts": "2026-12-17T00:56:47Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('without AI interfe') and lacks a conclusion, making it unusable for publication.; Robotic/AI-sound - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T00:57:44Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/recycled-feeling content – generic opening paragraph and repetitive phrasing that mirrors other education‑tech pieces without fresh angles;  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T01:05:34Z"}
+>>>>>>> Stashed changes
