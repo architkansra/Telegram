@@ -280,7 +280,7 @@ def _all_works() -> list:
     return names
 
 
-def run_all() -> list:
+def run_all(deadline: float | None = None) -> list:
     state = _load_state()
     reports = []
     all_works = _all_works()
@@ -291,8 +291,14 @@ def run_all() -> list:
             heal="works.py aur state/errors.jsonl dono check karo",
         )
     for work in all_works:
+        if deadline is not None and time.monotonic() > deadline:
+            errorbox.record_event(
+                "runs",
+                f"managers deadline se kata — {len(all_works) - len(reports)} works agli cycle me",
+            )
+            break
         try:
-            reports.append(run_manager(work, state))
+            reports.append(run_manager(work, state, deadline=deadline))
         except Exception as exc:
             errorbox.record_error(
                 "managers", f"manager {work} run fail: {type(exc).__name__}: {str(exc)[:120]}"

@@ -5230,3 +5230,15 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Tests**: compile ✅, 6/6 offline pass (gate default ON, gate=false respect, missing-creds graceful, verify graceful fail, dry-run report no-clips, post fn gated).
 
 **NEXT**: bot run pe real verify → Manual lane me ✅ YT TOKEN VERIFIED. Verify ok + user bole → YT_DRY_RUN=false (repo variable) → real Shorts upload. IG + YT dono lanes ab code-ready.
+
+## R268 — DOUBLE KILLER: main-branch stale code + import re NameError
+
+**Autopsy (12:54 run, 18,986 log lines):** Run `branch=main, event=workflow_dispatch` pe chali — aur main pe R256-era main.py tha (R264 budget guard + R265 clip + R266 IG sab gayab). Kyun? sync-main.yml sirf fast-forward karta hai; main bot ke site-update commits se diverge ho gaya tha → "main diverged - skip" hamesha → main kabhi aage badha hi nahi. Bot dispatch main pe chalta hai → saare fixes dead.
+
+**Killer #2:** `import re` main.py me missing tha — `_content_changed` (R245 timestamp-strip) har call pe NameError → manager reports kabhi commit hi nahi hue (3148 "report commit fail" ek run me).
+
+**Fixes:** (1) `import re` added (9637fa869d). (2) managers.py: run_all(deadline) + run_manager(deadline) cooperative break — post-loop ab bhi budget ke andar kata jayega. (3) main ← vibe merge (dc99c6936d → 7f02d18970) — 21 state-file conflicts main-side resolve (bot ka fresher runtime state), code vibe-side. Ab dispatch runs (main) pe sab fixes live.
+
+**Verify pending:** agli bot run (main pe) 30-35 min me complete honi chahiye — cancel nahi. Usi run me /routehere bindings process hongi → message_routes.json banega → groups me messages shuru.
+
+**Seekh:** har push ke baad VERIFY on the branch jahan dispatch chalta hai (main), sirf vibe pe nahi.
