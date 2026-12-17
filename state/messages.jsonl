@@ -1,6 +1,3 @@
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('It’s not just abou", "ts": "2026-12-17T08:34:27Z"}
-{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('...a rights-based ", "ts": "2026-12-17T08:34:27Z"}
-{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The article relies heavily on a single source (The Guardian/Trump-Xi me", "ts": "2026-12-17T08:34:27Z"}
 {"type": "manager_escalate", "id": "state", "work": "state", "detail": "unknown fail: state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "ts": "2026-12-17T08:34:27Z"}
 {"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Micron and Apple expand partnership with Am", "ts": "2026-12-17T08:34:27Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T08:34:55Z"}
@@ -398,3 +395,6 @@
 {"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "1 pending items remind kiye", "ts": "2026-12-17T10:24:12Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T10:24:16Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1201 chars, full 11466 archived)", "ts": "2026-12-17T10:24:20Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T10:24:35Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T10:24:36Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T10:24:37Z"}
