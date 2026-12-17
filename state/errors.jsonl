@@ -1,3 +1,11 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-17T13:54:35Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The pin title and description force-fit unrelated research topics (Bill C-22, Nvidia chips, SAP, Neuralese) into a 'merch automation' narrative withou - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T13:57:04Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T13:57:23Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: What is ‘AI for All’, South Korea’s free alternative to Chat) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T13:57:32Z"}
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 {"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_BssXFjiB57", "heal": "agle run me auto-retry", "ts": "2026-12-17T13:58:00Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-135818-ai-agent-workflows.md", "heal": "", "ts": "2026-12-17T13:58:19Z"}
 =======
@@ -377,6 +385,7 @@
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Robotic Tone: The draft uses cliché metaphors ('drawing a line in the sand', 'digital fortresses', 'ghost', 'signal flare') and generic fille - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T15:37:08Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in the final section ('Physical AI'), making it unusable as a final post.; Robotic/AI-sounding tone - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T15:40:22Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T15:42:23Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-17T15:42:23Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T15:42:23Z"}
@@ -398,3 +407,21 @@
 {"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-17T15:48:20Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('I') in the final section, making it unusable as a final post.; Robotic/AI-sounding tone: Phrases  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T15:49:00Z"}
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-17T15:53:20Z"}
+=======
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T15:41:52Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-17T15:41:55Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T15:41:55Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-17T15:43:26Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-17T15:43:26Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-17T15:43:27Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-17T15:46:15Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-17T15:46:15Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-17T15:46:15Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T15:46:16Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-17T15:46:17Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-17T15:46:39Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-17T15:46:41Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-17T15:48:22Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('...a human must authorize a') without a conclusion, making it unusable as a final post.; Generic  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T15:52:23Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in section 4 ('Key Elemen'), making it unusable as a final post.; Robotic/AI-sounding tone: Phrases - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T16:02:49Z"}
+>>>>>>> Stashed changes
