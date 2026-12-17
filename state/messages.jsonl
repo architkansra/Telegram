@@ -1,5 +1,3 @@
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:33:05Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:33:05Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:33:15Z"}
 {"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-17T11:33:35Z"}
 {"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-17T11:33:35Z"}
@@ -398,3 +396,5 @@
 {"type": "manager_escalate", "id": "wordpress_post", "work": "wordpress_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The draft claims AI", "ts": "2026-12-17T12:15:32Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T12:15:58Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1169 chars, full 11645 archived)", "ts": "2026-12-17T12:16:02Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:16:16Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T12:16:16Z"}
