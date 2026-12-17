@@ -1,12 +1,15 @@
 # 🔔 REMINDER MANAGER — 2026-12-17
 
-Updated: 23:56 IST | Pending manual: 12 | Naye scan me: 26
+Updated: 04:04 IST | Pending manual: 16 | Naye scan me: 26
 
 - [key] medium: secret MEDIUM_TOKEN missing - add karo (since 2026-12-13, id: key:medium:MEDIUM_TOKEN)
+- [setup] devto: setup/secret fail - dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'
+ (since 2026-12-17, id: setup:devto:dev.to fail: httpstatuserror: client error '401 unauthorized)
 - [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN (since 2026-12-15, id: user:9a955c98630e)
 - [setup] medium: setup/secret fail - secrets missing: MEDIUM_TOKEN (since 2026-12-15, id: user:097d8d53381b)
 - [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo (since 2026-12-11, id: expiry:PINTEREST_TOKEN)
 - [monetization] Channel subscriber-unlock monetization setup (since 2026-12-11, id: subscriber_unlock)
 - [monetization] Channel/site promotion karo (audience badhao) (since 2026-12-11, id: promotion)
+- [other] [devto] last post ka link dead/mismatch (HTTP 404) - post delete ya fix + repost karo (since 2026-12-17, id: user:58dd900ef551)
 - [other] Telegram channel ki DP banao/set karo (since 2026-12-11, id: channel_dp)
 - [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-11, id: user:ea273f4e5b4f)
