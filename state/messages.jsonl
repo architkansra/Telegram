@@ -1,634 +1,3 @@
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-{"type": "message", "id": "261217-181712-08ad", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Ads revenue checkpoint: HSBC prevents AI agents from accessing customer accounts - The", "ok": true, "detail": "", "ts": "2026-12-17T18:17:13Z"}
-{"type": "teepublic_batch", "id": "teepublic", "work": "teepublic", "detail": "4 designs: HSBC prevents AI agents from accessing c ...", "ts": "2026-12-17T18:17:13Z"}
-{"type": "drafted", "id": "teepublic", "work": "teepublic", "detail": "TeePublic design x4", "ts": "2026-12-17T18:17:13Z"}
-{"type": "message", "id": "261217-181727-cb83", "target": "6168543054", "title": "📝 Draft ready (review karo): TeePublic design x4", "ok": true, "detail": "", "ts": "2026-12-17T18:17:27Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1857 -> 1857 chars)", "ts": "2026-12-17T18:17:32Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:17:34Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:17:36Z"}
-{"type": "post_gate_pass", "id": "itch_io_product", "work": "itch_io_product", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T18:17:36Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2037 -> 2062 chars)", "ts": "2026-12-17T18:17:39Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:17:41Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:17:43Z"}
-{"type": "post_gate_pass", "id": "itch_io_product", "work": "itch_io_product", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T18:17:43Z"}
-{"type": "ready_queue_fill", "id": "itchio", "work": "itchio", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Amazon removes AI toys after outcry over safety - ", "ts": "2026-12-17T18:17:43Z"}
-{"type": "drafted", "id": "itchio", "work": "itchio", "detail": "itch.io product: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T18:17:43Z"}
-{"type": "message", "id": "261217-181745-b739", "target": "6168543054", "title": "✅ Manager approved + auto-posted: itch.io product: HSBC prevents AI agents from accessing customer accounts - The Guardi", "ok": true, "detail": "", "ts": "2026-12-17T18:17:46Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2205 -> 2185 chars)", "ts": "2026-12-17T18:17:49Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:17:52Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:17:54Z"}
-{"type": "post_gate_pass", "id": "apify_actor_spec", "work": "apify_actor_spec", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T18:17:54Z"}
-{"type": "drafted", "id": "apify", "work": "apify", "detail": "Apify actor spec: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T18:17:54Z"}
-{"type": "post_retry", "id": "apify", "work": "apify", "detail": "attempt 1/3: Apify approved, par publish nahi hua: APIFY_TOKEN key(s) missing hai. Repo Settings > Secrets > Acti", "ts": "2026-12-17T18:17:55Z"}
-{"type": "post_retry", "id": "apify", "work": "apify", "detail": "attempt 2/3: Apify approved, par publish nahi hua: APIFY_TOKEN key(s) missing hai. Repo Settings > Secrets > Acti", "ts": "2026-12-17T18:18:02Z"}
-{"type": "message", "id": "261217-181813-ae76", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Apify actor spec: HSBC prevents AI agents from accessing customer accounts - The Guard", "ok": true, "detail": "", "ts": "2026-12-17T18:18:14Z"}
-=======
->>>>>>> Stashed changes
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2700 -> 2700 chars)", "ts": "2026-12-17T18:18:18Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:18:20Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:18:22Z"}
-{"type": "post_gate_pass", "id": "rapidapi_listing", "work": "rapidapi_listing", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T18:18:22Z"}
-{"type": "drafted", "id": "rapidapi", "work": "rapidapi", "detail": "RapidAPI listing: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T18:18:22Z"}
-{"type": "post_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 1/3: RapidAPI listing upload fail (404): {\"message\":\"API doesn't exists\"} Ye Platform API key nahi hai - ", "ts": "2026-12-17T18:18:25Z"}
-{"type": "post_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 2/3: RapidAPI listing upload fail (404): {\"message\":\"API doesn't exists\"} Ye Platform API key nahi hai - ", "ts": "2026-12-17T18:18:35Z"}
-{"type": "message", "id": "261217-181849-51e9", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): RapidAPI listing: HSBC prevents AI agents from accessing customer accounts - The Guard", "ok": true, "detail": "", "ts": "2026-12-17T18:18:50Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2063 -> 2063 chars)", "ts": "2026-12-17T18:18:53Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:18:55Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:18:58Z"}
-{"type": "post_gate_pass", "id": "sponsors_project_update", "work": "sponsors_project_update", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T18:18:58Z"}
-{"type": "drafted", "id": "github_sponsors", "work": "github_sponsors", "detail": "Sponsors project update: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T18:18:58Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-customer-accounts---The-Guardian-12-17-3 (8/8 keywords, 2456 chars)", "ts": "2026-12-17T18:19:00Z"}
-{"type": "message", "id": "261217-181900-37df", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Sponsors project update: HSBC prevents AI agents from accessing customer accounts - Th", "ok": true, "detail": "", "ts": "2026-12-17T18:19:01Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2746 -> 2746 chars)", "ts": "2026-12-17T18:19:05Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:19:07Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:19:09Z"}
-{"type": "post_gate_pass", "id": "mini_app_milestone", "work": "mini_app_milestone", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T18:19:09Z"}
-{"type": "drafted", "id": "mini_app", "work": "mini_app", "detail": "Mini App milestone: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T18:19:09Z"}
-{"type": "post_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 1/3: Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). ", "ts": "2026-12-17T18:19:12Z"}
-{"type": "post_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 2/3: Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). ", "ts": "2026-12-17T18:19:21Z"}
-{"type": "message", "id": "261217-181934-754d", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Mini App milestone: HSBC prevents AI agents from accessing customer accounts - The Gua", "ok": true, "detail": "", "ts": "2026-12-17T18:19:35Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T18:20:02Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1227 chars, full 11554 archived)", "ts": "2026-12-17T18:20:06Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, telegraph 0/3, wordpress 0/3, bluesky 1/4, mastodon 1/4, nostr 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T18:20:15Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T18:20:22Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T18:20:22Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T18:20:23Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T18:20:26Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1988 -> 1988 chars)", "ts": "2026-12-17T18:20:32Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:20:34Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:20:36Z"}
-{"type": "post_gate_pass", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T18:20:36Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2117 -> 2117 chars)", "ts": "2026-12-17T18:20:39Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:20:41Z"}
-{"type": "last_brain_guard", "id": "moondream", "work": "moondream", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T18:20:44Z"}
-{"type": "post_gate_pass", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T18:20:44Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): When propaganda becomes entertainment: How AI is c", "ts": "2026-12-17T18:20:44Z"}
-{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - Al Jazeera", "ts": "2026-12-17T18:20:44Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/What-is-AI-for-All-South-Koreas-free-alternative-to-ChatGPT---Al-Jazeera-12-17 (8/8 keywords, 2668 chars)", "ts": "2026-12-17T18:20:47Z"}
-{"type": "platform_ok", "id": "telegraph", "work": "telegraph", "detail": "https://telegra.ph/What-is-AI-for-All-South-Koreas-free-alternative-to-ChatGPT---Al-Jazeera-12-17", "ts": "2026-12-17T18:20:47Z"}
-{"type": "message", "id": "261217-182047-c7ce", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegraph article: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - ", "ok": true, "detail": "", "ts": "2026-12-17T18:20:47Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T18:21:26Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, wordpress 0/3, bluesky 1/4, mastodon 1/4, nostr 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T18:21:27Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T18:21:33Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T18:21:34Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T18:21:34Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T18:21:34Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T18:21:36Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T18:22:07Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, wordpress 0/3, bluesky 1/4, mastodon 1/4, nostr 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T18:22:08Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T18:22:14Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T18:22:14Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T18:22:14Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T18:22:15Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T18:22:17Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T18:22:55Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, wordpress 0/3, bluesky 1/4, mastodon 1/4, nostr 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T18:22:55Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T18:23:02Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T18:23:02Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T18:23:03Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T18:23:04Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T18:23:39Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, wordpress 0/3, bluesky 1/4, mastodon 1/4, nostr 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T18:23:40Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T18:23:46Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T18:23:46Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T18:23:46Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T18:23:47Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T18:23:49Z"}
-{"type": "live_delete_fail", "id": "suggested_posts", "work": "suggested_posts", "detail": "TypeError", "ts": "2026-12-17T18:23:53Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T18:24:25Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, wordpress 0/3, bluesky 1/4, mastodon 1/4, nostr 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T18:24:25Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T18:24:32Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T18:24:32Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T18:24:32Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T18:24:33Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T18:24:35Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T18:25:13Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, wordpress 0/3, bluesky 1/4, mastodon 1/4, nostr 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T18:25:13Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T18:25:20Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T18:25:20Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T18:25:20Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T18:25:21Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T18:25:22Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T18:25:57Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/4, hashnode 0/3, pinterest 0/3, wordpress 0/3, bluesky 1/4, mastodon 1/4, nostr 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T18:25:57Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T18:26:04Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T18:26:05Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T18:26:05Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T18:26:05Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T18:26:07Z"}
-{"type": "prospect_cycle", "id": "prospector", "work": "prospector", "detail": "examined 7, added 0, total known 16 (budget left 5)", "ts": "2026-12-17T19:23:01Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T22:08:39Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T22:08:39Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T22:08:39Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T22:08:40Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5303 -> 3176 chars)", "ts": "2026-12-17T22:11:49Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:15:16Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation side hustles", "ts": "2026-12-17T22:15:16Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:16:06Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation side hustles", "ts": "2026-12-17T22:16:06Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:17:41Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Freelancing with AI agents", "ts": "2026-12-17T22:17:41Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:18:26Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Freelancing with AI agents", "ts": "2026-12-17T22:18:26Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: duplicate or recycled-feeling content; process miss — generic filler instead of research-based specifics; robotic or AI- - usi waqt remake", "ts": "2026-12-17T22:18:51Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation side hustles", "ts": "2026-12-17T22:19:49Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 5/30, queue total 1, bank total 2", "ts": "2026-12-17T22:19:51Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 1/5, mastodon 1/5, nostr 1/5, telegram_channel 1/4, affiliate_deals 1/4 - agli run me executo", "ts": "2026-12-17T22:19:54Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 0 change pakde", "ts": "2026-12-17T22:20:00Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,109 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $21,665 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,226 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,615 bacha, 2/1k, instagram,tiktok", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $11,985 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $11,635 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $9,897 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $9,702 bacha, ⁦$1–$1.25⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $8,884 bacha, 2.25/1k, instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $8,834 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $8,807 bacha, 0.30/1k, instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,284 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $8,207 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,786 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $5,875 bacha, 1.75/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,443 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Arabic Clipping — $2,321 bacha, ⁦$0.40–$0.50⁩/1k, facebook,instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Canadian National Pickleball League — $2,266 bacha, 1.50/1k, instagram,tiktok,youtube [application required]", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClipLaunch — $1,893 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T22:20:01Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 23 naye, 22 bade-budget", "ts": "2026-12-17T22:20:01Z"}
-{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja: 5 campaigns (clip chat=owner)", "ts": "2026-12-17T22:20:03Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:20:04Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T22:20:06Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T22:20:06Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T22:20:06Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T22:20:06Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3216 -> 1774 chars)", "ts": "2026-12-17T22:20:34Z"}
-{"type": "post_gate_pass", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:22:04Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3345 -> 5325 chars)", "ts": "2026-12-17T22:22:26Z"}
-{"type": "post_gate_remake", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate reject: Incomplete/unfinished content – the table row for milestone 3 is truncated and the final paragraph is cut off, making th - usi waqt remake", "ts": "2026-12-17T22:22:50Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-17T22:23:31Z"}
-{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T22:23:31Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/Microsoft-says-AI-speaks-in-a-secret-neuralese-language---Mashable-12-17 (8/8 keywords, 3486 chars)", "ts": "2026-12-17T22:23:34Z"}
-{"type": "platform_ok", "id": "telegraph", "work": "telegraph", "detail": "https://telegra.ph/Microsoft-says-AI-speaks-in-a-secret-neuralese-language---Mashable-12-17", "ts": "2026-12-17T22:23:34Z"}
-{"type": "message", "id": "261217-222334-3c98", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegraph article: Microsoft says AI speaks in a secret 'neuralese' language - Mashabl", "ok": true, "detail": "", "ts": "2026-12-17T22:23:34Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5909 -> 4725 chars)", "ts": "2026-12-17T22:23:57Z"}
-{"type": "post_gate_pass", "id": "itch_io_product", "work": "itch_io_product", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:24:31Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2230 -> 2224 chars)", "ts": "2026-12-17T22:25:35Z"}
-{"type": "post_gate_pass", "id": "itch_io_product", "work": "itch_io_product", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:25:57Z"}
-{"type": "ready_queue_fill", "id": "itchio", "work": "itchio", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): OpenAI Releases New GPT-6.3 Astra AI Model Amid Ye", "ts": "2026-12-17T22:25:57Z"}
-{"type": "drafted", "id": "itchio", "work": "itchio", "detail": "itch.io product: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T22:25:57Z"}
-{"type": "message", "id": "261217-222559-84e4", "target": "6168543054", "title": "✅ Manager approved + auto-posted: itch.io product: HSBC prevents AI agents from accessing customer accounts - The Guardi", "ok": true, "detail": "", "ts": "2026-12-17T22:25:59Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3063 -> 3160 chars)", "ts": "2026-12-17T22:26:04Z"}
-{"type": "post_gate_pass", "id": "apify_actor_spec", "work": "apify_actor_spec", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:26:35Z"}
-{"type": "drafted", "id": "apify", "work": "apify", "detail": "Apify actor spec: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T22:26:35Z"}
-{"type": "post_retry", "id": "apify", "work": "apify", "detail": "attempt 1/3: Apify approved, par publish nahi hua: APIFY_TOKEN key(s) missing hai. Repo Settings > Secrets > Acti", "ts": "2026-12-17T22:26:36Z"}
-{"type": "post_retry", "id": "apify", "work": "apify", "detail": "attempt 2/3: Apify approved, par publish nahi hua: APIFY_TOKEN key(s) missing hai. Repo Settings > Secrets > Acti", "ts": "2026-12-17T22:26:42Z"}
-{"type": "message", "id": "261217-222654-2084", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Apify actor spec: HSBC prevents AI agents from accessing customer accounts - The Guard", "ok": true, "detail": "", "ts": "2026-12-17T22:26:54Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2608 -> 2537 chars)", "ts": "2026-12-17T22:26:58Z"}
-{"type": "post_gate_pass", "id": "rapidapi_listing", "work": "rapidapi_listing", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:27:21Z"}
-{"type": "drafted", "id": "rapidapi", "work": "rapidapi", "detail": "RapidAPI listing: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T22:27:21Z"}
-{"type": "post_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 1/3: RapidAPI listing upload fail (404): {\"message\":\"API doesn't exists\"} Ye Platform API key nahi hai - ", "ts": "2026-12-17T22:27:25Z"}
-{"type": "post_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 2/3: RapidAPI listing upload fail (404): {\"message\":\"API doesn't exists\"} Ye Platform API key nahi hai - ", "ts": "2026-12-17T22:27:33Z"}
-{"type": "message", "id": "261217-222746-78ac", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): RapidAPI listing: HSBC prevents AI agents from accessing customer accounts - The Guard", "ok": true, "detail": "", "ts": "2026-12-17T22:27:47Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3437 -> 3440 chars)", "ts": "2026-12-17T22:27:52Z"}
-{"type": "post_gate_pass", "id": "sponsors_project_update", "work": "sponsors_project_update", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:28:16Z"}
-{"type": "drafted", "id": "github_sponsors", "work": "github_sponsors", "detail": "Sponsors project update: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T22:28:16Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-customer-accounts---The-Guardian-12-17-5 (8/8 keywords, 3906 chars)", "ts": "2026-12-17T22:28:19Z"}
-{"type": "message", "id": "261217-222819-5378", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Sponsors project update: HSBC prevents AI agents from accessing customer accounts - Th", "ok": true, "detail": "", "ts": "2026-12-17T22:28:20Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1908 -> 1908 chars)", "ts": "2026-12-17T22:28:23Z"}
-{"type": "post_gate_pass", "id": "mini_app_milestone", "work": "mini_app_milestone", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:28:55Z"}
-{"type": "drafted", "id": "mini_app", "work": "mini_app", "detail": "Mini App milestone: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T22:28:55Z"}
-{"type": "post_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 1/3: Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). ", "ts": "2026-12-17T22:28:58Z"}
-{"type": "post_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 2/3: Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). ", "ts": "2026-12-17T22:29:07Z"}
-{"type": "message", "id": "261217-222920-a9ab", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Mini App milestone: HSBC prevents AI agents from accessing customer accounts - The Gua", "ok": true, "detail": "", "ts": "2026-12-17T22:29:20Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Bill C-22's passage is presented as a generational mistake without verifiable ev", "ts": "2026-12-17T22:29:34Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Irrelevant content: the draft discusses Bill C-22 and generic generational analo", "ts": "2026-12-17T22:29:41Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): Factual inaccuracy: claims grandpa used a rotary phone in 2024, which is histori", "ts": "2026-12-17T22:29:50Z"}
-{"type": "post_gate_pass", "id": "blog_article", "work": "blog_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:30:21Z"}
-{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: Vanishing Into a Meme Blog, Coming Out With a Career: My DEV Origin Story [devengers]", "ts": "2026-12-17T22:30:21Z"}
-{"type": "message", "id": "261217-223022-31ea", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Publish article: Vanishing Into a Meme Blog, Coming Out With a Career: My DEV Origin S", "ok": true, "detail": "", "ts": "2026-12-17T22:30:23Z"}
-{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T22:30:23Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2357 -> 2205 chars)", "ts": "2026-12-17T22:30:36Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:31:03Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T22:31:03Z"}
-{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T22:31:03Z"}
-{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-17-223103-hsbc-pre", "ts": "2026-12-17T22:31:05Z"}
-{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-17-223110-hsbc-pre", "ts": "2026-12-17T22:31:11Z"}
-{"type": "message", "id": "261217-223123-e21a", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): dev.to article: HSBC prevents AI agents from accessing customer accounts - The Guardia", "ok": true, "detail": "", "ts": "2026-12-17T22:31:23Z"}
-{"type": "ready_queue_pop", "id": "bluesky", "work": "bluesky", "detail": "pre-gated content instant publish (zero brains wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T22:31:23Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1930 -> 1832 chars)", "ts": "2026-12-17T22:31:36Z"}
-{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:32:05Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T22:32:05Z"}
-{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - Al Jazeera", "ts": "2026-12-17T22:32:05Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vjv2v7cc27 (8/8 keywords, 560 chars)", "ts": "2026-12-17T22:32:07Z"}
-{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vjv2v7cc27", "ts": "2026-12-17T22:32:07Z"}
-{"type": "message", "id": "261217-223207-81f0", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - Al Ja", "ok": true, "detail": "", "ts": "2026-12-17T22:32:08Z"}
-{"type": "ready_queue_pop", "id": "mastodon", "work": "mastodon", "detail": "pre-gated content instant publish (zero brains wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T22:32:08Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1700 -> 1603 chars)", "ts": "2026-12-17T22:32:12Z"}
-{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:32:35Z"}
-{"type": "ready_queue_fill", "id": "mastodon", "work": "mastodon", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T22:32:35Z"}
-{"type": "drafted", "id": "mastodon", "work": "mastodon", "detail": "Mastodon post: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - Al Jazeera", "ts": "2026-12-17T22:32:35Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://mastodon.social/@Sanchitkansra_1/117804024229606040 (1/8 keywords, 234 chars)", "ts": "2026-12-17T22:32:38Z"}
-{"type": "message", "id": "261217-223238-4f5e", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Mastodon post: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - Al J", "ok": true, "detail": "", "ts": "2026-12-17T22:32:38Z"}
-{"type": "ready_queue_pop", "id": "nostr", "work": "nostr", "detail": "pre-gated content instant publish (zero brains wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T22:32:39Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1830 -> 1718 chars)", "ts": "2026-12-17T22:32:54Z"}
-{"type": "post_gate_pass", "id": "nostr_post", "work": "nostr_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:33:20Z"}
-{"type": "ready_queue_fill", "id": "nostr", "work": "nostr", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T22:33:20Z"}
-{"type": "drafted", "id": "nostr", "work": "nostr", "detail": "Nostr post: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - Al Jazeera", "ts": "2026-12-17T22:33:20Z"}
-{"type": "message", "id": "261217-223333-38a8", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Nostr post: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - Al Jaze", "ok": true, "detail": "", "ts": "2026-12-17T22:33:33Z"}
-{"type": "live_delete_fail", "id": "suggested_posts", "work": "suggested_posts", "detail": "TypeError", "ts": "2026-12-17T22:34:10Z"}
-{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "5 pending items remind kiye", "ts": "2026-12-17T22:34:38Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T22:34:42Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1220 chars, full 12602 archived)", "ts": "2026-12-17T22:34:45Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, telegram_channel 1/4, affiliate_deals 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:34:55Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:35:01Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T22:35:02Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:35:02Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:35:04Z"}
-{"type": "ready_slot_stale", "id": "hashnode", "work": "hashnode", "detail": "slot content purana ho chuka - discard, fresh generate: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T22:35:07Z"}
-{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T22:35:07Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2474 -> 2317 chars)", "ts": "2026-12-17T22:35:13Z"}
-{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:35:42Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T22:35:42Z"}
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - Al Jazeera", "ts": "2026-12-17T22:35:42Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-223542-wha", "ts": "2026-12-17T22:35:44Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-223549-wha", "ts": "2026-12-17T22:35:51Z"}
-{"type": "message", "id": "261217-223603-ca68", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - A", "ok": true, "detail": "", "ts": "2026-12-17T22:36:04Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T22:36:04Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T22:36:04Z"}
-{"type": "ready_queue_pop", "id": "telegram_channel", "work": "telegram_channel", "detail": "pre-gated content instant publish (zero brains wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T22:36:04Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3844 -> 2829 chars)", "ts": "2026-12-17T22:36:50Z"}
-{"type": "post_gate_pass", "id": "telegram_channel_post", "work": "telegram_channel_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:37:14Z"}
-{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T22:37:14Z"}
-{"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: What is ‘AI for All’, South Korea’s free alternative to ChatGPT? - Al Jazeera", "ts": "2026-12-17T22:37:14Z"}
-{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-17T22:37:14Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/57 (auth-wall, status-only ok)", "ts": "2026-12-17T22:37:17Z"}
-{"type": "platform_ok", "id": "telegram_channel", "work": "telegram_channel", "detail": "https://t.me/saanchitagents/57", "ts": "2026-12-17T22:37:17Z"}
-{"type": "message", "id": "261217-223717-aa9b", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: What is ‘AI for All’, South Korea’s free alternative to ChatGPT", "ok": true, "detail": "", "ts": "2026-12-17T22:37:18Z"}
-{"type": "ready_queue_pop", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "pre-gated content instant publish (zero brains wait): Amazon removes AI toys after outcry over safety - ", "ts": "2026-12-17T22:37:18Z"}
-{"type": "deal_radar_topic", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "deal radar ke fresh drafts pehle: deal watch: Amazon India gold-box deals", "ts": "2026-12-17T22:37:18Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1926 -> 1594 chars)", "ts": "2026-12-17T22:37:32Z"}
-{"type": "post_gate_pass", "id": "affiliate_deal_post", "work": "affiliate_deal_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T22:37:53Z"}
-{"type": "ready_queue_fill", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): deal watch: Amazon India gold-box deals", "ts": "2026-12-17T22:37:53Z"}
-{"type": "drafted", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "Affiliate deal post: Amazon removes AI toys after outcry over safety - Mashable", "ts": "2026-12-17T22:37:53Z"}
-{"type": "message", "id": "261217-223755-b12f", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Affiliate deal post: Amazon removes AI toys after outcry over safety - Mashable", "ok": true, "detail": "", "ts": "2026-12-17T22:37:55Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-cu", "ts": "2026-12-17T22:38:04Z"}
-{"type": "live_delete_fail", "id": "suggested_posts", "work": "suggested_posts", "detail": "TypeError", "ts": "2026-12-17T22:38:04Z"}
-{"type": "live_delete_fail", "id": "ads_revenue", "work": "ads_revenue", "detail": "TypeError", "ts": "2026-12-17T22:38:27Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:39:12Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:39:12Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:39:18Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 1 change pakde", "ts": "2026-12-17T22:39:19Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:39:20Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:39:22Z"}
-{"type": "live_delete_fail", "id": "github_sponsors", "work": "github_sponsors", "detail": "TypeError", "ts": "2026-12-17T22:39:33Z"}
-{"type": "live_delete", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "repeat-flag auto-delete: deleted @saanchitagents/53", "ts": "2026-12-17T22:39:42Z"}
-{"type": "live_delete", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "repeat-flag auto-delete: deleted @saanchitagents/52", "ts": "2026-12-17T22:39:54Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:40:46Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:40:46Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:40:52Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T22:40:53Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T22:40:53Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:40:53Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:40:55Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-cu", "ts": "2026-12-17T22:41:06Z"}
-{"type": "live_delete_fail", "id": "ads_revenue", "work": "ads_revenue", "detail": "TypeError", "ts": "2026-12-17T22:41:06Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-cu", "ts": "2026-12-17T22:41:15Z"}
-{"type": "live_delete_fail", "id": "github_sponsors", "work": "github_sponsors", "detail": "TypeError", "ts": "2026-12-17T22:41:15Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:42:00Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:42:00Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:42:06Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T22:42:07Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T22:42:07Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:42:08Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:42:10Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:43:17Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:43:18Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:43:24Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T22:43:24Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:43:25Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:43:26Z"}
-{"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "repeat-flag auto-delete: deleted @saanchitagents/57", "ts": "2026-12-17T22:43:54Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:44:42Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:44:43Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:44:49Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T22:44:49Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T22:44:49Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:44:50Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:44:51Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:45:30Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:45:30Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:45:37Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T22:45:37Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:45:38Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:45:39Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/Microsoft-says-AI-speaks-in-a-secret-neur", "ts": "2026-12-17T22:45:52Z"}
-{"type": "live_repair", "id": "telegraph", "work": "telegraph", "detail": "telegraph auto-repair: telegraph page full article se repair ho gaya (source: 2026-12-10-microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash.md)", "ts": "2026-12-17T22:45:53Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:46:31Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:46:31Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:46:37Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T22:46:38Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:46:38Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:46:40Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:47:22Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:47:23Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:47:29Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T22:47:29Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:47:30Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:47:31Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T22:47:34Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T22:47:34Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T22:47:34Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T22:47:34Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:48:23Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:48:23Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:48:29Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T22:48:30Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:48:30Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:48:32Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:49:14Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:49:15Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:49:21Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T22:49:21Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:49:22Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:49:23Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:50:12Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:50:13Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:50:19Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T22:50:19Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T22:50:19Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:50:20Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:50:21Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:51:05Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:51:05Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:51:12Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T22:51:12Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T22:51:12Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:51:13Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:51:14Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:51:55Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:51:55Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:52:02Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T22:52:02Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T22:52:02Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:52:03Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:52:05Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:52:57Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:52:58Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:53:04Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T22:53:05Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:53:05Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:53:07Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:53:45Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:53:45Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:53:51Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T22:53:52Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T22:53:52Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:53:52Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:53:53Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:54:32Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:54:33Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:54:39Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T22:54:39Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:54:40Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:54:41Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:55:23Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:55:23Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:55:30Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T22:55:30Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:55:30Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:55:32Z"}
-<<<<<<< Updated upstream
-=======
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Draft completely ignores the provided research brief — zero references to any of", "ts": "2026-12-17T20:31:00Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T20:32:12Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Factual currency: Cites '2026-12-17' research but today is 2026-12-17 — implies ", "ts": "2026-12-17T20:32:12Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): Complete disconnect from provided research brief — draft discusses Europa Confer", "ts": "2026-12-17T20:32:30Z"}
-{"type": "post_gate_remake", "id": "social", "work": "social", "detail": "final gate reject: Content bears no relation to the provided research brief — none of the 8 sources (AI agents, neurale - remake", "ts": "2026-12-17T20:33:40Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T20:36:24Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1152 chars, full 11427 archived)", "ts": "2026-12-17T20:36:37Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:36:45Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:36:52Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 1 change pakde", "ts": "2026-12-17T20:36:52Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T20:36:53Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 1 naye, 22 bade-budget", "ts": "2026-12-17T20:36:53Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:36:55Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:38:21Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:38:22Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:38:28Z"}
-=======
->>>>>>> Stashed changes
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T20:38:28Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T20:38:28Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:38:29Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:38:31Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:39:46Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:39:46Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:39:52Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T20:39:53Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T20:39:53Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:39:53Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:39:55Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:40:44Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:40:44Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:40:51Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T20:40:51Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:40:51Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:40:53Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:41:38Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:41:39Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:41:45Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T20:41:45Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:41:46Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:41:47Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:42:39Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:42:39Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:42:46Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T20:42:46Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T20:42:46Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:42:47Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:42:48Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:43:30Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:43:30Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:43:37Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T20:43:37Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:43:37Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:43:40Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:44:40Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:44:41Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:44:47Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T20:44:48Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T20:44:48Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:44:48Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:44:50Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:45:56Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:45:57Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:46:03Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T20:46:03Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:46:04Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:46:05Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:46:49Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:46:50Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:46:56Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T20:46:56Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:46:57Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:46:58Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:48:20Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:48:21Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:48:28Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T20:48:28Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T20:48:28Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:48:29Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:48:30Z"}
-<<<<<<< Updated upstream
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:49:42Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:49:43Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:49:49Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T20:49:49Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T20:49:49Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:49:50Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:49:52Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:51:41Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:51:42Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:51:48Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T20:51:48Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T20:51:48Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:51:49Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:51:50Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:52:33Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:52:34Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:52:40Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T20:52:40Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T20:52:40Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:52:40Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:52:42Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:53:23Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:53:24Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:53:30Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T20:53:30Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:53:31Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:53:33Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:54:21Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:54:21Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:54:28Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T20:54:28Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T20:54:28Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:54:29Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:54:30Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:55:04Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:55:05Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:55:11Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T20:55:12Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T20:55:12Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:55:12Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:55:14Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:55:53Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:55:54Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:56:00Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T20:56:01Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 22 bade-budget", "ts": "2026-12-17T20:56:01Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:56:02Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:57:09Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:57:10Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:57:16Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T20:57:16Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T20:57:16Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T20:57:17Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:57:18Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:57:52Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:57:53Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:57:59Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T20:57:59Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T20:58:00Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:58:01Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:58:37Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:58:38Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:58:44Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T20:58:44Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T20:58:45Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:58:47Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T20:59:17Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T20:59:18Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T20:59:24Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T20:59:24Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T20:59:25Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T20:59:27Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T21:00:03Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T21:00:03Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T21:00:10Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T21:00:10Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T21:00:10Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T21:00:12Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T21:00:14Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T21:00:15Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T21:00:15Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T21:00:15Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T21:00:56Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T21:00:56Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T21:01:03Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T21:01:03Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T21:01:03Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T21:01:03Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T21:01:05Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T21:01:49Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T21:01:49Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T21:01:56Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T21:01:56Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T21:01:56Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T21:01:56Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T21:01:58Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T21:02:46Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T21:02:47Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T21:02:53Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T21:02:53Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T21:02:54Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T21:02:56Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T21:03:50Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T21:03:50Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T21:03:57Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T21:03:57Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T21:03:57Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T21:03:58Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T21:03:59Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T21:04:35Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T21:04:35Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T21:04:42Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T21:04:42Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T21:04:42Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T21:04:43Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T21:04:44Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T21:05:21Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T21:06:22Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T21:06:28Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T21:06:28Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T21:06:28Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T21:06:29Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T21:06:31Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T21:07:19Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T21:08:20Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T21:08:26Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T21:08:26Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T21:08:27Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T21:08:29Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T21:09:11Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T21:09:12Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T21:09:18Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T21:09:18Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T21:09:19Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T21:09:21Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T21:10:05Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T21:10:05Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T21:10:12Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T21:10:12Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T21:10:12Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T21:10:14Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T21:11:01Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-17T21:11:03Z"}
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T21:11:09Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T21:11:09Z"}
 {"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T21:11:10Z"}
@@ -808,7 +177,6 @@
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T23:12:35Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 5", "ts": "2026-12-17T23:13:12Z"}
 >>>>>>> Stashed changes
-<<<<<<< Updated upstream
 =======
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T23:04:07Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T23:04:07Z"}
@@ -834,20 +202,199 @@
 {"type": "polish_empty", "id": "telegraph", "work": "telegraph", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T23:15:23Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/30, queue total 0, bank total 8", "ts": "2026-12-17T23:15:23Z"}
 >>>>>>> Stashed changes
-=======
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T23:13:52Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T23:13:53Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T23:13:53Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T23:13:53Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-17T23:15:13Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T23:16:29Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T23:19:16Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T23:20:35Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5323 -> 4981 chars)", "ts": "2026-12-17T23:22:29Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T23:23:20Z"}
-{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T23:25:16Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3784 -> 3784 chars)", "ts": "2026-12-17T23:30:33Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T23:31:31Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T23:32:33Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 7", "ts": "2026-12-17T23:33:53Z"}
->>>>>>> Stashed changes
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 0 change pakde", "ts": "2026-12-17T23:15:49Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,109 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $21,248 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,226 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,589 bacha, 2/1k, instagram,tiktok", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $11,963 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $11,610 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $9,893 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $9,698 bacha, ⁦$1–$1.25⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $8,877 bacha, 2.25/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $8,821 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $8,599 bacha, 0.30/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,276 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $8,171 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,573 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,327 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClipLaunch — $3,237 bacha, 1.25/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Arabic Clipping — $2,319 bacha, ⁦$0.40–$0.50⁩/1k, facebook,instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Canadian National Pickleball League — $2,266 bacha, 1.50/1k, instagram,tiktok,youtube [application required]", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClipLaunch — $1,864 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 23 naye, 22 bade-budget", "ts": "2026-12-17T23:15:50Z"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja: 5 campaigns (clip chat=owner)", "ts": "2026-12-17T23:15:51Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T23:15:52Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T23:15:53Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T23:15:53Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T23:15:53Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T23:15:53Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): The draft is completely disconnected from the provided research brief, which foc", "ts": "2026-12-17T23:15:59Z"}
+{"type": "post_gate_pass", "id": "social", "work": "social", "detail": "final gate approve", "ts": "2026-12-17T23:16:06Z"}
+{"type": "drafted", "id": "social", "work": "social", "detail": "Post to social: Memes built my brand, but AI trends built my caree", "ts": "2026-12-17T23:16:06Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vmdrzgv62f (8/8 keywords, 454 chars)", "ts": "2026-12-17T23:16:08Z"}
+{"type": "message", "id": "261217-231608-37ea", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Post to social: Memes built my brand, but AI trends built my caree", "ok": true, "detail": "", "ts": "2026-12-17T23:16:09Z"}
+{"type": "post_gate_pass", "id": "blog_article", "work": "blog_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:16:16Z"}
+{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: How SynthID hides a watermark in AI text (and why it skips code) [ai]", "ts": "2026-12-17T23:16:16Z"}
+{"type": "message", "id": "261217-231618-68ae", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Publish article: How SynthID hides a watermark in AI text (and why it skips code) [ai]", "ok": true, "detail": "", "ts": "2026-12-17T23:16:18Z"}
+{"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Automation side hustles", "ts": "2026-12-17T23:16:18Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Microsoft says AI speaks in a secret 'neuralese' l - 6h window, sab content works isko use karenge", "ts": "2026-12-17T23:16:18Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2114 -> 2026 chars)", "ts": "2026-12-17T23:16:21Z"}
+{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:16:26Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:16:26Z"}
+{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Automation side hustles", "ts": "2026-12-17T23:16:26Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-17-231626-automati", "ts": "2026-12-17T23:16:27Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-17-231632-automati", "ts": "2026-12-17T23:16:33Z"}
+{"type": "message", "id": "261217-231645-e1a5", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): dev.to article: Automation side hustles", "ok": true, "detail": "", "ts": "2026-12-17T23:16:45Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:16:45Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1965 -> 1994 chars)", "ts": "2026-12-17T23:16:49Z"}
+{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:17:14Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1809 -> 1705 chars)", "ts": "2026-12-17T23:17:17Z"}
+{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:17:37Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T23:17:37Z"}
+{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:17:47Z"}
+{"type": "bank_bake", "id": "bluesky", "work": "bluesky", "detail": "freezer me fresh evergreen roti (koi date/time nahi): AI agents", "ts": "2026-12-17T23:17:47Z"}
+{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:17:47Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vmgrsdzw2f (8/8 keywords, 565 chars)", "ts": "2026-12-17T23:17:49Z"}
+{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vmgrsdzw2f", "ts": "2026-12-17T23:17:49Z"}
+{"type": "message", "id": "261217-231749-b75d", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ok": true, "detail": "", "ts": "2026-12-17T23:17:49Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:17:49Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-17T23:18:28Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4772 -> 3035 chars)", "ts": "2026-12-17T23:18:28Z"}
+{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:18:32Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-17T23:18:52Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-17T23:19:10Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (799 -> 788 chars)", "ts": "2026-12-17T23:19:10Z"}
+{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:19:14Z"}
+{"type": "ready_queue_fill", "id": "mastodon", "work": "mastodon", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T23:19:14Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-17T23:19:32Z"}
+{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:19:43Z"}
+{"type": "bank_bake", "id": "mastodon", "work": "mastodon", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Earning online", "ts": "2026-12-17T23:19:43Z"}
+{"type": "drafted", "id": "mastodon", "work": "mastodon", "detail": "Mastodon post: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:19:43Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://mastodon.social/@Sanchitkansra_1/117804209560728379 (4/8 keywords, 234 chars)", "ts": "2026-12-17T23:19:46Z"}
+{"type": "message", "id": "261217-231946-48e6", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Mastodon post: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ok": true, "detail": "", "ts": "2026-12-17T23:19:47Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:19:47Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-17T23:20:06Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2297 -> 1582 chars)", "ts": "2026-12-17T23:20:06Z"}
+{"type": "post_gate_pass", "id": "nostr_post", "work": "nostr_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:20:10Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-17T23:20:51Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-17T23:21:17Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3661 -> 3543 chars)", "ts": "2026-12-17T23:21:17Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-17T23:21:42Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-17T23:22:07Z"}
+{"type": "post_gate_pass", "id": "nostr_post", "work": "nostr_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:22:13Z"}
+{"type": "ready_queue_fill", "id": "nostr", "work": "nostr", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T23:22:13Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-17T23:22:37Z"}
+{"type": "post_gate_pass", "id": "nostr_post", "work": "nostr_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:22:41Z"}
+{"type": "bank_bake", "id": "nostr", "work": "nostr", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Earning online", "ts": "2026-12-17T23:22:41Z"}
+{"type": "drafted", "id": "nostr", "work": "nostr", "detail": "Nostr post: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:22:41Z"}
+{"type": "message", "id": "261217-232254-1faa", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Nostr post: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ok": true, "detail": "", "ts": "2026-12-17T23:22:55Z"}
+{"type": "bank_publish", "id": "hashnode", "work": "hashnode", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Zero-cost automation", "ts": "2026-12-17T23:22:55Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:22:55Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2378 -> 2754 chars)", "ts": "2026-12-17T23:22:59Z"}
+{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:23:54Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:23:54Z"}
+{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Zero-cost automation", "ts": "2026-12-17T23:23:54Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-232354-zer", "ts": "2026-12-17T23:23:55Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-232400-zer", "ts": "2026-12-17T23:24:02Z"}
+{"type": "message", "id": "261217-232413-2573", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: Zero-cost automation", "ok": true, "detail": "", "ts": "2026-12-17T23:24:14Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T23:24:15Z"}
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T23:24:15Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:24:15Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1546 -> 1451 chars)", "ts": "2026-12-17T23:24:18Z"}
+{"type": "post_gate_pass", "id": "telegram_channel_post", "work": "telegram_channel_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:24:41Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2007 -> 2006 chars)", "ts": "2026-12-17T23:24:44Z"}
+{"type": "post_gate_pass", "id": "telegram_channel_post", "work": "telegram_channel_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:26:12Z"}
+{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T23:26:12Z"}
+{"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:26:12Z"}
+{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-17T23:26:12Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/58 (auth-wall, status-only ok)", "ts": "2026-12-17T23:26:15Z"}
+{"type": "platform_ok", "id": "telegram_channel", "work": "telegram_channel", "detail": "https://t.me/saanchitagents/58", "ts": "2026-12-17T23:26:15Z"}
+{"type": "message", "id": "261217-232615-149e", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: Microsoft says AI speaks in a secret 'neuralese' language - Mas", "ok": true, "detail": "", "ts": "2026-12-17T23:26:15Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2369 -> 2369 chars)", "ts": "2026-12-17T23:26:18Z"}
+{"type": "post_gate_pass", "id": "affiliate_deal_post", "work": "affiliate_deal_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:26:36Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5534 -> 5526 chars)", "ts": "2026-12-17T23:26:44Z"}
+{"type": "post_gate_pass", "id": "affiliate_deal_post", "work": "affiliate_deal_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:27:06Z"}
+{"type": "ready_queue_fill", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Mistral takes aim at China’s open AI dominance wit", "ts": "2026-12-17T23:27:06Z"}
+{"type": "drafted", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "Affiliate deal post: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:27:06Z"}
+{"type": "message", "id": "261217-232707-ad27", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Affiliate deal post: Microsoft says AI speaks in a secret 'neuralese' language - Masha", "ok": true, "detail": "", "ts": "2026-12-17T23:27:08Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:27:08Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3394 -> 7539 chars)", "ts": "2026-12-17T23:27:35Z"}
+{"type": "post_gate_pass", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:27:50Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2945 -> 7162 chars)", "ts": "2026-12-17T23:28:09Z"}
+{"type": "post_gate_pass", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:28:29Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T23:28:29Z"}
+{"type": "post_gate_pass", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:28:57Z"}
+{"type": "bank_bake", "id": "telegraph", "work": "telegraph", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Passive income systems", "ts": "2026-12-17T23:28:57Z"}
+{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:28:57Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/Microsoft-says-AI-speaks-in-a-secret-neuralese-language---Mashable-12-17-2 (8/8 keywords, 8597 chars)", "ts": "2026-12-17T23:28:59Z"}
+{"type": "platform_ok", "id": "telegraph", "work": "telegraph", "detail": "https://telegra.ph/Microsoft-says-AI-speaks-in-a-secret-neuralese-language---Mashable-12-17-2", "ts": "2026-12-17T23:28:59Z"}
+{"type": "message", "id": "261217-232859-6494", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegraph article: Microsoft says AI speaks in a secret 'neuralese' language - Mashabl", "ok": true, "detail": "", "ts": "2026-12-17T23:28:59Z"}
+{"type": "campaign_join", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:28:59Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3450 -> 3264 chars)", "ts": "2026-12-17T23:29:18Z"}
+{"type": "post_gate_pass", "id": "stars_paid_content", "work": "stars_paid_content", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:29:36Z"}
+{"type": "drafted", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "Stars paid content: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:29:36Z"}
+{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-17T23:29:37Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/59 (auth-wall, status-only ok)", "ts": "2026-12-17T23:29:39Z"}
+{"type": "platform_ok", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "https://t.me/saanchitagents/59", "ts": "2026-12-17T23:29:39Z"}
+{"type": "message", "id": "261217-232939-2119", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Stars paid content: Microsoft says AI speaks in a secret 'neuralese' language - Mashab", "ok": true, "detail": "", "ts": "2026-12-17T23:29:39Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:29:39Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1657 -> 1577 chars)", "ts": "2026-12-17T23:29:55Z"}
+{"type": "post_gate_pass", "id": "wordpress_post", "work": "wordpress_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:30:13Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2840 -> 2377 chars)", "ts": "2026-12-17T23:30:36Z"}
+{"type": "post_gate_pass", "id": "wordpress_post", "work": "wordpress_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:30:53Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T23:30:53Z"}
+{"type": "drafted", "id": "wordpress", "work": "wordpress", "detail": "WordPress post: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:30:53Z"}
+{"type": "post_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 1/3: WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-17-233053-m", "ts": "2026-12-17T23:30:54Z"}
+{"type": "post_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-17-233059-m", "ts": "2026-12-17T23:31:00Z"}
+{"type": "message", "id": "261217-233111-6f85", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): WordPress post: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ok": true, "detail": "", "ts": "2026-12-17T23:31:12Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:31:12Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2822 -> 1756 chars)", "ts": "2026-12-17T23:31:42Z"}
+{"type": "post_gate_pass", "id": "newsletter_issue", "work": "newsletter_issue", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:31:59Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3134 -> 1964 chars)", "ts": "2026-12-17T23:32:15Z"}
+{"type": "post_gate_pass", "id": "newsletter_issue", "work": "newsletter_issue", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:32:41Z"}
+{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T23:32:41Z"}
+{"type": "post_gate_pass", "id": "newsletter_issue", "work": "newsletter_issue", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:33:11Z"}
+{"type": "bank_bake", "id": "buttondown", "work": "buttondown", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation roundup", "ts": "2026-12-17T23:33:11Z"}
+{"type": "drafted", "id": "buttondown", "work": "buttondown", "detail": "Newsletter issue: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:33:11Z"}
+{"type": "message", "id": "261217-233313-5209", "target": "6168543054", "title": "📝 Draft ready (review karo): Newsletter issue: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ok": true, "detail": "", "ts": "2026-12-17T23:33:13Z"}
+{"type": "campaign_join", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:33:15Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1798 -> 1474 chars)", "ts": "2026-12-17T23:33:28Z"}
+{"type": "post_gate_pass", "id": "subscriber_only_post", "work": "subscriber_only_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:33:46Z"}
+{"type": "drafted", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "Subscriber-only post: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:33:47Z"}
+{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-17T23:33:47Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/60 (auth-wall, status-only ok)", "ts": "2026-12-17T23:33:50Z"}
+{"type": "platform_ok", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "https://t.me/saanchitagents/60", "ts": "2026-12-17T23:33:50Z"}
+{"type": "message", "id": "261217-233350-a88c", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Subscriber-only post: Microsoft says AI speaks in a secret 'neuralese' language - Mash", "ok": true, "detail": "", "ts": "2026-12-17T23:33:50Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2392 -> 2176 chars)", "ts": "2026-12-17T23:34:10Z"}
+{"type": "post_gate_pass", "id": "suggested_posts_checklist", "work": "suggested_posts_checklist", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:34:24Z"}
+{"type": "drafted", "id": "suggested_posts", "work": "suggested_posts", "detail": "Suggested posts checklist: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:34:24Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/Microsoft-says-AI-speaks-in-a-secret-neuralese-language---Mashable-12-17-3 (8/8 keywords, 2699 chars)", "ts": "2026-12-17T23:34:26Z"}
+{"type": "message", "id": "261217-233426-b2f3", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Suggested posts checklist: Microsoft says AI speaks in a secret 'neuralese' language -", "ok": true, "detail": "", "ts": "2026-12-17T23:34:27Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4155 -> 4023 chars)", "ts": "2026-12-17T23:34:48Z"}
+{"type": "post_gate_remake", "id": "ads_revenue_checkpoint", "work": "ads_revenue_checkpoint", "detail": "final gate reject: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - usi waqt remake", "ts": "2026-12-17T23:34:59Z"}
+{"type": "polish_empty", "id": "ads_revenue", "work": "ads_revenue", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T23:35:19Z"}
+{"type": "teepublic_batch", "id": "teepublic", "work": "teepublic", "detail": "4 designs: Microsoft says AI speaks in a secret 'ne ...", "ts": "2026-12-17T23:35:19Z"}
+{"type": "drafted", "id": "teepublic", "work": "teepublic", "detail": "TeePublic design x4", "ts": "2026-12-17T23:35:19Z"}
+{"type": "message", "id": "261217-233532-8f2b", "target": "6168543054", "title": "📝 Draft ready (review karo): TeePublic design x4", "ok": true, "detail": "", "ts": "2026-12-17T23:35:32Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5227 -> 5184 chars)", "ts": "2026-12-17T23:36:04Z"}
+{"type": "post_gate_pass", "id": "itch_io_product", "work": "itch_io_product", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:37:52Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5047 -> 6344 chars)", "ts": "2026-12-17T23:38:21Z"}
+{"type": "post_gate_pass", "id": "itch_io_product", "work": "itch_io_product", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:38:53Z"}
+{"type": "ready_queue_fill", "id": "itchio", "work": "itchio", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Mistral takes aim at China’s open AI dominance wit", "ts": "2026-12-17T23:38:53Z"}
+{"type": "drafted", "id": "itchio", "work": "itchio", "detail": "itch.io product: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:38:53Z"}
+{"type": "message", "id": "261217-233854-b38a", "target": "6168543054", "title": "✅ Manager approved + auto-posted: itch.io product: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ok": true, "detail": "", "ts": "2026-12-17T23:38:55Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3128 -> 6471 chars)", "ts": "2026-12-17T23:39:21Z"}
+{"type": "post_gate_pass", "id": "apify_actor_spec", "work": "apify_actor_spec", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:39:43Z"}
+{"type": "drafted", "id": "apify", "work": "apify", "detail": "Apify actor spec: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:39:43Z"}
+{"type": "post_retry", "id": "apify", "work": "apify", "detail": "attempt 1/3: Apify approved, par publish nahi hua: APIFY_TOKEN key(s) missing hai. Repo Settings > Secrets > Acti", "ts": "2026-12-17T23:39:44Z"}
+{"type": "post_retry", "id": "apify", "work": "apify", "detail": "attempt 2/3: Apify approved, par publish nahi hua: APIFY_TOKEN key(s) missing hai. Repo Settings > Secrets > Acti", "ts": "2026-12-17T23:39:50Z"}
+{"type": "message", "id": "261217-234002-f4a3", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Apify actor spec: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ok": true, "detail": "", "ts": "2026-12-17T23:40:02Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2944 -> 5734 chars)", "ts": "2026-12-17T23:40:22Z"}
+{"type": "runs", "id": "tick budget se kata (420s): rapidapi — agli cycle me wahi se continue", "work": "tick budget se kata (420s): rapidapi — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-17T23:40:53Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 2 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 2 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-17T23:40:53Z"}
+{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-17T23:40:55Z"}
