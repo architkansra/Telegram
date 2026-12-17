@@ -358,3 +358,10 @@
 {"type": "error", "work": "brain", "detail": "apillmfree: HTTP 403", "heal": "", "ts": "2026-12-17T17:36:24Z"}
 {"type": "error", "work": "brain", "detail": "apiaifree: HTTP 403", "heal": "", "ts": "2026-12-17T17:36:24Z"}
 >>>>>>> Stashed changes
+{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T17:45:07Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-17T17:48:45Z"}
+{"type": "error", "work": "mastodon", "detail": "Mastodon fail: HTTPStatusError: Server error '503 Service Unavailable' for url 'https://mastodon.social/api/v1/statuses'\nFor more information check: htt", "heal": "agle run me auto-retry", "ts": "2026-12-17T17:49:17Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_BssXFjiB57", "heal": "agle run me auto-retry", "ts": "2026-12-17T17:51:39Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-175157-hsbc-prevents-ai-agents-from-accessing-customer-accounts-the.md", "heal": "", "ts": "2026-12-17T17:51:58Z"}
+{"type": "error", "work": "affiliate_deals", "detail": "approved deal content me koi Amazon affiliate link nahi - earning-zero post BLOCK, draft archive me", "heal": "agle cycle me fresh deal topic se regen hoga - draft generator ko Amazon link mandatory hai", "ts": "2026-12-17T17:59:44Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-17T18:05:13Z"}
