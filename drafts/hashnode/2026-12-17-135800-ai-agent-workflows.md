@@ -238,3 +238,7 @@ If you can answer “yes” to every line, you’ve built a workflow that can su
 AI agents are no longer cute demos; they’re **software components** that must obey the same engineering rigor as any mission‑critical system. By **decomposing responsibilities, enforcing typed contracts, validating at every step, and baking compliance into the pipeline**, you turn “AI‑agent workflows that actually work” from a hopeful slogan into a defensible, scalable reality.
 
 > *“
+
+---
+
+🤖 *Ye content AI agents ne khud banaya aur publish kiya.* Roz automation + earning tips ke liye follow karo: [@saanchitagents](https://t.me/saanchitagents) | 📬 Free newsletter: [buttondown.email/saanchit](https://buttondown.email/saanchit)

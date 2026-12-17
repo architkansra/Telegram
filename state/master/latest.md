@@ -1,36 +1,36 @@
-📊 MASTER REPORT — 17 Dec 2026, 18:45 IST (har ghanta, sab merged) | build 60ad007
+📊 MASTER REPORT — 17 Dec 2026, 19:40 IST (har ghanta, sab merged) | build 8cc0aaa
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
    • Aaj posted: 0 ↓ | failed: 0
-   • 🧮 Engines: bot 8m | fill 9m | posting ON
+   • 🧮 Engines: bot 9m | fill 10m | posting ON
    • 📦 Tanki: queue 1 + bank 10 fresh ↓
    • 🧠 Brains zinda: 4/31 (cooldown me 27)
-   • 💣 Bombs 24h: 390 ↑ | Manual: 11
+   • 💣 Bombs 24h: 385 ↑ | Manual: 11
    ⚠️ ACTION:
       → brains gir gaye: sirf 4/31 zinda
       → manual kaam 11 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (8 min pehle run)
-⚙️ Last Actions: in_progress, 21 min pehle
+🤖 Bot: ALIVE (9 min pehle run)
+⚙️ Last Actions: in_progress, 19 min pehle
 🔁 Runs 24h: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua
-⏳ Queued: 2
+⏳ Queued: 0
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
 📊 Aaj: posted 0 / failed 0 / draft 0 (planned ~72)
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 83 fail - 🔴 content ruk sakta hai
+🧠 Brain 24h: 🔴 100 fail - 🔴 content ruk sakta hai
 🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 390 errors (managers x231, brain x83, deal_radar x15) - auto-heal/repost cycle me
+🧯 Error budget (24h): 385 errors (managers x194, brain x100, deal_radar x14) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -38,7 +38,7 @@
    🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
    ⚠️ pending manual kaam: 11 (/reminders se list)
    🔴 bomb tracker file missing - rebuild nahi ho raha
-   ⚠️ escalations pending (human/manual): brain x3, hashnode_article x3, pinterest_design_pin x3, dev_to_article x3, telegraph_article x3, pages x3
+   ⚠️ escalations pending (human/manual): brain x3, managers x3, dev_to_article x3, hashnode_article x3, pinterest_design_pin x3, telegraph_article x3
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -53,19 +53,19 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 1   | devto               | 0/6     | -             | ~4h       | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 2   | hashnode            | 0/5     | -             | ~5h       | -      | draft retry x4; gate reject x2             |
+   | 2   | hashnode            | 0/5     | -             | ~5h       | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 3   | pinterest           | 0/5     | -             | ~5h       | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 4   | telegraph           | 0/4     | -             | ~6h       | -      | draft retry x4                             |
+   | 4   | telegraph           | 0/4     | -             | ~6h       | -      | draft retry x4; gate reject x3             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 5   | wordpress           | 0/1     | -             | ~24h      | -      | draft retry x4; gate reject x2             |
+   | 5   | wordpress           | 0/1     | -             | ~24h      | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 6   | bluesky             | 0/6     | -             | ~4h       | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 7   | medium              | 0/5     | -             | ~5h       | -      | draft retry x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 8   | mastodon            | 0/6     | -             | ~4h       | -      | draft retry x2; gate reject x2             |
+   | 8   | mastodon            | 0/6     | -             | ~4h       | -      | draft retry x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 9   | nostr               | 0/6     | -             | ~4h       | -      | draft retry x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -100,8 +100,8 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - managers x40, brain x12, auditor x2
-   events: manager_escalate x37, last_brain_guard x26, poster_tick x22, post_gate_remake x19, draft_retry x14
+💣 BOMBS 24h: 60 total - managers x40, brain x13, auditor x2
+   events: manager_escalate x36, last_brain_guard x24, poster_tick x22, post_gate_remake x16, radar_source x13
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -128,16 +128,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 18:45 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/33 | Round: 161
+Updated: 19:40 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/33 | Round: 161
 
 ### apillmfree
-1. Add a mandatory "Readability & Keyword Density" check in the pre-publish pipeline to ensure every post meets minimum SEO standards before auto-posting.
-2. Implement a "Duplicate Content" filter that cross-references new posts against the last 100 published items across all 21 works to prevent spam flags.
-3. Set up an automated "Link Health" validator that runs a quick ping on all outbound links in a post to ensure they resolve to 200 OK before publishing.
-Most broken right now: The lack of pre-publish validation means low-quality or duplicate content is being auto-posted, risking account bans on platforms like Dev.to and Hashnode.
+1. Add a mandatory "fingerprint uniqueness" check against the last 50 posts in the same niche before posting to prevent duplicate content penalties.
+2. Implement a real-time "link rot" validator that clicks every URL in the draft and checks for 404s before the final publish trigger.
+3. Enforce a strict "tone consistency" filter using a lightweight local model to ensure the post voice matches the brand guidelines without human review.
+Most broken right now: The "BANI" reports suggest the system is fragile and uncertain, meaning the core stability logic is failing to maintain a steady state.
 ### apiaifree
-1. Add a mandatory "Self-Review" step where the brain generates a draft, critiques it for tone/length/errors, and only posts if the critique passes, ensuring quality control without human input.
-2. Implement a "Duplicate Check" against the last 50 posts in each platform to prevent spammy, repetitive content that triggers algorithmic penalties.
+1. Add a mandatory "fingerprint uniqueness" check in the pre-publish queue to ensure no two brains post identical content across Devto/Hashnode, preventing duplicate content penalties.
+2. Implement a real-time "API health monitor" that automatically pauses the cycle and switches to a backup provider if any platform (like Devto or Hashnode) returns a 5xx error, ensuring zero failed posts.
 
 ━━━━━━━━━━━━━━━━━━━━
 
