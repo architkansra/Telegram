@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "id": "setup:social:3 qa rounds ke baad bhi reject - post skip (junk public nahi",
+      "title": "social: setup/secret fail - 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Microsoft says AI speak",
+      "category": "setup",
+      "since": "2026-12-17T10:24:12Z",
+      "last_reminded": 1797503052.7831001,
+      "status": "open"
+    },
+    {
       "id": "setup:dev_to_article:post gate dono baar reject (remake ke baad bhi): recycled co",
       "title": "dev_to_article: setup/secret fail - post gate dono baar reject (remake ke baad bhi): Recycled content: The article relies heavily on gen",
       "category": "setup",
@@ -380,6 +388,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-17T09:12:55Z",
-  "last_digest": 1797473094.439283
+  "updated": "2026-12-17T10:24:12Z",
+  "last_digest": 1797503052.7824013
 }
