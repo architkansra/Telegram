@@ -1,3 +1,12 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "pages", "detail": "overrides commit fail: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T08:34:27Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail devto: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T08:34:27Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail hashnode: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T08:34:27Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail pinterest: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T08:34:27Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegraph: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T08:34:27Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail wordpress: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T08:34:27Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "managers", "detail": "report commit fail bluesky: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T08:34:27Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail medium: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T08:34:27Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail mastodon: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T08:34:27Z"}
@@ -342,6 +351,7 @@
 {"type": "error", "work": "managers", "detail": "report commit fail watchdog: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:48:55Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail suggestion_manager: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:48:55Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T10:49:03Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "managers", "detail": "report commit fail expiry: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:49:45Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail setup: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:49:45Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail deal_radar: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:49:45Z"}
@@ -398,3 +408,54 @@
 {"type": "error", "work": "managers", "detail": "report commit fail deal_radar: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T11:02:57Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail pages: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T11:02:57Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail pinterest_design_pin: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T11:02:57Z"}
+=======
+=======
+=======
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-17T10:05:59Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-17T10:13:15Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Robotic and generic tone: The introduction relies on clichés like 'landscape has shifted dramatically' and 'barrier to entry... has never been lower'  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T10:13:45Z"}
+{"type": "error", "work": "brain", "detail": "apiaifree: HTTP 403", "heal": "", "ts": "2026-12-17T10:16:16Z"}
+{"type": "error", "work": "brain", "detail": "apillmfree: HTTP 403", "heal": "", "ts": "2026-12-17T10:16:17Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article starts mid-sentence with 'Without' — incomplete and unusable output.; The section on semiconductors is cut off abruptly with 'Without' — n - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T10:16:19Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): {\"verdict\": \"reject\", \"issues\": [\"Research mismatch: Article cites ' - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T10:18:49Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: What is ‘AI for All’, South Korea’s free alternative to Chat) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T10:20:39Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T10:23:54Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T10:23:54Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T10:24:57Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T10:25:59Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-17T10:27:57Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T10:27:57Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-17T10:27:58Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T10:27:58Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-17T10:27:58Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-17T10:27:59Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-17T10:27:59Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-17T10:27:59Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T10:28:00Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T10:28:36Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-17T10:28:36Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-17T10:28:36Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-17T10:28:38Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-17T10:28:39Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-17T10:28:39Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T10:28:39Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-17T10:28:51Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-17T10:29:18Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('no payment informat'), making it unusable as a final post.; The tone is generic and robotic, rel - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T10:38:42Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T10:40:02Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft claims to use research from 8 specific sources (Al Jazeera, Mashable, Nature, BBC, Capgemini, etc.), but the provided excerpt only explicitl - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T10:42:25Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Template Content: The structure (Why It Matters, Key Features, Limitations, How to Use) is a generic blog post template, not a Pinterest-spec - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T10:44:44Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-17T10:49:50Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled content: The draft ignores 5 of the 8 research sources (Al Jazeera, Mashable, Nature, BBC, Capgemini, etc.) and relies on generic POD/Pintere - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T10:50:09Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The article claims 'AI for All' offers 'locally-hosted AI tools' and 'open-source datasets,' but t - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T10:52:08Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Robotic/AI-sounding tone: The narrative feels like a generic 'how I made money' template rather than a specific, human story. Phrases like 'I used to  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T10:54:33Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The title and intro focus on 'AI for All' as a specific South Korean product, but the content immediately admits it is a 'conceptual umbrella' for Nav - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T10:56:36Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('...training and supp') and lacks a conclusion, making it unusable as a final post.; Robotic/AI-so - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T10:59:57Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The draft is incomplete and cuts off mid-sentence ('South Korea’s Fr'), making it unusable as a final output.; The visual concept is generic filler; i - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T11:02:31Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The research brief lists 8 specific, high-profile AI and tech news items (e.g., 'AI for All' in South Korea, Microsoft's 'neuralese', US states suing  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T11:04:40Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft is incomplete and cuts off mid-sentence ('...integrate with other Naver'), making it unusable as a final post.; The content feels generic an - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T11:07:26Z"}
+{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article title promises 'The New Rules of Online Earning' but the content is a generic overview of AI trends, lawsuits, and privacy, lacking specif - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T11:10:08Z"}
+{"type": "error", "work": "wordpress_post", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The draft claims AI for All 'understands jeong' and 'captures cultural context' but provides no ev - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T11:12:15Z"}
+>>>>>>> Stashed changes
