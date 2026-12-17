@@ -7,7 +7,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "HSBC prevents AI agents from accessing customer accounts - The Guardian",
-    "until": 1797543652.4098496,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -15,20 +15,14 @@
       "pinterest"
     ]
   },
+  "topic_blocklist": {
+    "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the": 1797528413.1064243
+  },
   "warmup": {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    "last_run": "2026-12-17 16:47",
-=======
-    "last_run": "2026-12-17 16:50",
->>>>>>> Stashed changes
-    "spent": 2,
-=======
-    "last_run": "2026-12-17 17:08",
-    "spent": 0,
->>>>>>> Stashed changes
+    "last_run": "2026-12-17 17:30",
+    "spent": 1,
     "queue_posts": 0,
-    "bank_posts": 3
+    "bank_posts": 5
   },
   "posting_pause": false,
   "initial_fill_done": true

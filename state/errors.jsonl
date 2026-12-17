@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-17T14:01:31Z"}
 {"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-17T14:01:32Z"}
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-17T14:01:32Z"}
@@ -15,6 +16,8 @@
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T14:05:19Z"}
 {"type": "error", "work": "blog_article", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Invented Narrative: The draft claims Opensky is built by 'ex-OpenAI engineers' and is the 'only sane choice' because Windscribe is leaving Ca - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T14:09:47Z"}
 {"type": "error", "work": "pages", "detail": "overrides commit fail: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T14:09:47Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "managers", "detail": "report commit fail devto: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T14:09:47Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail hashnode: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T14:09:47Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail pinterest: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T14:09:47Z"}
@@ -388,6 +391,7 @@
 {"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-17T16:43:48Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft ignores 5 of the 8 research sources (IBM World Models, Microsoft Propaganda, Tech Xplore Trust, Canada Bill C-22, Windscribe), making the 'r - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T16:46:24Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T16:51:42Z"}
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-17T16:51:43Z"}
 {"type": "error", "work": "social", "detail": "3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: upcoming marvel movies", "heal": "agle cycle me fresh topic + fresh draft auto-try hoga", "ts": "2026-12-17T16:54:50Z"}
@@ -398,3 +402,31 @@
 {"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): The draft claims to incorporate 'South Korea’s AI for All' and 'Microsoft’s Neuralese' as direct context for HSBC's specific API limits, but these are - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T17:07:49Z"}
 {"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): The draft is incomplete and cuts off mid-sentence ('In physical AI'), making it unusable as a final post.; The tone is still somewhat robotic and gene - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T17:11:07Z"}
 {"type": "error", "work": "mastodon_post", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('...manufacturing base an'), making it unusable as a final post.; The tone is generic and robotic - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T17:14:24Z"}
+=======
+=======
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-17T16:51:11Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-17T16:56:02Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T17:05:03Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T17:09:56Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-17T17:09:58Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T17:09:58Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-17T17:10:56Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-17T17:10:56Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-17T17:10:56Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-17T17:12:27Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 413", "heal": "", "ts": "2026-12-17T17:12:28Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-17T17:12:28Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-17T17:12:30Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-17T17:12:31Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T17:12:31Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-17T17:13:42Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-17T17:16:43Z"}
+{"type": "error", "work": "brain", "detail": "apillmfree: HTTP 403", "heal": "", "ts": "2026-12-17T17:18:56Z"}
+{"type": "error", "work": "brain", "detail": "apiaifree: HTTP 403", "heal": "", "ts": "2026-12-17T17:19:17Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-17T17:22:13Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-17T17:24:07Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T17:26:53Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: HSBC prevents AI agents from accessing customer accounts - T) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T17:26:53Z"}
+{"type": "error", "work": "brain", "detail": "council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback", "heal": "kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo", "ts": "2026-12-17T17:30:20Z"}
+>>>>>>> Stashed changes
