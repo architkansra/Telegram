@@ -1,140 +1,123 @@
-📊 MASTER REPORT — 17 Dec 2026, 17:12 IST (har ghanta, sab merged) | build 9d92963
+📊 MASTER REPORT — 17 Dec 2026, 18:45 IST (har ghanta, sab merged) | build 60ad007
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
-   • Aaj posted: 9 ↑ | failed: 2
-   • 🧮 Engines: bot 25m | fill 26m | posting ON
-   • 📦 Tanki: queue 10 + bank 23 fresh ↑
+   • Aaj posted: 0 ↓ | failed: 0
+   • 🧮 Engines: bot 8m | fill 9m | posting ON
+   • 📦 Tanki: queue 1 + bank 10 fresh ↓
    • 🧠 Brains zinda: 4/31 (cooldown me 27)
-   • 💣 Bombs 24h: 350 ↑ | Manual: 12
+   • 💣 Bombs 24h: 390 ↑ | Manual: 11
    ⚠️ ACTION:
       → brains gir gaye: sirf 4/31 zinda
-      → manual kaam 12 pending (neeche list)
+      → manual kaam 11 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (25 min pehle run)
-⚙️ Last Actions: in_progress, 64 min pehle
+🤖 Bot: ALIVE (8 min pehle run)
+⚙️ Last Actions: in_progress, 21 min pehle
 🔁 Runs 24h: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua
-⏳ Queued: 3
+⏳ Queued: 2
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 9 / failed 2 / draft 2 (planned ~72)
+📊 Aaj: posted 0 / failed 0 / draft 0 (planned ~72)
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 112 fail - 🔴 content ruk sakta hai
+🧠 Brain 24h: 🔴 83 fail - 🔴 content ruk sakta hai
 🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
-⏰ Missed: devto (7h), hashnode (7h), pinterest (7h), bluesky (7h), medium (7h) +5 more
+⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 350 errors (managers x143, brain x112, watchdog x19) - auto-heal/repost cycle me
+🧯 Error budget (24h): 390 errors (managers x231, brain x83, deal_radar x15) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
-   ⚠️ pending manual kaam: 12 (/reminders se list)
-   ⚠️ overdue works: devto (7h), hashnode (7h), pinterest (7h), bluesky (7h), medium (7h), mastodon (7h)
-   ⚠️ escalations pending (human/manual): devto x3, auditor x3, hashnode_article x3, social x3, dev_to_article x3, mastodon_post x3
+   🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
+   ⚠️ pending manual kaam: 11 (/reminders se list)
+   🔴 bomb tracker file missing - rebuild nahi ho raha
+   ⚠️ escalations pending (human/manual): brain x3, hashnode_article x3, pinterest_design_pin x3, dev_to_article x3, telegraph_article x3, pages x3
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🧑‍💼 MANAGERS (11 works me dikkat, 2 theek):
-   🔴 devto (6/day): 1✓/0✗, 7h se run nahi
-   🔴 hashnode (5/day): 0✓/1✗, 7h se run nahi
-   🔴 pinterest (5/day): 0✓/0✗, 7h se run nahi
-   🔴 wordpress (every 1d): 0✓/1✗
-   🔴 bluesky (6/day): 1✓/0✗, 7h se run nahi
-   🔴 medium (5/day): 0✓/0✗, 7h se run nahi
-   +5 more
-   🟢 Theek: telegraph (4/day), stars_paid_media (4/day)
-   🔗 telegraph (4/day): 1✓ - https://telegra.ph/Passive-Income-Systems-An-Honest-Map-of-What-Runs-I
-   🔗 stars_paid_media (4/day): 1✓ - https://t.me/saanchitagents/45
+🧑‍💼 MANAGERS: sab 22 works theek ✅
 
 ━━━━━━━━━━━━━━━━━━━━
 
 POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
-   🟢 0 target-pura | ⏳ 0 queue me | 🔴 13 attempt-fail | ❌ 2 fail
+   🟢 0 target-pura | ⏳ 22 queue me | 🔴 0 attempt-fail | ❌ 0 fail
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | #   | WORK                | POSTS   | ATTEMPTED     | QUEUE IN  | FAIL   | WAJAH (HAR FAIL KA REASON)                 |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 1   | devto               | 1/6     | 1 of 1        | -         | -      | kharab live post x6; gate reject x1        |
+   | 1   | devto               | 0/6     | -             | ~4h       | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 2   | hashnode            | 0/5     | 🔴 0 of 1      | -         | x1     | run fail - upar wajah dekho                |
+   | 2   | hashnode            | 0/5     | -             | ~5h       | -      | draft retry x4; gate reject x2             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 3   | pinterest           | 0/5     | 🔴 0 of 1      | -         | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
+   | 3   | pinterest           | 0/5     | -             | ~5h       | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 4   | telegraph           | 1/4     | 1 of 1        | -         | -      | kharab live post x5; gate reject x1        |
+   | 4   | telegraph           | 0/4     | -             | ~6h       | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 5   | wordpress           | 0/1     | 🔴 0 of 1      | -         | x1     | run fail - upar wajah dekho                |
+   | 5   | wordpress           | 0/1     | -             | ~24h      | -      | draft retry x4; gate reject x2             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 6   | bluesky             | 1/6     | 1 of 1        | -         | -      | gate reject x2                             |
+   | 6   | bluesky             | 0/6     | -             | ~4h       | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 7   | medium              | 0/5     | 🔴 0 of 1      | -         | -      | run due tha par nahi hua - cycle busy      |
+   | 7   | medium              | 0/5     | -             | ~5h       | -      | draft retry x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 8   | mastodon            | 1/6     | 1 of 1        | -         | -      | run due tha par nahi hua - cycle busy      |
+   | 8   | mastodon            | 0/6     | -             | ~4h       | -      | draft retry x2; gate reject x2             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 9   | nostr               | 1/6     | 1 of 1        | -         | -      | run due tha par nahi hua - cycle busy      |
+   | 9   | nostr               | 0/6     | -             | ~4h       | -      | draft retry x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 10  | buttondown          | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 10  | buttondown          | 0/1     | -             | ~24h      | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 11  | telegram_channel    | 1/5     | 1 of 1        | -         | -      | kharab live post x3                        |
+   | 11  | telegram_channel    | 0/5     | -             | ~5h       | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 12  | stars_paid_media    | 1/4     | 1 of 1        | -         | -      | kharab live post x1                        |
+   | 12  | stars_paid_media    | 0/4     | -             | ~6h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 13  | star_subscriptions  | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 13  | star_subscriptions  | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 14  | suggested_posts     | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 14  | suggested_posts     | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 15  | ads_revenue         | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 15  | ads_revenue         | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 16  | affiliate_deals     | 1/5     | 1 of 1        | -         | -      | gate reject x1                             |
+   | 16  | affiliate_deals     | 0/5     | -             | ~5h       | -      | draft retry x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 17  | teepublic           | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 17  | teepublic           | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 18  | itchio              | 0/1     | -             | -         | -      | run due tha par nahi hua - cycle busy      |
+   | 18  | itchio              | 0/1     | -             | ~24h      | -      | draft retry x2                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 19  | apify               | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 19  | apify               | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 20  | rapidapi            | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 20  | rapidapi            | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 21  | github_sponsors     | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 21  | github_sponsors     | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 22  | mini_app            | 0/1     | 🔴 0 of 1      | -         | -      | theek chal raha hai                        |
+   | 22  | mini_app            | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   |     | TOTAL DIN           | 8       | 8 of 21       | -         | x2     | aaj ka total (sab 19 works)                |
+   |     | TOTAL DIN           | 0       | -             | -         | -      | aaj ka total (sab 19 works)                |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - managers x55, telegraph x1, devto x1
-   events: manager_escalate x62, cr_radar x22, humanize_pass x19, post_gate_remake x18, polish_empty x15
+💣 BOMBS 24h: 60 total - managers x40, brain x12, auditor x2
+   events: manager_escalate x37, last_brain_guard x26, poster_tick x22, post_gate_remake x19, draft_retry x14
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 12/12 works full process follow kar rahe hain
+Score: 1/1 works full process follow kar rahe hain
 Violations: 0 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👁️ ACCOUNT WATCHER (har account ka error/duplicate nazar):
-Accounts: 12 checked
+Accounts: 1 checked
 Issues: 0 aaj (delete/fix-repost reminders pending_manual me add)
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔭 LIVE PEEK (web se live post ka brain-verdict):
-Works: 6 total (round-robin, har work ~2 ghante me peek hota hai)
-Orders: 4 fix/delete (bombs + reminders me bhi gaye)
-
-🔴 Theek-karo/hatao orders:
-- [telegraph]: FIX (broken): The post cuts off abruptly at the end with 'Pick one category, run it for ninety', leaving the sentence and tho
-- [devto]: FIX (broken): The post text ends abruptly with 'Start with two platforms, n' without completing the sentence or providing a concl
-- [stars_paid_media]: FIX (broken): Post consists solely of a Telegram widget script tag and a 'Copy' label with no actual content, making i
-- [telegram_channel]: FIX (broken): The post consists entirely of a raw HTML script tag and a 'Copy' label without any actual content, title
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -145,27 +128,27 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 17:12 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/33 | Round: 161
+Updated: 18:45 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 3/33 | Round: 161
 
 ### apillmfree
-1. Add a mandatory "pre-flight checksum" step to every work pipeline that verifies the target URL is live and the content format matches the platform's strict schema before the auto-poster triggers, ensuring zero malformed posts.
-2. Implement a "duplicate content hash" check across all 21 works to automatically reject any post that shares >80% similarity with recently published content, preventing spam flags and ensuring unique value.
-3. Integrate a real-time "platform API health monitor" that pauses the specific work stream (e.g., Dev.to or Hashnode) if the platform returns 429/500 errors, preventing wasted ticks and failed posts during outages.
-Most broken right now: The system has 0 errors today but only 16 ticks for 9 works, suggesting the automation is either too slow or skipping works silently; the lack of error visibility despite "zero bombs" indicates a blind spot in the failure
+1. Add a mandatory "Readability & Keyword Density" check in the pre-publish pipeline to ensure every post meets minimum SEO standards before auto-posting.
+2. Implement a "Duplicate Content" filter that cross-references new posts against the last 100 published items across all 21 works to prevent spam flags.
+3. Set up an automated "Link Health" validator that runs a quick ping on all outbound links in a post to ensure they resolve to 200 OK before publishing.
+Most broken right now: The lack of pre-publish validation means low-quality or duplicate content is being auto-posted, risking account bans on platforms like Dev.to and Hashnode.
 ### apiaifree
-1. Add a mandatory "duplicate check" against the last 50 posts in each brain’s cache before any auto-post to prevent spam flags and ensure unique content.
-2. Implement a strict "link validation" step that pings every URL in a post to ensure it’s not broken or redirecting to a 404 before the final publish tick.
+1. Add a mandatory "Self-Review" step where the brain generates a draft, critiques it for tone/length/errors, and only posts if the critique passes, ensuring quality control without human input.
+2. Implement a "Duplicate Check" against the last 50 posts in each platform to prevent spammy, repetitive content that triggers algorithmic penalties.
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🔔 PENDING MANUAL: 12 items (0 remind hone wale)
-   • [fix_order] [live:stars_paid_media] Replace the script tag with the actual text or media content of th
-   • [fix_order] [live:telegram_channel] Replace the raw script tag with the actual text or image content o
+🔔 PENDING MANUAL: 11 items (0 remind hone wale)
+   • [fix_order] [live:telegram_channel] Replace the raw script tags with the actual text or summary of the
    • [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN
-   • [fix_order] [live:telegraph] Complete the final sentence (e.g., '...run it for ninety days to see if i
-   • [fix_order] [live:devto] Complete the final sentence and add a concluding remark to ensure the post is
+   • [fix_order] [live:telegraph] Complete the final sentence (e.g., '...run it for ninety days before eval
+   • [fix_order] [live:devto] Complete the final sentence regarding the cron job/invoice automation and add
    • [setup] medium: setup/secret fail - secrets missing: MEDIUM_TOKEN
-   +6 more (/reminders)
+   • [key] medium: secret MEDIUM_TOKEN missing - add karo
+   +5 more (/reminders)
 
 ━━━━━━━━━━━━━━━━━━━━
 

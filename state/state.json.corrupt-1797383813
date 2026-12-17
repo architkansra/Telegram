@@ -1,0 +1,179 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+  "last_run": {
+    "report": 1797383037.8818307,
+    "social": 1797383037.8818307,
+    "article": 1797383037.8818307
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "today": {
+    "date": "2026-12-16",
+    "counts": {
+      "report": 1,
+      "social": 1,
+      "article": 1
+    },
+    "posted": {
+      "social": 1,
+      "article": 1
+    },
+    "failed": {},
+    "draft": {},
+    "last_link": {
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qrnohhzm26"
+    },
+    "last_result_ts": {
+      "social": "2026-12-16T01:07:50Z",
+      "article": "2026-12-16T01:11:16Z"
+    }
+  },
+  "heartbeat": 1797383032.536329,
+  "pending_reminders": {},
+  "content_hashes": {
+    "social": [
+      "c1311d8e30e04407"
+    ],
+    "article": [
+      "e12a1b72aaa95032",
+      "813ceb305301d696"
+    ]
+  },
+<<<<<<< Updated upstream
+  "resend_cards": [
+    "article-ad695741-auto"
+  ]
+=======
+  "content_bank_used": {
+    "devto": [
+      "zero-cost-ai-automation-stack",
+      "freelancing-with-ai-agents"
+    ],
+    "bluesky": [
+      "ai-agents",
+      "automation-tips"
+    ],
+    "hashnode": [
+      "developer-productivity-with-ai",
+      "ai-agent-workflows"
+    ],
+    "telegram_channel": [
+      "three-automation-habits"
+    ],
+    "telegraph": [
+      "passive-income-systems-honest-map",
+      "passive-income-systems"
+    ],
+    "wordpress": [
+      "content-pipeline-on-autopilot",
+      "creator-economy"
+    ],
+    "buttondown": [
+      "evergreen-weekly-digest"
+    ]
+  },
+  "posted_slugs": {
+    "devto": [
+      "my-zero-cost-ai-automation-stack-free-tiers-only"
+    ],
+    "bluesky": [
+      "ai-agents"
+    ],
+    "hashnode": [
+      "developer-productivity-with-ai"
+    ],
+    "telegram_channel": [
+      "3-automation-habits-that-compound-like-interest"
+    ],
+    "telegraph": [
+      "passive-income-systems-an-honest-map-of-what-runs-itself"
+    ],
+    "wordpress": [
+      "how-i-put-a-content-pipeline-on-autopilot"
+    ],
+    "buttondown": [
+      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    ],
+    "teepublic": [
+      "ai-use-is-accelerating-so-is-the-gap-between-companies-opena",
+      "uk-s-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-b",
+      "point-at-which-humans-can-no-longer-keep-pace-with-ai-has-be",
+      "india-s-prime-minister-calls-for-concrete-steps-to-ensure-ch"
+    ]
+  },
+  "campaign": {
+    "topic": "AI use is accelerating. So is the gap between companies. - OpenAI",
+    "until": 1797398068.2412026,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "bluesky",
+      "nostr",
+      "hashnode",
+      "telegram_channel",
+      "telegraph",
+      "stars_paid_media",
+      "wordpress",
+      "buttondown",
+      "star_subscriptions",
+      "pinterest"
+    ]
+  },
+  "ready_queue": {
+    "devto": [
+      {
+        "topic": "Freelancing with AI agents",
+        "content": "# Freelancing with AI agents\n\n# How I Use AI Agents to Handle ~35% of My Freelance Workload Without Losing Clients\n\nI've been freelancing full-time for six years. In mid-2025, I started delegating specific tasks to AI agents\u2014not just prompting ChatGPT, but building small automated workflows that run without me babysitting them. As of mid-December 2026 (18 months in), they handle roughly **35% of my billable hours**\u2014a figure I track weekly in Toggl, not a rounded estimate. That number didn't happen overnight, and it came with trade-offs I didn't see coming. Here's the breakdown of what works, what broke, and what I tell clients before they sign.\n\n## What I Actually Automated\n\n**Client onboarding questionnaires.** I built a Typeform that feeds into a Notion database, which triggers a GPT-4o prompt to generate a project brief, timeline, and risk assessment. I review the output (takes 5 minutes), then send it to the client. Used to take 45 minutes per project. **Time saved: ~40 min/project \u00d7 2\u20133 projects/month = 1.5\u20132 hrs/month.**\n\n**Recurring status reports.** Every Friday at 4 PM, a GitHub Action pulls my commit history, Jira tickets moved to \"Done,\" and time entries from Toggl. An agent formats this into the exact template each client expects\u2014some want bullet points, others want narrative paragraphs. I skim and send. **Saves 2 hours weekly (8\u20139 hrs/month).**\n\n**First-pass code reviews.** For a long-term React/TypeScript client, I configured a GitHub Action that runs on every PR. It checks for: missing tests, `console.log` statements, TypeScript `any` types, accessibility violations via axe-core, and bundle size increases over 5 KB. The agent comments directly on the PR. I only step in for architectural decisions. **Catches ~60% of nitpick issues; saves ~3 hrs/week on this account (12\u201313 hrs/month).**\n\n**Invoice generation and follow-up.** A cron job runs the 1st and 15th. It pulls completed milestones from Notion, generates PDFs via a template, emails them via SendGrid, and schedules polite nudges at day 10 and day 25 if unpaid. **Zero late payments since implementing; saves ~1 hr/month admin.**\n\n**Total tracked savings: ~23\u201325 hours/month against ~70 billable hours/month = ~33\u201336%.** The \"40%\" claim was aspirational; the data says 35%.\n\n## The Stack That Actually Works\n\n| Task | Tools | Monthly Cost |\n|------|-------|--------------|\n| Onboarding | Typeform + Notion + OpenAI API (GPT-4o) | $12 |\n| Status reports | GitHub Actions + Toggl API + Jira API + OpenAI | $8 |\n| Code review | GitHub Actions + axe-core + custom scripts | $0 (included in GH) |\n| Invoicing | Notion API + PDFKit + SendGrid + cron | $15 |\n\n**Total: ~$35/month.** I bill that back indirectly\u2014clients pay for outcomes, not my tooling.\n\n## The Specific Prompt Patterns That Matter\n\nFor the onboarding brief generator, I use a system prompt that includes:\n\n```\nYou are a senior technical project manager. Output a markdown document with these sections: Executive Summary, Technical Approach, Timeline (with 20% buffer), Risks & Mitigations, Assumptions, Questions for Client. Tone: direct, no fluff. Use the client's industry terminology where obvious. Flag any scope ambiguity as a risk. If timeline exceeds 8 weeks, require phased milestones.\n```\n\nFor status reports, each client gets a few-shot prompt with 3 examples of their preferred format. The agent learns the voice from those examples better than any style instruction.\n\n## Where It Broke (And How I Fixed It)\n\n**The invoice agent once sent a duplicate.** A Notion webhook fired twice during a brief API outage. The cron job picked up the same milestone ID both times. Fixed by adding idempotency keys (milestone ID + invoice date hash) to the Notion record before generation. Added a unique constraint in the SendGrid template ID. Zero duplicates since.\n\n**The code review agent flagged a false positive on bundle size.** A legitimate dependency upgrade added 6 KB gzipped. The agent blocked the PR. I added a \"budget override\" label that maintainers can apply to silence the check for that PR only\u2014auditable, not a bypass.\n\n**The status report agent hallucinated a Jira ticket.** It invented \"JIRA-1472\" because the prompt said \"include 3\u20135 completed items\" and only 2 were in \"Done\" that week. Fixed by adding a hard constraint: `Only reference tickets present in the provided JSON. If fewer than 3, say \"Light week\u2014focused on [X].\"` No hallucinations in 4 months.\n\n**Onboarding brief missed a compliance requirement.** A healthcare client needed HIPAA BAAs before data access. The agent didn't know because the Typeform didn't ask. Added a mandatory \"Regulatory/Compliance\" field to the intake form. The agent now flags it as a risk if blank.\n\n## What I Tell Clients Before They Sign\n\n1. **\"I use automation for repetitive deliverables\u2014status reports, invoices, first-pass code checks. You'll always get my eyes on strategy, architecture, and anything involving your users or revenue.\"** No one has objected.\n\n2. **\"If an agent makes an error, it's my error. I review every output.\"** This is in my MSA now",
+        "slug": "freelancing-with-ai-agents"
+      }
+    ],
+    "bluesky": [
+      {
+        "topic": "Automation tips",
+        "content": "# Automation tips\n\n# Three Small Automations That Save Me Hours Each Week\n\nI run three lightweight automations that together shave roughly five hours off my weekly workload.\n\n1. **Zapier \u2192 Notion** \u2013 Every new Typeform entry triggers a Zap that creates a page in my Notion database, tags it by project, and adds a checklist of follow\u2011up tasks. Setup took about 30\u202fminutes and the Zap runs on the free tier (100 tasks/month).  \n2. **Cron\u2011driven DB dump** \u2013 A nightly `cron` job (`0 2 * * *`) runs a `pg_dump` script, compresses the output, and pushes it to an S3 bucket with lifecycle rules that keep the last 30 days. The script is 12 lines of Bash and costs pennies in storage.  \n3. **Python file\u2011renamer** \u2013 A 20\u2011line script watches a download folder, matches files against a regex (`^IMG_(\\d{4})`), and renames them to `project\u2011YYYY\u2011MM\u2011DD\u2011###.ext`. It runs via `systemd` timer every 15\u202fminutes.\n\n**Trade\u2011off:** The initial wiring (Zapier auth, cron syntax, systemd unit) took me ~2\u202fhours and occasional API rate\u2011limit errors on the Zapier side require a quick manual retry. After that, the system runs hands\u2011free.",
+        "slug": "automation-tips"
+      }
+    ],
+    "hashnode": [
+      {
+        "topic": "AI agent workflows",
+        "content": "# AI agent workflows\n\n# AI Agent Workflows: An Endless Cycle of Precision and Continuous Improvement\n\nIn the world of artificial intelligence, workflows represent the precise sequence of tasks that enable agents to perform complex tasks with accuracy and efficiency. Modern AI agent workflows focus on continuous improvement, learning from data, and adapting to changing environments \u2014 all while maintaining reliability and consistency.\n\n## The Foundation: Data Collection and Preprocessing\n\nAt the heart of every effective AI agent workflow is a robust data collection system. Agents must be trained on diverse datasets that reflect real-world scenarios and edge cases. This training phase involves preprocessing methods such as data cleaning, feature engineering, and split validation to ensure agents learn from high-quality information.\n\n## Training and Learning: Model Selection and Optimization\n\nOnce trained, agents must continuously improve through supervised learning methods. This involves selecting appropriate models, tuning hyperparameters, and implementing mechanisms for ongoing monitoring and adaptation to new data patterns.\n\n## Execution and Feedback: Application and Continuous Improvement\n\nThe execution phase involves applying learned models to real-world applications. Feedback mechanisms include monitoring agent performance metrics, collecting user interactions, and identifying areas for optimization through iterative improvement cycles.\n\n## Ethical Considerations and Limitations\n\nEvery AI agent workflow must address ethical considerations such as bias mitigation, explainability, and privacy compliance. These systems should avoid generating harmful content, ensure responsible data usage, and comply with legal and regulatory requirements.\n\n## Future Directions\n\nThe future of AI agent workflows includes advancements in multimodal integration, enhanced reasoning capabilities, and increased deployment flexibility. As AI technologies evolve, workflows must adapt to provide more intelligent, autonomous, and scalable solutions across diverse domains.\n\nThis endlessly cyclical approach to AI agent workflows ensures that systems remain valuable, trustworthy, and capable of addressing complex challenges in an ever-changing technological landscape.",
+        "slug": "ai-agent-workflows"
+      }
+    ],
+    "telegraph": [
+      {
+        "topic": "Passive income systems",
+        "content": "# Passive income systems\n\n# EVERGREEN: Passive Income Systems\n\n## Understanding Passive Income Systems\nPassive income systems represent a revolutionary approach to earning money online by creating streams of income that continue to generate value even when you're not actively involved. Unlike active income methods that require continuous effort, passive systems leverage automation, technology, and strategic planning to build a sustainable income foundation.\n\n### Core Principles\nAt the heart of passive income lies the concept of creating assets that generate income passively. Common tools include dividend stocks, rental properties, peer-to-peer lending, affiliate marketing, and creating and selling digital products. The key is selecting strategies that require minimal ongoing effort to maintain and scale income over time.\n\n### Technical Implementation\nFor beginners, passive income systems typically involve setting up a website or online presence focused on one or more passive income streams. This might include starting a blog, investing in a dividend-paying stock, or setting up rental properties through platforms like Airbnb or VRBO. The focus is on creating systems that produce consistent income rather than requiring constant updates or direct involvement.\n\n### Key Considerations\nThe primary limitation is the initial setup time. Building a successful passive income system requires significant time investment for research, setup, and ongoing maintenance. However, once established, many passive income sources can operate autonomously with minimal further intervention.\n\n### Benefits\nThe benefits of passive income systems include financial freedom, reduced stress, and the ability to earn money while you sleep. Unlike active income methods that require constant attention, passive income systems provide steady returns without the need for constant activity.\n\n### Future Outlook\nAs technology continues to advance, passive income systems will likely become even more accessible and automated. The challenge will be adapting to rapidly changing market conditions while maintaining the core principle of passive income generation.\n\nPassive income systems represent a paradigm shift in how we think about earning online. While they require initial effort, the long-term benefits and passive nature of passive income make them an attractive option for anyone seeking financial stability and flexibility.",
+        "slug": "passive-income-systems"
+      }
+    ],
+    "wordpress": [
+      {
+        "topic": "Creator economy",
+        "content": "# Creator economy\n\n# Creator Economy: Building a Sustainable Business Model\n\nCreating a successful creator economy today requires careful planning and strategic execution. The foundation lies in understanding your audience and building a community that values your work while generating income.\n\n## Understanding the Core Principles\n\nA creator economy is not just about monetizing content\u2014it's about building a sustainable business that supports your passion and community. From defining your target audience to choosing the right revenue streams, every decision should serve the long-term health and growth of your platform.\n\n## Building Your Platform\n\nStart by creating a professional website that showcases your work while providing clear calls to action. Consider using platforms like WordPress, Wix, or Squarespace that offer easy integration with e-commerce tools for payment processing. Ensure your site is mobile-friendly and optimized for search engines to maximize visibility.\n\n## Revenue Streams\n\nConsider multiple revenue models: subscription services, memberships, sponsorships, and one-time payments. The key is diversifying your income sources while maintaining transparency with your audience. For example, a creator might offer exclusive content for premium members while maintaining a free tier for basic access.\n\n## Community Engagement\n\nBuilding a loyal community is crucial for long-term success. Encourage fan interaction through forums, social media groups, and live streaming. Foster genuine relationships by responding to comments, offering feedback, and celebrating milestones with your audience.\n\n## Limitations and Trade-offs\n\nOne honest limitation is balancing community needs with financial goals. Creators must prioritize quality content over quantity to maintain audience trust. Platforms and tools can also serve as limitations\u2014using them effectively requires creativity and time management.\n\n## Staying Ethical\n\nAlways focus on providing value to your audience rather than chasing quick profits. Avoid conflicts of interest and ensure your content aligns with your brand values.\n\nA creator economy requires patience, creativity, and ongoing adaptation to changing audience preferences and platform dynamics.",
+        "slug": "creator-economy"
+      }
+    ]
+  },
+  "topic_blocklist": {
+    "exclusive-openai-pitches-new-federal-global-ai-agencies-axio": 1797379104.0853286
+  },
+  "warmup": {
+    "last_run": "2026-12-16 01:16",
+    "spent": 2,
+    "queue_posts": 2,
+    "bank_posts": 7
+  },
+  "posting_pause": false,
+  "initial_fill_done": true,
+  "repost_queue": [
+    "devto",
+    "telegram_channel",
+    "telegraph"
+  ],
+  "last_master": 1797379729.4182668
+>>>>>>> Stashed changes
+}

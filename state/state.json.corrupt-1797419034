@@ -1,0 +1,56 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+<<<<<<< Updated upstream
+  "last_run": {
+    "devto": 1797417610.5465946,
+    "bluesky": 1797417610.5465946,
+    "mastodon": 1797417610.5465946,
+    "nostr": 1797417610.5465946,
+    "hashnode": 1797417610.5465946,
+    "pinterest": 1797417610.5465946,
+    "medium": 1797417627.2453337,
+    "telegram_channel": 1797417627.2453337,
+    "affiliate_deals": 1797417627.2453337,
+    "telegraph": 1797417627.2453337,
+    "stars_paid_media": 1797417627.2453337,
+    "wordpress": 1797417627.2453337,
+    "buttondown": 1797417647.695299,
+    "star_subscriptions": 1797417647.695299,
+    "suggested_posts": 1797417647.695299,
+    "ads_revenue": 1797417647.695299,
+    "teepublic": 1797417647.695299,
+    "itchio": 1797417647.695299,
+    "apify": 1797417697.2467806,
+    "rapidapi": 1797417697.2467806,
+    "github_sponsors": 1797417697.2467806,
+    "mini_app": 1797417697.2467806
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
+    "until": 1797439184.796085,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 11:03",
+    "spent": 3,
+    "queue_posts": 0,
+    "bank_posts": 6
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
+}

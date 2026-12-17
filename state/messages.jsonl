@@ -1,400 +1,400 @@
-{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: The content is heavily generic and reads like a standard AI summary rather than a specific Nostr post; it lacks the 'hum - usi waqt remake", "ts": "2026-12-17T00:41:20Z"}
-{"type": "polish_empty", "id": "nostr", "work": "nostr", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:41:26Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T00:41:26Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4313 -> 4217 chars)", "ts": "2026-12-17T00:41:55Z"}
-{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: Incomplete output: The text cuts off mid-sentence ('...in th') at the end, making it unusable as a final post.; Robotic/ - usi waqt remake", "ts": "2026-12-17T00:42:39Z"}
-{"type": "polish_empty", "id": "nostr", "work": "nostr", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:42:47Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T00:42:47Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4574 -> 4586 chars)", "ts": "2026-12-17T00:43:28Z"}
-{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: The draft is incomplete and cuts off mid-sentence ('Keep an eye on an'), making it unusable as a final post.; The conten - usi waqt remake", "ts": "2026-12-17T00:44:11Z"}
-{"type": "polish_empty", "id": "nostr", "work": "nostr", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:44:18Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T00:44:18Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3001 -> 2923 chars)", "ts": "2026-12-17T00:45:05Z"}
-{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: Recycled/Outdated Research: The core news (Google's $1B settlement and Amazon's toy removal) is from December 2023/2024, - usi waqt remake", "ts": "2026-12-17T00:45:31Z"}
-{"type": "polish_empty", "id": "nostr", "work": "nostr", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:45:59Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T00:45:59Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2657 -> 1383 chars)", "ts": "2026-12-17T00:46:22Z"}
-{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: Duplicate/recycled content: The DeepSeek model description (Issue 1) reuses phrasing from prior AI regulatory coverage ( - usi waqt remake", "ts": "2026-12-17T00:52:37Z"}
-{"type": "polish_empty", "id": "nostr", "work": "nostr", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:53:02Z"}
-{"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-17T00:53:02Z"}
-{"type": "drafted", "id": "nostr", "work": "nostr", "detail": "Nostr post: EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters", "ts": "2026-12-17T00:53:02Z"}
-{"type": "message", "id": "261217-005315-7734", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Nostr post: EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC", "ok": true, "detail": "", "ts": "2026-12-17T00:53:16Z"}
-{"type": "runs", "id": "cycle budget khatam (1500s) — 18 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 18 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: brains ne approve nahi kiya (topic: Dangerous AI incident could be weeks away, warns PM - BBC) - post BLOCK", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: broken - The post text cuts off abruptly at the end with 'Start with two platforms, n', indicating it is i", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: broken - The post text ends abruptly with 'Start with two platforms, n' without completing the sentence or", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><htm", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-130836-developer-productivity-", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI is a good scientific tool – no more, but also no less - A) - post BLOCK", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: live manager: broken - The post ends abruptly mid-sentence ('Pick one category, run it for ninety') without a conclusion", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: live manager: broken - The post cuts off abruptly at the end with 'run it for ninety' without completing the sentence or", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-15-131621-creator-economy.md", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: Why We Will Not Publish AI Writing - The New Atlantis) - post BLOCK", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: broken - Post consists solely of an iframe script tag with no visible text content or context for the read", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: repeat-flag 2x (broken) - brains ke bina auto-delete", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: robotic - The post reads like a generic bot description ('100% hands-free system', 'automated earning') ra", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "unknown fail: brains ne approve nahi kiya (topic: Even AI agents get distracted by video games, study finds - ) - post BLOCK", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: synap: HTTP 402", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: watchdog stale: 51 min", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "state", "work": "state", "detail": "unknown fail: state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "expiry", "work": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MEDIUM_TOKEN for work medium", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MASTODON_TOKEN for work mastodon", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post gate dono baar reject: Unsubstantiated performance claims (4K video in 30 ms, 3D meshes in under 5 sec) not ", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: The Third Cup Has a New Door: Now on GitHub", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "reminder", "work": "reminder", "detail": "unknown fail: pending_manual.json CORRUPT - salvage ok: Expecting property name enclosed in double quotes: line 4 column 1 (char 21)", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: bot 5h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: GitHub Actions 24h me failed runs: 0 ok / 0 fail / 26 cancel (24h) - 🔴 koi run success nahi hua", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: bot DEAD (koi heartbeat nahi - state file missing/broken)", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "radar", "work": "radar", "detail": "unknown fail: source devto fail: list index out of range", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The draft ignores 5", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The research sources (OpenAI, Amazon, ElevenLabs, DeepSeek, EU bans, et", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content is generic filler rather than research-based: The draft focuses", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The draft cites 'Google to pay $1 billion..", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: appsumo: non-200 (404) - is run me skip", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: producthunt: non-200 (403) - is run me skip", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The opening paragraph repeats the same clai", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The article relies heavily on standard pres", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "bluesky_post", "work": "bluesky_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('Com') in the fina", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "mastodon_post", "work": "mastodon_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The headline and first sentence are nearly ", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "nostr_post", "work": "nostr_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft claims to be based on 8 specific research sources but fails t", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "nostr_post", "work": "nostr_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('...in th') at the ", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "nostr_post", "work": "nostr_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('Keep an eye on an'", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: overrides commit fail: NameError: name 're' is not defined", "ts": "2026-12-17T00:53:16Z"}
-{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "16 pending items remind kiye", "ts": "2026-12-17T00:53:37Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T00:53:41Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1155 chars, full 12384 archived)", "ts": "2026-12-17T00:53:44Z"}
-{"type": "prospect_cycle", "id": "prospector", "work": "prospector", "detail": "examined 11, added 0, total known 18 (budget left 3)", "ts": "2026-12-17T01:52:31Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:35:56Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:36:36Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:36:37Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:36:37Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:37:11Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:37:11Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:37:11Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:37:44Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T12:37:45Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:38:16Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:38:17Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:38:17Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:38:58Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T12:38:58Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:39:42Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:39:42Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:39:42Z"}
 <<<<<<< Updated upstream
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T03:10:34Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T03:10:35Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T03:10:35Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T03:10:35Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Semiconductor and AI Revolution - Press Informatio - 6h window, sab content works isko use karenge", "ts": "2026-12-17T03:10:48Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3955 -> 4022 chars)", "ts": "2026-12-17T03:12:40Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T03:14:34Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6792 -> 5867 chars)", "ts": "2026-12-17T03:18:03Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T03:18:34Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3688 -> 3674 chars)", "ts": "2026-12-17T03:19:11Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T03:20:11Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T03:26:34Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5408 -> 3833 chars)", "ts": "2026-12-17T03:27:09Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T03:30:34Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 15", "ts": "2026-12-17T03:30:34Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:40:16Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:40:17Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:40:17Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:40:56Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T12:40:57Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:41:54Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:41:55Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:41:55Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:42:58Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:42:59Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:42:59Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:43:43Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:43:44Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:43:44Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:44:27Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:44:27Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:44:27Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:45:11Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:45:11Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:45:11Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:46:12Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:46:12Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:46:13Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:47:14Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:47:15Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:47:15Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:48:39Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:48:41Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:48:41Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:49:14Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:49:14Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:49:14Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:49:48Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T12:49:49Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:50:23Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T12:50:23Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:51:01Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:51:02Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:51:02Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:51:36Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:51:36Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:51:36Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:52:15Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:52:16Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:52:16Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:52:48Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:52:49Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:52:49Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:53:31Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:53:32Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:53:32Z"}
+<<<<<<< Updated upstream
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:54:09Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:54:10Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:54:10Z"}
 =======
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T03:41:39Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T03:41:39Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T03:41:39Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T03:41:39Z"}
-{"type": "anything_api", "id": "arxiv:listRecent", "work": "arxiv:listRecent", "detail": "fail: no json: ", "ts": "2026-12-17T03:41:43Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Semiconductor and AI Revolution - Press Informatio - 6h window, sab content works isko use karenge", "ts": "2026-12-17T03:41:47Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4845 -> 4775 chars)", "ts": "2026-12-17T03:42:48Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The draft contains a fabricated geopolitical event: the 'Trump-Xi G20 summit in Rio (November 2026)' is factually incorr - usi waqt remake", "ts": "2026-12-17T03:44:12Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T03:45:12Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4569 -> 3301 chars)", "ts": "2026-12-17T03:46:33Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The content cuts off mid-sentence ('Siemens licen') and mid-thought, making it an incomplete and unusable output for a f - usi waqt remake", "ts": "2026-12-17T03:47:11Z"}
-{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T03:48:04Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T03:48:04Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5239 -> 3978 chars)", "ts": "2026-12-17T03:48:40Z"}
-{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T03:50:31Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T03:50:31Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2842 -> 2251 chars)", "ts": "2026-12-17T03:51:03Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T03:54:33Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 2, bank total 8", "ts": "2026-12-17T03:54:33Z"}
+=======
+=======
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T12:07:14Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T12:07:14Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T12:07:14Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T12:07:14Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: What is ‘AI for All’, South Korea’s free alternati - 6h window, sab content works isko use karenge", "ts": "2026-12-17T12:07:27Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:07:27Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:07:37Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-17T12:07:57Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-17T12:07:57Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:07:59Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:08:09Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:08:29Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:08:29Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:08:39Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-17T12:08:59Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-17T12:08:59Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:09:01Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:09:11Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:09:31Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:09:31Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:09:41Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: AI agents tee design (posting nahi rukegi)", "ts": "2026-12-17T12:10:01Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agents tee design", "ts": "2026-12-17T12:10:01Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:10:03Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:10:14Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-17T12:10:34Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-17T12:10:34Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T12:10:36Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T12:10:46Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-17T12:11:06Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-17T12:11:06Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Global AI Impact Commons Stories: Shamba Records -", "ts": "2026-12-17T12:11:08Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Global AI Impact Commons Stories: Shamba Records -", "ts": "2026-12-17T12:11:18Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:11:38Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:11:38Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:11:48Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-17T12:12:08Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-17T12:12:08Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:12:10Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:12:20Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:12:40Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:12:40Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:12:50Z"}
+{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-17T12:13:10Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-17T12:13:10Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:13:12Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:13:22Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:13:42Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:13:42Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:13:52Z"}
+{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-17T12:14:12Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-17T12:14:12Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:14:14Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:14:24Z"}
+{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:14:44Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:14:44Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:14:54Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:15:14Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:15:14Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:15:24Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:15:44Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:15:44Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:15:54Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:16:14Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:16:14Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:16:24Z"}
+{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-17T12:16:44Z"}
+{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-17T12:16:44Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:16:46Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:16:56Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:17:16Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:17:16Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:17:26Z"}
+{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-17T12:17:46Z"}
+{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-17T12:17:46Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:17:48Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:17:58Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:18:18Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:18:28Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:18:48Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:18:58Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T12:19:18Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 23/40, queue total 10, bank total 0", "ts": "2026-12-17T12:19:18Z"}
 >>>>>>> Stashed changes
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $31,177 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,148 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,703 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $16,433 bacha, 0.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $13,821 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $13,373 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $13,373 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,343 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $9,939 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $9,665 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $9,358 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $9,092 bacha, 2.25/1k, instagram,tiktok,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,484 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $4,457 bacha, 1.25/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,628 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Canadian National Pickleball League — $2,266 bacha, 1.50/1k, instagram,tiktok,youtube [application required]", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClipLaunch — $1,896 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClipMatrix — $1,000 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T03:54:42Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "21 campaigns live, 21 naye, 19 bade-budget", "ts": "2026-12-17T03:54:42Z"}
-{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja: 5 campaigns", "ts": "2026-12-17T03:54:44Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "15 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 11}", "ts": "2026-12-17T03:54:45Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T03:54:45Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T03:54:46Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T03:54:46Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T03:54:46Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Factual currency: The draft references a 2026-12-17 research brief but only cite", "ts": "2026-12-17T03:55:07Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T03:56:11Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): The draft ignores 6 out of 7 provided research briefs, failing to reflect the br", "ts": "2026-12-17T03:56:11Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): Factual inaccuracy: The draft claims Prof. Barnard 'breaks down risk assessments", "ts": "2026-12-17T03:56:54Z"}
-{"type": "post_gate_pass", "id": "blog_article", "work": "blog_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T04:02:50Z"}
-{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: Allstate has been attacked almost continuously by AI tools", "ts": "2026-12-17T04:02:50Z"}
-{"type": "message", "id": "261217-040251-9fc6", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Publish article: Allstate has been attacked almost continuously by AI tools", "ok": true, "detail": "", "ts": "2026-12-17T04:02:52Z"}
-{"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-17T04:02:52Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Semiconductor and AI Revolution - Press Informatio - 6h window, sab content works isko use karenge", "ts": "2026-12-17T04:02:52Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2417 -> 2332 chars)", "ts": "2026-12-17T04:02:59Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Severe hallucination of source content: The draft claims sources like 'Semiconductor and AI Revolution' contain 'G20 mee - usi waqt remake", "ts": "2026-12-17T04:03:43Z"}
-{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T04:03:55Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T04:03:55Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4613 -> 4036 chars)", "ts": "2026-12-17T04:04:16Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T04:05:20Z"}
-{"type": "gate_bridge_pass", "id": "devto", "work": "devto", "detail": "attempt 2/5 pe pass - queue ka rasta khul gaya", "ts": "2026-12-17T04:05:20Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T04:05:20Z"}
-{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: My Zero-Cost AI Automation Stack (Free Tiers Only)", "ts": "2026-12-17T04:05:20Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3ljg (8/8 keywords, 3700 chars)", "ts": "2026-12-17T04:05:22Z"}
-{"type": "platform_ok", "id": "devto", "work": "devto", "detail": "https://dev.to/saanchit_kannsra_bbc5b7df/my-zero-cost-ai-automation-stack-free-tiers-only-3ljg", "ts": "2026-12-17T04:05:22Z"}
-{"type": "message", "id": "261217-040522-575e", "target": "6168543054", "title": "✅ Manager approved + auto-posted: dev.to article: My Zero-Cost AI Automation Stack (Free Tiers Only)", "ok": true, "detail": "", "ts": "2026-12-17T04:05:22Z"}
-{"type": "bank_publish", "id": "bluesky", "work": "bluesky", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): AI agents", "ts": "2026-12-17T04:05:22Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T04:05:22Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2556 -> 2472 chars)", "ts": "2026-12-17T04:05:31Z"}
-{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T04:05:50Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T04:05:50Z"}
-{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T04:06:26Z"}
-{"type": "bank_bake", "id": "bluesky", "work": "bluesky", "detail": "freezer me fresh evergreen roti (koi date/time nahi): AI agents", "ts": "2026-12-17T04:06:26Z"}
-{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: AI agents", "ts": "2026-12-17T04:06:26Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4tm3zuspw23 (8/8 keywords, 557 chars)", "ts": "2026-12-17T04:06:29Z"}
-{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4tm3zuspw23", "ts": "2026-12-17T04:06:29Z"}
-{"type": "message", "id": "261217-040629-9c42", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: AI agents", "ok": true, "detail": "", "ts": "2026-12-17T04:06:30Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T04:06:30Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4918 -> 4823 chars)", "ts": "2026-12-17T04:06:55Z"}
-{"type": "post_gate_remake", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate reject: The content is generic filler rather than research-based; it cites 'proprietary AI models' and 'our platform' metrics (e - usi waqt remake", "ts": "2026-12-17T04:07:13Z"}
-{"type": "polish_empty", "id": "mastodon", "work": "mastodon", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T04:07:31Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T04:07:31Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2664 -> 2602 chars)", "ts": "2026-12-17T04:07:41Z"}
-{"type": "post_gate_remake", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate reject: Major factual hallucinations: The draft claims 'Research in Nature Semiconductors' (a journal that does not exist; it is - usi waqt remake", "ts": "2026-12-17T04:08:14Z"}
-{"type": "polish_empty", "id": "mastodon", "work": "mastodon", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T04:08:27Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T04:08:27Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1586 -> 1336 chars)", "ts": "2026-12-17T04:08:34Z"}
-{"type": "post_gate_remake", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate reject: Factual error: Donald Trump is not currently President in December 2026 (assuming standard 2024 election cycle), so he c - usi waqt remake", "ts": "2026-12-17T04:10:07Z"}
-{"type": "polish_empty", "id": "mastodon", "work": "mastodon", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T04:10:20Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T04:10:20Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1472 -> 1361 chars)", "ts": "2026-12-17T04:10:26Z"}
-{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T04:11:44Z"}
-{"type": "gate_bridge_pass", "id": "mastodon", "work": "mastodon", "detail": "attempt 4/5 pe pass - queue ka rasta khul gaya", "ts": "2026-12-17T04:11:44Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3941 -> 3703 chars)", "ts": "2026-12-17T04:12:05Z"}
-{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T04:12:59Z"}
-{"type": "ready_queue_fill", "id": "mastodon", "work": "mastodon", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T04:12:59Z"}
-{"type": "drafted", "id": "mastodon", "work": "mastodon", "detail": "Mastodon post: Oracle Sits on an AI Knife-Edge - WSJ", "ts": "2026-12-17T04:12:59Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://mastodon.social/@Sanchitkansra_1/117799700424339283 (2/8 keywords, 233 chars)", "ts": "2026-12-17T04:13:02Z"}
-{"type": "message", "id": "261217-041302-7cf4", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Mastodon post: Oracle Sits on an AI Knife-Edge - WSJ", "ok": true, "detail": "", "ts": "2026-12-17T04:13:03Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T04:13:03Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6829 -> 5820 chars)", "ts": "2026-12-17T04:13:50Z"}
-{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: Incomplete output: The draft cuts off mid-sentence in the EU section ('EU’s Risk-'), making it unusable as a final post. - usi waqt remake", "ts": "2026-12-17T04:14:05Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4700 -> 4700 chars)", "ts": "2026-12-17T04:14:48Z"}
-{"type": "post_gate_pass", "id": "nostr_post", "work": "nostr_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T04:16:31Z"}
-{"type": "ready_queue_fill", "id": "nostr", "work": "nostr", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Trump says US attitude to AI guardrails depends on", "ts": "2026-12-17T04:16:31Z"}
-{"type": "drafted", "id": "nostr", "work": "nostr", "detail": "Nostr post: Semiconductor and AI Revolution - Press Information Bureau", "ts": "2026-12-17T04:16:31Z"}
-{"type": "message", "id": "261217-041644-efd7", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Nostr post: Semiconductor and AI Revolution - Press Information Bureau", "ok": true, "detail": "", "ts": "2026-12-17T04:16:45Z"}
-{"type": "bank_publish", "id": "hashnode", "work": "hashnode", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Developer productivity with AI", "ts": "2026-12-17T04:16:45Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T04:16:45Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4810 -> 4806 chars)", "ts": "2026-12-17T04:17:14Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The draft contains a factual hallucination: it claims Donald Trump met Xi at the G20 to discuss AI guardrails. The G20 s - usi waqt remake", "ts": "2026-12-17T04:17:29Z"}
-{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T04:17:45Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T04:17:45Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1600 -> 1632 chars)", "ts": "2026-12-17T04:17:50Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete output: The text cuts off mid-sentence ('forcing multinational com') at the end, making it unusable as a fina - usi waqt remake", "ts": "2026-12-17T04:18:59Z"}
-{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T04:19:20Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T04:19:20Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2628 -> 2546 chars)", "ts": "2026-12-17T04:19:35Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The article claims to be based on 8 specific research sources but fails to cite or integrate key findings from sources 7 - usi waqt remake", "ts": "2026-12-17T04:21:15Z"}
-{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T04:21:31Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T04:21:31Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T04:21:31Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T04:21:31Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T04:21:31Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T04:21:31Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2425 -> 2400 chars)", "ts": "2026-12-17T04:21:41Z"}
-{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T04:22:12Z"}
-{"type": "gate_bridge_pass", "id": "hashnode", "work": "hashnode", "detail": "attempt 4/5 pe pass - queue ka rasta khul gaya", "ts": "2026-12-17T04:22:12Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): US states sue OpenAI, Anthropic and Google to stop", "ts": "2026-12-17T04:22:12Z"}
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Developer productivity with AI", "ts": "2026-12-17T04:22:12Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-042212-dev", "ts": "2026-12-17T04:22:14Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-042219-dev", "ts": "2026-12-17T04:22:20Z"}
-{"type": "message", "id": "261217-042231-88ec", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: Developer productivity with AI", "ok": true, "detail": "", "ts": "2026-12-17T04:22:32Z"}
-{"type": "runs", "id": "cycle budget khatam (1500s) — 17 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 17 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: broken - The post text cuts off abruptly at the end with 'Start with two platforms, n', indicating it is i", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: broken - Post ends abruptly mid-sentence: 'Start with two platforms, n' — content is cut off.", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: live manager: broken - The post text ends abruptly with 'Start with two platforms, n' without completing the sentence or", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><htm", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-15-145403-developer-productivity-", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: live manager: broken - The post ends abruptly with 'run it for ninety' without completing the sentence or thought.", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: live manager: broken - The post ends abruptly mid-sentence ('Pick one category, run it for ninety') without a conclusion", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: audit_manager stale: file bani hi nahi", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: account_watcher stale: file bani hi nahi", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: pollinations: HTTP 413", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('If you’re'), maki", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content cuts off mid-sentence ('adopt a \"Bru') and mid-thought, mak", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Prof. Catherine Barnard examines EU’s risk-", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The article claims to be based on research from 6 specific sources (PIB", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Severe hallucination and mismatch: The draft claims to use 6 specific s", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "mastodon_post", "work": "mastodon_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Recycled/Outdated Content: The post cites 'Trend Radar (2024-12-17)' da", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "mastodon_post", "work": "mastodon_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Major factual hallucinations: The draft claims 'Research in Nature Elec", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail radar: NameError: name 're' is not defined", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail pinterest_design_pin: NameError: name 're' is not defined", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail hashnode_article: NameError: name 're' is not defined", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "master", "work": "master", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "account_watcher", "work": "account_watcher", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-17T04:22:34Z"}
-{"type": "manager_escalate", "id": "live_manager", "work": "live_manager", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-17T04:22:34Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T04:23:02Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1196 chars, full 11975 archived)", "ts": "2026-12-17T04:23:05Z"}
-{"type": "prospect_found", "id": "teckmart.com", "work": "teckmart.com", "detail": "score 85 - Unke agency clients ke liye AI-driven local content (GMB pos", "ts": "2026-12-17T07:50:58Z"}
-{"type": "prospect_cycle", "id": "prospector", "work": "prospector", "detail": "examined 13, added 1, total known 21 (budget left 0)", "ts": "2026-12-17T07:52:46Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T09:21:43Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T09:21:43Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T09:21:43Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T09:21:43Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4903 -> 3357 chars)", "ts": "2026-12-17T09:23:18Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T09:25:11Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5096 -> 5032 chars)", "ts": "2026-12-17T09:30:18Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete output: The article cuts off mid-sentence in the 'Key Features' section, leaving the list unfinished and the  - usi waqt remake", "ts": "2026-12-17T09:32:56Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T09:33:26Z"}
-{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T09:33:26Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T09:34:39Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T09:35:58Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The draft cuts off mid-sentence ('Why? You do'), making it an incomplete and unusable output for publication.; The conte - usi waqt remake", "ts": "2026-12-17T09:36:49Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-17T09:37:11Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-17T09:37:11Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6779 -> 6000 chars)", "ts": "2026-12-17T09:37:55Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T09:38:18Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T09:38:36Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Generic filler: The content relies on vague buzzwords like 'beautiful, invisible hardware' and 'aesthetic of tomorrow' w - usi waqt remake", "ts": "2026-12-17T09:38:41Z"}
-{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T09:38:53Z"}
-{"type": "post_gate_pass", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T09:42:05Z"}
-{"type": "bank_bake", "id": "pinterest", "work": "pinterest", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Earning motivation design", "ts": "2026-12-17T09:42:05Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T09:42:07Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 2, bank total 9", "ts": "2026-12-17T09:42:07Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T11:04:23Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T11:04:23Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T11:04:23Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T11:04:23Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: What is ‘AI for All’, South Korea’s free alternati - 6h window, sab content works isko use karenge", "ts": "2026-12-17T11:04:36Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5226 -> 5121 chars)", "ts": "2026-12-17T11:07:31Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:12:23Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3537 -> 3519 chars)", "ts": "2026-12-17T11:12:57Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Generic filler instead of research-based specifics: The article claims 'AI for All' is a 'government-backed initiative'  - usi waqt remake", "ts": "2026-12-17T11:16:14Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 2, bank total 6", "ts": "2026-12-17T11:16:23Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $30,990 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,140 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,699 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $15,398 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $15,094 bacha, 2/1k, instagram,tiktok", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $13,722 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $13,067 bacha, 0.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $12,851 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,102 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $9,913 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $9,824 bacha, ⁦$0.80–$1.25⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $9,351 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $9,079 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $9,045 bacha, 2.25/1k, instagram,tiktok,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,434 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,626 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Canadian National Pickleball League — $2,266 bacha, 1.50/1k, instagram,tiktok,youtube [application required]", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClipLaunch — $1,894 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T11:16:33Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "21 campaigns live, 21 naye, 20 bade-budget", "ts": "2026-12-17T11:16:33Z"}
-{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja: 5 campaigns (clip chat=owner)", "ts": "2026-12-17T11:16:34Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T11:16:35Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T11:16:36Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T11:16:36Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T11:16:36Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T11:16:36Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): The draft completely ignores the provided research brief, failing to mention any", "ts": "2026-12-17T11:16:45Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Lacks specific details from the research brief, making it generic and low-value.", "ts": "2026-12-17T11:16:51Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): Lacks specific, engaging details from the research brief (e.g., mentions 'Micros", "ts": "2026-12-17T11:17:02Z"}
-{"type": "campaign_join", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T11:17:03Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3784 -> 3402 chars)", "ts": "2026-12-17T11:17:28Z"}
-{"type": "post_gate_remake", "id": "subscriber_only_post", "work": "subscriber_only_post", "detail": "final gate reject: The content is generic filler rather than research-based; it claims AIforall.ai has a 'free API' and 'no account require - usi waqt remake", "ts": "2026-12-17T11:17:42Z"}
-{"type": "polish_empty", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T11:17:53Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5167 -> 4968 chars)", "ts": "2026-12-17T11:18:32Z"}
-{"type": "post_gate_remake", "id": "suggested_posts_checklist", "work": "suggested_posts_checklist", "detail": "final gate reject: Generic filler instead of research-based specifics: The post claims AI for All 'supports multiple languages' and 'integr - usi waqt remake", "ts": "2026-12-17T11:19:47Z"}
-{"type": "polish_empty", "id": "suggested_posts", "work": "suggested_posts", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T11:19:56Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4097 -> 3941 chars)", "ts": "2026-12-17T11:20:24Z"}
-{"type": "post_gate_remake", "id": "ads_revenue_checkpoint", "work": "ads_revenue_checkpoint", "detail": "final gate reject: Generic filler instead of research-based specifics: The draft claims AI for All 'offers a generous free tier' and 'provi - usi waqt remake", "ts": "2026-12-17T11:21:47Z"}
-{"type": "polish_empty", "id": "ads_revenue", "work": "ads_revenue", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T11:21:53Z"}
-{"type": "teepublic_batch", "id": "teepublic", "work": "teepublic", "detail": "4 designs: What is ‘AI for All’, South Korea’s free ...", "ts": "2026-12-17T11:21:53Z"}
-{"type": "drafted", "id": "teepublic", "work": "teepublic", "detail": "TeePublic design x4", "ts": "2026-12-17T11:21:53Z"}
-{"type": "message", "id": "261217-112207-bb1f", "target": "6168543054", "title": "📝 Draft ready (review karo): TeePublic design x4", "ok": true, "detail": "", "ts": "2026-12-17T11:22:07Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3863 -> 3684 chars)", "ts": "2026-12-17T11:22:34Z"}
-{"type": "post_gate_remake", "id": "itch_io_product", "work": "itch_io_product", "detail": "final gate reject: Generic filler instead of research-based specifics: The content relies on vague claims like 'developed by South Korean t - usi waqt remake", "ts": "2026-12-17T11:24:28Z"}
-{"type": "polish_empty", "id": "itchio", "work": "itchio", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T11:24:35Z"}
-{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T11:24:35Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4304 -> 4067 chars)", "ts": "2026-12-17T11:25:04Z"}
-{"type": "post_gate_remake", "id": "itch_io_product", "work": "itch_io_product", "detail": "final gate reject: The content feels generic and robotic, relying on standard AI tropes ('black box', 'uncanny valley') without the specifi - usi waqt remake", "ts": "2026-12-17T11:26:41Z"}
-{"type": "polish_empty", "id": "itchio", "work": "itchio", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T11:26:46Z"}
-{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T11:26:46Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5449 -> 5308 chars)", "ts": "2026-12-17T11:27:20Z"}
-{"type": "post_gate_remake", "id": "itch_io_product", "work": "itch_io_product", "detail": "final gate reject: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - usi waqt remake", "ts": "2026-12-17T11:28:35Z"}
-{"type": "polish_empty", "id": "itchio", "work": "itchio", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T11:28:42Z"}
-{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T11:28:42Z"}
-{"type": "runs", "id": "tick budget se kata (420s): itchio — agli cycle me wahi se continue", "work": "tick budget se kata (420s): itchio — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-17T11:29:07Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1915 -> 1568 chars)", "ts": "2026-12-17T11:29:13Z"}
-{"type": "post_gate_remake", "id": "apify_actor_spec", "work": "apify_actor_spec", "detail": "final gate reject: Generic filler instead of research-based specifics: The content describes 'AI for All' as a 'government-backed' platform - usi waqt remake", "ts": "2026-12-17T11:30:35Z"}
-{"type": "polish_empty", "id": "apify", "work": "apify", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T11:30:46Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1741 -> 1650 chars)", "ts": "2026-12-17T11:30:53Z"}
-{"type": "post_gate_remake", "id": "rapidapi_listing", "work": "rapidapi_listing", "detail": "final gate reject: Robotic and generic tone: The writing feels like a standard AI summary rather than a human-curated insight. Phrases like - usi waqt remake", "ts": "2026-12-17T11:32:28Z"}
-{"type": "polish_empty", "id": "rapidapi", "work": "rapidapi", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T11:32:40Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6017 -> 5444 chars)", "ts": "2026-12-17T11:33:08Z"}
-{"type": "post_gate_remake", "id": "sponsors_project_update", "work": "sponsors_project_update", "detail": "final gate reject: The content is generic filler rather than research-based specifics; it repeats the 'AI for All' slogan without citing th - usi waqt remake", "ts": "2026-12-17T11:35:07Z"}
-{"type": "polish_empty", "id": "github_sponsors", "work": "github_sponsors", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T11:35:20Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2062 -> 1855 chars)", "ts": "2026-12-17T11:35:26Z"}
-{"type": "post_gate_remake", "id": "mini_app_milestone", "work": "mini_app_milestone", "detail": "final gate reject: Generic filler instead of research-based specifics: The content relies on vague statements like 'democratizes access' an - usi waqt remake", "ts": "2026-12-17T11:38:56Z"}
-{"type": "polish_empty", "id": "mini_app", "work": "mini_app", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T11:39:10Z"}
-{"type": "post_gate_remake", "id": "blog_article", "work": "blog_article", "detail": "final gate reject: Complete disconnect between research and content: The research brief covers AI tools, Microsoft's 'neuralese', SpaceX ch - usi waqt remake", "ts": "2026-12-17T11:41:27Z"}
-{"type": "runs", "id": "tick budget se kata (420s): article — agli cycle me wahi se continue", "work": "tick budget se kata (420s): article — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-17T11:41:35Z"}
-{"type": "runs", "id": "cycle budget khatam (1500s) — 11 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 11 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: Why We Will Not Publish AI Writing - The New Atlantis) - post BLOCK", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: dream: HTTP 404", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: bot DEAD (koi heartbeat nahi - state file missing/broken)", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: GitHub Actions 24h me failed runs: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: bot 2h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "radar", "work": "radar", "detail": "unknown fail: source devto fail: list index out of range", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The draft ignores 5", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The research sources (OpenAI, Amazon, ElevenLabs, DeepSeek, EU bans, et", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content is generic filler rather than research-based: The draft focuses", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The draft cites 'Google to pay $1 billion..", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "state", "work": "state", "detail": "unknown fail: state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "expiry", "work": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MEDIUM_TOKEN for work medium", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: appsumo: non-200 (404) - is run me skip", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: producthunt: non-200 (403) - is run me skip", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: The Third Cup Has a New Door: Now on GitHub", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: overdue: 7h se nahi chala (interval 10800s)", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content: The opening paragraph repeats the same clai", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The article relies heavily on standard pres", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "bluesky_post", "work": "bluesky_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('Com') in the fina", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "mastodon_post", "work": "mastodon_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The headline and first sentence are nearly ", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "nostr_post", "work": "nostr_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft claims to be based on 8 specific research sources but fails t", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "nostr_post", "work": "nostr_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('...in th') at the ", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "nostr_post", "work": "nostr_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('Keep an eye on an'", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: overrides commit fail: NameError: name 're' is not defined", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: live_manager stale: file bani hi nahi", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "report", "work": "report", "detail": "unknown fail: overdue: 7h se nahi chala (interval 3600s)", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "runs", "work": "runs", "detail": "unknown fail: heartbeat gap 6h - beech ke runs miss/cancel hue", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "subscriber_only_post", "work": "subscriber_only_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler: The post describes AIforAll as a 'powerful, free altern", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "ads_revenue_checkpoint", "work": "ads_revenue_checkpoint", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Robotic and generic filler: The introduction ('If you are looking for a", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "itch_io_product", "work": "itch_io_product", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The content relies ", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "itch_io_product", "work": "itch_io_product", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('The'), making it ", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "itch_io_product", "work": "itch_io_product", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is heavily generic and lacks specific, research-based detai", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "apify_actor_spec", "work": "apify_actor_spec", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The draft claims 'A", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "rapidapi_listing", "work": "rapidapi_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Robotic and generic tone: The content reads like a standard AI summary ", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "sponsors_project_update", "work": "sponsors_project_update", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is generic filler rather than research-based specifics; it ", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manager_escalate", "id": "mini_app_milestone", "work": "mini_app_milestone", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The content relies ", "ts": "2026-12-17T11:41:36Z"}
-{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "1 pending items remind kiye", "ts": "2026-12-17T11:42:09Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T11:42:13Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1228 chars, full 12832 archived)", "ts": "2026-12-17T11:42:16Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T12:19:44Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T12:19:44Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T12:19:44Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T12:19:44Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: What is ‘AI for All’, South Korea’s free alternati - 6h window, sab content works isko use karenge", "ts": "2026-12-17T12:20:01Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-17T12:23:30Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:25:55Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:27:34Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:27:44Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5440 -> 5440 chars)", "ts": "2026-12-17T12:28:25Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:29:33Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The draft contains generic filler ('compelling alternative', 'democratize AI access', 'reshaping the market') rather tha - usi waqt remake", "ts": "2026-12-17T12:29:56Z"}
+{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T12:30:06Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:30:56Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Recycled/forced content: The draft awkwardly forces unrelated research topics (Nvidia/China, Shamba Records, Opensky) in - usi waqt remake", "ts": "2026-12-17T12:32:01Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:32:24Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-17T12:32:24Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:32:24Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4915 -> 4792 chars)", "ts": "2026-12-17T12:32:56Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Recycled content: The pin focuses entirely on 'AI for All' (Source 1) but ignores 5 other distinct research sources (Mic - usi waqt remake", "ts": "2026-12-17T12:33:30Z"}
+{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T12:33:42Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:34:24Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:35:34Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Recycled/Robotic Tone: The introduction ('Designing t-shirts that reflect the current landscape...') is generic filler.  - usi waqt remake", "ts": "2026-12-17T12:35:34Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-17T12:35:58Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:35:58Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4975 -> 4975 chars)", "ts": "2026-12-17T12:36:32Z"}
+{"type": "post_gate_remake", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate reject: The content is generic filler rather than research-based; it repeats the prompt's premise ('free alternative') without a - usi waqt remake", "ts": "2026-12-17T12:37:43Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:37:55Z"}
+{"type": "polish_empty", "id": "telegraph", "work": "telegraph", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T12:37:55Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:38:23Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:39:57Z"}
+{"type": "post_gate_remake", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate reject: The content is incomplete and cuts off mid-sentence ('...the ne'), making it unusable as a final post.; The draft claims - usi waqt remake", "ts": "2026-12-17T12:39:57Z"}
+{"type": "bank_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "evergreen draft gate pass nahi hua - freezer skip: Passive income systems", "ts": "2026-12-17T12:40:33Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T12:40:33Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 0, bank total 6", "ts": "2026-12-17T12:40:33Z"}
+>>>>>>> Stashed changes
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T12:40:55Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T12:40:56Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T12:40:56Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T12:40:56Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: What is ‘AI for All’, South Korea’s free alternati - 6h window, sab content works isko use karenge", "ts": "2026-12-17T12:41:03Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3771 -> 3752 chars)", "ts": "2026-12-17T12:41:30Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The draft focuses almost exclusively on the first research source ('AI for All') while ignoring the other 7 distinct top - usi waqt remake", "ts": "2026-12-17T12:42:56Z"}
+{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T12:43:21Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Incomplete output: The article cuts off mid-sentence ('...most accessible for beg') and lacks a conclusion, making it un - usi waqt remake", "ts": "2026-12-17T12:45:38Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-17T12:46:04Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:46:04Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4423 -> 4277 chars)", "ts": "2026-12-17T12:46:37Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:46:40Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:46:53Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The draft fails to incorporate specific research findings from the provided brief, relying instead on generic filler (e. - usi waqt remake", "ts": "2026-12-17T12:47:41Z"}
+{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T12:47:55Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:48:59Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:49:52Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Recycled content: The article explicitly references 'AI for All' slogans and the broader movement, which feels like forc - usi waqt remake", "ts": "2026-12-17T12:49:52Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:50:28Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-17T12:50:28Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:50:28Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4045 -> 4045 chars)", "ts": "2026-12-17T12:51:00Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:52:32Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:52:43Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Duplicate/Recycled Content: The pin description is a generic summary of the research brief rather than a specific, actio - usi waqt remake", "ts": "2026-12-17T12:52:43Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:52:50Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:52:50Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:53:21Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:55:20Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The content is generic filler rather than research-based specifics; it relies on standard 'democratizing AI' and 'strate - usi waqt remake", "ts": "2026-12-17T12:55:20Z"}
+{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T12:55:35Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:55:50Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4082 -> 3840 chars)", "ts": "2026-12-17T12:56:21Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:56:26Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T12:59:13Z"}
+{"type": "post_gate_remake", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate reject: The article is incomplete and cuts off mid-sentence ('Cost Savings'), making it unusable as a final post.; The content i - usi waqt remake", "ts": "2026-12-17T12:59:13Z"}
+{"type": "polish_empty", "id": "telegraph", "work": "telegraph", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T12:59:38Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T13:00:29Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T13:01:32Z"}
+{"type": "last_brain_guard", "id": "kilo", "work": "kilo", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T13:01:58Z"}
+{"type": "post_gate_remake", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate reject: {\"verdict\":\"reject\",\"issues\":[\"Draft is incomplete and unusable: section 3 is cut off at '### 3. Digital Products: The S - usi waqt remake", "ts": "2026-12-17T13:01:58Z"}
+{"type": "last_brain_guard", "id": "kilo", "work": "kilo", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T13:02:08Z"}
+{"type": "bank_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "evergreen draft gate pass nahi hua - freezer skip: Online earning basics", "ts": "2026-12-17T13:02:08Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T13:02:08Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 5/40, queue total 1, bank total 6", "ts": "2026-12-17T13:02:08Z"}
+>>>>>>> Stashed changes
+{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-17T13:02:26Z"}
+{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-17T13:02:26Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-17T13:02:26Z"}
+{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-17T13:02:26Z"}
+{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 5/6", "ts": "2026-12-17T13:02:26Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-17T13:02:26Z"}
+{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 6/6", "ts": "2026-12-17T13:02:26Z"}
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T13:02:47Z"}
+{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-17T13:02:47Z"}
+{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-17T13:02:47Z"}
+{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-17T13:02:47Z"}
+{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-17T13:02:47Z"}
+{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-17T13:02:47Z"}
+{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-17T13:02:47Z"}
+{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 1/6", "ts": "2026-12-17T13:03:05Z"}
+{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 2/6", "ts": "2026-12-17T13:03:05Z"}
+{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 3/6", "ts": "2026-12-17T13:03:05Z"}
+{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-17T13:03:05Z"}
+{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-17T13:03:05Z"}
+{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-17T13:03:05Z"}
+{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 1/6", "ts": "2026-12-17T13:03:21Z"}
+{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-17T13:03:21Z"}
+{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-17T13:03:21Z"}
+{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-17T13:03:21Z"}
+=======
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T12:55:03Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T12:55:03Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T12:55:03Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T12:55:03Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: What is ‘AI for All’, South Korea’s free alternati - 6h window, sab content works isko use karenge", "ts": "2026-12-17T12:55:17Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6031 -> 5774 chars)", "ts": "2026-12-17T12:56:44Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - usi waqt remake", "ts": "2026-12-17T12:56:49Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T12:57:20Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5560 -> 5142 chars)", "ts": "2026-12-17T12:57:53Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - usi waqt remake", "ts": "2026-12-17T13:01:02Z"}
+{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T13:01:10Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The content is incomplete and cuts off mid-sentence ('I use **GPT-4o** for quick task'), making it unusable as a final p - usi waqt remake", "ts": "2026-12-17T13:03:35Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-17T13:04:05Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:04:05Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3320 -> 3299 chars)", "ts": "2026-12-17T13:04:19Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete output: The draft cuts off mid-sentence ('Small and') in the final section, making it unusable as a final pos - usi waqt remake", "ts": "2026-12-17T13:06:28Z"}
+{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T13:06:51Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-17T13:06:51Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/30, queue total 1, bank total 2", "ts": "2026-12-17T13:06:51Z"}
+>>>>>>> Stashed changes
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 0 change pakde", "ts": "2026-12-17T13:07:00Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T13:07:00Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T13:07:00Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T13:07:00Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T13:07:00Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): The draft ignores 7 out of 8 provided research briefs, focusing solely on SAP wh", "ts": "2026-12-17T13:07:25Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Factual currency: The draft references SAP's 'self-running systems' but the cite", "ts": "2026-12-17T13:08:29Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): Incomplete source coverage: The draft only covers item #4 (SAP) but ignores 7 ot", "ts": "2026-12-17T13:08:53Z"}
+{"type": "post_gate_remake", "id": "blog_article", "work": "blog_article", "detail": "final gate reject: Content mismatch: The research brief lists 8 specific AI/tech news sources (Al Jazeera, Mashable, SAP, WSJ, etc.), but t - usi waqt remake", "ts": "2026-12-17T13:14:32Z"}
+{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: What is ‘AI for All’, South Korea’s free alternative to Chat) - post BLOCK", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: What is ‘AI for All’, South Korea’s free alternative to Chat) - post BLOCK", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "mastodon", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) - post BLOCK -> human/manual", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: pollinations: HTTP 400", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: cloudflare: HTTP 410", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: typhoon: HTTP 400", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('no payment inform", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft claims to use research from 8 specific sources (Al Jazeera, M", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The title and intro focus on 'AI for All' as a specific South Korean pr", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Recycled/Template Content: The structure (Why It Matters, Key Features,", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Recycled content: The draft ignores 5 of the 8 research sources (Al Jaz", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft is incomplete and cuts off mid-sentence ('South Korea’s Fr'),", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The article claims ", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Robotic/AI-sounding tone: The narrative feels like a generic 'how I mad", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is generic filler rather than research-based; it repeats th", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft is incomplete and cuts off mid-sentence ('...integrate with o", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The article title promises 'The New Rules of Online Earning' but the co", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "telegraph_article", "work": "telegraph_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler: The article relies on broad statements like 'democratiz", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "wordpress_post", "work": "wordpress_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The draft claims AI", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "state", "work": "state", "detail": "unknown fail: state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "expiry", "work": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MEDIUM_TOKEN for work medium", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: appsumo: non-200 (404) - is run me skip", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: producthunt: non-200 (403) - is run me skip", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Robotic and AI-sounding tone: The article relies heavily on generic buz", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content mismatch: The research brief lists 8 specific AI/tech news sour", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: overrides commit fail: NameError: name 're' is not defined", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/main_audit/2026-12-17.md: HTTP 409", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/errors.jsonl: HTTP 409", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail brain: NameError: name 're' is not defined", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail auditor: NameError: name 're' is not defined", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail watchdog: NameError: name 're' is not defined", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: watchdog report missing: file bani hi nahi", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: bomb file missing: file bani hi nahi", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: audit manager: aaj ki report missing - manager nahi chal raha", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-17T13:15:17Z"}
+{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: From AI Adoption to Autonomous Operations: ", "ts": "2026-12-17T13:15:17Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T13:15:52Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1221 chars, full 11335 archived)", "ts": "2026-12-17T13:15:56Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:16:11Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 1 change pakde", "ts": "2026-12-17T13:16:11Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:16:52Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:16:54Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:16:54Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:17:39Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:17:40Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:17:40Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:18:28Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:18:29Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:18:29Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:19:10Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:19:10Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:19:10Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:19:56Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:19:57Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:19:57Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:20:37Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:20:38Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:20:38Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:21:22Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:21:23Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:21:23Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:22:15Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:22:17Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:22:17Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:23:09Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:23:10Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:23:10Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:23:59Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:23:59Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:23:59Z"}
+{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "8 pending items remind kiye", "ts": "2026-12-17T13:24:42Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:24:56Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:24:57Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:24:57Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:25:43Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:25:43Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:25:43Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:26:24Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:26:25Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:26:25Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:27:17Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T13:27:17Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:28:09Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:28:10Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:28:10Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:28:57Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:28:58Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:28:58Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:29:47Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:29:47Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:29:47Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:30:31Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:30:31Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:30:31Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:31:19Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T13:31:19Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:32:02Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T13:32:03Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T13:32:44Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:32:44Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:32:44Z"}

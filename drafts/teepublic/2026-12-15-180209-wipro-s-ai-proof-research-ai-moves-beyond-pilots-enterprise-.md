@@ -1,0 +1,1 @@
+batch designs: Wipro’s AI Proof Research: AI Moves Beyond Pilots, Enterpris | AI use is accelerating. So is the gap between companies. - O | Why We Will Not Publish AI Writing - The New Atlantis | Dangerous AI incident could be weeks away, warns PM - BBC

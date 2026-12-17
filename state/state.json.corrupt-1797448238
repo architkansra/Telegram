@@ -1,0 +1,56 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+<<<<<<< HEAD
+  "last_run": {
+    "devto": 1797446910.0578377,
+    "bluesky": 1797446910.0578377,
+    "mastodon": 1797446910.0578377,
+    "nostr": 1797446910.0578377,
+    "hashnode": 1797446910.0578377,
+    "pinterest": 1797446910.0578377,
+    "medium": 1797446930.3046527,
+    "telegram_channel": 1797446930.3046527,
+    "affiliate_deals": 1797446930.3046527,
+    "telegraph": 1797446930.3046527,
+    "stars_paid_media": 1797446930.3046527,
+    "wordpress": 1797446930.3046527,
+    "buttondown": 1797446962.4439313,
+    "star_subscriptions": 1797446962.4439313,
+    "suggested_posts": 1797446962.4439313,
+    "ads_revenue": 1797446962.4439313,
+    "teepublic": 1797446962.4439313,
+    "itchio": 1797446962.4439313,
+    "apify": 1797446993.856608,
+    "rapidapi": 1797446993.856608,
+    "github_sponsors": 1797446993.856608,
+    "mini_app": 1797446993.856608
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
+    "until": 1797468520.42011,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 19:10",
+    "spent": 3,
+    "queue_posts": 0,
+    "bank_posts": 6
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> d762e90 (fill state update)
+}

@@ -1,0 +1,66 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+  "last_run": {
+    "devto": 1797442836.5316086,
+    "bluesky": 1797442836.5316086,
+    "mastodon": 1797442836.5316086,
+    "nostr": 1797442836.5316086,
+    "hashnode": 1797442836.5316086,
+    "pinterest": 1797442836.5316086,
+    "medium": 1797442874.7796028,
+    "telegram_channel": 1797442874.7796028,
+    "affiliate_deals": 1797442874.7796028,
+    "telegraph": 1797442874.7796028,
+    "stars_paid_media": 1797442874.7796028,
+    "wordpress": 1797442874.7796028,
+    "buttondown": 1797442936.9126403,
+    "star_subscriptions": 1797442936.9126403,
+    "suggested_posts": 1797442936.9126403,
+    "ads_revenue": 1797442936.9126403,
+    "teepublic": 1797442936.9126403,
+    "itchio": 1797442936.9126403,
+    "apify": 1797442961.4592476,
+    "rapidapi": 1797442961.4592476,
+    "github_sponsors": 1797442961.4592476,
+    "mini_app": 1797442961.4592476
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+<<<<<<< Updated upstream
+    "topic": "What if sharing memory could make AI smarter? - IBM Research",
+    "until": 1797465769.5500693,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 18:25",
+    "spent": 3,
+    "queue_posts": 0,
+    "bank_posts": 7
+=======
+    "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
+    "until": 1797467000.488484,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-16 18:33",
+    "spent": 1,
+    "queue_posts": 0,
+    "bank_posts": 3
+>>>>>>> Stashed changes
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+}

@@ -1,0 +1,66 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+  "last_run": {
+    "devto": 1797498000.2607508,
+    "bluesky": 1797498000.2607508,
+    "mastodon": 1797498000.2607508,
+    "nostr": 1797498000.2607508,
+    "hashnode": 1797498000.2607508,
+    "pinterest": 1797498000.2607508,
+    "medium": 1797498019.3853369,
+    "telegram_channel": 1797498019.3853369,
+    "affiliate_deals": 1797498019.3853369,
+    "telegraph": 1797498019.3853369,
+    "stars_paid_media": 1797498019.3853369,
+    "wordpress": 1797498019.3853369,
+    "buttondown": 1797498042.000195,
+    "star_subscriptions": 1797498042.000195,
+    "suggested_posts": 1797498042.000195,
+    "ads_revenue": 1797498042.000195,
+    "teepublic": 1797498042.000195,
+    "itchio": 1797498042.000195,
+    "apify": 1797498075.9049895,
+    "rapidapi": 1797498075.9049895,
+    "github_sponsors": 1797498075.9049895,
+    "mini_app": 1797498075.9049895
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+<<<<<<< Updated upstream
+    "topic": "Semiconductor and AI Revolution - Press Information Bureau",
+    "until": 1797519632.0095725,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 09:21",
+    "spent": 2,
+    "queue_posts": 0,
+    "bank_posts": 6
+=======
+    "topic": "What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT? - Al Jazeera",
+    "until": 1797520430.6859214,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 09:24",
+    "spent": 2,
+    "queue_posts": 0,
+    "bank_posts": 3
+>>>>>>> Stashed changes
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+}

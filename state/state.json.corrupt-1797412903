@@ -1,0 +1,89 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+  "last_run": {
+    "devto": 1797408585.0175016,
+    "bluesky": 1797408585.0175016,
+    "mastodon": 1797408585.0175016,
+    "nostr": 1797408585.0175016,
+    "hashnode": 1797408585.0175016,
+    "pinterest": 1797408585.0175016,
+    "medium": 1797408612.1095722,
+    "telegram_channel": 1797408612.1095722,
+    "affiliate_deals": 1797408612.1095722,
+    "telegraph": 1797408612.1095722,
+    "stars_paid_media": 1797408612.1095722,
+    "wordpress": 1797408612.1095722,
+    "buttondown": 1797408631.9685478,
+    "star_subscriptions": 1797408631.9685478,
+    "suggested_posts": 1797408631.9685478,
+    "ads_revenue": 1797408631.9685478,
+    "teepublic": 1797408631.9685478,
+    "itchio": 1797408631.9685478,
+    "apify": 1797408653.6719303,
+    "rapidapi": 1797408653.6719303,
+    "github_sponsors": 1797408653.6719303,
+    "mini_app": 1797408653.6719303,
+    "report": 1797409564.0076663,
+    "social": 1797409564.0076663,
+    "article": 1797409564.0076663
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp - Reuters",
+    "until": 1797430445.8840125,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest"
+    ]
+  },
+  "warmup": {
+<<<<<<< Updated upstream
+    "last_run": "2026-12-16 09:14",
+    "spent": 1,
+=======
+    "last_run": "2026-12-16 09:21",
+    "spent": 0,
+>>>>>>> Stashed changes
+    "queue_posts": 0,
+    "bank_posts": 2
+  },
+  "posting_pause": false,
+  "initial_fill_done": true,
+  "today": {
+    "date": "2026-12-16",
+    "counts": {
+      "report": 1,
+      "social": 1,
+      "article": 1
+    },
+    "posted": {
+      "social": 1,
+      "article": 1
+    },
+    "failed": {},
+    "draft": {},
+    "last_link": {
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4rk7j5kfz26"
+    },
+    "last_result_ts": {
+      "social": "2026-12-16T08:27:18Z",
+      "article": "2026-12-16T08:29:58Z"
+    }
+  },
+  "heartbeat": 1797409558.7411673,
+  "pending_reminders": {},
+  "content_hashes": {
+    "social": [
+      "23c4a58ec6ded766"
+    ],
+    "article": [
+      "cb786311dda4cafe",
+      "66f33b09ee835380"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+batch designs: AI use is accelerating. So is the gap between companies. - O | Wipro’s AI Proof Research: AI Moves Beyond Pilots, Enterpris | UK’s CMA orders WhatsApp to allow other AI agents after it b | Why We Will Not Publish AI Writing - The New Atlantis

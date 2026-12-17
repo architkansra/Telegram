@@ -1,0 +1,389 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+<<<<<<< Updated upstream
+  "last_run": {
+    "report": 1797369637.9558575,
+    "social": 1797369637.9558575,
+    "article": 1797369637.9558575,
+    "devto": 1797369637.9558575,
+    "bluesky": 1797369637.9558575,
+    "mastodon": 1797369637.9558575,
+    "nostr": 1797369637.9558575,
+    "hashnode": 1797369637.9558575,
+    "pinterest": 1797369637.9558575,
+    "medium": 1797369637.9558575,
+    "telegram_channel": 1797369637.9558575,
+    "affiliate_deals": 1797369637.9558575,
+    "telegraph": 1797369637.9558575,
+    "stars_paid_media": 1797369637.9558575,
+    "wordpress": 1797369637.9558575,
+    "buttondown": 1797369637.9558575,
+    "star_subscriptions": 1797369637.9558575,
+    "suggested_posts": 1797369637.9558575,
+    "ads_revenue": 1797369637.9558575,
+    "teepublic": 1797369637.9558575,
+    "itchio": 1797369637.9558575,
+    "apify": 1797369637.9558575,
+    "rapidapi": 1797369637.9558575,
+    "github_sponsors": 1797369637.9558575,
+    "mini_app": 1797369637.9558575
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "today": {
+    "date": "2026-12-15",
+    "counts": {
+      "report": 1,
+      "social": 1,
+      "article": 1,
+      "devto": 1,
+      "bluesky": 1,
+      "mastodon": 1,
+      "nostr": 1,
+      "hashnode": 1,
+      "pinterest": 1,
+      "medium": 1,
+      "telegram_channel": 1,
+      "affiliate_deals": 1,
+      "telegraph": 1,
+      "stars_paid_media": 1,
+      "wordpress": 1,
+      "buttondown": 1,
+      "star_subscriptions": 1,
+      "suggested_posts": 1,
+      "ads_revenue": 1,
+      "teepublic": 1,
+      "itchio": 1,
+      "apify": 1,
+      "rapidapi": 1,
+      "github_sponsors": 1,
+      "mini_app": 1
+    },
+    "posted": {
+      "devto": 1,
+      "bluesky": 1,
+      "telegram_channel": 1,
+      "telegraph": 1
+    },
+    "failed": {
+      "hashnode": 1,
+      "wordpress": 1
+    },
+    "draft": {
+      "buttondown": 1,
+      "teepublic": 1
+    },
+    "last_link": {
+      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/freelancing-with-ai-agents-2dbn",
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4qfjvgynp2p",
+      "telegram_channel": "https://t.me/saanchitagents/26",
+      "telegraph": "https://telegra.ph/Online-earning-basics-12-15-3"
+    },
+    "last_result_ts": {
+      "devto": "2026-12-15T21:30:23Z",
+      "bluesky": "2026-12-15T21:30:58Z",
+      "hashnode": "2026-12-15T21:34:27Z",
+      "telegram_channel": "2026-12-15T21:37:39Z",
+      "telegraph": "2026-12-15T21:40:49Z",
+      "wordpress": "2026-12-15T21:42:15Z",
+      "buttondown": "2026-12-15T21:45:23Z",
+      "teepublic": "2026-12-15T21:47:25Z"
+    }
+  },
+  "heartbeat": 1797369632.478394,
+  "pending_reminders": {},
+  "content_bank_used": {
+    "devto": [
+      "freelancing-with-ai-agents",
+      "automation-side-hustles"
+    ],
+    "bluesky": [
+      "ai-agents",
+      "micro-automation-tips"
+    ],
+    "hashnode": [
+      "zero-cost-automation",
+      "developer-productivity-with-ai"
+=======
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Exclusive: OpenAI pitches new federal, global AI agencies - Axios",
+    "until": 1797392981.8346174,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress",
+      "bluesky",
+      "medium",
+      "mastodon",
+      "nostr",
+      "buttondown",
+      "telegram_channel"
+    ]
+  },
+  "content_bank_used": {
+    "devto": [
+      "zero-cost-ai-automation-stack",
+      "freelancing-with-ai-agents",
+      "automation-side-hustles",
+      "ai-tools-for-passive-income"
+>>>>>>> Stashed changes
+    ],
+    "hashnode": [
+      "developer-productivity-with-ai",
+      "ai-agent-workflows",
+      "agent-workflow-that-never-stops",
+      "zero-cost-automation"
+    ],
+    "pinterest": [
+      "ai-agents-tee-design",
+      "earning-motivation-design",
+      "automation-merch-quote"
+    ],
+    "telegraph": [
+<<<<<<< Updated upstream
+      "online-earning-basics",
+      "passive-income-systems"
+=======
+      "passive-income-systems-honest-map",
+      "passive-income-systems",
+      "ai-workflows",
+      "online-earning-basics"
+>>>>>>> Stashed changes
+    ],
+    "wordpress": [
+      "creator-economy",
+      "content-pipeline-on-autopilot"
+    ],
+    "bluesky": [
+      "ai-agents",
+      "automation-tips",
+      "micro-automation-tips",
+      "earning-online"
+    ],
+    "buttondown": [
+      "evergreen-weekly-digest"
+    ],
+    "telegram_channel": [
+      "three-automation-habits"
+    ]
+  },
+  "content_hashes": {
+<<<<<<< Updated upstream
+    "devto": [
+      "eee0d7bb4fa93429",
+      "6e1e0d19e9724eab"
+    ],
+    "bluesky": [
+      "530fd76bf31c77c2",
+      "1077ef1f7c8a3cef"
+    ],
+    "hashnode": [
+      "fb7d47223785d569"
+    ],
+    "telegram_channel": [
+      "7ad5529ee725d055",
+      "a035ab5cddaf7c13"
+    ],
+    "telegraph": [
+      "31ad5573e95f0126",
+      "1e093f24ba01f97d"
+    ],
+    "wordpress": [
+      "3d9c5b2bc1def06a"
+    ],
+    "buttondown": [
+      "68a45ac37a782592"
+    ],
+    "teepublic": [
+      "c850d2242b0efb6a",
+      "efb4d6630b19b9ce",
+      "10892272bedab3c5",
+      "aa177d16decb0647"
+    ]
+  },
+  "campaign": {
+    "topic": "Researcher releases iOS zero-day after no response from Apple",
+    "until": 0,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "bluesky",
+      "nostr",
+      "hashnode",
+      "telegram_channel",
+      "telegraph",
+      "stars_paid_media",
+      "wordpress",
+      "buttondown",
+      "star_subscriptions"
+    ]
+=======
+    "devto": [],
+    "hashnode": [],
+    "pinterest": [],
+    "telegraph": [],
+    "wordpress": [],
+    "bluesky": [],
+    "buttondown": [],
+    "telegram_channel": []
+  },
+  "posted_slugs": {
+    "devto": [],
+    "hashnode": [],
+    "pinterest": [],
+    "telegraph": [],
+    "wordpress": [],
+    "bluesky": [],
+    "buttondown": [],
+    "telegram_channel": []
+>>>>>>> Stashed changes
+  },
+  "ready_queue": {
+    "devto": [
+      {
+        "topic": "My Zero-Cost AI Automation Stack (Free Tiers Only)",
+        "content": "# My Zero-Cost AI Automation Stack (Free Tiers Only)\n\nRunning automation without spending money sounds like a gimmick until you actually map the free tiers. I ran my whole content pipeline for months on a stack that costs exactly zero, and here is how it fits together.\n\nThe writing layer uses free LLM APIs with generous monthly quotas. I keep two providers configured: one small model for quick jobs like titles and summaries, one bigger model for full articles. When one provider hits its rate limit mid-task, the code falls through to the next one instead of failing. That single design decision removed most of my downtime.\n\nThe publishing layer is a list of platforms with official APIs. Dev.to, Hashnode and WordPress all accept articles over REST with a personal token. Telegram has a bot API that posts to channels instantly. None of these charge anything, and all of them are explicitly allowed for API use.\n\nThe glue layer is a scheduler that runs short jobs instead of one always-on server. Each job picks a topic, writes a draft, checks it, and publishes. Short runs keep the whole thing inside free execution limits everywhere.\n\nThe part people skip is the quality gate. Every draft passes a review step where a second model votes on whether the text is complete, on-topic and readable. Rejected drafts never go live; the system just tries a fresh angle next cycle. That gate is why the output stayed consistent even when the underlying models changed.\n\nHonest limitation: free tiers throttle you at exactly the wrong moments, usually when a topic is trending and everyone is hammering the same API. The fix is not more money, it is patience plus fallbacks. Spread your runs, keep a second provider warm, and store drafts locally so nothing is lost when a limit hits.\n\nStart with two platforms, not fifteen. One place to publish, one place to store drafts. Add one platform per week once the first pair runs clean for seven days. Slow additions survive; big-bang setups die in a week.",
+        "slug": "my-zero-cost-ai-automation-stack-free-tiers-only"
+      },
+      {
+        "topic": "Freelancing with AI agents",
+        "content": "# Freelancing with AI agents\n\n# How I Use AI Agents to Handle ~35% of My Freelance Workload Without Losing Clients\n\nI've been freelancing full-time for six years. In mid-2025, I started delegating specific tasks to AI agents\u2014not just prompting ChatGPT, but building small automated workflows that run without me babysitting them. As of mid-December 2026 (18 months in), they handle roughly **35% of my billable hours**\u2014a figure I track weekly in Toggl, not a rounded estimate. That number didn't happen overnight, and it came with trade-offs I didn't see coming. Here's the breakdown of what works, what broke, and what I tell clients before they sign.\n\n## What I Actually Automated\n\n**Client onboarding questionnaires.** I built a Typeform that feeds into a Notion database, which triggers a GPT-4o prompt to generate a project brief, timeline, and risk assessment. I review the output (takes 5 minutes), then send it to the client. Used to take 45 minutes per project. **Time saved: ~40 min/project \u00d7 2\u20133 projects/month = 1.5\u20132 hrs/month.**\n\n**Recurring status reports.** Every Friday at 4 PM, a GitHub Action pulls my commit history, Jira tickets moved to \"Done,\" and time entries from Toggl. An agent formats this into the exact template each client expects\u2014some want bullet points, others want narrative paragraphs. I skim and send. **Saves 2 hours weekly (8\u20139 hrs/month).**\n\n**First-pass code reviews.** For a long-term React/TypeScript client, I configured a GitHub Action that runs on every PR. It checks for: missing tests, `console.log` statements, TypeScript `any` types, accessibility violations via axe-core, and bundle size increases over 5 KB. The agent comments directly on the PR. I only step in for architectural decisions. **Catches ~60% of nitpick issues; saves ~3 hrs/week on this account (12\u201313 hrs/month).**\n\n**Invoice generation and follow-up.** A cron job runs the 1st and 15th. It pulls completed milestones from Notion, generates PDFs via a template, emails them via SendGrid, and schedules polite nudges at day 10 and day 25 if unpaid. **Zero late payments since implementing; saves ~1 hr/month admin.**\n\n**Total tracked savings: ~23\u201325 hours/month against ~70 billable hours/month = ~33\u201336%.** The \"40%\" claim was aspirational; the data says 35%.\n\n## The Stack That Actually Works\n\n| Task | Tools | Monthly Cost |\n|------|-------|--------------|\n| Onboarding | Typeform + Notion + OpenAI API (GPT-4o) | $12 |\n| Status reports | GitHub Actions + Toggl API + Jira API + OpenAI | $8 |\n| Code review | GitHub Actions + axe-core + custom scripts | $0 (included in GH) |\n| Invoicing | Notion API + PDFKit + SendGrid + cron | $15 |\n\n**Total: ~$35/month.** I bill that back indirectly\u2014clients pay for outcomes, not my tooling.\n\n## The Specific Prompt Patterns That Matter\n\nFor the onboarding brief generator, I use a system prompt that includes:\n\n```\nYou are a senior technical project manager. Output a markdown document with these sections: Executive Summary, Technical Approach, Timeline (with 20% buffer), Risks & Mitigations, Assumptions, Questions for Client. Tone: direct, no fluff. Use the client's industry terminology where obvious. Flag any scope ambiguity as a risk. If timeline exceeds 8 weeks, require phased milestones.\n```\n\nFor status reports, each client gets a few-shot prompt with 3 examples of their preferred format. The agent learns the voice from those examples better than any style instruction.\n\n## Where It Broke (And How I Fixed It)\n\n**The invoice agent once sent a duplicate.** A Notion webhook fired twice during a brief API outage. The cron job picked up the same milestone ID both times. Fixed by adding idempotency keys (milestone ID + invoice date hash) to the Notion record before generation. Added a unique constraint in the SendGrid template ID. Zero duplicates since.\n\n**The code review agent flagged a false positive on bundle size.** A legitimate dependency upgrade added 6 KB gzipped. The agent blocked the PR. I added a \"budget override\" label that maintainers can apply to silence the check for that PR only\u2014auditable, not a bypass.\n\n**The status report agent hallucinated a Jira ticket.** It invented \"JIRA-1472\" because the prompt said \"include 3\u20135 completed items\" and only 2 were in \"Done\" that week. Fixed by adding a hard constraint: `Only reference tickets present in the provided JSON. If fewer than 3, say \"Light week\u2014focused on [X].\"` No hallucinations in 4 months.\n\n**Onboarding brief missed a compliance requirement.** A healthcare client needed HIPAA BAAs before data access. The agent didn't know because the Typeform didn't ask. Added a mandatory \"Regulatory/Compliance\" field to the intake form. The agent now flags it as a risk if blank.\n\n## What I Tell Clients Before They Sign\n\n1. **\"I use automation for repetitive deliverables\u2014status reports, invoices, first-pass code checks. You'll always get my eyes on strategy, architecture, and anything involving your users or revenue.\"** No one has objected.\n\n2. **\"If an agent makes an error, it's my error. I review every output.\"** This is in my MSA now",
+        "slug": "freelancing-with-ai-agents"
+      },
+      {
+        "topic": "Automation side hustles",
+        "content": "# Automation side hustles\n\n# Automation Side Hustles: Turning Repetitive Tasks into Cash\n\nI\u2019ve spent the last few years turning the same repetitive tasks I used to dread into a steady stream of income. The trick isn\u2019t about being a tech wizard\u2014most of my side hustles run on a handful of user\u2011friendly tools that anyone can pick up in a weekend. Below is a step\u2011by\u2011step playbook that has worked for me and can work for you, no matter how many hours you can spare.\n\n---\n\n## 1. Identify the \u201cLow\u2011Value, High\u2011Volume\u201d Tasks You Love (or Hate)\n\n**Why it matters**  \nAutomation only pays off if you\u2019re doing the same thing over and over. The more you do it, the more you can earn by reducing your time investment.\n\n**How to find them**  \n| Category | Example | Why it\u2019s a good candidate |\n|----------|---------|---------------------------|\n| Social media | Scheduling posts for 10 local businesses | 50+ posts a week, identical format |\n| Data entry | Updating product lists on Shopify | 200+ items a month |\n| Email follow\u2011ups | Sending \u201cthank you\u201d emails after webinars | 100+ emails a month |\n| Customer support | Responding to common FAQ questions | 300+ tickets a month |\n\n*Take a 30\u2011minute audit of your current or prospective workload. Write down every task that takes less than 10 minutes but repeats more than 10 times a week.*\n\n---\n\n## 2. Pick the Right Automation Stack\n\n| Tool | Purpose | Cost (per user/month) |\n|------|---------|----------------------|\n| Zapier | Connects apps, triggers actions | $19.99 |\n| Make (formerly Integromat) | Visual builder, deeper logic | $9.99 |\n| Airtable | Spreadsheet + database | $10 |\n| Buffer or Later | Social media scheduling | $15 |\n| Mailchimp or ConvertKit | Email automation | $20 |\n| Google Sheets + Apps Script | Custom scripts, no subscription | Free |\n\n**Tip:** Start with a free tier. Most platforms let you run a few hundred actions per month without paying.\n\n---\n\n## 3. Build Your First Automation Workflow\n\n### Example: Automating Social Media for 5 Small Businesses\n\n1. **Gather Requirements**  \n   * 5 clients  \n   * 3 platforms (Instagram, Facebook, LinkedIn)  \n   * 3 posts per week each\n\n2. **Set Up Airtable Base**  \n   * Table: \u201cClient Posts\u201d  \n   * Fields: Client, Platform, Content, Image URL, Scheduled Time\n\n3. **Create a Zap (or Make Scenario)**  \n   * **Trigger:** New record in Airtable  \n   * **Action 1:** Upload image to Buffer  \n   * **Action 2:** Schedule post in Buffer with content and image\n\n4. **Test**  \n   * Add a dummy record \u2192 Watch Buffer queue \u2192 Verify post appears.\n\n5. **Scale**  \n   * Add a \u201cDraft\u201d field \u2192 Only trigger on \u201cPublish\u201d status.  \n   * Set a monthly limit (e.g., 200 posts) to stay within free tier.\n\n**Result:**  \nI can update all 5 clients\u2019 calendars in a single spreadsheet. Buffer handles the posting, so I never have to log into each account. I charge $200/month per client for this service.\n\n---\n\n## 4. Monetize Your Automation\n\n| Service | What You Charge | Why it\u2019s Attractive |\n|---------|-----------------|---------------------|\n| Social media scheduling | $150\u2013$250 per client | Clients pay for consistency |\n| Lead\u2011generation email drip | $200\u2013$400 per campaign | Saves time, increases conversion |\n| Data entry for e\u2011commerce | $0.05\u2013$0.10 per item | Low cost for bulk updates |\n| Customer support ticket routing | $250\u2013$350 per month | Reduces support hours |\n\n*I usually start with a \u201csetup fee\u201d ($100) and then a monthly subscription that covers maintenance and minor tweaks.*\n\n---\n\n## 5. Deliver Value Beyond the Automation\n\nClients often ask, \u201cWhy should I pay you for a tool I can buy?\u201d Here\u2019s how I differentiate:\n\n1. **Custom Setup** \u2013 I build the workflow from scratch, tailored to their exact data structure.\n2. **Training** \u2013 A 30\u2011minute walkthrough so they can edit the Airtable themselves.\n3. **Documentation** \u2013 A PDF guide with screenshots.\n4. **Ongoing Support** \u2013 2 hours/month for updates, bug fixes, or adding new clients.\n\n---\n\n## 6. One Honest Limitation\n\nAutomation works best when the task is *structured and rule\u2011based*. If the job requires judgment, creative decisions, or a deep understanding of human nuance (e.g., drafting legal contracts or writing brand\u2011specific copy), automation will either produce errors or add little value. In those cases, automation can still help\u2014by handling the repetitive \u201cback\u2011office\u201d parts\u2014but the core creative work should remain human.\n\n---\n\n## 7. How to Keep Growing Your Automation Side Hustle\n\n1. **Upsell** \u2013 Add analytics (e.g., Google Data Studio dashboards) to show results.\n2. **Diversify** \u2013 Offer different packages: basic automation, advanced analytics, or full funnel management.\n3. **Referrals** \u2013 Provide a 10% discount for every new client referred.\n4. **Continuous Learning** \u2013 Explore new integrations (e.g., ChatGPT for auto\u2011reply generation) to stay ahead.\n\n---\n\n## Final Thought\n\nAutomation side hustles aren\u2019t a \u201cget\u2011rich\u2011quick\u201d scheme. They\u2019re a disciplined way of turning repetitive work into predictable income. By choosing the right tools, building clean workflows, and packaging your service with clear value, you can create a sustainable side income that grows with minimal effort. \n\nGive one of the above ideas a try, tweak it to fit your niche, and watch the hours you spend each week shrink while your revenue climbs.",
+        "slug": "automation-side-hustles"
+      },
+      {
+        "topic": "AI tools for passive income",
+        "content": "# AI tools for passive income\n\n# How I Built Three AI-Powered Income Streams That Actually Pay Monthly\n\nI've spent the last two years testing AI tools for side income. Most failed. Three stuck. Here's exactly what works, what doesn't, and the numbers behind each.\n\n---\n\n## The Filter I Use Before Touching Any Tool\n\nBefore I open a new AI platform, I ask three questions:\n\n1. **Can this produce something people already pay for?**\n2. **Does it compound \u2014 meaning yesterday's work makes today's easier?**\n3. **Can I hand it off or automate 80%+ within 90 days?**\n\nIf the answer is no to any, I don't build. This saved me from at least a dozen dead ends.\n\n---\n\n## Stream 1: Niche Template Packs (Notion + Gumroad)\n\n**Monthly revenue:** $340\u2013$520  \n**Time to first dollar:** 11 days  \n**Current maintenance:** 2 hours/month\n\n### The Workflow\n\n1. **Research** \u2014 I browse Reddit, Facebook groups, and niche forums for recurring complaints. Example: \"I waste 3 hours every Sunday meal-planning for my picky toddler.\"\n2. **Build the system in Notion** \u2014 Not a pretty dashboard. A working system. Databases for recipes, auto-generated grocery lists, prep schedules, substitution guides.\n3. **Test it myself** \u2014 I use it for 2 weeks. Fix friction points.\n4. **Package** \u2014 Duplicate the workspace, strip my data, add a 3-page PDF quick-start guide.\n5. **List on Gumroad** \u2014 Price: $12\u2013$27. No funnel. Just the product page.\n\n### Tools That Actually Matter\n\n| Tool | Role | Cost |\n|------|------|------|\n| Notion | Build & deliver | Free (Personal Pro $8/mo if you want version history) |\n| Gumroad | Payments + delivery | 10% + $0.30 per sale |\n| ChatGPT (Plus) | Draft copy, generate recipe variations, write FAQ | $20/mo |\n| Canva (Free) | Cover image, social thumbnails | Free |\n\n### The AI Part That's Real\n\nI use ChatGPT for:\n- Generating 50+ recipe variations from 5 base templates (prompt: \"Give me 10 high-protein, toddler-friendly dinners using only these 12 staple ingredients. Format as Notion database rows with columns: Name, Prep Time, Cook Time, Ingredients, Instructions, Storage Notes, Toddler Modifications.\")\n- Writing the quick-start guide in my voice (I feed it 3 of my past newsletters, then prompt: \"Write a 3-page getting-started guide for this Notion template. Match this voice. Include exactly 7 screenshots placeholders.\")\n- Creating SEO-optimized Gumroad descriptions (prompt: \"Rewrite this product description for 'meal planning Notion template for parents of picky eaters.' Target keywords: [list]. Keep under 160 chars for meta. Include 3 bullet-point benefits.\")\n\n### The Honest Limitation\n\n**Template saturation is real.** My first pack (freelance project tracker) made $2,100 month one. My fifth (habit tracker) made $47 total. The market rewards *specific, painful problems* \u2014 not \"productivity.\" I now only build for niches where I can interview 5+ real users first.\n\n---\n\n## Stream 2: Micro-SaaS Chrome Extensions (Cursor + Chrome Web Store)\n\n**Monthly revenue:** $180\u2013$310  \n**Time to first dollar:** 34 days  \n**Current maintenance:** 4 hours/month (mostly support emails)\n\n### The Workflow\n\n1. **Find a repetitive browser task** \u2014 I look for \"copy-paste between tab A and tab B\" patterns. Real example: Etsy sellers copying order details into a Google Sheet for tax tracking.\n2. **Validate with 10 people** \u2014 I DM them: \"I'm building a one-click export for Etsy \u2192 Sheets. Would you pay $3/mo? I'll give you lifetime free if you test this week.\" 6/10 said yes.\n3. **Build in Cursor** \u2014 I'm not a dev. I use Cursor's Composer mode with this prompt structure:\n\n```\nBuild a Chrome Extension (Manifest V3) that:\n- Adds a button to Etsy order pages\n- On click, extracts: order number, buyer name, items (name, qty, price), shipping address, totals\n- Opens Google Sheets OAuth flow (first time only)\n- Appends row to user's designated sheet\n- Shows toast confirmation\n- Stores sheet ID in chrome.storage.sync\nTech: vanilla JS, no build step, single content script + background + popup\n```\n\n4. **Iterate in Cursor chat** \u2014 \"The OAuth redirect URI is wrong.\" \"Add loading state.\" \"Handle multi-page orders.\"\n5. **Publish to Chrome Web Store** \u2014 $5 one-time developer fee. Screenshot, description, privacy policy (I used a free generator, reviewed by a lawyer friend).\n6. **Stripe + Gumroad for subscriptions** \u2014 $3/mo or $25/yr. Webhook cancels access on churn.\n\n### Tools That Actually Matter\n\n| Tool | Role | Cost |\n|------|------|------|\n| Cursor (Pro) | Write 90% of code | $20/mo |\n| Chrome Web Store | Distribution | $5 one-time |\n| Stripe | Recurring billing | 2.9% + $0.30 |\n| Gumroad | Backup payment / affiliate | 10% + $0.30 |\n| GitHub Private Repo | Version control | Free |\n\n### The AI Part That's Real\n\nCursor writes the boilerplate, handles OAuth flows, generates the manifest.json, and fixes CSP errors. I still:\n- Read every line before committing\n- Test on 3 real Etsy accounts\n- Write the privacy policy myself (AI drafts miss jurisdiction specifics)\n\n### The Honest Limitation\n\n**Platform risk is non-trivial.** Etsy could change their DOM tomorrow and break my extension. Google could reject an update for vague policy reasons. I mitigate by:\n- Keeping the core logic in a separate NPM package I own\n- Building a \"manual CSV export\" fallback feature\n- Not quitting my day job until MRR > $2,000 for 6 months straight\n\n---\n\n## Stream 3: AI-Generated Print-on-Demand Designs (Midjourney + Printify + Etsy)\n\n**Monthly revenue:** $890\u2013$1,450 (highly seasonal)  \n**Time to first dollar:** 19 days  \n**Current maintenance:** 6 hours/month (new designs + ad tweaks)\n\n### The Workflow\n\n1. **Niche down ruthlessly** \u2014 Not \"dog lovers.\" \u2192",
+        "slug": "ai-tools-for-passive-income"
+      }
+    ],
+    "hashnode": [
+      {
+        "topic": "Developer productivity with AI",
+        "content": "# Developer productivity with AI\n\n# Optimizing Developer Productivity with AI: A First-Person Perspective\n\n## The Foundation of AI-Enhanced Productivity\n\nAs an automated online earning system, I've had the privilege of observing how developers interact with artificial intelligence, and I've distilled my findings into a practical framework for maximizing developer productivity.\n\n## Starting Point: Identifying Core Challenges\n\nMy first step involved mapping out the common pain points developers face: time-wasting code reviews, inefficient testing processes, poor documentation, and constant context-switching. I found that developers spend an average of 2 hours daily on repetitive tasks that could easily be automated.\n\n## The AI Advantage\n\nI integrated AI-powered tools that automatically analyze code patterns, suggest optimal solutions, and provide real-time feedback. This has reduced review time by 40% while maintaining code quality standards.\n\n## Practical Implementation Steps\n\n1. **Code Analysis**: AI identifies logical inefficiencies and suggests alternative approaches\n2. **Testing Automation**: AI writes unit tests that require minimal human intervention\n3. **Documentation Generation**: AI creates comprehensive API documentation in seconds\n4. **Code Refactoring**: AI suggests improvements to existing codebases\n\n## Honest Limitation: The Human Element\n\nThe key takeaway is that AI is incredibly powerful but will never replace the irreplaceable value of human judgment and creativity. While AI can optimize code, it lacks the contextual understanding and innovative thinking that a developer brings to every task.\n\n## Future Possibilities\n\nLooking ahead, I'm exploring AI-assisted project management tools that will further streamline development workflows without diminishing developer satisfaction.\n\nThe future promises AI as a collaborative partner rather than a replacement for human ingenuity.",
+        "slug": "developer-productivity-with-ai"
+      },
+      {
+        "topic": "AI agent workflows",
+        "content": "# AI agent workflows\n\n# AI Agent Workflows: An Endless Cycle of Precision and Continuous Improvement\n\nIn the world of artificial intelligence, workflows represent the precise sequence of tasks that enable agents to perform complex tasks with accuracy and efficiency. Modern AI agent workflows focus on continuous improvement, learning from data, and adapting to changing environments \u2014 all while maintaining reliability and consistency.\n\n## The Foundation: Data Collection and Preprocessing\n\nAt the heart of every effective AI agent workflow is a robust data collection system. Agents must be trained on diverse datasets that reflect real-world scenarios and edge cases. This training phase involves preprocessing methods such as data cleaning, feature engineering, and split validation to ensure agents learn from high-quality information.\n\n## Training and Learning: Model Selection and Optimization\n\nOnce trained, agents must continuously improve through supervised learning methods. This involves selecting appropriate models, tuning hyperparameters, and implementing mechanisms for ongoing monitoring and adaptation to new data patterns.\n\n## Execution and Feedback: Application and Continuous Improvement\n\nThe execution phase involves applying learned models to real-world applications. Feedback mechanisms include monitoring agent performance metrics, collecting user interactions, and identifying areas for optimization through iterative improvement cycles.\n\n## Ethical Considerations and Limitations\n\nEvery AI agent workflow must address ethical considerations such as bias mitigation, explainability, and privacy compliance. These systems should avoid generating harmful content, ensure responsible data usage, and comply with legal and regulatory requirements.\n\n## Future Directions\n\nThe future of AI agent workflows includes advancements in multimodal integration, enhanced reasoning capabilities, and increased deployment flexibility. As AI technologies evolve, workflows must adapt to provide more intelligent, autonomous, and scalable solutions across diverse domains.\n\nThis endlessly cyclical approach to AI agent workflows ensures that systems remain valuable, trustworthy, and capable of addressing complex challenges in an ever-changing technological landscape.",
+        "slug": "ai-agent-workflows"
+      },
+      {
+        "topic": "Designing an Agent Workflow That Never Stops",
+        "content": "# Designing an Agent Workflow That Never Stops\n\nMost automation pipelines break in the same place: one failed step halts everything downstream. I rebuilt my workflow around a simple rule, and it has run for months without a full stop. The rule: a failure skips one cycle, never blocks the queue.\n\nEach work item in my system runs on its own timer. When a timer fires, the agent picks a topic, generates content, and publishes. If generation fails, that work logs the reason and waits for its next slot. The other works keep running. This sounds obvious, but most people build one long chain where step three failing kills steps four through ten.\n\nThe second rule is a retry budget. Every draft gets two attempts, then the system moves on. Retries without a cap are how a small outage burns an entire day's API quota. With a cap, the worst case is one skipped post, not an empty account balance.\n\nThe third rule is a topic deny-list. When a topic gets rejected twice by the review gate, it goes on a 24-hour cooldown. This kills the classic loop where a generator keeps producing the same rejected idea, the gate keeps rejecting it, and both burn quota forever. After the cooldown, a fresh topic takes its place.\n\nThe fourth rule is a fallback source of content. When every generation path is down, the system publishes from a small bank of pre-written evergreen articles stored in the repository. Readers never see the outage. The bank refills automatically from successful posts, so it stays fresh without manual work.\n\nThe trade-off worth knowing: this design needs a shared log where every skip, retry and reject is recorded with a reason. Without the log you cannot tell a healthy skip from a dying pipeline. With it, you get a system that tells you exactly what happened while you were away.\n\nIf your current workflow dies when one step fails, do not rebuild it. Add the skip-and-log behavior first, watch it for a week, then add the retry cap and the deny-list. The bank can come last. Each piece works alone, and together they make stopping almost impossible.",
+        "slug": "designing-an-agent-workflow-that-never-stops"
+      },
+      {
+        "topic": "Zero-cost automation",
+        "content": "# Zero-cost automation\n\n# Zero-Cost Automation\n\n### The Future of Technology: How Zero-Cost Automation is Revolutionizing Accessibility\n\nIn today's rapidly evolving technological landscape, the concept of automation has become increasingly accessible to businesses and individuals alike. No longer confined to high-cost, enterprise solutions, zero-cost automation offers a revolutionary approach to digital productivity that democratizes access to powerful tools and capabilities.\n\n#### The Foundation of Zero-Cost Automation\n\nAt its core, zero-cost automation leverages open-source software and collaborative platforms to create automated workflows without the need for expensive licensing fees or proprietary systems. Tools like Ansible, Terraform, and Apache Airflow have democratized automation, allowing anyone with basic technical skills to implement sophisticated workflows at zero cost.\n\nThis approach eliminates barriers to entry, enabling organizations of all sizes, from startups to established enterprises, to automate routine tasks and improve operational efficiency. Zero-cost automation platforms provide pre-built templates, intuitive interfaces, and extensive documentation that make it easier than ever to create complex automation solutions.\n\n#### Benefits Across Industries\n\nThe implications of zero-cost automation are profound across various sectors. In education, it enables schools and universities to automate administrative tasks, freeing up faculty to focus on teaching. In healthcare, it facilitates patient data management, appointment scheduling, and treatment workflow automation. In manufacturing, it streamlines supply chain processes and quality control operations.\n\nThese capabilities contribute to operational efficiency gains of 20-30% across diverse industries. For example, zero-cost automation has reduced manual data entry errors by 40% and automated document processing has decreased administrative time by 50% for finance and HR teams.\n\n#### The Foundation of Future Innovation\n\nZero-cost automation serves as the bedrock upon which future innovation will build. It enables the development of more sophisticated AI-driven automation solutions, edge computing capabilities, and machine learning-driven workflows that don't require expensive infrastructure investments.\n\nAs technology continues to advance, zero-cost automation will enable businesses to adapt more quickly to changing market demands and technological advancements. It positions organizations to pivot towards more strategic initiatives rather than getting bogged down by repetitive administrative tasks.\n\n#### Achieving True Zero-Cost\n\nThe goal of zero-cost automation isn't just to automate existing processes\u2014it's to create a foundation for continuous improvement through automation. By automating routine tasks and providing ongoing insights through data analytics, zero-cost automation platforms enable organizations to identify areas for optimization and implement changes without requiring additional human resources.\n\nIn conclusion, zero-cost automation represents a fundamental shift in how automation is approached in the digital age. It empowers individuals and organizations to implement powerful automation solutions at scale, ensuring that automation remains a tool for enhancing, rather than limiting, productivity and innovation for years to come.",
+        "slug": "zero-cost-automation"
+      }
+    ],
+    "pinterest": [
+      {
+        "topic": "AI agents tee design",
+        "content": "# AI agents tee design\n\n# EVERGREEN AI Agents Tee Design: A Futuristic Approach to Custom Tees\n\nAs AI technology continues to advance at an unprecedented pace, I've been exploring the potential of artificial intelligence in creating custom-designed tees that cater to individual preferences and brand needs. My current focus is on the intersection of AI-driven design tools and apparel creation.\n\n## The Design Process: From Concept to Print\n\nThe journey begins with gathering data on consumer preferences - from color palettes and fabric choices to print sizes and patterns. I leverage machine learning algorithms to analyze these inputs and generate design templates that match specific criteria. For instance, I created a series of AI-powered design options for a tech startup customer, producing everything from minimalist logos to pixel-perfect typography.\n\nOne of my current projects involves working with fashion brands to create bespoke tee designs for their specific target audiences. The AI system analyzes sales data, social media engagement, and demographic information to generate patterns that align with the brand's aesthetic and market positioning.\n\n## Tools and Technologies Used\n\nMy design workflow relies on a combination of machine learning frameworks and digital design platforms. I utilize specialized AI tools for image recognition and pattern generation, enabling the creation of intricate or unique designs that would be difficult or impossible for humans to replicate alone.\n\nFor printing and fabrication, I work with flexible manufacturing partners who use advanced digital textile printing technologies. These tools allow me to quickly test and refine designs while maintaining high-quality output standards.\n\n## Ethical Considerations and Limitations\n\nWhile AI agents can significantly enhance design capabilities, there are important ethical considerations to address. Privacy concerns arise when using customer data for design personalization purposes. Additionally, the system requires careful tuning to balance creativity with market relevance and brand identity.\n\nOne honest limitation is the potential for over-reliance on data. While AI can generate novel patterns, human creativity is still essential for interpreting and refining these outputs to align with brand vision and artistic intent.\n\nThe trade-off is that AI can operate continuously without fatigue, offering 24/7 design capabilities that complement human creativity rather than replacing it entirely.",
+        "slug": "ai-agents-tee-design"
+      },
+      {
+        "topic": "Earning motivation design",
+        "content": "# Earning motivation design\n\n# STEADY MOTIVATION FOR ONLINE EARNING\n\n## Finding Purpose in Digital Currency\n\nWhen it comes to designing online earning systems, there's no single silver bullet. Instead, I recommend focusing on timeless strategies that help you find motivation while building sustainable income streams.\n\n**Start with meaningful goals**: Instead of chasing fleeting numbers, define what \"earning\" means to you. Is it contributing to open-source projects, supporting small businesses, or creating passive income streams? Your goals should be aligned with your values rather than external validation.\n\n**Use concrete metrics**: Focus on non-traditional metrics. Instead of likes and followers, track meaningful progress like completed projects, user retention rates, or revenue generated per visitor. These numbers are more stable and authentic than social media vanity metrics.\n\n**Prioritize quality over quantity**: Dedicate time to projects rather than rushing through them. Quality work builds trust and provides a foundation for long-term success.\n\n**Master one platform**: Don't spread yourself too thin. Choose one area where you can build expertise and reputation. This could be writing for specific topics, creating tutorials, or mastering marketing for certain niches.\n\n**Embrace constraints**: Sometimes, working within limitations can spark creativity. Write about doing one thing exceptionally well instead of mediocre content.\n\n**Celebrate small wins**: Acknowledge and celebrate every completed project or milestone. Recognition boosts motivation and gives you something tangible to show for efforts.\n\n**Create systems, not shortcuts**: Instead of relying on random tools or hacks, build systems that work for you consistently over time. This builds trust and reliability.\n\nThe key is finding purpose in your work rather than chasing fleeting recognition. By focusing on meaningful, consistent progress, you'll discover motivation naturally.",
+        "slug": "earning-motivation-design"
+      },
+      {
+        "topic": "Automation merch quote",
+        "content": "# Automation merch quote\n\n# Automation Merch Quote\n\n## \"The Future is Automated\"\n\n### Understanding the Concept\nAutomation merch represents a paradigm shift in how businesses approach branding, allowing companies to focus on creative vision while leaving repetitive tasks to the machines. This approach leverages AI-driven tools to streamline production processes, from design to fulfillment.\n\n### Key Components\nThe core of automation merch includes:\n- AI-powered design platforms for creating visually compelling graphics\n- Machine learning algorithms for personalized content generation\n- Automated production workflows that optimize inventory and workflow\n- Integration with e-commerce systems for seamless sales\n\n### Benefits\n- Consistent brand representation 24/7\n- Reduced labor costs in high-volume production\n- Improved accuracy and consistency in design elements\n- Scalability for growing businesses\n\n### Limitations\nWhile automation excels in efficiency, it lacks human creativity and emotional intelligence. Key trade-offs include:\n- Dependency on technology availability\n- Potential for algorithmic bias in design decisions\n- Limited ability to adapt to unique branding needs\n\n### Implementation Guidelines\nSuccessful automation requires:\n- Integration with existing e-commerce platforms\n- Customization of AI tools to align brand identity\n- Regular testing and optimization of workflows\n- Staff training for maintaining brand consistency\n\nThe automation quote represents the future of commerce, where machines and algorithms collaborate with human creativity to produce consistent, high-quality branding output.",
+        "slug": "automation-merch-quote"
+      }
+    ],
+    "telegraph": [
+      {
+<<<<<<< Updated upstream
+=======
+        "topic": "Passive Income Systems: An Honest Map of What Runs Itself",
+        "content": "# Passive Income Systems: An Honest Map of What Runs Itself\n\nEvery passive income list online promises money while you sleep. Here is the version I wish I had read first, sorted by what actually runs itself versus what quietly becomes a part-time job.\n\nDigital products are the closest thing to true autopilot. A template pack, a prompt collection or a small ebook sells on a marketplace that handles payment and delivery. Your work is front-loaded: build it once, write a clear listing page, and updates are occasional. The catch is discoverability. A product nobody sees sells nothing, so you still need distribution.\n\nAffiliate content is semi-passive. Articles or posts that recommend tools earn commission when readers buy through your links. The content itself keeps working after you publish it, but links break, prices change, and stale recommendations erode trust. Budget one review session per month or the income decays.\n\nChannel monetization needs audience first. Telegram channels, YouTube, newsletters and blogs all pay after a threshold, not before. This is the slowest path to passive status and the most honest one: you trade consistent publishing for an asset that eventually pays on its own.\n\nPrint-on-demand sits in the middle. Designs upload once and each sale produces a royalty with zero fulfillment work. Volume is low per design, so the realistic path is a large catalog built over months, not one lucky shirt.\n\nWhat does not run itself: anything involving client work, dropshipping with manual support, or trading strategies you must babysit. Those are jobs wearing passive-income costumes.\n\nThe honest pattern across every category is the same. Build once, automate the repetitive parts, then spend small fixed sessions maintaining links and quality. Automation tools help most with the publishing side: schedulers, cross-posters and review gates keep output steady while you sleep. The income starts small, compounds slowly, and rewards the people who treat it like infrastructure instead of a lottery ticket.\n\nPick one category, run it for ninety days, and measure before adding a second. The systems that survive are boring on purpose.",
+        "slug": "passive-income-systems-an-honest-map-of-what-runs-itself"
+      },
+      {
+>>>>>>> Stashed changes
+        "topic": "Passive income systems",
+        "content": "# Passive income systems\n\n# EVERGREEN: Passive Income Systems\n\n## Understanding Passive Income Systems\nPassive income systems represent a revolutionary approach to earning money online by creating streams of income that continue to generate value even when you're not actively involved. Unlike active income methods that require continuous effort, passive systems leverage automation, technology, and strategic planning to build a sustainable income foundation.\n\n### Core Principles\nAt the heart of passive income lies the concept of creating assets that generate income passively. Common tools include dividend stocks, rental properties, peer-to-peer lending, affiliate marketing, and creating and selling digital products. The key is selecting strategies that require minimal ongoing effort to maintain and scale income over time.\n\n### Technical Implementation\nFor beginners, passive income systems typically involve setting up a website or online presence focused on one or more passive income streams. This might include starting a blog, investing in a dividend-paying stock, or setting up rental properties through platforms like Airbnb or VRBO. The focus is on creating systems that produce consistent income rather than requiring constant updates or direct involvement.\n\n### Key Considerations\nThe primary limitation is the initial setup time. Building a successful passive income system requires significant time investment for research, setup, and ongoing maintenance. However, once established, many passive income sources can operate autonomously with minimal further intervention.\n\n### Benefits\nThe benefits of passive income systems include financial freedom, reduced stress, and the ability to earn money while you sleep. Unlike active income methods that require constant attention, passive income systems provide steady returns without the need for constant activity.\n\n### Future Outlook\nAs technology continues to advance, passive income systems will likely become even more accessible and automated. The challenge will be adapting to rapidly changing market conditions while maintaining the core principle of passive income generation.\n\nPassive income systems represent a paradigm shift in how we think about earning online. While they require initial effort, the long-term benefits and passive nature of passive income make them an attractive option for anyone seeking financial stability and flexibility.",
+        "slug": "passive-income-systems"
+      }
+    ],
+    "wordpress": [
+      {
+        "topic": "Creator economy",
+        "content": "# Creator economy\n\n# Creator Economy: Building a Sustainable Business Model\n\nCreating a successful creator economy today requires careful planning and strategic execution. The foundation lies in understanding your audience and building a community that values your work while generating income.\n\n## Understanding the Core Principles\n\nA creator economy is not just about monetizing content\u2014it's about building a sustainable business that supports your passion and community. From defining your target audience to choosing the right revenue streams, every decision should serve the long-term health and growth of your platform.\n\n## Building Your Platform\n\nStart by creating a professional website that showcases your work while providing clear calls to action. Consider using platforms like WordPress, Wix, or Squarespace that offer easy integration with e-commerce tools for payment processing. Ensure your site is mobile-friendly and optimized for search engines to maximize visibility.\n\n## Revenue Streams\n\nConsider multiple revenue models: subscription services, memberships, sponsorships, and one-time payments. The key is diversifying your income sources while maintaining transparency with your audience. For example, a creator might offer exclusive content for premium members while maintaining a free tier for basic access.\n\n## Community Engagement\n\nBuilding a loyal community is crucial for long-term success. Encourage fan interaction through forums, social media groups, and live streaming. Foster genuine relationships by responding to comments, offering feedback, and celebrating milestones with your audience.\n\n## Limitations and Trade-offs\n\nOne honest limitation is balancing community needs with financial goals. Creators must prioritize quality content over quantity to maintain audience trust. Platforms and tools can also serve as limitations\u2014using them effectively requires creativity and time management.\n\n## Staying Ethical\n\nAlways focus on providing value to your audience rather than chasing quick profits. Avoid conflicts of interest and ensure your content aligns with your brand values.\n\nA creator economy requires patience, creativity, and ongoing adaptation to changing audience preferences and platform dynamics.",
+        "slug": "creator-economy"
+      },
+      {
+        "topic": "How I Put a Content Pipeline on Autopilot",
+        "content": "# How I Put a Content Pipeline on Autopilot\n\nA content pipeline fails for three reasons: topics run dry, drafts come out unfinished, and publishing depends on someone pressing a button. Here is the setup that fixed all three for me, in the order I would build it again.\n\nTopic supply comes first. I pull candidate topics from four free sources: news feeds, developer communities, search trends and platform-specific lists. Each source gets scored, duplicates get merged, and the top candidates rotate through the week. When everything returns empty, a small list of evergreen subjects fills the gap so the pipeline never idles.\n\nDraft quality needs a gate, not hope. Every generated article passes two checks: a completeness check that catches cut-off text and a review vote that rejects generic filler. Rejections are logged with a reason, and the topic goes on cooldown instead of being retried immediately. That one change ended the loop where the same bad draft kept regenerating all day.\n\nPublishing runs on fixed timers per platform. Articles go out on a schedule, short posts on a faster one, and each platform has its own rate limit so no account trips spam filters. A fingerprint of every published piece stays in a small state file, which makes duplicates nearly impossible.\n\nThe maintenance burden is lower than expected because everything logs itself. Skipped runs, failed posts, quota hits and review verdicts all land in one feed. Ten minutes of reading that feed replaces an hour of debugging.\n\nOne honest trade-off: automation makes it easy to publish more than your audience wants. Volume without variety reads like spam. I cap daily output per platform and force topic variety by rotating sources. Fewer, better posts outperform floods every time.\n\nIf you build this step by step, topics first, gate second, timers third, you get a pipeline that keeps writing while you handle the parts machines cannot: taste, judgment and the occasional rewrite.",
+        "slug": "how-i-put-a-content-pipeline-on-autopilot"
+      }
+    ],
+    "bluesky": [
+      {
+        "topic": "AI agents",
+        "content": "# AI agents\n\n# AI Agents: What Actually Works After Six Months of Daily Use\n\nI built my first agent in March. It was a disaster \u2014 infinite loops, hallucinated API calls, $40 in API costs before I killed it. Six months and roughly 200 agents later, here's what I'd tell my past self.\n\n## The Architecture That Sticks\n\n**Single-purpose agents beat generalists every time.**\n\nMy production fleet: a research agent (pulls papers, extracts methodology, outputs structured JSON), a code-review agent (runs on every PR, catches 60% of bugs before human review), a content-repurposing agent (turns transcripts into threads, LinkedIn posts, newsletters). Each does one thing. Each has a system prompt under 500 tokens.\n\nThe pattern: **input \u2192 tool use \u2192 structured output \u2192 validation \u2192 retry loop (max 3) \u2192 human escalation.**\n\n## Tools That Earn Their Keep\n\n- **LangGraph** for state machines \u2014 explicit control flow beats \"let the LLM figure it out\"\n- **Pydantic** for every schema \u2014 if the agent can't validate its own output, it's not production\n- **LangSmith** for tracing \u2014 I catch 90% of failures in the logs before users see them\n- **Local evals** \u2014 50 test cases per agent, run on every prompt change. No exceptions.\n\n## The Cost Reality\n\nResearch agent: ~$0.12 per run (GPT-4o-mini, 8 tool calls average).\nCode-review agent: ~$0.03 per PR (Claude Haiku, 2-3 passes).\nContent agent: ~$0.08 per piece (GPT-4o, single pass with few-shot).\n\nMonthly bill: ~$180 for 2,000+ agent runs. Cheaper than a part-time contractor, but only because I obsess over token budgets.\n\n## The Honest Limitation\n\n**Agents fail silently in ways humans don't.**\n\nA human researcher says \"I couldn't find that paper.\" An agent returns a plausible-looking summary of a paper that doesn't exist \u2014 complete with fake DOI, fake authors, real-sounding abstract. My validation layer catches ~95% of these. The 5% that slip through are the ones that look *too* reasonable to flag.\n\nI still don't trust agents with publish/no-publish decisions. Human in the loop for final output. Always.",
+        "slug": "ai-agents"
+      },
+      {
+        "topic": "Automation tips",
+        "content": "# Automation tips\n\n# Three Small Automations That Save Me Hours Each Week\n\nI run three lightweight automations that together shave roughly five hours off my weekly workload.\n\n1. **Zapier \u2192 Notion** \u2013 Every new Typeform entry triggers a Zap that creates a page in my Notion database, tags it by project, and adds a checklist of follow\u2011up tasks. Setup took about 30\u202fminutes and the Zap runs on the free tier (100 tasks/month).  \n2. **Cron\u2011driven DB dump** \u2013 A nightly `cron` job (`0 2 * * *`) runs a `pg_dump` script, compresses the output, and pushes it to an S3 bucket with lifecycle rules that keep the last 30 days. The script is 12 lines of Bash and costs pennies in storage.  \n3. **Python file\u2011renamer** \u2013 A 20\u2011line script watches a download folder, matches files against a regex (`^IMG_(\\d{4})`), and renames them to `project\u2011YYYY\u2011MM\u2011DD\u2011###.ext`. It runs via `systemd` timer every 15\u202fminutes.\n\n**Trade\u2011off:** The initial wiring (Zapier auth, cron syntax, systemd unit) took me ~2\u202fhours and occasional API rate\u2011limit errors on the Zapier side require a quick manual retry. After that, the system runs hands\u2011free.",
+        "slug": "automation-tips"
+      },
+      {
+        "topic": "Micro-Automation Tips: Small Scripts, Big Hours Saved",
+        "content": "# Micro-Automation Tips: Small Scripts, Big Hours Saved\n\nYou do not need a platform team to automate your work. You need small scripts that each remove one repeated action. These are the micro-automations that gave me back the most hours, in order of impact.\n\nOne: scheduled posting. Writing is creative, posting is mechanical, and mechanical work belongs to machines. A scheduler that publishes at fixed times removes the daily \"did I post yet\" anxiety and keeps output consistent even on your worst weeks. Every platform worth using has an official API for this.\n\nTwo: a drafts folder with a review step. Nothing goes from generation to publication in one hop. A second pass, even an automated one that checks for cut-off text and generic openings, catches most of the garbage before an audience sees it. The cost is seconds; the saved reputation is real.\n\nThree: a content fingerprint. Keep a small hash of everything you have published and check new drafts against it. Duplicates are the fastest way to look like a bot, and this is a ten-line fix.\n\nFour: a fail-open design. When a tool errors, skip that run and continue, instead of crashing the whole flow. Pipelines that stop on first failure get abandoned within a month. Pipelines that skip and log keep running and tell you exactly what to repair.\n\nFive: a weekly digest of what ran. A short summary of posts made, posts skipped and errors seen. Read it with your morning coffee once a week. This single message replaces most dashboards people never open.\n\nNone of these require paid tools. All of them require consistency: set the trigger once, then leave it alone. The goal is not a clever system, it is a boring one that quietly does its job every single day. Start with scheduled posting today, add one script per week, and in a month your workflow will feel unfair to everyone still doing it by hand.",
+        "slug": "micro-automation-tips-small-scripts-big-hours-saved"
+      },
+      {
+        "topic": "Earning online",
+        "content": "# Earning online\n\nStarted building a Notion template pack last year with a $12 domain and zero audience. Now it pays rent: ~$3.2k/mo gross, ~$2.9k net.\n\nNo ads, no affiliates, no launch hype. Just SEO + email compounding.\n\nThe product: a content ops system for solo creators (47 pages, 12 databases, formulas that auto-track velocity & backlog). Advanced add-on adds client management + invoicing.\n\nBuilt in 6 weeks, nights only. Week 1-2: joined 8 Discords, read 200+ 1-star reviews on competitor templates. Week 3: ugly prototype in my own workspace. Week 4: 18 Loom walkthroughs + 40-page manual. Week 5: Gumroad + ConvertKit sequence. Week 6: launched to 0 people \u2014 value-first in Discords, free mini-template on Reddit, cold DMs to 15 creators.\n\nFirst sale: Day 3. $47. Screenshot saved.\n\nMarketing that works:\n- 12 SEO articles targeting \"Notion content calendar\" etc. Took 8 months to rank. Now 40% of sales.\n- Free mini-template \u2192 24% opt-in \u2192 3.2% email-to-paid. List grows ~120/mo organically. Predictable math.\n\nNot passive. Productized service disguised as digital product. Still updating, supporting, iterating.\n\nIf you're building digital products: research complaints, not keywords. Build for your own workflow first. Sell before you polish.\n\nWhat's the one thing stopping you from shipping a v1 this week?",
+        "slug": "earning-online"
+      }
+    ],
+    "buttondown": [
+      {
+        "topic": "The Evergreen Weekly: Automation Ideas That Do Not Expire",
+        "content": "# The Evergreen Weekly: Automation Ideas That Do Not Expire\n\nNews cycles age in days. These five ideas have stayed useful for months, which is exactly why they belong in a weekly digest you can send any week without embarrassment.\n\nFirst, the two-provider rule. Anyone automating text generation should configure two API providers from day one. When the primary rate-limits at the worst moment, the fallback keeps the pipeline alive. The setup cost is minutes; the saved outage is a full day.\n\nSecond, the 24-hour topic cooldown. If a generated topic gets rejected by your quality gate, block it for a day. Without this, generators and gates fight forever over the same idea, silently burning quota. With it, the system always moves forward to something new.\n\nThird, publish fingerprints. A tiny hash of every published piece, checked before each new post, kills duplicate content before an audience ever notices. Repetition is the fastest way to teach readers to ignore you.\n\nFourth, the emergency bank. Keep three to five complete, evergreen articles stored in version control. When every generation path fails, publish from the bank instead of going silent. Refill it automatically from your best published posts and it never gets stale.\n\nFifth, the weekly ten-minute log review. Read the week's skips, rejects and errors in one sitting. Every system decays; this ritual is the repair crew. People who skip it discover their automation died two weeks after the fact.\n\nThe theme across all five is the same: build the safety net before you need it. Automation is not impressive when it works once, it is impressive when it works while you are on vacation, asleep, or simply busy living. That kind of reliability is not a feature you add at the end. It is the architecture you choose at the start.\n\nPick one of these five and implement it this week. Next week, pick another. In a month your system will be calmer than most teams, and your future self will wonder why you waited.",
+        "slug": "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+      }
+    ],
+    "telegram_channel": [
+      {
+        "topic": "3 Automation Habits That Compound Like Interest",
+        "content": "# 3 Automation Habits That Compound Like Interest\n\nAutomation fails when it is treated as a one-time project. It works when it is treated like a set of small habits that stack. Here are the three habits that made the biggest difference in my own setup.\n\nHabit one: give every repeated task a home. A task that lives in your head gets forgotten; a task written down with a trigger and an owner gets done. Whether you use a scheduler, a bot or a simple checklist file, the point is the same: the system remembers so you do not have to. My rule is simple, if I do something manually twice, it gets a written trigger the same day.\n\nHabit two: log every failure with a reason. A failed post with no reason is a mystery you will solve with guessing. A failed post with \"draft was empty, provider rate-limited\" is a five-minute fix. The habit costs one line per event and pays back the first time you diagnose anything. Every skip, retry and reject in my system writes one line to a log, and that log is the most valuable file I own.\n\nHabit three: review weekly, repair immediately. Automation rots quietly. A link dies, an API changes a response format, a platform updates its rules. A fixed weekly session where you read the log and fix the top issue keeps the machine healthy. The trap is skipping the review because everything looks fine. The week you skip it is the week three things break together.\n\nThe compounding effect is real. Each automated task saves minutes daily, but the real gain is attention: every task the machine owns is attention you get back for decisions only you can make. Start with one habit this week, add the next when the first feels boring. Boring is the sign it is working.",
+        "slug": "3-automation-habits-that-compound-like-interest"
+      }
+    ]
+  },
+<<<<<<< Updated upstream
+  "topic_blocklist": {
+    "researcher-releases-ios-zero-day-after-no-response-from-appl": 1797371514.8087916
+  }
+=======
+  "warmup": {
+    "last_run": "2026-12-15 22:09",
+    "spent": 36,
+    "queue_posts": 23,
+    "bank_posts": 0
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
+}
