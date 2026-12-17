@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T13:46:38Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T13:46:38Z"}
@@ -18,6 +19,8 @@
 {"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: What is ‘AI for All’, South Korea’s free alternati - 6h window, sab content works isko use karenge", "ts": "2026-12-17T13:02:50Z"}
 {"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:02:50Z"}
 {"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:03:00Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-17T13:03:20Z"}
 {"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-17T13:03:20Z"}
 {"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:03:22Z"}
@@ -407,6 +410,7 @@
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T14:42:49Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T14:42:50Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T14:42:50Z"}
+<<<<<<< Updated upstream
 =======
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T14:35:14Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T14:35:14Z"}
@@ -424,4 +428,18 @@
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2526 -> 2432 chars)", "ts": "2026-12-17T14:51:50Z"}
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T14:52:35Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 1, bank total 5", "ts": "2026-12-17T14:55:14Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T14:45:51Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T14:45:51Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T14:45:51Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T14:45:51Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3418 -> 3303 chars)", "ts": "2026-12-17T14:47:54Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Incomplete output: The draft cuts off mid-sentence in the final section ('Why South'), making it unusable as a final pos - usi waqt remake", "ts": "2026-12-17T14:48:48Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T14:49:23Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5999 -> 5904 chars)", "ts": "2026-12-17T14:50:01Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Incomplete output: The text cuts off mid-sentence ('...where technology, policy, infrastructure, a') at the end of the e - usi waqt remake", "ts": "2026-12-17T14:53:02Z"}
+{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T14:53:17Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Duplicate/recycled-feeling content: the opening anecdote about a lead-capture workflow is generic and resembles common f - usi waqt remake", "ts": "2026-12-17T14:56:34Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/30, queue total 2, bank total 1", "ts": "2026-12-17T14:57:17Z"}
 >>>>>>> Stashed changes
