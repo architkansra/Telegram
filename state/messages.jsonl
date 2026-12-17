@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 {"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:36:10Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:36:10Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:36:20Z"}
@@ -8,6 +9,8 @@
 {"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-17T11:37:10Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:37:12Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:37:22Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:37:42Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:37:42Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T11:37:52Z"}
@@ -395,6 +398,22 @@
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:19:23Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:19:23Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:19:23Z"}
+<<<<<<< Updated upstream
 {"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T12:20:03Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T12:20:03Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T12:20:03Z"}
+=======
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-17T12:20:30Z"}
+{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 1/6", "ts": "2026-12-17T12:20:30Z"}
+{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 2/6", "ts": "2026-12-17T12:20:30Z"}
+{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 3/6", "ts": "2026-12-17T12:20:30Z"}
+{"type": "poster_tick", "id": "telegraph", "work": "telegraph", "detail": "poster tick 4/6", "ts": "2026-12-17T12:20:30Z"}
+{"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 5/6", "ts": "2026-12-17T12:20:30Z"}
+{"type": "poster_tick", "id": "wordpress", "work": "wordpress", "detail": "poster tick 6/6", "ts": "2026-12-17T12:20:30Z"}
+{"type": "poster_tick", "id": "buttondown", "work": "buttondown", "detail": "poster tick 1/6", "ts": "2026-12-17T12:20:49Z"}
+{"type": "poster_tick", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "poster tick 2/6", "ts": "2026-12-17T12:20:49Z"}
+{"type": "poster_tick", "id": "suggested_posts", "work": "suggested_posts", "detail": "poster tick 3/6", "ts": "2026-12-17T12:20:49Z"}
+{"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-17T12:20:49Z"}
+{"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-17T12:20:49Z"}
+{"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-17T12:20:49Z"}
+>>>>>>> Stashed changes
