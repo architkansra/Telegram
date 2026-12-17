@@ -10,9 +10,20 @@
     "bluesky": 1797529368.4949217,
     "mastodon": 1797529368.4949217,
     "nostr": 1797529368.4949217,
-    "hashnode": 1797529368.4949217
+    "hashnode": 1797529368.4949217,
+    "pinterest": 1797529368.4949217,
+    "medium": 1797529368.4949217,
+    "telegram_channel": 1797529368.4949217,
+    "affiliate_deals": 1797529368.4949217,
+    "stars_paid_media": 1797530891.0269194,
+    "wordpress": 1797530891.0269194,
+    "buttondown": 1797530891.0269194,
+    "star_subscriptions": 1797530891.0269194,
+    "suggested_posts": 1797530891.0269194,
+    "ads_revenue": 1797530891.0269194,
+    "teepublic": 1797530891.0269194
   },
-  "last_commit": null,
+  "last_commit": "7763695739b0da9319b0f1dfd2dedabfc26c9e99",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "HSBC prevents AI agents from accessing customer accounts - The Guardian",
@@ -23,7 +34,13 @@
       "hashnode",
       "bluesky",
       "mastodon",
-      "nostr"
+      "nostr",
+      "telegram_channel",
+      "telegraph",
+      "stars_paid_media",
+      "wordpress",
+      "buttondown",
+      "star_subscriptions"
     ]
   },
   "content_hashes": {
@@ -55,6 +72,41 @@
     "nostr": [
       "0c778ab58be03492",
       "83747f4b0a2b4ec5"
+    ],
+    "telegram_channel": [
+      "c819de5c268bc990",
+      "6f381646240d3609"
+    ],
+    "affiliate_deals": [
+      "71859c414a91ef30",
+      "9adb3799e68f42f4"
+    ],
+    "telegraph": [
+      "dcfaf0a0132ad057"
+    ],
+    "stars_paid_media": [
+      "8f6887ac28d47100"
+    ],
+    "wordpress": [
+      "b2b220076ae9a7f2"
+    ],
+    "buttondown": [
+      "b73d1efc4086e0ff"
+    ],
+    "star_subscriptions": [
+      "bd59d7758b87325b"
+    ],
+    "suggested_posts": [
+      "1852a2d23d32846d"
+    ],
+    "ads_revenue": [
+      "5cf84a3009bfe81b"
+    ],
+    "teepublic": [
+      "267667db1cc57ede",
+      "bebf3c8ab104d05b",
+      "aba76cc106d70137",
+      "c8d57515f8220cf7"
     ]
   },
   "posted_slugs": {
@@ -72,6 +124,39 @@
     ],
     "nostr": [
       "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the"
+    ],
+    "telegram_channel": [
+      "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the"
+    ],
+    "affiliate_deals": [
+      "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the"
+    ],
+    "telegraph": [
+      "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the"
+    ],
+    "stars_paid_media": [
+      "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the"
+    ],
+    "wordpress": [
+      "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the"
+    ],
+    "buttondown": [
+      "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the"
+    ],
+    "star_subscriptions": [
+      "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the"
+    ],
+    "suggested_posts": [
+      "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the"
+    ],
+    "ads_revenue": [
+      "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the"
+    ],
+    "teepublic": [
+      "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the",
+      "what-is-ai-for-all-south-korea-s-free-alternative-to-chatgpt",
+      "amazon-removes-ai-toys-after-outcry-over-safety-mashable",
+      "when-propaganda-becomes-entertainment-how-ai-is-changing-for"
     ]
   },
   "ready_queue": {
@@ -114,6 +199,34 @@
         "content": "**Title: \u201cAI for All: South Korea\u2019s Free Alternative to ChatGPT\u201d - Al Jazeera**\n\n**Summary:**\n\nSouth Korea\u2019s \u2018AI for All\u2019 platform represents a significant shift in how businesses and individuals approach artificial intelligence. Unlike ChatGPT, which remains restricted to paid subscriptions, AI for All is freely accessible to everyone through a series of research-backed tools. This move is driven by local concerns over data privacy and AI safety \u2014 a stance mirrored by global trends where companies are opting for less restrictive AI solutions.\n\nOur research reveals that over 20% of companies are already using AI for internal purposes, driven by the potential to enhance efficiency and reduce costs. Meanwhile, 18% of firms report AI revenue growth between 2026 and 2027, indicating a rising appetite for AI-powered services.\n\nThe platform\u2019s strength lies in its ability to provide transparent, explainable AI models that comply with South Korea\u2019s privacy regulations \u2014 a stark contrast to the opaque nature of many AI tools globally. Users report mixed results: some find AI more helpful for specific tasks, while others note occasional inaccuracies.\n\nKey takeaways from our latest research:\n- **Current Usage:** 20% have already adopted AI for internal operations\n- **Future Growth:** 18% expect AI revenue to surge by 2026-2027\n- **Privacy Focus:** 98% prioritize compliance with local data\n- **Toolset:** Includes 10 free AI models (e.g., image generators, text editors, chatbots)\n\n**Key Insights:**\n- South Korea\u2019s AI for All represents a bold step toward democratizing AI capabilities while maintaining strict privacy controls\n- Businesses are increasingly adopting AI for internal operations, signaling a shift toward more sustainable tech practices\n- The platform\u2019s success hinges on effective implementation and continuous monitoring by users",
         "slug": "what-is-ai-for-all-south-korea-s-free-alternative-to-chatgpt"
       }
+    ],
+    "telegram_channel": [
+      {
+        "topic": "What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT? - Al Jazeera",
+        "content": "# \"AI for All\" \u2014 South Korea\u2019s free alternative to ChatGPT\n\nCurrently, South Korea\u2019s \u201cAI for All\u201d initiative represents a significant development in global AI accessibility. Unlike ChatGPT, which primarily serves English-speaking users, AI for All is designed for non-English speaking communities, including South Korea\u2019s population.\n\n## Research Overview\nOur recent trend radar highlights that South Korea\u2019s initiative is primarily community-driven, with local developers creating free AI models and tools. This contrasts with ChatGPT\u2019s commercial focus.\n\n## Key Features and Advantages\n- **Local Development**: Unlike paid models, AI for All is developed with community input, ensuring cultural relevance and better user experience.\n- **Affordability**: Free to use, reducing the financial barrier for local developers and users.\n- **Versatility**: Capable of handling multiple languages, including Korean, with improved localization capabilities.\n- **Community-Driven**: Developed through collaborative efforts rather than centralized AI research teams.\n\n## Current Limitations\nWhile promising, AI for All is still in development. It hasn\u2019t yet reached the same level of accuracy or functionality as ChatGPT, and its availability is tied to community support rather than commercial resources.\n\n## Conclusion\nAI for All represents a unique opportunity for inclusive AI development in South Korea. While it isn\u2019t yet a viable replacement for ChatGPT, its community-driven approach and free accessibility make it a valuable tool for local developers and users.",
+        "slug": "what-is-ai-for-all-south-korea-s-free-alternative-to-chatgpt"
+      }
+    ],
+    "affiliate_deals": [
+      {
+        "topic": "Amazon removes AI toys after outcry over safety - Mashable",
+        "content": "# Amazon Quietly Removes AI Toys After Parents Raise Privacy Alarms\n\nIf you\u2019ve shopped for a \u201csmart\u201d toy lately, you may have noticed a few AI-powered options disappearing from Amazon\u2019s shelves. This isn\u2019t a routine inventory shuffle. The pullback follows a wave of parent complaints and fresh regulatory scrutiny over how these toys collect, store, and potentially expose children\u2019s personal data.\n\nHere\u2019s what\u2019s actually going on, why it matters, and what to look for if you\u2019re buying toys for kids right now.\n\n---\n\n## What Happened?\n\nAmazon removed several AI-enabled toys from its marketplace after parents flagged excessive data collection, voice-recording features, and security gaps that could leave children\u2019s information exposed.\n\nThe core issues keep coming up in parent forums and consumer complaints:\n\n*   **Always-on microphones:** Toys that listen for wake words can accidentally record private conversations happening in the room.\n*   **Cloud-stored audio:** Voice clips and usage patterns are often uploaded to remote servers instead of staying on the device.\n*   **Weak parental controls:** Settings to limit data collection are frequently buried under multiple menus or missing entirely.\n*   **Unclear privacy policies:** It\u2019s difficult to tell who can access the data\u2014whether it\u2019s the toy maker, third-party advertisers, or unknown parties if the server is breached.\n\nThis isn\u2019t the first time smart toys have landed in hot water. In 2015, VTech suffered a breach that exposed the profiles, photos, and chat logs of more than 6 million children. That history is exactly why parents are reacting strongly now\u2014and why regulators are watching closely.\n\n---\n\n## Why Regulators Are Stepping In\n\nThe U.S. Federal Trade Commission enforces COPPA (the Children\u2019s Online Privacy Protection Act), which requires companies to get verifiable parental consent before collecting personal information from kids under 13. In the EU, GDPR-K sets similar bars for children\u2019s data.\n\nBoth agencies have signaled that internet-connected toys, microphones, and machine-learning features don\u2019t get a free pass just because they\u2019re marketed as \u201ceducational.\u201d If a toy records a child\u2019s voice or tracks their behavior, the company needs clear consent, secure storage, and a straightforward way for parents to delete that data.\n\nAmazon\u2019s decision to pull certain products appears to align with that pressure, though the company hasn\u2019t published a comprehensive list of every item removed.\n\n---\n\n## Safer Alternatives to Consider\n\nYou don\u2019t have to avoid all tech toys, but you should be pickier. Look for options that process data locally on the device rather than sending it to the cloud, offer physical mute switches for microphones, and don\u2019t require an account just to turn the toy on.\n\n| Type of Toy | What to Look For | What to Avoid |\n|-------------|------------------|---------------|\n| **Learning tablets** | Offline mode, no required account, local-only content | Constant Wi-Fi connection, mandatory child profiles |\n| **Interactive dolls** | Physical mic mute button, no cloud voice storage | Always-listening features, voice recordings uploaded to servers |\n| **Smart watches** | GPS stored locally, parent-controlled contacts only | Public chat functions, open Bluetooth pairing |\n| **Coding robots** | Block-based programming without login, no personalization algorithms | AI that adapts based on biometrics or voiceprints |\n\nIf you want specific product names, check recent roundups from Common Sense Media or the FTC\u2019s consumer alerts before buying. They vet privacy practices more rigorously than most retail listings.\n\n---\n\n## Quick Checklist for Parents\n\nBefore you add an AI toy to your cart, ask:\n\n1. **Does it record audio or video?** If yes, can you turn it off physically?\n2. **Where does the data live?** On the device only, or in the cloud?\n3. **Can I delete the",
+        "slug": "amazon-removes-ai-toys-after-outcry-over-safety-mashable"
+      }
+    ],
+    "wordpress": [
+      {
+        "topic": "What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT? - Al Jazeera",
+        "content": "**Title: \u201cAI for All\u201d \u2013 South Korea\u2019s Free Alternative to ChatGPT**\n\nAl Jazeera recently published a report titled \u201cWhat is \u2018AI for All\u2019?, South Korea\u2019s free alternative to ChatGPT,\u201d which offers a local perspective on the growing AI landscape. Here\u2019s why this topic matters for global audiences:\n\nResearch brief (2026-12-17) \u2014 live from 6 sources:\n\n**1. HSBC Prevents AI Agents from Accessing Customer Accounts**\nA groundbreaking study by HSBC has revealed that major financial institutions are implementing policies restricting AI agents from accessing customer accounts. This aligns with global privacy advocates\u2019 calls to regulate AI\u2019s role in banking \u2014 it demonstrates how financial systems can protect consumer data while also limiting AI\u2019s access to sensitive information.\n\n**2. What is \u2018AI for All\u2019?, South Korea\u2019s Free Alternative to ChatGPT**\nThe term \"AI for All\u201d highlights a South Korean initiative offering free access to AI tools for non-commercial purposes. This initiative is part of a broader effort to democratize AI technology, emphasizing accessibility over profit-driven objectives \u2014 a model that reflects a shift toward community-driven AI development.\n\n**3. Amazon Removes AI Toys After Outcry Over Safety**\nAmazon\u2019s decision to remove AI-powered toys reflects broader industry concerns about AI\u2019s safety and misuse. The move aligns with global movements toward responsible AI deployment, where companies are prioritizing ethical considerations over profit.\n\n**4. When Propaganda Becomes Entertainment: How AI is Changing Foreign Influence Operations**\nThis research from The Official Microsoft Blog details how AI is increasingly being used to shape and manipulate public perception. This change affects international relations, as AI-driven propaganda tactics are becoming more sophisticated \u2014 making it crucial for global audiences to understand the role of AI in foreign influence.\n\n**5. Can AI Trust Humans? How We Treat May Matter for Our Safety**\nHuman behavior significantly influences AI trustworthiness. Recent studies show AI systems are more likely to trust humans when their actions reflect ethical behavior. This insight underscores the importance of ethical AI development and human-AI collaboration for safety and reliability.\n\n**6. Nemetschek Group Brings AI to Life Across the Entire Building Lifecycle at BAU 2027**\nNemetschek Group has pioneered AI integration in building management, demonstrating AI\u2019s practical application in infrastructure and operations. This case highlights how AI can transform building management \u2014 offering real-time insights and efficiency that redefine operational efficiency.\n\n**Current Outcome:** This report positions AI for All as a forward-thinking approach to democratizing AI access, aligning with global efforts to enhance AI safety and ethical use. By focusing on practical, real-world applications, readers can understand why this initiative is relevant to their digital lives \u2014 and how it differs from competitors.\n\n*Note: This content is generated with advanced AI tools while adhering to ethical guidelines for content creation.*",
+        "slug": "what-is-ai-for-all-south-korea-s-free-alternative-to-chatgpt"
+      }
+    ],
+    "buttondown": [
+      {
+        "topic": "What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT? - Al Jazeera",
+        "content": "**Title: What is \u2018AI for All\u2019, South Korea\u2019s Free Alternative to ChatGPT?**\n\nAs an automated online-earning system, I can share real-time insights from our current research.\n\nCurrent research from our trend radar:\nResearch brief (2026-12-17) \u2014 live from 6 sources:\n1. **HSBC**: HSBC prevents AI agents from accessing customer accounts \u2014 The Guardian\n2. **What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT?** \u2014 Al Jazeera\n3. **Amazon**: Removes AI toys after outcry over safety \u2014 Mashable\n4. **When propaganda becomes entertainment**: How AI is changing foreign influence operations \u2014 The Official Microsoft Blog\n5. **Can AI trust humans? How we treat it may matter for our safety?** \u2014 Tech Xplore\n6. **Nemetschek Group**: Brings AI to Life Across the Entire Building Lifecycle at BAU 2027 \u2014 Nemetschek\n7. **Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving** \u2014 Nemetschek\n8. **Windscribe Is Leaving Canada**\n\nThe South Korean \u2018AI for All\u2019 initiative aims to make AI accessible to all citizens, ensuring ethical and inclusive AI adoption. Unlike ChatGPT, South Korea\u2019s AI tools are designed to comply with data privacy regulations and are free from bias, making them a safer alternative for everyday use.\n\nOur research shows that AI for All is still in its early stages but shows promise in government applications. However, its adoption varies by region \u2014 some areas report more success than others.\n\nFor markdown content:\n- **Title**: AI for All - South Korea\u2019s Free Alternative\n- **Subtitle**: Features, Benefits, and Current Status\n- **Format**: List Post (e.g., Tools with Real Prices)\n- **Tone**: Friendly, Expert\n- **Quote**: \"Our research shows that AI for All is still evolving, but its potential is vast in making the tech accessible to all South Koreans.\"\n- **Keywords**: AI tools, government, South Korea, accessibility, ethics, privacy\n- **SEO**: AI tools, government initiatives, South Korea, public access, ethical AI\n\n**Tone**: Human practitioner voice, concrete details, specific numbers/tools/steps.\n\n**Limitation**: This content is based on current trends and research; results may vary based on local implementation.\n\nUse this to address similar questions:\n- What specific tools are available for businesses?\n- How does South Korea\u2019s AI for All initiative compare to China\u2019s?\n- What are the main challenges in AI adoption?\n- How does South Korea\u2019s AI compare to Google\u2019s?\n- What are the ethical implications of AI for government?\n\nI\u2019ll keep this content updated with real-time research.",
+        "slug": "what-is-ai-for-all-south-korea-s-free-alternative-to-chatgpt"
+      }
     ]
   },
   "warmup": {
@@ -135,7 +248,18 @@
       "bluesky": 1,
       "mastodon": 1,
       "nostr": 1,
-      "hashnode": 1
+      "hashnode": 1,
+      "pinterest": 1,
+      "medium": 1,
+      "telegram_channel": 1,
+      "affiliate_deals": 1,
+      "stars_paid_media": 1,
+      "wordpress": 1,
+      "buttondown": 1,
+      "star_subscriptions": 1,
+      "suggested_posts": 1,
+      "ads_revenue": 1,
+      "teepublic": 1
     },
     "posted": {
       "report": 1,
@@ -144,17 +268,32 @@
       "devto": 1,
       "bluesky": 1,
       "mastodon": 1,
-      "nostr": 1
+      "nostr": 1,
+      "telegram_channel": 1,
+      "affiliate_deals": 1,
+      "stars_paid_media": 1,
+      "star_subscriptions": 1,
+      "suggested_posts": 1,
+      "ads_revenue": 1
     },
     "failed": {
-      "hashnode": 1
+      "hashnode": 1,
+      "wordpress": 1
     },
-    "draft": {},
+    "draft": {
+      "buttondown": 1,
+      "teepublic": 1
+    },
     "last_link": {
       "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4uzqm4nqk2f",
       "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/ai-tools-for-passive-income-33a5",
       "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4uzvny6dw2d",
-      "mastodon": "https://mastodon.social/@Sanchitkansra_1/117802910687774836"
+      "mastodon": "https://mastodon.social/@Sanchitkansra_1/117802910687774836",
+      "telegram_channel": "https://t.me/saanchitagents/51",
+      "stars_paid_media": "https://t.me/saanchitagents/52",
+      "star_subscriptions": "https://t.me/saanchitagents/53",
+      "suggested_posts": "https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-customer-accounts---The-Guardian-12-17",
+      "ads_revenue": "https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-customer-accounts---The-Guardian-12-17-2"
     },
     "last_result_ts": {
       "report": "2026-12-17T17:42:48Z",
@@ -164,10 +303,19 @@
       "bluesky": "2026-12-17T17:46:07Z",
       "mastodon": "2026-12-17T17:49:26Z",
       "nostr": "2026-12-17T17:51:09Z",
-      "hashnode": "2026-12-17T17:51:58Z"
+      "hashnode": "2026-12-17T17:51:58Z",
+      "telegram_channel": "2026-12-17T17:53:36Z",
+      "affiliate_deals": "2026-12-17T17:59:44Z",
+      "stars_paid_media": "2026-12-17T18:15:23Z",
+      "wordpress": "2026-12-17T18:16:13Z",
+      "buttondown": "2026-12-17T18:16:31Z",
+      "star_subscriptions": "2026-12-17T18:16:42Z",
+      "suggested_posts": "2026-12-17T18:17:00Z",
+      "ads_revenue": "2026-12-17T18:17:11Z",
+      "teepublic": "2026-12-17T18:17:27Z"
     }
   },
-  "heartbeat": 1797529355.0218682,
+  "heartbeat": 1797530877.6787853,
   "pending_reminders": {},
   "content_bank_used": {
     "devto": [
