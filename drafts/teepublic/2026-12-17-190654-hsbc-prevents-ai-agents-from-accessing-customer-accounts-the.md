@@ -1,0 +1,1 @@
+batch designs: HSBC prevents AI agents from accessing customer accounts - T | Microsoft says AI speaks in a secret 'neuralese' language -  | What is ‘AI for All’, South Korea’s free alternative to Chat | When propaganda becomes entertainment: How AI is changing fo
