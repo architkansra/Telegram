@@ -27,5 +27,22 @@
     "mini_app": 1797495588.2129676
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section"
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Farmer Interaction and Farm Household-Level Validation of SukhaRakshak AI in Karnataka, India (July 2026) - ReliefWeb",
+    "until": 1797517124.924799,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 08:30",
+    "spent": 1,
+    "queue_posts": 0,
+    "bank_posts": 2
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
 }
