@@ -29,14 +29,11 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement - Reuters",
-    "until": 1797483618.139441,
-    "started_by": "devto",
+    "topic": "Amazon removes AI toys after outcry over safety - Mashable",
+    "until": 0,
+    "started_by": "wordpress",
     "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph"
+      "wordpress"
     ]
   },
   "content_hashes": {
@@ -55,11 +52,18 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-17 00:39",
-    "spent": 1,
+    "last_run": "2026-12-17 01:02",
+    "spent": 3,
     "queue_posts": 1,
-    "bank_posts": 7
+    "bank_posts": 9
   },
   "posting_pause": false,
-  "initial_fill_done": true
+  "initial_fill_done": true,
+  "topic_blocklist": {
+    "exclusive-google-to-pay-1-billion-let-schools-opt-out-of-ai-": 1797468136.4068573,
+    "trump-says-us-attitude-to-ai-guardrails-depends-on-china-as-": 1797468485.4863057,
+    "google-to-pay-record-1bn-over-pushing-ai-tools-on-children-a": 1797468658.90824,
+    "google-says-it-will-let-schools-turn-off-its-ai-features-fol": 1797468836.3815567,
+    "amazon-removes-ai-toys-after-outcry-over-safety-mashable": 1797469082.7610338
+  }
 }
