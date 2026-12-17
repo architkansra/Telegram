@@ -7,11 +7,7 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "HSBC prevents AI agents from accessing customer accounts - The Guardian",
-<<<<<<< Updated upstream
-    "until": 1797556655.3600502,
-=======
-    "until": 1797556973.2515948,
->>>>>>> Stashed changes
+    "until": 1797557918.1544433,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -23,19 +19,11 @@
       "medium",
       "mastodon",
       "nostr",
-<<<<<<< Updated upstream
       "buttondown",
       "telegram_channel"
-=======
-      "buttondown"
->>>>>>> Stashed changes
     ]
   },
   "content_bank_used": {
-    "devto": [
-      "automation-side-hustles",
-      "ai-tools-for-passive-income"
-    ],
     "hashnode": [
       "zero-cost-automation"
     ],
@@ -55,55 +43,30 @@
     ],
     "buttondown": [
       "evergreen-weekly-digest"
-<<<<<<< Updated upstream
     ],
     "telegram_channel": [
       "three-automation-habits"
-=======
->>>>>>> Stashed changes
     ]
   },
   "content_hashes": {
-    "devto": [],
     "hashnode": [],
     "pinterest": [],
     "telegraph": [],
     "wordpress": [],
     "bluesky": [],
-<<<<<<< Updated upstream
     "buttondown": [],
     "telegram_channel": []
-=======
-    "buttondown": []
->>>>>>> Stashed changes
   },
   "posted_slugs": {
-    "devto": [],
     "hashnode": [],
     "pinterest": [],
     "telegraph": [],
     "wordpress": [],
     "bluesky": [],
-<<<<<<< Updated upstream
     "buttondown": [],
     "telegram_channel": []
-=======
-    "buttondown": []
->>>>>>> Stashed changes
   },
   "ready_queue": {
-    "devto": [
-      {
-        "topic": "Automation side hustles",
-        "content": "# Automation side hustles\n\n# 5 Automation Side Hustles That Generate Passive Income as a Developer\n\nI've spent the last few years building various automation systems that generate income while I sleep. As a developer, I've discovered that automation isn't just about saving time\u2014it's about creating digital assets that work for you around the clock. Here are five specific automation side hustles I've implemented myself, with concrete details on how to get started and what you can realistically expect to earn.\n\n## 1. Content Automation with Web Scraping APIs\n\nOne of my most consistent income streams comes from automated content aggregation. I built a Python-based system that scrapes industry news from 15 different sources, filters for relevance using Natural Language Processing, and posts curated content to a niche blog that generates ad revenue.\n\n**Tools Required:**\n- Python 3.x\n- BeautifulSoup or Scrapy for scraping\n- NLTK or spaCy for content filtering\n- A headless browser like Puppeteer for JavaScript-heavy sites\n- Cloud hosting (AWS, Google Cloud, or DigitalOcean)\n\n**Implementation Steps:**\n1. Set up a VPS instance with Ubuntu 20.04 LTS\n2. Create a scraping framework that respects robots.txt and implements rate limiting\n3. Build content filtering logic using TF-IDF or more advanced NLP techniques\n4. Set up automated posting to WordPress via REST API\n5. Implement monitoring to detect when sources change their HTML structure\n\n**Earning Potential:** $300-$800/month through display advertising once you reach 5,000-10,000 monthly page views\n\n**Limitation:** This approach requires ongoing maintenance as websites change their structures, and you must be extremely careful about copyright issues and terms of service.\n\n## 2. E-commerce Automation with Drop Shipping Bots\n\nI created a drop shipping automation system that monitors prices across multiple e-commerce platforms and automatically orders products when they drop below a certain threshold. The bot then lists these items on my store with a markup.\n\n**Tools Required:**\n- Python with Selenium or Playwright for browser automation\n- APIs from platforms like Shopify, Amazon, or AliExpress\n- A database (PostgreSQL or MongoDB) for inventory tracking\n- Redis for task queuing and scheduling\n\n**Implementation Steps:**\n1. Set up accounts with drop shipping suppliers and e-commerce platforms\n2. Build price monitoring scrapers that run every 2 hours\n3. Create automated ordering logic that accounts for shipping times and profit margins\n4. Implement inventory management to prevent overselling\n5. Set up automated customer notifications for order updates\n\n**Earning Potential:** $500-$1500/month depending on product selection and margin optimization\n\n**Limitation:** Inventory management can become complex, and shipping delays or supplier issues can significantly impact customer satisfaction.\n\n## 3. Social Media Automation Tools\n\nFor clients who need consistent social media presence, I've developed automated posting systems that schedule content and engage with followers based on predefined rules.\n\n**Tools Required:**\n- Python with social media APIs (Twitter, Instagram, Facebook, LinkedIn)\n- Content calendar database\n- Image processing libraries (PIL or OpenCV)\n- Sentiment analysis tools for engagement\n\n**Implementation Steps:**\n1. Register your application with social media platforms to get API access\n2. Create a content database with scheduling parameters\n3. Build automated posting scripts that can handle different media formats\n4. Implement engagement logic that responds to comments and messages\n5. Add analytics reporting for client updates\n\n**Earning Potential:** $200-$600/month per client for managing 2-3 social media accounts\n\n**Limitation:** Social media platforms frequently update their APIs and policies, requiring regular maintenance of your automation tools.\n\n## 4. Email Marketing Automation\n\nI've built several email marketing systems for small businesses that automate newsletter creation and distribution based on user behavior triggers.\n\n**Tools Required:**\n- Python with Mailchimp or SendGrid API\n- Template engine (Jinja2) for email content\n- User behavior tracking database\n- Segmentation logic engine\n\n**Implementation Steps:**\n1. Set up email service provider accounts and API access\n2. Create email templates in HTML with placeholders for dynamic content\n3. Build user behavior tracking that captures website interactions\n4. Develop segmentation logic based on user actions and preferences\n5. Set up automated triggered emails for various scenarios (welcome, abandoned cart, etc.)\n\n**Earning Potential:** $400-$1000/month per client depending on list size and frequency\n\n**Limitation:** Email deliverability requires careful attention to content quality and spam prevention techniques, and building a quality email list takes time.\n\n## 5. Data Processing and Reporting Automation\n\nSeveral local businesses pay me monthly to maintain automated reporting systems that pull data from various sources and create comprehensive",
-        "slug": "automation-side-hustles"
-      },
-      {
-        "topic": "AI tools for passive income",
-        "content": "# AI tools for passive income\n\n# Building a Passive Income Engine with AI: A Practical Guide to Automation\n\nI used to think \u201cpassive income\u201d meant writing a book and waiting for royalties. It wasn\u2019t until I started treating AI not as a magic wand, but as a workforce, that I actually built a system that generates revenue while I sleep.\n\nThe truth is, AI doesn\u2019t create passive income on its own. You have to build the pipeline. I\u2019ve spent the last year testing various AI tools to automate content creation, data analysis, and customer service. Here is the exact stack I use to keep the engine running, along with the one major trade-off you need to accept.\n\n## The Core Strategy: Content at Scale\n\nThe most reliable way to generate passive income online is through affiliate marketing and display ads on high-traffic niche sites. The bottleneck is always content. Writing 30 articles a month by hand is exhausting. Using AI to write *good* articles is hard.\n\nI use **Semalt (https://semalt.com)** as my primary tool for this. Here is why it works for my workflow:\n\n1.  **Keyword Research Integration:** I don\u2019t just ask AI to \u201cwrite an article.\u201d I feed it specific long-tail keywords. Semalt helps me identify those keywords with low competition but decent search volume.\n2.  **Automated Publishing:** Once the content is drafted, Semalt\u2019s automation features allow me to schedule and publish posts directly to my site. This reduces the manual step of logging into WordPress, formatting, and hitting \u201cpublish.\u201d\n3.  **Performance Tracking:** Passive income isn\u2019t passive if you don\u2019t know what\u2019s working. Semalt provides analytics that show which articles are driving traffic, allowing me to double down on those topics.\n\n## The Workflow: Step-by-Step\n\nHere is how I structure my weekly routine to maintain this income stream:\n\n1.  **Identify Gaps:** Use Semalt\u2019s keyword tool to find questions people are asking in my niche (e.g., \u201cbest AI tools for small business 2024\u201d).\n2.  **Draft with AI:** I use a standard LLM to generate a first draft based on the top 5 search results for that query. I add my own personal anecdotes and specific data points to make it unique.\n3.  **Optimize with Semalt:** I run the draft through Semalt\u2019s SEO checker to ensure proper heading structure, meta descriptions, and keyword density.\n4.  **Publish and Monitor:** I schedule the post for a time when my audience is most active. I then monitor the click-through rates via Semalt\u2019s dashboard.\n\n## The One Honest LIE\n\nIt\u2019s not that I don\u2019t believe AI tools can automate passive income\u2014I do. But I also know that simply turning your content creation over to AI doesn\u2019t guarantee you\u2019ll still make money. The key to success is building a system that generates revenue while you sleep, and that\u2019s where Semalt comes in. With the right approach, AI can be a powerful tool in growing your passive income, but it\u2019s only one part of the equation.",
-        "slug": "ai-tools-for-passive-income"
-      }
-    ],
     "hashnode": [
       {
         "topic": "Zero-cost automation",
@@ -150,7 +113,6 @@
       }
     ],
     "buttondown": [
-<<<<<<< Updated upstream
       {
         "topic": "The Evergreen Weekly: Automation Ideas That Do Not Expire",
         "content": "# The Evergreen Weekly: Automation Ideas That Do Not Expire\n\nNews cycles age in days. These five ideas have stayed useful for months, which is exactly why they belong in a weekly digest you can send any week without embarrassment.\n\nFirst, the two-provider rule. Anyone automating text generation should configure two API providers from day one. When the primary rate-limits at the worst moment, the fallback keeps the pipeline alive. The setup cost is minutes; the saved outage is a full day.\n\nSecond, the 24-hour topic cooldown. If a generated topic gets rejected by your quality gate, block it for a day. Without this, generators and gates fight forever over the same idea, silently burning quota. With it, the system always moves forward to something new.\n\nThird, publish fingerprints. A tiny hash of every published piece, checked before each new post, kills duplicate content before an audience ever notices. Repetition is the fastest way to teach readers to ignore you.\n\nFourth, the emergency bank. Keep three to five complete, evergreen articles stored in version control. When every generation path fails, publish from the bank instead of going silent. Refill it automatically from your best published posts and it never gets stale.\n\nFifth, the weekly ten-minute log review. Read the week's skips, rejects and errors in one sitting. Every system decays; this ritual is the repair crew. People who skip it discover their automation died two weeks after the fact.\n\nThe theme across all five is the same: build the safety net before you need it. Automation is not impressive when it works once, it is impressive when it works while you are on vacation, asleep, or simply busy living. That kind of reliability is not a feature you add at the end. It is the architecture you choose at the start.\n\nPick one of these five and implement it this week. Next week, pick another. In a month your system will be calmer than most teams, and your future self will wonder why you waited.",
@@ -158,31 +120,18 @@
       }
     ],
     "telegram_channel": [
-=======
->>>>>>> Stashed changes
       {
-        "topic": "The Evergreen Weekly: Automation Ideas That Do Not Expire",
-        "content": "# The Evergreen Weekly: Automation Ideas That Do Not Expire\n\nNews cycles age in days. These five ideas have stayed useful for months, which is exactly why they belong in a weekly digest you can send any week without embarrassment.\n\nFirst, the two-provider rule. Anyone automating text generation should configure two API providers from day one. When the primary rate-limits at the worst moment, the fallback keeps the pipeline alive. The setup cost is minutes; the saved outage is a full day.\n\nSecond, the 24-hour topic cooldown. If a generated topic gets rejected by your quality gate, block it for a day. Without this, generators and gates fight forever over the same idea, silently burning quota. With it, the system always moves forward to something new.\n\nThird, publish fingerprints. A tiny hash of every published piece, checked before each new post, kills duplicate content before an audience ever notices. Repetition is the fastest way to teach readers to ignore you.\n\nFourth, the emergency bank. Keep three to five complete, evergreen articles stored in version control. When every generation path fails, publish from the bank instead of going silent. Refill it automatically from your best published posts and it never gets stale.\n\nFifth, the weekly ten-minute log review. Read the week's skips, rejects and errors in one sitting. Every system decays; this ritual is the repair crew. People who skip it discover their automation died two weeks after the fact.\n\nThe theme across all five is the same: build the safety net before you need it. Automation is not impressive when it works once, it is impressive when it works while you are on vacation, asleep, or simply busy living. That kind of reliability is not a feature you add at the end. It is the architecture you choose at the start.\n\nPick one of these five and implement it this week. Next week, pick another. In a month your system will be calmer than most teams, and your future self will wonder why you waited.",
-        "slug": "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+        "topic": "3 Automation Habits That Compound Like Interest",
+        "content": "# 3 Automation Habits That Compound Like Interest\n\nAutomation fails when it is treated as a one-time project. It works when it is treated like a set of small habits that stack. Here are the three habits that made the biggest difference in my own setup.\n\nHabit one: give every repeated task a home. A task that lives in your head gets forgotten; a task written down with a trigger and an owner gets done. Whether you use a scheduler, a bot or a simple checklist file, the point is the same: the system remembers so you do not have to. My rule is simple, if I do something manually twice, it gets a written trigger the same day.\n\nHabit two: log every failure with a reason. A failed post with no reason is a mystery you will solve with guessing. A failed post with \"draft was empty, provider rate-limited\" is a five-minute fix. The habit costs one line per event and pays back the first time you diagnose anything. Every skip, retry and reject in my system writes one line to a log, and that log is the most valuable file I own.\n\nHabit three: review weekly, repair immediately. Automation rots quietly. A link dies, an API changes a response format, a platform updates its rules. A fixed weekly session where you read the log and fix the top issue keeps the machine healthy. The trap is skipping the review because everything looks fine. The week you skip it is the week three things break together.\n\nThe compounding effect is real. Each automated task saves minutes daily, but the real gain is attention: every task the machine owns is attention you get back for decisions only you can make. Start with one habit this week, add the next when the first feels boring. Boring is the sign it is working.",
+        "slug": "3-automation-habits-that-compound-like-interest"
       }
     ]
   },
   "warmup": {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    "last_run": "2026-12-17 19:29",
-    "spent": 24,
-=======
-    "last_run": "2026-12-17 19:38",
-    "spent": 13,
->>>>>>> Stashed changes
-    "queue_posts": 11,
-=======
-    "last_run": "2026-12-17 19:32",
-    "spent": 19,
-    "queue_posts": 10,
->>>>>>> Stashed changes
-    "bank_posts": 0
+    "last_run": "2026-12-17 19:56",
+    "spent": 22,
+    "queue_posts": 9,
+    "bank_posts": 2
   },
   "posting_pause": false,
   "initial_fill_done": true
