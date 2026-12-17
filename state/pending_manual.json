@@ -1,12 +1,45 @@
 {
   "items": [
     {
+      "id": "setup:devto:dev.to fail: httpstatuserror: client error '401 unauthorized",
+      "title": "devto: setup/secret fail - dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'\n",
+      "category": "setup",
+      "since": "2026-12-17T22:34:38Z",
+      "last_reminded": 1797546878.6614702,
+      "status": "open"
+    },
+    {
+      "id": "user:e034e9b612c8",
+      "title": "[live:stars_paid_media] Replace the garbled content with the intended article link or proper text.",
+      "category": "fix_order",
+      "since": "2026-12-17T22:34:01Z",
+      "last_reminded": 1797546878.6614702,
+      "status": "open"
+    },
+    {
+      "id": "user:1beb38dad869",
+      "title": "[live:star_subscriptions] Replace the garbled embed code with the actual article text about HSBC preventing AI agents from accessing customer accounts",
+      "category": "fix_order",
+      "since": "2026-12-17T22:33:51Z",
+      "last_reminded": 1797546878.6614702,
+      "status": "open"
+    },
+    {
+      "id": "user:58dd900ef551",
+      "title": "[devto] last post ka link dead/mismatch (HTTP 404) - post delete ya fix + repost karo",
+      "category": "other",
+      "since": "2026-12-17T22:33:37Z",
+      "last_reminded": 1797546878.6614702,
+      "status": "open"
+    },
+    {
       "id": "user:2803c84caba3",
-      "title": "[live:suggested_posts] delete",
+      "title": "[live:suggested_posts] delete instruction",
       "category": "fix_order",
       "since": "2026-12-17T18:23:53Z",
-      "last_reminded": 0,
-      "status": "open"
+      "last_reminded": 1797546878.6614702,
+      "status": "open",
+      "last_seen": "2026-12-17T22:34:10Z"
     },
     {
       "id": "setup:apify:apify approved, par publish nahi hua: apify_token key(s) mis",
@@ -424,6 +457,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-17T18:26:25Z",
-  "last_digest": 1797530868.5626142
+  "updated": "2026-12-17T22:34:38Z",
+  "last_digest": 1797546878.6603625
 }
