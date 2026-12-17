@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-17
 
-Updated: 03:18 IST | Pending manual: 11 | Naye scan me: 25
+Updated: 04:26 IST | Pending manual: 17 | Naye scan me: 11
 
 - [key] medium: secret MEDIUM_TOKEN missing - add karo (since 2026-12-13, id: key:medium:MEDIUM_TOKEN)
 - [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN (since 2026-12-15, id: user:9a955c98630e)
@@ -8,5 +8,6 @@ Updated: 03:18 IST | Pending manual: 11 | Naye scan me: 25
 - [expiry] PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo (since 2026-12-11, id: expiry:PINTEREST_TOKEN)
 - [monetization] Channel subscriber-unlock monetization setup (since 2026-12-11, id: subscriber_unlock)
 - [monetization] Channel/site promotion karo (audience badhao) (since 2026-12-11, id: promotion)
+- [other] [devto] last post ka link dead/mismatch (HTTP 404) - post delete ya fix + repost karo (since 2026-12-17, id: user:58dd900ef551)
 - [other] Telegram channel ki DP banao/set karo (since 2026-12-11, id: channel_dp)
 - [other] [pinterest] last post ka link dead/mismatch (HTTP 401) - post delete ya fix + repost karo (since 2026-12-11, id: user:ea273f4e5b4f)
