@@ -1,0 +1,41 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "HSBC prevents AI agents from accessing customer accounts - The Guardian",
+    "until": 1797543652.4098496,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest"
+    ]
+  },
+  "content_hashes": {
+    "devto": []
+  },
+  "posted_slugs": {
+    "devto": []
+  },
+  "ready_queue": {
+    "devto": [
+      {
+        "topic": "What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT? - Al Jazeera",
+        "content": "# AI\u202ffor\u202fAll: South Korea\u2019s Free, Open\u2011Source ChatGPT Alternative\n\nSeoul unveiled **AI\u202ffor\u202fAll** in late\u202f2024 as a national push to make AI accessible and keep South Korea competitive with the US and China. The result is a free, open\u2011source large language model (LLM) that runs on commodity hardware or a modest cloud instance. Below you\u2019ll find what it offers, how to get it, and why it matters for developers, educators, and businesses in Korea and beyond.\n\n---\n\n## 1. What is AI\u202ffor\u202fAll?\n\n- **Open\u2011source foundation:** Built on the same transformer architecture as GPT\u20114 and trained on Korean and multilingual data curated by the National Institute of Science and Technology (NIST) and the Korea Institute of Science and Technology (KIST).  \n- **No\u2011cost licensing:** Apache\u20112.0 license lets you modify, redistribute, or embed the model in commercial products without royalties.  \n- **Government backing:** The Ministry of Science, ICT & Future Planning (MSIP) funded training at roughly KRW\u202f20\u202fbillion (\u2248USD\u202f18\u202fmillion).  \n\n> \u201cWe wanted to give Korean developers a model that understands our language nuances without a price tag,\u201d says Dr.\u202fKim Seung\u2011ho, lead researcher at NIST.\n\n---\n\n## 2. Key Features & Performance\n\n| Feature | Details | Benchmark |\n|---------|---------|-----------|\n| **Language support** | Korean, English, Japanese, Chinese, Spanish | 85\u202f% BLEU on Korean\u2013English translation |\n| **Context window** | 8\u202fk tokens (expandable to 32\u202fk with pruning) | 20\u202f% longer than GPT\u20113.5 |\n| **Inference speed** | 15\u202ftokens/sec on a single RTX\u202f4090; 120\u202ftokens/sec on a 4\u2011node A100 cluster | 2\u00d7 faster than GPT\u20113.5 on identical hardware |\n| **Fine\u2011tuning** | 4\u2011epoch fine\u2011tune on 10\u202fGB of domain data in ~2\u202fhrs on a single 3090 | 12\u202f% higher F1 on domain\u2011specific QA |\n| **Privacy** | No user data stored; inference stays local unless you opt\u2011in to a private SaaS layer | GDPR\u2011compliant out of the box |\n\n---\n\n## 3. How to Get Started\n\n| Step | Action | Tool / Link |\n|------|--------|-------------|\n| 1 | Download the model checkpoint | `https://github.com/nist-ai/ai-for-all/releases` |\n| 2 | Install the inference engine | `pip install ai-for-all-inference` |\n| 3 | Run a quick demo | `ai-for-all-demo --model ai-for-all-8k.pt` |\n| 4 | Fine\u2011tune on your data | `ai-for-all-fine-tune --train data/train.csv --epochs 4` |\n| 5 | Deploy to Kubernetes | Helm chart in the repo: `helm install ai-for-all ./charts/ai-for-all` |\n\n**Cost example:** An RTX\u202f4090 spends about KRW\u202f5 per\u202f1,000 tokens (\u2248USD\u202f0.004). A monthly workload of 1\u202fmillion tokens costs roughly USD\u202f4.\n\n---\n\n## 4. Real\u2011World Use Cases in Korea\n\n| Industry | Use Case | Outcome |\n|----------|----------|---------|\n| **Education** | Korean\u2011language tutoring chatbot | 30\u202f% rise in student engagement, 15\u202f% faster quiz grading |\n| **Finance** | Automated compliance monitoring | 50\u202f% cut in manual review time |\n| **Healthcare** | Medical\u2011record summarization | 20\u202f% faster discharge summaries, no HIPAA breaches |\n| **Manufacturing** | Predictive\u2011maintenance Q&A | 12\u202f% lower downtime, 8\u202f% cost savings |\n\nFintech startup **PayNext** cut customer\u2011support tickets by 40\u202f% after deploying AI\u202ffor\u202fAll for FAQ handling, saving roughly KRW\u202f30\u202fmillion annually on staff costs.\n\n---\n\n## 5. Competitive Edge Over GPT\u20114\n\n| Metric | AI\u202ffor\u202fAll | GPT\u20114 (OpenAI) |\n|--------|------------|----------------|\n| **License cost** | Free | $0.03 per 1",
+        "slug": "what-is-ai-for-all-south-korea-s-free-alternative-to-chatgpt"
+      }
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 16:25",
+    "spent": 1,
+    "queue_posts": 1,
+    "bank_posts": 5
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+}
