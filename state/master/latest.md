@@ -1,42 +1,44 @@
-📊 MASTER REPORT — 17 Dec 2026, 04:45 IST (har ghanta, sab merged) | build 4675ee3
+📊 MASTER REPORT — 17 Dec 2026, 07:34 IST (har ghanta, sab merged) | build b8b9371
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔍 EK NAZAR ME (BOSS REPORT):
-   • Aaj posted: 1 ↓ | failed: 0
-   • 🧮 Engines: bot 3m | fill 4m | posting ON
-   • 📦 Tanki: queue 1 + bank 12 fresh ↓
+   • Aaj posted: 2 ↓ | failed: 0
+   • 🧮 Engines: bot 2m | fill 2m | posting ON
+   • 📦 Tanki: queue 2 + bank 11 fresh ↓
    • 🧠 Brains zinda: 4/31 (cooldown me 27)
-   • 💣 Bombs 24h: 394 ↑ | Manual: 11
+   • 💣 Bombs 24h: 387 ↑ | Manual: 11
    ⚠️ ACTION:
       → brains gir gaye: sirf 4/31 zinda
       → manual kaam 11 pending (neeche list)
 
 ━━━━━━━━━━━━━━━━━━━━
 
-🤖 Bot: ALIVE (3 min pehle run)
-⚙️ Last Actions: pending, 8 min pehle
+🤖 Bot: ALIVE (2 min pehle run)
+⚙️ Last Actions: in_progress, 14 min pehle
 🔁 Runs 24h: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua
 ⏳ Queued: 0
 📄 Pages: live (HTTP 200) https://architkansra.github.io/Telegram/
 📦 Last commit: 0 min pehle
-📊 Aaj: posted 1 / failed 0 / draft 0 (planned ~72)
+📊 Aaj: posted 2 / failed 0 / draft 0 (planned ~72)
 💰 Earnings: abhi tak koi sale nahi (poll live hai)
 ✅ Approvals pending: 0
-🧠 Brain 24h: 🔴 73 fail - 🔴 content ruk sakta hai
+🧠 Brain 24h: 🔴 103 fail - 🔴 content ruk sakta hai
 🧠 Brains: NVIDIA 🧊 | Gemini 🧊 | Groq 🧊 | OpenRouter ✅ | Cloudflare 🧊 | SambaNova 🧊 | Cohere 🧊 | Z.ai 🧊 | DeepSeek 🧊 | Jina 🧊 | Ollama 🧊 | Plugsky 🧊 | GitHub ✅ (🧊 cooldown: NVIDIA, Gemini, Groq, Cloudflare, SambaNova, Cohere, Z.ai, DeepSeek, Jina, Ollama, Plugsky)
 ⚖️ Pace overrides: 1 works slowed (manager autofix)
 ⏰ Missed: sab on-time ✅
 🔑 Tokens: 🔴 PINTEREST_TOKEN EXPIRED
 📣 Channel: 3 members
 📧 Newsletter: 1 subscribers
-🧯 Error budget (24h): 394 errors (managers x258, brain x73, deal_radar x20) - auto-heal/repost cycle me
+🧯 Error budget (24h): 387 errors (managers x187, brain x103, deal_radar x16) - auto-heal/repost cycle me
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🕵️ AUDITOR: 22🟢 0⚠️ 0🔴 managers
+   🔴 watchdog report file missing - watchdog cycle chala hi nahi (scheduler outage?)
    ⚠️ pending manual kaam: 11 (/reminders se list)
-   ⚠️ escalations pending (human/manual): managers x3, pages x3, brain x2, deal_radar x2, social x2, hashnode_article x2
+   🔴 bomb tracker file missing - rebuild nahi ho raha
+   ⚠️ escalations pending (human/manual): managers x3, pages x3, brain x3, hashnode_article x3, pinterest_design_pin x3, dev_to_article x3
 
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -49,15 +51,15 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | #   | WORK                | POSTS   | ATTEMPTED     | QUEUE IN  | FAIL   | WAJAH (HAR FAIL KA REASON)                 |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 1   | devto               | 0/6     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 1   | devto               | 0/6     | -             | ~4h       | -      | gate reject x3                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 2   | hashnode            | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
+   | 2   | hashnode            | 0/5     | -             | ~4h       | -      | gate reject x3                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 3   | pinterest           | 0/5     | -             | ~4h       | -      | token EXPIRED (PINTEREST_TOKEN) - manual r |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 4   | telegraph           | 0/4     | -             | ~6h       | -      | draft retry x4                             |
+   | 4   | telegraph           | 0/4     | -             | ~6h       | -      | draft retry x4; gate reject x3             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 5   | wordpress           | 0/1     | -             | ~24h      | -      | draft retry x4                             |
+   | 5   | wordpress           | 0/1     | -             | ~24h      | -      | draft retry x4; gate reject x3             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 6   | bluesky             | 0/6     | -             | ~4h       | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -69,7 +71,7 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 10  | buttondown          | 0/1     | -             | ~24h      | -      | draft retry x4                             |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 11  | telegram_channel    | 0/5     | -             | ~4h       | -      | draft retry x2                             |
+   | 11  | telegram_channel    | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 12  | stars_paid_media    | 0/4     | -             | ~6h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -79,11 +81,11 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 15  | ads_revenue         | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 16  | affiliate_deals     | 0/5     | -             | ~4h       | -      | draft retry x2                             |
+   | 16  | affiliate_deals     | 0/5     | -             | ~4h       | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 17  | teepublic           | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
-   | 18  | itchio              | 0/1     | -             | ~24h      | -      | draft retry x2                             |
+   | 18  | itchio              | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
    | 19  | apify               | 0/1     | -             | ~24h      | -      | queue me - agli run time pe hogi           |
    +-----+---------------------+---------+---------------+-----------+--------+--------------------------------------------+
@@ -98,19 +100,19 @@ POSTING STATUS TABLE (aaj ka hisaab, sab 19 works):
 
 ━━━━━━━━━━━━━━━━━━━━
 
-💣 BOMBS 24h: 60 total - managers x38, brain x14, pages x2
-   events: deal_radar x100, pace_behind x35, manager_escalate x24, radar_source x9, post_gate_remake x5
+💣 BOMBS 24h: 60 total - managers x38, auditor x7, dev_to_article x3
+   events: poster_tick x48, manager_escalate x34, draft_retry x24, radar_source x12, campaign_join x9
 
 ━━━━━━━━━━━━━━━━━━━━
 
 🔬 PROCESS AUDIT (research→draft→dupe→QA, har post pe mandatory):
-Score: 1/1 works full process follow kar rahe hain
+Score: 2/2 works full process follow kar rahe hain
 Violations: 0 aaj
 
 ━━━━━━━━━━━━━━━━━━━━
 
 👁️ ACCOUNT WATCHER (har account ka error/duplicate nazar):
-Accounts: 1 checked
+Accounts: 2 checked
 Issues: 0 aaj (delete/fix-repost reminders pending_manual me add)
 
 ━━━━━━━━━━━━━━━━━━━━
@@ -126,16 +128,16 @@ Status: 4/4 theek
 ━━━━━━━━━━━━━━━━━━━━
 
 💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):
-Updated: 04:45 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/33 | Round: 161
+Updated: 07:34 IST | Focus: 0% MISTAKE PROOFING | Independent reports: 4/33 | Round: 161
 
 ### kilo
-1. Pre-post AI content gate: har work publish hone se pehle auto-scan karo duplicate text, broken links, ya spammy keywords ke liye, aur fail hone par block kar do bina kisi manual approval ke.  
-2. Auto session/token health check: posting se pehle har account ka cookie/token verify karo; expired hone par us account ko skip karo ya auto-refresh karo taaki 401/403 errors na aayein.  
-3. Per-platform API quota throttle: har 30-min cycle mein platform-wise baki API calls check karo; limit kam hone to auto-delay karo ya next cycle mein shift karo, rate-limit ban bachane ke liye.  
-Most broken: Master report 14 min purana hai aur total ticks 0 — managers report bhej rahe hain lekin system kuch post nahi kar raha, zombie mode mein stuck hai.
+1. Pre-post auto-quarantine guard: audit_manager har naye content ko pichle 5 safed posts
 ### apillmfree
-1. Implement an automated "pre-flight" checksum validator that runs a quick syntax and duplicate check on every generated post before it hits the API, rejecting any item that fails the pattern match.
-2. Add a real-time "health ping" monitor for each of the 21 target platforms (Devto, Hashnode, etc.) that automatically pauses posting to a specific node if its API returns a 4xx/5xx error, preventing wasted ticks.
+1. Implement a mandatory "Dry-Run" phase where every post is saved as a draft with a unique transaction ID before final publish, allowing instant rollback if a downstream API returns a non-200 status.
+2. Add a pre-flight content validator that checks for duplicate titles across Dev.to, Hashnode, and blogs using a global cache to prevent spam flags and ensure unique value.
+3. Integrate a real-time rate-limit monitor that pauses the queue for 60 seconds if any provider (Telegram, Dev.to, etc.) returns 429 errors, preventing cascading failures.
+Most broken right now is the lack of a unified state tracker; without a central ledger of what was actually published vs. what was attempted, you cannot guarantee 0% mistakes or recover from silent failures.
+### apiaifree
 
 ━━━━━━━━━━━━━━━━━━━━
 
