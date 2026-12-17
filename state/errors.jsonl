@@ -1,3 +1,34 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "managers", "detail": "report commit fail setup: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail deal_radar: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail pages: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegram: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail dev_to_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail hashnode_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail pinterest_design_pin: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail no_draft: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail state: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail social: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail blog_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "auditor", "detail": "watchdog report missing: file bani hi nahi", "heal": "watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "auditor", "detail": "bomb file missing: file bani hi nahi", "heal": "bot/watchdog dono rebuild karte hain - dono check karo", "ts": "2026-12-17T04:53:48Z"}
+{"type": "error", "work": "watchdog", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-17T04:53:49Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T04:54:31Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-17T04:54:45Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-17T04:54:45Z"}
+{"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T04:54:51Z"}
+{"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T04:54:51Z"}
+{"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T05:00:25Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-17T05:02:04Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 503", "heal": "", "ts": "2026-12-17T05:03:08Z"}
+{"type": "error", "work": "pages", "detail": "overrides commit fail: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T05:03:51Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail devto: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T05:03:51Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail hashnode: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T05:03:51Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail pinterest: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T05:03:51Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegraph: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T05:03:51Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail wordpress: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T05:03:51Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "managers", "detail": "report commit fail bluesky: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T05:03:51Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail medium: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T05:03:51Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail mastodon: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T05:03:51Z"}
@@ -366,6 +397,7 @@
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is cut off mid-sentence ('Think of checklists, verification badges, or cle'), making it an incomplete and unusable output.; The tone is sl - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:25:35Z"}
 {"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('...a rights-based ap') in the final section, making it unusable as a final post.; Robotic/AI-soun - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:27:45Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T06:27:52Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T06:28:55Z"}
@@ -398,3 +430,10 @@
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-17T06:45:31Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-17T06:47:00Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('The client found it be') without a conclusion or final thoughts, making it unusable as a final po - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:47:38Z"}
+=======
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('more inciden') at the end, making it unusable as a final post without significant editing.; Robot - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:30:49Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('Does this meet the clien') and lacks a conclusion, making it unusable as a final post.; Robotic/A - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:32:51Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The text cuts off mid-sentence ('Belaga') without a conclusion, making it unusable as a final post.; Robotic/AI-sounding tone: Phra - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:37:18Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content is entirely generic filler ('My task is to help people...') and does not reflect any of the 8 specific research sources provided in the br - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:39:25Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('It’s not just about sending a quote faster. It’s about having a system tha') and lacks a conclusi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:48:40Z"}
+>>>>>>> Stashed changes
