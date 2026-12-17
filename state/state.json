@@ -3,63 +3,13 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "devto": 1797486326.7713678,
-    "bluesky": 1797486326.7713678,
-    "mastodon": 1797486326.7713678,
-    "nostr": 1797486326.7713678,
-    "hashnode": 1797486326.7713678,
-    "pinterest": 1797486326.7713678,
-    "medium": 1797486679.6814513,
-    "telegram_channel": 1797486679.6814513,
-    "affiliate_deals": 1797486679.6814513,
-    "telegraph": 1797486679.6814513,
-    "stars_paid_media": 1797486679.6814513,
-    "wordpress": 1797486679.6814513,
-    "buttondown": 1797486698.6994162,
-    "star_subscriptions": 1797486698.6994162,
-    "suggested_posts": 1797486698.6994162,
-    "ads_revenue": 1797486698.6994162,
-    "teepublic": 1797486698.6994162,
-    "itchio": 1797486698.6994162,
-    "apify": 1797486781.7986336,
-    "rapidapi": 1797486781.7986336,
-    "github_sponsors": 1797486781.7986336,
-    "mini_app": 1797486781.7986336
+    "devto": 1797489617.538786,
+    "bluesky": 1797489617.538786,
+    "mastodon": 1797489617.538786,
+    "nostr": 1797489617.538786,
+    "hashnode": 1797489617.538786,
+    "pinterest": 1797489617.538786
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20 - The Guardian",
-<<<<<<< Updated upstream
-    "until": 1797509192.1660397,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph"
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-17 06:27",
-    "spent": 2,
-    "queue_posts": 0,
-    "bank_posts": 7
-=======
-    "until": 1797510472.3627985,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "hashnode"
-    ]
-  },
-  "warmup": {
-    "last_run": "2026-12-17 06:39",
-    "spent": 0,
-    "queue_posts": 0,
-    "bank_posts": 3
->>>>>>> Stashed changes
-  },
-  "posting_pause": false,
-  "initial_fill_done": true
+  "next_action": "Read CHECKPOINT.md pending section"
 }
