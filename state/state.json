@@ -27,5 +27,22 @@
     "mini_app": 1797482330.2296722
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section"
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "I don't want your goddamn Claude output",
+    "until": 1797503843.9254582,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 04:49",
+    "spent": 0,
+    "queue_posts": 0,
+    "bank_posts": 2
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
 }
