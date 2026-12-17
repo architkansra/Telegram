@@ -1,7 +1,3 @@
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: I don't want your goddamn Claude output", "ts": "2026-12-17T03:08:05Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: I don't want your goddamn Claude output", "ts": "2026-12-17T03:08:15Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: I don't want your goddamn Claude output", "ts": "2026-12-17T03:08:35Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: I don't want your goddamn Claude output", "ts": "2026-12-17T03:08:45Z"}
 {"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T03:09:05Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T03:09:05Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: EXCLUSIVE: Google to pay $1 billion, let schools o", "ts": "2026-12-17T03:09:15Z"}
@@ -398,3 +394,7 @@
 {"type": "poster_tick", "id": "ads_revenue", "work": "ads_revenue", "detail": "poster tick 4/6", "ts": "2026-12-17T05:23:13Z"}
 {"type": "poster_tick", "id": "teepublic", "work": "teepublic", "detail": "poster tick 5/6", "ts": "2026-12-17T05:23:13Z"}
 {"type": "poster_tick", "id": "itchio", "work": "itchio", "detail": "poster tick 6/6", "ts": "2026-12-17T05:23:13Z"}
+{"type": "poster_tick", "id": "apify", "work": "apify", "detail": "poster tick 1/6", "ts": "2026-12-17T05:23:36Z"}
+{"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-17T05:23:36Z"}
+{"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-17T05:23:36Z"}
+{"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-17T05:23:36Z"}
