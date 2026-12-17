@@ -215,6 +215,14 @@ async def post_reel(clip: dict) -> bool:
 
     if dry_run():
         return False
+    plats = [str(p).lower() for p in (clip.get("platforms") or [])]
+    if plats and not any("instagram" in p or p in ("ig", "reels") for p in plats):
+        errorbox.record_error(
+            "ig_poster",
+            f"skip: campaign {clip.get('campaign', '?')} platforms={plats} — IG allowed nahi",
+            heal="campaign rules follow — sirf allowed platforms pe post",
+        )
+        return False
     ig_id = _load_cached().get("ig_user_id") or ""
     video_url = clip.get("raw_url", "")
     caption = open(clip["caption"], encoding="utf-8").read() if clip.get("caption") and os.path.exists(clip["caption"]) else ""
@@ -252,6 +260,17 @@ async def post_reel(clip: dict) -> bool:
             router.send_lane("posts", f"📣 INSTAGRAM REEL POSTED\n🎬 {clip.get('title', '')[:60]}\n🔗 ig.com/@reelbazaar.clips")
         except Exception:
             pass
+        if clip.get("join_url"):
+            try:
+                router.send_lane(
+                    "manual",
+                    "🚨 CR SUBMIT — 30 MIN WINDOW\n"
+                    f"🎬 {clip.get('title', '')[:50]} ({clip.get('campaign', '')}) IG pe post ho gaya\n"
+                    f"🔗 Submit: {clip['join_url']}\n"
+                    "⚠️ CR dashboard me is Reel ka link daal ke submit karo — window miss = payout zero",
+                )
+            except Exception:
+                pass
         return True
     except Exception as exc:
         errorbox.record_error("ig_poster", f"post fail: {type(exc).__name__}: {str(exc)[:140]}", heal="agli cycle me retry")

@@ -167,12 +167,18 @@ def make_clip(campaign: dict, video: dict) -> dict | None:
         )
         return None
     title = video.get("title") or vid
+    import re as _re
+
+    rule_tags = _re.findall(r"#\w{2,30}", f"{campaign.get('rules', '')} {campaign.get('description', '')}")
+    extra_tags = " ".join(dict.fromkeys(t.lower() for t in rule_tags))[:200]
     caption = (
         f"{title}\n\n"
         f"{campaign.get('brand', '')} ke saath clip.\n"
         "#ad #clipping\n"
         f"Source: {video.get('url', '')}"
     )
+    if extra_tags:
+        caption += f"\n{extra_tags}"
     with open(caption_path, "w", encoding="utf-8") as handle:
         handle.write(caption)
     return {"out": out_path, "caption": caption_path, "cached": False}
@@ -218,12 +224,18 @@ def run_once(max_clips: int = 1) -> dict:
         if not result:
             continue
         made += 1
+        import re as _re2
+
+        rule_tags = _re2.findall(r"#\w{2,30}", f"{t['campaign'].get('rules', '')} {t['campaign'].get('description', '')}")
         _append_manifest({
             "campaign": t["campaign"].get("brand", ""),
             "brand_title": t["campaign"].get("title", ""),
             "video_id": t["video"].get("video_id", ""),
             "title": t["video"].get("title", ""),
             "url": t["video"].get("url", ""),
+            "join_url": t["campaign"].get("join_url", ""),
+            "platforms": t["campaign"].get("platforms", []),
+            "tags": rule_tags,
             "out": result["out"],
             "caption": result["caption"],
             "status": "ready_to_post",

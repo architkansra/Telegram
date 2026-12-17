@@ -150,6 +150,14 @@ async def post_video(clip: dict) -> bool:
 
     if dry_run():
         return False
+    plats = [str(p).lower() for p in (clip.get("platforms") or [])]
+    if plats and not any("youtube" in p or p in ("yt", "shorts") for p in plats):
+        errorbox.record_error(
+            "yt_poster",
+            f"skip: campaign {clip.get('campaign', '?')} platforms={plats} — YouTube allowed nahi",
+            heal="campaign rules follow — sirf allowed platforms pe post",
+        )
+        return False
     path = clip.get("out", "")
     if not path or not os.path.exists(path):
         errorbox.record_error("yt_poster", "post skip: clip file missing", heal="pehle clip banao")
@@ -189,6 +197,17 @@ async def post_video(clip: dict) -> bool:
             router.send_lane("posts", f"📺 YOUTUBE SHORT POSTED\n🎬 {title[:60]}\n🔗 youtu.be/{video_id}")
         except Exception:
             pass
+        if clip.get("join_url"):
+            try:
+                router.send_lane(
+                    "manual",
+                    "🚨 CR SUBMIT — 30 MIN WINDOW\n"
+                    f"🎬 {title[:50]} ({clip.get('campaign', '')}) YouTube pe post ho gaya\n"
+                    f"🔗 Submit: {clip['join_url']}\n"
+                    "⚠️ CR dashboard me is Short ka link daal ke submit karo — window miss = payout zero",
+                )
+            except Exception:
+                pass
         return True
     except Exception as exc:
         errorbox.record_error("yt_poster", f"post fail: {type(exc).__name__}: {str(exc)[:140]}", heal="agli cycle me retry")

@@ -5242,3 +5242,19 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Verify pending:** agli bot run (main pe) 30-35 min me complete honi chahiye — cancel nahi. Usi run me /routehere bindings process hongi → message_routes.json banega → groups me messages shuru.
 
 **Seekh:** har push ke baad VERIFY on the branch jahan dispatch chalta hai (main), sirf vibe pe nahi.
+
+## R269 — CAMPAIGN RULES FOLLOW: caption tags + platforms guard + CR submit alert
+
+**User ka sawaal:** clipping pipeline campaign rules follow karti hai? Sources? Post-ke-baad account rules? Audit + fixes:
+
+**Pehle se theek (audit pass):** rules `state/rules/<campaign_id>.md` me save (site/join_url/rate/budget/platforms/India payout/sources/description); join ledger `state/joined.jsonl` (✅ button → full campaign dict); source capture = campaign sources → YouTube resolve → latest-videos queue + dedupe; clip = yt-dlp (30s–2:15, ≤720p) → ffmpeg 1080×1920 → caption #ad #clipping + source link; mark_posted dedupe.
+
+**GAP-1 fix — campaign hashtags caption me:** rules + description se `#\w{2,30}` extract → caption me append (campaign-mandated tags miss nahi honge). Manifest me bhi `tags` field.
+
+**GAP-2 fix — CR submit alert:** IG/YT post success pe Manual lane alert: join_url + 30-min CR submit window warning. (Post ke baad ka account rule = CR dashboard me link submit — manual step, bot reminder deta hai.)
+
+**GAP-3 fix — platforms guard:** manifest entry me `platforms` (campaign se). `ig_poster.post_reel` skip karega agar campaign platforms me instagram nahi; `yt_poster.post_video` same for youtube. Skip → errorbox record (audit trail).
+
+**Tests:** compile ✅; offline 4/4 — tag extraction (#CashKaro #DealsIndia #Ad), IG guard (YouTube-only campaign → skip + error recorded), YT guard (IG-only campaign → skip), manifest fields.
+
+**NEXT:** agli bot run (main pe) = R268 verify bhi (30-35 min complete) + R269 guard live. IG_DRY_RUN/YT_DRY_RUN=false user bole tabhi.
