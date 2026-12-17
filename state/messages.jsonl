@@ -1,12 +1,3 @@
-{"type": "post_gate_pass", "id": "nostr_post", "work": "nostr_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:50:56Z"}
-{"type": "bank_bake", "id": "nostr", "work": "nostr", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Earning online", "ts": "2026-12-17T17:50:56Z"}
-{"type": "drafted", "id": "nostr", "work": "nostr", "detail": "Nostr post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T17:50:56Z"}
-{"type": "message", "id": "261217-175109-aba0", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Nostr post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ok": true, "detail": "", "ts": "2026-12-17T17:51:10Z"}
-{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T17:51:10Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1810 -> 1810 chars)", "ts": "2026-12-17T17:51:13Z"}
-{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T17:51:39Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T17:51:39Z"}
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T17:51:39Z"}
 {"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-175139-hsb", "ts": "2026-12-17T17:51:40Z"}
 {"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-17-175146-hsb", "ts": "2026-12-17T17:51:47Z"}
 {"type": "message", "id": "261217-175158-c2c9", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: HSBC prevents AI agents from accessing customer accounts - The Guard", "ok": true, "detail": "", "ts": "2026-12-17T17:51:59Z"}
@@ -398,3 +389,12 @@
 {"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-cu", "ts": "2026-12-17T22:38:04Z"}
 {"type": "live_delete_fail", "id": "suggested_posts", "work": "suggested_posts", "detail": "TypeError", "ts": "2026-12-17T22:38:04Z"}
 {"type": "live_delete_fail", "id": "ads_revenue", "work": "ads_revenue", "detail": "TypeError", "ts": "2026-12-17T22:38:27Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T22:39:12Z"}
+{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 1/5, hashnode 0/4, pinterest 0/4, wordpress 0/4 - agli run me executor errors dekho", "ts": "2026-12-17T22:39:12Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T22:39:18Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 1 change pakde", "ts": "2026-12-17T22:39:19Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T22:39:20Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T22:39:22Z"}
+{"type": "live_delete_fail", "id": "github_sponsors", "work": "github_sponsors", "detail": "TypeError", "ts": "2026-12-17T22:39:33Z"}
+{"type": "live_delete", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "repeat-flag auto-delete: deleted @saanchitagents/53", "ts": "2026-12-17T22:39:42Z"}
+{"type": "live_delete", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "repeat-flag auto-delete: deleted @saanchitagents/52", "ts": "2026-12-17T22:39:54Z"}
