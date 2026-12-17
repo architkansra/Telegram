@@ -5140,3 +5140,13 @@ User feedback: "site pe jao, phir button dabao" wala double-kaam nahi chahiye. A
 ## R259 — JOIN ORDER CLARIFIED
 
 User ne confirm kiya final flow: (1) link kholo → site pe JOIN karo, (2) wapas Telegram pe ✅ dabao, (3) bot clips banayega. Bina site-join ke ✅ dabaya to clips submit nahi ho payenge (CR account me campaign nahi hoga) — footer text ab yahi bolta hai. Bot CR account me dekh nahi sakta (login-wall), isliye ✅ button hi user-ka-signal hai.
+
+## R260 — CLIP FACTORY (alag chat, charchit banner)
+
+User feedback: owner chat clipping-maalse bhara hai — clipping ka maal alag jagah chahiye, dekhte hi spot ho.
+
+**Naya**: `state/clip_chat.json` + `set_clip_chat()/get_clip_chat()` — digest (buttons ke saath) clip chat me jata hai, set na ho to owner chat (fallback). `/cliphere` command (owner-guard) — jis group/channel me likho wahi clip factory ban gaya. Digest header ab BANNER: "🎬🎬🎬 CLIP FACTORY 🎬🎬🎬" — scroll me bhi turant dikhta hai.
+
+**Setup (user)**: Telegram me naya group banao (jaise "Clip Factory") → bot add karo (admin) → group me `/cliphere` likho. Done.
+
+**Tests**: set/get ✅, banner ✅, fallback ✅, compile ✅.

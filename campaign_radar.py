@@ -23,6 +23,8 @@ STATE_DIR = os.path.join(config.STATE_DIR, "campaign_radar")
 RULES_DIR = os.path.join(STATE_DIR, "rules")
 STATE_PATH = os.path.join(STATE_DIR, "state.json")
 JOINED_PATH = os.path.join(STATE_DIR, "joined.jsonl")
+CLIP_CHAT_PATH = os.path.join(config.STATE_DIR, "clip_chat.json")
+BANNER = "🎬🎬🎬 CLIP FACTORY 🎬🎬🎬"
 DIGEST_MAX = 5
 DIGEST_COOLDOWN_MIN = 180
 MIN_BUDGET_USD = 500.0
@@ -120,8 +122,26 @@ def _save_state(state: dict) -> None:
         pass
 
 
+def get_clip_chat() -> int | None:
+    try:
+        with open(CLIP_CHAT_PATH, encoding="utf-8") as handle:
+            data = json.load(handle)
+        return int(data.get("chat_id")) if data.get("chat_id") else None
+    except Exception:
+        return None
+
+
+def set_clip_chat(chat_id: int, title: str = "") -> None:
+    try:
+        os.makedirs(os.path.dirname(CLIP_CHAT_PATH), exist_ok=True)
+        with open(CLIP_CHAT_PATH, "w", encoding="utf-8") as handle:
+            json.dump({"chat_id": int(chat_id), "title": title, "ts": datetime.now(timezone.utc).isoformat()}, handle)
+    except OSError:
+        pass
+
+
 def _digest(camps: list[dict], extra: int) -> str:
-    parts = [f"🎯 CAMPAIGN RADAR — {len(camps)} naye campaign{'s' if len(camps) != 1 else ''} mile", ""]
+    parts = [BANNER, "", f"🎯 CAMPAIGN RADAR — {len(camps)} naye campaign{'s' if len(camps) != 1 else ''} mile", ""]
     for n, c in enumerate(camps, 1):
         plats = ", ".join(c["platforms"]) or "?"
         parts.append(f"{n}) {c['brand']}" + (f" — {c['title']}" if c["title"] else ""))
@@ -264,7 +284,9 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
         }
     state["recent"] = dict(sorted(recent.items(), key=lambda kv: kv[1].get("budget_left") or 0, reverse=True)[:60])
     sent = 0
-    if eligible and bot is not None and chat_id:
+    clip_chat = get_clip_chat()
+    target_chat = clip_chat or chat_id
+    if eligible and bot is not None and target_chat:
         cooldown_ok = True
         if last_digest:
             try:
@@ -276,10 +298,10 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
             digest = _digest(eligible[:DIGEST_MAX], max(0, len(eligible) - DIGEST_MAX))
             keyboard = _keyboard(eligible[:DIGEST_MAX])
             try:
-                await bot.send_message(chat_id=chat_id, text=digest, reply_markup=keyboard)
+                await bot.send_message(chat_id=target_chat, text=digest, reply_markup=keyboard)
                 sent = len(eligible[:DIGEST_MAX])
                 state["last_digest_ts"] = datetime.now(timezone.utc).isoformat()
-                _record(f"digest bheja: {sent} campaigns (Yes/No buttons ke saath)")
+                _record(f"digest bheja: {sent} campaigns (clip chat={'alag' if clip_chat else 'owner'})")
             except Exception as exc:
                 _record(f"digest send fail: {type(exc).__name__}: {str(exc)[:80]}", error=True)
     state["seen"] = seen

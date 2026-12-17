@@ -267,6 +267,30 @@ async def notify(proposal) -> None:
         state_store.queue_resend(proposal.id)
 
 
+async def clip_here_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    try:
+        if _owner_chat_ids() and not _is_owner(update):
+            await _reject_stranger(update)
+            return
+        import campaign_radar as campaign_radar_mod
+
+        chat = update.effective_chat
+        campaign_radar_mod.set_clip_chat(chat.id, chat.title or chat.type or "")
+        await update.message.reply_text(
+            "🎬🎬🎬 CLIP FACTORY YAHIN SET 🎬🎬🎬\n\n"
+            "Ab se clipping ka maal sirf yahan aayega:\n"
+            "• Campaign digest (Yes/No buttons ke saath)\n"
+            "• Join confirmations\n"
+            "• Clip-posting updates\n\n"
+            f"Chat ID: {chat.id}"
+        )
+    except Exception as exc:
+        logging.exception("cliphere fail")
+        import errorbox
+
+        errorbox.record_error("campaign_radar", f"cliphere fail: {type(exc).__name__}: {str(exc)[:120]}")
+
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     try:
         if _owner_chat_ids() and not _is_owner(update):
@@ -1860,6 +1884,7 @@ def main() -> None:
         .build()
     )
     application.add_handler(CommandHandler("start", start))
+    application.add_handler(CommandHandler("cliphere", clip_here_cmd))
     application.add_handler(CommandHandler("track", track_cmd))
     application.add_handler(CommandHandler("pending", pending))
     application.add_handler(CommandHandler("status", status))
