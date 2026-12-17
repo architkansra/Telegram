@@ -27,8 +27,8 @@
     "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the": 1797528413.1064243
   },
   "warmup": {
-    "last_run": "2026-12-17 17:43",
-    "spent": 23,
+    "last_run": "2026-12-17 17:50",
+    "spent": 13,
     "queue_posts": 10,
     "bank_posts": 0
   },
