@@ -5306,3 +5306,11 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Tests:** compile ✅; offline 6/6 — owner-in-group pass, stranger reject, DM owner, dispatch map, send_lane DM fallback, _content_changed.
 
 **User action (agli bot run ke baad):** har group me `/routehere <lane>` dobara bhejo — ab accept hoga, `state/message_routes.json` banega, autocommit persist karega, aur us lane ke messages usi group me aayenge.
+
+## R273 — TOKEN FAILS (user report): YT scopes + IG page-link
+
+**YT "insufficient authentication scopes":** refresh token us scope set se bana jo verify (channels?mine=true → youtube.readonly) + upload (youtube.upload) dono cover nahi karta. Fix user-side: OAuth Playground me scope `https://www.googleapis.com/auth/youtube` (master scope — read+upload dono) se re-auth, naya refresh token → YT_REFRESH_TOKEN secret update.
+
+**IG "kisi FB page se IG Business linked nahi":** /me/accounts me koi page with instagram_business_account nahi mila — ya IG Business account kisi FB Page se linked nahi hai, ya token me pages_show_list nahi. Code improvement: verify() ab `pages_found` list + `pages_error` report karta hai — agli fail me exact pata chalega.
+
+**NEXT:** user YT re-auth + IG page-link/token; agli run pe verify.
