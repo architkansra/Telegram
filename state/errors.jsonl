@@ -1,5 +1,8 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-15T15:33:06Z"}
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T15:33:06Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "setup", "detail": "missing key MASTODON_TOKEN for work mastodon", "heal": "GitHub secrets me add karo", "ts": "2026-12-15T15:33:06Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 51 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T15:33:59Z"}
 {"type": "error", "work": "brain", "detail": "freeai: LocalProtocolError", "heal": "", "ts": "2026-12-15T15:34:10Z"}
@@ -397,4 +400,10 @@
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('Why? You d'), making it unusable as a final post.; The tone is generic and robotic, relying on b - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T09:37:11Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler: The content relies on broad, vague statements like 'specialized accelerators' and 'global regulatory frameworks' without citing specif - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T09:38:53Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 {"type": "error", "work": "watchdog", "detail": "bot 6h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-17T10:48:39Z"}
+=======
+{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-17T11:07:07Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T11:08:47Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-17T11:16:05Z"}
+>>>>>>> Stashed changes

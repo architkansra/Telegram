@@ -184,21 +184,12 @@
     ]
   },
   "campaign": {
-    "topic": "Semiconductor and AI Revolution - Press Information Bureau",
-    "until": 1797501772.1797569,
+    "topic": "What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT? - Al Jazeera",
+    "until": 1797527076.7030218,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "bluesky",
-      "mastodon",
-      "nostr",
-      "hashnode",
-      "telegram_channel",
-      "telegraph",
-      "stars_paid_media",
-      "wordpress",
-      "buttondown",
-      "pinterest"
+      "hashnode"
     ]
   },
   "ready_queue": {
@@ -275,10 +266,10 @@
   },
   "last_master": 1797481386.37627,
   "warmup": {
-    "last_run": "2026-12-17 09:42",
-    "spent": 2,
+    "last_run": "2026-12-17 11:16",
+    "spent": 0,
     "queue_posts": 2,
-    "bank_posts": 9
+    "bank_posts": 6
   },
   "posting_pause": false,
   "initial_fill_done": true
