@@ -1,3 +1,28 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "managers", "detail": "report commit fail itchio: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:41:05Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail apify: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:41:05Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail rapidapi: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:41:05Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail github_sponsors: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:41:05Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail mini_app: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:41:05Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail brain: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:41:05Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail dev_to_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:41:05Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail hashnode_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:41:05Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail pinterest_design_pin: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:41:05Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegraph_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:41:05Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T13:41:13Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T13:41:13Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail expiry: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:42:02Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail setup: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:42:02Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail deal_radar: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:42:02Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail state: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:42:02Z"}
+{"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T13:44:35Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T13:45:42Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail blog_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:46:38Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail pages: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:47:32Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail managers: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:47:32Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail auditor: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:47:32Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "managers", "detail": "report commit fail watchdog: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:47:32Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail suggestion_manager: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:47:32Z"}
 {"type": "error", "work": "managers", "detail": "report commit fail social: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T13:47:32Z"}
@@ -368,6 +393,7 @@
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T14:38:57Z"}
 {"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-17T14:40:44Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T14:46:59Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T14:46:59Z"}
@@ -398,3 +424,14 @@
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in the final paragraph ('...where technology, policy, infrastructure, a'), making it unusable as a  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T14:53:17Z"}
 >>>>>>> Stashed changes
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-17T14:58:03Z"}
+=======
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T14:56:57Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T14:56:59Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T15:02:13Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-17T15:06:43Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-17T15:07:49Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-17T15:11:34Z"}
+{"type": "error", "work": "brain", "detail": "apillmfree: RemoteProtocolError", "heal": "", "ts": "2026-12-17T15:14:11Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Generalized Content: The description relies on generic marketing fluff ('democratize AI access', 'privacy-first architecture') rather than sp - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T15:14:40Z"}
+{"type": "error", "work": "brain", "detail": "apiaifree: ConnectError", "heal": "", "ts": "2026-12-17T15:17:46Z"}
+>>>>>>> Stashed changes

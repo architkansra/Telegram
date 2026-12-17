@@ -1,3 +1,28 @@
+<<<<<<< Updated upstream
+=======
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Global AI Impact Commons Stories: Shamba Records -", "ts": "2026-12-17T13:06:31Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Global AI Impact Commons Stories: Shamba Records -", "ts": "2026-12-17T13:06:41Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:07:01Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:07:01Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:07:11Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-17T13:07:31Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-17T13:07:31Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:07:33Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:07:43Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:08:03Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:08:03Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:08:13Z"}
+{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-17T13:08:33Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-17T13:08:33Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:08:35Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:08:45Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:09:05Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:09:05Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:09:15Z"}
+{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-17T13:09:35Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-17T13:09:35Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:09:37Z"}
+>>>>>>> Stashed changes
 {"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:09:47Z"}
 {"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:10:07Z"}
 {"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: What is ‘AI for All’, South Korea’s free alternati", "ts": "2026-12-17T13:10:07Z"}
@@ -360,6 +385,7 @@
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T14:52:35Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 1, bank total 5", "ts": "2026-12-17T14:55:14Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 =======
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T14:45:51Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T14:45:51Z"}
@@ -398,3 +424,22 @@
 {"type": "poster_tick", "id": "rapidapi", "work": "rapidapi", "detail": "poster tick 2/6", "ts": "2026-12-17T14:59:14Z"}
 {"type": "poster_tick", "id": "github_sponsors", "work": "github_sponsors", "detail": "poster tick 3/6", "ts": "2026-12-17T14:59:14Z"}
 {"type": "poster_tick", "id": "mini_app", "work": "mini_app", "detail": "poster tick 4/6", "ts": "2026-12-17T14:59:14Z"}
+=======
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T14:55:49Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T14:55:49Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T14:55:49Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T14:55:49Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4837 -> 2690 chars)", "ts": "2026-12-17T14:58:35Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T15:03:14Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3073 -> 3008 chars)", "ts": "2026-12-17T15:05:13Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T15:09:07Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The connection to the research is forced and superficial; mentioning South Korea's 'AI for All' initiative in a technica - usi waqt remake", "ts": "2026-12-17T15:11:40Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4690 -> 4648 chars)", "ts": "2026-12-17T15:12:38Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T15:13:02Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T15:13:54Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Recycled/Generic Content: The description relies on standard marketing fluff ('premier', 'zero friction', 'privacy-first - usi waqt remake", "ts": "2026-12-17T15:14:21Z"}
+{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T15:14:40Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T15:15:52Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T15:16:58Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 1, bank total 5", "ts": "2026-12-17T15:18:40Z"}
+>>>>>>> Stashed changes
