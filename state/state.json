@@ -195,6 +195,7 @@
       "buttondown"
     ]
   },
+<<<<<<< Updated upstream
   "ready_queue": {
     "devto": [
       {
@@ -267,4 +268,14 @@
       }
     ]
   }
+=======
+  "warmup": {
+    "last_run": "2026-12-17 23:33",
+    "spent": 0,
+    "queue_posts": 0,
+    "bank_posts": 7
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }

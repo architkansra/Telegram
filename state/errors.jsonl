@@ -1,3 +1,13 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "managers", "detail": "manager watchdog run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:19:35Z"}
+{"type": "error", "work": "managers", "detail": "manager suggestion_manager run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:19:35Z"}
+{"type": "error", "work": "managers", "detail": "manager expiry run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:19:35Z"}
+{"type": "error", "work": "managers", "detail": "manager setup run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:19:35Z"}
+{"type": "error", "work": "managers", "detail": "manager dev_to_article run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:19:35Z"}
+{"type": "error", "work": "managers", "detail": "manager state run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:19:35Z"}
+{"type": "error", "work": "managers", "detail": "manager ig_poster run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:19:35Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "managers", "detail": "manager yt_poster run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:19:35Z"}
 {"type": "error", "work": "managers", "detail": "manager bluesky_post run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:19:35Z"}
 {"type": "error", "work": "managers", "detail": "manager pinterest_design_pin run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:19:35Z"}
@@ -384,6 +394,7 @@
 {"type": "error", "work": "managers", "detail": "manager ig_poster run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:54:43Z"}
 {"type": "error", "work": "managers", "detail": "manager managers run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:55:34Z"}
 {"type": "error", "work": "managers", "detail": "manager suggestion_manager run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:55:34Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-17T23:04:41Z"}
 {"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-17T23:04:54Z"}
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-17T23:04:54Z"}
@@ -398,3 +409,12 @@
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/Forced Content: The design concept forces a connection between 'SynthID watermarks' and 'Bill C-22' (Canadian legislation) and 'Rune OS' (a s - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T23:13:57Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T23:14:21Z"}
 {"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): The final content is a generic AI capability disclaimer, not a Telegraph article.; No research from the provided brief (Bill C-22, Electron, Opus5.5,  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T23:15:23Z"}
+=======
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T23:15:48Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T23:17:38Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T23:18:43Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T23:18:43Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T23:19:08Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T23:20:12Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T23:28:43Z"}
+>>>>>>> Stashed changes
