@@ -1512,6 +1512,15 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("source capture fail")
         errorbox.record_error("source_capture", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
+    try:
+        import clip_pipeline
+
+        clip_result = clip_pipeline.run_once(max_clips=1)
+        if clip_result.get("made"):
+            errorbox.record_event("clip_cycle", "clip_pipeline", f"{clip_result['made']} clip bana, targets {clip_result['targets']}")
+    except Exception as exc:
+        logging.exception("clip pipeline fail")
+        errorbox.record_error("clip_pipeline", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
 
     last_run = state.get("last_run", {})
     now = time.time()
@@ -1958,6 +1967,16 @@ def main() -> None:
         print(f"source capture: sources={result['sources']} new_videos={result['new_videos']} kind={result['per_kind']}")
         for vid in source_capture_mod.ready_videos(3):
             print(f"  ready: {vid['campaign']} | {vid['title']} | {vid['url']}")
+        return
+    if "--make-clip" in sys.argv:
+        import clip_pipeline
+
+        result = clip_pipeline.run_once(max_clips=1)
+        print(f"clip pipeline: targets={result['targets']} made={result['made']}")
+        for d in result.get("details", []):
+            print(f"  made: {d}")
+        for m in clip_pipeline.ready_clips(3):
+            print(f"  ready: [{m['campaign']}] {m['out']}")
         return
     if not config.TELEGRAM_BOT_TOKEN:
         raise SystemExit("TELEGRAM_BOT_TOKEN is not set. Copy .env.example to .env and fill it.")

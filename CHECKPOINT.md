@@ -5192,3 +5192,15 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Fix**: `post_over_budget = monotonic() > cycle_deadline` — budget cross ho to managers/audit/suggestions/master SKIP (event log me), light+critical kaam (reminders, ledger commits, state save, flush) hamesha chalte hain. Run ab max ~30-35 min, success complete.
 
 **User-facing**: group commands (/routehere etc.) agli successful run me process + commit hongi. NOTE: group me bot ko ADMIN banao — privacy mode me non-admin bots ko general commands nahi milti.
+
+## R265 — CLIP PIPELINE ENGINE (Part C: join → clip ban gaya automatic)
+
+**Naya `clip_pipeline.py`**: targets() = joined campaigns × ready source videos (brand-match, manifest dedupe). make_clip() = yt-dlp partial download (30s-2:15 section, <=720p) → ffmpeg center-crop **1080x1920 vertical** + aac audio + faststart (60s) → `drafts/clips/<campaign>/<video_id>.mp4` + caption file (#ad disclosure, source link). run_once(max_clips=1) — 1 clip/cycle. ready_clips() = posting queue; mark_posted() in-place status update (bug pakda test me: purana ready_to_post reh jata tha — fix).
+
+**requirements.txt**: + yt-dlp, + imageio-ffmpeg (ffmpeg fallback — Actions me ffmpeg preinstalled, sandbox me binary se).
+
+**main.py wiring**: cycle me source_capture ke baad clip_pipeline.run_once (1 clip/cycle) + CLI `--make-clip`.
+
+**Tests**: synthetic 1280x720 source → real ffmpeg cut → **1080x1920 verified** ✅, caption #ad ✅, joined-brand filter (non-joined skip) ✅, manifest dedupe ✅, mark_posted queue-exit ✅, compile ✅.
+
+**Real YouTube download sandbox (EU IP) me test nahi hua — Actions-US me karega. Part C ka agla step: YT/IG official-API posting (user tokens ke baad).**
