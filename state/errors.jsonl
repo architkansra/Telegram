@@ -1,33 +1,3 @@
-{"type": "error", "work": "managers", "detail": "report commit fail ads_revenue: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:01Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail affiliate_deals: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:01Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail teepublic: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:01Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail itchio: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:01Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail apify: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:01Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail rapidapi: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:01Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail github_sponsors: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:01Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail mini_app: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:01Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail managers: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:01Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail watchdog: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:01Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail suggestion_manager: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:01Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail telegram: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:01Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail expiry: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:47Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail setup: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:47Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail deal_radar: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:12:47Z"}
-{"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T06:13:46Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail auditor: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:13:46Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail brain: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:13:46Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail pages: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:13:46Z"}
-{"type": "error", "work": "managers", "detail": "report commit fail dev_to_article: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T06:13:46Z"}
-{"type": "error", "work": "brain", "detail": "dream: HTTP 503", "heal": "", "ts": "2026-12-17T06:14:49Z"}
-<<<<<<< Updated upstream
-=======
-{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-17T06:10:18Z"}
-{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-17T06:13:42Z"}
-{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The article claims to use 8 specific sources (including specific legal cases like the US states su - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:16:22Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T06:16:59Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T06:17:16Z"}
-{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler instead of research-based specifics: The article mentions 'free-tier infrastructure' and 'open-source models' but fails to integrate th - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-17T06:18:26Z"}
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-17T06:19:38Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T06:20:04Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T06:21:04Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T06:21:16Z"}
@@ -398,3 +368,33 @@
 {"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T10:28:38Z"}
 {"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T10:29:20Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-17T10:39:49Z"}
+{"type": "error", "work": "pages", "detail": "overrides commit fail: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail devto: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail hashnode: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail pinterest: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegraph: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail wordpress: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail bluesky: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail medium: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail mastodon: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail nostr: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail buttondown: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail telegram_channel: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail stars_paid_media: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail star_subscriptions: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail suggested_posts: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail ads_revenue: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail affiliate_deals: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail teepublic: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail itchio: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail apify: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail rapidapi: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail github_sponsors: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail mini_app: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail managers: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail brain: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail auditor: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail watchdog: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "managers", "detail": "report commit fail suggestion_manager: NameError: name 're' is not defined", "heal": "", "ts": "2026-12-17T10:40:17Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-17T10:40:28Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T10:40:28Z"}
