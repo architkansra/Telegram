@@ -1,72 +1,3 @@
-<<<<<<< Updated upstream
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T22:16:54Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Factual inaccuracy: The draft claims Google gave schools/parents 'real knobs' (o", "ts": "2026-12-16T22:17:17Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Factual inaccuracy: The draft claims the controls 'arrive after' the settlement,", "ts": "2026-12-16T22:17:28Z"}
-{"type": "post_gate_remake", "id": "social", "work": "social", "detail": "final gate reject: Duplicate/Recycled Content: The draft repeats the same core fact (Google's AI controls/settlement) a - remake", "ts": "2026-12-16T22:18:06Z"}
-{"type": "post_gate_remake", "id": "blog_article", "work": "blog_article", "detail": "final gate reject: Content mismatch: The research brief focuses on Google's $1B FTC settlement, Trump/Xi AI guardrails, lawsuits against Op - usi waqt remake", "ts": "2026-12-16T22:20:26Z"}
-{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: producthunt: non-200 (403) - is run me skip", "ts": "2026-12-16T22:21:11Z"}
-=======
->>>>>>> Stashed changes
-{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: appsumo: non-200 (404) - is run me skip", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: sambanova: HTTP 402", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: jina: HTTP 402", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: pollinations: HTTP 400", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post gate dono baar reject: Generic filler with zero research-based specifics from the provided brief — no mentio", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post gate dono baar reject: {\"verdict\": \"reject\", \"issues\": [\"Content completely unrelated to research — research", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post gate dono baar reject: The post claims 'Google launches kid-friendly AI', but the research indicates a $1 bi", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Complete mismatch between research and content: The research brief focu", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Content mismatch: The research brief focuses on Google's $1B FTC settle", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/errors.jsonl: HTTP 409", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: overrides commit fail: NameError: name 're' is not defined", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "pages", "work": "pages", "detail": "unknown fail: commit fail state/suggestion_manager/2026-12-16.md: HTTP 409", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail rapidapi: NameError: name 're' is not defined", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail github_sponsors: NameError: name 're' is not defined", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "managers", "work": "managers", "detail": "unknown fail: report commit fail mini_app: NameError: name 're' is not defined", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "expiry", "work": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MEDIUM_TOKEN for work medium", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: watchdog stale: 30 min", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "state", "work": "state", "detail": "unknown fail: state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Major research miss: The draft completely ignores the specific, high-im", "ts": "2026-12-16T22:21:11Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('...defined by saf", "ts": "2026-12-16T22:21:11Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-16T22:22:02Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1162 chars, full 11229 archived)", "ts": "2026-12-16T22:22:06Z"}
-{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T22:22:14Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T22:22:20Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 1 change pakde", "ts": "2026-12-16T22:22:21Z"}
-{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T22:23:10Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T22:23:16Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T22:23:16Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T22:23:16Z"}
-{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T22:23:49Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T22:23:55Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-16T22:23:56Z"}
-{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T22:24:42Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T22:24:48Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T22:24:48Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T22:24:48Z"}
-{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T22:25:30Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T22:25:36Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-16T22:25:37Z"}
-{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T22:26:19Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T22:26:26Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T22:26:26Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T22:26:26Z"}
-{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T22:27:07Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T22:27:13Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-16T22:27:13Z"}
-{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T22:28:01Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T22:28:07Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T22:28:07Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T22:28:07Z"}
-{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T22:28:44Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T22:28:50Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-16T22:28:51Z"}
-{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T22:29:30Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T22:29:37Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-16T22:29:37Z"}
-{"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T22:30:51Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-16T22:30:57Z"}
 {"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-16T22:30:57Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-16T22:30:57Z"}
 {"type": "pace_behind", "id": "2026-12-16", "work": "2026-12-16", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, telegraph 0/3, wordpress 0/4, bluesky 0/5, mastodon 0/5, nostr 0/5, telegram_channel 0/4, stars_paid_media 0/3, affiliate_deals 0/4", "ts": "2026-12-16T22:31:31Z"}
@@ -452,3 +383,18 @@
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T23:54:39Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 1, bank total 8", "ts": "2026-12-16T23:55:07Z"}
 >>>>>>> Stashed changes
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-16T23:55:25Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-16T23:55:25Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T23:55:25Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-16T23:55:25Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-16T23:57:25Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-16T23:57:50Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4688 -> 4150 chars)", "ts": "2026-12-17T00:03:57Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete output: The article cuts off mid-sentence ('...core productivity tools—documents, spreadsheets, presentations - usi waqt remake", "ts": "2026-12-17T00:07:00Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T00:07:58Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The draft cuts off mid-sentence ('...if the stakes are'), making it an incomplete and unusable output for a final post.; - usi waqt remake", "ts": "2026-12-17T00:10:57Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-17T00:11:19Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3828 -> 3639 chars)", "ts": "2026-12-17T00:11:40Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The content cuts off mid-sentence ('Ensure Transparen') and mid-thought, making it an incomplete and unusable output for - usi waqt remake", "ts": "2026-12-17T00:14:18Z"}
+{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T00:15:13Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 1, bank total 7", "ts": "2026-12-17T00:19:13Z"}
