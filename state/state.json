@@ -29,6 +29,7 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
+<<<<<<< Updated upstream
     "topic": "Semiconductor and AI Revolution - Press Information Bureau",
     "until": 1797519632.0095725,
     "started_by": "devto",
@@ -44,6 +45,21 @@
     "spent": 2,
     "queue_posts": 0,
     "bank_posts": 6
+=======
+    "topic": "What is \u2018AI for All\u2019, South Korea\u2019s free alternative to ChatGPT? - Al Jazeera",
+    "until": 1797520430.6859214,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 09:24",
+    "spent": 2,
+    "queue_posts": 0,
+    "bank_posts": 3
+>>>>>>> Stashed changes
   },
   "posting_pause": false,
   "initial_fill_done": true
