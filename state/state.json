@@ -31,6 +31,7 @@
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
+<<<<<<< Updated upstream
   "today": {
     "date": "2026-12-17",
     "counts": {
@@ -169,4 +170,24 @@
       }
     ]
   }
+=======
+  "campaign": {
+    "topic": "Semiconductor and AI Revolution - Press Information Bureau",
+    "until": 1797499867.0979066,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 03:53",
+    "spent": 1,
+    "queue_posts": 0,
+    "bank_posts": 5
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }
