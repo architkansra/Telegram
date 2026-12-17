@@ -479,7 +479,21 @@ def main() -> int:
     except Exception as exc:
         print(f"report file/commit fail: {type(exc).__name__}: {exc}")
         record_error(f"watchdog file/commit fail: {type(exc).__name__}: {str(exc)[:120]}")
-    if not send_telegram(report):
+    status_bound = False
+    try:
+        import router
+
+        chat_fallback = os.environ.get("CHAT_ID", "") or os.environ.get("TELEGRAM_CHANNEL_ID", "")
+        status_bound = router.get_route("status") is not None
+        if router.get_route("errors") is not None:
+            error_section = f"🔧 SYSTEM ERRORS\n\n❌ Errors 24h: {errors_line()}"
+            router.send_lane("errors", error_section, fallback_chat=chat_fallback)
+        if status_bound:
+            router.send_lane("status", report, fallback_chat=chat_fallback)
+            print("watchdog: status lane pe bhej diya (owner chat skip)")
+    except Exception as exc:
+        print(f"router lane send skip: {type(exc).__name__}: {exc}")
+    if not status_bound and not send_telegram(report):
         record_error(
             "watchdog 15-min report TELEGRAM SEND FAIL - report file me hai par tumhare paas nahi pahunchi",
             heal="TELEGRAM_BOT_TOKEN / CHAT_ID secrets aur Telegram API status check karo",

@@ -267,6 +267,61 @@ async def notify(proposal) -> None:
         state_store.queue_resend(proposal.id)
 
 
+async def route_here_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    try:
+        if _owner_chat_ids() and not _is_owner(update):
+            await _reject_stranger(update)
+            return
+        import router
+
+        lane = (context.args[0] if context.args else "").strip().lower()
+        if not lane:
+            await update.message.reply_text(
+                "Kaunsa lane? `/routehere posts` jaise likho.\nLanes: " + ", ".join(router.LANES),
+                parse_mode="Markdown",
+            )
+            return
+        if not router.set_route(lane, update.effective_chat.id, update.effective_chat.title or ""):
+            await update.message.reply_text(f"❌ Lane '{lane}' nahi hai. Lanes: {', '.join(router.LANES)}")
+            return
+        await update.message.reply_text(
+            f"{router.LANE_LABELS[lane]}\n\n✅ AB SE YAHIN AAYEGA. Bind ho gaya (chat {update.effective_chat.id})."
+        )
+    except Exception as exc:
+        logging.exception("routehere fail")
+        import errorbox
+
+        errorbox.record_error("router", f"routehere fail: {type(exc).__name__}: {str(exc)[:120]}")
+
+
+async def route_off_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    try:
+        if _owner_chat_ids() and not _is_owner(update):
+            await _reject_stranger(update)
+            return
+        import router
+
+        lane = (context.args[0] if context.args else "").strip().lower()
+        if router.clear_route(lane):
+            await update.message.reply_text(f"⬜ {lane} unbound — ab owner chat me jayega")
+        else:
+            await update.message.reply_text(f"❌ '{lane}' bind hi nahi tha ya lane galat. /routes se dekho")
+    except Exception as exc:
+        logging.exception("routeoff fail")
+
+
+async def routes_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    try:
+        if _owner_chat_ids() and not _is_owner(update):
+            await _reject_stranger(update)
+            return
+        import router
+
+        await update.message.reply_text(router.routes_summary())
+    except Exception as exc:
+        logging.exception("routes fail")
+
+
 async def clip_here_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     try:
         if _owner_chat_ids() and not _is_owner(update):
@@ -1885,6 +1940,9 @@ def main() -> None:
     )
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("cliphere", clip_here_cmd))
+    application.add_handler(CommandHandler("routehere", route_here_cmd))
+    application.add_handler(CommandHandler("routeoff", route_off_cmd))
+    application.add_handler(CommandHandler("routes", routes_cmd))
     application.add_handler(CommandHandler("track", track_cmd))
     application.add_handler(CommandHandler("pending", pending))
     application.add_handler(CommandHandler("status", status))

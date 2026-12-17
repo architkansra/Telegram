@@ -5150,3 +5150,17 @@ User feedback: owner chat clipping-maalse bhara hai — clipping ka maal alag ja
 **Setup (user)**: Telegram me naya group banao (jaise "Clip Factory") → bot add karo (admin) → group me `/cliphere` likho. Done.
 
 **Tests**: set/get ✅, banner ✅, fallback ✅, compile ✅.
+
+## R261 — MESSAGE ROUTER (8 lanes, chat scatter khatam)
+
+**User idea**: ek scattered chat ki jagah har kaam ka apna group — posts/fails/errors/manual/suggestions/money/status/clips.
+
+**Naya**: `router.py` — LANES (8) + `state/message_routes.json` + `set_route/get_route/clear_route/routes_summary/send_lane` (sync httpx — watchdog bhi use kar sakta hai). Clips lane clip_chat.json se compat fallback. Bug pakda test me: clear_route pop karke save nahi kar raha tha — fix kiya (persist test pass).
+
+**main.py**: `/routehere <lane>` (group me likho → wahi lane ka ghar), `/routeoff <lane>`, `/routes` (poora summary). Sab owner-guarded.
+
+**watchdog.py**: status lane bound → watchdog report ONLY us group me (owner chat skip); errors lane bound → errors section alag. Unbound → purana behavior (owner chat) — zero break.
+
+**Live test**: set/get/clear persist ✅, clips compat ✅, summary ✅, no-token graceful ✅, compile ✅.
+
+**User setup**: har lane ke liye group banao → bot admin → group me `/routehere <lane>`. Pending wiring (agli cycle jab lanes bind honge): report-agent sections (posts/money/suggestions/manual) router pe.
