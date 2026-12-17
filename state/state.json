@@ -2,146 +2,38 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
-  "last_run": {
-    "report": 1797532456.8328364,
-    "social": 1797532456.8328364,
-    "article": 1797532456.8328364,
-    "devto": 1797532456.8328364,
-    "bluesky": 1797532456.8328364,
-    "mastodon": 1797532456.8328364,
-    "nostr": 1797532456.8328364,
-    "hashnode": 1797532456.8328364,
-    "pinterest": 1797532456.8328364,
-    "medium": 1797532456.8328364,
-    "telegram_channel": 1797532456.8328364,
-    "affiliate_deals": 1797532456.8328364,
-    "telegraph": 1797532456.8328364,
-    "stars_paid_media": 1797532456.8328364,
-    "wordpress": 1797533977.652999,
-    "buttondown": 1797533977.652999,
-    "star_subscriptions": 1797533977.652999,
-    "suggested_posts": 1797533977.652999,
-    "ads_revenue": 1797533977.652999,
-    "teepublic": 1797533977.652999,
-    "itchio": 1797533977.652999,
-    "apify": 1797533977.652999
-  },
-  "last_commit": "eeaaab1e44f81807a80d3ba6073646f1a0085da9",
+  "last_run": {},
+  "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
-  "today": {
-    "date": "2026-12-17",
-    "counts": {
-      "report": 1,
-      "social": 1,
-      "article": 1,
-      "devto": 1,
-      "bluesky": 1,
-      "mastodon": 1,
-      "nostr": 1,
-      "hashnode": 1,
-      "pinterest": 1,
-      "medium": 1,
-      "telegram_channel": 1,
-      "affiliate_deals": 1,
-      "telegraph": 1,
-      "stars_paid_media": 1,
-      "wordpress": 1,
-      "buttondown": 1,
-      "star_subscriptions": 1,
-      "suggested_posts": 1,
-      "ads_revenue": 1,
-      "teepublic": 1,
-      "itchio": 1,
-      "apify": 1
-    },
-    "posted": {
-      "devto": 1,
-      "bluesky": 1,
-      "telegram_channel": 1,
-      "telegraph": 1
-    },
-    "failed": {
-      "hashnode": 1
-    },
-    "draft": {
-      "buttondown": 1,
-      "teepublic": 1
-    },
-    "last_link": {
-      "devto": "https://dev.to/saanchit_kannsra_bbc5b7df/automation-side-hustles-5gbe",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4v4savufd2k",
-      "telegram_channel": "https://t.me/saanchitagents/54",
-      "telegraph": "https://telegra.ph/AI-workflows-12-17"
-    },
-    "last_result_ts": {
-      "devto": "2026-12-17T18:34:50Z",
-      "bluesky": "2026-12-17T18:37:54Z",
-      "hashnode": "2026-12-17T18:47:16Z",
-      "telegram_channel": "2026-12-17T18:50:21Z",
-      "telegraph": "2026-12-17T18:56:00Z",
-      "buttondown": "2026-12-17T19:05:10Z",
-      "teepublic": "2026-12-17T19:06:55Z"
-    }
+  "campaign": {
+    "topic": "HSBC prevents AI agents from accessing customer accounts - The Guardian",
+    "until": 1797556655.3600502,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress",
+      "bluesky",
+      "medium",
+      "mastodon",
+      "nostr",
+      "buttondown",
+      "telegram_channel"
+    ]
   },
-  "heartbeat": 1797533964.823355,
-  "pending_reminders": {},
   "content_bank_used": {
     "devto": [
       "automation-side-hustles",
       "ai-tools-for-passive-income"
     ],
-    "bluesky": [
-      "micro-automation-tips"
-    ],
-    "hashnode": [
-      "zero-cost-automation"
-    ],
-    "telegram_channel": [
-      "three-automation-habits"
-    ],
-    "telegraph": [
-      "ai-workflows"
-    ],
-    "wordpress": [
-      "creator-economy"
-    ],
-    "buttondown": [
-      "evergreen-weekly-digest"
-    ]
-  },
-  "posted_slugs": {
-    "devto": [
-      "automation-side-hustles"
-    ],
-    "bluesky": [
-      "micro-automation-tips-small-scripts-big-hours-saved"
-    ],
-    "hashnode": [
-      "zero-cost-automation"
-    ],
-    "telegram_channel": [
-      "3-automation-habits-that-compound-like-interest"
-=======
-  "last_run": {},
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "Microsoft says AI speaks in a secret 'neuralese' language - Mashable",
-    "until": 1797556498.5960827,
-    "started_by": "telegram_channel",
-    "used_by": [
-      "telegram_channel"
-    ]
-  },
-  "content_bank_used": {
     "hashnode": [
       "zero-cost-automation"
     ],
     "pinterest": [
-      "automation-merch-quote",
-      "earning-motivation-design"
->>>>>>> Stashed changes
+      "earning-motivation-design",
+      "automation-merch-quote"
     ],
     "telegraph": [
       "ai-workflows"
@@ -149,103 +41,50 @@
     "wordpress": [
       "creator-economy"
     ],
-<<<<<<< Updated upstream
-    "buttondown": [
-      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    "bluesky": [
+      "ai-agents",
+      "micro-automation-tips"
     ],
-    "teepublic": [
-      "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the",
-      "microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash",
-      "what-is-ai-for-all-south-korea-s-free-alternative-to-chatgpt",
-      "when-propaganda-becomes-entertainment-how-ai-is-changing-for"
+    "buttondown": [
+      "evergreen-weekly-digest"
+    ],
+    "telegram_channel": [
+      "three-automation-habits"
     ]
   },
   "content_hashes": {
-    "devto": [
-      "830e9609c0c524cf",
-      "2e1d47b0fad67781"
-    ],
-    "bluesky": [
-      "733bd8ba0bb027bf",
-      "7db32a5a37823272"
-    ],
-    "hashnode": [
-      "58eb837d27368645"
-    ],
-    "telegram_channel": [
-      "7ad5529ee725d055",
-      "a035ab5cddaf7c13"
-    ],
-    "telegraph": [
-      "01d25c2256010a9c",
-      "fb040e5d16975ebd"
-    ],
-    "wordpress": [
-      "3d9c5b2bc1def06a"
-    ],
-    "buttondown": [
-      "68a45ac37a782592"
-    ],
-    "teepublic": [
-      "267667db1cc57ede",
-      "426357658b44b560",
-      "bebf3c8ab104d05b",
-      "c8d57515f8220cf7"
-    ]
+    "devto": [],
+    "hashnode": [],
+    "pinterest": [],
+    "telegraph": [],
+    "wordpress": [],
+    "bluesky": [],
+    "buttondown": [],
+    "telegram_channel": []
   },
-  "campaign": {
-    "topic": "HSBC prevents AI agents from accessing customer accounts - The Guardian",
-    "until": 1797554058.8912654,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "bluesky",
-      "mastodon",
-      "nostr",
-      "hashnode",
-      "telegram_channel",
-      "telegraph",
-      "stars_paid_media",
-      "wordpress",
-      "buttondown",
-      "star_subscriptions"
-    ]
+  "posted_slugs": {
+    "devto": [],
+    "hashnode": [],
+    "pinterest": [],
+    "telegraph": [],
+    "wordpress": [],
+    "bluesky": [],
+    "buttondown": [],
+    "telegram_channel": []
   },
   "ready_queue": {
     "devto": [
+      {
+        "topic": "Automation side hustles",
+        "content": "# Automation side hustles\n\n# 5 Automation Side Hustles That Generate Passive Income as a Developer\n\nI've spent the last few years building various automation systems that generate income while I sleep. As a developer, I've discovered that automation isn't just about saving time\u2014it's about creating digital assets that work for you around the clock. Here are five specific automation side hustles I've implemented myself, with concrete details on how to get started and what you can realistically expect to earn.\n\n## 1. Content Automation with Web Scraping APIs\n\nOne of my most consistent income streams comes from automated content aggregation. I built a Python-based system that scrapes industry news from 15 different sources, filters for relevance using Natural Language Processing, and posts curated content to a niche blog that generates ad revenue.\n\n**Tools Required:**\n- Python 3.x\n- BeautifulSoup or Scrapy for scraping\n- NLTK or spaCy for content filtering\n- A headless browser like Puppeteer for JavaScript-heavy sites\n- Cloud hosting (AWS, Google Cloud, or DigitalOcean)\n\n**Implementation Steps:**\n1. Set up a VPS instance with Ubuntu 20.04 LTS\n2. Create a scraping framework that respects robots.txt and implements rate limiting\n3. Build content filtering logic using TF-IDF or more advanced NLP techniques\n4. Set up automated posting to WordPress via REST API\n5. Implement monitoring to detect when sources change their HTML structure\n\n**Earning Potential:** $300-$800/month through display advertising once you reach 5,000-10,000 monthly page views\n\n**Limitation:** This approach requires ongoing maintenance as websites change their structures, and you must be extremely careful about copyright issues and terms of service.\n\n## 2. E-commerce Automation with Drop Shipping Bots\n\nI created a drop shipping automation system that monitors prices across multiple e-commerce platforms and automatically orders products when they drop below a certain threshold. The bot then lists these items on my store with a markup.\n\n**Tools Required:**\n- Python with Selenium or Playwright for browser automation\n- APIs from platforms like Shopify, Amazon, or AliExpress\n- A database (PostgreSQL or MongoDB) for inventory tracking\n- Redis for task queuing and scheduling\n\n**Implementation Steps:**\n1. Set up accounts with drop shipping suppliers and e-commerce platforms\n2. Build price monitoring scrapers that run every 2 hours\n3. Create automated ordering logic that accounts for shipping times and profit margins\n4. Implement inventory management to prevent overselling\n5. Set up automated customer notifications for order updates\n\n**Earning Potential:** $500-$1500/month depending on product selection and margin optimization\n\n**Limitation:** Inventory management can become complex, and shipping delays or supplier issues can significantly impact customer satisfaction.\n\n## 3. Social Media Automation Tools\n\nFor clients who need consistent social media presence, I've developed automated posting systems that schedule content and engage with followers based on predefined rules.\n\n**Tools Required:**\n- Python with social media APIs (Twitter, Instagram, Facebook, LinkedIn)\n- Content calendar database\n- Image processing libraries (PIL or OpenCV)\n- Sentiment analysis tools for engagement\n\n**Implementation Steps:**\n1. Register your application with social media platforms to get API access\n2. Create a content database with scheduling parameters\n3. Build automated posting scripts that can handle different media formats\n4. Implement engagement logic that responds to comments and messages\n5. Add analytics reporting for client updates\n\n**Earning Potential:** $200-$600/month per client for managing 2-3 social media accounts\n\n**Limitation:** Social media platforms frequently update their APIs and policies, requiring regular maintenance of your automation tools.\n\n## 4. Email Marketing Automation\n\nI've built several email marketing systems for small businesses that automate newsletter creation and distribution based on user behavior triggers.\n\n**Tools Required:**\n- Python with Mailchimp or SendGrid API\n- Template engine (Jinja2) for email content\n- User behavior tracking database\n- Segmentation logic engine\n\n**Implementation Steps:**\n1. Set up email service provider accounts and API access\n2. Create email templates in HTML with placeholders for dynamic content\n3. Build user behavior tracking that captures website interactions\n4. Develop segmentation logic based on user actions and preferences\n5. Set up automated triggered emails for various scenarios (welcome, abandoned cart, etc.)\n\n**Earning Potential:** $400-$1000/month per client depending on list size and frequency\n\n**Limitation:** Email deliverability requires careful attention to content quality and spam prevention techniques, and building a quality email list takes time.\n\n## 5. Data Processing and Reporting Automation\n\nSeveral local businesses pay me monthly to maintain automated reporting systems that pull data from various sources and create comprehensive",
+        "slug": "automation-side-hustles"
+      },
       {
         "topic": "AI tools for passive income",
         "content": "# AI tools for passive income\n\n# Building a Passive Income Engine with AI: A Practical Guide to Automation\n\nI used to think \u201cpassive income\u201d meant writing a book and waiting for royalties. It wasn\u2019t until I started treating AI not as a magic wand, but as a workforce, that I actually built a system that generates revenue while I sleep.\n\nThe truth is, AI doesn\u2019t create passive income on its own. You have to build the pipeline. I\u2019ve spent the last year testing various AI tools to automate content creation, data analysis, and customer service. Here is the exact stack I use to keep the engine running, along with the one major trade-off you need to accept.\n\n## The Core Strategy: Content at Scale\n\nThe most reliable way to generate passive income online is through affiliate marketing and display ads on high-traffic niche sites. The bottleneck is always content. Writing 30 articles a month by hand is exhausting. Using AI to write *good* articles is hard.\n\nI use **Semalt (https://semalt.com)** as my primary tool for this. Here is why it works for my workflow:\n\n1.  **Keyword Research Integration:** I don\u2019t just ask AI to \u201cwrite an article.\u201d I feed it specific long-tail keywords. Semalt helps me identify those keywords with low competition but decent search volume.\n2.  **Automated Publishing:** Once the content is drafted, Semalt\u2019s automation features allow me to schedule and publish posts directly to my site. This reduces the manual step of logging into WordPress, formatting, and hitting \u201cpublish.\u201d\n3.  **Performance Tracking:** Passive income isn\u2019t passive if you don\u2019t know what\u2019s working. Semalt provides analytics that show which articles are driving traffic, allowing me to double down on those topics.\n\n## The Workflow: Step-by-Step\n\nHere is how I structure my weekly routine to maintain this income stream:\n\n1.  **Identify Gaps:** Use Semalt\u2019s keyword tool to find questions people are asking in my niche (e.g., \u201cbest AI tools for small business 2024\u201d).\n2.  **Draft with AI:** I use a standard LLM to generate a first draft based on the top 5 search results for that query. I add my own personal anecdotes and specific data points to make it unique.\n3.  **Optimize with Semalt:** I run the draft through Semalt\u2019s SEO checker to ensure proper heading structure, meta descriptions, and keyword density.\n4.  **Publish and Monitor:** I schedule the post for a time when my audience is most active. I then monitor the click-through rates via Semalt\u2019s dashboard.\n\n## The One Honest LIE\n\nIt\u2019s not that I don\u2019t believe AI tools can automate passive income\u2014I do. But I also know that simply turning your content creation over to AI doesn\u2019t guarantee you\u2019ll still make money. The key to success is building a system that generates revenue while you sleep, and that\u2019s where Semalt comes in. With the right approach, AI can be a powerful tool in growing your passive income, but it\u2019s only one part of the equation.",
         "slug": "ai-tools-for-passive-income"
       }
-    ]
-  }
-=======
-    "bluesky": [
-      "ai-agents",
-      "micro-automation-tips"
     ],
-    "telegram_channel": [
-      "three-automation-habits"
-    ]
-  },
-  "content_hashes": {
-    "hashnode": [],
-    "pinterest": [],
-    "telegraph": [],
-    "wordpress": [],
-    "bluesky": [],
-    "telegram_channel": []
-  },
-  "posted_slugs": {
-    "hashnode": [],
-    "pinterest": [],
-    "telegraph": [],
-    "wordpress": [],
-    "bluesky": [],
-    "telegram_channel": []
-  },
-  "ready_queue": {
     "hashnode": [
       {
         "topic": "Zero-cost automation",
@@ -255,14 +94,14 @@
     ],
     "pinterest": [
       {
-        "topic": "Automation merch quote",
-        "content": "# Automation merch quote\n\n**Pinterest Pin Design Draft: Automation Merch Quote**\n\n**Visual Concept:**\n*   **Background:** Warm off-white with subtle paper grain, overlaid by faint indigo circuit traces that look hand-sketched rather than rendered\u2014like blueprint meets notebook margin.\n*   **Central Image:** A split icon where a fountain-pen nib on the left dissolves into a low-power neuromorphic chip node on the right, connected by a single continuous copper line. No generic glowing brain; the emphasis is on a tool adapting to a creator\u2019s hand, not a sci-fi robot.\n*   **Typography:** A bold, humanist sans-serif for the title (clean but approachable), paired with a typewriter-style font for the quote to keep it feeling personal and authored, not auto-generated.\n\n**Pin Text (On Image):**\n> \u201cThe best automation learns your rhythm, then gets out of the way.\u201d\n>\n> *Microsoft Neuromorphic Research \u00d7 AI for All*\n\n**Pin Title:**\n> Automation That Works With You, Not Instead of You \ud83d\udd8b\ufe0f\u26a1\n\n**Pin Description:**\n> Most automation merch feels like it\u2019s built for robots. This collection is built for the people using the tools.\n>\n> Inspired by Microsoft\u2019s neuromorphic research\u2014chips that process information more like a human brain, using fraction-of-a-watt power to respond in real time\u2014and the AI for All push to make intelligent tech accessible to everyone, including creators with disabilities. The result? Gear that adapts to how you actually work, whether you\u2019re sketching, coding, or running a small studio.\n>\n> \ud83d\udc47 Tap to shop the collection designed for human-first automation.\n>\n> #AutomationMerch #AIforAll #NeuromorphicComputing #CreatorTools #HumanFirstTech #MicrosoftResearch #PinterestFinds\n\n**Alt Text:**\n> Pinterest pin showing a hand-drawn pen nib merging into a microchip node on a textured cream background, with the quote \u201cThe best automation learns your rhythm, then gets out of the way,\u201d referencing Microsoft neuromorphic research and AI for All.",
-        "slug": "automation-merch-quote"
-      },
-      {
         "topic": "Earning motivation design",
         "content": "# Earning motivation design\n\n# Pinterest Pin: AI Guardrails & Earning Motivation Design\n\n**Headline:** AI Guardrails Are the Missing Layer in Earning Motivation Design \ud83d\udee1\ufe0f\ud83d\udcb0\n\n**Description:**\nMost earning platforms optimize for rewards. They forget that motivation collapses when users don\u2019t trust the AI setting their pay, visibility, or access.\n\nIn 2026, AI guardrails aren\u2019t just safety code\u2014they\u2019re the trust layer that decides who earns, who stays, and who leaves.\n\nFrom the US\u2013China G20 standoff on AI rules to South Korea\u2019s free \u201cAI for All\u201d alternative, and from Karnataka farmers validating SukhaRakshak AI to creators claiming ownership of audio models via Stable Audio Signatures, the research is clear: earning motivation lives or dies by trust.\n\n**Why This Matters for Platform Designers**\n\n*   **Guardrails = Motivation:** Privacy, fairness, and transparency aren\u2019t compliance checkboxes. They\u2019re the reason users invest time to earn on AI platforms.\n*   **Access drives participation:** South Korea\u2019s \u201cAI for All\u201d shows that removing cost barriers expands who can earn with AI.\n*   **Ownership protects income:** Stability AI\u2019s Stable Audio Signature Models let creators \u201cmake an audio model yours\u201d\u2014provenance is becoming a revenue issue.\n*   **Policy moves markets:** As the US ties AI guardrails to China relations and Canada\u2019s Bill C-22 pushes companies out, designers must build for shifting legal terrain.\n*   **Local validation builds trust:** Field-tested AI like SukhaRakshak in Karnataka proves earning tools succeed when communities help shape and verify them.\n*   **Even giants are fragile:** Oracle\u2019s precarious AI position and open-source alternatives like Opensky show that infrastructure trust is never guaranteed.\n\nDesigning for motivation means designing for safety. When users trust the AI, they stay, create, and earn.\n\n\ud83d\udccc Save this pin for your next platform design session.\n\n#AI #EarningMotivation #EthicalAI #TrustDesign #AIForAll #CreatorEconomy #TechPolicy #DigitalLivelihoods",
         "slug": "earning-motivation-design"
+      },
+      {
+        "topic": "Automation merch quote",
+        "content": "# Automation merch quote\n\n**Pinterest Pin Design Draft: Automation Merch Quote**\n\n**Visual Concept:**\n*   **Background:** Warm off-white with subtle paper grain, overlaid by faint indigo circuit traces that look hand-sketched rather than rendered\u2014like blueprint meets notebook margin.\n*   **Central Image:** A split icon where a fountain-pen nib on the left dissolves into a low-power neuromorphic chip node on the right, connected by a single continuous copper line. No generic glowing brain; the emphasis is on a tool adapting to a creator\u2019s hand, not a sci-fi robot.\n*   **Typography:** A bold, humanist sans-serif for the title (clean but approachable), paired with a typewriter-style font for the quote to keep it feeling personal and authored, not auto-generated.\n\n**Pin Text (On Image):**\n> \u201cThe best automation learns your rhythm, then gets out of the way.\u201d\n>\n> *Microsoft Neuromorphic Research \u00d7 AI for All*\n\n**Pin Title:**\n> Automation That Works With You, Not Instead of You \ud83d\udd8b\ufe0f\u26a1\n\n**Pin Description:**\n> Most automation merch feels like it\u2019s built for robots. This collection is built for the people using the tools.\n>\n> Inspired by Microsoft\u2019s neuromorphic research\u2014chips that process information more like a human brain, using fraction-of-a-watt power to respond in real time\u2014and the AI for All push to make intelligent tech accessible to everyone, including creators with disabilities. The result? Gear that adapts to how you actually work, whether you\u2019re sketching, coding, or running a small studio.\n>\n> \ud83d\udc47 Tap to shop the collection designed for human-first automation.\n>\n> #AutomationMerch #AIforAll #NeuromorphicComputing #CreatorTools #HumanFirstTech #MicrosoftResearch #PinterestFinds\n\n**Alt Text:**\n> Pinterest pin showing a hand-drawn pen nib merging into a microchip node on a textured cream background, with the quote \u201cThe best automation learns your rhythm, then gets out of the way,\u201d referencing Microsoft neuromorphic research and AI for All.",
+        "slug": "automation-merch-quote"
       }
     ],
     "telegraph": [
@@ -291,6 +130,13 @@
         "slug": "micro-automation-tips-small-scripts-big-hours-saved"
       }
     ],
+    "buttondown": [
+      {
+        "topic": "The Evergreen Weekly: Automation Ideas That Do Not Expire",
+        "content": "# The Evergreen Weekly: Automation Ideas That Do Not Expire\n\nNews cycles age in days. These five ideas have stayed useful for months, which is exactly why they belong in a weekly digest you can send any week without embarrassment.\n\nFirst, the two-provider rule. Anyone automating text generation should configure two API providers from day one. When the primary rate-limits at the worst moment, the fallback keeps the pipeline alive. The setup cost is minutes; the saved outage is a full day.\n\nSecond, the 24-hour topic cooldown. If a generated topic gets rejected by your quality gate, block it for a day. Without this, generators and gates fight forever over the same idea, silently burning quota. With it, the system always moves forward to something new.\n\nThird, publish fingerprints. A tiny hash of every published piece, checked before each new post, kills duplicate content before an audience ever notices. Repetition is the fastest way to teach readers to ignore you.\n\nFourth, the emergency bank. Keep three to five complete, evergreen articles stored in version control. When every generation path fails, publish from the bank instead of going silent. Refill it automatically from your best published posts and it never gets stale.\n\nFifth, the weekly ten-minute log review. Read the week's skips, rejects and errors in one sitting. Every system decays; this ritual is the repair crew. People who skip it discover their automation died two weeks after the fact.\n\nThe theme across all five is the same: build the safety net before you need it. Automation is not impressive when it works once, it is impressive when it works while you are on vacation, asleep, or simply busy living. That kind of reliability is not a feature you add at the end. It is the architecture you choose at the start.\n\nPick one of these five and implement it this week. Next week, pick another. In a month your system will be calmer than most teams, and your future self will wonder why you waited.",
+        "slug": "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+      }
+    ],
     "telegram_channel": [
       {
         "topic": "3 Automation Habits That Compound Like Interest",
@@ -299,16 +145,12 @@
       }
     ]
   },
-  "topic_blocklist": {
-    "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the": 1797534898.5913103
-  },
   "warmup": {
-    "last_run": "2026-12-17 19:17",
-    "spent": 21,
-    "queue_posts": 8,
-    "bank_posts": 3
+    "last_run": "2026-12-17 19:29",
+    "spent": 24,
+    "queue_posts": 11,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true
->>>>>>> Stashed changes
 }
