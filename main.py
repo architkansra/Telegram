@@ -1450,12 +1450,18 @@ async def run_once() -> None:
         if not info.get("reminded") and now_ts - info.get("first_seen", now_ts) > 6 * 3600:
             info["reminded"] = True
             errorbox.record_event("reminder", prop.job, f"{prop.title[:80]} - 6h+ se Yes/No ka intezaar")
-            target = load_chat_id()
+            try:
+                import router as router_mod
+
+                manual_chat = router_mod.get_route("manual")
+            except Exception:
+                manual_chat = None
+            target = manual_chat or load_chat_id()
             if target is not None:
                 try:
                     await bot.send_message(
                         chat_id=target,
-                        text=("\u23f3 Yaad dilao: \"" + prop.title[:100] + "\" 6 ghante se "
+                        text=("🧑‍🔧 MANUAL\n⏳ Yaad dilao: \"" + prop.title[:100] + "\" 6 ghante se "
                               "tumhare Yes/No ka intezaar kar raha hai. /pending se dekho."),
                     )
                 except Exception as exc:
@@ -1632,13 +1638,33 @@ async def run_once() -> None:
         logging.exception("suggestion manager fail")
         errorbox.record_error("suggestion_manager", f"standalone run fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
+        import router as router_mod
+
+        if router_mod.get_route("suggestions") is not None:
+            recent_sugg = [m for m in errorbox.load_messages(30) if m.get("type") == "suggestion"]
+            if recent_sugg:
+                last = recent_sugg[-1]
+                await bot.send_message(
+                    chat_id=router_mod.get_route("suggestions"),
+                    text=("💡 SUGGESTIONS\n" + f"🧠 {last.get('work', 'council')}: {last.get('detail', '')[:250]}"),
+                )
+                errorbox.record_event("suggestion_sent", "suggestions", "lane pe bheja")
+    except Exception as exc:
+        logging.exception("suggestions lane send fail")
+    try:
         import reminder as reminder_mod
 
         digest = reminder_mod.run_scan()
         if digest:
-            target = load_chat_id()
+            try:
+                import router as router_mod
+
+                manual_chat = router_mod.get_route("manual")
+            except Exception:
+                manual_chat = None
+            target = manual_chat or load_chat_id()
             if target is not None:
-                await bot.send_message(chat_id=target, text=digest[:4000])
+                await bot.send_message(chat_id=target, text=("🧑‍🔧 MANUAL REMINDERS\n\n" + digest[:3800]))
         with open(reminder_mod.PENDING_PATH, encoding="utf-8") as handle:
             await executors.commit_site_file("state/pending_manual.json", handle.read())
         with open(reminder_mod.result_path(), encoding="utf-8") as handle:
@@ -1668,13 +1694,20 @@ async def run_once() -> None:
         errorbox.record_error("bombs", f"daily bomb file rebuild fail: {type(exc).__name__}: {str(exc)[:120]}")
     try:
         sale_events = await errorbox.check_earnings(state)
-        target = load_chat_id()
-        if sale_events and target is not None:
-            await application.bot.send_message(
-                chat_id=target,
-                text=("\U0001f389 SALE ALERT\n"
-                      + "\n".join(f"- {w}: {d}" for w, d in sale_events)),
-            )
+        if sale_events:
+            try:
+                import router as router_mod
+
+                money_chat = router_mod.get_route("money")
+            except Exception:
+                money_chat = None
+            target = money_chat or load_chat_id()
+            if target is not None:
+                await application.bot.send_message(
+                    chat_id=target,
+                    text=("🎉 SALE ALERT\n💰 MONEY TRACK\n"
+                          + "\n".join(f"- {w}: {d}" for w, d in sale_events)),
+                )
     except Exception as exc:
         logging.exception("earnings check fail")
         errorbox.record_error("earnings", f"check fail: {type(exc).__name__}: {str(exc)[:120]}")

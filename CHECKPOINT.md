@@ -5164,3 +5164,17 @@ User feedback: owner chat clipping-maalse bhara hai — clipping ka maal alag ja
 **Live test**: set/get/clear persist ✅, clips compat ✅, summary ✅, no-token graceful ✅, compile ✅.
 
 **User setup**: har lane ke liye group banao → bot admin → group me `/routehere <lane>`. Pending wiring (agli cycle jab lanes bind honge): report-agent sections (posts/money/suggestions/manual) router pe.
+
+## R262 — FULL LANE WIRING (scatter poora khatam)
+
+**errorbox.record_event**: lane auto-fire (daemon thread, sync httpx) — kinds: bank_publish/posted/publish* → posts lane; sale/earnings/payout → money lane; suggestion → suggestions lane. Unbound lane ya no-token = graceful (log only), zero crash.
+
+**main.py**: 6h Yes/No reminder + reminder.run_scan digest → manual lane (fallback owner). SALE ALERT → money lane. Suggestions lane pe recent council topic bhejta hai.
+
+**main_audit**: suggestion council result ab record_event("suggestion") karta hai (lane feed).
+
+**watchdog.py**: fails_line() (24h produce_crash/bridge_crash/publish_fail/draft_retry/bank_publish_dupe ka summary) → fails lane; errors section → errors lane; status bound → owner skip.
+
+**Owner chat me jo rehta hai (jaan-boojh ke)**: approval Yes/No cards (decisions), BOSS report (master daily), /track /status command replies, shop-delivery aur pitch DMs (customer-facing).
+
+**Tests**: compile ✅, lane routing decisions ✅, unbound fallback ✅, no-token graceful ✅.

@@ -87,6 +87,11 @@ async def run_suggestions_standalone(state: dict) -> dict:
                 heal="circuit breaker 5 min me auto-retry karega",
             )
             return {"ok": False}
+        errorbox.record_event(
+            "suggestion",
+            "council",
+            f"{result.get('topic', '')[:180]} (voices: {result.get('voices', 0)})",
+        )
         return {"ok": True, "topic": result.get("topic", ""), "voices": result.get("voices", 0)}
     except Exception as exc:
         logging_fail("suggestion_manager", exc)

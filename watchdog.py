@@ -212,6 +212,29 @@ def pending_line() -> str:
         return f"check fail ({type(exc).__name__})"
 
 
+def fails_line(limit_hours: int = 24) -> str:
+    try:
+        import errorbox
+
+        cutoff = time.strftime(
+            "%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - limit_hours * 3600)
+        )
+        fail_kinds = ("produce_crash", "bridge_crash", "publish_fail", "draft_retry", "bank_publish_dupe")
+        fails = [
+            m for m in errorbox.load_messages(200)
+            if m.get("type") in fail_kinds and m.get("ts", "") >= cutoff
+        ]
+        if not fails:
+            return f"koi post fail nahi ({limit_hours}h) ✅"
+        top = {}
+        for m in fails:
+            top[m.get("work", "?")] = top.get(m.get("work", "?"), 0) + 1
+        worst = sorted(top.items(), key=lambda kv: -kv[1])[:4]
+        return f"{len(fails)} fails - " + ", ".join(f"{w} x{n}" for w, n in worst)
+    except Exception:
+        return "?"
+
+
 def build_report(resurrected: bool = False) -> str:
     state = load_state()
     age = heartbeat_age(state)
@@ -488,6 +511,9 @@ def main() -> int:
         if router.get_route("errors") is not None:
             error_section = f"🔧 SYSTEM ERRORS\n\n❌ Errors 24h: {errors_line()}"
             router.send_lane("errors", error_section, fallback_chat=chat_fallback)
+        if router.get_route("fails") is not None:
+            fails_section = f"💥 POST FAILS\n\n{fails_line()}"
+            router.send_lane("fails", fails_section, fallback_chat=chat_fallback)
         if status_bound:
             router.send_lane("status", report, fallback_chat=chat_fallback)
             print("watchdog: status lane pe bhej diya (owner chat skip)")

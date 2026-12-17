@@ -3,6 +3,7 @@ import datetime
 import json
 import logging
 import os
+import threading
 import time
 
 _BRAIN_LAST = {}
@@ -261,8 +262,35 @@ def record_message(tracker: str, target: str, title: str, ok: bool, detail: str 
     )
 
 
+_LANE_POST_KINDS = ("bank_publish", "posted", "publish", "posted_ok")
+_LANE_MONEY_KINDS = ("sale", "earnings", "payout")
+_LANE_SUGG_KINDS = ("suggestion",)
+
+
+def _lane_fire(lane: str, text: str) -> None:
+    def _run() -> None:
+        try:
+            import router
+
+            router.send_lane(lane, text)
+        except Exception:
+            pass
+
+    threading.Thread(target=_run, daemon=True).start()
+
+
 def record_event(kind: str, work: str, detail: str = "") -> None:
     _append(MESSAGES_PATH, {"type": kind, "id": work, "work": work, "detail": str(detail)[:200]})
+    try:
+        low = kind.lower()
+        if any(low.startswith(k) for k in _LANE_POST_KINDS):
+            _lane_fire("posts", f"📣 POST HIT — [{work}]\n{detail}")
+        elif any(low.startswith(k) for k in _LANE_MONEY_KINDS):
+            _lane_fire("money", f"💰 MONEY — [{work}]\n{detail}")
+        elif any(low.startswith(k) for k in _LANE_SUGG_KINDS):
+            _lane_fire("suggestions", f"💡 SUGGESTIONS — [{work}]\n{detail}")
+    except Exception:
+        pass
 
 
 def load_messages(limit: int = 40) -> list:
