@@ -1,8 +1,11 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-17T19:42:29Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T19:42:29Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T19:42:51Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T19:42:52Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T19:43:21Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-17T19:45:21Z"}
 {"type": "error", "work": "brain", "detail": "council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback", "heal": "kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo", "ts": "2026-12-17T19:46:01Z"}
 {"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-17T19:57:41Z"}
@@ -131,6 +134,7 @@
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T20:42:51Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 30 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-17T20:48:32Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T20:49:25Z"}
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-17T20:49:43Z"}
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-17T20:49:43Z"}
@@ -384,6 +388,8 @@
 {"type": "error", "work": "managers", "detail": "manager telegram run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T21:11:13Z"}
 <<<<<<< Updated upstream
 =======
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T20:51:38Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T20:52:33Z"}
 {"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-17T20:52:58Z"}
@@ -401,6 +407,7 @@
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-17T20:53:20Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T20:53:20Z"}
 {"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-17T21:01:43Z"}
+<<<<<<< Updated upstream
 >>>>>>> Stashed changes
 =======
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T21:13:31Z"}
@@ -420,4 +427,21 @@
 {"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:22:04Z"}
 {"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:23:06Z"}
 {"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:23:37Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T21:15:06Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T21:15:06Z"}
+{"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:16:08Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:17:42Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:19:16Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:20:19Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:21:21Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:22:23Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:22:53Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:23:23Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:23:53Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:24:55Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:25:57Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:26:27Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-17T21:26:57Z"}
 >>>>>>> Stashed changes
