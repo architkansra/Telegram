@@ -1,4 +1,7 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-15T11:35:46Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-15T11:36:11Z"}
 {"type": "error", "work": "telegraph", "detail": "live manager: robotic - The post is a generic, AI-generated summary of a Guardian article with no unique insight, ending with a robotic self-referential note ('Ye content AI agents ne khud banaya...') and promotional links that feel spammy rath", "heal": "Remove the self-referential AI note and promotional footer; rewrite the summary to include a specific, human perspective on the 40% distraction statistic and its implications for defense sectors, rather than just listing", "ts": "2026-12-15T11:36:14Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 37 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-15T11:38:27Z"}
@@ -393,8 +396,17 @@
 {"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-16T18:56:32Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-16T18:56:32Z"}
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-16T20:38:38Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-16T23:01:07Z"}
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-16T23:01:08Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-16T23:07:01Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/Recycled Content: The draft cites 'Google to pay $1 billion... FTC settlement' and 'Google agrees to $1bn settlement' as distinct research p - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T23:07:40Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The final sentence cuts off mid-word ('voi') without a conclusion or call to action, making the post unusable as-is.; Robotic/AI-so - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-16T23:12:29Z"}
+=======
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-17T00:01:25Z"}
+{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-17T00:04:34Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 503", "heal": "", "ts": "2026-12-17T00:06:16Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-17T00:07:50Z"}
+{"type": "error", "work": "brain", "detail": "freeai: HTTP 502", "heal": "", "ts": "2026-12-17T00:08:35Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-17T00:11:04Z"}
+>>>>>>> Stashed changes
