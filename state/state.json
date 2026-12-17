@@ -7,7 +7,11 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "HSBC prevents AI agents from accessing customer accounts - The Guardian",
+<<<<<<< Updated upstream
     "until": 1797556655.3600502,
+=======
+    "until": 1797556973.2515948,
+>>>>>>> Stashed changes
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -19,8 +23,12 @@
       "medium",
       "mastodon",
       "nostr",
+<<<<<<< Updated upstream
       "buttondown",
       "telegram_channel"
+=======
+      "buttondown"
+>>>>>>> Stashed changes
     ]
   },
   "content_bank_used": {
@@ -47,9 +55,12 @@
     ],
     "buttondown": [
       "evergreen-weekly-digest"
+<<<<<<< Updated upstream
     ],
     "telegram_channel": [
       "three-automation-habits"
+=======
+>>>>>>> Stashed changes
     ]
   },
   "content_hashes": {
@@ -59,8 +70,12 @@
     "telegraph": [],
     "wordpress": [],
     "bluesky": [],
+<<<<<<< Updated upstream
     "buttondown": [],
     "telegram_channel": []
+=======
+    "buttondown": []
+>>>>>>> Stashed changes
   },
   "posted_slugs": {
     "devto": [],
@@ -69,8 +84,12 @@
     "telegraph": [],
     "wordpress": [],
     "bluesky": [],
+<<<<<<< Updated upstream
     "buttondown": [],
     "telegram_channel": []
+=======
+    "buttondown": []
+>>>>>>> Stashed changes
   },
   "ready_queue": {
     "devto": [
@@ -131,6 +150,7 @@
       }
     ],
     "buttondown": [
+<<<<<<< Updated upstream
       {
         "topic": "The Evergreen Weekly: Automation Ideas That Do Not Expire",
         "content": "# The Evergreen Weekly: Automation Ideas That Do Not Expire\n\nNews cycles age in days. These five ideas have stayed useful for months, which is exactly why they belong in a weekly digest you can send any week without embarrassment.\n\nFirst, the two-provider rule. Anyone automating text generation should configure two API providers from day one. When the primary rate-limits at the worst moment, the fallback keeps the pipeline alive. The setup cost is minutes; the saved outage is a full day.\n\nSecond, the 24-hour topic cooldown. If a generated topic gets rejected by your quality gate, block it for a day. Without this, generators and gates fight forever over the same idea, silently burning quota. With it, the system always moves forward to something new.\n\nThird, publish fingerprints. A tiny hash of every published piece, checked before each new post, kills duplicate content before an audience ever notices. Repetition is the fastest way to teach readers to ignore you.\n\nFourth, the emergency bank. Keep three to five complete, evergreen articles stored in version control. When every generation path fails, publish from the bank instead of going silent. Refill it automatically from your best published posts and it never gets stale.\n\nFifth, the weekly ten-minute log review. Read the week's skips, rejects and errors in one sitting. Every system decays; this ritual is the repair crew. People who skip it discover their automation died two weeks after the fact.\n\nThe theme across all five is the same: build the safety net before you need it. Automation is not impressive when it works once, it is impressive when it works while you are on vacation, asleep, or simply busy living. That kind of reliability is not a feature you add at the end. It is the architecture you choose at the start.\n\nPick one of these five and implement it this week. Next week, pick another. In a month your system will be calmer than most teams, and your future self will wonder why you waited.",
@@ -138,17 +158,25 @@
       }
     ],
     "telegram_channel": [
+=======
+>>>>>>> Stashed changes
       {
-        "topic": "3 Automation Habits That Compound Like Interest",
-        "content": "# 3 Automation Habits That Compound Like Interest\n\nAutomation fails when it is treated as a one-time project. It works when it is treated like a set of small habits that stack. Here are the three habits that made the biggest difference in my own setup.\n\nHabit one: give every repeated task a home. A task that lives in your head gets forgotten; a task written down with a trigger and an owner gets done. Whether you use a scheduler, a bot or a simple checklist file, the point is the same: the system remembers so you do not have to. My rule is simple, if I do something manually twice, it gets a written trigger the same day.\n\nHabit two: log every failure with a reason. A failed post with no reason is a mystery you will solve with guessing. A failed post with \"draft was empty, provider rate-limited\" is a five-minute fix. The habit costs one line per event and pays back the first time you diagnose anything. Every skip, retry and reject in my system writes one line to a log, and that log is the most valuable file I own.\n\nHabit three: review weekly, repair immediately. Automation rots quietly. A link dies, an API changes a response format, a platform updates its rules. A fixed weekly session where you read the log and fix the top issue keeps the machine healthy. The trap is skipping the review because everything looks fine. The week you skip it is the week three things break together.\n\nThe compounding effect is real. Each automated task saves minutes daily, but the real gain is attention: every task the machine owns is attention you get back for decisions only you can make. Start with one habit this week, add the next when the first feels boring. Boring is the sign it is working.",
-        "slug": "3-automation-habits-that-compound-like-interest"
+        "topic": "The Evergreen Weekly: Automation Ideas That Do Not Expire",
+        "content": "# The Evergreen Weekly: Automation Ideas That Do Not Expire\n\nNews cycles age in days. These five ideas have stayed useful for months, which is exactly why they belong in a weekly digest you can send any week without embarrassment.\n\nFirst, the two-provider rule. Anyone automating text generation should configure two API providers from day one. When the primary rate-limits at the worst moment, the fallback keeps the pipeline alive. The setup cost is minutes; the saved outage is a full day.\n\nSecond, the 24-hour topic cooldown. If a generated topic gets rejected by your quality gate, block it for a day. Without this, generators and gates fight forever over the same idea, silently burning quota. With it, the system always moves forward to something new.\n\nThird, publish fingerprints. A tiny hash of every published piece, checked before each new post, kills duplicate content before an audience ever notices. Repetition is the fastest way to teach readers to ignore you.\n\nFourth, the emergency bank. Keep three to five complete, evergreen articles stored in version control. When every generation path fails, publish from the bank instead of going silent. Refill it automatically from your best published posts and it never gets stale.\n\nFifth, the weekly ten-minute log review. Read the week's skips, rejects and errors in one sitting. Every system decays; this ritual is the repair crew. People who skip it discover their automation died two weeks after the fact.\n\nThe theme across all five is the same: build the safety net before you need it. Automation is not impressive when it works once, it is impressive when it works while you are on vacation, asleep, or simply busy living. That kind of reliability is not a feature you add at the end. It is the architecture you choose at the start.\n\nPick one of these five and implement it this week. Next week, pick another. In a month your system will be calmer than most teams, and your future self will wonder why you waited.",
+        "slug": "the-evergreen-weekly-automation-ideas-that-do-not-expire"
       }
     ]
   },
   "warmup": {
+<<<<<<< Updated upstream
     "last_run": "2026-12-17 19:29",
     "spent": 24,
     "queue_posts": 11,
+=======
+    "last_run": "2026-12-17 19:32",
+    "spent": 19,
+    "queue_posts": 10,
+>>>>>>> Stashed changes
     "bank_posts": 0
   },
   "posting_pause": false,
