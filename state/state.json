@@ -8,7 +8,15 @@
     "article": 1797628930.578357,
     "devto": 1797628930.578357,
     "bluesky": 1797628930.578357,
-    "hashnode": 1797628930.578357
+    "hashnode": 1797628930.578357,
+    "mastodon": 1797632563.9139946,
+    "nostr": 1797632563.9139946,
+    "pinterest": 1797632563.9139946,
+    "medium": 1797632563.9139946,
+    "telegram_channel": 1797632563.9139946,
+    "affiliate_deals": 1797632563.9139946,
+    "telegraph": 1797632563.9139946,
+    "stars_paid_media": 1797632563.9139946
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -27,7 +35,8 @@
       "mastodon",
       "nostr",
       "buttondown",
-      "telegram_channel"
+      "telegram_channel",
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
@@ -44,10 +53,11 @@
     "nomodem-lte-on-a-5-esp32-s3-no-modem-chip-no-sim-card": 1797613647.8268628,
     "leading-google-ai-researcher-resigns-warning-of-ai-chernobyl": 1797624405.0940678,
     "anna-s-archive-torrent-swarm-triage": 1797629589.826367,
-    "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia": 1797632506.2051375
+    "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia": 1797631841.789176,
+    "anthropic-wants-to-pace-ai-development-wall-street-is-bettin": 1797632613.0903678
   },
   "warmup": {
-    "last_run": "2026-12-18 22:29",
+    "last_run": "2026-12-18 22:16",
     "spent": 13,
     "queue_posts": 12,
     "bank_posts": 0
@@ -93,14 +103,20 @@
       "58eb837d27368645"
     ],
     "pinterest": [],
-    "telegraph": [],
+    "telegraph": [
+      "01d25c2256010a9c",
+      "fb040e5d16975ebd"
+    ],
     "wordpress": [],
     "bluesky": [
       "733bd8ba0bb027bf",
       "7db32a5a37823272"
     ],
     "buttondown": [],
-    "telegram_channel": []
+    "telegram_channel": [
+      "7ad5529ee725d055",
+      "a035ab5cddaf7c13"
+    ]
   },
   "posted_slugs": {
     "devto": [
@@ -110,13 +126,17 @@
       "zero-cost-automation"
     ],
     "pinterest": [],
-    "telegraph": [],
+    "telegraph": [
+      "ai-workflows"
+    ],
     "wordpress": [],
     "bluesky": [
       "micro-automation-tips-small-scripts-big-hours-saved"
     ],
     "buttondown": [],
-    "telegram_channel": []
+    "telegram_channel": [
+      "3-automation-habits-that-compound-like-interest"
+    ]
   },
   "ready_queue": {
     "devto": [
@@ -165,13 +185,7 @@
         "slug": "earning-motivation-design"
       }
     ],
-    "telegraph": [
-      {
-        "topic": "AI workflows",
-        "content": "# AI workflows\n\n# AI Workflows: The Foundation of Modern Automation\n\nAt the heart of virtually every modern AI system is sophisticated workflows that enable machines to perform complex tasks with precision and efficiency. These automated processes are designed to handle repetitive workloads, integrate multiple data sources, and continuously improve performance without human intervention.\n\n## The Building Blocks of AI Workflows\n\nModern AI workflows typically involve several core components: data ingestion, preprocessing, model training, inference, and post-processing. During training, models learn patterns from labeled datasets, which are then used to predict outcomes or make decisions. During inference, the learned models generate outputs based on input data. Post-processing involves refining the model's parameters and evaluating its accuracy.\n\nA typical workflow might include:\n- Data collection from various sources\n- Preprocessing steps like cleaning, normalization, and feature engineering\n- Model training using algorithms like deep learning or gradient descent\n- Inference to evaluate model performance\n- Post-processing to refine predictions\n\n## Tools and Technologies Enabling Workflows\n\nNumerous tools and platforms support AI workflows, from programming languages like Python with libraries such as TensorFlow or PyTorch to specialized frameworks like Apache Spark for distributed processing. Cloud-based services like AWS SageMaker or Google Cloud AI Platform provide scalable infrastructure for deploying and managing AI models.\n\n## Limitations and Trade-offs\n\nWhile AI workflows excel in many scenarios, they come with limitations. Data quality, model accuracy, and computational resources remain critical factors. Workflows that perform well today may degrade over time due to changes in data patterns or model architectures.\n\nThe key limitation is the need for ongoing maintenance and monitoring. Unlike human systems that require periodic updates, AI workflows may need constant refinement to remain effective as new data becomes available or as the environment changes.\n\nIn conclusion, AI workflows are essential for modern automation, enabling organizations to process vast amounts of data efficiently and reliably. While they present challenges, the foundation of continuous improvement and optimization makes them indispensable tools in the digital age.",
-        "slug": "ai-workflows"
-      }
-    ],
+    "telegraph": [],
     "wordpress": [
       {
         "topic": "Creator economy",
@@ -187,13 +201,7 @@
         "slug": "the-evergreen-weekly-automation-ideas-that-do-not-expire"
       }
     ],
-    "telegram_channel": [
-      {
-        "topic": "3 Automation Habits That Compound Like Interest",
-        "content": "# 3 Automation Habits That Compound Like Interest\n\nAutomation fails when it is treated as a one-time project. It works when it is treated like a set of small habits that stack. Here are the three habits that made the biggest difference in my own setup.\n\nHabit one: give every repeated task a home. A task that lives in your head gets forgotten; a task written down with a trigger and an owner gets done. Whether you use a scheduler, a bot or a simple checklist file, the point is the same: the system remembers so you do not have to. My rule is simple, if I do something manually twice, it gets a written trigger the same day.\n\nHabit two: log every failure with a reason. A failed post with no reason is a mystery you will solve with guessing. A failed post with \"draft was empty, provider rate-limited\" is a five-minute fix. The habit costs one line per event and pays back the first time you diagnose anything. Every skip, retry and reject in my system writes one line to a log, and that log is the most valuable file I own.\n\nHabit three: review weekly, repair immediately. Automation rots quietly. A link dies, an API changes a response format, a platform updates its rules. A fixed weekly session where you read the log and fix the top issue keeps the machine healthy. The trap is skipping the review because everything looks fine. The week you skip it is the week three things break together.\n\nThe compounding effect is real. Each automated task saves minutes daily, but the real gain is attention: every task the machine owns is attention you get back for decisions only you can make. Start with one habit this week, add the next when the first feels boring. Boring is the sign it is working.",
-        "slug": "3-automation-habits-that-compound-like-interest"
-      }
-    ]
+    "telegram_channel": []
   },
   "today": {
     "date": "2026-12-18",
@@ -203,10 +211,20 @@
       "article": 1,
       "devto": 1,
       "bluesky": 1,
-      "hashnode": 1
+      "hashnode": 1,
+      "mastodon": 1,
+      "nostr": 1,
+      "pinterest": 1,
+      "medium": 1,
+      "telegram_channel": 1,
+      "affiliate_deals": 1,
+      "telegraph": 1,
+      "stars_paid_media": 1
     },
     "posted": {
-      "bluesky": 1
+      "bluesky": 1,
+      "telegram_channel": 1,
+      "telegraph": 1
     },
     "failed": {
       "devto": 1,
@@ -214,14 +232,18 @@
     },
     "draft": {},
     "last_link": {
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xwqmkcl52v"
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xwqmkcl52v",
+      "telegram_channel": "https://t.me/saanchitagents/73",
+      "telegraph": "https://telegra.ph/AI-workflows-12-18-5"
     },
     "last_result_ts": {
       "devto": "2026-12-18T21:25:02Z",
       "bluesky": "2026-12-18T21:27:35Z",
-      "hashnode": "2026-12-18T21:44:28Z"
+      "hashnode": "2026-12-18T21:44:28Z",
+      "telegram_channel": "2026-12-18T22:30:40Z",
+      "telegraph": "2026-12-18T22:35:47Z"
     }
   },
-  "heartbeat": 1797628879.9252267,
+  "heartbeat": 1797632509.3547816,
   "pending_reminders": {}
 }
