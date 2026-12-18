@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "devto", "detail": "account watcher: published link dead/nahi khul raha (HTTP 404): https://dev.to/saanchit_kannsra_bbc5b7df/ai-tools-for-passive-income-33a5", "heal": "post delete/fix karo - agli cycle repost karegi", "ts": "2026-12-17T22:42:12Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-17T22:42:13Z"}
@@ -188,6 +189,8 @@
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 41 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-17T23:44:59Z"}
 {"type": "error", "work": "star_subscriptions", "detail": "live manager: broken - Post shows only raw Telegram widget embed code instead of rendered post content", "heal": "Re-publish with actual Telegram post content rendered, not raw embed script", "ts": "2026-12-17T23:45:16Z"}
 {"type": "error", "work": "stars_paid_media", "detail": "live manager: garbled - The post contains a broken script tag and garbled text, making it unreadable and not viewer-friendly.", "heal": "Replace the garbled content with a clear, human-written message relevant to the campaign topic.", "ts": "2026-12-17T23:45:28Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "telegram_channel", "detail": "live manager: garbled - The post contains only a script tag and fragmented text, making it unreadable and not viewer-friendly.", "heal": "Remove the script tag and replace with a clear, human-written message about the AI neuralese topic.", "ts": "2026-12-17T23:45:48Z"}
 {"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T23:46:18Z"}
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-17T23:46:40Z"}
@@ -583,6 +586,7 @@
 {"type": "error", "work": "managers", "detail": "manager live_manager run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:35:08Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog report missing: file bani hi nahi", "heal": "watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo", "ts": "2026-12-18T03:35:08Z"}
 {"type": "error", "work": "watchdog", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-18T03:35:08Z"}
+<<<<<<< Updated upstream
 =======
 =======
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-18T03:10:58Z"}
@@ -592,4 +596,12 @@
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-18T03:44:22Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-18T03:47:10Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T03:47:10Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T03:42:25Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-18T03:42:48Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-18T03:43:21Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-18T03:43:22Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T03:43:22Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-18T03:44:15Z"}
 >>>>>>> Stashed changes
