@@ -5476,3 +5476,9 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Tests:** compile ✅; graceful-degradation test (install fail → "", 6h cooldown) ✅.
 
 **NOTE:** quality chhoti (0.5b) hai — sirf emergency content ke liye. Quality chahiye to `OLLAMA_LOCAL_MODEL=llama3.2:3b` env badlo (slow but better).
+
+## R283c — OFFLINE BRAIN WARM START (Actions cache)
+
+**Upgrade:** bot.yml me `actions/cache@v4` — ollama binary (~1GB) + model (~400MB) cache hote hain. Pehli offline fire me install+pull (~4-5 min), uske baad har run **seconds me warm start** (cache restore). Cache key bot.yml-hash se, restore-keys fallback se.
+
+**Offline options researched (future needs):** llama.cpp + GGUF quants (lighter, no ollama dep), HF transformers + SmolLM2-360M/1.7B (pure python), ONNX runtime quantized (fastest CPU), bade models via `OLLAMA_LOCAL_MODEL=llama3.2:3b` env. Ollama+cache simplest — wahi rakha.

@@ -29,6 +29,14 @@ jobs:
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
+      - name: Cache ollama + local model (R283b offline brain — fast warm start)
+        uses: actions/cache@v4
+        with:
+          path: |
+            /usr/local/bin/ollama
+            ~/.ollama
+          key: ollama-local-${{ hashFiles('.github/workflows/bot.yml') }}
+          restore-keys: ollama-local-
       - name: Ensure GitHub Pages enabled
         if: github.event_name != 'schedule'
         uses: actions/configure-pages@v5
