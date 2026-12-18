@@ -3,9 +3,9 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797559281.4525743,
-    "social": 1797559281.4525743,
-    "article": 1797559281.4525743,
+    "report": 1797579284.0691662,
+    "social": 1797579284.0691662,
+    "article": 1797579284.0691662,
     "devto": 1797559281.4525743,
     "bluesky": 1797559281.4525743,
     "mastodon": 1797559281.4525743,
@@ -23,17 +23,20 @@
     "suggested_posts": 1797560800.4135003,
     "ads_revenue": 1797560800.4135003,
     "teepublic": 1797560800.4135003,
-    "itchio": 1797560800.4135003
+    "itchio": 1797560800.4135003,
+    "apify": 1797579284.0691662,
+    "rapidapi": 1797579284.0691662,
+    "github_sponsors": 1797579284.0691662,
+    "mini_app": 1797579284.0691662
   },
   "last_commit": "8946b3a6a6c63f52dba4c981b9ba19c510ace8d7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Proceedings of SukhaRakshak AI Workshop-cum-Training at UAS, GKVK Campus, Bengaluru, Karnataka (December 2026) - ReliefWeb",
-    "until": 1797600164.303651,
+    "topic": "Ask HN: Google disabled my company's billing mail out of the blue",
+    "until": 1797601955.355585,
     "started_by": "devto",
     "used_by": [
-      "devto",
-      "hashnode"
+      "devto"
     ]
   },
   "warmup": {
@@ -46,11 +49,14 @@
   "initial_fill_done": true,
   "content_hashes": {
     "devto": [
-      "afff945e4d6bbf9d"
+      "afff945e4d6bbf9d",
+      "ab192ddb2102607a"
     ],
     "article": [
       "876e638e49e52ea8",
-      "93c664485280d133"
+      "93c664485280d133",
+      "86bbd3ba5d6d3cd7",
+      "6745cb69b06a6466"
     ],
     "bluesky": [
       "d414daf5c5f32794",
@@ -110,7 +116,8 @@
   },
   "posted_slugs": {
     "devto": [
-      "chaos-phase-of-cyber-security-is-here-how-one-ai-tool-is-sup"
+      "chaos-phase-of-cyber-security-is-here-how-one-ai-tool-is-sup",
+      "exclusive-banks-facing-ai-fueled-cyberattacks-suspected-from"
     ],
     "bluesky": [
       "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the"
@@ -164,9 +171,9 @@
   "ready_queue": {
     "devto": [
       {
-        "topic": "Exclusive | Banks Facing AI-Fueled Cyberattacks Suspected From China, State Actors - WSJ",
-        "content": "# How I\u2019m Hardening Banking APIs Against AI-Fueled State-Level Attacks\n\nThe Wall Street Journal reported banks are seeing AI-fueled cyberattacks suspected to originate from China and other state actors. I\u2019m not a threat intelligence analyst. I\u2019m a backend engineer who has spent the last three years building and securing payment APIs at a mid-sized fintech. What the WSJ describes matches what we\u2019ve been seeing in our logs since late 2024: credential stuffing at machine scale, voice deepfakes used to social-engineer support staff, and LLM-generated phishing emails that bypass our old spam filters.\n\nHere\u2019s what changed, what it means for developers working in financial services, and the specific stack we use to defend against it.\n\n## What \u201cAI-fueled\u201d actually looks like in bank traffic\n\nBefore 2024, most automated attacks against our API followed predictable patterns. Same user-agent strings, linear request rates, obvious SQL injection strings. That is gone.\n\nNow we see:\n\n* **Polymorphic payloads:** Attackers use LLMs to rewrite the same exploit thousands of times, so signature-based WAF rules miss them.\n* **API enumeration at scale:** Instead of hitting `/api/v1/transfer` once per second, they distribute requests across thousands of residential IP addresses, each making one call every few minutes. It looks like legitimate user traffic until you correlate the behavior.\n* **Synthetic identity onboarding:** AI-generated documents and selfies are getting past basic KYC checks. We caught a batch last quarter where the metadata on uploaded IDs was stripped and re-encoded\u2014classic LLM-image-tool output.\n\nThe WSJ piece is right to flag state actors, but the tools they are using are commoditized. You do not need a nation-state budget to run this attack anymore. You need an LLM API and a list of leaked credentials.\n\n## The developer checklist: what we changed in six months\n\nIf you are building banking or fintech software, these are the controls that actually moved the needle for us.\n\n### 1. Treat every API request as potentially hostile\n\nWe moved from perimeter-based security to zero-trust inside the API layer. Every request to a money-movement endpoint now requires:\n\n* Short-lived JWTs (5-minute access tokens)\n* Device fingerprinting bound to the token\n* Re-evaluation of risk score on every sensitive action\n\nOutcome: Our account takeover rate dropped from 14 incidents per quarter to 1 in the last six months.\n\n### 2. Rate-limit by behavior, not just IP\n\nIP-based rate limiting is useless when attackers rotate through residential proxies. We switched to behavioral rate limiting using Cloudflare Bot Management. It scores requests based on JavaScript challenges, TLS fingerprinting, and mouse movement patterns (for web) or certificate pinning (for mobile).\n\nSpecifics: We block any client with a bot score below 30 from initiating transfers. Legitimate false positives are under 0.4%.\n\n### 3. Rotate secrets automatically; never commit them\n\nWe use GitGuardian to scan repositories in real time. It caught a developer who accidentally pushed a Stripe test key to a public repo last month. The key was revoked in 90 seconds.\n\nWe also use HashiCorp Vault for runtime secret injection. No secrets live in environment variables on CI runners.\n\n### 4. Add step-up authentication for high-risk actions\n\nPasswordless is not enough. For any transfer over $2,500 or a new payee, we require:\n\n* Push notification via Auth0 MFA\n* Biometric re-verification on mobile\n* A 30-second call-back verification for enterprise accounts (voice deepfakes made SMS OTP unreliable)\n\n### 5. Monitor for LLM-generated content in support tickets\n\nOur customer support team now runs inbound tickets through a custom fine-tuned model that flags suspicious language patterns\u2014excessive formality, generic greetings, or content that mirrors known phishing templates. When flagged, tickets go to a dedicated review queue with context about the customer\u2019s history and risk profile.\n\n### 6. Log everything with immutable storage\n\nWe switched to a write-once-read-many bucket structure for audit logs, with automated anomaly detection on top of the raw data. Every API call is logged with full context: user ID, device fingerprint, IP geolocation, and request payload hash. This let us trace a synthetic identity fraud case back to its origin IP cluster within hours.\n\n### 7. Build circuit breakers into your business logic\n\nOur transfer service now has rate limits that adjust based on real-time fraud signals. If we detect unusual activity from a region or user segment, the system automatically throttles new transfer requests while alerting our fraud team. This prevented a coordinated attack last quarter where threat actors exploited a brief window during a routine maintenance event.\n\n## What this means for developers\n\nYou can\u2019t rely on old assumptions about automation. A single LLM API call can generate thousands of unique payloads that bypass traditional defenses. This isn\u2019t just a problem for security teams\u2014it\u2019s a development priority.\n\nStart with observability: log everything with enough context to correlate attacks. Implement behavioral signals early, even if you\u2019re using managed services. And treat every integration point as a potential attack vector\u2014even internal admin tools.\n\nThe tools exist. The attacks are already using them. Your job is to make sure you\u2019re not the easiest target.",
-        "slug": "exclusive-banks-facing-ai-fueled-cyberattacks-suspected-from"
+        "topic": "Ask HN: Google disabled my company's billing mail out of the blue",
+        "content": "# Google Disabled Our Company's Billing Account \u2014 Here's Exactly How We Got It Back in 72 Hours\n\nLast Tuesday at 6:47 AM, our CFO forwarded me a screenshot: \"Your Google Cloud billing account has been disabled due to suspected violations of our Terms of Service.\" No warning. No specific violation cited. Just a generic appeal form and a 24-hour deadline before project suspension.\n\nWe run a B2B SaaS on GCP \u2014 $3,400/month in compute, Cloud SQL, and Cloud Run. Zero policy violations. Zero payment issues. The account was simply gone.\n\nHere's the playbook that worked, the tools that saved us, and the one thing I'll never do again.\n\n---\n\n## The Immediate Triage (First 30 Minutes)\n\n### 1. Document Everything Before Touching Anything\n\n```\nScreenshot the exact error message with timestamp\nExport billing reports (last 12 months) \u2192 BigQuery \u2192 CSV\nDownload IAM policies for the billing account: `gcloud iam policies get-iam-policy BILLING_ACCOUNT_ID`\n```\n\n**Why:** Google support will ask for \"evidence of legitimate use.\" Vague answers get rejected. Specific numbers win.\n\n### 2. Check the Obvious (But Often Missed) Triggers\n\n| Trigger | How to Verify | Our Status |\n|---------|---------------|------------|\n| Expired/invalid payment method | Billing \u2192 Payment methods | \u2705 Valid corporate Amex |\n| Sudden spend spike (>3x baseline) | BigQuery billing export + Looker Studio | \u2705 Flat $3.2K\u2013$3.6K for 14 months |\n| New project attached to billing account | `gcloud beta billing projects list --billing-account=ID` | \u2705 Zero new projects in 90 days |\n| Sanctioned region IP access | Cloud Audit Logs \u2192 Data Access | \u274c **Found: 3 API calls from Iran via compromised service account** |\n\nThe root cause: A forgotten service account (`data-pipeline@old-project.iam.gserviceaccount.com`) with `roles/bigquery.dataEditor` had been making scheduled queries from a VPN endpoint that rotated through Iranian IPs. We'd decommissioned the project but *not* the service account.\n\n---\n\n## The Appeal That Worked (Template Included)\n\nGoogle's appeal form has a 2,000-character limit. Most people write emotional pleas. Don't.\n\n### Winning Structure (1,847 characters):\n\n```\nBILLING ACCOUNT: [ID] | PROJECT: [ID] | APPEAL REF: [auto-generated]\n\nROOT CAUSE IDENTIFIED:\nCompromised service account `data-pipeline@old-project.iam.gserviceaccount.com` (created 2023-04-12, owner: former contractor) made 3 BigQuery API calls from Iranian IP ranges (185.143.233.0/24) on 2026-12-14 03:12\u201303:18 UTC via third-party VPN. Service account had excessive `roles/bigquery.dataEditor` on project `legacy-analytics-2023` (deleted 2025-11-03 but SA orphaned).\n\nREMEDIATION COMPLETED:\n1. Revoked SA keys: `gcloud iam service-accounts keys delete --iam-account=data-pipeline@old-project.iam.gserviceaccount.com KEY_ID`\n2. Deleted SA: `gcloud iam service-accounts delete data-pipeline@old-project.iam.gserviceaccount.com`\n3. Enforced org policy:",
+        "slug": "ask-hn-google-disabled-my-company-s-billing-mail-out-of-the-"
       }
     ],
     "bluesky": [
@@ -243,9 +250,9 @@
   "today": {
     "date": "2026-12-18",
     "counts": {
-      "report": 1,
-      "social": 1,
-      "article": 1,
+      "report": 2,
+      "social": 2,
+      "article": 2,
       "devto": 1,
       "bluesky": 1,
       "mastodon": 1,
@@ -263,10 +270,14 @@
       "suggested_posts": 1,
       "ads_revenue": 1,
       "teepublic": 1,
-      "itchio": 1
+      "itchio": 1,
+      "apify": 1,
+      "rapidapi": 1,
+      "github_sponsors": 1,
+      "mini_app": 1
     },
     "posted": {
-      "article": 1,
+      "article": 2,
       "bluesky": 1,
       "mastodon": 1,
       "nostr": 1,
@@ -299,7 +310,7 @@
       "ads_revenue": "https://telegra.ph/Chaos-phase-of-cyber-security-is-here---how-one-AI-tool-is-supercharging-hacking---BBC-12-18-2"
     },
     "last_result_ts": {
-      "article": "2026-12-18T02:09:06Z",
+      "article": "2026-12-18T07:48:01Z",
       "devto": "2026-12-18T02:10:58Z",
       "bluesky": "2026-12-18T02:13:32Z",
       "mastodon": "2026-12-18T02:17:29Z",
@@ -318,11 +329,20 @@
       "itchio": "2026-12-18T02:35:12Z"
     }
   },
-  "heartbeat": 1797560789.934471,
+  "heartbeat": 1797579272.7674043,
   "pending_reminders": {},
   "content_bank_used": {
     "hashnode": [
       "zero-cost-automation"
     ]
+  },
+  "topic_blocklist": {
+    "proceedings-of-sukharakshak-ai-workshop-cum-training-at-uas-": 1797579635.5736482,
+    "anthropic-releases-hundreds-of-ai-biology-conjectures-and-of": 1797579745.7638874,
+    "exclusive-banks-facing-ai-fueled-cyberattacks-suspected-from": 1797579872.4060504,
+    "canon-recognized-as-a-leader-in-the-idc-marketscape-worldwid": 1797579955.9235475,
+    "hsbc-prevents-ai-agents-from-accessing-customer-accounts-the": 1797580167.0644286,
+    "bill-c-22-s-passage-is-a-generational-mistake": 1797580283.342403,
+    "goodbye-electron-native-desktop-and-web-on-rune": 1797580355.353247
   }
 }
