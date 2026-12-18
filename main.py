@@ -1619,6 +1619,16 @@ async def run_once() -> None:
         logging.exception("posting schedule tick fail")
         errorbox.record_error("posting_schedule", f"tick fail: {type(exc).__name__}: {str(exc)[:100]}")
     try:
+        import asyncio as _asyncio
+
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from scripts import evolve_skills as _evolve
+
+        _asyncio.get_event_loop().create_task(_evolve.run())
+    except Exception as exc:
+        logging.exception("skill evolve fail")
+        errorbox.record_error("skillopt", f"evolve tick fail: {type(exc).__name__}: {str(exc)[:100]}")
+    try:
         import ig_poster
 
         last_ig = state.get("last_ig_verify", 0) or 0

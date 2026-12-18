@@ -41,6 +41,11 @@ _HUMANIZER_SKILL_CACHE = ""
 
 def _humanizer_system() -> str:
     global _HUMANIZER_SKILL_CACHE
+    import skill_loader
+
+    evolved = skill_loader.load("humanizer")
+    if evolved and os.path.exists(os.path.join(skill_loader.STATE_DIR, "skills", "humanizer.md")):
+        return evolved
     if _HUMANIZER_SKILL_CACHE:
         return _HUMANIZER_SKILL_CACHE
     import os
@@ -1764,12 +1769,17 @@ async def _github_models(messages: list, temperature: float, max_tokens: int) ->
 async def brain(prompt: str, system: str = "", big: bool = False) -> str:
     max_tok = 6500 if big else 1600
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    system_line = system or (
-        "You are the AI brain of Saanchit Agents, an automated earning system. "
-        f"Today is {today}. Write fresh, specific, non-repetitive content. "
-        "Write in a natural, human, viewer-friendly tone — conversational rhythm, "
-        "varied sentences, no robotic AI phrasing, no clichés, no emoji spam. "
-        "Readers should feel a human expert wrote it."
+    import skill_loader
+
+    system_line = system or skill_loader.append(
+        "content",
+        (
+            "You are the AI brain of Saanchit Agents, an automated earning system. "
+            f"Today is {today}. Write fresh, specific, non-repetitive content. "
+            "Write in a natural, human, viewer-friendly tone — conversational rhythm, "
+            "varied sentences, no robotic AI phrasing, no clichés, no emoji spam. "
+            "Readers should feel a human expert wrote it."
+        ),
     )
     messages = [
         {"role": "system", "content": system_line},
@@ -2149,15 +2159,20 @@ async def final_post_gate(content: str, work_label: str, brief: str = "") -> tup
     if hard:
         return False, hard, True
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    system = (
-        "You are the FINAL POST GATE of the publishing system — nothing goes "
-        f"public without your Yes. Today is {today}. Check this exact draft for: "
-        "(1) duplicate or recycled-feeling content, (2) process miss — generic "
-        "filler instead of research-based specifics, (3) robotic or AI-sounding "
-        "tone readers will bounce off, (4) incomplete or unusable output. "
-        "Human, viewer-friendly, specific and fresh = approve. "
-        'Respond with ONLY a JSON object: {"verdict": "approve" or "reject", '
-        '"issues": ["specific issue", "..."]}'
+    import skill_loader
+
+    system = skill_loader.append(
+        "gate",
+        (
+            "You are the FINAL POST GATE of the publishing system — nothing goes "
+            f"public without your Yes. Today is {today}. Check this exact draft for: "
+            "(1) duplicate or recycled-feeling content, (2) process miss — generic "
+            "filler instead of research-based specifics, (3) robotic or AI-sounding "
+            "tone readers will bounce off, (4) incomplete or unusable output. "
+            "Human, viewer-friendly, specific and fresh = approve. "
+            'Respond with ONLY a JSON object: {"verdict": "approve" or "reject", '
+            '"issues": ["specific issue", "..."]}'
+        ),
     )
     prompt = f"Work: {work_label}\n"
     if brief:
@@ -2184,14 +2199,19 @@ def _gate_work_key(work_label: str) -> str:
 
 async def council(question: str, system: str = "", big: bool = True) -> dict:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    system_line = system or (
-        f"You are one of {len(_VOTERS)} independent brains of Saanchit Agents, an "
-        "automated earning system with 21 works. Today is "
-        f"{today}. You CANNOT "
-        "see or discuss with other brains - give YOUR OWN independent report "
-        "only: max 4 concrete suggestions, priority order, 1 line each, plus "
-        "1 line on what is most broken right now. Think hard, be specific, "
-        "answer in Hinglish-friendly plain English."
+    import skill_loader
+
+    system_line = system or skill_loader.append(
+        "council",
+        (
+            f"You are one of {len(_god_eye_voters())} independent brains of Saanchit Agents, an "
+            "automated earning system with 21 works. Today is "
+            f"{today}. You CANNOT "
+            "see or discuss with other brains - give YOUR OWN independent report "
+            "only: max 4 concrete suggestions, priority order, 1 line each, plus "
+            "1 line on what is most broken right now. Think hard, be specific, "
+            "answer in Hinglish-friendly plain English."
+        ),
     )
     messages = [
         {"role": "system", "content": system_line},
