@@ -1,24 +1,9 @@
 # 🧑‍💼 MANAGER: dev_to_article
 
-Updated: 21:59 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 14 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 04:31 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-18T07:38] post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence in the final section ('including'), making it unusable as a final post.; Robotic/AI-sounding tone:  
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-18T07:42] post gate dono baar reject (remake ke baad bhi): The 'Trend Radar' section feels like forced keyword stuffing rather than organic insight; it lists 6 disparate news items (SukhaRakshak, Canon, Mistra 
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-18T08:47] post gate dono baar reject (remake ke baad bhi): The article relies heavily on meta-commentary about the 'original draft' rather than delivering substantive research-based specifics from the provided 
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-18T10:28] post gate dono baar reject (remake ke baad bhi): The content feels generic and robotic, relying on a standard 'multi-source analysis' template rather than offering fresh, specific insights derived fr 
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -53,5 +38,20 @@ Errors (ledger): 14 | Events: 0 | autofix 0 / manual 0 / escalate 10
 - [2026-12-18T14:19] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle dobara try karega
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-18T16:05] post gate dono baar reject (remake ke baad bhi): Missing concrete detail on trust barrier (incomplete thought ending with "that tells"); No verifiable source for 400K farmer claim despite referencing 
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-18T16:59] post gate dono baar reject (remake ke baad bhi): No research-based specifics from the provided 2026-12-18 brief (Google self-evolving AI patterns, India-Africa AI diffusion, IBM public sector AI, GPT 
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-18T18:02] post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence at "When I compare mod" — incomplete and unusable for publishing. Finish the article before resubmitting. - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
