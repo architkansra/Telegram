@@ -5384,3 +5384,26 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Fix:** error detail ab 3-way distinguish karta hai — (1) pages mile par IG Business linked nahi, (2) token me koi page nahi aaya (scope/opt-in issue), (3) Graph API error ka exact message. Agli fail me root cause seedha error log me.
 
 **User-side pending:** naye Reel Bazar Bot token me pages access nahi aaya — Playground re-auth me scopes (pages_show_list, instagram_basic, instagram_content_publish, business_management) + login dialog me "Opt in to all Pages" confirm karna hoga.
+
+## R280 — GOLDEN RULES CAMPAIGN SCORER (radar shortlist)
+
+**User demand:** bot campaigns khud shortlist kare — industry research ke golden rules apply karke, digest me sirf joine-layak bheje.
+
+**Research base (2026 industry data):** avg $1/1k views, good $2+/1k; $2k-10k budget best zone; needs_application = friction; creator-count = competition; source content = clip material; IG/YT allowed zaroori.
+
+**`score_campaign()` — 0-10 score + verdict:**
+- rate: $4+ = +3 (premium), $2+ = +2.5, $1+ = +1.5, low = +0.5, "?" = 0
+- budget: $10k+ = +2.5, $2k+ = +2, $500+ = +1
+- needs_application: -1.5
+- creators: 500+ = -1 (crowded), 200+ = -0.5, <200 = +0.5
+- platforms: IG/YT = +1, open = +0.5
+- sources: +0.5 / nahi = 0
+- Verdict: 7+ = 🟢 JOIN KARO, 5+ = 🟡 TRY KARO, 3+ = 🟠 WEAK, neeche = 🔴 SKIP
+
+**Digest change:** eligible campaigns ab **score desc** sort (pehle budget desc tha); har entry me verdict + SCORE x/10 + top-4 reasons; Join button label me score. recent state me score/verdict save.
+
+**Tests:** compile ✅; offline T1-T4 (premium 7.5 🟢, weak 0.0 🔴, mid 6.5 🟡, digest score-line) + LIVE test — 25 real campaigns score hue, top: Clip Influence Sad Baby (6.5, $14k, 59 clippers), Clip Farm Atomic Heart (6.5), ClippedIn Samsung (6.0), Clip Influence XSHOT (6.0, sirf 2 clippers!).
+
+**LIMITATION:** CR public API minimum-payout-threshold nahi deta — user join karte waqt site pe khud check kare (view threshold < 5k best).
+
+**NEXT:** user clips-lane binding dobara (/routehere clips); joined.jsonl khali — digest ke ✅ button se join karna hoga.

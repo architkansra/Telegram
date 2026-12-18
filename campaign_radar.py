@@ -174,12 +174,96 @@ def set_clip_chat(chat_id: int, title: str = "") -> None:
         pass
 
 
+def score_campaign(camp: dict) -> dict:
+    """GOLDEN RULES scorer — rate, minimum-risk, budget, competition, platforms, sources.
+
+    Industry research (2026): avg $1/1k, good $2+/1k; $2k-10k budget best zone;
+    needs_application = friction; creators count = competition; sources = content milega.
+    """
+    score = 0.0
+    reasons = []
+    raw_rate = str(camp.get("rate", "?")).lstrip("$")
+    rate = None
+    try:
+        if raw_rate.replace(".", "", 1).isdigit():
+            rate = float(raw_rate)
+    except Exception:
+        rate = None
+    if rate is None:
+        reasons.append("rate ?")
+    elif rate >= 4.0:
+        score += 3.0
+        reasons.append(f"premium rate ${rate}/1k")
+    elif rate >= 2.0:
+        score += 2.5
+        reasons.append(f"achha rate ${rate}/1k")
+    elif rate >= 1.0:
+        score += 1.5
+        reasons.append(f"avg rate ${rate}/1k")
+    else:
+        score += 0.5
+        reasons.append(f"low rate ${rate}/1k")
+    budget = camp.get("budget_left") or 0
+    if budget >= 10000:
+        score += 2.5
+        reasons.append(f"solid budget ${budget:,.0f}")
+    elif budget >= 2000:
+        score += 2.0
+        reasons.append(f"budget ${budget:,.0f} (2k-10k zone)")
+    elif budget >= 500:
+        score += 1.0
+        reasons.append(f"chhota budget ${budget:,.0f}")
+    else:
+        reasons.append(f"budget sirf ${budget:,.0f}")
+    if camp.get("needs_application"):
+        score -= 1.5
+        reasons.append("application chahiye")
+    try:
+        creators = int(camp.get("creators") or 0)
+    except Exception:
+        creators = 0
+    if creators >= 500:
+        score -= 1.0
+        reasons.append(f"crowded ({creators} clippers)")
+    elif creators >= 200:
+        score -= 0.5
+        reasons.append(f"competition medium ({creators})")
+    elif creators:
+        score += 0.5
+        reasons.append(f"kam competition ({creators})")
+    plats = [p.lower() for p in camp.get("platforms") or []]
+    if not plats:
+        score += 0.5
+        reasons.append("platforms open")
+    elif {"instagram", "youtube"} & set(plats):
+        score += 1.0
+        reasons.append("IG/YT allowed")
+    if camp.get("sources"):
+        score += 0.5
+        reasons.append("source content hai")
+    else:
+        reasons.append("sources nahi mile")
+    score = max(0.0, min(10.0, score))
+    if score >= 7.0:
+        verdict = "🟢 JOIN KARO"
+    elif score >= 5.0:
+        verdict = "🟡 TRY KARO"
+    elif score >= 3.0:
+        verdict = "🟠 WEAK"
+    else:
+        verdict = "🔴 SKIP"
+    return {"score": round(score, 1), "verdict": verdict, "reasons": reasons}
+
+
 def _digest(camps: list[dict], extra: int) -> str:
     parts = [BANNER, "", f"🎯 CAMPAIGN RADAR — {len(camps)} naye campaign{'s' if len(camps) != 1 else ''} mile", ""]
     for n, c in enumerate(camps, 1):
         plats = ", ".join(c["platforms"]) or "?"
+        sc = c.get("_score") or {}
         parts.append(f"{n}) {c['brand']}" + (f" — {c['title']}" if c["title"] else ""))
         parts.append(f"   💰 ${c['budget_left']:,.0f} bacha · {c['rate']}/1k · {plats}")
+        if sc:
+            parts.append(f"   {sc.get('verdict', '')} SCORE {sc.get('score', '?')}/10 — {', '.join(sc.get('reasons', [])[:4])}")
         parts.append(f"   🔗 {c['join_url']}")
         if c["sources"]:
             parts.append(f"   🎬 {c['sources'][0]}")
@@ -198,7 +282,8 @@ def _keyboard(camps: list[dict]):
         return None
     rows = []
     for c in camps:
-        label = f"{c['brand'][:18]} · {(c['title'] or c['id'][:8])[:18]}"
+        sc = c.get("_score") or {}
+        label = f"{sc.get('score', '?')}/10 · {c['brand'][:16]}"
         rows.append([
             InlineKeyboardButton(f"✅ {label}", callback_data=f"crjoin:{c['id']}"),
             InlineKeyboardButton("➖", callback_data=f"crskip:{c['id']}"),
@@ -306,6 +391,9 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
     for camp in all_new:
         _save_rules_file(camp)
     eligible = [c for c in all_new if _eligible(c)]
+    for camp in all_new:
+        camp["_score"] = score_campaign(camp)
+    eligible.sort(key=lambda c: (c["_score"]["score"], c["budget_left"]), reverse=True)
     recent = state.get("recent") or {}
     for camp in all_new:
         recent[camp["id"]] = {
@@ -315,6 +403,8 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
             "budget_left": camp["budget_left"],
             "join_url": camp["join_url"],
             "sources": camp["sources"][:3],
+            "score": camp["_score"]["score"],
+            "verdict": camp["_score"]["verdict"],
         }
     state["recent"] = dict(sorted(recent.items(), key=lambda kv: kv[1].get("budget_left") or 0, reverse=True)[:60])
     sent = 0
