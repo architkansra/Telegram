@@ -2,19 +2,21 @@
   "items": [
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Replace the embed code and wrapper text with the actual post content (text, image, or video) from Telegram post saanchitagents",
+      "title": "[live:telegram_channel] Replace embed code with the actual Telegram post text/media from saanchitagents/73, or delete if content cannot be retrieved.",
       "category": "fix_order",
       "since": "2026-12-18T16:30:28Z",
       "last_reminded": 1797611766.1912065,
-      "status": "open"
+      "status": "open",
+      "last_seen": "2026-12-18T23:51:22Z"
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Rewrite the title cleanly and complete the final sentence so the post is not cut off.",
+      "title": "[live:telegraph] Rewrite with a clear unique angle (e.g., 'How we cut model retraining from 6 hours to 20 minutes'), add 2-3 concrete workflow examples with ",
       "category": "fix_order",
       "since": "2026-12-18T16:30:22Z",
       "last_reminded": 1797611766.1912065,
-      "status": "open"
+      "status": "open",
+      "last_seen": "2026-12-18T23:51:15Z"
     },
     {
       "id": "setup:devto:brains ne approve nahi kiya (topic: microsoft says ai speaks",
@@ -382,6 +384,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-18T23:41:26Z",
+  "updated": "2026-12-18T23:52:03Z",
   "last_digest": 1797637286.8480504
 }
