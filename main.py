@@ -293,6 +293,16 @@ async def route_here_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         if not router.set_route(lane, update.effective_chat.id, update.effective_chat.title or ""):
             await update.message.reply_text(f"❌ Lane '{lane}' nahi hai. Lanes: {', '.join(router.LANES)}")
             return
+        try:
+            import executors
+
+            routes_path = os.path.join(config.STATE_DIR, "message_routes.json")
+            if os.path.exists(routes_path):
+                await executors.commit_site_file(
+                    "state/message_routes.json", open(routes_path, encoding="utf-8").read()
+                )
+        except Exception as exc:
+            logging.warning("routes instant commit fail: %s", exc)
         await update.message.reply_text(
             f"{router.LANE_LABELS[lane]}\n\n✅ AB SE YAHIN AAYEGA. Bind ho gaya (chat {update.effective_chat.id})."
         )

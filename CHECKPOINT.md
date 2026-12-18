@@ -5314,3 +5314,11 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **IG "kisi FB page se IG Business linked nahi":** /me/accounts me koi page with instagram_business_account nahi mila — ya IG Business account kisi FB Page se linked nahi hai, ya token me pages_show_list nahi. Code improvement: verify() ab `pages_found` list + `pages_error` report karta hai — agli fail me exact pata chalega.
 
 **NEXT:** user YT re-auth + IG page-link/token; agli run pe verify.
+
+## R274 — ROUTES INSTANT COMMIT (reverse-engineering result)
+
+**Evidence:** message_routes.json aaj tak main pe exist nahi karti — binding kabhi persist nahi hui. Timeline: pichle /routehere purani code wali runs ne consume kiye (purane dispatch map me /routehere gayab tha) — silent drop. Nayi code wali run 23:59 se chal rahi hai.
+
+**Fix:** route_here_cmd ab binding save hote hi `executors.commit_site_file("state/message_routes.json", ...)` se INSTANT commit karta hai — run beech me mare to bhi binding repo me safe. (Pehle run-end commit par depend tha — 55-min runs cancel hoti thi to binding udd jati.)
+
+**NEXT:** user bindings dobara bheje — nayi run pe ✅ reply aayega + routes file main pe dikhegi.
