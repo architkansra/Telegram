@@ -398,3 +398,30 @@
 {"type": "error", "work": "no_draft", "detail": "stars_paid_media: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T16:12:49Z"}
 {"type": "error", "work": "wordpress", "detail": "WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/saanchitagents.wordpress.com/post", "heal": "agle run me auto-retry", "ts": "2026-12-18T16:15:20Z"}
 {"type": "error", "work": "wordpress", "detail": "WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-18-161539-creator-economy.md", "heal": "", "ts": "2026-12-18T16:15:41Z"}
+{"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-18T15:49:10Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-18T15:49:18Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T15:49:35Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-18T15:49:38Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T15:50:57Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-18T15:50:57Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-18T15:50:57Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-18T15:52:27Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Self evolving AI in practice: Six emerging enterprise patter) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:52:51Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-18T15:56:06Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-18T15:56:09Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Carrying the Baton on AI Diffusion: A Case for India-Africa ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:56:38Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Rev) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:56:58Z"}
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: The AI-Powered Future of Sales Performance Management - SAP ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:57:14Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (15 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-18T15:57:27Z"}
+{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: How one AI tool is fuelling the 'chaos phase of cyber-securi) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:57:39Z"}
+{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: AI Scan adds alerts for weak and classical cryptography - Th) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:58:01Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Bill C-22's passage is a generational mistake) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:58:16Z"}
+{"type": "error", "work": "buttondown", "detail": "brains ne approve nahi kiya (topic: Goodbye Electron: Native desktop and web on Rune) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:58:34Z"}
+{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: Unshredding the Epstein Files) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:59:21Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-18T16:00:39Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-18T16:03:22Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-18T16:03:22Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Missing concrete detail on trust barrier (incomplete thought ending with \"that tells\"); No verifiable source for 400K farmer claim despite referencing - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T16:05:19Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-18T16:06:27Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:ReadTimeout", "heal": "", "ts": "2026-12-18T16:24:40Z"}
+{"type": "error", "work": "brain", "detail": "council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback", "heal": "kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo", "ts": "2026-12-18T16:24:40Z"}
