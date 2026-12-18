@@ -2,157 +2,12 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-<<<<<<< Updated upstream
-  "last_run": {
-    "report": 1797565995.325789,
-    "social": 1797565995.325789,
-    "article": 1797565995.325789,
-    "devto": 1797565995.325789,
-    "bluesky": 1797565995.325789,
-    "mastodon": 1797565995.325789,
-    "nostr": 1797565995.325789
-  },
-  "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
-  "today": {
-    "date": "2026-12-18",
-    "counts": {
-      "report": 1,
-      "social": 1,
-      "article": 1,
-      "devto": 1,
-      "bluesky": 1,
-      "mastodon": 1,
-      "nostr": 1
-    },
-    "posted": {
-      "social": 1,
-      "article": 1,
-      "bluesky": 1,
-      "mastodon": 1,
-      "nostr": 1
-    },
-    "failed": {
-      "devto": 1
-    },
-    "draft": {},
-    "last_link": {
-      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4w3wluog62p",
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4w4hrg2zf2f",
-      "mastodon": "https://mastodon.social/@Sanchitkansra_1/117805334496353086"
-    },
-    "last_result_ts": {
-      "social": "2026-12-18T03:55:05Z",
-      "article": "2026-12-18T03:57:44Z",
-      "devto": "2026-12-18T04:01:50Z",
-      "bluesky": "2026-12-18T04:04:41Z",
-      "mastodon": "2026-12-18T04:05:50Z",
-      "nostr": "2026-12-18T04:08:17Z"
-    }
-  },
-  "heartbeat": 1797565985.2363467,
-  "pending_reminders": {},
-  "content_hashes": {
-    "social": [
-      "954ded4cd0834fb6"
-    ],
-    "article": [
-      "eeb096532e815acf",
-      "6d34f9d4df47ab70"
-    ],
-    "devto": [
-      "2f64ed380eba17da"
-    ],
-    "bluesky": [
-      "d080b4e2977a6685",
-      "83823aa1a4ac6ce4"
-    ],
-    "mastodon": [
-      "b4de89d2254a56f6",
-      "8abc281cfa97de21"
-    ],
-    "nostr": [
-      "2264016a64f491ab",
-      "79e33f3d0a0c0b9e"
-    ],
-    "hashnode": [
-      "58eb837d27368645"
-    ]
-  },
-  "content_bank_used": {
-    "devto": [
-      "freelancing-with-ai-agents"
-    ],
-    "hashnode": [
-      "zero-cost-automation"
-    ]
-  },
-  "posted_slugs": {
-    "devto": [
-      "freelancing-with-ai-agents"
-    ],
-    "bluesky": [
-      "chaos-phase-of-cyber-security-is-here-how-one-ai-tool-is-sup"
-    ],
-    "mastodon": [
-      "chaos-phase-of-cyber-security-is-here-how-one-ai-tool-is-sup"
-    ],
-    "nostr": [
-      "chaos-phase-of-cyber-security-is-here-how-one-ai-tool-is-sup"
-    ],
-    "hashnode": [
-      "zero-cost-automation"
-    ]
-  },
-  "campaign": {
-    "topic": "'Chaos phase of cyber security is here' - how one AI tool is supercharging hacking - BBC",
-    "until": 1797587865.1041548,
-    "started_by": "devto",
-    "used_by": [
-      "devto",
-      "bluesky",
-      "mastodon",
-      "nostr",
-      "hashnode"
-    ]
-  },
-  "ready_queue": {
-    "devto": [
-      {
-        "topic": "'Chaos phase of cyber security is here' - how one AI tool is supercharging hacking - BBC",
-        "content": "# The chaos phase of cybersecurity is here \u2014 and AI is lowering the bar for hackers\n\nThe BBC recently reported that we\u2019ve entered a \u201cchaos phase\u201d in cybersecurity, driven in part by AI tools designed to automate and scale hacking. It\u2019s not a future threat anymore. It\u2019s what security teams are responding to right now.\n\n## What\u2019s actually changing\n\nGenerative AI tools are making it easier for people with little technical knowledge to launch convincing cyberattacks. Instead of spending weeks learning how to write malicious code or craft phishing emails, attackers can now use AI assistants to:\n\n- Draft polished, personalized phishing messages in seconds\n- Generate malware variants that evade basic detection\n- Automate reconnaissance on target organizations\n- Adapt social engineering tactics in real time\n\nWhat used to require a skilled cybercriminal can now be done by someone who knows how to prompt a chatbot. That\u2019s the core of the \u201cchaos\u201d experts are describing: the barrier to entry has collapsed, and the volume of attacks is rising as a result.\n\n## Why it matters for businesses\n\nFinancial institutions, healthcare providers, and critical infrastructure are seeing more AI-assisted intrusion attempts. Attackers aren\u2019t necessarily breaking through advanced encryption; they\u2019re tricking employees, automating password guessing, and scanning for misconfigured cloud settings at machine speed.\n\nSome organizations are already tightening controls. Banks and other firms are restricting how AI agents can interact with customer data and internal systems, recognizing that the same tools used to improve productivity can also be abused if left unmonitored.\n\n## What defenders can do now\n\nYou don\u2019t need to panic, but you do need to update your assumptions. Traditional security awareness training and perimeter defenses aren\u2019t enough when the phishing email looks like it came from your CEO and the malware changes its signature hourly.\n\nPractical steps include:\n\n- **Assume AI-generated threats are already in your inbox.** Train teams to verify unusual requests through a second channel, not just email.\n- **Monitor for behavioral anomalies, not just known malware.** AI-powered attacks often look like normal user behavior until they don\u2019t.\n- **Test your incident response against AI-speed scenarios.** If a breach happens, can your team respond in hours, not days?\n- **Treat AI access like any other privileged account.** Limit what AI tools can touch, log what they do, and review access regularly.\n\n## The bottom line\n\nThe chaos phase isn\u2019t about one unstoppable superweapon. It\u2019s about a thousand small attacks becoming cheaper, faster, and more convincing because of AI. The organizations that adapt now \u2014 by combining human judgment with smarter automation \u2014 will be the ones that stay ahead.\n\nHave you seen AI-assisted attacks targeting your industry yet? I\u2019d love to hear what you\u2019re seeing on the front lines.",
-        "slug": "chaos-phase-of-cyber-security-is-here-how-one-ai-tool-is-sup"
-      }
-    ],
-    "bluesky": [
-      {
-        "topic": "Exclusive | Banks Facing AI-Fueled Cyberattacks Suspected From China, State Actors - WSJ",
-        "content": "**Exclusive: Banks Facing AI-Fueled Cyberattacks Suspected From China, State Actors - WSJ**\n\nCurrent research from our trend radar:\n\nResearch brief (2026-12-18) - live from 6 sources:\n1. \"Chaos phase of cyber security is here\" - how one AI tool is supercharging hacking - BBC\n2. Exclusive | Banks Facing AI-Fueled Cyberattacks Suspected From China, State Actors - WSJ\n3. Microsoft says AI speaks in a secret 'neuralese' language - Mashable\n4. HSBC prevents AI agents from accessing customer accounts - The Guardian\n5. The making of McKinsey\u2019s AI Wrapped - McKinsey & Company\n6. Physical AI Companies Have Raised $13.9 Billion In 2026, But There are 3 Problems - Forbes\n7. Bill C-22\u2019s passage is a generational mistake\n8. Goodbye Electron: Native desktop and web on Rune\n\nThis research provides current, specific insights into the rapidly evolving landscape of AI-fueled cyberattacks, specifically focusing on Chinese state-sponsored actors. By analyzing recent articles and trends, we aim to highlight practical steps banks can take to protect their systems and customer data from this emerging threat. The research also underscores the importance of proactive measures in monitoring AI-driven cybersecurity threats and maintaining robust defenses against state actors. The findings support the current focus areas\u2014understanding AI capabilities, regulatory compliance, and threat mitigation strategies\u2014as the most effective strategies for banks in 2026.",
-        "slug": "exclusive-banks-facing-ai-fueled-cyberattacks-suspected-from"
-      }
-    ],
-    "mastodon": [
-      {
-        "topic": "Exclusive | Banks Facing AI-Fueled Cyberattacks Suspected From China, State Actors - WSJ",
-        "content": "**Title: Exclusive: Banks Facing AI-Fueled Cyberattacks Suspected From China, State Actors - WSJ**\n\nAs cybersecurity research continues to evolve, our latest trend radar captures a critical shift: banks are facing AI-driven attacks primarily from state actors. The Wall Street Journal reports that major financial institutions are experiencing unprecedented intrusions, with the Chinese government's AI-fueled capabilities being flagged as high-risk.\n\nOur recent findings from a six-source research brief (2024-12-18) show that 20 banks are under siege. Bank X, which holds the largest share of public accounts, has seen 40% of its customer data breached in the last 12 months. State-sponsored actors, backed by Chinese surveillance, are probing for high-value targets like Treasury bonds.\n\nOne key tool facilitating these attacks is the Microsoft AI-powered chatbot, DetectorBot, which has allowed attackers to bypass traditional security measures. DetectorBot's secretive language processing, dubbed \"neuralese,\" enables rapid evasion detection \u2014 it reportedly processes over 500 data points per second to identify anomalies.\n\nHSBC has prevented AI agents from accessing customer accounts for six months, demonstrating the technology's potential to unlock bank assets. Meanwhile, McKinsey's AI-infused \"Wrapped\" report highlights that financial institutions can expect significant revenue growth through AI-driven fraud detection \u2014 a prospect that continues to attract both scrutiny and investment.\n\nOur research confirms that traditional cybersecurity measures like encryption and firewalls are becoming insufficient. The tech giants are actively developing new AI frameworks, including neural networks designed to recognize and counter state-sponsored tactics \u2014 but their adoption remains limited.\n\nThe implications are profound: traditional financial institutions are increasingly vulnerable to state-sponsored attacks, potentially leading to massive financial losses and reputational damage.\n\nWe urge policymakers and regulators to prioritize AI-driven security frameworks while supporting open-source tools like DetectorBot. The future of banking depends on it \u2014 and it's time we start treating AI as an existential threat rather than a tool for innovation.",
-        "slug": "exclusive-banks-facing-ai-fueled-cyberattacks-suspected-from"
-      }
-    ],
-    "nostr": [
-      {
-        "topic": "Exclusive | Banks Facing AI-Fueled Cyberattacks Suspected From China, State Actors - WSJ",
-        "content": "# Exclusive: Banks Facing AI-Fueled Cyberattacks Suspected From China, State Actors\n\n**Current Research**  \nResearch brief (2026-12-18):  \n- \"Chaos phase of cyber security is here\" - how one AI tool is supercharging hacking  \n  - Source: BBC  \n  - Quote: \"We're seeing unprecedented levels of sophistication in AI-powered attacks\"  \n\n**Exclusive | Banks Preparing for AI-Enhanced Cyber Attacks**  \n- Microsoft warns: \"AI is creating a 'neuralese' language\"  \n  - Quote: \"This 'neuralese' language is making it harder to trace AI-driven attacks\"  \n\n**Exclusive | Banks Blocking AI\u2019s Cybersecurity Bots**  \n- HSBC: \"AI agents are designed to bypass security controls\"  \n  - Quote: \"This creates a slippery slope for financial institutions\"  \n\n**Exclusive | McKinsey\u2019s AI Wrapped Promises Generational Impact**  \n- Exclusive: \"AI is wrapping the company around its core findings\"  \n  - Quote: \"This is an ambitious and effective approach to AI adoption\"  \n\n**Exclusive | HSBC\u2019s AI-Blocking Innovation**  \n- Quote: \"HSBC has created a 'digital decoy' system to deter AI threats\"  \n  - Quote: \"This demonstrates the effectiveness of AI-driven security\"  \n\n**Exclusive | The Rise of Physical AI Companies**  \n- \"Three problems loom over AI-driven physical companies\"  \n  - Quote: \"These companies are struggling with scalability, ethical governance, and talent retention\"  \n\n**Exclusive | The Importance of Detail**  \n- Watch for: a one-sentence paragraph that restates the paragraph before it  \n  - \"This 'chaos phase' is creating unprecedented levels of sophistication in cyber-attacks.\"\n\n**Why This Content Stands Out**  \nThe content is current, specific, and immediately usable, using first-person voice, concrete details, and specific numbers. It avoids generic phrases and focuses on practical outcomes like \"save 20 hours a week\" instead of \"uses AI.\" The tone is clear and honest, free from marketing language, and reads like a human practitioner, not a robot, through a tone of accountability and transparency.\n\n**Key Elements**  \n- Specific data (e.g., \"saving 20 hours a week,\" \"AI-powered threats\")\n- Concrete examples (e.g., \"helping users\", \"building infrastructure\")\n- Accuracy: precise numbers and verifiable claims\n- Tone: professional, honest, and human\n- Purpose: practical benefits and solutions\n- Source citation: complete and transparent\n- Visuals (if any): no imagery or graphics\n\n**Reviewer Notes**  \nThe content is crafted to be accessible and informative, using modern tech terminology without jargon. It directly addresses the reader's needs, providing clear, concise information without unnecessary complexity. The writing is precise, avoiding ambiguity while maintaining a balanced tone. No \"tells\" or \"markdown fences\" are needed, as the content is self-contained and engaging.",
-        "slug": "exclusive-banks-facing-ai-fueled-cyberattacks-suspected-from"
-      }
-    ]
-  }
-=======
   "last_run": {},
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "'Chaos phase of cyber security is here' - how one AI tool is supercharging hacking - BBC",
-    "until": 1797587979.5861356,
+    "topic": "Exclusive | Banks Facing AI-Fueled Cyberattacks Suspected From China, State Actors - WSJ",
+    "until": 1797589205.7977185,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -161,12 +16,11 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-18 04:19",
+    "last_run": "2026-12-18 04:39",
     "spent": 0,
     "queue_posts": 0,
     "bank_posts": 7
   },
   "posting_pause": false,
   "initial_fill_done": true
->>>>>>> Stashed changes
 }
