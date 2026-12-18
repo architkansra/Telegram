@@ -226,11 +226,15 @@ def _mark_brain_status(name: str, status_code: int) -> None:
     _save_cooldowns()
 
 
-_OLLAMA_MODEL = os.getenv("OLLAMA_LOCAL_MODEL", "qwen2.5:0.5b")
+_OLLAMA_LADDER = tuple(
+    m.strip()
+    for m in os.getenv("OLLAMA_LOCAL_MODEL", "qwen2.5:1.7b,smollm2:360m,qwen2.5:0.5b").split(",")
+    if m.strip()
+)  # R283d: offline ladder — pehla jo pull+chat ho, wahi use (sab public models, zero account)
 
 
 async def _ollama_local(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
-    """R283b: OFFLINE last-resort brain — ollama + chhota model Actions CPU pe. Zero quota, kabhi down nahi hota."""
+    """R283b/d: OFFLINE last-resort brain — ollama model-ladder Actions CPU pe. Zero quota, zero account."""
     if not _cooldown_ok("ollama_local"):
         return ""
     import shutil as _shutil
@@ -251,7 +255,6 @@ async def _ollama_local(messages: list, temperature: float, max_tokens: int, for
             _BRAIN_COOLDOWN["ollama_local"] = time.time() + 6 * 3600
             _save_cooldowns()
             return ""
-    await _run(f"ollama pull {_OLLAMA_MODEL}", 420)
     try:
         async with httpx.AsyncClient(timeout=3) as c:
             await c.get("http://127.0.0.1:11434/")
@@ -267,24 +270,30 @@ async def _ollama_local(messages: list, temperature: float, max_tokens: int, for
         except Exception:
             pass
     prompt = "\n".join(f"{m.get('role', 'user')}: {m.get('content', '')}" for m in messages)[-6000:]
-    try:
-        async with httpx.AsyncClient(timeout=300) as c:
-            response = await c.post(
-                "http://127.0.0.1:11434/api/chat",
-                json={
-                    "model": _OLLAMA_MODEL,
-                    "messages": [{"role": "user", "content": prompt}],
-                    "stream": False,
-                    "options": {"temperature": temperature, "num_predict": max_tokens},
-                },
-            )
-            response.raise_for_status()
-            data = response.json()
-            return (data.get("message") or {}).get("content", "") or ""
-    except Exception:
-        _BRAIN_COOLDOWN["ollama_local"] = time.time() + 1800
-        _save_cooldowns()
-        return ""
+    for model in _OLLAMA_LADDER:
+        if not await _run(f"ollama pull {model}", 420):
+            continue
+        try:
+            async with httpx.AsyncClient(timeout=300) as c:
+                response = await c.post(
+                    "http://127.0.0.1:11434/api/chat",
+                    json={
+                        "model": model,
+                        "messages": [{"role": "user", "content": prompt}],
+                        "stream": False,
+                        "options": {"temperature": temperature, "num_predict": max_tokens},
+                    },
+                )
+                response.raise_for_status()
+                data = response.json()
+                text = (data.get("message") or {}).get("content", "") or ""
+                if text:
+                    return text
+        except Exception:
+            continue
+    _BRAIN_COOLDOWN["ollama_local"] = time.time() + 1800
+    _save_cooldowns()
+    return ""
 
 
 _DEAD_MODELS_FILE = os.path.join(str(getattr(config, "STATE_DIR", "state")), "dead_models.json")

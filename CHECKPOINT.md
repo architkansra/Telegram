@@ -5482,3 +5482,15 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Upgrade:** bot.yml me `actions/cache@v4` — ollama binary (~1GB) + model (~400MB) cache hote hain. Pehli offline fire me install+pull (~4-5 min), uske baad har run **seconds me warm start** (cache restore). Cache key bot.yml-hash se, restore-keys fallback se.
 
 **Offline options researched (future needs):** llama.cpp + GGUF quants (lighter, no ollama dep), HF transformers + SmolLM2-360M/1.7B (pure python), ONNX runtime quantized (fastest CPU), bade models via `OLLAMA_LOCAL_MODEL=llama3.2:3b` env. Ollama+cache simplest — wahi rakha.
+
+## R283d — OFFLINE MODEL LADDER (sab repo/Actions ke andar, zero outside account)
+
+**User demand:** jitne offline brains add ho sake — bina kisi external account ke, sab yahin setup ho jaye.
+
+**Model ladder (`_OLLAMA_LADDER`):** qwen2.5:1.7b (best quality) → smollm2:360m (fast, HF ka open model) → qwen2.5:0.5b (last resort). Har model public hai — koi account/token nahi chahiye. Pehla jo pull+chat ho wahi use; teeno fail → 30min cooldown.
+
+**Env override:** `OLLAMA_LOCAL_MODEL=llama3.2:3b,gemma3:1b` — apni ladder banao (comma-separated).
+
+**Sab self-contained:** ollama install + models + cache — sab Actions runner ke andar (R283c cache se warm). Koi HF token nahi, koi signup nahi.
+
+**Tests:** compile ✅; ladder order ✅; full-fail graceful ✅.
