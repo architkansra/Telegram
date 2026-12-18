@@ -1,11 +1,3 @@
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T22:40:58Z"}
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T22:40:58Z"}
-{"type": "error", "work": "ads_revenue", "detail": "live manager: duplicate|broken - The post is a truncated duplicate of the suggested_posts link, ending abruptly with incomplete sentences.", "heal": "Remove the post entirely and replace it with a complete, original article if needed.", "ts": "2026-12-17T22:41:06Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-17T22:41:07Z"}
-{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-17T22:41:08Z"}
-{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T22:41:08Z"}
-{"type": "error", "work": "github_sponsors", "detail": "live manager: duplicate - The post is a verbatim copy of the suggested post from telegra.ph, including repeated title lines and identical content.", "heal": "delete", "ts": "2026-12-17T22:41:15Z"}
-{"type": "error", "work": "managers", "detail": "manager dev_to_article run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
 {"type": "error", "work": "managers", "detail": "manager state run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
 {"type": "error", "work": "managers", "detail": "manager ig_poster run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
 {"type": "error", "work": "managers", "detail": "manager yt_poster run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:42:12Z"}
@@ -398,3 +390,11 @@
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-18T01:42:06Z"}
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-18T01:42:06Z"}
 {"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: 'Chaos phase of cyber security is here' - how one AI tool is) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T02:10:54Z"}
+{"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-025513-freelancing-with-ai-agents.md", "heal": "", "ts": "2026-12-18T02:55:14Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-18-030536-developer-productivity-with-ai.md", "heal": "", "ts": "2026-12-18T03:05:37Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T03:10:14Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-18T03:10:24Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-18T03:10:49Z"}
+{"type": "error", "work": "affiliate_deals", "detail": "brains ne approve nahi kiya (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T03:10:52Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-18T03:13:32Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-18T03:13:32Z"}
