@@ -6,122 +6,21 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    "topic": "Goodbye Electron: Native desktop and web on Rune",
-    "until": 0,
-    "started_by": "medium",
-    "used_by": [
-      "medium"
-=======
-    "topic": "Mistral 5. Nano and Flash - Mistral AI",
-    "until": 1797596832.5253417,
+    "topic": "Bill C-22's passage is a generational mistake",
+    "until": 1797598389.4786494,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode"
->>>>>>> Stashed changes
-=======
-    "topic": "Vanishing Into a Meme Blog, Coming Out With a Career: My DEV Origin Story [devengers]",
-    "until": 1797598033.65326,
-    "started_by": "bluesky",
-    "used_by": [
-      "bluesky",
-      "medium",
-      "mastodon",
-      "nostr",
-      "buttondown",
-      "telegram_channel"
->>>>>>> Stashed changes
-    ]
-  },
-  "content_hashes": {
-    "pinterest": [],
-    "bluesky": [],
-    "buttondown": [],
-    "telegram_channel": []
-  },
-  "posted_slugs": {
-    "pinterest": [],
-    "bluesky": [],
-    "buttondown": [],
-    "telegram_channel": []
-  },
-  "ready_queue": {
-    "pinterest": [
-      {
-        "topic": "Bill C-22's passage is a generational mistake",
-        "content": "# \ud83d\udea8 Bill C-22: The Canada Disability Benefit's Broken Promise\n\n**A generational policy failure disguised as historic reform.**  \n*Royal Assent: June 22, 2023 | Regulations finalized: June 2024 | First payments: July 2025*\n\n---\n\n## \u26a1 The Hook\n**$200/month. That's the maximum federal top-up for disabled Canadians living in deep poverty.**  \nAdvocates demanded $1,000+. The Senate voted for $300. The government delivered a rounding error.\n\n---\n\n## \ud83d\udcc9 3 Fatal Flaws You Need to Know\n\n| Flaw | Reality | Impact |\n|------|---------|--------|\n| **1. The $200 Cap** | Locked in Dec 2023 Fall Economic Statement | Lifts *almost no one* above the poverty line |\n| **2. Provincial Clawbacks** | Only BC, NL, MB fully exempt CDB | ON, AB, QC treat it as taxable income \u2014 **$0 net gain** for recipients |\n| **3. Delayed Delivery** | 2+ years from Royal Assent to first payment | 1.4M disabled Canadians wait while poverty deepens |\n\n---\n\n## \ud83d\uddfa\ufe0f The Clawback Map\n**Green = Full exemption** | **Red = Full clawback** | **Yellow = Partial/Unclear**\n\n| Province/Territory | CDB Treatment |\n|-------------------|---------------|\n| British Columbia | \u2705 Fully exempt |\n| Newfoundland & Labrador | \u2705 Fully exempt |\n| Manitoba | \u2705 Fully exempt |\n| **Ontario** | \u274c Clawed back (ODSP) |\n| **Alberta** | \u274c Clawed back (AISH) |\n| **Quebec** | \u274c Taxable income |\n| Saskatchewan | \u26a0\ufe0f Unclear |\n| Nova Scotia | \u26a0\ufe0f Unclear |\n| Others | \u26a0\ufe0f Legislation pending |\n\n---\n\n## \ud83d\udcb0 The Math Doesn't Work\n```\nDeep poverty threshold (single adult): ~$2,100/mo\nCurrent provincial disability avg:     ~$1,200/mo\nGap:                                   ~$900/mo\nCDB maximum:                           $200/mo\nShortfall:                             $700/mo\n```\n**Result:** A benefit designed to *end* disability poverty barely dents it.\n\n---\n\n## \ud83c\udfaf What Advocates Demanded vs. What We Got\n\n| Demand | Delivered |\n|--------|-----------|\n| $1,000\u2013$1,500/mo | $200/mo max |\n| Automatic enrollment | Application required |\n| No clawbacks | Province-dependent |\n| 2024 rollout | July 2025 (maybe) |\n| Dignity-first design | Means-tested, bureaucratic |\n\n---\n\n## \ud83d\udd25 Key Takeaways for Your Board\n\n- **Bill C-22 is law** \u2014 but regulations make it toothless\n- **$200/mo is not a poverty reduction strategy** \u2014 it's political theater\n- **Your province decides if you actually get the money** \u2014 check local rules\n- **The disability community was consulted \u2014 then ignored** \u2014 on benefit amount\n- **Next federal election is the real deadline** \u2014 this can still be fixed\n\n---\n\n## \ud83d\udce2 Take Action\n1. **Email your MLA/MPP** \u2014 demand provincial exemption legislation\n2. **Tag your MP** \u2014 ask why $200 was acceptable\n3. **Share this pin** \u2014 the silence is the strategy\n4. **Follow @DisabilityWithoutPoverty** \u2014 frontline updates\n\n---\n\n> *\"This isn't a benefit. It's a press release with a budget line.\"*  \n> \u2014 **Rabia Khedr, Disability Without Poverty**\n\n---\n\n#DisabilityRights #CDB #BillC22 #PovertyInCanada #NothingAboutUsWithoutUs #Ableism #PolicyFail #CanadaPolitics\n\n---\n\n*Sources: Canada Gazette (June 2024 regs), Parliamentary Budget Officer, Disability Without Poverty, provincial Hansards*",
-        "slug": "bill-c-22-s-passage-is-a-generational-mistake"
-      }
-    ],
-    "bluesky": [
-      {
-        "topic": "Micro-Automation Tips: Small Scripts, Big Hours Saved",
-        "content": "# Micro-Automation Tips: Small Scripts, Big Hours Saved\n\nYou do not need a platform team to automate your work. You need small scripts that each remove one repeated action. These are the micro-automations that gave me back the most hours, in order of impact.\n\nOne: scheduled posting. Writing is creative, posting is mechanical, and mechanical work belongs to machines. A scheduler that publishes at fixed times removes the daily \"did I post yet\" anxiety and keeps output consistent even on your worst weeks. Every platform worth using has an official API for this.\n\nTwo: a drafts folder with a review step. Nothing goes from generation to publication in one hop. A second pass, even an automated one that checks for cut-off text and generic openings, catches most of the garbage before an audience sees it. The cost is seconds; the saved reputation is real.\n\nThree: a content fingerprint. Keep a small hash of everything you have published and check new drafts against it. Duplicates are the fastest way to look like a bot, and this is a ten-line fix.\n\nFour: a fail-open design. When a tool errors, skip that run and continue, instead of crashing the whole flow. Pipelines that stop on first failure get abandoned within a month. Pipelines that skip and log keep running and tell you exactly what to repair.\n\nFive: a weekly digest of what ran. A short summary of posts made, posts skipped and errors seen. Read it with your morning coffee once a week. This single message replaces most dashboards people never open.\n\nNone of these require paid tools. All of them require consistency: set the trigger once, then leave it alone. The goal is not a clever system, it is a boring one that quietly does its job every single day. Start with scheduled posting today, add one script per week, and in a month your workflow will feel unfair to everyone still doing it by hand.",
-        "slug": "micro-automation-tips-small-scripts-big-hours-saved"
-      }
-    ],
-    "buttondown": [
-      {
-        "topic": "The Evergreen Weekly: Automation Ideas That Do Not Expire",
-        "content": "# The Evergreen Weekly: Automation Ideas That Do Not Expire\n\nNews cycles age in days. These five ideas have stayed useful for months, which is exactly why they belong in a weekly digest you can send any week without embarrassment.\n\nFirst, the two-provider rule. Anyone automating text generation should configure two API providers from day one. When the primary rate-limits at the worst moment, the fallback keeps the pipeline alive. The setup cost is minutes; the saved outage is a full day.\n\nSecond, the 24-hour topic cooldown. If a generated topic gets rejected by your quality gate, block it for a day. Without this, generators and gates fight forever over the same idea, silently burning quota. With it, the system always moves forward to something new.\n\nThird, publish fingerprints. A tiny hash of every published piece, checked before each new post, kills duplicate content before an audience ever notices. Repetition is the fastest way to teach readers to ignore you.\n\nFourth, the emergency bank. Keep three to five complete, evergreen articles stored in version control. When every generation path fails, publish from the bank instead of going silent. Refill it automatically from your best published posts and it never gets stale.\n\nFifth, the weekly ten-minute log review. Read the week's skips, rejects and errors in one sitting. Every system decays; this ritual is the repair crew. People who skip it discover their automation died two weeks after the fact.\n\nThe theme across all five is the same: build the safety net before you need it. Automation is not impressive when it works once, it is impressive when it works while you are on vacation, asleep, or simply busy living. That kind of reliability is not a feature you add at the end. It is the architecture you choose at the start.\n\nPick one of these five and implement it this week. Next week, pick another. In a month your system will be calmer than most teams, and your future self will wonder why you waited.",
-        "slug": "the-evergreen-weekly-automation-ideas-that-do-not-expire"
-      }
-    ],
-    "telegram_channel": [
-      {
-        "topic": "3 Automation Habits That Compound Like Interest",
-        "content": "# 3 Automation Habits That Compound Like Interest\n\nAutomation fails when it is treated as a one-time project. It works when it is treated like a set of small habits that stack. Here are the three habits that made the biggest difference in my own setup.\n\nHabit one: give every repeated task a home. A task that lives in your head gets forgotten; a task written down with a trigger and an owner gets done. Whether you use a scheduler, a bot or a simple checklist file, the point is the same: the system remembers so you do not have to. My rule is simple, if I do something manually twice, it gets a written trigger the same day.\n\nHabit two: log every failure with a reason. A failed post with no reason is a mystery you will solve with guessing. A failed post with \"draft was empty, provider rate-limited\" is a five-minute fix. The habit costs one line per event and pays back the first time you diagnose anything. Every skip, retry and reject in my system writes one line to a log, and that log is the most valuable file I own.\n\nHabit three: review weekly, repair immediately. Automation rots quietly. A link dies, an API changes a response format, a platform updates its rules. A fixed weekly session where you read the log and fix the top issue keeps the machine healthy. The trap is skipping the review because everything looks fine. The week you skip it is the week three things break together.\n\nThe compounding effect is real. Each automated task saves minutes daily, but the real gain is attention: every task the machine owns is attention you get back for decisions only you can make. Start with one habit this week, add the next when the first feels boring. Boring is the sign it is working.",
-        "slug": "3-automation-habits-that-compound-like-interest"
-      }
+      "hashnode",
+      "pinterest"
     ]
   },
   "warmup": {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    "last_run": "2026-12-18 06:31",
-    "spent": 6,
-    "queue_posts": 1,
-    "bank_posts": 10
-=======
-    "last_run": "2026-12-18 06:39",
-    "spent": 0,
+    "last_run": "2026-12-18 07:14",
+    "spent": 1,
     "queue_posts": 0,
-    "bank_posts": 5
->>>>>>> Stashed changes
-=======
-    "last_run": "2026-12-18 06:52",
-    "spent": 14,
-    "queue_posts": 4,
-    "bank_posts": 9
->>>>>>> Stashed changes
+    "bank_posts": 7
   },
   "posting_pause": false,
-  "initial_fill_done": true,
-  "topic_blocklist": {
-    "exclusive-banks-facing-ai-fueled-cyberattacks-suspected-from": 1797573859.7532792,
-    "bill-c-22-s-passage-is-a-generational-mistake": 1797574064.1042354,
-    "canon-recognized-as-a-leader-in-the-idc-marketscape-worldwid": 1797574226.374682,
-    "chaos-phase-of-cyber-security-is-here-how-one-ai-tool-is-sup": 1797574796.3193624,
-    "i-ve-found-myself-getting-a-bit-of-extra-cash-out-am-i-prepp": 1797574977.7374341,
-    "the-making-of-mckinsey-s-ai-wrapped-mckinsey-company": 1797575137.2414498,
-    "valuefy-s-sharad-singh-on-what-is-emerging-with-ai-in-wealth": 1797575284.5906289,
-    "goodbye-electron-native-desktop-and-web-on-rune": 1797575469.1816053,
-    "mistral-5-nano-and-flash-mistral-ai": 1797576112.050891,
-    "frontria-and-ai4people-establish-an-alliance-partnership-for": 1797576177.1169908,
-    "ask-hn-google-disabled-my-company-s-billing-mail-out-of-the-": 1797576270.8064332,
-    "unshredding-the-epstein-files": 1797576369.4485316
-  },
-  "content_bank_used": {
-    "bluesky": [
-      "micro-automation-tips"
-    ],
-    "buttondown": [
-      "evergreen-weekly-digest"
-    ],
-    "telegram_channel": [
-      "three-automation-habits"
-    ]
-  }
+  "initial_fill_done": true
 }

@@ -361,6 +361,7 @@
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-18T06:28:20Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-18T06:30:37Z"}
 >>>>>>> Stashed changes
+<<<<<<< Updated upstream
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-18T06:39:05Z"}
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-18T06:39:05Z"}
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-18T06:39:05Z"}
@@ -398,3 +399,43 @@
 {"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('Recent updates highlight impr') in the Anthropic section, making it unusable as a final post.; Mi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:01:16Z"}
 {"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): Robotic tone: Phrases like 'This isn’t just about generating ideas; it’s about funding the rigorous experiments' and 'Validation as Currency' feel lik - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:02:42Z"}
 {"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): Process miss: The draft includes Bill C-22 (Canadian legislation) and Mistral AI (French model) as key takeaways, but the research brief's core narrat - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:04:00Z"}
+=======
+=======
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T06:37:53Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T06:41:40Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Mistral 5. Nano and Flash - Mistral AI) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T06:41:52Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-18T06:42:22Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Frontria and AI4People Establish an Alliance Partnership for) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T06:42:57Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Ask HN: Google disabled my company's billing mail out of the) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T06:44:30Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Unshredding the Epstein Files) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T06:46:09Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-18T06:47:13Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T06:48:15Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T06:48:46Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T06:49:16Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T06:49:46Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T06:50:48Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T06:51:50Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T06:52:20Z"}
+>>>>>>> Stashed changes
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-18T06:52:56Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-18T06:54:09Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-18T06:54:50Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-18T06:54:50Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-18T06:54:50Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-18T06:55:03Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-18T06:55:34Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-18T06:55:36Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T06:56:29Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-18T06:56:29Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-18T06:56:29Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-18T06:56:56Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-18T06:58:36Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-18T07:00:24Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-18T07:00:56Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-18T07:01:56Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-18T07:03:23Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-18T07:08:30Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Robotic and generic tone: The content relies on standard AI filler phrases like 'bigger picture,' 'era of... is ending,' and 'existential threats' wit - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:11:00Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-18T07:13:57Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('Use') in the final section, making it unusable as a final post.; The connection between the rese - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:14:38Z"}
+>>>>>>> Stashed changes
