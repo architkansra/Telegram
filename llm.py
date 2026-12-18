@@ -1408,6 +1408,9 @@ _BRAIN_CALLS = {
     "freeai": _freeai,
     "electronhub": _electronhub,
     "router9": _router9,
+    "ollama_local": _ollama_local,
+    "llama_cpp": _llama_cpp_local,
+    "hf_local": _hf_local,
 }
 
 
@@ -1433,14 +1436,12 @@ async def _rotated_head(messages: list, temperature: float, max_tokens: int) -> 
         return ""
 
 
-_VOTERS = (
-    "gemini", "nim", "groq", "openrouter", "cloudflare", "sambanova",
-    "cohere", "zai", "deepseek", "jina", "ollama", "plugsky", "github_models",
-    "ovh", "pollinations", "typhoon", "modelscope", "modelscope_kimi",
-    "zen", "llm7", "kilo", "apillmfree", "blockrun", "apiaifree", "vaaya",
-    "gonka", "synap", "anyapi",
-    "dream", "moondream", "freeai", "electronhub", "router9",
-)
+_VOTER_EXTRAS = ("gemini", "nim", "groq")
+_VOTERS = tuple(
+    dict.fromkeys(
+        _VOTER_EXTRAS + tuple(n for n in _ROTATION if n in _BRAIN_CALLS)
+    )
+)  # R285: God-Eye dynamic — har LIVE brain apne aap council me, dead names kabhi vote waste nahi karte
 
 _RESERVE_BRAINS = ("kilo", "pollinations", "llm7", "blockrun")  # R282: sirf live/resurrectable — 402/403 wale removed
 _RESERVE_BANK_2 = ("anyapi", "electronhub", "router9")  # R239: CSV brains — R282 me 402/401 wale hataye
@@ -1452,9 +1453,12 @@ def _reserve_needed() -> bool:
 
 
 def _god_eye_voters() -> tuple:
+    voters = list(_VOTERS)
     if _reserve_needed():
-        return _VOTERS + tuple(n for n in _RESERVE_BRAINS if n not in _VOTERS)
-    return _VOTERS
+        for n in _RESERVE_BRAINS + _RESERVE_BANK_2 + ("ollama_local", "llama_cpp", "hf_local"):
+            if n in _BRAIN_CALLS and n not in voters:
+                voters.append(n)
+    return tuple(voters)  # R285: reserve/offline layers bhi God-Eye council me vote karte hain jab tank low ho
 
 
 async def _call_brain_named(name: str, messages: list, prompt: str, system: str, temperature: float, max_tokens: int) -> str:
