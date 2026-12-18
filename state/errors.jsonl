@@ -367,11 +367,14 @@
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-18T12:23:58Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Rogue AI agents: Why guardrails are becoming critical for bu) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T12:29:14Z"}
 {"type": "error", "work": "brain", "detail": "council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback", "heal": "kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo", "ts": "2026-12-18T12:32:30Z"}
-<<<<<<< Updated upstream
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T12:53:28Z"}
-=======
 {"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-18T12:55:14Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T12:56:15Z"}
+<<<<<<< Updated upstream
 >>>>>>> Stashed changes
 {"type": "error", "work": "watchdog", "detail": "bot DEAD (koi heartbeat nahi - state file missing/broken)", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-18T13:18:57Z"}
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-18T13:18:59Z"}
+=======
+{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-18T13:12:32Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-18T13:45:46Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: The AI-Powered Future of Sales Performance Management - SAP ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T13:45:54Z"}
+>>>>>>> Stashed changes
