@@ -1,95 +1,3 @@
-{"type": "runs", "id": "tick budget se kata (420s): article — agli cycle me wahi se continue", "work": "tick budget se kata (420s): article — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-17T21:32:32Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: HSBC prevents AI agents from accessing customer ac - 6h window, sab content works isko use karenge", "ts": "2026-12-17T21:32:32Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4157 -> 4098 chars)", "ts": "2026-12-17T21:32:50Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The draft focuses almost exclusively on HSBC, ignoring 7 other significant research sources (Microsoft's 'neuralese', Op - usi waqt remake", "ts": "2026-12-17T21:33:22Z"}
-{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T21:33:53Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T21:33:53Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5540 -> 5435 chars)", "ts": "2026-12-17T21:34:40Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The draft relies heavily on generic filler ('policy decision', 'era of blind trust is over') rather than specific resear - usi waqt remake", "ts": "2026-12-17T21:35:28Z"}
-{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T21:36:17Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-17T21:36:17Z"}
-{"type": "runs", "id": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "work": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-17T21:39:32Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T21:39:32Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3394 -> 3394 chars)", "ts": "2026-12-17T21:39:56Z"}
-{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T21:42:44Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3759 -> 3758 chars)", "ts": "2026-12-17T21:43:10Z"}
-{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T21:43:47Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T21:43:47Z"}
-{"type": "runs", "id": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "work": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-17T21:46:32Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T21:46:32Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3132 -> 2727 chars)", "ts": "2026-12-17T21:46:52Z"}
-{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T21:48:25Z"}
-{"type": "runs", "id": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "work": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-17T21:48:50Z"}
-{"type": "runs", "id": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-17T21:48:50Z"}
-{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-17T21:48:50Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T22:12:27Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T22:12:27Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T22:12:27Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T22:12:27Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5570 -> 3064 chars)", "ts": "2026-12-17T22:13:49Z"}
-{"type": "last_brain_guard", "id": "groq", "work": "groq", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T22:16:20Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5493 -> 5245 chars)", "ts": "2026-12-17T22:23:53Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T22:25:51Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T22:27:17Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 5", "ts": "2026-12-17T22:32:27Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T22:32:51Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T22:32:51Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T22:32:51Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T22:32:51Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4888 -> 4888 chars)", "ts": "2026-12-17T22:33:48Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T22:34:17Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4364 -> 4327 chars)", "ts": "2026-12-17T22:41:40Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T22:42:53Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3498 -> 2993 chars)", "ts": "2026-12-17T22:49:14Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 5", "ts": "2026-12-17T22:52:51Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T22:53:12Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T22:53:13Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T22:53:13Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T22:53:13Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6327 -> 4192 chars)", "ts": "2026-12-17T22:54:49Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T22:55:34Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T22:59:49Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-17T23:02:25Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T23:03:15Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T23:07:38Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6066 -> 5652 chars)", "ts": "2026-12-17T23:10:26Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T23:11:27Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T23:12:35Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 5", "ts": "2026-12-17T23:13:12Z"}
->>>>>>> Stashed changes
-=======
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T23:04:07Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T23:04:07Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T23:04:07Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T23:04:07Z"}
-{"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T23:04:07Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-17T23:04:54Z"}
-{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-17T23:05:09Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The article content (Notion templates, Gumroad, Zapier, Mailchimp) has no logical connection to the provided research br - usi waqt remake", "ts": "2026-12-17T23:08:33Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-17T23:08:39Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - usi waqt remake", "ts": "2026-12-17T23:10:07Z"}
-{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T23:10:25Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The article claims to be based on specific research sources (Bill C-22, Opus5.5 safeguards, SynthID, etc.) but fails to  - usi waqt remake", "ts": "2026-12-17T23:10:54Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-17T23:11:21Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1773 -> 1520 chars)", "ts": "2026-12-17T23:11:28Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Generic filler: The caption repeats the headline's premise ('generational mistake') without citing specific evidence fro - usi waqt remake", "ts": "2026-12-17T23:12:10Z"}
-{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T23:12:26Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The design concept is overly complex and visually cluttered for a single Pinterest pin, attempting to cram five distinct - usi waqt remake", "ts": "2026-12-17T23:13:36Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-17T23:13:57Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T23:13:57Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5579 -> 4597 chars)", "ts": "2026-12-17T23:14:21Z"}
-{"type": "post_gate_remake", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate reject: Major factual hallucination: The research brief contains no mention of HSBC, banking security protocols, or AI agents be - usi waqt remake", "ts": "2026-12-17T23:15:20Z"}
-{"type": "polish_empty", "id": "telegraph", "work": "telegraph", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T23:15:23Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/30, queue total 0, bank total 8", "ts": "2026-12-17T23:15:23Z"}
->>>>>>> Stashed changes
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 0 change pakde", "ts": "2026-12-17T23:15:49Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T23:15:50Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-17T23:15:50Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,109 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $21,248 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,226 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,589 bacha, 2/1k, instagram,tiktok", "ts": "2026-12-17T23:15:50Z"}
 {"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $11,963 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
 {"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $11,610 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
 {"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $9,893 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-17T23:15:50Z"}
@@ -398,3 +306,95 @@
 {"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T00:10:31Z"}
 {"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): OpenAI Releases New GPT-6.3 Astra AI Model Amid Ye", "ts": "2026-12-18T00:10:31Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 4/30, queue total 4, bank total 3", "ts": "2026-12-18T00:10:33Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 0 change pakde", "ts": "2026-12-18T00:10:42Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,109 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $21,193 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,225 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,560 bacha, 2/1k, instagram,tiktok", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $11,935 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $11,606 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $11,538 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $9,861 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $9,694 bacha, ⁦$1–$1.25⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $8,798 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $8,571 bacha, 0.30/1k, instagram,tiktok,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,275 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $8,145 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,419 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $5,875 bacha, 1.75/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,135 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Arabic Clipping — $2,309 bacha, ⁦$0.40–$0.50⁩/1k, facebook,instagram,tiktok,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Canadian National Pickleball League — $2,266 bacha, 1.50/1k, instagram,tiktok,youtube [application required]", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClipLaunch — $1,864 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T00:10:43Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 23 naye, 22 bade-budget", "ts": "2026-12-18T00:10:43Z"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja: 5 campaigns (clip chat=owner)", "ts": "2026-12-18T00:10:44Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T00:10:45Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T00:10:47Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T00:10:47Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T00:10:47Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T00:10:47Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Factual currency: The draft references 'SynthID' as a text watermarking techniqu", "ts": "2026-12-18T00:11:26Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Factual currency: Several cited research items appear fabricated or misdated (e.", "ts": "2026-12-18T00:11:45Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): robotic; template-like; AI-generated", "ts": "2026-12-18T00:12:31Z"}
+{"type": "post_gate_remake", "id": "blog_article", "work": "blog_article", "detail": "final gate reject: Content appears recycled and generic - the opening paragraph about 'complex landscape of innovation and security concern - usi waqt remake", "ts": "2026-12-18T00:16:41Z"}
+{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T00:17:25Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2970 -> 5733 chars)", "ts": "2026-12-18T00:17:49Z"}
+{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T00:18:25Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:18:25Z"}
+{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-18T00:18:25Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-001826-hsbc-pre", "ts": "2026-12-18T00:18:27Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-001832-hsbc-pre", "ts": "2026-12-18T00:18:33Z"}
+{"type": "message", "id": "261218-001844-d83b", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): dev.to article: HSBC prevents AI agents from accessing customer accounts - The Guardia", "ok": true, "detail": "", "ts": "2026-12-18T00:18:45Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T00:18:45Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5212 -> 3719 chars)", "ts": "2026-12-18T00:19:12Z"}
+{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T00:19:49Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4182 -> 3664 chars)", "ts": "2026-12-18T00:21:12Z"}
+{"type": "post_gate_remake", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate reject: {\"verdict\": \"reject\", \"issues\": [\"Incomplete/unusable output: the draft cuts off mid-sentence in the tools table (GPT-6. - usi waqt remake", "ts": "2026-12-18T00:21:29Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:22:04Z"}
+{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-18T00:22:04Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vpzpzp4s27 (8/8 keywords, 550 chars)", "ts": "2026-12-18T00:22:05Z"}
+{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vpzpzp4s27", "ts": "2026-12-18T00:22:05Z"}
+{"type": "message", "id": "261218-002205-36cd", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ok": true, "detail": "", "ts": "2026-12-18T00:22:06Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T00:22:06Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2902 -> 2760 chars)", "ts": "2026-12-18T00:23:27Z"}
+{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T00:23:50Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2788 -> 2788 chars)", "ts": "2026-12-18T00:24:27Z"}
+{"type": "post_gate_remake", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate reject: Incomplete draft (cut off mid‑section, missing concluding actions and wrap‑up); Missing full context for the table and n - usi waqt remake", "ts": "2026-12-18T00:25:44Z"}
+{"type": "ready_queue_fill", "id": "mastodon", "work": "mastodon", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:26:34Z"}
+{"type": "drafted", "id": "mastodon", "work": "mastodon", "detail": "Mastodon post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-18T00:26:34Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://mastodon.social/@Sanchitkansra_1/117804472418080984 (4/8 keywords, 234 chars)", "ts": "2026-12-18T00:26:37Z"}
+{"type": "message", "id": "261218-002637-21e7", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Mastodon post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ok": true, "detail": "", "ts": "2026-12-18T00:26:38Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T00:26:38Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4327 -> 2906 chars)", "ts": "2026-12-18T00:28:29Z"}
+{"type": "post_gate_pass", "id": "nostr_post", "work": "nostr_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T00:30:20Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2933 -> 2902 chars)", "ts": "2026-12-18T00:31:22Z"}
+{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: Duplicate/ recycled-feeling content – the draft reuses generic buzzwords and boilerplate phrasing without fresh, specifi - usi waqt remake", "ts": "2026-12-18T00:31:43Z"}
+{"type": "polish_empty", "id": "nostr", "work": "nostr", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-18T00:32:12Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T00:32:12Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2867 -> 3412 chars)", "ts": "2026-12-18T00:32:34Z"}
+{"type": "post_gate_pass", "id": "nostr_post", "work": "nostr_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T00:33:24Z"}
+{"type": "gate_bridge_pass", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 pe pass - queue ka rasta khul gaya", "ts": "2026-12-18T00:33:24Z"}
+{"type": "ready_queue_fill", "id": "nostr", "work": "nostr", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Mistral 5. Nano and Flash - Mistral AI", "ts": "2026-12-18T00:33:24Z"}
+{"type": "drafted", "id": "nostr", "work": "nostr", "detail": "Nostr post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-18T00:33:24Z"}
+{"type": "message", "id": "261218-003337-807d", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Nostr post: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ok": true, "detail": "", "ts": "2026-12-18T00:33:37Z"}
+{"type": "bank_publish", "id": "hashnode", "work": "hashnode", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Developer productivity with AI", "ts": "2026-12-18T00:33:37Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2347 -> 6062 chars)", "ts": "2026-12-18T00:34:03Z"}
+{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T00:34:17Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T00:34:17Z"}
+{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T00:34:55Z"}
+{"type": "bank_bake", "id": "hashnode", "work": "hashnode", "detail": "freezer me fresh evergreen roti (koi date/time nahi): AI agent workflows", "ts": "2026-12-18T00:34:55Z"}
+{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Developer productivity with AI", "ts": "2026-12-18T00:34:55Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-18-003455-dev", "ts": "2026-12-18T00:34:56Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-18-003502-dev", "ts": "2026-12-18T00:35:03Z"}
+{"type": "message", "id": "261218-003514-4600", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: Developer productivity with AI", "ok": true, "detail": "", "ts": "2026-12-18T00:35:15Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-18T00:35:16Z"}
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-18T00:35:16Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T00:35:16Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3159 -> 6191 chars)", "ts": "2026-12-18T00:35:45Z"}
+{"type": "runs", "id": "tick budget se kata (420s): telegram_channel — agli cycle me wahi se continue", "work": "tick budget se kata (420s): telegram_channel — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T00:35:47Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 14 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 14 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T00:35:47Z"}
+{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T00:35:48Z"}
