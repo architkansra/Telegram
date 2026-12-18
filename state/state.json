@@ -16,11 +16,19 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-18 08:51",
+<<<<<<< Updated upstream
+    "last_run": "2026-12-18 09:23",
+    "spent": 2,
+=======
+    "last_run": "2026-12-18 09:32",
     "spent": 0,
+>>>>>>> Stashed changes
     "queue_posts": 0,
-    "bank_posts": 7
+    "bank_posts": 5
   },
   "posting_pause": false,
-  "initial_fill_done": true
+  "initial_fill_done": true,
+  "topic_blocklist": {
+    "proceedings-of-sukharakshak-ai-workshop-cum-training-at-uas-": 1797585758.866679
+  }
 }
