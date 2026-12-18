@@ -1,7 +1,3 @@
-{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The 'Trend Radar' section feels like forced keyword stuffing rather than organic insight; it lists 6 disparate news items (SukhaRakshak, Canon, Mistra - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:42:07Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled/irrelevant research: Sources 1 (SukhaRakshak AI Workshop), 7 (Bill C-22), and 8 (Rune/Goodbye Electron) are completely disconnected from the  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:57:21Z"}
-{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-18T08:18:11Z"}
-{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-18T08:20:22Z"}
 {"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-18T08:20:22Z"}
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-18T08:20:22Z"}
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-18T08:20:22Z"}
@@ -398,3 +394,7 @@
 {"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T22:50:25Z"}
 {"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T22:50:56Z"}
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T22:51:26Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-18T22:57:09Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-18T22:57:10Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-18T22:58:00Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output (cut off mid-sentence) causing unusable content - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T23:05:47Z"}
