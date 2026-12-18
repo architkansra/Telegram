@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: bluesky_post
 
-Updated: 21:59 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 0 | autofix 1 / manual 0 / escalate 3
+Updated: 04:31 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 0 | autofix 1 / manual 0 / escalate 4
 
-## Fails & wajah (4 recent)
+## Fails & wajah (5 recent)
 
 - [2026-12-18T08:53] post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence in the final section, making it unusable as a final post.; The connection between the specific Suk 
   - wajah (autofix): transient - agle run me auto-retry hoga
@@ -23,5 +23,10 @@ Errors (ledger): 4 | Events: 0 | autofix 1 / manual 0 / escalate 3
 - [2026-12-18T10:39] post gate dono baar reject (remake ke baad bhi): Robotic and generic filler: The section 'From Hours to Output' relies on vague claims ('15 hours to 3 hours') without specific, research-backed detail 
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-18T17:05] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle dobara try karega
   - manager action: escalated: human deep-check pending
 
