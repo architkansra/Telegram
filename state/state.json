@@ -16,7 +16,14 @@
     "telegram_channel": 1797632563.9139946,
     "affiliate_deals": 1797632563.9139946,
     "telegraph": 1797632563.9139946,
-    "stars_paid_media": 1797632563.9139946
+    "stars_paid_media": 1797632563.9139946,
+    "wordpress": 1797632563.9139946,
+    "buttondown": 1797632563.9139946,
+    "star_subscriptions": 1797632563.9139946,
+    "suggested_posts": 1797632563.9139946,
+    "ads_revenue": 1797632563.9139946,
+    "teepublic": 1797632563.9139946,
+    "itchio": 1797632563.9139946
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -36,7 +43,8 @@
       "nostr",
       "buttondown",
       "telegram_channel",
-      "stars_paid_media"
+      "stars_paid_media",
+      "star_subscriptions"
     ]
   },
   "topic_blocklist": {
@@ -54,13 +62,12 @@
     "leading-google-ai-researcher-resigns-warning-of-ai-chernobyl": 1797624405.0940678,
     "anna-s-archive-torrent-swarm-triage": 1797629589.826367,
     "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia": 1797631841.789176,
-    "anthropic-wants-to-pace-ai-development-wall-street-is-bettin": 1797632613.0903678,
-    "staying-in-the-loop-measuring-human-oversight-of-agent-media": 1797633658.2781854
+    "anthropic-wants-to-pace-ai-development-wall-street-is-bettin": 1797632613.0903678
   },
   "warmup": {
-    "last_run": "2026-12-18 22:44",
+    "last_run": "2026-12-18 22:16",
     "spent": 13,
-    "queue_posts": 10,
+    "queue_posts": 12,
     "bank_posts": 0
   },
   "posting_pause": false,
@@ -108,15 +115,25 @@
       "01d25c2256010a9c",
       "fb040e5d16975ebd"
     ],
-    "wordpress": [],
+    "wordpress": [
+      "3d9c5b2bc1def06a"
+    ],
     "bluesky": [
       "733bd8ba0bb027bf",
       "7db32a5a37823272"
     ],
-    "buttondown": [],
+    "buttondown": [
+      "68a45ac37a782592"
+    ],
     "telegram_channel": [
       "7ad5529ee725d055",
       "a035ab5cddaf7c13"
+    ],
+    "teepublic": [
+      "9e975a764242d442",
+      "b925c9af9f34c621",
+      "c20d69824698083e",
+      "b5397e82af4f7d4e"
     ]
   },
   "posted_slugs": {
@@ -130,13 +147,23 @@
     "telegraph": [
       "ai-workflows"
     ],
-    "wordpress": [],
+    "wordpress": [
+      "creator-economy"
+    ],
     "bluesky": [
       "micro-automation-tips-small-scripts-big-hours-saved"
     ],
-    "buttondown": [],
+    "buttondown": [
+      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    ],
     "telegram_channel": [
       "3-automation-habits-that-compound-like-interest"
+    ],
+    "teepublic": [
+      "staying-in-the-loop-measuring-human-oversight-of-agent-media",
+      "what-will-happen-in-ai-in-2027-eight-predictions-from-stanfo",
+      "anthropic-s-rattle-language",
+      "ip-address-retention-by-isps-approved-in-germany"
     ]
   },
   "ready_queue": {
@@ -187,21 +214,9 @@
       }
     ],
     "telegraph": [],
-    "wordpress": [
-      {
-        "topic": "Creator economy",
-        "content": "# Creator economy\n\n# Creator Economy: Building a Sustainable Business Model\n\nCreating a successful creator economy today requires careful planning and strategic execution. The foundation lies in understanding your audience and building a community that values your work while generating income.\n\n## Understanding the Core Principles\n\nA creator economy is not just about monetizing content\u2014it's about building a sustainable business that supports your passion and community. From defining your target audience to choosing the right revenue streams, every decision should serve the long-term health and growth of your platform.\n\n## Building Your Platform\n\nStart by creating a professional website that showcases your work while providing clear calls to action. Consider using platforms like WordPress, Wix, or Squarespace that offer easy integration with e-commerce tools for payment processing. Ensure your site is mobile-friendly and optimized for search engines to maximize visibility.\n\n## Revenue Streams\n\nConsider multiple revenue models: subscription services, memberships, sponsorships, and one-time payments. The key is diversifying your income sources while maintaining transparency with your audience. For example, a creator might offer exclusive content for premium members while maintaining a free tier for basic access.\n\n## Community Engagement\n\nBuilding a loyal community is crucial for long-term success. Encourage fan interaction through forums, social media groups, and live streaming. Foster genuine relationships by responding to comments, offering feedback, and celebrating milestones with your audience.\n\n## Limitations and Trade-offs\n\nOne honest limitation is balancing community needs with financial goals. Creators must prioritize quality content over quantity to maintain audience trust. Platforms and tools can also serve as limitations\u2014using them effectively requires creativity and time management.\n\n## Staying Ethical\n\nAlways focus on providing value to your audience rather than chasing quick profits. Avoid conflicts of interest and ensure your content aligns with your brand values.\n\nA creator economy requires patience, creativity, and ongoing adaptation to changing audience preferences and platform dynamics.",
-        "slug": "creator-economy"
-      }
-    ],
+    "wordpress": [],
     "bluesky": [],
-    "buttondown": [
-      {
-        "topic": "The Evergreen Weekly: Automation Ideas That Do Not Expire",
-        "content": "# The Evergreen Weekly: Automation Ideas That Do Not Expire\n\nNews cycles age in days. These five ideas have stayed useful for months, which is exactly why they belong in a weekly digest you can send any week without embarrassment.\n\nFirst, the two-provider rule. Anyone automating text generation should configure two API providers from day one. When the primary rate-limits at the worst moment, the fallback keeps the pipeline alive. The setup cost is minutes; the saved outage is a full day.\n\nSecond, the 24-hour topic cooldown. If a generated topic gets rejected by your quality gate, block it for a day. Without this, generators and gates fight forever over the same idea, silently burning quota. With it, the system always moves forward to something new.\n\nThird, publish fingerprints. A tiny hash of every published piece, checked before each new post, kills duplicate content before an audience ever notices. Repetition is the fastest way to teach readers to ignore you.\n\nFourth, the emergency bank. Keep three to five complete, evergreen articles stored in version control. When every generation path fails, publish from the bank instead of going silent. Refill it automatically from your best published posts and it never gets stale.\n\nFifth, the weekly ten-minute log review. Read the week's skips, rejects and errors in one sitting. Every system decays; this ritual is the repair crew. People who skip it discover their automation died two weeks after the fact.\n\nThe theme across all five is the same: build the safety net before you need it. Automation is not impressive when it works once, it is impressive when it works while you are on vacation, asleep, or simply busy living. That kind of reliability is not a feature you add at the end. It is the architecture you choose at the start.\n\nPick one of these five and implement it this week. Next week, pick another. In a month your system will be calmer than most teams, and your future self will wonder why you waited.",
-        "slug": "the-evergreen-weekly-automation-ideas-that-do-not-expire"
-      }
-    ],
+    "buttondown": [],
     "telegram_channel": []
   },
   "today": {
@@ -220,7 +235,14 @@
       "telegram_channel": 1,
       "affiliate_deals": 1,
       "telegraph": 1,
-      "stars_paid_media": 1
+      "stars_paid_media": 1,
+      "wordpress": 1,
+      "buttondown": 1,
+      "star_subscriptions": 1,
+      "suggested_posts": 1,
+      "ads_revenue": 1,
+      "teepublic": 1,
+      "itchio": 1
     },
     "posted": {
       "bluesky": 1,
@@ -229,9 +251,13 @@
     },
     "failed": {
       "devto": 1,
-      "hashnode": 1
+      "hashnode": 1,
+      "wordpress": 1
     },
-    "draft": {},
+    "draft": {
+      "buttondown": 1,
+      "teepublic": 1
+    },
     "last_link": {
       "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xwqmkcl52v",
       "telegram_channel": "https://t.me/saanchitagents/73",
@@ -242,7 +268,10 @@
       "bluesky": "2026-12-18T21:27:35Z",
       "hashnode": "2026-12-18T21:44:28Z",
       "telegram_channel": "2026-12-18T22:30:40Z",
-      "telegraph": "2026-12-18T22:35:47Z"
+      "telegraph": "2026-12-18T22:35:47Z",
+      "wordpress": "2026-12-18T22:39:11Z",
+      "buttondown": "2026-12-18T22:43:15Z",
+      "teepublic": "2026-12-18T22:44:58Z"
     }
   },
   "heartbeat": 1797632509.3547816,
