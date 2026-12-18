@@ -1,99 +1,86 @@
 # Automation side hustles
 
-# The Automation Trap: How I Burned 6 Months Building "Passive" Systems That Required More Work Than My Day Job
+# Automation Side Hustles: What Actually Worked (and What Didn't) for a Working Dev
 
-**The pitch is seductive:** Build once, sell forever. Code sleeps while you earn. Wake up to Stripe notifications.
+I've been doing automation work for local businesses on the side for about eighteen months now. Not because I stumbled into passive income — I didn't. I got tired of seeing small business owners manually copy-pasting data between tools that should have been talking to each other, and I realized I already knew how to fix it.
 
-**The reality:** I spent 180 nights debugging webhook failures at 2 AM, explaining to clients why their "automated" lead gen sent 47 identical emails to the same CEO, and watching my AWS bill climb faster than revenue.
+Here's what I actually learned, including the projects that flopped and the ones that kept paying.
 
-Here's what the Twitter threads don't tell you.
+## Finding Clients Who Actually Need Automation
 
----
+Forget the fantasy of "build once, earn forever." Automation side hustles work best when you treat them like consulting with recurring revenue, not a machine that prints money while you sleep.
 
-## The Project That Taught Me Everything (By Failing)
+My first paying client was a friend who runs an online boutique selling handmade home goods. She was spending about three hours every Sunday evening exporting order data from Shopify, cleaning it up in Google Sheets, and re-entering fulfillment details into her shipping provider's dashboard. I didn't discover this through some brilliant market analysis. She complained about it over lunch.
 
-**January 2023.** I built a "fully automated" cold outreach system for B2B SaaS founders. Python + GPT-3.5 + Instantly.ai + a Notion dashboard that looked beautiful in screenshots.
+That's honestly how most of my leads have come — someone describing a task they dread.
 
-**The stack:**
-- Apify for LinkedIn scraping (before they cracked down)
-- Custom prompt chains for personalization at scale
-- Clay for enrichment
-- n8n orchestrating the whole mess
-- A "set it and forget it" narrative I sold myself
+**Where I've found work:**
 
-**Month 1:** 2,300 emails sent. 34 replies. 2 calls. 0 deals.
-**Month 2:** Domain reputation tanked. Microsoft 365 started blocking at the gateway level. I learned what "pre-warmed IP" actually costs.
-**Month 3:** Pivoted to warm outreach + referral loops. Manual work. Real conversations. First $3K month.
+- **Local Facebook groups and subreddit communities** for small business owners. Not pitch threads — just answering questions where people mention struggling with repetitive tasks.
+- **Existing professional relationships.** My first three clients all came from people who already knew me and associated me with "the tech stuff."
+- **Upwork and Fiverr**, but only for smaller, well-scoped projects. The race-to-the-bottom pricing isn't worth it for custom automation work.
 
-**The automation didn't fail because the code was bad. It failed because the *assumption* was wrong:** that trust can be automated.
+## The Projects That Actually Panned Out
 
----
+### Inventory Sync for the Boutique ($400 upfront, $75/month)
 
-## What Actually Works (And Why It's Boring)
+The Shopify-to-shipping-provider sync took me about five hours to build using a combination of Shopify's API webhooks and a small Node.js script running on a cheap VPS. The script listens for new orders, transforms the data into the format the shipping provider needs, and pushes it automatically.
 
-After three failed "passive" products and one that pays my rent, here's the pattern:
+Key lesson: **build error handling first, not last.** My first version silently dropped orders when the API returned unexpected responses. It took two days of lost shipments to convince me to add logging, retry logic, and a simple Slack alert when something failed.
 
-### 1. Automate the *Middle*, Not the Edges
-The highest-leverage automation sits between **capture** and **delivery** — not at the front door.
+The monthly retainer covers monitoring the script, updating it when APIs change, and handling the occasional edge case (international orders, backorders, split shipments).
 
-| Worth Automating | Keep Human |
-|------------------|------------|
-| Data enrichment from 12 sources into one profile | First-touch messaging |
-| Proposal generation from discovery call transcripts | Pricing conversations |
-| Onboarding checklists + credential delivery | Strategy calls |
-| Usage monitoring + health scores | Renewal negotiations |
+### Automated Client Reporting for a Marketing Agency ($250 upfront, $120/month)
 
-**My current stack for the agency side hustle:**
-- **Make.com** (not n8n — better error handling, less DevOps)
-- **Apollo + Clay** for enrichment waterfalls (Clay's HTTP API step replaced 400 lines of my Python)
-- **GPT-4o-mini** for proposal drafts from call transcripts (cost: ~$0.03/proposal)
-- **HubSpot workflows** for the CRM hygiene I used to do manually
+This one was more complex. The agency pulled data from Google Analytics, Facebook Ads, and their CRM into separate spreadsheets every Monday morning to build client reports. About six hours of work per week across three team members.
 
-**Time to build:** 3 weekends. **Maintenance:** 45 min/week. **Revenue attributable:** ~$8K/mo.
+I built a Python pipeline that:
+- Pulled data from all three sources via their APIs every night at 2 AM
+- Aggregated it into standardized weekly summaries
+- Generated branded PDF reports automatically
+- Sent them to a shared Google Drive folder
 
-### 2. The "AI Wrapper" Gold Rush Is Over — But the Picks and Shovels Aren't
+The agency still reviews the reports before sending them to clients, but the assembly-line work disappeared entirely.
 
-Everyone built "ChatGPT for X." Most died. The survivors? **Infrastructure plays.**
+### Webhook Relay for a Restaurant Reservation System ($300 upfront, $50/month)
 
-- **Prompt orchestration layers** (not prompts — *orchestration*). Think: routing, fallbacks, eval loops, cost guards.
-- **Eval frameworks** for non-technical teams. I built a 200-line Python CLI that lets my client's marketing team test prompt changes against 50 golden examples. They pay $2K/mo for it.
-- **Data prep pipelines** for RAG. Chunking strategies, metadata enrichment, hybrid search tuning. Unsexy. Recurring revenue.
+Small but steady. A restaurant chain was using a third-party reservation tool that didn't integrate with their POS. Every reservation had to be manually re-keyed into the POS system. I set up a simple middleware service that caught reservation webhooks and reformatted them into POS-compatible entries via the POS's API.
 
-**Specific example:** A legal tech client needed contract review "automated." They didn't need a chatbot. They needed:
-1. PDF → structured JSON (clauses, parties, dates, obligations)
-2. Clause-level risk scoring against their playbook
-3. Redline suggestions in Word format (not markdown)
-4. Audit trail for every decision
+This was the easiest build — maybe three hours of work — but it taught me that **simple automations often have the best margins.**
 
-**I charged $15K for the pipeline. $3K/mo maintenance. Took 3 weeks.** The "AI" part was 15% of the code. The document parsing, version control, and Word API integration were the other 85%.
+## Pricing: What I Charge and Why
 
-### 3. Distribution > Product (Always)
+I've tried different models. Here's where I've landed:
 
-My first product: **$0 revenue, 400 hours invested.**
-My second: **$200 revenue, 200 hours.**
-My third (current): **$12K/mo, 120 hours build + 10 hrs/week ops.**
+| Component | Range | Reasoning |
+|-----------|-------|-----------|
+| Discovery/audit | $0 (bundled) or $100 | I stopped charging separately. The audit *is* the sales pitch. |
+| Build fee | $250–$800 | Based on complexity, not hourly rate. Simple webhook relay = $300. Multi-source reporting pipeline = $600+. |
+| Monthly maintenance | $50–$150 | Covers monitoring, API updates, minor fixes, and a Slack channel for questions. |
 
-**The difference wasn't code quality. It was distribution.**
+I price based on the value of the time saved, not the hours I spend building. If an automation saves someone 15 hours a month and they make $50/hour, charging $400 upfront plus $100/month is an easy sell. I'm giving them back $750/month of value for $100.
 
-- Product 1: Built for "everyone." Marketed on Product Hunt. Crickets.
-- Product 2: Built for "marketers." Cold DMs. Ignored.
-- Product 3: Built for **one specific agency owner I knew**. Solved his exact reporting nightmare. He introduced me to 3 peers. They introduced me to 6.
+## The Tools I Use (and Their Limits)
 
-**The automation that matters:** A CRM reminder that pings me when a past client changes jobs. A Notion button that drafts a referral ask in my voice. A weekly review template that forces me to reach out to 5 people.
+**For simple two-tool connections:** Zapier. It's expensive at scale but fast to deploy and clients understand it. I use it for maybe 30% of my projects now.
 
-**That's the "automation side hustle."** Not a SaaS. A relationship engine with some code around the edges.
+**For anything with real logic:** Python scripts on a $5/month DigitalOcean droplet or a GitHub Actions cron job. More work to build, but infinitely more flexible and no per-task pricing eating into margins.
 
----
+**For client-facing dashboards or monitoring:** A simple Streamlit app or a Retool instance. Clients love seeing a green "running" indicator even if they never click anything else.
 
-## The Numbers Nobody Shares
+**For error handling and alerting:** Slack webhooks. Every automation I deploy sends failure notifications to a Slack channel I share with the client. This single feature has prevented more "emergency" support requests than anything else.
 
-| Metric | My First Attempt | Current Reality |
-|--------|------------------|-----------------|
-| Hours to $1K/mo | Never hit it | 140 hours |
-| Monthly maintenance | 20+ hrs (fighting platforms) | 4 hrs (mostly client calls) |
-| Churn | N/A (no customers) | 8% annually |
-| LTV | $0 | ~$18K |
-| Customer acquisition | Spray & pray | Warm intros only |
-| Platform risk | High (LinkedIn, Twitter API changes) | Low (email, CRM, Word — boring, stable) |
+## What Doesn't Work
 
-**The hidden cost:** My first system required 3 VPS instances, 5 API keys, 2 browser automation profiles, and a prayer. Current system
+- **Building automation products for hypothetical markets.** I tried building a generic "invoice processing automation" SaaS. Nobody bought it. Selling custom solutions to specific people with specific problems works because you can validate demand before writing code.
+- **Competing on price.** The $5 Fiverr automation gigs attract clients who will also treat you like $5 Fiverr freelances. Set your floor.
+- **Assuming you can stop maintaining.** The retainer isn't passive income. APIs break. Clients change their minds. Software updates introduce incompatibilities. The maintenance work is roughly 2-4 hours per client per month, which is still great pay for that time, but it's not "set it and forget it."
+
+## Getting Started If You Want to Try This
+
+1. **Talk to five people who run small businesses.** Ask them what part of their week they'd delete if they could. Don't pitch — just listen.
+2. **Build one automation for free or cheap for your first client.** You need a case study and a testimonial more than you need $300.
+3. **Over-engineer the error handling.** Your client's trust is lost the first time something breaks silently.
+4. **Charge for outcomes, not hours.** "This will save you X hours per week" is a more compelling pitch than "I'll spend Y hours building this."
+
+The work isn't glamorous and it isn't passive. But it's interesting, it pays better than most freelance development work per hour invested, and it's forced me to learn APIs and systems thinking that have made me better at my day job too.
