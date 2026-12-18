@@ -373,4 +373,13 @@
 {"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-18T12:55:14Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T12:56:15Z"}
 >>>>>>> Stashed changes
-{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-18T13:12:32Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-18T13:02:48Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-18T13:02:48Z"}
+{"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-18T13:02:55Z"}
+{"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-18T13:02:55Z"}
+{"type": "error", "work": "ig_poster", "detail": "verify fail: Error validating access token: Session has expired on Friday, 18-Dec-26 04:00:00 PST. The current time is Friday, 18-Dec-26 05:03:43 PST.", "heal": "token regenerate ya permissions re-check — agli run me dobara", "ts": "2026-12-18T13:03:44Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-18T13:04:09Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-18T13:04:23Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-18T13:05:59Z"}
+{"type": "error", "work": "social", "detail": "3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: AI Workforce Strategy for Building Technical Teams - Emerj A", "heal": "agle cycle me fresh topic + fresh draft auto-try hoga", "ts": "2026-12-18T13:06:28Z"}
+{"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-18T13:22:23Z"}
