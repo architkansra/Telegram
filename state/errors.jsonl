@@ -1,4 +1,3 @@
-{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-18T09:12:49Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-18T09:28:15Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-18T09:34:31Z"}
 {"type": "error", "work": "brain", "detail": "apillmfree: HTTP 403", "heal": "", "ts": "2026-12-18T09:37:00Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "telegraph", "detail": "live manager: broken - The post ends abruptly mid-sentence, indicating it is cut off and incomplete.", "heal": "Complete the sentence and ensure the post ends with a coherent concluding statement.", "ts": "2026-12-18T23:53:30Z"}
 {"type": "error", "work": "ig_poster", "detail": "verify fail: Error validating access token: Session has expired on Friday, 18-Dec-26 07:00:00 PST. The current time is Friday, 18-Dec-26 15:55:29 PST.", "heal": "token regenerate ya permissions re-check — agli run me dobara", "ts": "2026-12-18T23:55:29Z"}
 {"type": "error", "work": "github_sponsors", "detail": "live manager: broken - Post cuts off mid-sentence at step 5 of workflow — incomplete content", "heal": "Complete step 5 and any following sections; ensure post has proper ending", "ts": "2026-12-18T23:55:42Z"}
+{"type": "error", "work": "ig_poster", "detail": "verify fail: Error validating access token: Session has expired on Friday, 18-Dec-26 07:00:00 PST. The current time is Friday, 18-Dec-26 15:57:43 PST.", "heal": "token regenerate ya permissions re-check — agli run me dobara", "ts": "2026-12-18T23:57:43Z"}
