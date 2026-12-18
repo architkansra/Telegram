@@ -1,0 +1,1 @@
+batch designs: Self evolving AI in practice: Six emerging enterprise patter | OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Rev | How one AI tool is fuelling the 'chaos phase of cyber-securi | AI Scan adds alerts for weak and classical cryptography - Th

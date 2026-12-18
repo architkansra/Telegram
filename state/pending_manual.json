@@ -1,6 +1,22 @@
 {
   "items": [
     {
+      "id": "user:e3766f236564",
+      "title": "[live:telegram_channel] Replace the embed code and wrapper text with the actual post content (text, image, or video) from Telegram post saanchitagents",
+      "category": "fix_order",
+      "since": "2026-12-18T16:30:28Z",
+      "last_reminded": 1797611766.1912065,
+      "status": "open"
+    },
+    {
+      "id": "user:515e3bdd1d0c",
+      "title": "[live:telegraph] Rewrite the title cleanly and complete the final sentence so the post is not cut off.",
+      "category": "fix_order",
+      "since": "2026-12-18T16:30:22Z",
+      "last_reminded": 1797611766.1912065,
+      "status": "open"
+    },
+    {
       "id": "setup:devto:brains ne approve nahi kiya (topic: microsoft says ai speaks",
       "title": "devto: setup/secret fail - brains ne approve nahi kiya (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) - ",
       "category": "setup",
@@ -259,7 +275,7 @@
       "since": "2026-12-15T11:10:25Z",
       "last_reminded": 1797600528.4163866,
       "status": "open",
-      "last_seen": "2026-12-18T04:15:20Z"
+      "last_seen": "2026-12-18T16:04:42Z"
     },
     {
       "id": "key:medium:MEDIUM_TOKEN",
@@ -366,6 +382,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-18T15:20:19Z",
-  "last_digest": 1797600528.4156961
+  "updated": "2026-12-18T16:36:06Z",
+  "last_digest": 1797611766.1905773
 }

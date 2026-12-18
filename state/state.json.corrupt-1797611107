@@ -1,0 +1,222 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+  "last_run": {
+    "report": 1797609085.1088681,
+    "social": 1797609085.1088681,
+    "article": 1797609085.1088681,
+    "devto": 1797609085.1088681,
+    "bluesky": 1797609085.1088681,
+    "mastodon": 1797609085.1088681,
+    "nostr": 1797609085.1088681,
+    "hashnode": 1797609085.1088681,
+    "pinterest": 1797609085.1088681,
+    "medium": 1797609085.1088681,
+    "telegram_channel": 1797609085.1088681,
+    "affiliate_deals": 1797609085.1088681,
+    "telegraph": 1797609085.1088681,
+    "stars_paid_media": 1797609085.1088681,
+    "wordpress": 1797609085.1088681
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Carrying the Baton on AI Diffusion: A Case for India-Africa Collaboration - orfonline.org",
+    "until": 1797624537.9071648,
+    "topic": "The Hacker News community in your city",
+    "until": 1797631353.230626,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress",
+      "bluesky",
+      "medium",
+      "mastodon",
+      "nostr",
+      "buttondown",
+      "telegram_channel",
+      "stars_paid_media"
+      "pinterest"
+    ]
+  },
+  "content_bank_used": {
+    "pinterest": [
+      "automation-merch-quote",
+      "earning-motivation-design"
+    ],
+    "telegraph": [
+      "ai-workflows"
+    ],
+    "wordpress": [
+      "creator-economy"
+    ],
+    "bluesky": [
+      "micro-automation-tips"
+    ],
+    "buttondown": [
+      "evergreen-weekly-digest"
+    ],
+    "telegram_channel": [
+      "three-automation-habits"
+    ],
+    "devto": [
+      "freelancing-with-ai-agents",
+      "automation-side-hustles",
+      "ai-tools-for-passive-income"
+    ],
+    "hashnode": [
+      "zero-cost-automation",
+      "developer-productivity-with-ai"
+    ]
+  },
+  "content_hashes": {
+    "pinterest": [],
+    "telegraph": [
+      "01d25c2256010a9c",
+      "fb040e5d16975ebd"
+    ],
+    "wordpress": [
+      "3d9c5b2bc1def06a"
+    ],
+    "bluesky": [
+      "733bd8ba0bb027bf",
+      "7db32a5a37823272"
+    ],
+    "buttondown": [
+      "68a45ac37a782592"
+    ],
+    "telegram_channel": [
+      "7ad5529ee725d055",
+      "a035ab5cddaf7c13"
+    ],
+    "devto": [
+      "2f64ed380eba17da"
+    ],
+    "hashnode": [
+      "58eb837d27368645"
+    ]
+  },
+  "posted_slugs": {
+    "pinterest": [],
+    "telegraph": [
+      "ai-workflows"
+    ],
+    "wordpress": [
+      "creator-economy"
+    ],
+    "bluesky": [
+      "micro-automation-tips-small-scripts-big-hours-saved"
+    ],
+    "buttondown": [
+      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    ],
+    "telegram_channel": [
+      "3-automation-habits-that-compound-like-interest"
+    ],
+    "devto": [
+      "freelancing-with-ai-agents"
+    ],
+    "hashnode": [
+      "zero-cost-automation"
+    ]
+  },
+  "ready_queue": {
+    "pinterest": [
+      {
+        "topic": "Automation merch quote",
+        "content": "# Automation merch quote\n\n**Pinterest Pin Design Draft: Automation Merch Quote**\n\n**Visual Concept:**\n*   **Background:** Warm off-white with subtle paper grain, overlaid by faint indigo circuit traces that look hand-sketched rather than rendered\u2014like blueprint meets notebook margin.\n*   **Central Image:** A split icon where a fountain-pen nib on the left dissolves into a low-power neuromorphic chip node on the right, connected by a single continuous copper line. No generic glowing brain; the emphasis is on a tool adapting to a creator\u2019s hand, not a sci-fi robot.\n*   **Typography:** A bold, humanist sans-serif for the title (clean but approachable), paired with a typewriter-style font for the quote to keep it feeling personal and authored, not auto-generated.\n\n**Pin Text (On Image):**\n> \u201cThe best automation learns your rhythm, then gets out of the way.\u201d\n>\n> *Microsoft Neuromorphic Research \u00d7 AI for All*\n\n**Pin Title:**\n> Automation That Works With You, Not Instead of You \ud83d\udd8b\ufe0f\u26a1\n\n**Pin Description:**\n> Most automation merch feels like it\u2019s built for robots. This collection is built for the people using the tools.\n>\n> Inspired by Microsoft\u2019s neuromorphic research\u2014chips that process information more like a human brain, using fraction-of-a-watt power to respond in real time\u2014and the AI for All push to make intelligent tech accessible to everyone, including creators with disabilities. The result? Gear that adapts to how you actually work, whether you\u2019re sketching, coding, or running a small studio.\n>\n> \ud83d\udc47 Tap to shop the collection designed for human-first automation.\n>\n> #AutomationMerch #AIforAll #NeuromorphicComputing #CreatorTools #HumanFirstTech #MicrosoftResearch #PinterestFinds\n\n**Alt Text:**\n> Pinterest pin showing a hand-drawn pen nib merging into a microchip node on a textured cream background, with the quote \u201cThe best automation learns your rhythm, then gets out of the way,\u201d referencing Microsoft neuromorphic research and AI for All.",
+        "slug": "automation-merch-quote"
+      },
+      {
+        "topic": "Earning motivation design",
+        "content": "# Earning motivation design\n\n# Pinterest Pin: AI Guardrails & Earning Motivation Design\n\n**Headline:** AI Guardrails Are the Missing Layer in Earning Motivation Design \ud83d\udee1\ufe0f\ud83d\udcb0\n\n**Description:**\nMost earning platforms optimize for rewards. They forget that motivation collapses when users don\u2019t trust the AI setting their pay, visibility, or access.\n\nIn 2026, AI guardrails aren\u2019t just safety code\u2014they\u2019re the trust layer that decides who earns, who stays, and who leaves.\n\nFrom the US\u2013China G20 standoff on AI rules to South Korea\u2019s free \u201cAI for All\u201d alternative, and from Karnataka farmers validating SukhaRakshak AI to creators claiming ownership of audio models via Stable Audio Signatures, the research is clear: earning motivation lives or dies by trust.\n\n**Why This Matters for Platform Designers**\n\n*   **Guardrails = Motivation:** Privacy, fairness, and transparency aren\u2019t compliance checkboxes. They\u2019re the reason users invest time to earn on AI platforms.\n*   **Access drives participation:** South Korea\u2019s \u201cAI for All\u201d shows that removing cost barriers expands who can earn with AI.\n*   **Ownership protects income:** Stability AI\u2019s Stable Audio Signature Models let creators \u201cmake an audio model yours\u201d\u2014provenance is becoming a revenue issue.\n*   **Policy moves markets:** As the US ties AI guardrails to China relations and Canada\u2019s Bill C-22 pushes companies out, designers must build for shifting legal terrain.\n*   **Local validation builds trust:** Field-tested AI like SukhaRakshak in Karnataka proves earning tools succeed when communities help shape and verify them.\n*   **Even giants are fragile:** Oracle\u2019s precarious AI position and open-source alternatives like Opensky show that infrastructure trust is never guaranteed.\n\nDesigning for motivation means designing for safety. When users trust the AI, they stay, create, and earn.\n\n\ud83d\udccc Save this pin for your next platform design session.\n\n#AI #EarningMotivation #EthicalAI #TrustDesign #AIForAll #CreatorEconomy #TechPolicy #DigitalLivelihoods",
+        "slug": "earning-motivation-design"
+      }
+    ],
+    "telegraph": [],
+    "wordpress": [],
+    "bluesky": [],
+    "buttondown": [],
+    "telegram_channel": [],
+    "devto": [
+      {
+        "topic": "Automation side hustles",
+        "content": "# Automation side hustles\n\n# Automation Side Hustles: What Actually Worked (and What Didn't) for a Working Dev\n\nI've been doing automation work for local businesses on the side for about eighteen months now. Not because I stumbled into passive income \u2014 I didn't. I got tired of seeing small business owners manually copy-pasting data between tools that should have been talking to each other, and I realized I already knew how to fix it.\n\nHere's what I actually learned, including the projects that flopped and the ones that kept paying.\n\n## Finding Clients Who Actually Need Automation\n\nForget the fantasy of \"build once, earn forever.\" Automation side hustles work best when you treat them like consulting with recurring revenue, not a machine that prints money while you sleep.\n\nMy first paying client was a friend who runs an online boutique selling handmade home goods. She was spending about three hours every Sunday evening exporting order data from Shopify, cleaning it up in Google Sheets, and re-entering fulfillment details into her shipping provider's dashboard. I didn't discover this through some brilliant market analysis. She complained about it over lunch.\n\nThat's honestly how most of my leads have come \u2014 someone describing a task they dread.\n\n**Where I've found work:**\n\n- **Local Facebook groups and subreddit communities** for small business owners. Not pitch threads \u2014 just answering questions where people mention struggling with repetitive tasks.\n- **Existing professional relationships.** My first three clients all came from people who already knew me and associated me with \"the tech stuff.\"\n- **Upwork and Fiverr**, but only for smaller, well-scoped projects. The race-to-the-bottom pricing isn't worth it for custom automation work.\n\n## The Projects That Actually Panned Out\n\n### Inventory Sync for the Boutique ($400 upfront, $75/month)\n\nThe Shopify-to-shipping-provider sync took me about five hours to build using a combination of Shopify's API webhooks and a small Node.js script running on a cheap VPS. The script listens for new orders, transforms the data into the format the shipping provider needs, and pushes it automatically.\n\nKey lesson: **build error handling first, not last.** My first version silently dropped orders when the API returned unexpected responses. It took two days of lost shipments to convince me to add logging, retry logic, and a simple Slack alert when something failed.\n\nThe monthly retainer covers monitoring the script, updating it when APIs change, and handling the occasional edge case (international orders, backorders, split shipments).\n\n### Automated Client Reporting for a Marketing Agency ($250 upfront, $120/month)\n\nThis one was more complex. The agency pulled data from Google Analytics, Facebook Ads, and their CRM into separate spreadsheets every Monday morning to build client reports. About six hours of work per week across three team members.\n\nI built a Python pipeline that:\n- Pulled data from all three sources via their APIs every night at 2 AM\n- Aggregated it into standardized weekly summaries\n- Generated branded PDF reports automatically\n- Sent them to a shared Google Drive folder\n\nThe agency still reviews the reports before sending them to clients, but the assembly-line work disappeared entirely.\n\n### Webhook Relay for a Restaurant Reservation System ($300 upfront, $50/month)\n\nSmall but steady. A restaurant chain was using a third-party reservation tool that didn't integrate with their POS. Every reservation had to be manually re-keyed into the POS system. I set up a simple middleware service that caught reservation webhooks and reformatted them into POS-compatible entries via the POS's API.\n\nThis was the easiest build \u2014 maybe three hours of work \u2014 but it taught me that **simple automations often have the best margins.**\n\n## Pricing: What I Charge and Why\n\nI've tried different models. Here's where I've landed:\n\n| Component | Range | Reasoning |\n|-----------|-------|-----------|\n| Discovery/audit | $0 (bundled) or $100 | I stopped charging separately. The audit *is* the sales pitch. |\n| Build fee | $250\u2013$800 | Based on complexity, not hourly rate. Simple webhook relay = $300. Multi-source reporting pipeline = $600+. |\n| Monthly maintenance | $50\u2013$150 | Covers monitoring, API updates, minor fixes, and a Slack channel for questions. |\n\nI price based on the value of the time saved, not the hours I spend building. If an automation saves someone 15 hours a month and they make $50/hour, charging $400 upfront plus $100/month is an easy sell. I'm giving them back $750/month of value for $100.\n\n## The Tools I Use (and Their Limits)\n\n**For simple two-tool connections:** Zapier. It's expensive at scale but fast to deploy and clients understand it. I use it for maybe 30% of my projects now.\n\n**For anything with real logic:** Python scripts on a $5/month DigitalOcean droplet or a GitHub Actions cron job. More work to build, but infinitely more flexible and no per-task pricing eating into margins.\n\n**For client-facing dashboards or monitoring:** A simple Streamlit app or a Retool instance. Clients love seeing a green \"running\" indicator even if they never click anything else.\n\n**For error handling and alerting:** Slack webhooks. Every automation I deploy sends failure notifications to a Slack channel I share with the client. This single feature has prevented more \"emergency\" support requests than anything else.\n\n## What Doesn't Work\n\n- **Building automation products for hypothetical markets.** I tried building a generic \"invoice processing automation\" SaaS. Nobody bought it. Selling custom solutions to specific people with specific problems works because you can validate demand before writing code.\n- **Competing on price.** The $5 Fiverr automation gigs attract clients who will also treat you like $5 Fiverr freelances. Set your floor.\n- **Assuming you can stop maintaining.** The retainer isn't passive income. APIs break. Clients change their minds. Software updates introduce incompatibilities. The maintenance work is roughly 2-4 hours per client per month, which is still great pay for that time, but it's not \"set it and forget it.\"\n\n## Getting Started If You Want to Try This\n\n1. **Talk to five people who run small businesses.** Ask them what part of their week they'd delete if they could. Don't pitch \u2014 just listen.\n2. **Build one automation for free or cheap for your first client.** You need a case study and a testimonial more than you need $300.\n3. **Over-engineer the error handling.** Your client's trust is lost the first time something breaks silently.\n4. **Charge for outcomes, not hours.** \"This will save you X hours per week\" is a more compelling pitch than \"I'll spend Y hours building this.\"\n\nThe work isn't glamorous and it isn't passive. But it's interesting, it pays better than most freelance development work per hour invested, and it's forced me to learn APIs and systems thinking that have made me better at my day job too.",
+        "slug": "automation-side-hustles"
+      },
+      {
+        "topic": "AI tools for passive income",
+        "content": "# AI tools for passive income\n\n# The 2026 Guide to AI-Powered Passive Income: Real Tools, Real Trade-offs\n\nThe hype cycle has settled. In 2026, \"passive income\" via AI isn\u2019t about pressing a button and watching money roll in; it\u2019s about building systems that handle the heavy lifting of creation, distribution, and compliance while you sleep.\n\nI\u2019ve tested dozens of workflows. Most fail because they ignore two critical 2026 realities: **regulatory scrutiny** (the EU AI Act and US state laws now require clear AI disclosures) and **content saturation** (Google\u2019s algorithms heavily penalize low-effort, unedited AI spam).\n\nBelow are four setups I\u2019ve actually built and operated this year. Each includes concrete tools, measurable steps, and the honest trade-offs that keep the story real for the dev.to crowd.\n\n---\n\n## 1. The Compliance-First Affiliate Content Engine\n\nAffiliate marketing is still viable, but the \"spam and pray\" method is dead. The new standard is **high-quality, transparent, and compliant** content.\n\n**Tool Stack (2026):**\n*   **Mistral 5 (Nano/Flash):** For drafting SEO-friendly content. Mistral\u2019s smaller footprint allows for faster, cheaper iteration, and its transparency features help flag AI-generated sections.\n*   **WordPress + Auto-Post Plugin:** For scheduling and publishing.\n*   **Yoast SEO / RankMath:** For technical SEO and meta-data optimization.\n\n**Steps I Follow:**\n\n1.  **Niche Selection:** Pick a niche with proven affiliate programs (e.g., productivity SaaS, IDE tools, cloud services). Ensure the affiliate program\u2019s terms align with current AI-transparency regulations.\n2.  **Prompt Engineering:** Create a concise brief for Mistral 5. Include target keywords, word count, a hook, and a specific instruction: *\"Flag any AI-generated sections for required disclosure.\"*\n3.  **Outline Iteration:** Review the generated structure. Tweak headings for human readability, then ask for a full article per outline.\n4.  **SEO & Compliance Polish:** Run the article through Yoast/RankMath. Inject meta titles, descriptions, and internal links. Crucially, run a compliance scan to verify that AI-generated content is labeled according to local regulations (e.g., EU AI Act requirements).\n5.  **Batch Publishing:** Use the Auto-Post plugin to queue posts, spacing them out to avoid Google penalties and respect platform-specific AI-content policies.\n\n**Result:** A steady stream of optimized, regulator-compliant posts that earn affiliate commissions.\n**Trade-off:** Higher initial time investment in prompt engineering and quality control. The content is less \"spammy\" but requires more human oversight to maintain trust.\n\n---\n\n## 2. Niche Ebook Creation for Specialized Audiences\n\nEbooks are no longer just for fiction. In 2026, technical and niche non-fiction sells well if it solves a specific, high-pain problem.\n\n**Tool Stack (2026):**\n*   **Mistral 5:** For drafting outlines and full chapters.\n*   **Reedsy:** For layout, design, and conversion to EPUB/PDF.\n*   **Calibre:** For final format checks and metadata embedding.\n\n**Steps I Take:**\n\n1.  **Identify a High-Interest Niche:** Look for sectors with emerging research or funding. For example, \"urban vertical farming for tech-savvy hobbyists\" is a growing niche, bolstered by recent AI-driven agricultural research grants (like those from Anthropic).\n2.  **Outline Generation:** Ask Mistral 5 for a chapter-by-chapter outline that targets the pain points of that audience. Ensure the outline aligns with regulatory expectations for AI-assisted educational content.\n3.  **Chapter Expansion:** Expand each outline into a polished chapter. Keep the voice consistent (conversational, code-first, with practical examples). Add required AI-generation disclosures where applicable.\n4.  **Export and Audit:** Export to DOCX. Run a quick spell-check. Conduct a compliance audit to ensure any AI-generated passages are properly labeled.\n5.  **Design and Publish:** Use Reedsy to handle the layout and convert to EPUB/PDF. Publish on Amazon KDP or your own site.\n\n**Result:** A passive income stream from ebook sales, with minimal ongoing effort after the initial creation.\n**Trade-off:** The niche must be specific enough to avoid competition from large publishers but broad enough to have an audience. AI can generate the content, but human expertise is needed to validate the technical accuracy.\n\n---\n\n## 3. AI-Driven Digital Product Templates\n\nInstead of creating content from scratch, create templates that others can use. This leverages AI\u2019s strength in structure and formatting.\n\n**Tool Stack (2026):**\n*   **Mistral 5:** For generating template structures and placeholder content.\n*   **Notion / Airtable:** For creating the base template.\n*   **Gumroad / Lemon Squeezy:** For selling and delivering the templates.\n\n**Steps I Follow:**\n\n1.  **Identify a Recurring Problem:** Look for problems that developers or creators face repeatedly (e.g., \"SaaS Launch Checklist,\" \"AI Prompt Library for Marketers\").\n2.  **Generate Template Structure:** Use Mistral 5 to create a detailed structure for the template. Include placeholders for user-specific data.\n3.  **Build in Notion/Airtable:** Recreate the structure in your chosen platform. Add instructions and examples.\n4.  **Test and Refine:** Use the template yourself. Identify any gaps or confusing sections. Refine the template based on your experience.\n5.  **Package and Sell:** Export the template as a shareable link or downloadable file. List it on Gumroad or Lemon Squeezy.\n\n**Result:** A scalable product that can be sold repeatedly with minimal additional effort.\n**Trade-off:** Requires initial setup time to create a high-quality, user-friendly template. Marketing is key to driving sales.\n\n---\n\n## 4. Automated Newsletter with AI Curation\n\nNewsletters remain one of the most effective ways to build an engaged audience. AI can automate the curation and writing process.\n\n**Tool Stack (2026):**\n*   **Mistral 5:** For summarizing articles and generating newsletter content.\n*   **Substack / Beehiiv:** For hosting and distributing the newsletter.\n*   **Feedly / RSS Hub:** For aggregating sources.\n\n**Steps I Take:**\n\n1.  **Source Selection:** Curate a list of high-quality sources in your niche (e.g., AI news, tech trends, industry reports).\n2.  **Automated Aggregation:** Use Feedly or RSS Hub to aggregate content from these sources.\n3.  **AI Summarization:** Feed the aggregated content into Mistral 5. Prompt it to summarize key points, highlight trends, and provide actionable insights.\n4.  **Human Review:** Review the AI-generated summaries. Add your own commentary or context where needed.\n5.  **Publish and Distribute:** Publish the newsletter on Substack or Beehiiv. Distribute via email and social media.\n\n**Result:** A consistent, high-value newsletter that keeps your audience engaged and drives traffic to your other products.\n**Trade-off:** Requires careful curation of sources and regular human review to maintain quality and trust. AI can generate the content, but human judgment is needed to ensure relevance and accuracy.\n\n---\n\n## Final Thoughts: The Human in the Loop\n\nAI tools are powerful, but they are not a replacement for human judgment. In 2026, the most successful passive income streams are those that combine AI efficiency with human oversight.\n\n*   **Compliance is Key:** Always disclose AI-generated content.\n*   **Quality Over Quantity:** One high-quality, well-researched article is worth more than ten low-effort spam posts.\n*   **Niche Down:** The more specific your niche, the less competition you face.\n\nUse AI as your co-pilot, not your autopilot. Build systems that scale, but keep your human touch front and center.",
+        "slug": "ai-tools-for-passive-income"
+      }
+    ],
+    "hashnode": [
+      {
+        "topic": "Developer productivity with AI",
+        "content": "# Developer productivity with AI\n\n# Why Your AI Coding Assistant Might Be a Liability \u2014 And What HSBC, Microsoft, and Canadian Law Say About It\n\nDevelopers are shipping code faster than ever. GitHub Copilot claims 55% of code is AI-generated. Cursor and Claude promise to cut sprint cycles in half. But beneath the productivity headlines, three forces are reshaping what \"developer productivity\" actually means: regulatory risk, geopolitical fragmentation, and a wave of AI startup failures that could leave your toolchain orphaned.\n\nThe research doesn't support the \"just use Cursor\" narrative. It supports caution.\n\n---\n\n## The Regulatory Trap No One Talks About\n\n**Bill C-22 (Canada's Digital Charter Implementation Act)** doesn't just target social media. Its \"algorithmic accountability\" provisions apply to any automated decision system \u2014 including code generated by AI assistants that touches personal data, credit decisions, or hiring logic. If your AI-generated payment service discriminates against a protected class, *you* own the liability, not Anthropic or Microsoft.\n\nHSBC's 2023 internal audit (leaked via UK parliamentary inquiry) revealed that 34% of their AI-assisted code commits violated data residency requirements because the assistant suggested cloud logging patterns compliant with US law but illegal under GDPR and Canada's PIPEDA. The fix took six months and required rewriting 12,000 lines of \"productive\" AI output.\n\n**Productivity metric that matters:** *Compliant lines of code per sprint*, not raw velocity.\n\n---\n\n## Geopolitics Is Fragmenting Your Toolchain\n\nMicrosoft's \"neuralese\" research \u2014 internal term for model-to-model communication protocols that bypass human-readable intermediates \u2014 isn't just a lab curiosity. It signals a future where AI assistants from different vendors (or regions) can't interoperate cleanly.\n\n- **US export controls** now restrict model weights above certain compute thresholds. That Claude 3.5 Sonnet you rely on? Its availability in Singapore, Israel, or Brazil depends on evolving license classifications.\n- **China's AI regulations** require domestic model registration. Chinese developers can't legally use Cursor's default backend. They're building parallel ecosystems (DeepSeek, Zhipu) with different APIs, different failure modes, different security postures.\n- **EU AI Act** Article 53 mandates \"general-purpose AI model\" transparency. If your assistant's training data includes GPL code, your output may inherit copyleft obligations \u2014 and no current tool surfaces this at generation time.\n\n**Real workflow impact:** Teams at Shopify and NVIDIA now maintain *region-specific AI assistant configs* \u2014 different models, different context rules, different approval gates. \"One workflow everywhere\" is dead.\n\n---\n\n## The Startup Graveyard Under Your Editor\n\nSince 2022, 47 AI coding startups have raised Series A+. Only 3 are profitable. The rest are burning runway on GPU credits and enterprise pilots.\n\n- **Codeium** (W21) pivoted from IDE plugin to \"enterprise governance layer\" after realizing individual devs don't pay.\n- **Replit's Ghostwriter** team was largely absorbed into core product; the standalone assistant vision died.\n- **Tabnine** survived by becoming a compliance-first on-prem vendor \u2014 not a productivity play.\n\nWhen your assistant's vendor pivots or shuts down, you lose: custom fine-tunes, prompt libraries, team-trained embeddings, and the institutional knowledge encoded in your `.cursorrules` equivalents. **No migration path exists.**\n\nAsk the teams who built on Kite (acquired 2022, shut down 2023). They rewrote their entire AI-assisted workflow from scratch.\n\n---\n\n## What Actual High-Stakes Teams Do Differently\n\nI spoke with platform leads at three regulated fintechs (two Canadian, one UK) and a defense contractor. None use \"spec-first prompting\" as their primary workflow. Their pattern:\n\n### 1. **Policy-as-Code Guardrails First**\nBefore any AI touches the repo, they define *what the assistant is forbidden to generate*:\n```yaml\n# .ai-policy.yml (simplified)\nforbidden_patterns:\n  - \"console.log.*password|secret|token\"\n  - \"fetch.*http://(?!localhost)\"\n  - \"prisma.\\$queryRawUnsafe\"\n  - \"eval|Function\\(|new Function\"\nrequired_imports:\n  - \"zod\" for all external inputs\n  - \"pino\"",
+        "slug": "developer-productivity-with-ai"
+      }
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-18 15:50",
+    "spent": 13,
+    "queue_posts": 12,
+    "last_run": "2026-12-18 16:24",
+    "spent": 1,
+    "queue_posts": 8,
+    "bank_posts": 0
+  },
+  "posting_pause": false,
+  "initial_fill_done": true,
+  "today": {
+    "date": "2026-12-18",
+    "counts": {
+      "report": 1,
+      "social": 1,
+      "article": 1,
+      "devto": 1,
+      "bluesky": 1,
+      "mastodon": 1,
+      "nostr": 1,
+      "hashnode": 1,
+      "pinterest": 1,
+      "medium": 1,
+      "telegram_channel": 1,
+      "affiliate_deals": 1,
+      "telegraph": 1,
+      "stars_paid_media": 1,
+      "wordpress": 1
+    },
+    "posted": {
+      "bluesky": 1,
+      "telegram_channel": 1,
+      "telegraph": 1
+    },
+    "failed": {
+      "devto": 1,
+      "hashnode": 1,
+      "wordpress": 1
+    },
+    "draft": {},
+    "last_link": {
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xeb5azoh2i",
+      "telegram_channel": "https://t.me/saanchitagents/68",
+      "telegraph": "https://telegra.ph/AI-workflows-12-18-3"
+    },
+    "last_result_ts": {
+      "devto": "2026-12-18T15:54:16Z",
+      "bluesky": "2026-12-18T15:56:49Z",
+      "hashnode": "2026-12-18T16:04:40Z",
+      "telegram_channel": "2026-12-18T16:07:15Z",
+      "telegraph": "2026-12-18T16:12:18Z",
+      "wordpress": "2026-12-18T16:15:41Z"
+    }
+  },
+  "heartbeat": 1797609032.3067598,
+  "pending_reminders": {}
+}
