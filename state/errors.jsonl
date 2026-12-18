@@ -308,3 +308,4 @@
 {"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T09:55:36Z"}
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: The work behind the words: AI as an equaliser for frontline ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T10:05:49Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-18T10:11:19Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: Rogue AI agents: Why guardrails are becoming critical for bu) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T10:37:34Z"}
