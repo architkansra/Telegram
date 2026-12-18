@@ -1,400 +1,400 @@
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete output - cuts off mid-sentence at 'Join the AI for Development (AI4D) Africa i' with no closing quote or peri - usi waqt remake", "ts": "2026-12-18T14:17:05Z"}
-{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-18T14:17:42Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-18T14:18:00Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:18:00Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:18:01Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:18:11Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-18T14:18:31Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-18T14:18:31Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:18:33Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:18:43Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-18T14:19:04Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-18T14:19:04Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:19:06Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:19:16Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:19:36Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:19:36Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:19:46Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-18T14:20:07Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-18T14:20:07Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:20:09Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:20:19Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:20:39Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:20:39Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:20:50Z"}
-{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-18T14:21:10Z"}
-{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-18T14:21:10Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:21:12Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:21:22Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:21:43Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:21:43Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:21:53Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-18T14:22:13Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-18T14:22:13Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:22:15Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:22:25Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:22:46Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:22:46Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:22:56Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:23:17Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:23:17Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:23:27Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:23:48Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:23:48Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:23:58Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:24:18Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:24:18Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:24:28Z"}
-{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-18T14:24:48Z"}
-{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-18T14:24:48Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:24:51Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:25:01Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:25:21Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:25:22Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:25:32Z"}
-{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-18T14:25:52Z"}
-{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T14:25:52Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:25:54Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:26:04Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:26:24Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:26:34Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:26:54Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:27:04Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T14:27:24Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 20/40, queue total 7, bank total 5", "ts": "2026-12-18T14:27:24Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T14:28:21Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T14:28:21Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:28:21Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:28:21Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:28:34Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:28:44Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Freelancing with AI agents (posting nahi rukegi)", "ts": "2026-12-18T14:29:04Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Freelancing with AI agents", "ts": "2026-12-18T14:29:04Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:29:06Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:29:16Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Automation side hustles (posting nahi rukegi)", "ts": "2026-12-18T14:29:36Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation side hustles", "ts": "2026-12-18T14:29:36Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:29:38Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:29:48Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-18T14:30:08Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-18T14:30:08Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T14:30:10Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T14:30:20Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:30:40Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:30:50Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-18T14:31:10Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-18T14:31:10Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:31:12Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:31:22Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Developer productivity with AI (posting nahi rukegi)", "ts": "2026-12-18T14:31:42Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Developer productivity with AI", "ts": "2026-12-18T14:31:42Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:31:44Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:31:54Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:32:14Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:32:24Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:32:44Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:32:54Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:33:14Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:33:24Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:33:44Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:33:54Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:34:14Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:34:24Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:34:44Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:34:54Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:35:14Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:35:24Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:35:44Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:35:54Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:36:15Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:36:25Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:36:45Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:36:55Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:37:15Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:37:25Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 18/40, queue total 12, bank total 0", "ts": "2026-12-18T14:37:45Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T14:38:35Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T14:38:35Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:38:35Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:38:35Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:38:48Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:38:58Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:39:18Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:39:28Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:39:48Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:40:58Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:41:18Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:41:28Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:41:48Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:41:58Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:42:18Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:42:29Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:42:49Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:42:59Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:43:19Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:43:29Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:43:49Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:43:59Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:44:19Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:44:29Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:44:49Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:44:59Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:45:19Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:45:29Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:45:49Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:45:59Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T14:46:19Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T14:46:44Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T14:46:44Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:46:44Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:46:44Z"}
-{"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:46:44Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:46:54Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:47:04Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:47:24Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:47:34Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:47:54Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:48:04Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:48:24Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:48:34Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:48:54Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:49:04Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:49:24Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:49:34Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:49:54Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:50:04Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:50:24Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:50:34Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:50:54Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:51:04Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:51:24Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:51:34Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:51:54Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:52:04Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:52:24Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:52:34Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:52:54Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T14:53:04Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T14:53:24Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T14:45:52Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T14:45:52Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:45:52Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:45:52Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:47:05Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:47:15Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:47:35Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:47:45Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:48:05Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:48:15Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:48:35Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:48:45Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:49:05Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:49:15Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:49:35Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:49:45Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:50:05Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:50:15Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:50:35Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:50:45Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:51:05Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:51:15Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:51:35Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:51:45Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:52:05Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:52:15Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:52:35Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:52:45Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:53:05Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:53:15Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 12, bank total 0", "ts": "2026-12-18T14:53:35Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-18T14:53:44Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,124 bacha, ⁦$1.50–$2⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,076 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $20,380 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,216 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,780 bacha, 0.80/1k, instagram,tiktok", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $13,967 bacha, 2/1k, instagram,tiktok", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $10,926 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,915 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,171 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $8,799 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,064 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,953 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,763 bacha, 0.30/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $5,642 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,704 bacha, 1.75/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,110 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Irubyanaclips — $1,915 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,394 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,384 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:53:45Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 24 naye, 21 bade-budget", "ts": "2026-12-18T14:53:45Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T14:54:27Z"}
-{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-18T14:54:29Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T14:54:30Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T14:54:31Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T14:54:31Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:54:31Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:54:31Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T14:56:38Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): . It's clear.\n\nCompleteness: It references only one source, but the research bri", "ts": "2026-12-18T14:56:38Z"}
-{"type": "tech_brief", "id": "distill", "work": "distill", "detail": "daily tech brief update (1133 chars) — offline brains aaj ke tech se aware", "ts": "2026-12-18T14:56:45Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Says 'six sources' and 'six patterns' but the brief lists eight items covering u", "ts": "2026-12-18T14:57:24Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): Factually inaccurate: claims \"Eight patterns\" when the brief lists six sources a", "ts": "2026-12-18T14:58:43Z"}
-{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-18T15:02:50Z"}
-{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "qwen2.5:3b cached — offline tank ready", "ts": "2026-12-18T15:02:57Z"}
-{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-18T15:03:05Z"}
-{"type": "runs", "id": "tick budget se kata (420s): article — agli cycle me wahi se continue", "work": "tick budget se kata (420s): article — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T15:05:52Z"}
-{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): Freelancing with AI agents", "ts": "2026-12-18T15:05:53Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T15:06:47Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T15:06:47Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T15:11:51Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T15:12:34Z"}
-{"type": "runs", "id": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "work": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T15:13:17Z"}
-{"type": "ready_queue_pop", "id": "bluesky", "work": "bluesky", "detail": "pre-gated content instant publish (zero brains wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-18T15:13:17Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T15:13:21Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T15:13:21Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T15:14:04Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T15:14:59Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T15:15:54Z"}
-{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T15:17:11Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:17:11Z"}
-{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: Micro-Automation Tips: Small Scripts, Big Hours Saved", "ts": "2026-12-18T15:17:11Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xc2d3xvm27 (8/8 keywords, 550 chars)", "ts": "2026-12-18T15:17:13Z"}
-{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xc2d3xvm27", "ts": "2026-12-18T15:17:13Z"}
-{"type": "message", "id": "261218-151713-6803", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: Micro-Automation Tips: Small Scripts, Big Hours Saved", "ok": true, "detail": "", "ts": "2026-12-18T15:17:13Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T15:17:24Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T15:17:24Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T15:18:22Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T15:19:27Z"}
-{"type": "runs", "id": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "work": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T15:20:16Z"}
-{"type": "runs", "id": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T15:20:16Z"}
-{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T15:20:19Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T14:53:56Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T14:53:56Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:53:56Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:53:56Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T14:55:12Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-18T15:01:20Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:01:21Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:01:31Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:01:51Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:02:01Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:02:22Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:02:32Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:02:53Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:03:03Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:03:23Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:03:33Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:03:54Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:04:04Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:04:24Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:04:35Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:04:55Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:05:05Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:05:26Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:05:36Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:05:57Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:06:07Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:06:28Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:06:38Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:06:59Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:07:09Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T15:07:30Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T15:08:17Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T15:08:17Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T15:08:17Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T15:08:17Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:08:30Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:08:40Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:09:00Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:09:10Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:09:30Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:09:40Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:10:00Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:10:10Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:10:30Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:10:40Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:11:00Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:11:10Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:11:30Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:11:40Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:12:00Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:12:10Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:12:30Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:12:40Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:13:00Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:13:10Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:13:30Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:13:40Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:14:00Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:14:10Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:14:30Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:14:40Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T15:15:00Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T15:15:50Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T15:15:50Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T15:15:50Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T15:15:50Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T15:17:04Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-18T15:23:13Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:23:13Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:23:23Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:23:43Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:23:53Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:24:13Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:24:23Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:24:43Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:24:53Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:25:13Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:25:23Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:25:43Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:25:53Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:26:13Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:26:24Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:26:44Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:26:54Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:27:14Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:27:24Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:27:44Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:27:54Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:28:14Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:28:24Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:28:44Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:28:54Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T15:29:14Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T15:41:15Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T15:41:15Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T15:41:15Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T15:41:15Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:41:28Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:41:38Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:41:58Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:42:08Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:42:28Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:42:38Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:42:58Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:43:08Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:43:28Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:43:38Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:43:58Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:44:08Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:44:28Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:44:38Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:44:58Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:45:09Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:45:29Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:45:39Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:45:59Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:46:09Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:46:29Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:46:39Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:46:59Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:49:39Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:49:59Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:50:09Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 12, bank total 0", "ts": "2026-12-18T15:50:29Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T12:58:59Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T12:55:05Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T12:55:06Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T12:55:06Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T12:55:06Z"}
+{"type": "anything_api", "id": "hacker-news:frontPage", "work": "hacker-news:frontPage", "detail": "fail: no json: ", "ts": "2026-12-18T12:55:11Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:56:15Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:56:25Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:56:45Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:56:55Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:57:15Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:57:25Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:57:45Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:57:55Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:58:15Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:58:25Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:58:45Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:58:55Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:59:15Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:59:25Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:59:45Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:59:55Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:00:15Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:00:25Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:00:45Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:00:55Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:01:15Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:01:25Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:01:45Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:01:55Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:02:15Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:02:25Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 12, bank total 0", "ts": "2026-12-18T13:02:45Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-18T13:02:55Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,080 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $20,489 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,217 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,902 bacha, 0.80/1k, instagram,tiktok", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,015 bacha, 2/1k, instagram,tiktok", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $11,078 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,963 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $10,281 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $9,731 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $8,841 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,100 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,970 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,891 bacha, 0.30/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $5,679 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,707 bacha, 1.75/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,117 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $1,808 bacha, 0.75/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,395 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,388 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 24 naye, 21 bade-budget", "ts": "2026-12-18T13:02:56Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T13:03:43Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T13:03:45Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T13:03:46Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T13:03:46Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:03:46Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:03:46Z"}
+{"type": "last_brain_guard", "id": "groq", "work": "groq", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T13:04:46Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Draft reads too generic and lacks a compelling hook or specific insight from the", "ts": "2026-12-18T13:04:46Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Factual claim of 40% faster results lacks citation or supporting data from the r", "ts": "2026-12-18T13:05:45Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): Lacks concrete data or specific examples to substantiate the claim about cycle t", "ts": "2026-12-18T13:06:19Z"}
+{"type": "runs", "id": "tick budget se kata (420s): article — agli cycle me wahi se continue", "work": "tick budget se kata (420s): article — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T13:13:28Z"}
+{"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Automation side hustles", "ts": "2026-12-18T13:13:28Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Rogue AI agents: Why guardrails are becoming criti - 6h window, sab content works isko use karenge", "ts": "2026-12-18T13:13:28Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3985 -> 2946 chars)", "ts": "2026-12-18T13:15:14Z"}
+{"type": "runs", "id": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "work": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T13:20:28Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T13:20:28Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T13:22:41Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5039 -> 4212 chars)", "ts": "2026-12-18T13:22:41Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T13:24:39Z"}
+{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T13:25:38Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T13:26:32Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1375 -> 3206 chars)", "ts": "2026-12-18T13:26:49Z"}
+{"type": "runs", "id": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "work": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T13:27:28Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T13:27:28Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T13:28:20Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2973 -> 2886 chars)", "ts": "2026-12-18T13:28:20Z"}
+{"type": "runs", "id": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "work": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T13:28:46Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T13:28:46Z"}
+{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T13:28:48Z"}
+{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "7 pending items remind kiye", "ts": "2026-12-18T13:28:48Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T12:59:26Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T12:59:26Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T12:59:26Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T12:59:26Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:59:35Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:59:45Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:00:05Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:00:15Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:00:35Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:00:45Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:01:05Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:01:15Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:01:35Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:01:45Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:02:05Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:02:15Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:02:35Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:02:45Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:03:05Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:03:15Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:03:35Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:03:45Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:04:05Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:04:15Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:04:35Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:04:45Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:05:05Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:05:15Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:05:35Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:05:45Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T13:06:05Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T13:07:02Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T13:07:02Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:07:02Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:07:02Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: The AI-Powered Future of Sales Performance Managem - 6h window, sab content works isko use karenge", "ts": "2026-12-18T13:07:11Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5791 -> 3559 chars)", "ts": "2026-12-18T13:10:22Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:15:02Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-18T13:17:46Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T13:18:38Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:23:02Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5788 -> 4636 chars)", "ts": "2026-12-18T13:25:48Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T13:27:02Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 7", "ts": "2026-12-18T13:27:02Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T13:27:35Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T13:27:35Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:27:35Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:27:35Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5617 -> 4900 chars)", "ts": "2026-12-18T13:29:41Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T13:35:06Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:38:25Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T13:41:57Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-18T13:42:22Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2941 -> 2671 chars)", "ts": "2026-12-18T13:43:00Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T13:43:55Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: The AI-Powered Future of Sales Performance Management - SAP ) - post BLOCK", "ts": "2026-12-18T13:45:54Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:45:54Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:45:54Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: How one AI tool is fuelling the 'chaos phase of cy - 6h window, sab content works isko use karenge", "ts": "2026-12-18T13:45:54Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:45:55Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:46:05Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-18T13:46:25Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-18T13:46:25Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:46:27Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:46:37Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:46:58Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:46:58Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:47:08Z"}
+{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-18T13:47:28Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-18T13:47:28Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:47:30Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:47:40Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 5/40, queue total 2, bank total 7", "ts": "2026-12-18T13:48:01Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T13:50:26Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T13:50:26Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:50:26Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:50:26Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Carrying the Baton on AI Diffusion: A Case for Ind - 6h window, sab content works isko use karenge", "ts": "2026-12-18T13:50:40Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:58:26Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4190 -> 2913 chars)", "ts": "2026-12-18T13:59:06Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T14:02:26Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 0, bank total 5", "ts": "2026-12-18T14:02:26Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,080 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $20,432 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,217 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,825 bacha, 0.80/1k, instagram,tiktok", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $13,991 bacha, 2/1k, instagram,tiktok", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $10,946 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,935 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,177 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $10,149 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $8,826 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,088 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,962 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,825 bacha, 0.30/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $5,671 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,705 bacha, 1.75/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,110 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Irubyanaclips — $1,915 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,394 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,386 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T14:02:51Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 24 naye, 21 bade-budget", "ts": "2026-12-18T14:02:51Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T14:03:40Z"}
+{"type": "ig_verify_ok", "id": "ig_poster", "work": "ig_poster", "detail": "@reelbazaar.clips verified", "ts": "2026-12-18T14:03:41Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T14:03:42Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T14:03:43Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T14:03:43Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:03:43Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:03:43Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Draft is completely unrelated to the provided research brief on AI trends and ig", "ts": "2026-12-18T14:05:19Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Factual currency: The draft references '365 days of AI evolution' but does not s", "ts": "2026-12-18T14:06:49Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): Factual claims (40% support ticket resolution, 50% dev time reduction, 10K+ prom", "ts": "2026-12-18T14:07:08Z"}
+{"type": "runs", "id": "tick budget se kata (420s): article — agli cycle me wahi se continue", "work": "tick budget se kata (420s): article — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T14:14:12Z"}
+{"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Automation side hustles", "ts": "2026-12-18T14:14:12Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Carrying the Baton on AI Diffusion: A Case for Ind - 6h window, sab content works isko use karenge", "ts": "2026-12-18T14:14:12Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T14:14:30Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T14:15:40Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T14:16:41Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T14:17:38Z"}
+{"type": "polish_empty", "id": "devto", "work": "devto", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-18T14:19:33Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T14:19:33Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T14:20:02Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T14:20:02Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T14:20:40Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: Carrying the Baton on AI Diffusion: A Case for India-Africa ) - post BLOCK", "ts": "2026-12-18T14:21:19Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:21:19Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:21:19Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T14:21:19Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: The AI-Powered Future of Sales Performance Managem - 6h window, sab content works isko use karenge", "ts": "2026-12-18T14:21:19Z"}
+{"type": "runs", "id": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "work": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T14:21:20Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:21:20Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T14:21:53Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T14:21:53Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T14:22:31Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T14:23:37Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T14:24:22Z"}
+{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T14:24:43Z"}
+{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-18T14:25:33Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T14:25:33Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T14:26:04Z"}
+{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T14:26:23Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T14:26:23Z"}
+{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: The AI-Powered Future of Sales Performance Management - SAP News Center", "ts": "2026-12-18T14:26:23Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4x77ivccd2v (8/8 keywords, 547 chars)", "ts": "2026-12-18T14:26:26Z"}
+{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4x77ivccd2v", "ts": "2026-12-18T14:26:26Z"}
+{"type": "message", "id": "261218-142626-6dc0", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: The AI-Powered Future of Sales Performance Management - SAP News Center", "ok": true, "detail": "", "ts": "2026-12-18T14:26:26Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:26:26Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T14:26:58Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T14:26:58Z"}
+{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: The AI-Powered Future of Sales Performance Management - SAP ) - post BLOCK", "ts": "2026-12-18T14:27:36Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:27:36Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:27:36Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T14:27:36Z"}
+{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: How one AI tool is fuelling the 'chaos phase of cy - 6h window, sab content works isko use karenge", "ts": "2026-12-18T14:27:36Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T14:28:12Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T14:28:12Z"}
+{"type": "runs", "id": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "work": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T14:28:43Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T14:28:43Z"}
+{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T14:28:45Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T13:48:43Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T13:48:43Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:48:43Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:48:43Z"}
+{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:48:56Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:48:56Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:49:06Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Automation side hustles (posting nahi rukegi)", "ts": "2026-12-18T13:49:26Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation side hustles", "ts": "2026-12-18T13:49:26Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:49:29Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:49:39Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Freelancing with AI agents (posting nahi rukegi)", "ts": "2026-12-18T13:49:59Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Freelancing with AI agents", "ts": "2026-12-18T13:49:59Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:50:01Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:50:11Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-18T13:50:31Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-18T13:50:31Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Building Trust in Healthcare AI: Interview with Da", "ts": "2026-12-18T13:50:34Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Building Trust in Healthcare AI: Interview with Da", "ts": "2026-12-18T13:50:44Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:51:04Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:51:04Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:51:14Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-18T13:51:34Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-18T13:51:34Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:51:36Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:51:46Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Developer productivity with AI (posting nahi rukegi)", "ts": "2026-12-18T13:52:06Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Developer productivity with AI", "ts": "2026-12-18T13:52:06Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:52:09Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:52:19Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:52:39Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:52:39Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:52:49Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-18T13:53:09Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-18T13:53:09Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:53:12Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:53:22Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-18T13:53:42Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-18T13:53:42Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:53:44Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:53:54Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:54:15Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:54:25Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:54:46Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:54:56Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:55:17Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:55:17Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:55:27Z"}
+{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-18T13:55:47Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-18T13:55:47Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:55:49Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:55:59Z"}
+{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:56:19Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:56:19Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:56:29Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:56:49Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:56:49Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:56:59Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:57:19Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:57:19Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:57:29Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:57:49Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:57:49Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:57:59Z"}
+{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-18T13:58:19Z"}
+{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-18T13:58:19Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:58:21Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:58:31Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:58:51Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:58:51Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:59:01Z"}
+{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-18T13:59:21Z"}
+{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T13:59:21Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:59:23Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:59:33Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:59:53Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:00:03Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:00:23Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:00:33Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 23/40, queue total 12, bank total 0", "ts": "2026-12-18T14:00:53Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T14:01:36Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T14:01:36Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:01:36Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:01:36Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:01:43Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:01:53Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:02:13Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:02:23Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:02:43Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:02:53Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:03:13Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:03:23Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:03:43Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:03:53Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:04:14Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:04:24Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:04:44Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:04:54Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:05:14Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:05:24Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:05:44Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:05:54Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:06:14Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:06:24Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:06:44Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:06:54Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:07:14Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:07:24Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:07:44Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:07:54Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T14:08:14Z"}
+{"type": "prospect_found", "id": "funvideo.site", "work": "funvideo.site", "detail": "score 65 - Unke existing creator tools ko boost karne ke liye ek free c", "ts": "2026-12-18T14:29:18Z"}
+{"type": "prospect_cycle", "id": "prospector", "work": "prospector", "detail": "examined 12, added 1, total known 23 (budget left 0)", "ts": "2026-12-18T14:30:15Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T15:29:37Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T15:29:37Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T15:29:37Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T15:29:37Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T15:32:45Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T15:32:59Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T15:35:37Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T15:39:00Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: {\"verdict\": \"reject\", \"issues\": [\"Content appears to be recycled from the Google for Developers Blog research source (Se - usi waqt remake", "ts": "2026-12-18T15:39:11Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:40:35Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T15:42:08Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T15:42:18Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:42:38Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:42:48Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:43:08Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:43:18Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:43:39Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:43:49Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:44:09Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:44:19Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:44:39Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:44:49Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:45:10Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:45:20Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:45:40Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:45:50Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:46:10Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:46:21Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:46:41Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:46:51Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:47:11Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:47:22Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:47:42Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T15:47:52Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 13, bank total 0", "ts": "2026-12-18T15:48:12Z"}
