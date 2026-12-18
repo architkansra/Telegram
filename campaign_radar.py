@@ -427,7 +427,7 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
                 is_nudge = True
     for camp in all_new:
         camp["_score"] = score_campaign(camp)
-    eligible.sort(key=lambda c: (c["_score"]["score"], c["budget_left"]), reverse=True)
+    eligible.sort(key=lambda c: (c["_score"].get("score") or 0, c.get("budget_left") or 0), reverse=True)
     recent = state.get("recent") or {}
     for camp in all_new:
         recent[camp["id"]] = {
