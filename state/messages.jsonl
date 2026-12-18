@@ -1,120 +1,3 @@
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:31:12Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2822 -> 1756 chars)", "ts": "2026-12-17T23:31:42Z"}
-{"type": "post_gate_pass", "id": "newsletter_issue", "work": "newsletter_issue", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:31:59Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3134 -> 1964 chars)", "ts": "2026-12-17T23:32:15Z"}
-{"type": "post_gate_pass", "id": "newsletter_issue", "work": "newsletter_issue", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:32:41Z"}
-{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-17T23:32:41Z"}
-{"type": "post_gate_pass", "id": "newsletter_issue", "work": "newsletter_issue", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:33:11Z"}
-{"type": "bank_bake", "id": "buttondown", "work": "buttondown", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation roundup", "ts": "2026-12-17T23:33:11Z"}
-{"type": "drafted", "id": "buttondown", "work": "buttondown", "detail": "Newsletter issue: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:33:11Z"}
-{"type": "message", "id": "261217-233313-5209", "target": "6168543054", "title": "📝 Draft ready (review karo): Newsletter issue: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ok": true, "detail": "", "ts": "2026-12-17T23:33:13Z"}
-{"type": "campaign_join", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-17T23:33:15Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1798 -> 1474 chars)", "ts": "2026-12-17T23:33:28Z"}
-{"type": "post_gate_pass", "id": "subscriber_only_post", "work": "subscriber_only_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:33:46Z"}
-{"type": "drafted", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "Subscriber-only post: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:33:47Z"}
-{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-17T23:33:47Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/60 (auth-wall, status-only ok)", "ts": "2026-12-17T23:33:50Z"}
-{"type": "platform_ok", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "https://t.me/saanchitagents/60", "ts": "2026-12-17T23:33:50Z"}
-{"type": "message", "id": "261217-233350-a88c", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Subscriber-only post: Microsoft says AI speaks in a secret 'neuralese' language - Mash", "ok": true, "detail": "", "ts": "2026-12-17T23:33:50Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2392 -> 2176 chars)", "ts": "2026-12-17T23:34:10Z"}
-{"type": "post_gate_pass", "id": "suggested_posts_checklist", "work": "suggested_posts_checklist", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:34:24Z"}
-{"type": "drafted", "id": "suggested_posts", "work": "suggested_posts", "detail": "Suggested posts checklist: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:34:24Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/Microsoft-says-AI-speaks-in-a-secret-neuralese-language---Mashable-12-17-3 (8/8 keywords, 2699 chars)", "ts": "2026-12-17T23:34:26Z"}
-{"type": "message", "id": "261217-233426-b2f3", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Suggested posts checklist: Microsoft says AI speaks in a secret 'neuralese' language -", "ok": true, "detail": "", "ts": "2026-12-17T23:34:27Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4155 -> 4023 chars)", "ts": "2026-12-17T23:34:48Z"}
-{"type": "post_gate_remake", "id": "ads_revenue_checkpoint", "work": "ads_revenue_checkpoint", "detail": "final gate reject: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - usi waqt remake", "ts": "2026-12-17T23:34:59Z"}
-{"type": "polish_empty", "id": "ads_revenue", "work": "ads_revenue", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-17T23:35:19Z"}
-{"type": "teepublic_batch", "id": "teepublic", "work": "teepublic", "detail": "4 designs: Microsoft says AI speaks in a secret 'ne ...", "ts": "2026-12-17T23:35:19Z"}
-{"type": "drafted", "id": "teepublic", "work": "teepublic", "detail": "TeePublic design x4", "ts": "2026-12-17T23:35:19Z"}
-{"type": "message", "id": "261217-233532-8f2b", "target": "6168543054", "title": "📝 Draft ready (review karo): TeePublic design x4", "ok": true, "detail": "", "ts": "2026-12-17T23:35:32Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5227 -> 5184 chars)", "ts": "2026-12-17T23:36:04Z"}
-{"type": "post_gate_pass", "id": "itch_io_product", "work": "itch_io_product", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:37:52Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5047 -> 6344 chars)", "ts": "2026-12-17T23:38:21Z"}
-{"type": "post_gate_pass", "id": "itch_io_product", "work": "itch_io_product", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:38:53Z"}
-{"type": "ready_queue_fill", "id": "itchio", "work": "itchio", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Mistral takes aim at China’s open AI dominance wit", "ts": "2026-12-17T23:38:53Z"}
-{"type": "drafted", "id": "itchio", "work": "itchio", "detail": "itch.io product: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:38:53Z"}
-{"type": "message", "id": "261217-233854-b38a", "target": "6168543054", "title": "✅ Manager approved + auto-posted: itch.io product: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ok": true, "detail": "", "ts": "2026-12-17T23:38:55Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3128 -> 6471 chars)", "ts": "2026-12-17T23:39:21Z"}
-{"type": "post_gate_pass", "id": "apify_actor_spec", "work": "apify_actor_spec", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:39:43Z"}
-{"type": "drafted", "id": "apify", "work": "apify", "detail": "Apify actor spec: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ts": "2026-12-17T23:39:43Z"}
-{"type": "post_retry", "id": "apify", "work": "apify", "detail": "attempt 1/3: Apify approved, par publish nahi hua: APIFY_TOKEN key(s) missing hai. Repo Settings > Secrets > Acti", "ts": "2026-12-17T23:39:44Z"}
-{"type": "post_retry", "id": "apify", "work": "apify", "detail": "attempt 2/3: Apify approved, par publish nahi hua: APIFY_TOKEN key(s) missing hai. Repo Settings > Secrets > Acti", "ts": "2026-12-17T23:39:50Z"}
-{"type": "message", "id": "261217-234002-f4a3", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Apify actor spec: Microsoft says AI speaks in a secret 'neuralese' language - Mashable", "ok": true, "detail": "", "ts": "2026-12-17T23:40:02Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2944 -> 5734 chars)", "ts": "2026-12-17T23:40:22Z"}
-{"type": "runs", "id": "tick budget se kata (420s): rapidapi — agli cycle me wahi se continue", "work": "tick budget se kata (420s): rapidapi — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-17T23:40:53Z"}
-{"type": "runs", "id": "cycle budget khatam (1500s) — 2 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 2 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-17T23:40:53Z"}
-{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-17T23:40:55Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 1/5, nostr 1/5, telegram_channel 1/4, affiliate_deals 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T23:41:01Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T23:41:08Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 1 change pakde", "ts": "2026-12-17T23:41:08Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T23:41:09Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T23:41:10Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-17T23:41:12Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-17T23:41:12Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T23:41:12Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-17T23:41:12Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2946 -> 3434 chars)", "ts": "2026-12-17T23:41:30Z"}
-{"type": "post_gate_pass", "id": "rapidapi_listing", "work": "rapidapi_listing", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:42:09Z"}
-{"type": "drafted", "id": "rapidapi", "work": "rapidapi", "detail": "RapidAPI listing: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T23:42:09Z"}
-{"type": "post_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 1/3: RapidAPI listing upload fail (404): {\"message\":\"API doesn't exists\"} Ye Platform API key nahi hai - ", "ts": "2026-12-17T23:42:13Z"}
-{"type": "post_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 2/3: RapidAPI listing upload fail (404): {\"message\":\"API doesn't exists\"} Ye Platform API key nahi hai - ", "ts": "2026-12-17T23:42:25Z"}
-{"type": "message", "id": "261217-234237-eebf", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): RapidAPI listing: HSBC prevents AI agents from accessing customer accounts - The Guard", "ok": true, "detail": "", "ts": "2026-12-17T23:42:38Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4401 -> 4233 chars)", "ts": "2026-12-17T23:43:35Z"}
-{"type": "post_gate_pass", "id": "sponsors_project_update", "work": "sponsors_project_update", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:43:55Z"}
-{"type": "drafted", "id": "github_sponsors", "work": "github_sponsors", "detail": "Sponsors project update: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T23:43:55Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-customer-accounts---The-Guardian-12-17-6 (8/8 keywords, 4734 chars)", "ts": "2026-12-17T23:43:57Z"}
-{"type": "message", "id": "261217-234357-b0a2", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Sponsors project update: HSBC prevents AI agents from accessing customer accounts - Th", "ok": true, "detail": "", "ts": "2026-12-17T23:43:58Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2022 -> 1886 chars)", "ts": "2026-12-17T23:44:11Z"}
-{"type": "post_gate_pass", "id": "mini_app_milestone", "work": "mini_app_milestone", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-17T23:44:35Z"}
-{"type": "drafted", "id": "mini_app", "work": "mini_app", "detail": "Mini App milestone: HSBC prevents AI agents from accessing customer accounts - The Guardian", "ts": "2026-12-17T23:44:35Z"}
-{"type": "post_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 1/3: Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). ", "ts": "2026-12-17T23:44:38Z"}
-{"type": "post_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 2/3: Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). ", "ts": "2026-12-17T23:44:46Z"}
-{"type": "message", "id": "261217-234459-674c", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Mini App milestone: HSBC prevents AI agents from accessing customer accounts - The Gua", "ok": true, "detail": "", "ts": "2026-12-17T23:44:59Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-17T23:46:21Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1177 chars, full 12680 archived)", "ts": "2026-12-17T23:46:32Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 1/5, nostr 1/5, telegram_channel 1/4, affiliate_deals 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T23:46:40Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T23:46:46Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T23:46:47Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T23:46:47Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T23:46:47Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T23:46:49Z"}
-{"type": "live_delete", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "repeat-flag auto-delete: deleted @saanchitagents/60", "ts": "2026-12-17T23:47:06Z"}
-{"type": "live_delete", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "repeat-flag auto-delete: deleted @saanchitagents/59", "ts": "2026-12-17T23:47:16Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "9 state files flush (R251 throttle)", "ts": "2026-12-17T23:48:02Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 1/5, nostr 1/5, telegram_channel 1/4, affiliate_deals 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T23:48:03Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T23:48:09Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T23:48:09Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T23:48:09Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T23:48:11Z"}
-{"type": "live_delete_fail", "id": "suggested_posts", "work": "suggested_posts", "detail": "TypeError", "ts": "2026-12-17T23:48:51Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T23:49:40Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 1/5, nostr 1/5, telegram_channel 1/4, affiliate_deals 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T23:49:40Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T23:49:46Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T23:49:47Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T23:49:47Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T23:49:47Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T23:49:49Z"}
-{"type": "live_delete_fail", "id": "github_sponsors", "work": "github_sponsors", "detail": "TypeError", "ts": "2026-12-17T23:50:44Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T23:51:13Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 1/5, nostr 1/5, telegram_channel 1/4, affiliate_deals 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T23:51:13Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T23:51:19Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T23:51:20Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T23:51:20Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T23:51:21Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/Microsoft-says-AI-speaks-in-a-secret-neur", "ts": "2026-12-17T23:51:30Z"}
-{"type": "live_delete_fail", "id": "suggested_posts", "work": "suggested_posts", "detail": "TypeError", "ts": "2026-12-17T23:51:30Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-cu", "ts": "2026-12-17T23:52:13Z"}
-{"type": "live_delete_fail", "id": "github_sponsors", "work": "github_sponsors", "detail": "TypeError", "ts": "2026-12-17T23:52:13Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T23:53:31Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 1/5, nostr 1/5, telegram_channel 1/4, affiliate_deals 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T23:53:32Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T23:53:38Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-17T23:53:38Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T23:53:39Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T23:53:40Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-17T23:54:36Z"}
-{"type": "pace_behind", "id": "2026-12-17", "work": "2026-12-17", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 1/5, nostr 1/5, telegram_channel 1/4, affiliate_deals 1/4 - agli run me executor errors dekho", "ts": "2026-12-17T23:54:36Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-17T23:54:42Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-17T23:54:43Z"}
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-17T23:54:43Z"}
 {"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-17T23:54:43Z"}
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-17T23:54:44Z"}
@@ -282,119 +165,236 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T00:52:00Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T00:52:20Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 25/40, queue total 12, bank total 0", "ts": "2026-12-18T00:52:20Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T00:52:54Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T00:52:54Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T00:52:54Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T00:52:54Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:53:02Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:53:12Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:53:32Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:53:42Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:54:02Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:54:12Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:54:32Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:54:42Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:55:02Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:55:12Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:55:32Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:55:42Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1427 -> 1371 chars)", "ts": "2026-12-18T00:56:40Z"}
-{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) - post BLOCK", "ts": "2026-12-18T00:58:22Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:58:22Z"}
-{"type": "bank_bake_reject", "id": "bluesky", "work": "bluesky", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents", "ts": "2026-12-18T01:00:42Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:01:42Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:01:52Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:02:12Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:02:22Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:02:42Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:02:52Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:03:12Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:03:22Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:03:42Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:03:52Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:04:12Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:04:22Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:04:42Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:04:52Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T01:05:12Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T01:05:36Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T01:05:36Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T01:05:36Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T01:05:36Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: I’ve found myself getting a bit of extra cash out. - 6h window, sab content works isko use karenge", "ts": "2026-12-18T01:05:43Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4864 -> 3461 chars)", "ts": "2026-12-18T01:07:05Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: I’ve found myself getting a bit of extra cash out. Am I prep) - post BLOCK", "ts": "2026-12-18T01:08:18Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: I’ve found myself getting a bit of extra cash out.", "ts": "2026-12-18T01:08:18Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): I’ve found myself getting a bit of extra cash out.", "ts": "2026-12-18T01:08:18Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: Microsoft says AI speaks in a secret 'neuralese' l - 6h window, sab content works isko use karenge", "ts": "2026-12-18T01:08:18Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:08:18Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:08:28Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-18T01:08:48Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-18T01:08:48Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:08:50Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:09:00Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Developer productivity with AI (posting nahi rukegi)", "ts": "2026-12-18T01:09:20Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Developer productivity with AI", "ts": "2026-12-18T01:09:20Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:09:22Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:09:32Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:09:52Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:09:52Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:10:02Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-18T01:10:22Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-18T01:10:22Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:10:24Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:10:34Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-18T01:10:54Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-18T01:10:54Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:10:56Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:11:06Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:11:26Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:11:26Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:11:36Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-18T01:11:56Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-18T01:11:56Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:11:58Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:12:08Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:12:28Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:12:28Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:12:38Z"}
-{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-18T01:12:58Z"}
-{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-18T01:12:58Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:13:00Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:13:10Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:13:31Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:13:31Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:13:41Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-18T01:14:01Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-18T01:14:01Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:14:03Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:14:13Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:14:33Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:14:33Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:14:43Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:15:03Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:15:03Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:15:13Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:15:33Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:15:33Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:15:43Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:16:03Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:16:03Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:16:13Z"}
-{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-18T01:16:33Z"}
-{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-18T01:16:33Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:16:35Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:16:45Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:17:05Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:17:05Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:17:15Z"}
-{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-18T01:17:35Z"}
-{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T01:17:35Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:17:37Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:17:47Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:18:07Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:18:17Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:18:37Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:18:47Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T01:19:07Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 22/40, queue total 9, bank total 3", "ts": "2026-12-18T01:19:07Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T00:54:50Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T00:54:50Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T00:54:50Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T00:54:51Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:55:03Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:55:13Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:55:33Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:55:43Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:57:03Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:57:13Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:57:33Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:57:43Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:58:03Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:58:13Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:58:33Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:58:43Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:59:03Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:59:13Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:59:33Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T00:59:43Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:00:03Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:00:13Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:00:33Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:00:43Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:01:03Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:01:13Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:01:33Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:01:43Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:02:03Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:02:13Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 12, bank total 0", "ts": "2026-12-18T01:02:34Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 0 change pakde", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,109 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $21,144 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,225 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,537 bacha, 2/1k, instagram,tiktok", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $11,897 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $11,577 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $11,509 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $9,860 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $9,693 bacha, ⁦$1–$1.25⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $8,786 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $8,475 bacha, 0.30/1k, instagram,tiktok,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,274 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $8,130 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $6,877 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,133 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Arabic Clipping — $2,309 bacha, ⁦$0.40–$0.50⁩/1k, facebook,instagram,tiktok,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Canadian National Pickleball League — $2,266 bacha, 1.50/1k, instagram,tiktok,youtube [application required]", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClipLaunch — $1,863 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T01:02:43Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 22 naye, 21 bade-budget", "ts": "2026-12-18T01:02:43Z"}
+{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja: 5 campaigns (clip chat=owner)", "ts": "2026-12-18T01:02:44Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T01:02:46Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T01:02:48Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T01:02:48Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T01:02:48Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T01:02:48Z"}
+{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): Freelancing with AI agents", "ts": "2026-12-18T01:02:59Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:02:59Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:03:09Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:03:29Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:03:29Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:03:39Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:03:59Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:03:59Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:04:09Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:04:29Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Conversational AI tool makes it easier to learn wh", "ts": "2026-12-18T01:04:29Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Conversational AI tool makes it easier to learn wh", "ts": "2026-12-18T01:04:39Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:04:59Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:04:59Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:05:09Z"}
+{"type": "gate_bridge_stop", "id": "devto", "work": "devto", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T01:05:29Z"}
+{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Freelancing with AI agents", "ts": "2026-12-18T01:05:29Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-010530-freelanc", "ts": "2026-12-18T01:05:31Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-010536-freelanc", "ts": "2026-12-18T01:05:37Z"}
+{"type": "message", "id": "261218-010549-05a0", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): dev.to article: Freelancing with AI agents", "ok": true, "detail": "", "ts": "2026-12-18T01:05:49Z"}
+{"type": "ready_queue_pop", "id": "bluesky", "work": "bluesky", "detail": "pre-gated content instant publish (zero brains wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-18T01:05:49Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:05:49Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:05:59Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:06:19Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:06:19Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:06:29Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:06:50Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:06:50Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:07:00Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:07:20Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Conversational AI tool makes it easier to learn wh", "ts": "2026-12-18T01:07:20Z"}
+{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-18T01:07:31Z"}
+{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T01:08:18Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: Conversational AI tool makes it easier to learn what protein) - post BLOCK", "ts": "2026-12-18T01:08:18Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Conversational AI tool makes it easier to learn wh", "ts": "2026-12-18T01:08:18Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:08:18Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:08:18Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:08:28Z"}
+{"type": "gate_bridge_stop", "id": "bluesky", "work": "bluesky", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T01:08:48Z"}
+{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: Micro-Automation Tips: Small Scripts, Big Hours Saved", "ts": "2026-12-18T01:08:48Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vsnczowp2p (8/8 keywords, 550 chars)", "ts": "2026-12-18T01:08:51Z"}
+{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vsnczowp2p", "ts": "2026-12-18T01:08:51Z"}
+{"type": "message", "id": "261218-010851-eb7d", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: Micro-Automation Tips: Small Scripts, Big Hours Saved", "ok": true, "detail": "", "ts": "2026-12-18T01:08:52Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:08:52Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:09:02Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:09:22Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:09:22Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:09:32Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:09:52Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:09:52Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:10:02Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:10:22Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:10:22Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:10:32Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:10:52Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:10:52Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:11:02Z"}
+{"type": "gate_bridge_stop", "id": "mastodon", "work": "mastodon", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T01:11:22Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:11:22Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:11:32Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:11:52Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:11:52Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:12:02Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:12:22Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:12:22Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:12:32Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:12:52Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:12:52Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:13:02Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:13:22Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:13:22Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:13:32Z"}
+{"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T01:13:52Z"}
+{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): Zero-cost automation", "ts": "2026-12-18T01:13:52Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:13:52Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:14:02Z"}
+{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:14:22Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:14:22Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:14:32Z"}
+{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:14:52Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:14:52Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:15:02Z"}
+{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:15:22Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:15:22Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:15:32Z"}
+{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:15:52Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:15:52Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:16:02Z"}
+{"type": "gate_bridge_stop", "id": "hashnode", "work": "hashnode", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T01:16:22Z"}
+{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Zero-cost automation", "ts": "2026-12-18T01:16:22Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-18-011622-zer", "ts": "2026-12-18T01:16:24Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-18-011629-zer", "ts": "2026-12-18T01:16:30Z"}
+{"type": "message", "id": "261218-011642-5c49", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: Zero-cost automation", "ok": true, "detail": "", "ts": "2026-12-18T01:16:43Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-18T01:16:44Z"}
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-18T01:16:44Z"}
+{"type": "ready_queue_pop", "id": "telegram_channel", "work": "telegram_channel", "detail": "pre-gated content instant publish (zero brains wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T01:16:45Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:16:45Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:16:55Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:17:15Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:17:15Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:17:25Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:17:45Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:17:45Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:17:55Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:18:15Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:18:15Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:18:25Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:18:45Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:18:45Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:18:55Z"}
+{"type": "gate_bridge_stop", "id": "telegram_channel", "work": "telegram_channel", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T01:19:15Z"}
+{"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T01:19:15Z"}
+{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-18T01:19:15Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/63 (auth-wall, status-only ok)", "ts": "2026-12-18T01:19:18Z"}
+{"type": "platform_ok", "id": "telegram_channel", "work": "telegram_channel", "detail": "https://t.me/saanchitagents/63", "ts": "2026-12-18T01:19:18Z"}
+{"type": "message", "id": "261218-011918-02c0", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: 3 Automation Habits That Compound Like Interest", "ok": true, "detail": "", "ts": "2026-12-18T01:19:18Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:19:18Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:19:28Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:19:48Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:19:48Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:19:59Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:20:19Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:20:19Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:20:29Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:20:49Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:20:49Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:20:59Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:21:19Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:21:19Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:21:29Z"}
+{"type": "gate_bridge_stop", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T01:21:49Z"}
+{"type": "ready_queue_pop", "id": "telegraph", "work": "telegraph", "detail": "pre-gated content instant publish (zero brains wait): AI workflows", "ts": "2026-12-18T01:21:49Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:21:49Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:21:59Z"}
+{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:22:19Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:22:19Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:22:29Z"}
+{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:22:49Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:22:49Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:22:59Z"}
+{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:23:19Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:23:19Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:23:29Z"}
+{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:23:49Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:23:49Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:23:59Z"}
+{"type": "gate_bridge_stop", "id": "telegraph", "work": "telegraph", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T01:24:19Z"}
+{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: AI workflows", "ts": "2026-12-18T01:24:19Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/AI-workflows-12-18 (8/8 keywords, 2861 chars)", "ts": "2026-12-18T01:24:22Z"}
+{"type": "platform_ok", "id": "telegraph", "work": "telegraph", "detail": "https://telegra.ph/AI-workflows-12-18", "ts": "2026-12-18T01:24:22Z"}
+{"type": "message", "id": "261218-012422-3ed5", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegraph article: AI workflows", "ok": true, "detail": "", "ts": "2026-12-18T01:24:22Z"}
+{"type": "campaign_join", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:24:22Z"}
+{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:24:22Z"}
+{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:24:32Z"}
+{"type": "ready_queue_pop", "id": "wordpress", "work": "wordpress", "detail": "pre-gated content instant publish (zero brains wait): Creator economy", "ts": "2026-12-18T01:24:52Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:24:52Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T01:25:02Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:25:22Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:25:22Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T01:25:32Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:25:52Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:25:52Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T01:26:02Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:26:22Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:26:22Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Could There Be Just Six Months Before the AI Takeo", "ts": "2026-12-18T01:26:32Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T01:26:52Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:26:52Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: The AI Compass: Stop buying AI by price. Buy it by", "ts": "2026-12-18T01:27:02Z"}
+{"type": "runs", "id": "tick budget se kata (420s): wordpress — agli cycle me wahi se continue", "work": "tick budget se kata (420s): wordpress — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T01:27:48Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 10 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 10 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T01:27:48Z"}
+{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T01:27:49Z"}
