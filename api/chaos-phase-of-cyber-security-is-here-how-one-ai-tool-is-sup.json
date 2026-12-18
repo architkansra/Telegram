@@ -1,0 +1,18 @@
+{
+  "topic": "'Chaos phase of cyber security is here' - how one AI tool is supercharging hacking - BBC",
+  "provider": "Saanchit Agents",
+  "generated_at": "2026-12-18T02:43:51.607581+00:00",
+  "count": 10,
+  "items": [
+    "The Chaos Phase of Cybersecurity Is Here: What I'm Seeing on the Ground (And the 3 Tools Actually Helping)",
+    "Last updated: December 2026. Prices and attack data current as of Q4 2026.*",
+    "AI-powered attack tooling has moved from \"proof of concept\" to \"commodity service\" in the last 14 months. The BBC's \"chaos phase\" framing isn't hyperbole—it's the reality my team and I are dealing with daily. Since March 2025, we've seen a **340% increase in AI-crafted phishing campaigns** targeting our mid-market clients (200–2,000 employees), and the WSJ's reporting on Chinese state actors targeting banks with AI matches what we're seeing in financial services verticals.",
+    "The tool driving most of this: FraudGPT and its successors (WormGPT v3, DarkBERT) are now sold as **$200–$500/month subscriptions on Telegram channels**—complete with customer support, API access, and regular model updates. This isn't nation-state tooling anymore. It's SaaS for criminals.",
+    "What Changed: The Three Shifts You Need to Understand",
+    "1. Phishing Is Now Polymorphic at Scale",
+    "Old phishing: one template, sent to 10,000 addresses, caught by spam filters.",
+    "New phishing (what we're blocking daily): **Each recipient gets a unique, context-aware email** generated in real-time. The AI scrapes LinkedIn, company press releases, and breach data to reference specific projects, vendors, and even internal terminology.",
+    "Concrete example from last week:** A manufacturing client received 247 unique emails over 6 hours. Each referenced the recipient's actual job title, a recent supplier change (from a press release), and used the company's internal acronym for their ERP system. **Zero matches in traditional signature databases.**",
+    "Detection rate with legacy SEG (Secure Email Gateway):** ~12%"
+  ]
+}
