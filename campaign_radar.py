@@ -28,6 +28,7 @@ BANNER = "🎬🎬🎬 CLIP FACTORY 🎬🎬🎬"
 DIGEST_MAX = 5
 DIGEST_COOLDOWN_MIN = 180
 MIN_BUDGET_USD = 500.0
+MIN_SEND_SCORE = float(os.getenv("CAMPAIGN_MIN_SCORE", "5.0"))
 
 CR_JOIN = "https://contentrewards.com/c/campaigns/{}"
 
@@ -263,7 +264,7 @@ def _digest(camps: list[dict], extra: int) -> str:
         parts.append(f"{n}) {c['brand']}" + (f" — {c['title']}" if c["title"] else ""))
         parts.append(f"   💰 ${c['budget_left']:,.0f} bacha · {c['rate']}/1k · {plats}")
         if sc:
-            parts.append(f"   {sc.get('verdict', '')} SCORE {sc.get('score', '?')}/10 — {', '.join(sc.get('reasons', [])[:4])}")
+            parts.append(f"   {sc.get('verdict', '')} SCORE {sc.get('score') or 0}/10 — {', '.join(sc.get('reasons', [])[:4])}")
         parts.append(f"   🔗 {c['join_url']}")
         if c["sources"]:
             parts.append(f"   🎬 {c['sources'][0]}")
@@ -433,6 +434,8 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
             for cid, c in sorted(_recent.items(), key=lambda kv: kv[1].get("score") or 0, reverse=True)[:DIGEST_MAX * 2]:
                 if cid in skipped_ids:
                     continue
+                if (c.get("score") or 0) < MIN_SEND_SCORE:
+                    continue
                 rc = dict(c, platforms=c.get("platforms") or [])
                 if not _eligible(rc):
                     continue
@@ -450,6 +453,7 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
                 is_nudge = True
     for camp in all_new:
         camp["_score"] = score_campaign(camp)
+    eligible = [c for c in eligible if ((c.get("_score") or {}).get("score") or 0) >= MIN_SEND_SCORE]
     eligible.sort(key=lambda c: (c["_score"].get("score") or 0, c.get("budget_left") or 0), reverse=True)
     recent = state.get("recent") or {}
     for camp in all_new:
