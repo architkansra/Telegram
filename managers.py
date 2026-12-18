@@ -165,7 +165,7 @@ def _escalate_once(work: str, detail: str) -> None:
     errorbox.record_event("manager_escalate", work, detail)
 
 
-def run_manager(work: str, state: dict | None = None) -> dict:
+def run_manager(work: str, state: dict | None = None, deadline: float | None = None) -> dict:
     try:
         return _run_manager_inner(work, state)
     except Exception as exc:
