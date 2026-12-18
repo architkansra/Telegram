@@ -162,9 +162,22 @@ def _is_owner_press(query) -> bool:
     if user is None or getattr(user, "id", None) is None:
         return False
     try:
-        return int(user.id) in owners
+        if int(user.id) in owners:
+            return True
     except (TypeError, ValueError):
         return False
+    msg = getattr(query, "message", None)
+    chat_id = getattr(getattr(msg, "chat", None), "id", None)
+    if chat_id is not None:
+        try:
+            import router as router_mod
+
+            for lane in router_mod.LANES:
+                if int(chat_id) == int(router_mod.get_route(lane) or 0):
+                    return True
+        except Exception:
+            pass
+    return False
 
 
 async def _reject_stranger(update) -> None:
@@ -1345,6 +1358,11 @@ async def process_update(update: Update, bot) -> None:
                 f"malformed callback data: {str(query.data)[:80]}",
                 heal="button dobara dabao ya naya card maango (/pending)",
             )
+            return
+        if action in ("crjoin", "crskip"):
+            from types import SimpleNamespace
+
+            await on_button(update, SimpleNamespace(bot=bot))
             return
         await resolve_and_reply(query, action, proposal_id, bot)
     if update.pre_checkout_query:
