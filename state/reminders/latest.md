@@ -1,9 +1,9 @@
 # 🔔 REMINDER MANAGER — 2026-12-18
 
-Updated: 08:47 IST | Pending manual: 19 | Naye scan me: 20
+Updated: 09:00 IST | Pending manual: 19 | Naye scan me: 24
 
 - [key] medium: secret MEDIUM_TOKEN missing - add karo (since 2026-12-13, id: key:medium:MEDIUM_TOKEN)
-- [setup] affiliate_deals: setup/secret fail - brains ne approve nahi kiya (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) -  (since 2026-12-18, id: setup:affiliate_deals:brains ne approve nahi kiya (topic: microsoft says ai speaks)
+- [setup] managers: setup/secret fail - manager no_draft run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline' (since 2026-12-18, id: setup:managers:manager no_draft run fail: typeerror: run_manager() got an u)
 - [setup] wordpress: setup/secret fail - WordPress publish FAIL (API error) - agli run me retry
 Archive: drafts/wordpress/2026-12-17-233110-m (since 2026-12-17, id: setup:wordpress:wordpress publish fail (api error) - agli run me retry
 archi)
