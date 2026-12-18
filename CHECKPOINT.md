@@ -5362,3 +5362,17 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **NOTE:** Real posts tabhi honge jab `IG_DRY_RUN` / `YT_DRY_RUN` repo variables OFF honge — abhi dono ON hain, slot fail log hoga "dono platform dry-run/fail".
 
 **NEXT:** DRY_RUN flags off karke pehli real scheduled post dekhna; per-platform stagger + best-hour optimization (user se puchhna).
+
+## R278 — PER-PLATFORM STAGGER (YT = IG + 30 MIN)
+
+**User demand:** same clip IG aur YT pe same-minute na jaye — 30 min ka gap.
+
+**Change (`posting_schedule.py`):**
+- `_post_campaign_clip` ab IG-first: IG pass → `pending_yt` state me {brand, clip(slim), at=+30min, retries=0}, slot turant consume; IG fail → YT turant fallback (pehle jaisa)
+- `_flush_pending_yt` — har tick pe pending check: due → `yt_poster.post_video`; fail → 10 min baad retry, max 3 retries phir drop + error record; success → posted_today platforms "instagram+youtube" update, pending clear
+- Flush window-check se PEHLE chalta hai — 6 PM slot ka YT 6:30 PM pe window me hi jaata hai; bot down hone par bhi pending state-driven, agle run pe due hote hi post
+- `YT_STAGGER_MIN = 30`, `YT_RETRY_MAX = 3` constants
+
+**Tests:** compile ✅; offline 6/6 — IG post + YT pending, due se pehle hold, 30 min baad flush success (platforms instagram+youtube), YT fail → 10 min retry → success, pending clear.
+
+**NOTE:** DRY_RUN ON hone par bhi stagger flow chalta hai — IG dry-run "pass" maana jata hai posters me, to YT bhi 30 min baad dry-run try karega.

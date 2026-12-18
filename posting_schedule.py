@@ -2,7 +2,7 @@
 
 Rules (user-defined):
   - Posting window: 15:00-19:00 IST, 4 slots (15,16,17,18 baje)
-  - Har slot me agle batch ke campaign ka 1 video post (IG+YT, platform guard se)
+  - Har slot me agle batch ke campaign ka 1 video post (IG pehle, YT 30 min staggered — same-minute duplicate flag se bachav)
   - Har campaign ko din me max 1 video
   - Day 1: campaigns 1-4, Day 2: 5-8 ... sab cover → pointer restart (naye joined aage jude rehte hain)
   - 7 PM ke baad: posting OFF — sirf NEXT-DAY PREP (clips ready rakho)
@@ -22,6 +22,8 @@ SCHEDULE_PATH = os.path.join(config.STATE_DIR, "posting_schedule.json")
 SLOTS_IST = (15, 16, 17, 18)
 WINDOW_END = 19
 BATCH_SIZE = 4
+YT_STAGGER_MIN = 30
+YT_RETRY_MAX = 3
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -117,6 +119,11 @@ async def tick(bot=None) -> dict:
         _save(state)
         await instant_commit()
 
+    if state.get("pending_yt"):
+        await _flush_pending_yt(state, errorbox)
+        _save(state)
+        await instant_commit()
+
     if now.hour >= WINDOW_END or now.hour < SLOTS_IST[0]:
         await _prep_next_day(state, queue, errorbox)
         return {"action": "prep", "slots_posted": state.get("slots_posted", 0)}
@@ -182,7 +189,11 @@ async def _prep_next_day(state: dict, queue: list[dict], errorbox) -> None:
 
 
 async def _post_campaign_clip(brand: str, state: dict, bot=None) -> dict:
-    """Batch campaign ka ready clip post karo (platform guard posters me hai)."""
+    """Batch campaign ka ready clip post karo — IG pehle, YT 30 min staggered.
+
+    Platform guard posters me hai (DRY_RUN/DANGER). IG fail → YT turant (fallback);
+    IG pass → YT pending_yt me 30 min ke liye schedule, agli ticks pe flush.
+    """
     import clip_pipeline
 
     clips = [c for c in clip_pipeline.ready_clips(limit=50) if c.get("campaign", "").lower() == brand.lower()]
@@ -194,25 +205,76 @@ async def _post_campaign_clip(brand: str, state: dict, bot=None) -> dict:
         if not clips:
             return {"posted": False, "reason": "clip bana par manifest me nahi mila"}
     clip = clips[-1]
-    posted, platforms, links = False, [], {}
+    slim_clip = {k: clip[k] for k in ("campaign", "out", "last_link", "title", "description", "hashtags") if clip.get(k) is not None}
+    posted_ig = False
     try:
         import ig_poster
 
-        if await ig_poster.post_reel(clip):
-            posted = True
-            platforms.append("instagram")
-            links["instagram"] = clip.get("last_link", "")
+        posted_ig = await ig_poster.post_reel(clip)
     except Exception:
-        pass
+        posted_ig = False
+    if posted_ig:
+        state["pending_yt"] = {
+            "brand": brand,
+            "clip": slim_clip,
+            "at": (_now_ist() + timedelta(minutes=YT_STAGGER_MIN)).isoformat(),
+            "retries": 0,
+        }
+        return {
+            "posted": True,
+            "platforms": "instagram",
+            "links": {"instagram": clip.get("last_link", "")},
+            "staggered_yt": YT_STAGGER_MIN,
+        }
     try:
         import yt_poster
 
         if await yt_poster.post_video(clip):
-            posted = True
-            platforms.append("youtube")
-            links["youtube"] = clip.get("last_link", "")
+            return {"posted": True, "platforms": "youtube", "links": {"youtube": clip.get("last_link", "")}}
     except Exception:
         pass
-    if not posted:
-        return {"posted": False, "reason": "dono platform dry-run/fail (DRY_RUN flags check karo)"}
-    return {"posted": True, "platforms": "+".join(platforms), "links": links}
+    return {"posted": False, "reason": "dono platform dry-run/fail (DRY_RUN flags check karo)"}
+
+
+async def _flush_pending_yt(state: dict, errorbox) -> None:
+    """Staggered YT post: due hone par post, fail → 10 min baad retry (max 3)."""
+    pending = state.get("pending_yt")
+    if not pending:
+        return
+    try:
+        due = datetime.fromisoformat(pending["at"])
+    except Exception:
+        state["pending_yt"] = None
+        return
+    if _now_ist() < due:
+        return
+    brand = pending.get("brand", "?")
+    clip = pending.get("clip") or {}
+    posted = False
+    try:
+        import yt_poster
+
+        posted = await yt_poster.post_video(clip)
+    except Exception:
+        posted = False
+    if posted:
+        rec = state.setdefault("posted_today", {}).setdefault(brand, {})
+        rec["platforms"] = "+".join(sorted(set(rec.get("platforms", "instagram").split("+")) | {"youtube"}))
+        rec.setdefault("links", {})["youtube"] = clip.get("last_link", "")
+        errorbox.record_event(
+            "schedule_stagger", "posting_schedule",
+            f"YT staggered post done: {brand} (IG ke {YT_STAGGER_MIN} min baad)",
+        )
+        state["pending_yt"] = None
+        return
+    retries = int(pending.get("retries", 0)) + 1
+    if retries >= YT_RETRY_MAX:
+        errorbox.record_error(
+            "posting_schedule",
+            f"staggered YT drop: {brand} — {YT_RETRY_MAX} retries fail",
+            heal="agle slot ka fresh try hoga",
+        )
+        state["pending_yt"] = None
+        return
+    pending["retries"] = retries
+    pending["at"] = (_now_ist() + timedelta(minutes=10)).isoformat()
