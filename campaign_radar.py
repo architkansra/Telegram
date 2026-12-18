@@ -391,6 +391,31 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
     for camp in all_new:
         _save_rules_file(camp)
     eligible = [c for c in all_new if _eligible(c)]
+    # R291 JOIN NUDGE: koi naya campaign nahi, par joined bhi ZERO — top recent
+    # campaigns ka reminder digest (live ✅ buttons ke saath) dobara bhejo.
+    is_nudge = False
+    if not eligible:
+        try:
+            with open(JOINED_PATH, encoding="utf-8") as _fh:
+                _joined = sum(1 for _ln in _fh if _ln.strip())
+        except OSError:
+            _joined = 0
+        if _joined == 0 and recent:
+            picks = []
+            for cid, c in sorted(recent.items(), key=lambda kv: kv[1].get("score") or 0, reverse=True)[:DIGEST_MAX]:
+                rc = dict(c, platforms=c.get("platforms") or [])
+                if not _eligible(rc):
+                    continue
+                picks.append(
+                    dict(
+                        rc,
+                        id=cid,
+                        _score={"score": c.get("score"), "verdict": c.get("verdict", "")},
+                    )
+                )
+            if picks:
+                eligible = picks
+                is_nudge = True
     for camp in all_new:
         camp["_score"] = score_campaign(camp)
     eligible.sort(key=lambda c: (c["_score"]["score"], c["budget_left"]), reverse=True)
@@ -427,13 +452,27 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
             except Exception:
                 cooldown_ok = True
         if cooldown_ok:
+            pass
+        elif is_nudge:
+            # nudge apna chhota cooldown use karta hai — joins zero ho to jaldi yaad dilao
+            try:
+                age_min = (datetime.now(timezone.utc) - datetime.fromisoformat(last_digest)).total_seconds() / 60
+                cooldown_ok = age_min >= 120
+            except Exception:
+                cooldown_ok = True
+        if cooldown_ok:
             digest = _digest(eligible[:DIGEST_MAX], max(0, len(eligible) - DIGEST_MAX))
+            if is_nudge:
+                digest = (
+                    "🔁 REMINDER — abhi tak ZERO joins hue. Ye top picks hain: "
+                    "pehle link kholo, site pe JOIN karo, phir wapas aake ✅ dabao.\n\n" + digest
+                )
             keyboard = _keyboard(eligible[:DIGEST_MAX])
             try:
                 await bot.send_message(chat_id=target_chat, text=digest, reply_markup=keyboard)
                 sent = len(eligible[:DIGEST_MAX])
                 state["last_digest_ts"] = datetime.now(timezone.utc).isoformat()
-                _record(f"digest bheja: {sent} campaigns (clip chat={'alag' if clip_chat else 'owner'})")
+                _record(f"digest bheja: {sent} campaigns ({'NUDGE — joins zero' if is_nudge else 'naye'}; clip chat={'alag' if clip_chat else 'owner'})")
             except Exception as exc:
                 _record(f"digest send fail: {type(exc).__name__}: {str(exc)[:80]}", error=True)
     state["seen"] = seen
