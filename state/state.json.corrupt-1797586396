@@ -1,0 +1,29 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+  "last_run": {},
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Bill C-22's passage is a generational mistake",
+    "until": 1797604271.075868,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-18 09:32",
+    "spent": 0,
+    "queue_posts": 0,
+    "bank_posts": 5
+  },
+  "posting_pause": false,
+  "initial_fill_done": true,
+  "topic_blocklist": {
+    "proceedings-of-sukharakshak-ai-workshop-cum-training-at-uas-": 1797585758.866679
+  }
+}
