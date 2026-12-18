@@ -138,9 +138,13 @@ async def verify() -> dict:
         if accounts.get("error"):
             result["pages_error"] = accounts["error"].get("message", "?")[:160]
         if not ig_id:
-            result["error"] = (
-                f"kisi FB page se IG Business account linked nahi mila (pages: {page_names or 'koi nahi / pages_show_list scope nahi'})"
-            )
+            if page_names:
+                reason = f"pages mile: {page_names} — inme se kisi se IG Business linked nahi"
+            else:
+                reason = "token me koi FB page nahi aaya — pages_show_list scope ya Page opt-in missing"
+            if accounts.get("error"):
+                reason += f" | API error: {accounts['error'].get('message', '?')[:120]}"
+            result["error"] = f"kisi FB page se IG Business account linked nahi mila ({reason})"
             _report(result)
             return result
         result["ig_user_id"] = ig_id

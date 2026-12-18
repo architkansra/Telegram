@@ -5376,3 +5376,11 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Tests:** compile ✅; offline 6/6 — IG post + YT pending, due se pehle hold, 30 min baad flush success (platforms instagram+youtube), YT fail → 10 min retry → success, pending clear.
 
 **NOTE:** DRY_RUN ON hone par bhi stagger flow chalta hai — IG dry-run "pass" maana jata hai posters me, to YT bhi 30 min baad dry-run try karega.
+
+## R279 — IG VERIFY FAIL DIAGNOSTIC (pages: koi nahi)
+
+**Evidence:** state/errors.jsonl — ig_poster verify fail 08:30Z: "pages: koi nahi / pages_show_list scope nahi". Purana message ambiguous tha (0 pages vs API error vs IG-link missing — teeno me same text).
+
+**Fix:** error detail ab 3-way distinguish karta hai — (1) pages mile par IG Business linked nahi, (2) token me koi page nahi aaya (scope/opt-in issue), (3) Graph API error ka exact message. Agli fail me root cause seedha error log me.
+
+**User-side pending:** naye Reel Bazar Bot token me pages access nahi aaya — Playground re-auth me scopes (pages_show_list, instagram_basic, instagram_content_publish, business_management) + login dialog me "Opt in to all Pages" confirm karna hoga.
