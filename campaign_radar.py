@@ -471,7 +471,7 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
         import router as router_mod
 
         route = router_mod.get_route("clips")
-        router_chat = route.get("chat_id") if route else None
+        router_chat = int(route) if route else None
     except Exception:
         router_chat = None
     target_chat = clip_chat or router_chat or chat_id

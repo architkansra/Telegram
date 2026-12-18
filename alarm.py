@@ -159,8 +159,7 @@ async def tick(bot=None) -> int:
             continue
         chat_id = alarm.get("chat_id") or 0
         if not chat_id:
-            route = router.get_route("manual") or {}
-            chat_id = route.get("chat_id") or 0
+            chat_id = int(router.get_route("manual") or 0)
         text = f"🚨🚨 ALARM ({aid}) — ring #{alarm.get('rings', 0) + 1}\n\n{alarm.get('text', '')}\n\n🔕 Band karne ke liye: /alarmoff"
         try:
             if chat_id:
