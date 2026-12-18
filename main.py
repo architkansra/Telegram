@@ -1280,6 +1280,8 @@ def _stranger_allow(update) -> bool:
         entry.update({"date": today, "n": 0})
     if int(entry.get("n", 0)) >= STRANGER_MSG_CAP:
         state_store.save(state)
+        import errorbox
+
         errorbox.record_event(
             "security", "stranger_rate_limited", f"chat {chat.id} ne aaj ka {STRANGER_MSG_CAP}-msg cap khatam kiya"
         )
