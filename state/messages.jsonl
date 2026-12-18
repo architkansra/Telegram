@@ -1,3 +1,9 @@
+<<<<<<< Updated upstream
+=======
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: 'Chaos phase of cyber security is here' - how one AI tool is) - post BLOCK", "ts": "2026-12-18T05:59:32Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: 'Chaos phase of cyber security is here' - how one ", "ts": "2026-12-18T05:59:32Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): 'Chaos phase of cyber security is here' - how one ", "ts": "2026-12-18T05:59:32Z"}
+>>>>>>> Stashed changes
 {"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T05:59:32Z"}
 {"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: HSBC prevents AI agents from accessing customer ac - 6h window, sab content works isko use karenge", "ts": "2026-12-18T05:59:32Z"}
 {"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T05:59:53Z"}
@@ -311,6 +317,7 @@
 {"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T07:57:21Z"}
 {"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-18T07:57:21Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 0, bank total 7", "ts": "2026-12-18T07:57:21Z"}
+<<<<<<< Updated upstream
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T07:58:04Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T07:58:04Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T07:58:04Z"}
@@ -380,3 +387,17 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Anthropic releases hundreds of AI biology ‘conject", "ts": "2026-12-18T08:17:08Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Anthropic releases hundreds of AI biology ‘conject", "ts": "2026-12-18T08:17:18Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 19/40, queue total 7, bank total 5", "ts": "2026-12-18T08:17:38Z"}
+=======
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T08:17:57Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T08:17:57Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T08:17:57Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T08:17:57Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5560 -> 5560 chars)", "ts": "2026-12-18T08:20:21Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T08:28:22Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4990 -> 4421 chars)", "ts": "2026-12-18T08:28:22Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T08:28:26Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T08:29:04Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T08:29:10Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T08:29:53Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 0, bank total 5", "ts": "2026-12-18T08:29:57Z"}
+>>>>>>> Stashed changes

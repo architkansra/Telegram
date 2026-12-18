@@ -24,9 +24,15 @@
     ]
   },
   "warmup": {
+<<<<<<< Updated upstream
     "last_run": "2026-12-18 08:17",
     "spent": 19,
     "queue_posts": 7,
+=======
+    "last_run": "2026-12-18 08:29",
+    "spent": 0,
+    "queue_posts": 0,
+>>>>>>> Stashed changes
     "bank_posts": 5
   },
   "posting_pause": false,
