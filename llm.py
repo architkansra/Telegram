@@ -572,6 +572,73 @@ def _template_brain(messages: list, temperature: float = 0.8, max_tokens: int = 
     return f"{opener} {hook} — isko samajhne ka sabse seedha tareeka ye hai. {body} {closer}"
 
 
+_PREWARM_STATE = {"running": False, "done": False}
+_PREWARM_TOP = ("gemma3:4b", "qwen2.5:3b")
+
+
+async def _prewarm_offline() -> None:
+    """R287c: PROACTIVE pre-warm — online brains girte hi background me smartest offline models
+    download hona shuru (sorted). Jab offline ki zaroorat pade, model cached milta hai — zero wait.
+    Partial download resume hota hai (ollama auto-resume, curl -C -)."""
+    if _PREWARM_STATE["running"] or _PREWARM_STATE["done"]:
+        return
+    _PREWARM_STATE["running"] = True
+    try:
+        import errorbox
+
+        async def _bg(cmd: str, timeout_s: int = 900) -> bool:
+            try:
+                proc = await asyncio.create_subprocess_exec(
+                    "bash", "-c", cmd,
+                    stdout=asyncio.subprocess.DEVNULL,
+                    stderr=asyncio.subprocess.DEVNULL,
+                    start_new_session=True,
+                )
+                return await asyncio.wait_for(proc.wait(), timeout=timeout_s) == 0
+            except Exception:
+                return False
+
+        import shutil as _shutil
+
+        for model in _PREWARM_TOP:
+            mk = f"ollama:{model}"
+            if not _cooldown_ok(mk):
+                continue
+            if not _shutil.which("ollama"):
+                if not await _bg("curl -fsSL https://ollama.com/install.sh | sh", 600):
+                    break
+            try:
+                async with httpx.AsyncClient(timeout=3) as c:
+                    await c.get("http://127.0.0.1:11434/")
+            except Exception:
+                await _bg("ollama serve & sleep 4", 30)
+            if await _bg(f"ollama pull {model}"):
+                errorbox.record_event("offline_prewarm", "ollama", f"{model} cached — offline tank ready")
+            else:
+                _BRAIN_COOLDOWN[mk] = time.time() + 1800
+                _save_cooldowns()
+        top_gguf = _GGUF_POOL[0]
+        gpath = os.path.join(_GGUF_DIR, f"{top_gguf[0]}.gguf")
+        if not os.path.exists(gpath) and _cooldown_ok(f"gguf:{top_gguf[0]}"):
+            os.makedirs(_GGUF_DIR, exist_ok=True)
+            if await _bg(f"curl -fSL -C - --retry 1 -o {gpath} '{top_gguf[1]}'"):
+                errorbox.record_event("offline_prewarm", "llama_cpp", f"{top_gguf[0]} gguf cached")
+        _PREWARM_STATE["done"] = True
+    except Exception:
+        pass
+    finally:
+        _PREWARM_STATE["running"] = False
+
+
+def _spawn_prewarm() -> None:
+    if _PREWARM_STATE["running"] or _PREWARM_STATE["done"]:
+        return
+    try:
+        asyncio.get_running_loop().create_task(_prewarm_offline())
+    except Exception:
+        pass
+
+
 _DEAD_MODELS_FILE = os.path.join(str(getattr(config, "STATE_DIR", "state")), "dead_models.json")
 _DEAD_MODELS: dict = {}
 _MODEL_DEAD_S = 24 * 3600
@@ -1936,6 +2003,7 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         if text:
             return text
     if _reserve_needed():
+        _spawn_prewarm()  # R287c: online tank low — background me smartest offline models download
         for res_name in _RESERVE_BRAINS:
             try:
                 if res_name == "kilo":
