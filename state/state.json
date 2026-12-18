@@ -34,12 +34,13 @@
     "goodbye-electron-native-desktop-and-web-on-rune": 1797613563.047868,
     "unshredding-the-epstein-files": 1797613593.7028122,
     "the-hacker-news-community-in-your-city": 1797613615.9446883,
-    "nomodem-lte-on-a-5-esp32-s3-no-modem-chip-no-sim-card": 1797613647.8268628
+    "nomodem-lte-on-a-5-esp32-s3-no-modem-chip-no-sim-card": 1797613647.8268628,
+    "leading-google-ai-researcher-resigns-warning-of-ai-chernobyl": 1797624405.0940678
   },
   "warmup": {
-    "last_run": "2026-12-18 18:39",
-    "spent": 0,
-    "queue_posts": 6,
+    "last_run": "2026-12-18 20:13",
+    "spent": 13,
+    "queue_posts": 13,
     "bank_posts": 0
   },
   "posting_pause": false,
