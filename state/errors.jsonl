@@ -1,3 +1,11 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "stars_paid_media", "detail": "live manager: repeat-flag 2x (garbled) - brains ke bina auto-delete", "heal": "garbled post delete - repeat escalation", "ts": "2026-12-17T22:39:53Z"}
+{"type": "error", "work": "suggestion_manager", "detail": "council down (sab brains empty) - is round suggestion nahi bana", "heal": "circuit breaker 5 min me auto-retry karega", "ts": "2026-12-17T22:40:23Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-17T22:40:46Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-17T22:40:46Z"}
+{"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T22:40:53Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T22:40:53Z"}
 {"type": "error", "work": "ig_poster", "detail": "verify fail: kisi FB page se IG Business account linked nahi mila", "heal": "token regenerate ya permissions re-check — agli run me dobara", "ts": "2026-12-17T22:40:55Z"}
 {"type": "error", "work": "yt_poster", "detail": "verify fail: Request had insufficient authentication scopes.", "heal": "refresh token/client creds re-check — agli run me dobara", "ts": "2026-12-17T22:40:56Z"}
@@ -387,6 +395,7 @@
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T00:07:14Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-18T00:07:20Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T00:10:07Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-18T00:10:42Z"}
 {"type": "error", "work": "social", "detail": "3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: How SynthID hides a watermark in AI text (and why it skips c", "heal": "agle cycle me fresh topic + fresh draft auto-try hoga", "ts": "2026-12-18T00:12:32Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-18T00:14:40Z"}
@@ -398,3 +407,11 @@
 {"type": "error", "work": "nostr_post", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete code snippet (cut off mid‑import: \"from transfo\") – the workflow is not fully presented; Research details are vague (e.g., no exact paper c - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T00:32:12Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_BssXFjiB57", "heal": "agle run me auto-retry", "ts": "2026-12-18T00:34:55Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-18-003513-developer-productivity-with-ai.md", "heal": "", "ts": "2026-12-18T00:35:14Z"}
+=======
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-18T00:18:33Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-18T00:22:42Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-18T00:29:55Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-18T00:36:37Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-18T00:36:41Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: HSBC prevents AI agents from accessing customer accounts - T) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T00:37:39Z"}
+>>>>>>> Stashed changes
