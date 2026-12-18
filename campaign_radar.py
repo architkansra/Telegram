@@ -404,9 +404,10 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
         except OSError:
             _joined = 0
         skipped_ids = set((state.get("skipped") or {}).keys())
-        if _joined == 0 and recent:
+        _recent = state.get("recent") or {}
+        if _joined == 0 and _recent:
             picks = []
-            for cid, c in sorted(recent.items(), key=lambda kv: kv[1].get("score") or 0, reverse=True)[:DIGEST_MAX * 2]:
+            for cid, c in sorted(_recent.items(), key=lambda kv: kv[1].get("score") or 0, reverse=True)[:DIGEST_MAX * 2]:
                 if cid in skipped_ids:
                     continue
                 rc = dict(c, platforms=c.get("platforms") or [])
