@@ -1,34 +1,3 @@
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T20:26:10Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-18T20:26:11Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-18T20:26:11Z"}
-{"type": "ready_queue_pop", "id": "telegram_channel", "work": "telegram_channel", "detail": "pre-gated content instant publish (zero brains wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T20:26:11Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T20:26:11Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T20:26:11Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T20:26:11Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T20:26:11Z"}
-{"type": "tech_brief", "id": "distill", "work": "distill", "detail": "daily tech brief update (468 chars) — offline brains aaj ke tech se aware", "ts": "2026-12-18T20:26:12Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI makes it cheaper to go global. Politics makes i", "ts": "2026-12-18T20:26:13Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI makes it cheaper to go global. Politics makes i", "ts": "2026-12-18T20:26:23Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T20:26:43Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: 1Password autofill leaked name, email and partial ", "ts": "2026-12-18T20:26:44Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: 1Password autofill leaked name, email and partial ", "ts": "2026-12-18T20:26:54Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T20:27:14Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:27:14Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:27:25Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T20:27:45Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Anna's Archive Torrent Swarm Triage", "ts": "2026-12-18T20:27:45Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Anna's Archive Torrent Swarm Triage", "ts": "2026-12-18T20:27:55Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T20:28:16Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: is there a post credit scene in doomsday", "ts": "2026-12-18T20:28:16Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: is there a post credit scene in doomsday", "ts": "2026-12-18T20:28:26Z"}
-{"type": "gate_bridge_stop", "id": "telegram_channel", "work": "telegram_channel", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T20:28:46Z"}
-{"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T20:28:46Z"}
-{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-18T20:28:47Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/71 (auth-wall, status-only ok)", "ts": "2026-12-18T20:28:50Z"}
-{"type": "platform_ok", "id": "telegram_channel", "work": "telegram_channel", "detail": "https://t.me/saanchitagents/71", "ts": "2026-12-18T20:28:50Z"}
-{"type": "message", "id": "261218-202850-0a6c", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: 3 Automation Habits That Compound Like Interest", "ok": true, "detail": "", "ts": "2026-12-18T20:28:51Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI makes it cheaper to go global. Politics makes i", "ts": "2026-12-18T20:28:51Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI makes it cheaper to go global. Politics makes i", "ts": "2026-12-18T20:29:01Z"}
 {"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T20:29:22Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: 1Password autofill leaked name, email and partial ", "ts": "2026-12-18T20:29:22Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: 1Password autofill leaked name, email and partial ", "ts": "2026-12-18T20:29:32Z"}
@@ -398,3 +367,34 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:03:44Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:03:54Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T22:04:14Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T22:04:56Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T22:04:56Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:04:56Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:04:56Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:05:13Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:05:23Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:05:44Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:05:54Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:06:14Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:06:25Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:06:45Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:06:55Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:07:16Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:07:26Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:07:47Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:07:57Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:08:17Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:08:28Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:08:48Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:08:58Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:09:19Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:09:29Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:09:50Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:10:00Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:10:20Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:10:31Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:10:51Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:11:01Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:11:22Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:11:32Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T22:11:52Z"}
