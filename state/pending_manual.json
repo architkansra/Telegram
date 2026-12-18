@@ -102,7 +102,7 @@
       "title": "[live:stars_paid_media] Replace the garbled content with a clear, human-written message relevant to the campaign topic.",
       "category": "fix_order",
       "since": "2026-12-17T22:34:01Z",
-      "last_reminded": 1797546878.6614702,
+      "last_reminded": 1797637286.8486133,
       "status": "open",
       "last_seen": "2026-12-17T23:45:28Z"
     },
@@ -111,7 +111,7 @@
       "title": "[live:star_subscriptions] Re-publish with actual Telegram post content rendered, not raw embed script",
       "category": "fix_order",
       "since": "2026-12-17T22:33:51Z",
-      "last_reminded": 1797546878.6614702,
+      "last_reminded": 1797637286.8486133,
       "status": "open",
       "last_seen": "2026-12-17T23:45:16Z"
     },
@@ -120,7 +120,7 @@
       "title": "[devto] last post ka link dead/mismatch (HTTP 404) - post delete ya fix + repost karo",
       "category": "other",
       "since": "2026-12-17T22:33:37Z",
-      "last_reminded": 1797546878.6614702,
+      "last_reminded": 1797637286.8486133,
       "status": "open",
       "last_seen": "2026-12-17T22:55:34Z"
     },
@@ -129,7 +129,7 @@
       "title": "[live:suggested_posts] delete this post immediately as it duplicates content already published elsewhere in the system",
       "category": "fix_order",
       "since": "2026-12-17T18:23:53Z",
-      "last_reminded": 1797546878.6614702,
+      "last_reminded": 1797637286.8486133,
       "status": "open",
       "last_seen": "2026-12-17T23:51:30Z"
     },
@@ -382,6 +382,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-18T20:51:13Z",
-  "last_digest": 1797623862.4887443
+  "updated": "2026-12-18T23:41:26Z",
+  "last_digest": 1797637286.8480504
 }
