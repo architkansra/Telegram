@@ -1969,6 +1969,16 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
             "Readers should feel a human expert wrote it."
         ),
     )
+    # R290 DISTILL: lessons + tech brief inject — offline brain ko roz naya syllabus
+    if not system:
+        try:
+            import distill
+
+            kb = distill.knowledge_block()
+            if kb:
+                system_line = f"{system_line}\n\n{kb}"
+        except Exception:
+            pass
     messages = [
         {"role": "system", "content": system_line},
         {"role": "user", "content": prompt},
@@ -2400,6 +2410,14 @@ async def final_post_gate(content: str, work_label: str, brief: str = "") -> tup
 
         errorbox.record_error("consensus_gate", f"{type(exc).__name__}: {str(exc)[:120]}", heal="gate fail-safe approve - agli cycle dobara review")
         return True, "", False
+    if approve:
+        # R290 DISTILL: gate-pass winner capture — offline brains isi se seekhte hain
+        try:
+            import distill
+
+            distill.record_pair(work_label, content, "gate_pass")
+        except Exception:
+            pass
     return approve, issues, healthy
 
 

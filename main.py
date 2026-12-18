@@ -1629,6 +1629,15 @@ async def run_once() -> None:
         logging.exception("skill evolve fail")
         errorbox.record_error("skillopt", f"evolve tick fail: {type(exc).__name__}: {str(exc)[:100]}")
     try:
+        import asyncio as _asyncio2
+
+        import distill as _distill
+
+        _asyncio2.get_event_loop().create_task(_distill.tick())
+    except Exception as exc:
+        logging.exception("distill tick fail")
+        errorbox.record_error("distill", f"tick fail: {type(exc).__name__}: {str(exc)[:100]}")
+    try:
         import ig_poster
 
         last_ig = state.get("last_ig_verify", 0) or 0
