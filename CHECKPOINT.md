@@ -5421,3 +5421,21 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Fix applied:** `_QUOTA_STATUSES` me **404 add** — dead endpoint ab 6h quarantine (pehle 5-min retry loop me tha, har run time waste). Tests: 404→6h ✅, 429→30min ✅.
 
 **Manual (user):** naye free API keys (groq/gemini AI studio) secrets me — 402/403 wale brains ke replacement.
+
+## R282 — DEAD BRAINS REMOVED FROM ROTATION (net-confirmed)
+
+**User demand:** jo brains paisa maang rahe (402) aur jinme key revoked (401/403) — rotation se hatao; net pe deep-check karke confirm karo koi aur reason toh nahi.
+
+**Net verification:**
+- **Sarvam 402** — docs.sarvam.ai: one-time trial credit, NO free tier; "402 = balance empty, no retry will clear it" → PERMANENT
+- **Ollama 402** — Nov 2026 me free cloud tier band; free plan → pay-as-you-go → PERMANENT
+- **ModelScope 403** — international keys ko "account does not have access to this model" — region/plan wall → PERMANENT (retry se nahi hatega)
+- **Cloudflare 410** — model retire ho chuka 20 Nov 2026 (awesome-free-ai-apis changelog) → DEAD
+
+**Removed from `_ROTATION` (16 brains):** sambanova, deepseek, jina, ollama, freeai, synap (402); modelscope, modelscope_kimi, apillmfree, apiaifree, vaaya, gonka (403); moondream (401); cloudflare (410 retired); dream (404 endpoint gone); sarvam (402).
+
+**Naya rotation (13):** openrouter, cohere, zai, plugsky, ovh, pollinations, typhoon, zen, llm7, blockrun, anyapi, electronhub, router9 — sab live/resurrectable. Reserve banks bhi clean. Adapters code me intact — naya key dalte hi wapas jod sakte hain.
+
+**Tests:** compile ✅; rotation me koi dead brain nahi, reserve clean, sab adapters registered ✅.
+
+**Note:** 429 wale (groq/gemini/nim daily-reset) rotation se NAHI hataye — wo kal wapas aayenge.

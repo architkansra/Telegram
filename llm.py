@@ -1107,32 +1107,20 @@ async def _sarvam(messages: list, temperature: float, max_tokens: int) -> str:
 
 
 _ROTATION = (
+    # R282: 402/403/401 brains removed — net-confirmed dead (Sarvam no-free-tier 402,
+    # Ollama free cloud tier killed Nov 2026, ModelScope intl 403 region wall,
+    # Cloudflare model retired Nov 2026). Adapters intact — key dalte hi wapas jod sakte hain.
     "openrouter",
-    "cloudflare",
-    "sambanova",
     "cohere",
     "zai",
-    "deepseek",
-    "jina",
-    "ollama",
     "plugsky",
     "ovh",
     "pollinations",
     "typhoon",
-    "modelscope",
-    "modelscope_kimi",
     "zen",
     "llm7",
-    "apillmfree",
     "blockrun",
-    "apiaifree",
-    "vaaya",
-    "gonka",
-    "synap",
     "anyapi",
-    "dream",
-    "moondream",
-    "freeai",
     "electronhub",
     "router9",
 )
@@ -1202,8 +1190,8 @@ _VOTERS = (
     "dream", "moondream", "freeai", "electronhub", "router9",
 )
 
-_RESERVE_BRAINS = ("kilo", "sarvam", "apillmfree", "pollinations", "llm7", "blockrun", "apiaifree", "vaaya")  # R221b: 8-brain reserve — 7 no-key-capable (vaaya dormant, key dalte hi live)
-_RESERVE_BANK_2 = ("gonka", "synap", "anyapi", "dream", "moondream", "freeai", "electronhub", "router9")  # R239: CSV brains ka SECOND reserve bank — primary reserve ke baad fire hota hai (force=True)
+_RESERVE_BRAINS = ("kilo", "pollinations", "llm7", "blockrun")  # R282: sirf live/resurrectable — 402/403 wale removed
+_RESERVE_BANK_2 = ("anyapi", "electronhub", "router9")  # R239: CSV brains — R282 me 402/401 wale hataye
 
 
 def _reserve_needed() -> bool:
