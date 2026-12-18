@@ -1,21 +1,3 @@
-{"type": "error", "work": "watchdog", "detail": "bot 2h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-17T20:32:10Z"}
-{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-17T22:09:35Z"}
-{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-17T22:19:54Z"}
-{"type": "error", "work": "report", "detail": "overdue: 4h se nahi chala (interval 3600s)", "heal": "timer reset", "ts": "2026-12-17T22:19:54Z"}
-{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-17T22:19:54Z"}
-{"type": "error", "work": "runs", "detail": "heartbeat gap 4h - beech ke runs miss/cancel hue", "heal": "Actions queue/limits check karo", "ts": "2026-12-17T22:19:54Z"}
-{"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T22:20:00Z"}
-{"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T22:20:00Z"}
-{"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-17T22:20:00Z"}
-{"type": "error", "work": "ig_poster", "detail": "verify fail: kisi FB page se IG Business account linked nahi mila", "heal": "token regenerate ya permissions re-check — agli run me dobara", "ts": "2026-12-17T22:20:05Z"}
-{"type": "error", "work": "yt_poster", "detail": "verify fail: Request had insufficient authentication scopes.", "heal": "refresh token/client creds re-check — agli run me dobara", "ts": "2026-12-17T22:20:05Z"}
-{"type": "error", "work": "itchio", "detail": "my-games fail: HTTP 404", "heal": "ITCHIO_API_KEY check karo - agli cycle retry", "ts": "2026-12-17T22:25:57Z"}
-{"type": "error", "work": "apify", "detail": "Apify approved, par publish nahi hua: APIFY_TOKEN key(s) missing hai. Repo Settings > Secrets > Actions me add karo, agli approval pe live chalega.", "heal": "", "ts": "2026-12-17T22:26:54Z"}
-{"type": "error", "work": "rapidapi", "detail": "RapidAPI listing upload fail (404): {\"message\":\"API doesn't exists\"} Ye Platform API key nahi hai - Provider Dashboard > Platform API se nayi key lo aur RAPIDAPI_KEY update karo. Data live hai: https://architkansra.github.io/Telegram/api/hsbc-prevents-ai-agents-from-accessing-customer-accounts-the.j", "heal": "", "ts": "2026-12-17T22:27:46Z"}
-{"type": "error", "work": "wrong_platform", "detail": "github_sponsors: link https://telegra.ph/HSBC-prevents-AI-agents-from-accessing-customer-accounts---The-Guardian is platform (github.com) ka nahi lag raha - temp/wrong page?", "heal": "platform link verify karo", "ts": "2026-12-17T22:28:19Z"}
-{"type": "error", "work": "mini_app", "detail": "Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). Repo Settings -> Pages -> branch select karo (1 click), phir menu button khud lag jayega. Draft safe: drafts/mini_app/2026-12-17-222917-hsbc-prevents-ai-agents-from-accessing-customer-accounts-the.md\n", "heal": "", "ts": "2026-12-17T22:29:20Z"}
-{"type": "error", "work": "social", "detail": "3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Bill C-22's passage is a generational mistake", "heal": "agle cycle me fresh topic + fresh draft auto-try hoga", "ts": "2026-12-17T22:29:51Z"}
-{"type": "error", "work": "devto", "detail": "dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'\nFor more information check: https://developer.mozi", "heal": "agle run me auto-retry", "ts": "2026-12-17T22:31:03Z"}
 {"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-17-223121-hsbc-prevents-ai-agents-from-accessing-customer-accounts-the.md", "heal": "", "ts": "2026-12-17T22:31:23Z"}
 {"type": "error", "work": "pages", "detail": "overrides commit fail: NameError: name 'json' is not defined", "heal": "", "ts": "2026-12-17T22:33:33Z"}
 {"type": "error", "work": "managers", "detail": "manager devto run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:33:33Z"}
@@ -398,3 +380,21 @@
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Unshredding the Epstein Files) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:58:32Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: uganda national cricket team vs united arab emirates nationa) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:59:13Z"}
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-18T08:09:11Z"}
+{"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-18T08:42:05Z"}
+{"type": "error", "work": "brain", "detail": "cloudflare: HTTP 410", "heal": "", "ts": "2026-12-18T08:42:05Z"}
+{"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-18T08:42:05Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-18T08:42:06Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-18T08:42:06Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-18T08:42:06Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-18T08:42:06Z"}
+{"type": "error", "work": "brain", "detail": "gonka: HTTP 403", "heal": "", "ts": "2026-12-18T08:42:06Z"}
+{"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-18T08:42:06Z"}
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-18T08:42:06Z"}
+{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-18T08:42:06Z"}
+{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-18T08:42:06Z"}
+{"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-18T08:42:07Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-18T08:42:07Z"}
+{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-18T08:42:07Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-18T08:42:07Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-18T08:42:08Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-18T08:43:36Z"}
