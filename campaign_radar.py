@@ -393,6 +393,9 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
     eligible = [c for c in all_new if _eligible(c)]
     # R291 JOIN NUDGE: koi naya campaign nahi, par joined bhi ZERO — top recent
     # campaigns ka reminder digest (live ✅ buttons ke saath) dobara bhejo.
+    # Nudge ALAG timestamp use karta hai (last_nudge_ts) — naye campaigns ka
+    # 180-min cooldown nudge se reset NAHI hota, aur bheje-hue dubara "naye"
+    # nahi bante (seen untouched). ➖ skip kiye hue campaigns nudge me nahi aate.
     is_nudge = False
     if not eligible:
         try:
@@ -400,9 +403,12 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
                 _joined = sum(1 for _ln in _fh if _ln.strip())
         except OSError:
             _joined = 0
+        skipped_ids = set((state.get("skipped") or {}).keys())
         if _joined == 0 and recent:
             picks = []
-            for cid, c in sorted(recent.items(), key=lambda kv: kv[1].get("score") or 0, reverse=True)[:DIGEST_MAX]:
+            for cid, c in sorted(recent.items(), key=lambda kv: kv[1].get("score") or 0, reverse=True)[:DIGEST_MAX * 2]:
+                if cid in skipped_ids:
+                    continue
                 rc = dict(c, platforms=c.get("platforms") or [])
                 if not _eligible(rc):
                     continue
@@ -413,6 +419,8 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
                         _score={"score": c.get("score"), "verdict": c.get("verdict", "")},
                     )
                 )
+                if len(picks) >= DIGEST_MAX:
+                    break
             if picks:
                 eligible = picks
                 is_nudge = True
@@ -444,20 +452,12 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
         router_chat = None
     target_chat = clip_chat or router_chat or chat_id
     if eligible and bot is not None and target_chat:
+        _ref_ts = state.get("last_nudge_ts") if is_nudge else last_digest
         cooldown_ok = True
-        if last_digest:
+        if _ref_ts:
             try:
-                age_min = (datetime.now(timezone.utc) - datetime.fromisoformat(last_digest)).total_seconds() / 60
-                cooldown_ok = age_min >= DIGEST_COOLDOWN_MIN
-            except Exception:
-                cooldown_ok = True
-        if cooldown_ok:
-            pass
-        elif is_nudge:
-            # nudge 30-min cooldown — joins zero ho to HAR AADHE GHANTE yaad dilao
-            try:
-                age_min = (datetime.now(timezone.utc) - datetime.fromisoformat(last_digest)).total_seconds() / 60
-                cooldown_ok = age_min >= 30
+                age_min = (datetime.now(timezone.utc) - datetime.fromisoformat(_ref_ts)).total_seconds() / 60
+                cooldown_ok = age_min >= (30 if is_nudge else DIGEST_COOLDOWN_MIN)
             except Exception:
                 cooldown_ok = True
         if cooldown_ok:
@@ -471,7 +471,10 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
             try:
                 await bot.send_message(chat_id=target_chat, text=digest, reply_markup=keyboard)
                 sent = len(eligible[:DIGEST_MAX])
-                state["last_digest_ts"] = datetime.now(timezone.utc).isoformat()
+                if is_nudge:
+                    state["last_nudge_ts"] = datetime.now(timezone.utc).isoformat()
+                else:
+                    state["last_digest_ts"] = datetime.now(timezone.utc).isoformat()
                 _record(f"digest bheja: {sent} campaigns ({'NUDGE — joins zero' if is_nudge else 'naye'}; clip chat={'alag' if clip_chat else 'owner'})")
             except Exception as exc:
                 _record(f"digest send fail: {type(exc).__name__}: {str(exc)[:80]}", error=True)
