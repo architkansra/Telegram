@@ -392,3 +392,4 @@
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Carrying the Baton on AI Diffusion: A Case for India-Africa ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T14:21:19Z"}
 {"type": "error", "work": "archive", "detail": "draft commit fail bluesky: HTTP 409: {\"message\":\"is at 0c7cfcaa832e7506dbb0174aaef000e6a810893b but expected 50b2594d9a3d15f67d8e1814ceaeb400066f56d8\",\"docum", "heal": "draft card me safe hai - agli approval pe dobara archive hoga", "ts": "2026-12-18T14:26:25Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: The AI-Powered Future of Sales Performance Management - SAP ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T14:27:36Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-18T15:26:57Z"}
