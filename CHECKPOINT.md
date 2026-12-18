@@ -5494,3 +5494,9 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Sab self-contained:** ollama install + models + cache — sab Actions runner ke andar (R283c cache se warm). Koi HF token nahi, koi signup nahi.
 
 **Tests:** compile ✅; ladder order ✅; full-fail graceful ✅.
+
+## R283e — OFFLINE LADDER EXTENDED (5 models)
+
+**Ladder ab:** qwen2.5:1.7b → gemma3:1b → smollm2:360m → tinyllama → qwen2.5:0.5b — 5 public models, zero account. Cache me ~2.5GB (10GB limit ke andar). Env `OLLAMA_LOCAL_MODEL` se override.
+
+**Bache hue offline options (future, jab quality ki zaroorat):** llama.cpp + GGUF quants (HF public models, no account), HF transformers + SmolLM2-135M (pure python), ONNX runtime (fastest CPU), template/n-gram brain (repo ke apne drafts se — zero model, instant, garbage quality par kabhi fail nahi).

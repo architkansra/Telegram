@@ -228,9 +228,9 @@ def _mark_brain_status(name: str, status_code: int) -> None:
 
 _OLLAMA_LADDER = tuple(
     m.strip()
-    for m in os.getenv("OLLAMA_LOCAL_MODEL", "qwen2.5:1.7b,smollm2:360m,qwen2.5:0.5b").split(",")
+    for m in os.getenv("OLLAMA_LOCAL_MODEL", "qwen2.5:1.7b,gemma3:1b,smollm2:360m,tinyllama,qwen2.5:0.5b").split(",")
     if m.strip()
-)  # R283d: offline ladder — pehla jo pull+chat ho, wahi use (sab public models, zero account)
+)  # R283d/e: offline ladder — pehla jo pull+chat ho, wahi use (sab public models, zero account)
 
 
 async def _ollama_local(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
