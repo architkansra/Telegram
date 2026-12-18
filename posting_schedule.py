@@ -102,6 +102,8 @@ def current_status() -> dict:
         "window": f"{SLOTS_IST[0]}:00-{WINDOW_END}:00 IST",
         "in_window": SLOTS_IST[0] <= now.hour < WINDOW_END,
         "prep_mode": now.hour >= WINDOW_END or now.hour < SLOTS_IST[0],
+        "next_day_batch": state.get("next_day_batch", []),
+        "prep_ready": state.get("prep_ready", []),
     }
 
 
@@ -158,25 +160,38 @@ async def tick(bot=None) -> dict:
 
 
 async def _prep_next_day(state: dict, queue: list[dict], errorbox) -> None:
-    """7 PM ke baad: kal ke batch ke campaigns ke clips ready rakho (1 clip/tick)."""
+    """7 PM ke baad → agle din 2:30 PM tak: kal ke batch ke campaigns ke clips
+    READY rakho. Har tick pe SAB missing campaigns ke liye try (max 2 clips/tick,
+    heavy-load guard). Kal 3PM pehla slot — content pehle se ready, sirf post."""
     try:
         import clip_pipeline
 
         pointer = state.get("pointer", 0) % max(len(queue), 1)
         next_batch = [queue[(pointer + i) % len(queue)] for i in range(min(BATCH_SIZE, len(queue)))]
         ready = {m.get("campaign", "").lower() for m in clip_pipeline.ready_clips(limit=50)}
+        made = 0
         for camp in next_batch:
             brand = camp.get("brand", "")
             if brand.lower() in ready:
                 continue
             result = clip_pipeline.run_once(max_clips=1, preferred_brand=brand)
             if result.get("made"):
+                made += 1
+                ready.add(brand.lower())
                 errorbox.record_event(
                     "schedule_prep", "posting_schedule",
                     f"kal ke liye clip ready: {brand}",
                 )
                 await instant_commit()
-            break
+            if made >= 2:
+                break
+        state["next_day_batch"] = [c.get("brand", "?") for c in next_batch]
+        state["prep_ready"] = sorted(ready)
+        if made:
+            errorbox.record_event(
+                "schedule_prep_status", "posting_schedule",
+                f"kal ka batch: {', '.join(state['next_day_batch'])} — ready {len([b for b in state['next_day_batch'] if b.lower() in ready])}/{len(next_batch)}",
+            )
     except Exception as exc:
         try:
             errorbox.record_error(
