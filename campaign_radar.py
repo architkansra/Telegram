@@ -347,6 +347,29 @@ def _eligible(camp: dict) -> bool:
     return yt_ig.intersection(p.lower() for p in camp["platforms"]) or not camp["platforms"]
 
 
+def _delivery_note(chat: int, kind: str, n: int) -> None:
+    try:
+        import json as _json
+
+        path = os.path.join(config.STATE_DIR, "messages.jsonl")
+        os.makedirs(config.STATE_DIR, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write(
+                _json.dumps(
+                    {
+                        "type": "digest_sent",
+                        "id": "campaign_radar",
+                        "work": "digest",
+                        "detail": f"{kind} → chat {chat}: {n} campaigns",
+                        "ts": datetime.now(timezone.utc).isoformat(),
+                    }
+                )
+                + "\n"
+            )
+    except Exception:
+        pass
+
+
 def _record(note: str, error: bool = False) -> None:
     try:
         import errorbox
@@ -472,6 +495,7 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
             try:
                 await bot.send_message(chat_id=target_chat, text=digest, reply_markup=keyboard)
                 sent = len(eligible[:DIGEST_MAX])
+                _delivery_note(target_chat, "NUDGE" if is_nudge else "DIGEST", sent)
                 if is_nudge:
                     state["last_nudge_ts"] = datetime.now(timezone.utc).isoformat()
                 else:
@@ -484,6 +508,7 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
                     import router as router_mod
 
                     ok_fb = router_mod.send_lane("clips", digest[:4000], fallback_chat=os.environ.get("CHAT_ID", ""))
+                    _delivery_note(target_chat, f"NUDGE-FALLBACK-DM ({target_chat} fail)" if is_nudge else "DIGEST-FALLBACK-DM", sent)
                     if is_nudge:
                         state["last_nudge_ts"] = datetime.now(timezone.utc).isoformat()
                     else:
