@@ -105,7 +105,24 @@ jobs:
           git config user.email "action@github.com"
           for i in 1 2 3 4 5; do
             git pull --rebase --autostash origin ${{ github.ref_name }} || true
-          find state -type f \( -name "*.jsonl" -o -name "state.json" \) -exec sed -i "/^<<<<<<< /d; /^=======$/d; /^>>>>>>> /d" {} + 2>/dev/null || true
+          find state -type f \( -name "*.json" -o -name "*.jsonl" \) -exec sed -i "/^<<<<<<< /d; /^=======$/d; /^>>>>>>> /d" {} + 2>/dev/null || true
+          python3 -c "
+import json, os, subprocess
+for root, _, files in os.walk('state'):
+    for f in files:
+        p = os.path.join(root, f)
+        if not f.endswith('.json'):
+            continue
+        try:
+            json.load(open(p, encoding='utf-8'))
+        except Exception:
+            os.rename(p, p + '.corrupt-' + str(int(__import__('time').time())))
+            subprocess.run(['git', 'checkout', 'HEAD~1', '--', p], capture_output=True)
+            try:
+                json.load(open(p, encoding='utf-8'))
+            except Exception:
+                subprocess.run(['git', 'checkout', 'HEAD', '--', p], capture_output=True)
+" 2>/dev/null || true
             git add state/ bank/ 2>/dev/null || git add state/
             if git diff --cached --quiet; then
               echo "no fill changes"
