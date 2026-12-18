@@ -262,24 +262,6 @@
       "last_seen": "2026-12-15T23:15:37Z"
     },
     {
-      "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Complete the final sentence and add a proper concluding paragraph to finish the article.",
-      "category": "fix_order",
-      "since": "2026-12-15T11:33:51Z",
-      "last_reminded": 1797530868.5632102,
-      "status": "open",
-      "last_seen": "2026-12-18T03:31:48Z"
-    },
-    {
-      "id": "user:a1574c625990",
-      "title": "[live:devto] Complete the final sentence regarding the cron job/invoice automation and add a concluding paragraph to summarize the key takeaways or next ",
-      "category": "fix_order",
-      "since": "2026-12-15T11:24:31Z",
-      "last_reminded": 1797513882.0234985,
-      "status": "open",
-      "last_seen": "2026-12-16T06:39:57Z"
-    },
-    {
       "id": "user:097d8d53381b",
       "title": "medium: setup/secret fail - secrets missing: MEDIUM_TOKEN",
       "category": "setup",
@@ -287,146 +269,6 @@
       "last_reminded": 1797513882.0234985,
       "status": "open",
       "last_seen": "2026-12-18T04:15:20Z"
-    },
-    {
-      "id": "key:devto:DEVTO_API_KEY",
-      "title": "devto: secret DEVTO_API_KEY missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
-    },
-    {
-      "id": "key:hashnode:HASHNODE_API_KEY",
-      "title": "hashnode: secret HASHNODE_API_KEY missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
-    },
-    {
-      "id": "key:pinterest:PINTEREST_TOKEN",
-      "title": "pinterest: secret PINTEREST_TOKEN missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
-    },
-    {
-      "id": "key:wordpress:WORDPRESS_SITE_URL",
-      "title": "wordpress: secret WORDPRESS_SITE_URL missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
-    },
-    {
-      "id": "key:wordpress:WORDPRESS_ACCESS_TOKEN",
-      "title": "wordpress: secret WORDPRESS_ACCESS_TOKEN missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
-    },
-    {
-      "id": "key:bluesky:BLUESKY_HANDLE",
-      "title": "bluesky: secret BLUESKY_HANDLE missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
-    },
-    {
-      "id": "key:bluesky:BLUESKY_APP_PASSWORD",
-      "title": "bluesky: secret BLUESKY_APP_PASSWORD missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
-    },
-    {
-      "id": "key:buttondown:BUTTONDOWN_API_KEY",
-      "title": "buttondown: secret BUTTONDOWN_API_KEY missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
-    },
-    {
-      "id": "key:telegram_channel:TELEGRAM_CHANNEL_ID",
-      "title": "telegram_channel: secret TELEGRAM_CHANNEL_ID missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
-    },
-    {
-      "id": "key:stars_paid_media:TELEGRAM_CHANNEL_ID",
-      "title": "stars_paid_media: secret TELEGRAM_CHANNEL_ID missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
-    },
-    {
-      "id": "key:star_subscriptions:TELEGRAM_CHANNEL_ID",
-      "title": "star_subscriptions: secret TELEGRAM_CHANNEL_ID missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
-    },
-    {
-      "id": "key:affiliate_deals:AMAZON_PARTNER_TAG",
-      "title": "affiliate_deals: secret AMAZON_PARTNER_TAG missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
-    },
-    {
-      "id": "key:itchio:ITCHIO_API_KEY",
-      "title": "itchio: secret ITCHIO_API_KEY missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
-    },
-    {
-      "id": "key:apify:APIFY_TOKEN",
-      "title": "apify: secret APIFY_TOKEN missing - add karo",
-      "category": "key",
-      "since": "2026-12-15T10:03:07Z",
-      "last_reminded": 0,
-      "status": "done",
-      "done_at": "2026-12-15T10:44:50Z",
-      "resolved": "auto: run log proof (masked ***) - key Actions me inject ho rahi hai"
     },
     {
       "id": "key:medium:MEDIUM_TOKEN",
@@ -533,6 +375,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-18T10:44:33Z",
+  "updated": "2026-12-18T11:39:33Z",
   "last_digest": 1797563844.6165564
 }
