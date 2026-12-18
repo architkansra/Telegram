@@ -1,3 +1,6 @@
+{"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-18T06:56:56Z"}
+{"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-18T06:58:36Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-18T07:00:24Z"}
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-18T07:00:56Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-18T07:01:56Z"}
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-18T07:03:23Z"}
@@ -398,3 +401,5 @@
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2026-12-18T21:44:53Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Staying in the loop: Measuring human oversight of agent-medi) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T21:44:53Z"}
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: What Will Happen in AI in 2027? Eight Predictions from Stanf) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T21:47:10Z"}
+{"type": "error", "work": "watchdog", "detail": "bot DEAD (koi heartbeat nahi - state file missing/broken)", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-18T21:19:13Z"}
+{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 1 fail / 25 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-18T21:19:14Z"}
