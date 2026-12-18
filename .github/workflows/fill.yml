@@ -106,23 +106,7 @@ jobs:
           for i in 1 2 3 4 5; do
             git pull --rebase --autostash origin ${{ github.ref_name }} || true
           find state -type f \( -name "*.json" -o -name "*.jsonl" \) -exec sed -i "/^<<<<<<< /d; /^=======$/d; /^>>>>>>> /d" {} + 2>/dev/null || true
-          python3 -c "
-import json, os, subprocess
-for root, _, files in os.walk('state'):
-    for f in files:
-        p = os.path.join(root, f)
-        if not f.endswith('.json'):
-            continue
-        try:
-            json.load(open(p, encoding='utf-8'))
-        except Exception:
-            os.rename(p, p + '.corrupt-' + str(int(__import__('time').time())))
-            subprocess.run(['git', 'checkout', 'HEAD~1', '--', p], capture_output=True)
-            try:
-                json.load(open(p, encoding='utf-8'))
-            except Exception:
-                subprocess.run(['git', 'checkout', 'HEAD', '--', p], capture_output=True)
-" 2>/dev/null || true
+          python3 -c "import base64;exec(base64.b64decode('CmltcG9ydCBqc29uLCBvcywgc3VicHJvY2VzcywgdGltZQpmb3Igcm9vdCwgXywgZmlsZXMgaW4gb3Mud2Fsaygnc3RhdGUnKToKICAgIGZvciBmIGluIGZpbGVzOgogICAgICAgIHAgPSBvcy5wYXRoLmpvaW4ocm9vdCwgZikKICAgICAgICBpZiBub3QgZi5lbmRzd2l0aCgnLmpzb24nKToKICAgICAgICAgICAgY29udGludWUKICAgICAgICB0cnk6CiAgICAgICAgICAgIGpzb24ubG9hZChvcGVuKHAsIGVuY29kaW5nPSd1dGYtOCcpKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgICAgIG9zLnJlbmFtZShwLCBwICsgJy5jb3JydXB0LScgKyBzdHIoaW50KHRpbWUudGltZSgpKSkpCiAgICAgICAgICAgIHN1YnByb2Nlc3MucnVuKFsnZ2l0JywgJ2NoZWNrb3V0JywgJ0hFQUR+MScsICctLScsIHBdLCBjYXB0dXJlX291dHB1dD1UcnVlKQogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBqc29uLmxvYWQob3BlbihwLCBlbmNvZGluZz0ndXRmLTgnKSkKICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgIHN1YnByb2Nlc3MucnVuKFsnZ2l0JywgJ2NoZWNrb3V0JywgJ0hFQUQnLCAnLS0nLCBwXSwgY2FwdHVyZV9vdXRwdXQ9VHJ1ZSkK'))" 2>/dev/null || true
             git add state/ bank/ 2>/dev/null || git add state/
             if git diff --cached --quiet; then
               echo "no fill changes"
