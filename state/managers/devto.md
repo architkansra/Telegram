@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 04:31 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 9 | Events: 0 | autofix 0 / manual 2 / escalate 7
+Updated: 05:19 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 8 | Events: 5 | autofix 0 / manual 2 / escalate 6
 
-## Fails & wajah (9 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-18T14:21] brains ne approve nahi kiya (topic: Carrying the Baton on AI Diffusion: A Case for India-Africa ) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -43,11 +43,6 @@ Archive: drafts/devto/2026-12-18-193536-automation-side-hustles.md
   - manager action: escalated: human deep-check pending
 
 - [2026-12-18T20:14] brains ne approve nahi kiya (topic: Leading Google AI researcher resigns, warning of ‘AI Chernob) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-18T22:10] brains ne approve nahi kiya (topic: Beyond the bottleneck: Rapid AI prototyping with Model Speci) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
