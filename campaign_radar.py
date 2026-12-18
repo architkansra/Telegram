@@ -475,9 +475,21 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
                     state["last_nudge_ts"] = datetime.now(timezone.utc).isoformat()
                 else:
                     state["last_digest_ts"] = datetime.now(timezone.utc).isoformat()
-                _record(f"digest bheja: {sent} campaigns ({'NUDGE — joins zero' if is_nudge else 'naye'}; clip chat={'alag' if clip_chat else 'owner'})")
+                _record(f"digest bheja → chat {target_chat}: {sent} campaigns ({'NUDGE — joins zero' if is_nudge else 'naye'})")
             except Exception as exc:
-                _record(f"digest send fail: {type(exc).__name__}: {str(exc)[:80]}", error=True)
+                _record(f"digest send fail ({target_chat}): {type(exc).__name__}: {str(exc)[:80]}", error=True)
+                # R291d FALLBACK: direct send fail → clips lane se bhejo (route + owner fallback)
+                try:
+                    import router as router_mod
+
+                    ok_fb = router_mod.send_lane("clips", digest[:4000], fallback_chat=os.environ.get("CHAT_ID", ""))
+                    if is_nudge:
+                        state["last_nudge_ts"] = datetime.now(timezone.utc).isoformat()
+                    else:
+                        state["last_digest_ts"] = datetime.now(timezone.utc).isoformat()
+                    _record(f"digest fallback lane se bheja ({sent} campaigns)")
+                except Exception as exc2:
+                    _record(f"fallback bhi fail: {type(exc2).__name__}: {str(exc2)[:80]}", error=True)
     state["seen"] = seen
     state["last_run"] = datetime.now(timezone.utc).isoformat()
     state["last_new"] = len(all_new)
