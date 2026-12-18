@@ -1,33 +1,3 @@
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Vanishing Into a Meme Blog, Coming Out With a Care", "ts": "2026-12-18T06:51:30Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Vanishing Into a Meme Blog, Coming Out With a Care", "ts": "2026-12-18T06:51:50Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Vanishing Into a Meme Blog, Coming Out With a Care", "ts": "2026-12-18T06:52:00Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 14/40, queue total 4, bank total 9", "ts": "2026-12-18T06:52:20Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T06:52:56Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T06:52:56Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T06:52:56Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T06:52:56Z"}
-{"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T06:52:56Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Bill C-22's passage is a generational mistake - 6h window, sab content works isko use karenge", "ts": "2026-12-18T06:53:09Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5373 -> 3596 chars)", "ts": "2026-12-18T06:54:49Z"}
-{"type": "last_brain_guard", "id": "groq", "work": "groq", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T06:55:02Z"}
-{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T06:58:36Z"}
-{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T07:00:23Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T07:00:56Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5716 -> 3847 chars)", "ts": "2026-12-18T07:03:22Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T07:05:36Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T07:08:39Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The draft ignores the majority of the provided research brief (Bill C-22, Rune, Google billing, Epstein files, Telugu bl - usi waqt remake", "ts": "2026-12-18T07:08:39Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T07:08:56Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3757 -> 3233 chars)", "ts": "2026-12-18T07:09:30Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T07:09:47Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T07:10:01Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T07:10:16Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Recycled/Outdated Research: The draft focuses heavily on Bill C-22 (Online Streaming Act), but the research brief explic - usi waqt remake", "ts": "2026-12-18T07:10:41Z"}
-{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-18T07:11:00Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T07:11:49Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T07:12:27Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The content is generic filler rather than research-based; it ignores 5 of the 8 specific research sources (Google billin - usi waqt remake", "ts": "2026-12-18T07:14:07Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-18T07:14:38Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T07:14:38Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 0, bank total 7", "ts": "2026-12-18T07:14:38Z"}
 >>>>>>> Stashed changes
@@ -397,3 +367,34 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: I’ve found myself getting a bit of extra cash out.", "ts": "2026-12-18T10:25:19Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: I’ve found myself getting a bit of extra cash out.", "ts": "2026-12-18T10:25:29Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T10:25:49Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T10:26:17Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T10:26:17Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T10:26:17Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T10:26:17Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:26:22Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:26:32Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:26:52Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:27:02Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:27:22Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:27:32Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:27:52Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:28:02Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:28:22Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:28:32Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:28:52Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:29:02Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:29:22Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:29:32Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:29:52Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:30:02Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:30:22Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:30:32Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:30:52Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:31:02Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:31:22Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:31:32Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:31:52Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:32:02Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:32:22Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T10:32:32Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T10:32:52Z"}
