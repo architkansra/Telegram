@@ -1,8 +1,3 @@
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T02:20:40Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T02:21:00Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T02:21:10Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T02:21:30Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T02:21:40Z"}
 {"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T02:22:00Z"}
 {"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T02:22:10Z"}
 {"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T02:22:30Z"}
@@ -398,3 +393,8 @@
 {"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/AI-workflows-12-18-2", "ts": "2026-12-18T03:31:47Z"}
 {"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "matching full article nahi mila - repair skip", "ts": "2026-12-18T03:31:48Z"}
 {"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "repeat-flag auto-delete: deleted @saanchitagents/67", "ts": "2026-12-18T03:32:18Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-18T03:33:23Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T03:33:30Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-18T03:33:30Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-18T03:33:31Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T03:33:32Z"}
