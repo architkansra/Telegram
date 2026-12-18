@@ -296,6 +296,154 @@ async def _ollama_local(messages: list, temperature: float, max_tokens: int, for
     return ""
 
 
+_GGUF_URL = os.getenv(
+    "GGUF_URL",
+    "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+)
+_GGUF_PATH = os.path.join(os.getenv("HOME", "/tmp"), ".cache", "llama-offline.gguf")
+
+
+async def _llama_cpp_local(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
+    """R284: offline layer-2 — llama.cpp + GGUF quant directly (ollama fail ho to). Zero quota, zero account."""
+    if not _cooldown_ok("llama_cpp"):
+        return ""
+    import shutil as _shutil
+
+    async def _pip_install(pkgs: str, timeout_s: int = 420) -> bool:
+        try:
+            proc = await asyncio.create_subprocess_exec(
+                "bash", "-c", f"pip install --quiet {pkgs}",
+                stdout=asyncio.subprocess.DEVNULL,
+                stderr=asyncio.subprocess.DEVNULL,
+            )
+            return await asyncio.wait_for(proc.wait(), timeout=timeout_s) == 0
+        except Exception:
+            return False
+
+    try:
+        from llama_cpp import Llama
+    except Exception:
+        if not await _pip_install("llama-cpp-python"):
+            _BRAIN_COOLDOWN["llama_cpp"] = time.time() + 6 * 3600
+            _save_cooldowns()
+            return ""
+    if not os.path.exists(_GGUF_PATH):
+        os.makedirs(os.path.dirname(_GGUF_PATH), exist_ok=True)
+        try:
+            proc = await asyncio.create_subprocess_exec(
+                "bash", "-c",
+                f"curl -fSL --retry 2 -o {_GGUF_PATH} '{_GGUF_URL}'",
+                stdout=asyncio.subprocess.DEVNULL,
+                stderr=asyncio.subprocess.DEVNULL,
+            )
+            if await asyncio.wait_for(proc.wait(), timeout=540) != 0 or not os.path.exists(_GGUF_PATH):
+                raise RuntimeError("gguf download fail")
+        except Exception:
+            _BRAIN_COOLDOWN["llama_cpp"] = time.time() + 6 * 3600
+            _save_cooldowns()
+            return ""
+    try:
+        from llama_cpp import Llama
+
+        llm = Llama(model_path=_GGUF_PATH, n_ctx=2048, n_threads=max(1, os.cpu_count() or 1), verbose=False)
+        out = llm.create_chat_completion(
+            messages=messages,
+            max_tokens=min(max_tokens, 700),
+            temperature=temperature,
+        )
+        text = ((out.get("choices") or [{}])[0].get("message") or {}).get("content", "") or ""
+        if text.strip():
+            return text.strip()
+    except Exception:
+        pass
+    _BRAIN_COOLDOWN["llama_cpp"] = time.time() + 1800
+    _save_cooldowns()
+    return ""
+
+
+_HF_MODEL = os.getenv("HF_LOCAL_MODEL", "HuggingFaceTB/SmolLM2-135M-Instruct")
+
+
+async def _hf_local(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
+    """R284: offline layer-3 — HF transformers SmolLM2-135M (sabse chhota neural fallback)."""
+    if not _cooldown_ok("hf_local"):
+        return ""
+    try:
+        from transformers import pipeline
+    except Exception:
+        try:
+            proc = await asyncio.create_subprocess_exec(
+                "bash", "-c", "pip install --quiet transformers",
+                stdout=asyncio.subprocess.DEVNULL,
+                stderr=asyncio.subprocess.DEVNULL,
+            )
+            ok = await asyncio.wait_for(proc.wait(), timeout=420) == 0
+        except Exception:
+            ok = False
+        if not ok:
+            _BRAIN_COOLDOWN["hf_local"] = time.time() + 6 * 3600
+            _save_cooldowns()
+            return ""
+        try:
+            from transformers import pipeline
+        except Exception:
+            _BRAIN_COOLDOWN["hf_local"] = time.time() + 6 * 3600
+            _save_cooldowns()
+            return ""
+    try:
+        pipe = pipeline("text-generation", model=_HF_MODEL, torch_dtype="auto", device_map="cpu")
+        out = pipe(messages, max_new_tokens=min(max_tokens, 700), temperature=max(0.1, temperature), do_sample=True)
+        text = (out[0].get("generated_text") if out else None)
+        if isinstance(text, list) and text:
+            text = text[-1].get("content", "")
+        text = (text or "").strip()
+        if text:
+            return text
+    except Exception:
+        pass
+    _BRAIN_COOLDOWN["hf_local"] = time.time() + 1800
+    _save_cooldowns()
+    return ""
+
+
+_TEMPLATE_OPENERS = (
+    "Chalo seedha point pe aate hain.",
+    "Ye wali baat zyada log miss kar dete hain.",
+    "Roz ka ek chhota change, bada result.",
+    "Soch badlo, game badle.",
+)
+_TEMPLATE_BODIES = (
+    "Jo cheez roz thoda thoda improve hoti hai, wahi 90 din me sabse aage nikalti hai — consistency hi asli shortcut hai.",
+    "Bade log bhi wahi karte hain jo chhote log jaante hain, farak sirf itna hota hai ki wo apply karte hain, bas sochte nahi.",
+    "Perfect plan ka wait karna sabse mehngi aadat hai — shuru karo, beech me sudharte raho.",
+    "Aaj ka ek kadam kal ke das excuses se bada hai.",
+)
+_TEMPLATE_CLOSERS = (
+    "Aaj se hi try karo, 7 din me fark khud dikh jayega.",
+    "Save karo, kal phir dekho — kaam aayega.",
+    "Agar ye kaam laga to batao, agli baar aur gehraai me laaunga.",
+)
+
+
+def _template_brain(messages: list, temperature: float = 0.8, max_tokens: int = 1600, force: bool = False) -> str:
+    """R284: offline FINAL fallback — zero model, zero download, milliseconds. Kabhi fail nahi hota."""
+    import hashlib
+
+    user_text = ""
+    for m in reversed(messages):
+        if m.get("role") == "user":
+            user_text = str(m.get("content", ""))
+            break
+    words = [w for w in user_text.split() if len(w) > 3]
+    topic = " ".join(words[:10]) if words else "daily improvement"
+    seed = int(hashlib.sha1(f"{user_text}{int(time.time() // 300)}".encode()).hexdigest(), 16)
+    opener = _TEMPLATE_OPENERS[seed % len(_TEMPLATE_OPENERS)]
+    body = _TEMPLATE_BODIES[(seed // 7) % len(_TEMPLATE_BODIES)]
+    closer = _TEMPLATE_CLOSERS[(seed // 13) % len(_TEMPLATE_CLOSERS)]
+    hook = topic[:1].upper() + topic[1:] if topic else "Is topic pe"
+    return f"{opener} {hook} — isko samajhne ka sabse seedha tareeka ye hai. {body} {closer}"
+
+
 _DEAD_MODELS_FILE = os.path.join(str(getattr(config, "STATE_DIR", "state")), "dead_models.json")
 _DEAD_MODELS: dict = {}
 _MODEL_DEAD_S = 24 * 3600
@@ -1704,6 +1852,33 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
                     "offline_brain_used",
                     "ollama_local",
                     "saare online brains fail - LOCAL ollama ne bacha liya (zero quota)",
+                )
+                return text
+        except Exception:
+            pass
+        # R284: offline layer-2/3 — llama.cpp GGUF, phir HF SmolLM2-135M
+        import errorbox
+
+        for offline_name, offline_fn in (("llama_cpp", _llama_cpp_local), ("hf_local", _hf_local)):
+            try:
+                text = final_text(await offline_fn(messages, 0.8, max_tok, force=True))
+                if text:
+                    errorbox.record_event(
+                        "offline_brain_used",
+                        offline_name,
+                        "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)",
+                    )
+                    return text
+            except Exception:
+                continue
+        # R284: offline FINAL — template brain, zero model, kabhi fail nahi hota
+        try:
+            text = final_text(_template_brain(messages, 0.8, max_tok, force=True))
+            if text:
+                errorbox.record_event(
+                    "offline_brain_used",
+                    "template_brain",
+                    "sab neural offline layers fail - template brain ne bacha liya (zero model, zero quota)",
                 )
                 return text
         except Exception:

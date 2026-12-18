@@ -35,8 +35,12 @@ jobs:
           path: |
             /usr/local/bin/ollama
             ~/.ollama
-          key: ollama-local-${{ hashFiles('.github/workflows/bot.yml') }}
-          restore-keys: ollama-local-
+            ~/.cache/llama-offline.gguf
+            ~/.cache/huggingface
+          key: offline-models-${{ hashFiles('.github/workflows/bot.yml') }}
+          restore-keys: |
+            offline-models-
+            ollama-local-
       - name: Ensure GitHub Pages enabled
         if: github.event_name != 'schedule'
         uses: actions/configure-pages@v5
