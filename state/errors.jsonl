@@ -397,4 +397,4 @@
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: What Will Happen in AI in 2027? Eight Predictions from Stanf) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T21:47:10Z"}
 {"type": "error", "work": "watchdog", "detail": "bot DEAD (koi heartbeat nahi - state file missing/broken)", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-18T21:19:13Z"}
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 1 fail / 25 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-18T21:19:14Z"}
-{"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: Beyond the bottleneck: Rapid AI prototyping with Model Speci) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T22:21:46Z"}
+{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 1 fail / 26 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-18T22:11:16Z"}
