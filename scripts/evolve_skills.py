@@ -31,6 +31,17 @@ BACKENDS = (
     ("groq", "https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY", "llama-3.3-70b-versatile"),
     ("openrouter", "https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY", "openai/gpt-4.1-mini"),
 )
+_OLLAMA_URL = "http://127.0.0.1:11434"
+
+
+def _ollama_model() -> str:
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        import llm
+
+        return llm._OLLAMA_LADDER[0]
+    except Exception:
+        return "qwen2.5:0.5b"
 
 
 def _backend():
@@ -40,12 +51,29 @@ def _backend():
         key = getattr(config, key_attr, "") or os.environ.get(key_attr, "")
         if key:
             return name, url, key, model
-    return None
+    # R289b: OFFLINE TRAINER — online keys sab dead to ollama local se hi skill evolve hota hai
+    try:
+        import httpx
+
+        with httpx.Client(timeout=3) as client:
+            client.get(f"{_OLLAMA_URL}/")
+        return "ollama_local", _OLLAMA_URL, "", _ollama_model()
+    except Exception:
+        return None
 
 
 async def _chat(url: str, key: str, model: str, messages: list, temperature: float = 0.4, max_tokens: int = 900) -> str:
     import httpx
 
+    if url == _OLLAMA_URL:
+        async with httpx.AsyncClient(timeout=180) as client:
+            r = await client.post(
+                f"{url}/api/chat",
+                json={"model": model, "messages": messages, "stream": False,
+                      "options": {"temperature": temperature, "num_predict": max_tokens}},
+            )
+            r.raise_for_status()
+            return (r.json().get("message") or {}).get("content", "") or ""
     async with httpx.AsyncClient(timeout=90) as client:
         response = await client.post(
             url,
