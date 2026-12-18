@@ -17,10 +17,10 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-18 07:35",
-    "spent": 4,
+    "last_run": "2026-12-18 07:57",
+    "spent": 2,
     "queue_posts": 0,
-    "bank_posts": 8
+    "bank_posts": 7
   },
   "posting_pause": false,
   "initial_fill_done": true
