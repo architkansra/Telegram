@@ -1,13 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 05:19 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 153 | Events: 0 | autofix 7 / manual 0 / escalate 3
+Updated: 05:23 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 145 | Events: 3 | autofix 8 / manual 0 / escalate 2
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-18T23:07] typhoon: HTTP 400
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-18T23:07] zen: HTTP 400
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -42,6 +38,10 @@ Errors (ledger): 153 | Events: 0 | autofix 7 / manual 0 / escalate 3
   - manager action: pace fix skip (interval unknown)
 
 - [2026-12-18T23:48] ovh: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-18T23:51] electronhub: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
 
