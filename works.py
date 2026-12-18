@@ -646,8 +646,32 @@ class GenericWorkAgent(BaseAgent):
         pool = [t for t in base_pool if _slug_of(t) not in existing]
         topic = random.choice(pool or base_pool)
         content = await self._evergreen_draft(topic)
-        if not content or len(content.strip()) < 400:
+        from llm import _reserve_needed
+
+        survival = _reserve_needed()
+        min_len = 200 if survival else 400
+        if not content or len(content.strip()) < min_len:
             return False
+        if survival:
+            # R288 SURVIVAL BAKE: tank low + offline brains — strict quality gate skip,
+            # sirf hard-gate (spam/broken check). Bank kabhi khali nahi rahega.
+            from llm import _hard_gate
+
+            hard = _hard_gate(content)
+            if hard:
+                errorbox.record_event(
+                    "survival_bake_reject",
+                    self.work.name,
+                    f"hard-gate fail: {str(hard)[:100]}",
+                )
+                return False
+            content_bank.store(self.work.name, topic, content)
+            errorbox.record_event(
+                "survival_bake",
+                self.work.name,
+                f"SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): {topic[:50]}",
+            )
+            return True
         from llm import polish_until_approved
 
         content, approved = await polish_until_approved(
