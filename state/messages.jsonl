@@ -1,292 +1,3 @@
-<<<<<<< Updated upstream
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T11:11:38Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T11:11:38Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T11:11:38Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T11:11:39Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:13:19Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:13:29Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:13:49Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:13:59Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:14:19Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:14:29Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:14:49Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:14:59Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:15:19Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:15:29Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:15:49Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:15:59Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:16:19Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:16:29Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:16:49Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:17:00Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:17:20Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:17:30Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:17:50Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:18:00Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:18:20Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:18:30Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:18:50Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:19:00Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:19:20Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:19:30Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T11:19:50Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T11:20:29Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T11:20:29Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T11:20:29Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T11:20:29Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Rogue AI agents: Why guardrails are becoming criti - 6h window, sab content works isko use karenge", "ts": "2026-12-18T11:20:42Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T11:26:59Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T11:28:29Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5773 -> 5596 chars)", "ts": "2026-12-18T11:29:54Z"}
-{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T11:30:58Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete output: The draft cuts off mid-sentence in section 2 ('Choose'), making it unusable as a final post.; Robotic - usi waqt remake", "ts": "2026-12-18T11:36:15Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T11:36:29Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2975 -> 2958 chars)", "ts": "2026-12-18T11:36:54Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Duplicate/recycled content – reuses generic AI risk narrative and EY statistics without fresh insight; Process miss – re - usi waqt remake", "ts": "2026-12-18T11:38:33Z"}
-{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-18T11:38:55Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Generic filler instead of concrete research-based specifics (e.g., vague mention of \"revenue curve\" without tying to EY  - usi waqt remake", "ts": "2026-12-18T11:41:55Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-18T11:42:20Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T11:42:20Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 0, bank total 7", "ts": "2026-12-18T11:42:20Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T11:59:36Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T11:59:36Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T11:59:36Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T11:59:36Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3558 -> 3552 chars)", "ts": "2026-12-18T12:01:10Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T12:05:17Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Incomplete output – the excerpt ends abruptly mid-sentence and lacks a conclusion or full details; Generic filler – whil - usi waqt remake", "ts": "2026-12-18T12:07:07Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-18T12:07:35Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T12:08:20Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3096 -> 3098 chars)", "ts": "2026-12-18T12:08:40Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/30, queue total 0, bank total 5", "ts": "2026-12-18T12:11:35Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T12:05:55Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T12:05:55Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T12:05:55Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T12:05:55Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:06:02Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:07:43Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Automation side hustles (posting nahi rukegi)", "ts": "2026-12-18T12:08:03Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation side hustles", "ts": "2026-12-18T12:08:03Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T12:08:05Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T12:08:15Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Freelancing with AI agents (posting nahi rukegi)", "ts": "2026-12-18T12:08:35Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Freelancing with AI agents", "ts": "2026-12-18T12:08:35Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Building Trust in Healthcare AI: Interview with Da", "ts": "2026-12-18T12:08:37Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Building Trust in Healthcare AI: Interview with Da", "ts": "2026-12-18T12:08:48Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-18T12:09:08Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-18T12:09:08Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: I’ve found myself getting a bit of extra cash out.", "ts": "2026-12-18T12:09:10Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: I’ve found myself getting a bit of extra cash out.", "ts": "2026-12-18T12:09:20Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:09:40Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:09:50Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-18T12:10:10Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-18T12:10:10Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T12:10:12Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T12:10:22Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Developer productivity with AI (posting nahi rukegi)", "ts": "2026-12-18T12:10:42Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Developer productivity with AI", "ts": "2026-12-18T12:10:42Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Building Trust in Healthcare AI: Interview with Da", "ts": "2026-12-18T12:10:44Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Building Trust in Healthcare AI: Interview with Da", "ts": "2026-12-18T12:10:55Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:11:15Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:11:25Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-18T12:11:45Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-18T12:11:45Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T12:11:47Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T12:11:57Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-18T12:12:17Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-18T12:12:17Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Building Trust in Healthcare AI: Interview with Da", "ts": "2026-12-18T12:12:19Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Building Trust in Healthcare AI: Interview with Da", "ts": "2026-12-18T12:12:29Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:12:50Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:12:50Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:13:00Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-18T12:13:20Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-18T12:13:20Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:13:22Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:13:32Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:13:52Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:13:52Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:14:02Z"}
-{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-18T12:14:22Z"}
-{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-18T12:14:22Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:14:24Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:14:34Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:14:54Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:14:54Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:15:04Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-18T12:15:24Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-18T12:15:24Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:15:27Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:15:37Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:15:57Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:15:57Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:16:07Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:16:27Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:16:27Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:16:37Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:16:57Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:16:57Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:17:07Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:17:27Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:17:27Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:17:37Z"}
-{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-18T12:17:57Z"}
-{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-18T12:17:57Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:17:59Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:18:09Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:18:29Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:18:29Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:18:39Z"}
-{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-18T12:18:59Z"}
-{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T12:18:59Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:19:01Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:19:11Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:19:31Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:19:41Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:20:01Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:20:11Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 25/40, queue total 12, bank total 0", "ts": "2026-12-18T12:20:31Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T12:21:08Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T12:21:08Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T12:21:08Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T12:21:08Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Rogue AI agents: Why guardrails are becoming criti - 6h window, sab content works isko use karenge", "ts": "2026-12-18T12:21:15Z"}
-{"type": "humanize_skip", "id": "humanizer", "work": "humanizer", "detail": "output chhota/cut hua - original draft gaya", "ts": "2026-12-18T12:23:39Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T12:24:09Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI tools for passive income", "ts": "2026-12-18T12:27:47Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:27:47Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2870 -> 3380 chars)", "ts": "2026-12-18T12:28:31Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Rogue AI agents: Why guardrails are becoming critical for bu) - post BLOCK", "ts": "2026-12-18T12:29:14Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:29:14Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T12:29:14Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T12:29:36Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-18T12:32:30Z"}
-{"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: The AI-Powered Future of Sales Performance Managem - 6h window, sab content works isko use karenge", "ts": "2026-12-18T12:32:30Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:32:31Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:32:41Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-18T12:33:01Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-18T12:33:01Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:33:03Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:33:13Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-18T12:33:33Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-18T12:33:33Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T12:33:35Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T12:33:45Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:34:06Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:34:06Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:34:16Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-18T12:34:36Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-18T12:34:36Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:34:38Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:34:48Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:35:08Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:35:08Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:35:19Z"}
-{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-18T12:35:39Z"}
-{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-18T12:35:39Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:35:41Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:35:51Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:36:11Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:36:11Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:36:21Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-18T12:36:41Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-18T12:36:41Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:36:43Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:36:54Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:37:14Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:37:14Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:37:24Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:37:44Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:37:44Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:37:54Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:38:15Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:38:15Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:38:25Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:38:45Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:38:46Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:38:56Z"}
-{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-18T12:39:16Z"}
-{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-18T12:39:16Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:39:18Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:39:28Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:39:48Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:39:48Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:39:58Z"}
-{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-18T12:40:18Z"}
-{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T12:40:18Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:40:20Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:40:30Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:40:50Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:41:00Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T12:41:20Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 18/40, queue total 7, bank total 5", "ts": "2026-12-18T12:41:20Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T12:41:39Z"}
-=======
->>>>>>> Stashed changes
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T12:41:39Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T12:41:40Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T12:41:40Z"}
-{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:41:52Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:41:52Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:42:02Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Freelancing with AI agents (posting nahi rukegi)", "ts": "2026-12-18T12:42:22Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Freelancing with AI agents", "ts": "2026-12-18T12:42:22Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:42:24Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:42:34Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Automation side hustles (posting nahi rukegi)", "ts": "2026-12-18T12:42:54Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation side hustles", "ts": "2026-12-18T12:42:54Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T12:42:57Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T12:43:07Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-18T12:43:27Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-18T12:43:27Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Building Trust in Healthcare AI: Interview with Da", "ts": "2026-12-18T12:43:29Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Building Trust in Healthcare AI: Interview with Da", "ts": "2026-12-18T12:43:39Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:43:59Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:43:59Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:44:09Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Developer productivity with AI (posting nahi rukegi)", "ts": "2026-12-18T12:44:29Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Developer productivity with AI", "ts": "2026-12-18T12:44:29Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:44:31Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:44:41Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-18T12:45:01Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-18T12:45:01Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T12:45:03Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T12:45:13Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:45:33Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:45:43Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:46:03Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:46:13Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:46:33Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:46:43Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:47:03Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:47:13Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:47:33Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:47:43Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:48:03Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:48:13Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:48:33Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:48:43Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:49:03Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:49:13Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:49:33Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:49:43Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:50:03Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:50:13Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:50:33Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:50:43Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 18/40, queue total 12, bank total 0", "ts": "2026-12-18T12:51:03Z"}
-<<<<<<< Updated upstream
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T12:51:20Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T12:51:20Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T12:51:20Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T12:51:20Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:51:28Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:51:38Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:51:58Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:52:08Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:53:28Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:53:38Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:53:58Z"}
 {"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:54:08Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:54:28Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T12:54:38Z"}
@@ -342,65 +53,7 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:02:15Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:02:25Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 12, bank total 0", "ts": "2026-12-18T13:02:45Z"}
-<<<<<<< Updated upstream
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-18T13:02:55Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,080 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $20,489 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,217 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,902 bacha, 0.80/1k, instagram,tiktok", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,015 bacha, 2/1k, instagram,tiktok", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $11,078 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,963 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $10,281 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $9,731 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $8,841 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,100 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,970 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,891 bacha, 0.30/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $5,679 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,707 bacha, 1.75/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,117 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $1,808 bacha, 0.75/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,395 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,388 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 24 naye, 21 bade-budget", "ts": "2026-12-18T13:02:56Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T13:03:43Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T13:03:45Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T13:03:46Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T13:03:46Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:03:46Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:03:46Z"}
-{"type": "last_brain_guard", "id": "groq", "work": "groq", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T13:04:46Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Draft reads too generic and lacks a compelling hook or specific insight from the", "ts": "2026-12-18T13:04:46Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Factual claim of 40% faster results lacks citation or supporting data from the r", "ts": "2026-12-18T13:05:45Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): Lacks concrete data or specific examples to substantiate the claim about cycle t", "ts": "2026-12-18T13:06:19Z"}
-{"type": "runs", "id": "tick budget se kata (420s): article — agli cycle me wahi se continue", "work": "tick budget se kata (420s): article — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T13:13:28Z"}
-{"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Automation side hustles", "ts": "2026-12-18T13:13:28Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Rogue AI agents: Why guardrails are becoming criti - 6h window, sab content works isko use karenge", "ts": "2026-12-18T13:13:28Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3985 -> 2946 chars)", "ts": "2026-12-18T13:15:14Z"}
-{"type": "runs", "id": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "work": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T13:20:28Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T13:20:28Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T13:22:41Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5039 -> 4212 chars)", "ts": "2026-12-18T13:22:41Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T13:24:39Z"}
-{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T13:25:38Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T13:26:32Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1375 -> 3206 chars)", "ts": "2026-12-18T13:26:49Z"}
-{"type": "runs", "id": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "work": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T13:27:28Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T13:27:28Z"}
-{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T13:28:20Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2973 -> 2886 chars)", "ts": "2026-12-18T13:28:20Z"}
-{"type": "runs", "id": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "work": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T13:28:46Z"}
-{"type": "runs", "id": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T13:28:46Z"}
-{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T13:28:48Z"}
-{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "7 pending items remind kiye", "ts": "2026-12-18T13:28:48Z"}
 =======
-=======
->>>>>>> Stashed changes
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T12:59:26Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T12:59:26Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T12:59:26Z"}
@@ -474,18 +127,7 @@
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:47:30Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T13:47:40Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 5/40, queue total 2, bank total 7", "ts": "2026-12-18T13:48:01Z"}
-<<<<<<< Updated upstream
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T13:50:26Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T13:50:26Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:50:26Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:50:26Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Carrying the Baton on AI Diffusion: A Case for Ind - 6h window, sab content works isko use karenge", "ts": "2026-12-18T13:50:40Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T13:58:26Z"}
-{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4190 -> 2913 chars)", "ts": "2026-12-18T13:59:06Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T14:02:26Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 0, bank total 5", "ts": "2026-12-18T14:02:26Z"}
-=======
->>>>>>> Stashed changes
+
 >>>>>>> Stashed changes
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T13:48:43Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T13:48:43Z"}
@@ -598,8 +240,6 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:07:44Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:07:54Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T14:08:14Z"}
-<<<<<<< Updated upstream
-=======
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T14:08:50Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T14:08:50Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:08:50Z"}
@@ -678,4 +318,54 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:27:04Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T14:27:24Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 20/40, queue total 7, bank total 5", "ts": "2026-12-18T14:27:24Z"}
->>>>>>> Stashed changes
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T14:28:21Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T14:28:21Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:28:21Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T14:28:21Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:28:34Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:28:44Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Freelancing with AI agents (posting nahi rukegi)", "ts": "2026-12-18T14:29:04Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Freelancing with AI agents", "ts": "2026-12-18T14:29:04Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:29:06Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:29:16Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Automation side hustles (posting nahi rukegi)", "ts": "2026-12-18T14:29:36Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation side hustles", "ts": "2026-12-18T14:29:36Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:29:38Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:29:48Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-18T14:30:08Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-18T14:30:08Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T14:30:10Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T14:30:20Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:30:40Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:30:50Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-18T14:31:10Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-18T14:31:10Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:31:12Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T14:31:22Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Developer productivity with AI (posting nahi rukegi)", "ts": "2026-12-18T14:31:42Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Developer productivity with AI", "ts": "2026-12-18T14:31:42Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:31:44Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T14:31:54Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:32:14Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:32:24Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:32:44Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:32:54Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:33:14Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:33:24Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:33:44Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:33:54Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:34:14Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:34:24Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:34:44Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:34:54Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:35:14Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:35:24Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:35:44Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:35:54Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:36:15Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:36:25Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:36:45Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:36:55Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:37:15Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T14:37:25Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 18/40, queue total 12, bank total 0", "ts": "2026-12-18T14:37:45Z"}
