@@ -1622,9 +1622,11 @@ async def run_once() -> None:
         import ig_poster
 
         last_ig = state.get("last_ig_verify", 0) or 0
-        if os.environ.get("IG_ACCESS_TOKEN") and time.time() - last_ig > 12 * 3600:
+        if not os.environ.get("IG_ACCESS_TOKEN"):
+            errorbox.record_event("ig_verify_skip", "ig_poster", "IG_ACCESS_TOKEN env khali — secret naam check karo (exact: IG_ACCESS_TOKEN)")
+        elif time.time() - last_ig > 12 * 3600:
             rep = await ig_poster.verify()
-            state["last_ig_verify"] = time.time()
+            state["last_ig_verify"] = time.time() if rep.get("ok") else time.time() - 11.5 * 3600
             if rep.get("ok") and ig_poster.dry_run():
                 await ig_poster.dry_run_report()
     except Exception as exc:
@@ -1634,9 +1636,11 @@ async def run_once() -> None:
         import yt_poster
 
         last_yt = state.get("last_yt_verify", 0) or 0
-        if os.environ.get("YT_REFRESH_TOKEN") and time.time() - last_yt > 12 * 3600:
+        if not os.environ.get("YT_REFRESH_TOKEN"):
+            errorbox.record_event("yt_verify_skip", "yt_poster", "YT_REFRESH_TOKEN env khali — secret naam check karo (exact: YT_REFRESH_TOKEN)")
+        elif time.time() - last_yt > 12 * 3600:
             rep = await yt_poster.verify()
-            state["last_yt_verify"] = time.time()
+            state["last_yt_verify"] = time.time() if rep.get("ok") else time.time() - 11.5 * 3600
             if rep.get("ok") and yt_poster.dry_run():
                 await yt_poster.dry_run_report()
     except Exception as exc:
