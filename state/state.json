@@ -2,48 +2,22 @@
   "update_offset": null,
   "chat_id": null,
   "pending": [],
-  "last_run": {
-    "report": 1797609085.1088681,
-    "social": 1797609085.1088681,
-    "article": 1797609085.1088681,
-    "devto": 1797609085.1088681,
-    "bluesky": 1797609085.1088681,
-    "mastodon": 1797609085.1088681,
-    "nostr": 1797609085.1088681,
-    "hashnode": 1797609085.1088681,
-    "pinterest": 1797609085.1088681,
-    "medium": 1797609085.1088681,
-    "telegram_channel": 1797609085.1088681,
-    "affiliate_deals": 1797609085.1088681,
-    "telegraph": 1797609085.1088681,
-    "stars_paid_media": 1797609085.1088681,
-    "wordpress": 1797609085.1088681,
-    "buttondown": 1797610659.591914,
-    "star_subscriptions": 1797610659.591914,
-    "suggested_posts": 1797610659.591914,
-    "ads_revenue": 1797610659.591914,
-    "teepublic": 1797610659.591914,
-    "itchio": 1797610659.591914,
-    "apify": 1797610659.591914,
-    "rapidapi": 1797610659.591914
-  },
-  "last_commit": "8a72fd5dff8533d1057a84b14ec7da9535d818ae",
-  "next_action": "Read CHECKPOINT.md pending section",
-  "campaign": {
-    "topic": "Self evolving AI in practice: Six emerging enterprise patterns - Google for Developers Blog",
-    "until": 1797632481.6867929,
-    "started_by": "buttondown",
-    "used_by": [
-      "buttondown",
-      "star_subscriptions"
   "last_run": {},
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Carrying the Baton on AI Diffusion: A Case for India-Africa Collaboration - orfonline.org",
-    "until": 1797633328.416109,
-    "started_by": "nostr",
+    "topic": "Self evolving AI in practice: Six emerging enterprise patterns - Google for Developers Blog",
+    "until": 1797633581.9123955,
+    "started_by": "devto",
     "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress",
+      "bluesky",
+      "medium",
+      "mastodon",
       "nostr",
       "buttondown",
       "telegram_channel"
@@ -86,36 +60,6 @@
     "devto": [],
     "hashnode": [],
     "pinterest": [],
-    "telegraph": [
-      "01d25c2256010a9c",
-      "fb040e5d16975ebd"
-    ],
-    "wordpress": [
-      "3d9c5b2bc1def06a"
-    ],
-    "bluesky": [
-      "733bd8ba0bb027bf",
-      "7db32a5a37823272"
-    ],
-    "buttondown": [
-      "68a45ac37a782592"
-    ],
-    "telegram_channel": [
-      "7ad5529ee725d055",
-      "a035ab5cddaf7c13"
-    ],
-    "devto": [
-      "2f64ed380eba17da"
-    ],
-    "hashnode": [
-      "58eb837d27368645"
-    ],
-    "teepublic": [
-      "4e201f7a5940c49f",
-      "e4e4f70c95002635",
-      "bc82c3077811f4dd",
-      "bccae3b5ca4e86c8"
-    ]
     "telegraph": [],
     "wordpress": [],
     "bluesky": [],
@@ -126,33 +70,6 @@
     "devto": [],
     "hashnode": [],
     "pinterest": [],
-    "telegraph": [
-      "ai-workflows"
-    ],
-    "wordpress": [
-      "creator-economy"
-    ],
-    "bluesky": [
-      "micro-automation-tips-small-scripts-big-hours-saved"
-    ],
-    "buttondown": [
-      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
-    ],
-    "telegram_channel": [
-      "3-automation-habits-that-compound-like-interest"
-    ],
-    "devto": [
-      "freelancing-with-ai-agents"
-    ],
-    "hashnode": [
-      "zero-cost-automation"
-    ],
-    "teepublic": [
-      "self-evolving-ai-in-practice-six-emerging-enterprise-pattern",
-      "openai-releases-new-gpt-6-3-astra-ai-model-amid-year-end-rev",
-      "how-one-ai-tool-is-fuelling-the-chaos-phase-of-cyber-securit",
-      "ai-scan-adds-alerts-for-weak-and-classical-cryptography-the-"
-    ]
     "telegraph": [],
     "wordpress": [],
     "bluesky": [],
@@ -237,11 +154,8 @@
       }
     ]
   },
-  "topic_blocklist": {
-    "self-evolving-ai-in-practice-six-emerging-enterprise-pattern": 1797611728.4122276
-  },
   "warmup": {
-    "last_run": "2026-12-18 16:39",
+    "last_run": "2026-12-18 16:52",
     "spent": 25,
     "queue_posts": 12,
     "bank_posts": 0
@@ -251,66 +165,5 @@
     "bank_posts": 1
   },
   "posting_pause": false,
-  "initial_fill_done": true,
-  "today": {
-    "date": "2026-12-18",
-    "counts": {
-      "report": 1,
-      "social": 1,
-      "article": 1,
-      "devto": 1,
-      "bluesky": 1,
-      "mastodon": 1,
-      "nostr": 1,
-      "hashnode": 1,
-      "pinterest": 1,
-      "medium": 1,
-      "telegram_channel": 1,
-      "affiliate_deals": 1,
-      "telegraph": 1,
-      "stars_paid_media": 1,
-      "wordpress": 1,
-      "buttondown": 1,
-      "star_subscriptions": 1,
-      "suggested_posts": 1,
-      "ads_revenue": 1,
-      "teepublic": 1,
-      "itchio": 1,
-      "apify": 1,
-      "rapidapi": 1
-    },
-    "posted": {
-      "bluesky": 1,
-      "telegram_channel": 1,
-      "telegraph": 1
-    },
-    "failed": {
-      "devto": 1,
-      "hashnode": 1,
-      "wordpress": 1
-    },
-    "draft": {
-      "teepublic": 1
-    },
-    "last_link": {
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xeb5azoh2i",
-      "telegram_channel": "https://t.me/saanchitagents/68",
-      "telegraph": "https://telegra.ph/AI-workflows-12-18-3"
-    },
-    "last_result_ts": {
-      "devto": "2026-12-18T15:54:16Z",
-      "bluesky": "2026-12-18T15:56:49Z",
-      "hashnode": "2026-12-18T16:04:40Z",
-      "telegram_channel": "2026-12-18T16:07:15Z",
-      "telegraph": "2026-12-18T16:12:18Z",
-      "wordpress": "2026-12-18T16:15:41Z",
-      "teepublic": "2026-12-18T16:24:35Z"
-    }
-  },
-  "heartbeat": 1797610598.036546,
-  "pending_reminders": {},
-  "topic_blocklist": {
-    "carrying-the-baton-on-ai-diffusion-a-case-for-india-africa-c": 1797610881.684277
-  }
   "initial_fill_done": true
 }

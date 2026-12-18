@@ -449,3 +449,4 @@
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-18T16:39:30Z"}
 {"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-18T16:39:31Z"}
 {"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-18T16:39:31Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T16:49:03Z"}
