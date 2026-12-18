@@ -5322,3 +5322,20 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Fix:** route_here_cmd ab binding save hote hi `executors.commit_site_file("state/message_routes.json", ...)` se INSTANT commit karta hai — run beech me mare to bhi binding repo me safe. (Pehle run-end commit par depend tha — 55-min runs cancel hoti thi to binding udd jati.)
 
 **NEXT:** user bindings dobara bheje — nayi run pe ✅ reply aayega + routes file main pe dikhegi.
+
+## R276 — PERSISTENT AUDIO ALARM + RULES-COMPLIANCE BLOCK
+
+**User demand:** (1) clipping campaign rules A-to-Z bot follow kare, user ka sirf 30-min CR submit; (2) alarm AUDIO ke saath baar-baar baja jab tak user band na kare.
+
+**Naya `alarm.py`:**
+- `raise_alarm(id, text, chat_id, interval_min)` — state/alarms.json me active alarm (dedupe built-in, max 10)
+- `tick(bot)` — due alarms ring: text (manual lane/fallback) + **beep VOICE note** (programmatically generated 2s WAV, 880/1100Hz tones, pure stdlib — koi binary repo me nahi)
+- Interval respect (5 min default), auto-expire 120 min, run mare to agle run pe continue (state-driven)
+- `/alarmoff` (DM + dispatch map) — sab ya prefix se band
+- Tickers: main run cycle + poster micro-run (10 min) — alarm kabhi miss nahi hoga
+
+**Rules-compliance (campaign_alarm):**
+- CR submit alarm me ab **CAMPAIGN RULES block** — site/join/rate/platforms/application seedha rules file se
+- Bot-side A-to-Z already: sources→clip→hashtags→platforms-guard→post→alarm (R265-R270); user ka ONLY step = CR submit 30 min
+
+**Tests:** compile ✅; offline 6/6 — raise+dedupe, WAV valid 2s, tick text+voice, interval, alarmoff, rules block.

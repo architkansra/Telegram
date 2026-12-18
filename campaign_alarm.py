@@ -99,15 +99,57 @@ def posted_alarm(campaign: str, platform: str, link: str, title: str = "", join_
     except Exception:
         pass
     if join_url:
+        rules_block = _campaign_rules_block(campaign)
+        alarm_text = (
+            "🚨 CR SUBMIT — 30 MIN WINDOW\n"
+            f"🎬 {title[:50] or campaign} ({campaign}) {platform} pe live\n"
+            f"🔗 Post: {link}\n"
+            f"🔗 Submit: {join_url}\n"
+            "⚠️ CR dashboard me link daal ke submit karo — window miss = payout zero\n"
+            f"{rules_block}"
+        )
         try:
-            router.send_lane(
-                "manual",
-                "🚨 CR SUBMIT — 30 MIN WINDOW\n"
-                f"🎬 {title[:50] or campaign} ({campaign}) {platform} pe live\n"
-                f"🔗 Post: {link}\n"
-                f"🔗 Submit: {join_url}\n"
-                "⚠️ CR dashboard me link daal ke submit karo — window miss = payout zero",
-                fallback_chat=os.environ.get("CHAT_ID", ""),
+            router.send_lane("manual", alarm_text, fallback_chat=os.environ.get("CHAT_ID", ""))
+        except Exception:
+            pass
+        try:
+            import alarm
+
+            alarm.raise_alarm(
+                f"cr-submit:{campaign}",
+                (
+                    f"CR SUBMIT PENDING — {campaign}\n"
+                    f"🔗 Submit: {join_url}\n"
+                    f"🔗 Post: {link}\n"
+                    "Window miss = payout zero!"
+                ),
+                interval_min=5,
             )
         except Exception:
             pass
+
+
+def _campaign_rules_block(campaign: str) -> str:
+    """R276: campaign ke saved rules ka summary — compliance dikhega alarm me."""
+    try:
+        import os as _os
+
+        import config as _config
+
+        rules_dir = _os.path.join(_config.STATE_DIR, "campaign_radar", "rules")
+        matches = [f for f in _os.listdir(rules_dir) if campaign.lower().replace(" ", "_") in f.lower()]
+        if not matches:
+            matches = [f for f in _os.listdir(rules_dir) if campaign.lower()[:8] in f.lower()]
+        if not matches:
+            return ""
+        path = _os.path.join(rules_dir, matches[0])
+        lines = []
+        for line in open(path, encoding="utf-8"):
+            line = line.strip()
+            if line.startswith(("- Site:", "- Join:", "- Rate:", "- Platforms:", "- Application")):
+                lines.append("   " + line)
+        if not lines:
+            return ""
+        return "📋 CAMPAIGN RULES (follow kar):\n" + "\n".join(lines)
+    except Exception:
+        return ""

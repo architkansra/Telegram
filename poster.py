@@ -102,6 +102,12 @@ async def main() -> None:
         state["last_run"] = last_run
         state_store.save(state)
         _git_sync(f"{agent.name} tick")
+    try:
+        import alarm as alarm_mod
+
+        await alarm_mod.tick(bot=executors._bot())
+    except Exception:
+        pass
 
 
 def approvals_queue():

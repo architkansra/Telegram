@@ -329,6 +329,30 @@ async def route_off_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         logging.exception("routeoff fail")
 
 
+async def alarmoff_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    try:
+        if _owner_chat_ids() and not _is_owner(update):
+            await _reject_stranger(update)
+            return
+        import alarm
+
+        arg = (context.args[0] if context.args else "").strip().lower()
+        if arg:
+            stopped = alarm.stop_alarm(alarm_id=arg, prefix=arg)
+        else:
+            stopped = alarm.stop_alarm()
+        if alarm.active_alarms():
+            listing = "\n".join(f"🚨 {aid}" for aid in alarm.active_alarms())
+            await update.message.reply_text(f"⏰ Abhi bhi active alarms:\n{listing}\n\nBand karne ke liye: /alarmoff <id>")
+        else:
+            await update.message.reply_text(f"🔕 {stopped} alarm band. Aankhen shanti se band ho gayi.")
+    except Exception as exc:
+        logging.exception("alarmoff fail")
+        import errorbox
+
+        errorbox.record_error("alarm", f"alarmoff fail: {type(exc).__name__}: {str(exc)[:120]}")
+
+
 async def routes_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     try:
         if _owner_chat_ids() and not _is_owner(update):
@@ -1197,6 +1221,7 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         "/reminddone": remind_done_cmd,
         "/routehere": route_here_cmd,
         "/routeoff": route_off_cmd,
+        "/alarmoff": alarmoff_cmd,
     }
     handler = handlers.get(cmd)
     if handler is None:
@@ -1547,6 +1572,15 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("clip pipeline fail")
         errorbox.record_error("clip_pipeline", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
+    try:
+        import alarm as alarm_mod
+
+        rang = await alarm_mod.tick(bot=application.bot if application else None)
+        if rang:
+            errorbox.record_event("alarm_ring", "alarm", f"{rang} alarm ring hue")
+    except Exception as exc:
+        logging.exception("alarm tick fail")
+        errorbox.record_error("alarm", f"tick fail: {type(exc).__name__}: {str(exc)[:100]}")
     try:
         import ig_poster
 
@@ -2055,6 +2089,7 @@ def main() -> None:
     application.add_handler(CommandHandler("routehere", route_here_cmd))
     application.add_handler(CommandHandler("routeoff", route_off_cmd))
     application.add_handler(CommandHandler("routes", routes_cmd))
+    application.add_handler(CommandHandler("alarmoff", alarmoff_cmd))
     application.add_handler(CommandHandler("track", track_cmd))
     application.add_handler(CommandHandler("pending", pending))
     application.add_handler(CommandHandler("status", status))
