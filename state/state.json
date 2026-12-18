@@ -6,20 +6,10 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Carrying the Baton on AI Diffusion: A Case for India-Africa Collaboration - orfonline.org",
-    "until": 1797624537.9071648,
-    "started_by": "devto",
+    "topic": "Unshredding the Epstein Files",
+    "until": 0,
+    "started_by": "telegram_channel",
     "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph",
-      "wordpress",
-      "bluesky",
-      "medium",
-      "mastodon",
-      "nostr",
-      "buttondown",
       "telegram_channel"
     ]
   },
@@ -158,10 +148,22 @@
   },
   "warmup": {
     "last_run": "2026-12-18 15:48",
+    "last_run": "2026-12-18 16:01",
     "spent": 13,
     "queue_posts": 13,
     "bank_posts": 0
   },
   "posting_pause": false,
-  "initial_fill_done": true
+  "initial_fill_done": true,
+  "topic_blocklist": {
+    "self-evolving-ai-in-practice-six-emerging-enterprise-pattern": 1797609171.9003975,
+    "carrying-the-baton-on-ai-diffusion-a-case-for-india-africa-c": 1797609398.808677,
+    "openai-releases-new-gpt-6-3-astra-ai-model-amid-year-end-rev": 1797609418.3835745,
+    "the-ai-powered-future-of-sales-performance-management-sap-ne": 1797609434.114101,
+    "how-one-ai-tool-is-fuelling-the-chaos-phase-of-cyber-securit": 1797609459.1615531,
+    "ai-scan-adds-alerts-for-weak-and-classical-cryptography-the-": 1797609481.683202,
+    "bill-c-22-s-passage-is-a-generational-mistake": 1797609496.736423,
+    "goodbye-electron-native-desktop-and-web-on-rune": 1797609514.9902012,
+    "unshredding-the-epstein-files": 1797609561.4195557
+  }
 }

@@ -1,37 +1,3 @@
-{"type": "error", "work": "ig_poster", "detail": "verify fail: kisi FB page se IG Business account linked nahi mila (pages: koi nahi / pages_show_list scope nahi)", "heal": "token regenerate ya permissions re-check — agli run me dobara", "ts": "2026-12-18T03:31:22Z"}
-{"type": "error", "work": "yt_poster", "detail": "verify fail: Request had insufficient authentication scopes.", "heal": "refresh token/client creds re-check — agli run me dobara", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager devto run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager hashnode run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager pinterest run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager telegraph run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager wordpress run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager bluesky run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager medium run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager mastodon run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager nostr run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager buttondown run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager telegram_channel run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager stars_paid_media run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager star_subscriptions run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager suggested_posts run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager ads_revenue run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager affiliate_deals run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager teepublic run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager itchio run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager apify run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager rapidapi run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager github_sponsors run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager mini_app run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager managers run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager brain run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager dev_to_article run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager hashnode_article run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager pinterest_design_pin run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager telegraph_article run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager state run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager expiry run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager setup run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
-{"type": "error", "work": "managers", "detail": "manager deal_radar run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
 {"type": "error", "work": "managers", "detail": "manager ig_poster run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
 {"type": "error", "work": "managers", "detail": "manager yt_poster run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
 {"type": "error", "work": "managers", "detail": "manager ads_revenue_checkpoint run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:31:23Z"}
@@ -390,3 +356,36 @@
 {"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:47:11Z"}
 {"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:47:42Z"}
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:48:12Z"}
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:23:43Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:24:13Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:24:43Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:25:13Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:25:43Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:26:13Z"}
+{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:26:44Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:27:14Z"}
+{"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:27:44Z"}
+{"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:28:14Z"}
+{"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:28:44Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:29:14Z"}
+{"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-18T15:49:10Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-18T15:49:18Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T15:49:35Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-18T15:49:38Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T15:50:57Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-18T15:50:57Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-18T15:50:57Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-18T15:52:27Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Self evolving AI in practice: Six emerging enterprise patter) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:52:51Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-18T15:56:06Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "heal": "agli cycle dobara try karega", "ts": "2026-12-18T15:56:09Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: Carrying the Baton on AI Diffusion: A Case for India-Africa ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:56:38Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Rev) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:56:58Z"}
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: The AI-Powered Future of Sales Performance Management - SAP ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:57:14Z"}
+{"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (15 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-18T15:57:27Z"}
+{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: How one AI tool is fuelling the 'chaos phase of cyber-securi) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:57:39Z"}
+{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: AI Scan adds alerts for weak and classical cryptography - Th) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:58:01Z"}
+{"type": "error", "work": "nostr", "detail": "brains ne approve nahi kiya (topic: Bill C-22's passage is a generational mistake) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:58:16Z"}
+{"type": "error", "work": "buttondown", "detail": "brains ne approve nahi kiya (topic: Goodbye Electron: Native desktop and web on Rune) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:58:34Z"}
+{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: Unshredding the Epstein Files) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T15:59:21Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-18T16:00:39Z"}
