@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: ig_poster
 
-Updated: 05:25 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 11 | Events: 2 | autofix 0 / manual 0 / escalate 10
+Updated: 05:27 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 12 | Events: 2 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-18T15:51] verify fail: Error validating access token: Session has expired on Friday, 18-Dec-26 07:00:00 PST. The current time is Friday, 18-Dec-26 07:51:23 PST.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: token regenerate ya permissions re-check — agli run me dobara
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-18T16:17] verify fail: Error validating access token: Session has expired on Friday, 18-Dec-26 07:00:00 PST. The current time is Friday, 18-Dec-26 08:17:35 PST.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -51,6 +46,11 @@ Errors (ledger): 11 | Events: 2 | autofix 0 / manual 0 / escalate 10
   - manager action: escalated: human deep-check pending
 
 - [2026-12-18T23:55] verify fail: Error validating access token: Session has expired on Friday, 18-Dec-26 07:00:00 PST. The current time is Friday, 18-Dec-26 15:55:29 PST.
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: token regenerate ya permissions re-check — agli run me dobara
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-18T23:57] verify fail: Error validating access token: Session has expired on Friday, 18-Dec-26 07:00:00 PST. The current time is Friday, 18-Dec-26 15:57:43 PST.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: token regenerate ya permissions re-check — agli run me dobara
   - manager action: escalated: human deep-check pending
