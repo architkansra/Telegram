@@ -1,3 +1,206 @@
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-18T17:03:42Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T17:03:42Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:03:48Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: Self evolving AI in practice: Six emerging enterprise patter) - post BLOCK", "ts": "2026-12-18T17:03:51Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T17:03:51Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T17:03:51Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-18T17:04:02Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Carrying the Baton on AI Diffusion: A Case for Ind - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:04:02Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:04:09Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Carrying the Baton on AI Diffusion: A Case for India-Africa ) - post BLOCK", "ts": "2026-12-18T17:04:14Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T17:04:14Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T17:04:14Z"}
+{"type": "bank_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "evergreen draft gate pass nahi hua - freezer skip: Passive income systems", "ts": "2026-12-18T17:04:24Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: Leading AI Adoption in the Public Sector: From Sim - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:04:24Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:04:31Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: Leading AI Adoption in the Public Sector: From Simple Automa) - post BLOCK", "ts": "2026-12-18T17:04:35Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Leading AI Adoption in the Public Sector: From Sim", "ts": "2026-12-18T17:04:35Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Leading AI Adoption in the Public Sector: From Sim", "ts": "2026-12-18T17:04:35Z"}
+{"type": "bank_bake_reject", "id": "wordpress", "work": "wordpress", "detail": "evergreen draft gate pass nahi hua - freezer skip: Agent pipelines", "ts": "2026-12-18T17:04:45Z"}
+{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: OpenAI Releases New GPT-6.3 Astra AI Model Amid Ye - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:04:45Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:04:48Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Rev) - post BLOCK", "ts": "2026-12-18T17:04:52Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: OpenAI Releases New GPT-6.3 Astra AI Model Amid Ye", "ts": "2026-12-18T17:04:52Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): OpenAI Releases New GPT-6.3 Astra AI Model Amid Ye", "ts": "2026-12-18T17:04:52Z"}
+{"type": "bank_bake_reject", "id": "bluesky", "work": "bluesky", "detail": "evergreen draft gate pass nahi hua - freezer skip: Earning online", "ts": "2026-12-18T17:05:02Z"}
+{"type": "campaign_start", "id": "medium", "work": "medium", "detail": "topic: AI Scan adds alerts for weak and classical cryptog - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:05:02Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:05:09Z"}
+{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: AI Scan adds alerts for weak and classical cryptography - Th) - post BLOCK", "ts": "2026-12-18T17:05:13Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Scan adds alerts for weak and classical cryptog", "ts": "2026-12-18T17:05:13Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Scan adds alerts for weak and classical cryptog", "ts": "2026-12-18T17:05:13Z"}
+{"type": "bank_bake_reject", "id": "medium", "work": "medium", "detail": "evergreen draft gate pass nahi hua - freezer skip: Creator economy tools", "ts": "2026-12-18T17:05:20Z"}
+{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: How one AI tool is fuelling the 'chaos phase of cy - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:05:20Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:05:25Z"}
+{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: How one AI tool is fuelling the 'chaos phase of cyber-securi) - post BLOCK", "ts": "2026-12-18T17:05:27Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T17:05:27Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T17:05:27Z"}
+{"type": "bank_bake_reject", "id": "mastodon", "work": "mastodon", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation tips", "ts": "2026-12-18T17:05:33Z"}
+{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: Bill C-22's passage is a generational mistake - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:05:33Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:05:38Z"}
+{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: Bill C-22's passage is a generational mistake) - post BLOCK", "ts": "2026-12-18T17:05:42Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T17:05:42Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Bill C-22's passage is a generational mistake", "ts": "2026-12-18T17:05:42Z"}
+{"type": "bank_bake_reject", "id": "nostr", "work": "nostr", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents", "ts": "2026-12-18T17:05:53Z"}
+{"type": "campaign_start", "id": "buttondown", "work": "buttondown", "detail": "topic: Goodbye Electron: Native desktop and web on Rune - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:05:53Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:05:59Z"}
+{"type": "gate_reject", "id": "buttondown", "work": "buttondown", "detail": "final gate reject (topic: Goodbye Electron: Native desktop and web on Rune) - post BLOCK", "ts": "2026-12-18T17:06:03Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Goodbye Electron: Native desktop and web on Rune", "ts": "2026-12-18T17:06:03Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Goodbye Electron: Native desktop and web on Rune", "ts": "2026-12-18T17:06:03Z"}
+{"type": "bank_bake_reject", "id": "buttondown", "work": "buttondown", "detail": "evergreen draft gate pass nahi hua - freezer skip: Creator tools update", "ts": "2026-12-18T17:06:10Z"}
+{"type": "campaign_start", "id": "telegram_channel", "work": "telegram_channel", "detail": "topic: Unshredding the Epstein Files - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:06:10Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:06:16Z"}
+{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T17:06:25Z"}
+{"type": "gate_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "final gate reject (topic: Unshredding the Epstein Files) - post BLOCK", "ts": "2026-12-18T17:06:33Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Unshredding the Epstein Files", "ts": "2026-12-18T17:06:33Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Unshredding the Epstein Files", "ts": "2026-12-18T17:06:33Z"}
+{"type": "bank_bake_reject", "id": "telegram_channel", "work": "telegram_channel", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation guides", "ts": "2026-12-18T17:06:43Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:06:51Z"}
+{"type": "gate_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "final gate reject (topic: The Hacker News community in your city) - post BLOCK", "ts": "2026-12-18T17:06:55Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): The Hacker News community in your city", "ts": "2026-12-18T17:06:55Z"}
+{"type": "bank_bake_reject", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation gear picks", "ts": "2026-12-18T17:07:06Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:07:24Z"}
+{"type": "gate_reject", "id": "itchio", "work": "itchio", "detail": "final gate reject (topic: NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card) - post BLOCK", "ts": "2026-12-18T17:07:27Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): NoModem – LTE on a $5 ESP32-S3: no modem chip, no ", "ts": "2026-12-18T17:07:27Z"}
+{"type": "bank_bake_reject", "id": "itchio", "work": "itchio", "detail": "evergreen draft gate pass nahi hua - freezer skip: Indie toolkits", "ts": "2026-12-18T17:07:44Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T17:07:44Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 0, bank total 13", "ts": "2026-12-18T17:07:44Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T17:08:23Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T17:08:23Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:08:23Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:08:23Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: AI-Grade Shows Prognostic Power in NSABP B-20 Brea - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:08:37Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:09:37Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:09:48Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Automation side hustles (posting nahi rukegi)", "ts": "2026-12-18T17:10:08Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation side hustles", "ts": "2026-12-18T17:10:08Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:10:10Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:10:20Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Freelancing with AI agents (posting nahi rukegi)", "ts": "2026-12-18T17:10:41Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Freelancing with AI agents", "ts": "2026-12-18T17:10:41Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T17:10:43Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T17:10:53Z"}
+{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-18T17:11:13Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-18T17:11:13Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Vanishing Into a Meme Blog, Coming Out With a Care", "ts": "2026-12-18T17:11:16Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Vanishing Into a Meme Blog, Coming Out With a Care", "ts": "2026-12-18T17:11:26Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:11:46Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:11:46Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:11:57Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-18T17:12:17Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-18T17:12:17Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:12:19Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:12:30Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Developer productivity with AI (posting nahi rukegi)", "ts": "2026-12-18T17:12:50Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Developer productivity with AI", "ts": "2026-12-18T17:12:50Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T17:12:52Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T17:13:02Z"}
+{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: AI agent workflows (posting nahi rukegi)", "ts": "2026-12-18T17:13:22Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI agent workflows", "ts": "2026-12-18T17:13:22Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Vanishing Into a Meme Blog, Coming Out With a Care", "ts": "2026-12-18T17:13:25Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Vanishing Into a Meme Blog, Coming Out With a Care", "ts": "2026-12-18T17:13:35Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:13:55Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:13:55Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:14:05Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-18T17:14:25Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-18T17:14:25Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:14:27Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:14:37Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-18T17:14:57Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-18T17:14:57Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T17:14:59Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T17:15:09Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:15:29Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:15:29Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:15:39Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-18T17:15:59Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-18T17:15:59Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:16:02Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:16:12Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:16:32Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:16:32Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:16:42Z"}
+{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-18T17:17:02Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-18T17:17:02Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:17:04Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:17:14Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:17:34Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:17:34Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:17:44Z"}
+{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-18T17:18:05Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-18T17:18:05Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:18:07Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:18:17Z"}
+{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:18:37Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:18:37Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:18:47Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:19:08Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:19:08Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:19:18Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:19:38Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:19:38Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:19:48Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:20:09Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:20:09Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:20:19Z"}
+{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-18T17:20:39Z"}
+{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-18T17:20:39Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:20:41Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:20:51Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:21:11Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:21:11Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:21:22Z"}
+{"type": "emergency_bank", "id": "telegram_channel", "work": "telegram_channel", "detail": "brains down - emergency bank se post: 3 Automation Habits That Compound Like Interest (posting nahi rukegi)", "ts": "2026-12-18T17:21:42Z"}
+{"type": "ready_queue_fill", "id": "telegram_channel", "work": "telegram_channel", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T17:21:42Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:21:44Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:21:54Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:22:14Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:22:25Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:22:45Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:22:55Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 26/40, queue total 13, bank total 0", "ts": "2026-12-18T17:23:15Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T17:23:43Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T17:23:43Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:23:43Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:23:43Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:23:56Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:24:06Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:24:27Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:24:37Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:24:58Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:25:08Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:25:29Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:25:39Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:26:00Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:26:10Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:26:31Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:26:41Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:27:02Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:27:12Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:27:33Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:27:43Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:28:04Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:28:14Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:28:35Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:28:45Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:29:06Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:29:16Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:29:36Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:29:47Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:30:07Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:30:18Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 13, bank total 0", "ts": "2026-12-18T17:30:38Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T17:31:06Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T17:31:07Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:31:07Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:31:07Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:31:20Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:31:30Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:31:50Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:32:01Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:32:21Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:32:31Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:32:52Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:33:02Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:33:22Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:33:32Z"}
 {"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:33:53Z"}
@@ -101,508 +304,96 @@
 {"type": "runs", "id": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "work": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T18:08:47Z"}
 {"type": "runs", "id": "cycle budget khatam (1500s) — 20 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 20 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T18:08:47Z"}
 {"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T18:08:50Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T17:38:26Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T17:38:26Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:38:26Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:38:26Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:38:39Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:38:49Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:39:09Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:39:20Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:40:40Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:40:50Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:41:11Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:41:21Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:41:41Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:41:51Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:42:11Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:42:22Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:42:42Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:42:52Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:43:12Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:43:22Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:43:43Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:43:53Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:44:13Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:44:23Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:44:44Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:44:54Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:45:14Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:45:24Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:45:45Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:45:55Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 13, bank total 0", "ts": "2026-12-18T17:46:15Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T17:46:55Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T17:46:55Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:46:55Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:46:55Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:47:41Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T17:53:02Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:55:46Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T17:58:30Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:01:49Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:03:47Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:04:45Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: {\"verdict\": \"reject\", \"issues\": [\"Robotic AI-sounding tone with generic listicle structure (headline table, best-for bul - usi waqt remake", "ts": "2026-12-18T18:06:10Z"}
-{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-18T18:06:32Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:07:10Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-18T18:07:39Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 8, bank total 0", "ts": "2026-12-18T18:07:39Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T18:08:33Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T18:08:33Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:08:33Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:08:33Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:09:46Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:12:31Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:15:01Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:16:57Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Google launches Gemini Helium AI model that can cut coding c) - post BLOCK", "ts": "2026-12-18T18:17:31Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T18:17:31Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:19:25Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:21:16Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: No concrete, checkable detail from the cited research (no model version numbers, cost figures, adoption stats, C-22 clau - usi waqt remake", "ts": "2026-12-18T18:21:16Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:21:53Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:22:53Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: {\"verdict\": \"reject\", \"issues\": [\"Robotic, AI-sounding tone with perfectly balanced scannable blocks and generic marketi - usi waqt remake", "ts": "2026-12-18T18:24:20Z"}
-{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-18T18:24:35Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:25:31Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Incomplete output — the draft cuts off mid-sentence at \"Pinterest Pin C\" and lacks conclusion, pin specs, CTA, and closi - usi waqt remake", "ts": "2026-12-18T18:27:43Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-18T18:28:07Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:28:24Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:29:28Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: AI-Grade Shows Prognostic Power in NSABP B-20 Breast Cancer ) - post BLOCK", "ts": "2026-12-18T18:31:31Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T18:31:31Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T18:31:31Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 9, bank total 0", "ts": "2026-12-18T18:31:31Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T18:32:22Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T18:32:22Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:32:22Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:32:22Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Magnolia, a free post-quantum CA operated in Europ - 6h window, sab content works isko use karenge", "ts": "2026-12-18T18:32:31Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:33:08Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:35:45Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:38:16Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:39:12Z"}
-{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:40:07Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T18:40:22Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:40:48Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:41:32Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:42:38Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:43:55Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:45:21Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:46:17Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:47:14Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:47:58Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T18:48:22Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:48:52Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:49:24Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:50:24Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:51:27Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:52:15Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 8, bank total 0", "ts": "2026-12-18T18:52:22Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T18:52:53Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T18:52:53Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:52:53Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:52:53Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:53:49Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:54:16Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:55:06Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:55:58Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:56:39Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:57:45Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-18T18:59:04Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:59:46Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:00:25Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:01:13Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Missing concrete, checkable details specific to the research sources; the excerpt relies on anecdotal tracing and generi - usi waqt remake", "ts": "2026-12-18T19:01:13Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 1Password autofill leaked name, email and partial ", "ts": "2026-12-18T19:02:04Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:02:43Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:03:06Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:04:01Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:04:58Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:05:59Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:06:58Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:07:18Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The excerpt ends abruptly mid-sentence ('short-lived access toke') — incomplete and unusable output for its platform; No - usi waqt remake", "ts": "2026-12-18T19:07:18Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:08:17Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-18T19:08:17Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:08:53Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:09:12Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:10:00Z"}
-{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:10:59Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:11:53Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:13:04Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:14:08Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:15:09Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:15:46Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Incomplete output — content cuts off mid-sentence at 'These numbers reflect my curren', making it unusable for posting;  - usi waqt remake", "ts": "2026-12-18T19:15:46Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 9, bank total 0", "ts": "2026-12-18T19:16:17Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T19:23:21Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T19:23:21Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:23:21Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:23:21Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:24:21Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:25:08Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: Frontier AI | How to build your cyber resilience - Deloitte) - post BLOCK", "ts": "2026-12-18T19:25:30Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Frontier AI | How to build your cyber resilience -", "ts": "2026-12-18T19:25:30Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:26:30Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:26:40Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:27:00Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:27:10Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:27:31Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:27:31Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:27:41Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:28:01Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:28:01Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:28:11Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:28:31Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:28:31Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:28:41Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:29:01Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:29:01Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:29:11Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:29:31Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:29:31Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:29:41Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:30:01Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:30:02Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:30:12Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:30:32Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:30:32Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:30:42Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:31:02Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:31:02Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:31:12Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:31:32Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:31:42Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:32:02Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:32:12Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 14, bank total 0", "ts": "2026-12-18T19:32:33Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,048 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $21,814 bacha, ⁦$1.50–$2⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $20,130 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,056 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $14,736 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $13,927 bacha, 0.70/1k, instagram,tiktok", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $13,668 bacha, 1.75/1k, instagram,tiktok", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $10,175 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,148 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $9,547 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,047 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,878 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,168 bacha, 0.30/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $5,627 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $4,019 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,697 bacha, 1.75/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $2,893 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,394 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,365 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 24 naye, 22 bade-budget", "ts": "2026-12-18T19:32:37Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T19:32:39Z"}
-{"type": "distill_lessons", "id": "distill", "work": "distill", "detail": "2 gate-pass winners se lessons update (478 chars) — offline brains ko gyan transfer", "ts": "2026-12-18T19:32:39Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T19:32:40Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T19:32:40Z"}
-{"type": "tech_brief", "id": "distill", "work": "distill", "detail": "daily tech brief update (468 chars) — offline brains aaj ke tech se aware", "ts": "2026-12-18T19:32:40Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T19:32:41Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:32:41Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:32:41Z"}
-{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): Automation side hustles", "ts": "2026-12-18T19:32:43Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:32:43Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:32:53Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:33:13Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:33:13Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:33:23Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:33:47Z"}
-{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: Gmail \"Send as\" for third-party accounts is staying) - post BLOCK", "ts": "2026-12-18T19:33:48Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:33:48Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:33:48Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:33:48Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:33:58Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:34:18Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:34:18Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:34:28Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:34:48Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:34:48Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:34:59Z"}
-{"type": "gate_bridge_stop", "id": "devto", "work": "devto", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:35:19Z"}
-{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Automation side hustles", "ts": "2026-12-18T19:35:19Z"}
-{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-193519-automati", "ts": "2026-12-18T19:35:20Z"}
-{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-193525-automati", "ts": "2026-12-18T19:35:26Z"}
-{"type": "message", "id": "261218-193538-0ce1", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): dev.to article: Automation side hustles", "ok": true, "detail": "", "ts": "2026-12-18T19:35:38Z"}
-{"type": "ready_queue_pop", "id": "bluesky", "work": "bluesky", "detail": "pre-gated content instant publish (zero brains wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-18T19:35:38Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:35:38Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:35:48Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:36:08Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:36:08Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:36:18Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:36:38Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:36:38Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:36:48Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:37:09Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:37:09Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:37:19Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:37:39Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:37:39Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:37:49Z"}
-{"type": "gate_bridge_stop", "id": "bluesky", "work": "bluesky", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:38:09Z"}
-{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: Micro-Automation Tips: Small Scripts, Big Hours Saved", "ts": "2026-12-18T19:38:09Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xqmxtp4g2d (8/8 keywords, 550 chars)", "ts": "2026-12-18T19:38:11Z"}
-{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xqmxtp4g2d", "ts": "2026-12-18T19:38:11Z"}
-{"type": "message", "id": "261218-193811-aa70", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: Micro-Automation Tips: Small Scripts, Big Hours Saved", "ok": true, "detail": "", "ts": "2026-12-18T19:38:11Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:38:11Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:38:21Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:38:42Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:38:42Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:38:52Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:39:12Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:39:12Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:39:22Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:39:42Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:39:42Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:39:52Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:40:12Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:40:12Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:40:22Z"}
-{"type": "gate_bridge_stop", "id": "mastodon", "work": "mastodon", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:40:42Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:40:42Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:40:52Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:41:12Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:41:12Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:41:23Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:41:43Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:41:43Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:41:53Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:42:13Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:42:13Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:42:23Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:42:43Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:42:43Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:42:53Z"}
-{"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:43:13Z"}
-{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): Zero-cost automation", "ts": "2026-12-18T19:43:13Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:43:13Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:43:23Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:43:43Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:43:43Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:43:53Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:44:13Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:44:13Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:44:23Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:44:43Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:44:44Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:44:54Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:45:14Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:45:14Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:45:24Z"}
-{"type": "gate_bridge_stop", "id": "hashnode", "work": "hashnode", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:45:44Z"}
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Zero-cost automation", "ts": "2026-12-18T19:45:44Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-18-194544-zer", "ts": "2026-12-18T19:45:45Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-18-194551-zer", "ts": "2026-12-18T19:45:52Z"}
-{"type": "message", "id": "261218-194603-d7c4", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: Zero-cost automation", "ok": true, "detail": "", "ts": "2026-12-18T19:46:04Z"}
-{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-18T19:46:05Z"}
-{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-18T19:46:05Z"}
-{"type": "ready_queue_pop", "id": "telegram_channel", "work": "telegram_channel", "detail": "pre-gated content instant publish (zero brains wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T19:46:05Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:46:05Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:46:15Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:46:36Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:46:36Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:46:46Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:47:06Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:47:06Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:47:16Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:47:36Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:47:36Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:47:46Z"}
-{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:48:06Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:48:06Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:48:16Z"}
-{"type": "gate_bridge_stop", "id": "telegram_channel", "work": "telegram_channel", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:48:36Z"}
-{"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T19:48:36Z"}
-{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-18T19:48:37Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/69 (auth-wall, status-only ok)", "ts": "2026-12-18T19:48:40Z"}
-{"type": "platform_ok", "id": "telegram_channel", "work": "telegram_channel", "detail": "https://t.me/saanchitagents/69", "ts": "2026-12-18T19:48:40Z"}
-{"type": "message", "id": "261218-194840-2cf0", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: 3 Automation Habits That Compound Like Interest", "ok": true, "detail": "", "ts": "2026-12-18T19:48:40Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:48:40Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:48:50Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:49:10Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:49:10Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:49:20Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:49:40Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:49:40Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:49:50Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:50:10Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:50:10Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:50:21Z"}
-{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:50:41Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:50:41Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:50:51Z"}
-{"type": "gate_bridge_stop", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:51:11Z"}
-{"type": "ready_queue_pop", "id": "telegraph", "work": "telegraph", "detail": "pre-gated content instant publish (zero brains wait): AI workflows", "ts": "2026-12-18T19:51:11Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:51:11Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:51:21Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:51:41Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:51:41Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:51:51Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:52:11Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:52:11Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:52:21Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:52:41Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:52:41Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:52:51Z"}
-{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:53:11Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:53:11Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:53:22Z"}
-{"type": "gate_bridge_stop", "id": "telegraph", "work": "telegraph", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:53:42Z"}
-{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: AI workflows", "ts": "2026-12-18T19:53:42Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/AI-workflows-12-18-4 (8/8 keywords, 2861 chars)", "ts": "2026-12-18T19:53:44Z"}
-{"type": "platform_ok", "id": "telegraph", "work": "telegraph", "detail": "https://telegra.ph/AI-workflows-12-18-4", "ts": "2026-12-18T19:53:44Z"}
-{"type": "message", "id": "261218-195344-11d8", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegraph article: AI workflows", "ok": true, "detail": "", "ts": "2026-12-18T19:53:44Z"}
-{"type": "campaign_join", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "campaign topic: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:53:44Z"}
-{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:53:44Z"}
-{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:53:55Z"}
-{"type": "ready_queue_pop", "id": "wordpress", "work": "wordpress", "detail": "pre-gated content instant publish (zero brains wait): Creator economy", "ts": "2026-12-18T19:54:15Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:54:15Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:54:25Z"}
-{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:54:45Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:54:45Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:54:55Z"}
-{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:55:15Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:55:15Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:55:25Z"}
-{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:55:45Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:55:45Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:55:55Z"}
-{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:56:15Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:56:15Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:56:25Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:57:26Z"}
-{"type": "runs", "id": "tick budget se kata (420s): wordpress — agli cycle me wahi se continue", "work": "tick budget se kata (420s): wordpress — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T19:57:40Z"}
-{"type": "runs", "id": "cycle budget khatam (1500s) — 10 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 10 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T19:57:40Z"}
-{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T19:57:42Z"}
-{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "1 pending items remind kiye", "ts": "2026-12-18T19:57:42Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T19:16:43Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T19:16:43Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:16:43Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:16:43Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:17:44Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:18:27Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:19:32Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:21:51Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:22:24Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The 'Scope Creep Detector' claims to run every Friday and saved the author from two 'quick favor' spirals last quarter,  - usi waqt remake", "ts": "2026-12-18T19:22:24Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:23:25Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-18T19:23:25Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:24:15Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:25:00Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:26:19Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-18T19:29:35Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:30:02Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:30:55Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:32:09Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:33:33Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:35:06Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:37:00Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The research brief lists 8 sources about enterprise AI, cybersecurity, cryptography, Gemini Helium, oncology AI, oil & g - usi waqt remake", "ts": "2026-12-18T19:37:00Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 9, bank total 0", "ts": "2026-12-18T19:37:35Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T19:38:16Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T19:38:16Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:38:16Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:38:16Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:38:30Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:38:40Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:39:01Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:39:11Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:39:31Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:39:41Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:40:02Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:40:12Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:40:32Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:40:42Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:41:03Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:41:13Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:41:33Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:41:43Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:42:04Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:42:14Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:42:34Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:42:44Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:43:04Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:43:15Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:43:35Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:43:45Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:44:05Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:44:16Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:44:36Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:44:46Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 14, bank total 0", "ts": "2026-12-18T19:45:06Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T19:45:32Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T19:45:33Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:45:33Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:45:33Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:45:46Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:45:56Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:46:16Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:46:26Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:46:46Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:46:56Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:47:17Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:47:27Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:47:47Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:47:57Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:48:17Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:48:27Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:48:47Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:48:57Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:49:17Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:49:28Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:49:48Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:49:58Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:50:18Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:50:28Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:50:48Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:50:58Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:51:18Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:51:28Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:51:49Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:51:59Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 14, bank total 0", "ts": "2026-12-18T19:52:19Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T19:52:45Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T19:52:45Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:52:45Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:52:45Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:52:55Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:53:05Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:53:30Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:53:40Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:54:01Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:54:11Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:54:32Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:54:42Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:55:03Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:55:13Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:55:33Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:55:44Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:56:04Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:56:14Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:57:17Z"}
-{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:58:02Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:59:11Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:01:05Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:01:15Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:01:35Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:01:46Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:02:06Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:02:16Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:02:37Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:02:47Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:03:08Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:03:18Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:03:39Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T20:03:49Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 11, bank total 0", "ts": "2026-12-18T20:04:09Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T18:27:59Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T18:27:59Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:27:59Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:27:59Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:28:48Z"}
+{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:30:53Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:32:56Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:33:58Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:34:57Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:35:17Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The draft ignores the provided research brief entirely — zero references to IBM, CNBC, WSJ, Targeted Onc, BBC, GitHub Bl - usi waqt remake", "ts": "2026-12-18T18:35:17Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:36:36Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:36:57Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:37:55Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:38:38Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:39:45Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 6, bank total 0", "ts": "2026-12-18T18:39:59Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-18T18:40:08Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,060 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $21,913 bacha, ⁦$1.50–$2⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $20,175 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,056 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $15,074 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $13,981 bacha, 0.80/1k, instagram,tiktok", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $13,689 bacha, 1.75/1k, instagram,tiktok", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $10,179 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,153 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $9,576 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,051 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,883 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,186 bacha, 0.30/1k, instagram,tiktok,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $5,633 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $4,032 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,699 bacha, 1.75/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,048 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,394 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,369 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T18:40:09Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 24 naye, 22 bade-budget", "ts": "2026-12-18T18:40:09Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T18:40:11Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T18:40:12Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T18:40:13Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T18:40:13Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:40:13Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:40:13Z"}
+{"type": "distill_lessons", "id": "distill", "work": "distill", "detail": "1 gate-pass winners se lessons update (1624 chars) — offline brains ko gyan transfer", "ts": "2026-12-18T18:40:26Z"}
+{"type": "tech_brief", "id": "distill", "work": "distill", "detail": "daily tech brief update (2163 chars) — offline brains aaj ke tech se aware", "ts": "2026-12-18T18:40:44Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Lack of clarity on the significance of Electron's drop; Tone is too casual and l", "ts": "2026-12-18T18:43:41Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): The tone is too promotional and lacks a clear narrative.; The language is overly", "ts": "2026-12-18T18:44:14Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): The language is too formal and lacks a conversational tone.; The text reads like", "ts": "2026-12-18T18:44:33Z"}
+{"type": "post_gate_pass", "id": "blog_article", "work": "blog_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T18:46:11Z"}
+{"type": "drafted", "id": "article", "work": "article", "detail": "Publish article: AI Scan adds alerts for weak and classical cryptography - The GitHub Blog", "ts": "2026-12-18T18:46:11Z"}
+{"type": "message", "id": "261218-184613-5a24", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Publish article: AI Scan adds alerts for weak and classical cryptography - The GitHub ", "ok": true, "detail": "", "ts": "2026-12-18T18:46:13Z"}
+{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): Automation side hustles", "ts": "2026-12-18T18:46:13Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:46:52Z"}
+{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T18:50:23Z"}
+{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T18:50:23Z"}
+{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Automation side hustles", "ts": "2026-12-18T18:50:23Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-185023-automati", "ts": "2026-12-18T18:50:24Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-185030-automati", "ts": "2026-12-18T18:50:31Z"}
+{"type": "message", "id": "261218-185042-cb1b", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): dev.to article: Automation side hustles", "ok": true, "detail": "", "ts": "2026-12-18T18:50:43Z"}
+{"type": "ready_queue_pop", "id": "bluesky", "work": "bluesky", "detail": "pre-gated content instant publish (zero brains wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-18T18:50:43Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:50:54Z"}
+{"type": "post_gate_remake", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate reject: {\"verdict\": \"reject\", \"issues\": [\"[1] The article lacks a specific, checkable detail (number/name/date/source) that gene - usi waqt remake", "ts": "2026-12-18T18:54:13Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T18:55:13Z"}
+{"type": "survival_bake", "id": "bluesky", "work": "bluesky", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Earning online", "ts": "2026-12-18T18:56:05Z"}
+{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: Micro-Automation Tips: Small Scripts, Big Hours Saved", "ts": "2026-12-18T18:56:05Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xobqzz3d2v (8/8 keywords, 550 chars)", "ts": "2026-12-18T18:56:07Z"}
+{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xobqzz3d2v", "ts": "2026-12-18T18:56:07Z"}
+{"type": "message", "id": "261218-185607-27ab", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: Micro-Automation Tips: Small Scripts, Big Hours Saved", "ok": true, "detail": "", "ts": "2026-12-18T18:56:08Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:56:39Z"}
+{"type": "post_gate_pass", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T18:59:44Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:59:56Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:00:48Z"}
+{"type": "post_gate_remake", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate reject: {\"verdict\": \"reject\", \"issues\": [\"Robotic AI-sounding tone: perfectly balanced three-point structure, bold headers, 'Hon - usi waqt remake", "ts": "2026-12-18T19:00:48Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:01:25Z"}
+{"type": "polish_empty", "id": "mastodon", "work": "mastodon", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-18T19:01:25Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:01:25Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:01:46Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:02:47Z"}
+{"type": "post_gate_remake", "id": "mastodon_post", "work": "mastodon_post", "detail": "final gate reject: cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - usi waqt remake", "ts": "2026-12-18T19:02:47Z"}
+{"type": "runs", "id": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "work": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T19:03:08Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:03:32Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:04:27Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:05:01Z"}
+{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: Missing concrete source verification for 28% measurement (no GitHub repo name, commit hash, or timestamp to validate sid - usi waqt remake", "ts": "2026-12-18T19:05:01Z"}
+{"type": "runs", "id": "tick budget se kata (420s): nostr — agli cycle me wahi se continue", "work": "tick budget se kata (420s): nostr — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T19:05:13Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 18 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 18 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T19:05:13Z"}
+{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T19:05:15Z"}
+{"type": "prospect_cycle", "id": "prospector", "work": "prospector", "detail": "examined 10, added 0, total known 20 (budget left 4)", "ts": "2026-12-18T19:12:03Z"}
