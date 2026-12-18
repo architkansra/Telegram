@@ -1973,6 +1973,17 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         {"role": "system", "content": system_line},
         {"role": "user", "content": prompt},
     ]
+    # R289 WEB RADAR: content-generation calls (system custom nahi) ko public no-auth
+    # sources se fresh facts inject — offline brain bhi informed likhta hai.
+    if not system and len(prompt) > 120:
+        try:
+            from web_radar import fresh_context
+
+            ctx = await fresh_context(prompt)
+            if ctx:
+                messages[1]["content"] = f"{ctx}\n\n{prompt}"[:14000]
+        except Exception:
+            pass
     text = final_text(await _rotated_head(messages, 0.8, max_tok))
     if not text:
         text = final_text(await _nim(NIM_MODEL, messages, 0.8, max_tok))
