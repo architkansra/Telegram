@@ -233,9 +233,16 @@ def _mark_brain_status(name: str, status_code: int) -> None:
 
 _OLLAMA_LADDER = tuple(
     m.strip()
-    for m in os.getenv("OLLAMA_LOCAL_MODEL", "qwen2.5:1.7b,gemma3:1b,smollm2:360m,tinyllama,qwen2.5:0.5b").split(",")
+    for m in os.getenv(
+        "OLLAMA_LOCAL_MODEL",
+        # R287: 18-model offline pool — sab ollama library ke public models, zero account.
+        # Chhote pehle (fast pull), bade baad me. Per-model 6h cooldown fail hone pe.
+        "qwen2.5:0.5b,smollm2:360m,smollm:360m,tinyllama,tinydolphin,qwen2.5:1.7b,"
+        "qwen2.5-coder:0.5b,llama3.2:1b,gemma3:1b,gemma2:2b,phi3:mini,deepseek-r1:1.5b,"
+        "stablelm2:1.6b,dolphin3:1.6b,smollm2:1.7b,qwen2.5:3b,llama3.2:3b,gemma3:4b",
+    ).split(",")
     if m.strip()
-)  # R283d/e: offline ladder — pehla jo pull+chat ho, wahi use (sab public models, zero account)
+)  # R283d/e + R287: offline ladder — pehla jo pull+chat ho, wahi use (sab public models, zero account)
 
 
 async def _ollama_local(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
@@ -276,7 +283,12 @@ async def _ollama_local(messages: list, temperature: float, max_tokens: int, for
             pass
     prompt = "\n".join(f"{m.get('role', 'user')}: {m.get('content', '')}" for m in messages)[-6000:]
     for model in _OLLAMA_LADDER:
+        mk = f"ollama:{model}"
+        if not _cooldown_ok(mk):
+            continue
         if not await _run(f"ollama pull {model}", 420):
+            _BRAIN_COOLDOWN[mk] = time.time() + 6 * 3600
+            _save_cooldowns()
             continue
         try:
             async with httpx.AsyncClient(timeout=300) as c:
@@ -301,11 +313,29 @@ async def _ollama_local(messages: list, temperature: float, max_tokens: int, for
     return ""
 
 
-_GGUF_URL = os.getenv(
-    "GGUF_URL",
-    "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+_GGUF_POOL = (
+    # R287: 18 public GGUF quants (HF, zero auth) — Q4_K_M, ~300MB-2GB each.
+    # Format: (model_name, url). Per-model 6h cooldown on download/inference fail.
+    ("qwen2.5-0.5b", "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"),
+    ("smollm2-360m", "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF/resolve/main/smollm2-360m-instruct-q4_k_m.gguf"),
+    ("smollm2-1.7b", "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF/resolve/main/smollm2-1.7b-instruct-q4_k_m.gguf"),
+    ("llama3.2-1b", "https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf"),
+    ("llama3.2-3b", "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf"),
+    ("qwen2.5-1.5b", "https://huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf"),
+    ("qwen2.5-3b", "https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF/resolve/main/Qwen2.5-3B-Instruct-Q4_K_M.gguf"),
+    ("qwen2.5-coder-0.5b", "https://huggingface.co/bartowski/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-0.5B-Instruct-Q4_K_M.gguf"),
+    ("gemma-2-2b", "https://huggingface.co/bartowski/gemma-2-2b-it-GGUF/resolve/main/gemma-2-2b-it-Q4_K_M.gguf"),
+    ("phi-3.5-mini", "https://huggingface.co/bartowski/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct-Q4_K_M.gguf"),
+    ("stablelm2-1.6b", "https://huggingface.co/bartowski/stablelm-2-1_6b-chat-GGUF/resolve/main/stablelm-2-1_6b-chat-Q4_K_M.gguf"),
+    ("tinyllama", "https://huggingface.co/bartowski/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/TinyLlama-1.1B-Chat-v1.0-Q4_K_M.gguf"),
+    ("smollm-360m", "https://huggingface.co/HuggingFaceTB/SmolLM-360M-Instruct-GGUF/resolve/main/smollm-360m-instruct-q4_k_m.gguf"),
+    ("falcon3-1b", "https://huggingface.co/tiiuae/Falcon3-1B-Instruct-GGUF/resolve/main/Falcon3-1B-Instruct-Q4_K_M.gguf"),
+    ("danube2-1.8b", "https://huggingface.co/bartowski/HuggingFaceTB-SmolLM2-1.7B-Instruct-GGUF/resolve/main/HuggingFaceTB-SmolLM2-1.7B-Instruct-Q4_K_M.gguf"),
+    ("minicpm-2b", "https://huggingface.co/openbmb/MiniCPM-2B-sft-GGUF/resolve/main/MiniCPM-2B-sft-q4_k_m.gguf"),
+    ("deepseek-r1-1.5b", "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf"),
+    ("smollm3-3b", "https://huggingface.co/unsloth/SmolLM3-3B-GGUF/resolve/main/SmolLM3-3B-Q4_K_M.gguf"),
 )
-_GGUF_PATH = os.path.join(os.getenv("HOME", "/tmp"), ".cache", "llama-offline.gguf")
+_GGUF_DIR = os.path.join(os.getenv("HOME", "/tmp"), ".cache", "gguf")
 
 
 async def _llama_cpp_local(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
@@ -332,45 +362,64 @@ async def _llama_cpp_local(messages: list, temperature: float, max_tokens: int, 
             _BRAIN_COOLDOWN["llama_cpp"] = time.time() + 6 * 3600
             _save_cooldowns()
             return ""
-    if not os.path.exists(_GGUF_PATH):
-        os.makedirs(os.path.dirname(_GGUF_PATH), exist_ok=True)
+    os.makedirs(_GGUF_DIR, exist_ok=True)
+    for gname, gurl in _GGUF_POOL:
+        mk = f"gguf:{gname}"
+        if not _cooldown_ok(mk):
+            continue
+        gpath = os.path.join(_GGUF_DIR, f"{gname}.gguf")
+        if not os.path.exists(gpath):
+            try:
+                proc = await asyncio.create_subprocess_exec(
+                    "bash", "-c",
+                    f"curl -fSL --retry 1 -o {gpath} '{gurl}'",
+                    stdout=asyncio.subprocess.DEVNULL,
+                    stderr=asyncio.subprocess.DEVNULL,
+                )
+                if await asyncio.wait_for(proc.wait(), timeout=540) != 0 or not os.path.exists(gpath):
+                    raise RuntimeError("gguf download fail")
+            except Exception:
+                _BRAIN_COOLDOWN[mk] = time.time() + 6 * 3600
+                _save_cooldowns()
+                continue
         try:
-            proc = await asyncio.create_subprocess_exec(
-                "bash", "-c",
-                f"curl -fSL --retry 2 -o {_GGUF_PATH} '{_GGUF_URL}'",
-                stdout=asyncio.subprocess.DEVNULL,
-                stderr=asyncio.subprocess.DEVNULL,
-            )
-            if await asyncio.wait_for(proc.wait(), timeout=540) != 0 or not os.path.exists(_GGUF_PATH):
-                raise RuntimeError("gguf download fail")
-        except Exception:
-            _BRAIN_COOLDOWN["llama_cpp"] = time.time() + 6 * 3600
-            _save_cooldowns()
-            return ""
-    try:
-        from llama_cpp import Llama
+            from llama_cpp import Llama
 
-        llm = Llama(model_path=_GGUF_PATH, n_ctx=2048, n_threads=max(1, os.cpu_count() or 1), verbose=False)
-        out = llm.create_chat_completion(
-            messages=messages,
-            max_tokens=min(max_tokens, 700),
-            temperature=temperature,
-        )
-        text = ((out.get("choices") or [{}])[0].get("message") or {}).get("content", "") or ""
-        if text.strip():
-            return text.strip()
-    except Exception:
-        pass
-    _BRAIN_COOLDOWN["llama_cpp"] = time.time() + 1800
-    _save_cooldowns()
+            llm = Llama(model_path=gpath, n_ctx=2048, n_threads=max(1, os.cpu_count() or 1), verbose=False)
+            out = llm.create_chat_completion(
+                messages=messages,
+                max_tokens=min(max_tokens, 700),
+                temperature=temperature,
+            )
+            text = ((out.get("choices") or [{}])[0].get("message") or {}).get("content", "") or ""
+            if text.strip():
+                return text.strip()
+        except Exception:
+            pass
+        _BRAIN_COOLDOWN[mk] = time.time() + 1800
+        _save_cooldowns()
     return ""
 
 
-_HF_MODEL = os.getenv("HF_LOCAL_MODEL", "HuggingFaceTB/SmolLM2-135M-Instruct")
+_HF_POOL = (
+    # R287: 12 public HF models (zero auth) — sabse chhote pehle.
+    "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "HuggingFaceTB/SmolLM-135M-Instruct",
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "Qwen/Qwen2.5-0.5B-Instruct",
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "meta-llama/Llama-3.2-1B-Instruct",
+    "microsoft/Phi-3-mini-4k-instruct",
+    "google/gemma-2-2b-it",
+    "stabilityai/stablelm-2-1_6b-chat",
+    "tiiuae/Falcon3-1B-Instruct",
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+)
 
 
 async def _hf_local(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
-    """R284: offline layer-3 — HF transformers SmolLM2-135M (sabse chhota neural fallback)."""
+    """R284+R287: offline layer-3 — HF transformers 12-model pool (sabse chhota pehle)."""
     if not _cooldown_ok("hf_local"):
         return ""
     try:
@@ -395,8 +444,79 @@ async def _hf_local(messages: list, temperature: float, max_tokens: int, force: 
             _BRAIN_COOLDOWN["hf_local"] = time.time() + 6 * 3600
             _save_cooldowns()
             return ""
+    for model in _HF_POOL:
+        mk = f"hf:{model}"
+        if not _cooldown_ok(mk):
+            continue
+        try:
+            pipe = pipeline("text-generation", model=model, device_map="cpu")
+            out = pipe(messages, max_new_tokens=min(max_tokens, 700), temperature=max(0.1, temperature), do_sample=True)
+            text = (out[0].get("generated_text") if out else None)
+            if isinstance(text, list) and text:
+                text = text[-1].get("content", "")
+            text = (text or "").strip()
+            if text:
+                return text
+        except Exception:
+            pass
+        _BRAIN_COOLDOWN[mk] = time.time() + 6 * 3600
+        _save_cooldowns()
+    _BRAIN_COOLDOWN["hf_local"] = time.time() + 1800
+    _save_cooldowns()
+    return ""
+
+
+def _extractive_brain(messages: list, temperature: float = 0.8, max_tokens: int = 1600, force: bool = False) -> str:
+    """R287: zero-model extractive brain — brief/brief research se TF-IDF style best sentences nikaal kar
+    structured answer banata hai. Koi model nahi, koi download nahi, milliseconds."""
+    import math
+    import re as _re
+
+    user_text = ""
+    for m in reversed(messages):
+        if m.get("role") == "user":
+            user_text = str(m.get("content", ""))
+            break
+    sentences = [s.strip() for s in _re.split(r"(?<=[.!?])\s+|\n+", user_text) if 40 < len(s.strip()) < 400]
+    if not sentences:
+        return ""
+    freq: dict = {}
+    for s in sentences:
+        for w in _re.findall(r"[a-zA-Z\u0900-\u097F]{4,}", s.lower()):
+            freq[w] = freq.get(w, 0) + 1
+    if not freq:
+        return ""
+    maxf = max(freq.values())
+    scored = []
+    for i, s in enumerate(sentences):
+        ws = _re.findall(r"[a-zA-Z\u0900-\u097F]{4,}", s.lower())
+        if not ws:
+            continue
+        score = sum(freq[w] / maxf for w in ws) / (len(ws) ** 0.5) + (0.05 if i == 0 else 0)
+        scored.append((score, i, s))
+    scored.sort(reverse=True)
+    top = [s for _, _, s in sorted(scored[:6], key=lambda x: x[1])]
+    return " ".join(top)[:2600]
+
+
+_ONNX_MODEL = os.getenv("ONNX_LOCAL_MODEL", "onnx-community/SmolLM2-135M-Instruct-ONNX")
+
+
+async def _onnx_local(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
+    """R287: offline layer-4 — ONNX Runtime quantized model (transformers pipeline onnx backend)."""
+    if not _cooldown_ok("onnx_local"):
+        return ""
     try:
-        pipe = pipeline("text-generation", model=_HF_MODEL, torch_dtype="auto", device_map="cpu")
+        proc = await asyncio.create_subprocess_exec(
+            "bash", "-c", "pip install --quiet onnxruntime",
+            stdout=asyncio.subprocess.DEVNULL,
+            stderr=asyncio.subprocess.DEVNULL,
+        )
+        if await asyncio.wait_for(proc.wait(), timeout=300) != 0:
+            raise RuntimeError("onnxruntime install fail")
+        from transformers import pipeline
+
+        pipe = pipeline("text-generation", model=_ONNX_MODEL, device_map="cpu")
         out = pipe(messages, max_new_tokens=min(max_tokens, 700), temperature=max(0.1, temperature), do_sample=True)
         text = (out[0].get("generated_text") if out else None)
         if isinstance(text, list) and text:
@@ -406,7 +526,7 @@ async def _hf_local(messages: list, temperature: float, max_tokens: int, force: 
             return text
     except Exception:
         pass
-    _BRAIN_COOLDOWN["hf_local"] = time.time() + 1800
+    _BRAIN_COOLDOWN["onnx_local"] = time.time() + 6 * 3600
     _save_cooldowns()
     return ""
 
@@ -1419,6 +1539,7 @@ _BRAIN_CALLS = {
     "ollama_local": _ollama_local,
     "llama_cpp": _llama_cpp_local,
     "hf_local": _hf_local,
+    "onnx_local": _onnx_local,
 }
 
 
@@ -1463,7 +1584,7 @@ def _reserve_needed() -> bool:
 def _god_eye_voters() -> tuple:
     voters = list(_VOTERS)
     if _reserve_needed():
-        for n in _RESERVE_BRAINS + _RESERVE_BANK_2 + ("ollama_local", "llama_cpp", "hf_local"):
+        for n in _RESERVE_BRAINS + _RESERVE_BANK_2 + ("ollama_local", "llama_cpp", "hf_local", "onnx_local"):
             if n in _BRAIN_CALLS and n not in voters:
                 voters.append(n)
     return tuple(voters)  # R285: reserve/offline layers bhi God-Eye council me vote karte hain jab tank low ho
@@ -1873,10 +1994,10 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
                 return text
         except Exception:
             pass
-        # R284: offline layer-2/3 — llama.cpp GGUF, phir HF SmolLM2-135M
+        # R284+R287: offline layer-2/3/4 — llama.cpp GGUF pool, HF pool, ONNX
         import errorbox
 
-        for offline_name, offline_fn in (("llama_cpp", _llama_cpp_local), ("hf_local", _hf_local)):
+        for offline_name, offline_fn in (("llama_cpp", _llama_cpp_local), ("hf_local", _hf_local), ("onnx_local", _onnx_local)):
             try:
                 text = final_text(await offline_fn(messages, 0.8, max_tok, force=True))
                 if text:
@@ -1888,6 +2009,18 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
                     return text
             except Exception:
                 continue
+        # R287: offline layer-5 — extractive brain (zero-model, brief se best sentences)
+        try:
+            text = final_text(_extractive_brain(messages, 0.8, max_tok, force=True))
+            if text:
+                errorbox.record_event(
+                    "offline_brain_used",
+                    "extractive_brain",
+                    "neural offline layers fail - extractive (TF-IDF) brain ne bacha liya",
+                )
+                return text
+        except Exception:
+            pass
         # R284: offline FINAL — template brain, zero model, kabhi fail nahi hota
         try:
             text = final_text(_template_brain(messages, 0.8, max_tok, force=True))

@@ -35,7 +35,7 @@ jobs:
           path: |
             /usr/local/bin/ollama
             ~/.ollama
-            ~/.cache/llama-offline.gguf
+            ~/.cache/gguf
             ~/.cache/huggingface
           key: offline-models-${{ hashFiles('.github/workflows/bot.yml') }}
           restore-keys: |
