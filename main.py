@@ -79,6 +79,41 @@ def save_chat_id(chat_id: int) -> None:
 
 CARD_LINE = "\u2501" * 26
 task_counter = {"n": 0}
+_UPD_LOCK = asyncio.Lock()
+_LIVE_OFFSET = None
+
+
+async def _updates_listener(application) -> None:
+    """R293 CONTINUOUS LISTENER — 5-second-window hatado: poore cycle bhar me
+    har 60s pe Telegram updates kheencho. /cliphere jaise commands ab max 1 min
+    me process hote hain, 55-min ka wait nahi."""
+    import errorbox
+
+    global _LIVE_OFFSET
+    while True:
+        try:
+            async with _UPD_LOCK:
+                offset = _LIVE_OFFSET
+                if offset is None:
+                    offset = state_store.load().get("update_offset")
+                updates = await application.bot.get_updates(offset=offset, timeout=3)
+                new_off = offset
+                for update in updates:
+                    try:
+                        await process_update(update, application.bot)
+                    except Exception as exc:
+                        logging.exception("listener update %s fail", update.update_id)
+                        errorbox.record_error("telegram", f"listener update fail: {type(exc).__name__}: {str(exc)[:100]}")
+                    new_off = max(new_off or 0, update.update_id + 1)
+                _LIVE_OFFSET = new_off
+                if updates:
+                    st = state_store.load()
+                    st["update_offset"] = new_off
+                    state_store.save(st)
+        except Exception as exc:
+            logging.warning("listener poll fail: %s", str(exc)[:80])
+            await asyncio.sleep(15)
+        await asyncio.sleep(60)
 _trackers = {}
 
 
@@ -1440,6 +1475,7 @@ async def run_once() -> None:
         await application.initialize()
         executors.set_bot(lambda: application.bot)
         task_counter["n"] = 0
+        asyncio.get_event_loop().create_task(_updates_listener(application))
     except Exception as exc:
         logging.exception("telegram init fail")
         errorbox.record_error("runs", f"telegram init fail: {type(exc).__name__}: {str(exc)[:120]}", heal="token/network check karo - agli run auto-retry")
@@ -1486,9 +1522,11 @@ async def run_once() -> None:
                 errorbox.record_error("approvals", f"pending resubmit fail ({data.get('job', '?') if isinstance(data, dict) else '?'}): {type(exc).__name__}: {str(exc)[:100]}")
 
     bot = application.bot
-    offset = state.get("update_offset")
+    global _LIVE_OFFSET
+    offset = _LIVE_OFFSET if _LIVE_OFFSET is not None else state.get("update_offset")
     try:
-        updates = await bot.get_updates(offset=offset, timeout=5)
+        async with _UPD_LOCK:
+            updates = await bot.get_updates(offset=offset, timeout=5)
     except Exception as exc:
         logging.warning("get_updates network fail (%s) — is cycle approvals skip, agli run me retry", exc)
         import errorbox
@@ -1741,7 +1779,7 @@ async def run_once() -> None:
                 errorbox.record_error("pages", f"mid-run state commit fail: {type(exc).__name__}: {str(exc)[:120]}")
     state["last_commit"] = os.getenv("GITHUB_SHA", state.get("last_commit"))
 
-    state["update_offset"] = offset
+    state["update_offset"] = max(offset, _LIVE_OFFSET or 0)
     state["pending"] = [
         proposal.to_dict()
         for proposal in (approval_queue.get(pid) for pid in approval_queue.pending_ids())
