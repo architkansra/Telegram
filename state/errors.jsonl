@@ -392,3 +392,4 @@
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:48:12Z"}
 {"type": "error", "work": "watchdog", "detail": "bot DEAD (koi heartbeat nahi - state file missing/broken)", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-18T16:07:51Z"}
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-18T16:07:52Z"}
+{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 24 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-18T16:58:57Z"}
