@@ -306,3 +306,5 @@
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T09:51:01Z"}
 {"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T09:54:02Z"}
 {"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T09:55:36Z"}
+{"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: The work behind the words: AI as an equaliser for frontline ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T10:05:49Z"}
+{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-18T10:11:19Z"}
