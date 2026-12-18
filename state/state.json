@@ -6,14 +6,11 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Bill C-22's passage is a generational mistake",
+    "topic": "Goodbye Electron: Native desktop and web on Rune",
     "until": 0,
-    "started_by": "devto",
+    "started_by": "medium",
     "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph"
+      "medium"
     ]
   },
   "content_hashes": {
@@ -32,15 +29,21 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-18 06:08",
-    "spent": 3,
+    "last_run": "2026-12-18 06:31",
+    "spent": 6,
     "queue_posts": 1,
-    "bank_posts": 8
+    "bank_posts": 10
   },
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
     "exclusive-banks-facing-ai-fueled-cyberattacks-suspected-from": 1797573859.7532792,
-    "bill-c-22-s-passage-is-a-generational-mistake": 1797574064.1042354
+    "bill-c-22-s-passage-is-a-generational-mistake": 1797574064.1042354,
+    "canon-recognized-as-a-leader-in-the-idc-marketscape-worldwid": 1797574226.374682,
+    "chaos-phase-of-cyber-security-is-here-how-one-ai-tool-is-sup": 1797574796.3193624,
+    "i-ve-found-myself-getting-a-bit-of-extra-cash-out-am-i-prepp": 1797574977.7374341,
+    "the-making-of-mckinsey-s-ai-wrapped-mckinsey-company": 1797575137.2414498,
+    "valuefy-s-sharad-singh-on-what-is-emerging-with-ai-in-wealth": 1797575284.5906289,
+    "goodbye-electron-native-desktop-and-web-on-rune": 1797575469.1816053
   }
 }
