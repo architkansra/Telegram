@@ -1,0 +1,1 @@
+batch designs: Exclusive | Banks Facing AI-Fueled Cyberattacks Suspected Fr | HSBC prevents AI agents from accessing customer accounts - T | The making of McKinsey’s AI Wrapped - McKinsey & Company | Conversational AI tool makes it easier to learn what protein

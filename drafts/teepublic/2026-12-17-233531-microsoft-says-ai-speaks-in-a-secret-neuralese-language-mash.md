@@ -1,0 +1,1 @@
+batch designs: Microsoft says AI speaks in a secret 'neuralese' language -  | HSBC prevents AI agents from accessing customer accounts - T | Mistral takes aim at China’s open AI dominance with two new  | OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Rev

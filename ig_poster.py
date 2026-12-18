@@ -126,14 +126,21 @@ async def verify() -> dict:
         result["fb_name"] = me.get("name", "?")
         accounts = await _g(client, "me/accounts", fields="id,name,instagram_business_account")
         ig_id = ""
+        page_names = []
         for page in accounts.get("data", []):
+            page_names.append(page.get("name", "?"))
             ig = page.get("instagram_business_account") or {}
             if ig.get("id"):
                 ig_id = ig["id"]
                 result["fb_page"] = page.get("name", "")
                 break
+        result["pages_found"] = page_names
+        if accounts.get("error"):
+            result["pages_error"] = accounts["error"].get("message", "?")[:160]
         if not ig_id:
-            result["error"] = "kisi FB page se IG Business account linked nahi mila"
+            result["error"] = (
+                f"kisi FB page se IG Business account linked nahi mila (pages: {page_names or 'koi nahi / pages_show_list scope nahi'})"
+            )
             _report(result)
             return result
         result["ig_user_id"] = ig_id

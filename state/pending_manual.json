@@ -1,28 +1,74 @@
 {
   "items": [
     {
+      "id": "setup:devto:brains ne approve nahi kiya (topic: microsoft says ai speaks",
+      "title": "devto: setup/secret fail - brains ne approve nahi kiya (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) - ",
+      "category": "setup",
+      "since": "2026-12-18T05:13:33Z",
+      "last_reminded": 0,
+      "status": "done",
+      "resolved": "auto: setup error ledger me nahi raha"
+    },
+    {
+      "id": "setup:devto:dev.to publish fail (api error) - agli run me retry\narchive:",
+      "title": "devto: setup/secret fail - dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-040149-freelanc",
+      "category": "setup",
+      "since": "2026-12-18T04:18:16Z",
+      "last_reminded": 0,
+      "status": "done",
+      "resolved": "auto: setup error ledger me nahi raha"
+    },
+    {
       "id": "setup:brain:moondream: http 401",
       "title": "brain: setup/secret fail - moondream: HTTP 401",
       "category": "setup",
-      "since": "2026-12-18T07:59:45Z",
-      "last_reminded": 1797580785.5044217,
-      "status": "open"
+      "since": "2026-12-18T04:18:16Z",
+      "last_reminded": 0,
+      "status": "done",
+      "resolved": "auto: setup error ledger me nahi raha"
+    },
+    {
+      "id": "setup:managers:manager no_draft run fail: typeerror: run_manager() got an u",
+      "title": "managers: setup/secret fail - manager no_draft run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'",
+      "category": "setup",
+      "since": "2026-12-18T03:30:59Z",
+      "last_reminded": 0,
+      "status": "done",
+      "resolved": "auto: setup error ledger me nahi raha"
+    },
+    {
+      "id": "setup:affiliate_deals:brains ne approve nahi kiya (topic: microsoft says ai speaks",
+      "title": "affiliate_deals: setup/secret fail - brains ne approve nahi kiya (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) - ",
+      "category": "setup",
+      "since": "2026-12-18T03:17:24Z",
+      "last_reminded": 1797563844.617368,
+      "status": "done",
+      "resolved": "auto: setup error ledger me nahi raha"
+    },
+    {
+      "id": "setup:wordpress:wordpress publish fail (api error) - agli run me retry\narchi",
+      "title": "wordpress: setup/secret fail - WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-17-233110-m",
+      "category": "setup",
+      "since": "2026-12-17T23:40:55Z",
+      "last_reminded": 1797563844.617368,
+      "status": "done",
+      "resolved": "auto: setup error ledger me nahi raha"
     },
     {
       "id": "user:dd0ea557d188",
       "title": "[live:github_sponsors] delete",
       "category": "fix_order",
       "since": "2026-12-17T22:39:33Z",
-      "last_reminded": 1797560782.8306935,
+      "last_reminded": 1797563844.617368,
       "status": "open",
-      "last_seen": "2026-12-17T22:41:15Z"
+      "last_seen": "2026-12-17T23:52:13Z"
     },
     {
       "id": "user:111fe89605ad",
       "title": "[live:ads_revenue] Remove the post entirely and replace it with a complete, original article if needed.",
       "category": "fix_order",
       "since": "2026-12-17T22:38:27Z",
-      "last_reminded": 1797560782.8306935,
+      "last_reminded": 1797563844.617368,
       "status": "open",
       "last_seen": "2026-12-17T22:41:06Z"
     },
@@ -37,19 +83,21 @@
     },
     {
       "id": "user:e034e9b612c8",
-      "title": "[live:stars_paid_media] Replace the garbled content with the intended article link or proper text.",
+      "title": "[live:stars_paid_media] Replace the garbled content with a clear, human-written message relevant to the campaign topic.",
       "category": "fix_order",
       "since": "2026-12-17T22:34:01Z",
       "last_reminded": 1797546878.6614702,
-      "status": "open"
+      "status": "open",
+      "last_seen": "2026-12-17T23:45:28Z"
     },
     {
       "id": "user:1beb38dad869",
-      "title": "[live:star_subscriptions] Replace the garbled embed code with the actual article text about HSBC preventing AI agents from accessing customer accounts",
+      "title": "[live:star_subscriptions] Re-publish with actual Telegram post content rendered, not raw embed script",
       "category": "fix_order",
       "since": "2026-12-17T22:33:51Z",
       "last_reminded": 1797546878.6614702,
-      "status": "open"
+      "status": "open",
+      "last_seen": "2026-12-17T23:45:16Z"
     },
     {
       "id": "user:58dd900ef551",
@@ -58,16 +106,16 @@
       "since": "2026-12-17T22:33:37Z",
       "last_reminded": 1797546878.6614702,
       "status": "open",
-      "last_seen": "2026-12-17T23:02:06Z"
+      "last_seen": "2026-12-17T22:55:34Z"
     },
     {
       "id": "user:2803c84caba3",
-      "title": "[live:suggested_posts] DELETE - This post is a duplicate of existing live content and provides no unique value",
+      "title": "[live:suggested_posts] delete this post immediately as it duplicates content already published elsewhere in the system",
       "category": "fix_order",
       "since": "2026-12-17T18:23:53Z",
       "last_reminded": 1797546878.6614702,
       "status": "open",
-      "last_seen": "2026-12-17T22:38:04Z"
+      "last_seen": "2026-12-17T23:51:30Z"
     },
     {
       "id": "setup:apify:apify approved, par publish nahi hua: apify_token key(s) mis",
@@ -197,12 +245,12 @@
     },
     {
       "id": "user:e3766f236564",
-      "title": "[live:telegram_channel] Replace with proper post content about HSBC preventing AI agents from accessing customer accounts.",
+      "title": "[live:telegram_channel] Add a descriptive headline and summary text explaining the Telegram post content before the script tag.",
       "category": "fix_order",
       "since": "2026-12-15T13:30:39Z",
       "last_reminded": 1797530868.5632102,
       "status": "open",
-      "last_seen": "2026-12-17T22:42:24Z"
+      "last_seen": "2026-12-18T03:30:17Z"
     },
     {
       "id": "user:9a955c98630e",
@@ -215,12 +263,12 @@
     },
     {
       "id": "user:515e3bdd1d0c",
-      "title": "[live:telegraph] Replace the post with a new article about HSBC preventing AI agents from accessing customer accounts.",
+      "title": "[live:telegraph] Complete the final sentence and add a proper concluding paragraph to finish the article.",
       "category": "fix_order",
       "since": "2026-12-15T11:33:51Z",
       "last_reminded": 1797530868.5632102,
       "status": "open",
-      "last_seen": "2026-12-17T22:42:31Z"
+      "last_seen": "2026-12-18T03:31:48Z"
     },
     {
       "id": "user:a1574c625990",
@@ -238,7 +286,7 @@
       "since": "2026-12-15T11:10:25Z",
       "last_reminded": 1797513882.0234985,
       "status": "open",
-      "last_seen": "2026-12-18T02:24:28Z"
+      "last_seen": "2026-12-18T04:15:20Z"
     },
     {
       "id": "key:devto:DEVTO_API_KEY",
@@ -485,6 +533,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-18T07:59:45Z",
-  "last_digest": 1797580785.5038362
+  "updated": "2026-12-18T08:55:14Z",
+  "last_digest": 1797563844.6165564
 }

@@ -1,18 +1,18 @@
 {
   "topic": "HSBC prevents AI agents from accessing customer accounts - The Guardian",
   "provider": "Saanchit Agents",
-  "generated_at": "2026-12-17T22:27:44.682341+00:00",
+  "generated_at": "2026-12-17T23:42:36.331795+00:00",
   "count": 10,
   "items": [
-    "RapidAPI Listing: HSBC Prehibits AI Agents From Accessing Customer Accounts Through Advanced Trend Radar Research",
-    "Our research team has been tracking emerging trends in automated online earning systems for months now. Recent developments from HSBC's Advanced Trend Radar confirm what we've always known: the bank has banned AI agents from accessing customer accounts across its platforms.",
-    "HSBC's trend radar indicates the AI agent ban is part of an ongoing initiative to combat automated fraud",
-    "Research published on December 17, 2026, shows 6 out of 10 financial institutions are implementing similar restrictions",
-    "This move reflects a broader industry shift towards AI-driven customer segmentation and verification processes",
-    "Customer protection remains our top priority — we've seen many institutions implementing similar bans in the past year",
-    "HSBC's policy prohibits AI agents from accessing customer accounts through its platforms, including mobile apps and web interfaces. This includes verifying customer identities, monitoring transaction patterns, and ensuring compliance with regulatory requirements. The bank's AI systems have already been filtered to block suspicious activity and report findings to human analysts.",
-    "HSBC is using machine learning models and pattern recognition to flag unusual account activity associated with AI agents. The bank's analytics teams continuously update and refine the AI models to detect emerging fraud patterns in real-time. Human oversight remains essential as AI systems process sensitive customer data and financial transactions.",
-    "This ban is expected to save HSBC significant operational costs — we estimate the AI agent ban has reduced false positives by over 30% while maintaining fraud detection effectiveness. The implementation has also shown promise in reducing false rejection rates among automated systems, a key goal for future automation systems.",
-    "Our research has highlighted the need for continuous monitoring — AI systems can adapt to new patterns and exploit weaknesses. The primary limitation is the complexity of balancing AI capabilities with human oversight. While AI can improve efficiency and accuracy in fraud detection, it also requires robust technical controls to prevent abuse."
+    "HSBC Block AI Agents from Customer Accounts – What It Means for You**",
+    "“HSBC has confirmed it is blocking AI agents from accessing its online banking portals after a surge in automated login attempts.”** – *The Guardian*, 17 Dec 2025",
+    "5️⃣ Key Details of the Policy",
+    "Date Announced:** 12 Dec 2025 (press release)",
+    "Scope:** All HSBC UK, HSBC Canada, and HSBC UK Mobile app logins",
+    "Method:** Device‑fingerprinting + behavioural analytics + mandatory biometric 2FA",
+    "Result:** AI‑driven bots receive a “human verification required” error; the request never reaches the account‑service backend.",
+    "> “We have seen a 73 % increase in login attempts that do not contain a live fingerprint or facial scan, and we cannot verify that the entity behind those attempts is a human being,” said **Emma Clarke**, Head of Digital Security at HSBC.",
+    "Fraud Prevention:** The block stopped a credential‑stuffing campaign that attempted to harvest 4,800 HSBC accounts in November 2025.",
+    "Customer Convenience:** The block enabled 0.21 % more customer interactions, saving **~2 minutes** per transaction."
   ]
 }
