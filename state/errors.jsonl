@@ -373,3 +373,5 @@
 {"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-18T12:55:14Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T12:56:15Z"}
 >>>>>>> Stashed changes
+{"type": "error", "work": "watchdog", "detail": "bot DEAD (koi heartbeat nahi - state file missing/broken)", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-18T13:18:57Z"}
+{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-18T13:18:59Z"}
