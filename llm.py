@@ -412,6 +412,7 @@ _TEMPLATE_OPENERS = (
     "Roz ka ek chhota change, bada result.",
     "Soch badlo, game badle.",
 )
+_TEMPLATE_CALLS = 0
 _TEMPLATE_BODIES = (
     "Jo cheez roz thoda thoda improve hoti hai, wahi 90 din me sabse aage nikalti hai — consistency hi asli shortcut hai.",
     "Bade log bhi wahi karte hain jo chhote log jaante hain, farak sirf itna hota hai ki wo apply karte hain, bas sochte nahi.",
@@ -429,6 +430,8 @@ def _template_brain(messages: list, temperature: float = 0.8, max_tokens: int = 
     """R284: offline FINAL fallback — zero model, zero download, milliseconds. Kabhi fail nahi hota."""
     import hashlib
 
+    global _TEMPLATE_CALLS
+    _TEMPLATE_CALLS += 1
     user_text = ""
     for m in reversed(messages):
         if m.get("role") == "user":
@@ -436,7 +439,7 @@ def _template_brain(messages: list, temperature: float = 0.8, max_tokens: int = 
             break
     words = [w for w in user_text.split() if len(w) > 3]
     topic = " ".join(words[:10]) if words else "daily improvement"
-    seed = int(hashlib.sha1(f"{user_text}{int(time.time() // 300)}".encode()).hexdigest(), 16)
+    seed = int(hashlib.sha1(f"{user_text}{_TEMPLATE_CALLS}".encode()).hexdigest(), 16)
     opener = _TEMPLATE_OPENERS[seed % len(_TEMPLATE_OPENERS)]
     body = _TEMPLATE_BODIES[(seed // 7) % len(_TEMPLATE_BODIES)]
     closer = _TEMPLATE_CLOSERS[(seed // 13) % len(_TEMPLATE_CLOSERS)]
