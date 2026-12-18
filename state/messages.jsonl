@@ -1,40 +1,3 @@
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:01:46Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:01:56Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:02:16Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:02:26Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T11:02:46Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T11:04:20Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T11:04:20Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T11:04:20Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T11:04:20Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:04:32Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:04:42Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:05:02Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:05:12Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:05:32Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:05:42Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:06:02Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:06:12Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:06:32Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:07:42Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:08:02Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:08:12Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:08:32Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:08:42Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:09:03Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:09:13Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:09:33Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:09:43Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:10:03Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:10:13Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:10:33Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:10:43Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:11:03Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:11:13Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:11:33Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Google Agrees to Record $1 Billion Settlement Over", "ts": "2026-12-18T11:13:13Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 12, bank total 0", "ts": "2026-12-18T11:13:33Z"}
-=======
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T11:11:38Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T11:11:38Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T11:11:38Z"}
@@ -379,3 +342,59 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: The AI-Powered Future of Sales Performance Managem", "ts": "2026-12-18T13:02:25Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 12, bank total 0", "ts": "2026-12-18T13:02:45Z"}
 >>>>>>> Stashed changes
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-18T13:02:55Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,080 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $20,489 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,217 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,902 bacha, 0.80/1k, instagram,tiktok", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,015 bacha, 2/1k, instagram,tiktok", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $11,078 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,963 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $10,281 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $9,731 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $8,841 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,100 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,970 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,891 bacha, 0.30/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $5,679 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,707 bacha, 1.75/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,117 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $1,808 bacha, 0.75/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,395 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,388 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T13:02:56Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 24 naye, 21 bade-budget", "ts": "2026-12-18T13:02:56Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T13:03:43Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T13:03:45Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T13:03:46Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T13:03:46Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:03:46Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T13:03:46Z"}
+{"type": "last_brain_guard", "id": "groq", "work": "groq", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T13:04:46Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Draft reads too generic and lacks a compelling hook or specific insight from the", "ts": "2026-12-18T13:04:46Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Factual claim of 40% faster results lacks citation or supporting data from the r", "ts": "2026-12-18T13:05:45Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): Lacks concrete data or specific examples to substantiate the claim about cycle t", "ts": "2026-12-18T13:06:19Z"}
+{"type": "runs", "id": "tick budget se kata (420s): article — agli cycle me wahi se continue", "work": "tick budget se kata (420s): article — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T13:13:28Z"}
+{"type": "bank_publish", "id": "devto", "work": "devto", "detail": "bank day - freezer roti publish (bank clear hoti rahegi): Automation side hustles", "ts": "2026-12-18T13:13:28Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Rogue AI agents: Why guardrails are becoming criti - 6h window, sab content works isko use karenge", "ts": "2026-12-18T13:13:28Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3985 -> 2946 chars)", "ts": "2026-12-18T13:15:14Z"}
+{"type": "runs", "id": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "work": "tick budget se kata (420s): devto — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T13:20:28Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T13:20:28Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T13:22:41Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5039 -> 4212 chars)", "ts": "2026-12-18T13:22:41Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T13:24:39Z"}
+{"type": "post_gate_pass", "id": "bluesky_post", "work": "bluesky_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T13:25:38Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T13:26:32Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (1375 -> 3206 chars)", "ts": "2026-12-18T13:26:49Z"}
+{"type": "runs", "id": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "work": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T13:27:28Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Rogue AI agents: Why guardrails are becoming criti", "ts": "2026-12-18T13:27:28Z"}
+{"type": "reserve_brain_used", "id": "kilo", "work": "kilo", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-18T13:28:20Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (2973 -> 2886 chars)", "ts": "2026-12-18T13:28:20Z"}
+{"type": "runs", "id": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "work": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T13:28:46Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T13:28:46Z"}
+{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T13:28:48Z"}
+{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "7 pending items remind kiye", "ts": "2026-12-18T13:28:48Z"}
