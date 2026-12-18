@@ -1,6 +1,3 @@
-{"type": "error", "work": "managers", "detail": "manager itchio run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:24:37Z"}
-{"type": "error", "work": "managers", "detail": "manager apify run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:24:37Z"}
-{"type": "error", "work": "managers", "detail": "manager rapidapi run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:24:37Z"}
 {"type": "error", "work": "managers", "detail": "manager github_sponsors run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:24:37Z"}
 {"type": "error", "work": "managers", "detail": "manager mini_app run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:24:37Z"}
 {"type": "error", "work": "managers", "detail": "manager deal_radar run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T18:24:37Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "watchdog", "detail": "bot 2h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-18T04:46:48Z"}
 {"type": "error", "work": "watchdog", "detail": "bot 3h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-18T05:37:46Z"}
 {"type": "error", "work": "watchdog", "detail": "bot 4h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-18T06:28:55Z"}
+{"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-18T07:26:11Z"}
+{"type": "error", "work": "brain", "detail": "moondream: HTTP 401", "heal": "", "ts": "2026-12-18T07:26:30Z"}
+{"type": "error", "work": "brain", "detail": "sarvam: HTTP 402", "heal": "", "ts": "2026-12-18T07:28:40Z"}

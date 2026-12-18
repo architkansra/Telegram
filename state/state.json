@@ -28,29 +28,19 @@
   "last_commit": "8946b3a6a6c63f52dba4c981b9ba19c510ace8d7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "HSBC prevents AI agents from accessing customer accounts - The Guardian",
-    "until": 1797564472.613031,
+    "topic": "Proceedings of SukhaRakshak AI Workshop-cum-Training at UAS, GKVK Campus, Bengaluru, Karnataka (December 2026) - ReliefWeb",
+    "until": 1797600164.303651,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode",
-      "pinterest",
-      "bluesky",
-      "mastodon",
-      "nostr",
-      "telegram_channel",
-      "telegraph",
-      "stars_paid_media",
-      "wordpress",
-      "buttondown",
-      "star_subscriptions"
+      "hashnode"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-18 03:05",
-    "spent": 1,
+    "last_run": "2026-12-18 07:34",
+    "spent": 0,
     "queue_posts": 2,
-    "bank_posts": 6
+    "bank_posts": 4
   },
   "posting_pause": false,
   "initial_fill_done": true,
