@@ -1,3 +1,4 @@
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-18T04:36:25Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T04:38:44Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-18T04:38:44Z"}
 {"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-18T04:38:44Z"}
@@ -392,9 +393,8 @@
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-18T17:40:53Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-18T17:42:03Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T17:42:04Z"}
-{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-18T17:50:26Z"}
-{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-18T17:50:28Z"}
-{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-18T17:50:55Z"}
-{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-18T17:51:55Z"}
-{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-18T18:00:25Z"}
-{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): {\"verdict\": \"reject\", \"issues\": [\"Generic recycled tech-news angle with no concrete checkable detail (no pricing, benchmarks, release date, or specifi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T18:06:32Z"}
+{"type": "error", "work": "campaign_radar", "detail": "cycle crash: TypeError: '<' not supported between instances of 'float' and 'NoneType'", "heal": "agle run me auto-retry", "ts": "2026-12-18T17:43:43Z"}
+{"type": "error", "work": "ig_poster", "detail": "verify fail: Error validating access token: Session has expired on Friday, 18-Dec-26 07:00:00 PST. The current time is Friday, 18-Dec-26 09:43:45 PST.", "heal": "token regenerate ya permissions re-check — agli run me dobara", "ts": "2026-12-18T17:43:45Z"}
+{"type": "error", "work": "social", "detail": "3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Magnolia, a free post-quantum CA operated in Europe", "heal": "agle cycle me fresh topic + fresh draft auto-try hoga", "ts": "2026-12-18T17:48:33Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-18T17:52:13Z"}
+{"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence at \"When I compare mod\" — incomplete and unusable for publishing. Finish the article before resubmitting. - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T18:02:17Z"}
