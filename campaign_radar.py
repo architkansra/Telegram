@@ -359,7 +359,7 @@ def _record(note: str, error: bool = False) -> None:
         pass
 
 
-async def run_once(bot=None, chat_id: int | None = None) -> dict:
+async def run_once(bot=None, chat_id: int | None = None, force: bool = False) -> dict:
     state = _load_state()
     seen = state.get("seen") or {}
     last_digest = state.get("last_digest_ts") or ""
@@ -454,8 +454,8 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
     target_chat = clip_chat or router_chat or chat_id
     if eligible and bot is not None and target_chat:
         _ref_ts = state.get("last_nudge_ts") if is_nudge else last_digest
-        cooldown_ok = True
-        if _ref_ts:
+        cooldown_ok = bool(force)
+        if _ref_ts and not force:
             try:
                 age_min = (datetime.now(timezone.utc) - datetime.fromisoformat(_ref_ts)).total_seconds() / 60
                 cooldown_ok = age_min >= (30 if is_nudge else DIGEST_COOLDOWN_MIN)

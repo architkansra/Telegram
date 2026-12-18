@@ -409,6 +409,12 @@ async def clip_here_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
             "• Clip-posting updates\n\n"
             f"Chat ID: {chat.id}"
         )
+        # R291f: /cliphere pe TURANT digest (force — cooldown bypass)
+        rep = await campaign_radar_mod.run_once(bot=context.bot, chat_id=chat.id, force=True)
+        await update.message.reply_text(
+            f"📡 Radar run done: {rep.get('digest_sent', 0)} campaigns ka digest upar bheja"
+            + ("" if rep.get("digest_sent") else " — naya campaign nahi mila, agle cycle me reminder")
+        )
     except Exception as exc:
         logging.exception("cliphere fail")
         import errorbox
