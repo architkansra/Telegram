@@ -1,4 +1,3 @@
-{"type": "error", "work": "managers", "detail": "manager suggestion_manager run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:40:57Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-17T22:40:58Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-17T22:40:58Z"}
 {"type": "error", "work": "ads_revenue", "detail": "live manager: duplicate|broken - The post is a truncated duplicate of the suggested_posts link, ending abruptly with incomplete sentences.", "heal": "Remove the post entirely and replace it with a complete, original article if needed.", "ts": "2026-12-17T22:41:06Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-18T01:42:05Z"}
 {"type": "error", "work": "brain", "detail": "modelscope_kimi: HTTP 403", "heal": "", "ts": "2026-12-18T01:42:06Z"}
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-18T01:42:06Z"}
+{"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: 'Chaos phase of cyber security is here' - how one AI tool is) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T02:10:54Z"}
