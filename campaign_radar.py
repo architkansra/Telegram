@@ -28,7 +28,7 @@ BANNER = "🎬🎬🎬 CLIP FACTORY 🎬🎬🎬"
 DIGEST_MAX = 5
 DIGEST_COOLDOWN_MIN = 180
 MIN_BUDGET_USD = 500.0
-MIN_SEND_SCORE = float(os.getenv("CAMPAIGN_MIN_SCORE", "5.0"))
+MIN_SEND_SCORE = float(os.getenv("CAMPAIGN_MIN_SCORE", "4.0"))
 
 CR_JOIN = "https://contentrewards.com/c/campaigns/{}"
 
