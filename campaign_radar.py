@@ -341,7 +341,7 @@ def handle_button(cid: str, joined: bool) -> str:
 
 
 def _eligible(camp: dict) -> bool:
-    if camp["budget_left"] < MIN_BUDGET_USD:
+    if (camp.get("budget_left") or 0) < MIN_BUDGET_USD:
         return False
     yt_ig = {"instagram", "youtube"}
     return yt_ig.intersection(p.lower() for p in camp["platforms"]) or not camp["platforms"]
@@ -387,7 +387,7 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
                 "budget": camp["budget_left"],
                 "ts": datetime.now(timezone.utc).isoformat(),
             }
-    all_new.sort(key=lambda c: c["budget_left"], reverse=True)
+    all_new.sort(key=lambda c: c.get("budget_left") or 0, reverse=True)
     for camp in all_new:
         _save_rules_file(camp)
     eligible = [c for c in all_new if _eligible(c)]
