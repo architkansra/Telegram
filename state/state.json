@@ -7,12 +7,13 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Bill C-22's passage is a generational mistake",
-    "until": 1797591665.106739,
+    "until": 0,
     "started_by": "devto",
     "used_by": [
       "devto",
       "hashnode",
-      "pinterest"
+      "pinterest",
+      "telegraph"
     ]
   },
   "content_hashes": {
@@ -31,11 +32,15 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-18 05:44",
-    "spent": 1,
-    "queue_posts": 0,
-    "bank_posts": 5
+    "last_run": "2026-12-18 06:08",
+    "spent": 3,
+    "queue_posts": 1,
+    "bank_posts": 8
   },
   "posting_pause": false,
-  "initial_fill_done": true
+  "initial_fill_done": true,
+  "topic_blocklist": {
+    "exclusive-banks-facing-ai-fueled-cyberattacks-suspected-from": 1797573859.7532792,
+    "bill-c-22-s-passage-is-a-generational-mistake": 1797574064.1042354
+  }
 }
