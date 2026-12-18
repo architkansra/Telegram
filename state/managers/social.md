@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 05:19 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
+Updated: 05:23 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 3 | autofix 0 / manual 0 / escalate 4
 
-## Fails & wajah (5 recent)
-
-- [2026-12-18T08:35] 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Unshredding the Epstein Files
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agle cycle me fresh topic + fresh draft auto-try hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (4 recent)
 
 - [2026-12-18T10:20] social post gate dono baar reject: Duplicate/recycled content: The post reuses the exact phrasing structure from prior Mistral AI announcements without fre
   - wajah (escalate): unknown reason - over to human/manual deep-check
