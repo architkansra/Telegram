@@ -17,30 +17,25 @@
     "affiliate_deals": 1797609085.1088681,
     "telegraph": 1797609085.1088681,
     "stars_paid_media": 1797609085.1088681,
-    "wordpress": 1797609085.1088681
+    "wordpress": 1797609085.1088681,
+    "buttondown": 1797610659.591914,
+    "star_subscriptions": 1797610659.591914,
+    "suggested_posts": 1797610659.591914,
+    "ads_revenue": 1797610659.591914,
+    "teepublic": 1797610659.591914,
+    "itchio": 1797610659.591914,
+    "apify": 1797610659.591914,
+    "rapidapi": 1797610659.591914
   },
-  "last_commit": null,
+  "last_commit": "8a72fd5dff8533d1057a84b14ec7da9535d818ae",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Carrying the Baton on AI Diffusion: A Case for India-Africa Collaboration - orfonline.org",
-    "until": 1797624537.9071648,
-    "topic": "The Hacker News community in your city",
-    "until": 1797631353.230626,
-    "started_by": "devto",
+    "topic": "Self evolving AI in practice: Six emerging enterprise patterns - Google for Developers Blog",
+    "until": 1797632481.6867929,
+    "started_by": "buttondown",
     "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph",
-      "wordpress",
-      "bluesky",
-      "medium",
-      "mastodon",
-      "nostr",
       "buttondown",
-      "telegram_channel",
-      "stars_paid_media"
-      "pinterest"
+      "star_subscriptions"
     ]
   },
   "content_bank_used": {
@@ -98,6 +93,12 @@
     ],
     "hashnode": [
       "58eb837d27368645"
+    ],
+    "teepublic": [
+      "4e201f7a5940c49f",
+      "e4e4f70c95002635",
+      "bc82c3077811f4dd",
+      "bccae3b5ca4e86c8"
     ]
   },
   "posted_slugs": {
@@ -122,6 +123,12 @@
     ],
     "hashnode": [
       "zero-cost-automation"
+    ],
+    "teepublic": [
+      "self-evolving-ai-in-practice-six-emerging-enterprise-pattern",
+      "openai-releases-new-gpt-6-3-astra-ai-model-amid-year-end-rev",
+      "how-one-ai-tool-is-fuelling-the-chaos-phase-of-cyber-securit",
+      "ai-scan-adds-alerts-for-weak-and-classical-cryptography-the-"
     ]
   },
   "ready_queue": {
@@ -166,9 +173,6 @@
     "last_run": "2026-12-18 15:50",
     "spent": 13,
     "queue_posts": 12,
-    "last_run": "2026-12-18 16:24",
-    "spent": 1,
-    "queue_posts": 8,
     "bank_posts": 0
   },
   "posting_pause": false,
@@ -190,7 +194,15 @@
       "affiliate_deals": 1,
       "telegraph": 1,
       "stars_paid_media": 1,
-      "wordpress": 1
+      "wordpress": 1,
+      "buttondown": 1,
+      "star_subscriptions": 1,
+      "suggested_posts": 1,
+      "ads_revenue": 1,
+      "teepublic": 1,
+      "itchio": 1,
+      "apify": 1,
+      "rapidapi": 1
     },
     "posted": {
       "bluesky": 1,
@@ -202,7 +214,9 @@
       "hashnode": 1,
       "wordpress": 1
     },
-    "draft": {},
+    "draft": {
+      "teepublic": 1
+    },
     "last_link": {
       "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xeb5azoh2i",
       "telegram_channel": "https://t.me/saanchitagents/68",
@@ -214,9 +228,13 @@
       "hashnode": "2026-12-18T16:04:40Z",
       "telegram_channel": "2026-12-18T16:07:15Z",
       "telegraph": "2026-12-18T16:12:18Z",
-      "wordpress": "2026-12-18T16:15:41Z"
+      "wordpress": "2026-12-18T16:15:41Z",
+      "teepublic": "2026-12-18T16:24:35Z"
     }
   },
-  "heartbeat": 1797609032.3067598,
-  "pending_reminders": {}
+  "heartbeat": 1797610598.036546,
+  "pending_reminders": {},
+  "topic_blocklist": {
+    "carrying-the-baton-on-ai-diffusion-a-case-for-india-africa-c": 1797610881.684277
+  }
 }
