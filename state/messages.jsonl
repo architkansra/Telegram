@@ -1,125 +1,3 @@
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:25:08Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:25:29Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:25:39Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:26:00Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:26:10Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:26:31Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:26:41Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:27:02Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:27:12Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:27:33Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:27:43Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:28:04Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:28:14Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:28:35Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:28:45Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:29:06Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:29:16Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:29:36Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:29:47Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:30:07Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI-Grade Shows Prognostic Power in NSABP B-20 Brea", "ts": "2026-12-18T17:30:18Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 13, bank total 0", "ts": "2026-12-18T17:30:38Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T17:31:06Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T17:31:07Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:31:07Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:31:07Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:31:20Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:31:30Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:31:50Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:32:01Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:32:21Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:32:31Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:32:52Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:33:02Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:33:22Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:33:32Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:33:53Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:34:03Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:34:24Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:34:34Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:34:54Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:35:04Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:35:25Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:35:35Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:35:56Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:36:06Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:36:26Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:36:37Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:36:57Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:37:07Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:37:28Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:37:38Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 13, bank total 0", "ts": "2026-12-18T17:37:58Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T17:32:50Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T17:32:50Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:32:50Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:32:50Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:33:26Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:33:37Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:33:57Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:34:08Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:34:28Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:34:39Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:34:59Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:35:09Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:35:30Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:35:40Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:36:01Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:36:11Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:36:32Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:36:42Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:37:03Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:37:13Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:37:34Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:37:44Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:38:05Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:38:15Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:38:36Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:38:46Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:39:07Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T17:39:17Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:39:49Z"}
-{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T17:41:00Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T17:42:10Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 11/30, queue total 13, bank total 0", "ts": "2026-12-18T17:43:07Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-18T17:43:42Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,060 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $21,968 bacha, ⁦$1.50–$2⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $20,235 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,057 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $14,626 bacha, 0.80/1k, instagram,tiktok", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $13,818 bacha, 1.75/1k, instagram,tiktok", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,766 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $10,186 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,155 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $9,891 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,059 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,890 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,671 bacha, 0.30/1k, instagram,tiktok,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $5,640 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,700 bacha, 1.75/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $3,098 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Irubyanaclips — $1,915 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,394 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,369 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T17:43:43Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 24 naye, 21 bade-budget", "ts": "2026-12-18T17:43:43Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T17:43:45Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T17:43:46Z"}
-{"type": "drafted", "id": "report", "work": "report", "detail": "Daily Report", "ts": "2026-12-18T17:43:47Z"}
-{"type": "message", "id": "261218-174347-75b3", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Daily Report", "ok": true, "detail": "", "ts": "2026-12-18T17:43:48Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T17:43:48Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T17:43:48Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:43:48Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T17:43:48Z"}
-{"type": "distill_lessons", "id": "distill", "work": "distill", "detail": "1 gate-pass winners se lessons update (1719 chars) — offline brains ko gyan transfer", "ts": "2026-12-18T17:43:52Z"}
-{"type": "tech_brief", "id": "distill", "work": "distill", "detail": "daily tech brief update (935 chars) — offline brains aaj ke tech se aware", "ts": "2026-12-18T17:44:04Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): The draft promotes Magnolia, a post-quantum CA, but none of the eight research b", "ts": "2026-12-18T17:45:30Z"}
-{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Completely unrelated to the provided research brief, which covers AI models, pub", "ts": "2026-12-18T17:46:54Z"}
 {"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): Draft ignores all eight source items in the brief and introduces unsupported cla", "ts": "2026-12-18T17:48:27Z"}
 {"type": "runs", "id": "tick budget se kata (420s): article — agli cycle me wahi se continue", "work": "tick budget se kata (420s): article — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T17:55:33Z"}
 {"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): Automation side hustles", "ts": "2026-12-18T17:55:33Z"}
@@ -312,89 +190,211 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:32:02Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:32:12Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 14, bank total 0", "ts": "2026-12-18T19:32:33Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T19:16:43Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T19:16:43Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:16:43Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:16:43Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:17:44Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:18:27Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:19:32Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:21:51Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:22:24Z"}
-{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The 'Scope Creep Detector' claims to run every Friday and saved the author from two 'quick favor' spirals last quarter,  - usi waqt remake", "ts": "2026-12-18T19:22:24Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:23:25Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-18T19:23:25Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:24:15Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:25:00Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:26:19Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-18T19:29:35Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:30:02Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:30:55Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:32:09Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:33:33Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:35:06Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:37:00Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: The research brief lists 8 sources about enterprise AI, cybersecurity, cryptography, Gemini Helium, oncology AI, oil & g - usi waqt remake", "ts": "2026-12-18T19:37:00Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 9, bank total 0", "ts": "2026-12-18T19:37:35Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T19:38:16Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T19:38:16Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:38:16Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:38:16Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:38:30Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:38:40Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:39:01Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:39:11Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:39:31Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:39:41Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:40:02Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:40:12Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:40:32Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:40:42Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:41:03Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:41:13Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:41:33Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:41:43Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:42:04Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:42:14Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:42:34Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:42:44Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:43:04Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:43:15Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:43:35Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:43:45Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:44:05Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:44:16Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:44:36Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:44:46Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 14, bank total 0", "ts": "2026-12-18T19:45:06Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T19:45:32Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T19:45:33Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:45:33Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:45:33Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:45:46Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:45:56Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:46:16Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:46:26Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:46:46Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:46:56Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:47:17Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:47:27Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:47:47Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:47:57Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:48:17Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:48:27Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:48:47Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:48:57Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:49:17Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:49:28Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:49:48Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:49:58Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:50:18Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:50:28Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:50:48Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:50:58Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:51:18Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:51:28Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:51:49Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:51:59Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 14, bank total 0", "ts": "2026-12-18T19:52:19Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,048 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $21,814 bacha, ⁦$1.50–$2⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $20,130 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $17,056 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $14,736 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $13,927 bacha, 0.70/1k, instagram,tiktok", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $13,668 bacha, 1.75/1k, instagram,tiktok", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $10,175 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,148 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $9,547 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $8,047 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,878 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,168 bacha, 0.30/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $5,627 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $4,019 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,697 bacha, 1.75/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $2,893 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,394 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,365 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T19:32:37Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 24 naye, 22 bade-budget", "ts": "2026-12-18T19:32:37Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T19:32:39Z"}
+{"type": "distill_lessons", "id": "distill", "work": "distill", "detail": "2 gate-pass winners se lessons update (478 chars) — offline brains ko gyan transfer", "ts": "2026-12-18T19:32:39Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T19:32:40Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T19:32:40Z"}
+{"type": "tech_brief", "id": "distill", "work": "distill", "detail": "daily tech brief update (468 chars) — offline brains aaj ke tech se aware", "ts": "2026-12-18T19:32:40Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T19:32:41Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:32:41Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T19:32:41Z"}
+{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): Automation side hustles", "ts": "2026-12-18T19:32:43Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:32:43Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:32:53Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:33:13Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:33:13Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:33:23Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:33:47Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: Gmail \"Send as\" for third-party accounts is staying) - post BLOCK", "ts": "2026-12-18T19:33:48Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Gmail \"Send as\" for third-party accounts is stayin", "ts": "2026-12-18T19:33:48Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:33:48Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:33:48Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:33:58Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:34:18Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:34:18Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:34:28Z"}
+{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:34:48Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:34:48Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:34:59Z"}
+{"type": "gate_bridge_stop", "id": "devto", "work": "devto", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:35:19Z"}
+{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Automation side hustles", "ts": "2026-12-18T19:35:19Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-193519-automati", "ts": "2026-12-18T19:35:20Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-193525-automati", "ts": "2026-12-18T19:35:26Z"}
+{"type": "message", "id": "261218-193538-0ce1", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): dev.to article: Automation side hustles", "ok": true, "detail": "", "ts": "2026-12-18T19:35:38Z"}
+{"type": "ready_queue_pop", "id": "bluesky", "work": "bluesky", "detail": "pre-gated content instant publish (zero brains wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-18T19:35:38Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:35:38Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:35:48Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:36:08Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:36:08Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:36:18Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:36:38Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:36:38Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:36:48Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:37:09Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:37:09Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:37:19Z"}
+{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:37:39Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:37:39Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:37:49Z"}
+{"type": "gate_bridge_stop", "id": "bluesky", "work": "bluesky", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:38:09Z"}
+{"type": "drafted", "id": "bluesky", "work": "bluesky", "detail": "Bluesky post: Micro-Automation Tips: Small Scripts, Big Hours Saved", "ts": "2026-12-18T19:38:09Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xqmxtp4g2d (8/8 keywords, 550 chars)", "ts": "2026-12-18T19:38:11Z"}
+{"type": "platform_ok", "id": "bluesky", "work": "bluesky", "detail": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xqmxtp4g2d", "ts": "2026-12-18T19:38:11Z"}
+{"type": "message", "id": "261218-193811-aa70", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Bluesky post: Micro-Automation Tips: Small Scripts, Big Hours Saved", "ok": true, "detail": "", "ts": "2026-12-18T19:38:11Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:38:11Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:38:21Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:38:42Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:38:42Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:38:52Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:39:12Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:39:12Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:39:22Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:39:42Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:39:42Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:39:52Z"}
+{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:40:12Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:40:12Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:40:22Z"}
+{"type": "gate_bridge_stop", "id": "mastodon", "work": "mastodon", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:40:42Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:40:42Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:40:52Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:41:12Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:41:12Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:41:23Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:41:43Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:41:43Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:41:53Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:42:13Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:42:13Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:42:23Z"}
+{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:42:43Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:42:43Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:42:53Z"}
+{"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:43:13Z"}
+{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): Zero-cost automation", "ts": "2026-12-18T19:43:13Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:43:13Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:43:23Z"}
+{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:43:43Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:43:43Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:43:53Z"}
+{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:44:13Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:44:13Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:44:23Z"}
+{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:44:43Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:44:44Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:44:54Z"}
+{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:45:14Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:45:14Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:45:24Z"}
+{"type": "gate_bridge_stop", "id": "hashnode", "work": "hashnode", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:45:44Z"}
+{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Zero-cost automation", "ts": "2026-12-18T19:45:44Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-18-194544-zer", "ts": "2026-12-18T19:45:45Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-18-194551-zer", "ts": "2026-12-18T19:45:52Z"}
+{"type": "message", "id": "261218-194603-d7c4", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: Zero-cost automation", "ok": true, "detail": "", "ts": "2026-12-18T19:46:04Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-18T19:46:05Z"}
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-18T19:46:05Z"}
+{"type": "ready_queue_pop", "id": "telegram_channel", "work": "telegram_channel", "detail": "pre-gated content instant publish (zero brains wait): 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T19:46:05Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:46:05Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:46:15Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:46:36Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:46:36Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:46:46Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:47:06Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:47:06Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:47:16Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:47:36Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:47:36Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:47:46Z"}
+{"type": "gate_bridge", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:48:06Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:48:06Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:48:16Z"}
+{"type": "gate_bridge_stop", "id": "telegram_channel", "work": "telegram_channel", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:48:36Z"}
+{"type": "drafted", "id": "telegram_channel", "work": "telegram_channel", "detail": "Telegram channel post: 3 Automation Habits That Compound Like Interest", "ts": "2026-12-18T19:48:36Z"}
+{"type": "channel_send", "id": "attempt 1/2 chat=@@saanchitagents", "work": "attempt 1/2 chat=@@saanchitagents", "detail": "BadRequest: Chat not found", "ts": "2026-12-18T19:48:37Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://t.me/saanchitagents/69 (auth-wall, status-only ok)", "ts": "2026-12-18T19:48:40Z"}
+{"type": "platform_ok", "id": "telegram_channel", "work": "telegram_channel", "detail": "https://t.me/saanchitagents/69", "ts": "2026-12-18T19:48:40Z"}
+{"type": "message", "id": "261218-194840-2cf0", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegram channel post: 3 Automation Habits That Compound Like Interest", "ok": true, "detail": "", "ts": "2026-12-18T19:48:40Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:48:40Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:48:50Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:49:10Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:49:10Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:49:20Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:49:40Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:49:40Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:49:50Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:50:10Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:50:10Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:50:21Z"}
+{"type": "gate_bridge", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:50:41Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:50:41Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:50:51Z"}
+{"type": "gate_bridge_stop", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:51:11Z"}
+{"type": "ready_queue_pop", "id": "telegraph", "work": "telegraph", "detail": "pre-gated content instant publish (zero brains wait): AI workflows", "ts": "2026-12-18T19:51:11Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:51:11Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:51:21Z"}
+{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:51:41Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:51:41Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:51:51Z"}
+{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:52:11Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:52:11Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:52:21Z"}
+{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:52:41Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:52:41Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:52:51Z"}
+{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:53:11Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:53:11Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:53:22Z"}
+{"type": "gate_bridge_stop", "id": "telegraph", "work": "telegraph", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T19:53:42Z"}
+{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: AI workflows", "ts": "2026-12-18T19:53:42Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/AI-workflows-12-18-4 (8/8 keywords, 2861 chars)", "ts": "2026-12-18T19:53:44Z"}
+{"type": "platform_ok", "id": "telegraph", "work": "telegraph", "detail": "https://telegra.ph/AI-workflows-12-18-4", "ts": "2026-12-18T19:53:44Z"}
+{"type": "message", "id": "261218-195344-11d8", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegraph article: AI workflows", "ok": true, "detail": "", "ts": "2026-12-18T19:53:44Z"}
+{"type": "campaign_join", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "campaign topic: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:53:44Z"}
+{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:53:44Z"}
+{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:53:55Z"}
+{"type": "ready_queue_pop", "id": "wordpress", "work": "wordpress", "detail": "pre-gated content instant publish (zero brains wait): Creator economy", "ts": "2026-12-18T19:54:15Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:54:15Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Magnolia, a free post-quantum CA operated in Europ", "ts": "2026-12-18T19:54:25Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:54:45Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:54:45Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Keycloak authentication bypass/account takeover vu", "ts": "2026-12-18T19:54:55Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:55:15Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:55:15Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: IP address retention by ISPs approved in Germany", "ts": "2026-12-18T19:55:25Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:55:45Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: ibps rrb po scorecard", "ts": "2026-12-18T19:55:45Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: ibps rrb po scorecard", "ts": "2026-12-18T19:55:55Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T19:56:15Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:56:15Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: What was your win this week?! [weeklyretro]", "ts": "2026-12-18T19:56:25Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:57:26Z"}
+{"type": "runs", "id": "tick budget se kata (420s): wordpress — agli cycle me wahi se continue", "work": "tick budget se kata (420s): wordpress — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T19:57:40Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 10 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 10 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T19:57:40Z"}
+{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T19:57:42Z"}
+{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "1 pending items remind kiye", "ts": "2026-12-18T19:57:42Z"}
