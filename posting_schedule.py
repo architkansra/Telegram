@@ -148,6 +148,13 @@ async def tick(bot=None) -> dict:
             "schedule_post", "posting_schedule",
             f"slot {SLOTS_IST[slots_posted]}:00 → {campaign_brand} ({result.get('platforms', '')})",
         )
+        try:
+            import router as router_mod
+
+            router_mod.send_lane("clips", f"🚀 SLOT {SLOTS_IST[slots_posted]}:00 POSTED — {campaign_brand} ({result.get('platforms', '')})", fallback_chat=os.environ.get("CHAT_ID", ""))
+        except Exception:
+            pass
+
     else:
         errorbox.record_error(
             "posting_schedule",
@@ -182,6 +189,12 @@ async def _prep_next_day(state: dict, queue: list[dict], errorbox) -> None:
                     "schedule_prep", "posting_schedule",
                     f"kal ke liye clip ready: {brand}",
                 )
+                try:
+                    import router as router_mod
+
+                    router_mod.send_lane("clips", f"🌙 PREP — kal ke liye clip ready: {brand}", fallback_chat=os.environ.get("CHAT_ID", ""))
+                except Exception:
+                    pass
                 await instant_commit()
             if made >= 2:
                 break
@@ -192,6 +205,13 @@ async def _prep_next_day(state: dict, queue: list[dict], errorbox) -> None:
                 "schedule_prep_status", "posting_schedule",
                 f"kal ka batch: {', '.join(state['next_day_batch'])} — ready {len([b for b in state['next_day_batch'] if b.lower() in ready])}/{len(next_batch)}",
             )
+            try:
+                import router as router_mod
+
+                router_mod.send_lane("clips", f"🌙 KAL KA PLAN: {', '.join(state['next_day_batch'])} (ready {len([b for b in state['next_day_batch'] if b.lower() in ready])}/{len(next_batch)})", fallback_chat=os.environ.get("CHAT_ID", ""))
+            except Exception:
+                pass
+
     except Exception as exc:
         try:
             errorbox.record_error(
@@ -280,6 +300,13 @@ async def _flush_pending_yt(state: dict, errorbox) -> None:
             "schedule_stagger", "posting_schedule",
             f"YT staggered post done: {brand} (IG ke {YT_STAGGER_MIN} min baad)",
         )
+        try:
+            import router as router_mod
+
+            router_mod.send_lane("clips", f"▶️ YT staggered post done: {brand} (IG ke 30 min baad)", fallback_chat=os.environ.get("CHAT_ID", ""))
+        except Exception:
+            pass
+
         state["pending_yt"] = None
         return
     retries = int(pending.get("retries", 0)) + 1

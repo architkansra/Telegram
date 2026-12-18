@@ -247,6 +247,13 @@ def run_once(max_clips: int = 1, preferred_brand: str = "") -> dict:
         })
         details.append(f"{t['campaign'].get('brand', '')}: {t['video'].get('title', '')[:40]}")
         errorbox.record_event("clip_ready", "clip_pipeline", f"{t['video'].get('title', '')[:60]} ready ({result['out']})")
+        try:
+            import router as router_mod
+
+            router_mod.send_lane("clips", f"🎬 CLIP READY — {t['campaign'].get('brand', '?')}: {t['video'].get('title', '')[:60]}", fallback_chat=os.environ.get("CHAT_ID", ""))
+        except Exception:
+            pass
+
     state = {
         "last_run": datetime.now(timezone.utc).isoformat(),
         "targets": len(tg),
