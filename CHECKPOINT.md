@@ -5439,3 +5439,23 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Tests:** compile ✅; rotation me koi dead brain nahi, reserve clean, sab adapters registered ✅.
 
 **Note:** 429 wale (groq/gemini/nim daily-reset) rotation se NAHI hataye — wo kal wapas aayenge.
+
+## R283 — QUOTA-LESS BRAINS: GitHub Models (FREE, zero-signup) + Cerebras
+
+**User demand:** extra brains dhoondo jo quota-wale na hon / offline-chalaye jayen — GitHub repos, free-API lists, reverse-engineering sab research.
+
+**Research (2026-12):** awesome-free-ai-apis (89 providers/458 models) scan kiya. Best finds:
+1. **GitHub Models** — models.github.ai pe GITHUB_TOKEN se FREE inference, GitHub Actions me ZERO signup (runner ka built-in token). Free tier sabke liye, rate-limited but per-account.
+2. **Cerebras** — free tier ~1M tokens/day, 2600 tok/s, no card — llama-3.3-70b/gpt-oss-120b.
+3. Pollinations/LLM7 — already rotation me (keyless), live-confirmed.
+4. **Offline jugaad (last-resort):** Actions CPU pe ollama + chhota model (qwen2.5:0.5b) — zero quota par weak quality + run-time slow. Abhi add nahi kiya, need pe banayenge.
+
+**Implemented:**
+- `_github_models` brain — endpoint https://models.github.ai/inference/chat/completions, model openai/gpt-4.1-mini, key = config.GITHUB_TOKEN (bot workflow GH_TOKEN already set)
+- `_cerebras` brain — https://api.cerebras.ai/v1/chat/completions, model llama-3.3-70b, key = config.CEREBRAS_API_KEY (naya secret)
+- Dono _ROTATION + _BRAIN_CALLS me; config.py me CEREBRAS_API_KEY
+- **bot.yml permissions me `models: read` add** — GITHUB_TOKEN ko Models access
+
+**Tests:** compile ✅; rotation 15 brains; endpoint live-probe HTTP 200 ✅.
+
+**USER TASK:** GitHub → repo Settings → Actions → Workflow permissions — GITHUB_TOKEN pe models read default hai permissions block se; Cerebras key (cloud.cerebras.ai) → secret `CEREBRAS_API_KEY` add karo.

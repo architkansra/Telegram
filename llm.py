@@ -918,6 +918,36 @@ async def _anyapi(messages: list, temperature: float, max_tokens: int, force: bo
     )
 
 
+async def _github_models(messages: list, temperature: float, max_tokens: int) -> str:
+    """R283: GitHub Models — GITHUB_TOKEN se FREE inference, Actions me zero signup."""
+    if not config.GITHUB_TOKEN or not _cooldown_ok("github_models"):
+        return ""
+    return await _generic_brain(
+        "github_models",
+        "https://models.github.ai/inference/chat/completions",
+        config.GITHUB_TOKEN,
+        "openai/gpt-4.1-mini",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
+async def _cerebras(messages: list, temperature: float, max_tokens: int) -> str:
+    """R283: Cerebras free tier — ~1M tokens/day, 2600 tok/s, no card."""
+    if not getattr(config, "CEREBRAS_API_KEY", "") or not _cooldown_ok("cerebras"):
+        return ""
+    return await _generic_brain(
+        "cerebras",
+        "https://api.cerebras.ai/v1/chat/completions",
+        config.CEREBRAS_API_KEY,
+        "llama-3.3-70b",
+        messages,
+        temperature,
+        max_tokens,
+    )
+
+
 async def _dream(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
     """R239: dreamprompting — CSV rescan se live-tested (compound-mini 200 OK, 31 models, ~500K tok/day)."""
     if not config.DREAMPROMPTING_API_KEY or (not force and not _cooldown_ok("dream")):
@@ -1123,9 +1153,13 @@ _ROTATION = (
     "anyapi",
     "electronhub",
     "router9",
+    "github_models",
+    "cerebras",
 )
 
 _BRAIN_CALLS = {
+    "github_models": _github_models,
+    "cerebras": _cerebras,
     "openrouter": _openrouter,
     "cloudflare": _cloudflare,
     "sambanova": _sambanova,

@@ -50,6 +50,7 @@ NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY", "")
 OVH_AI_KEY = os.getenv("OVH_AI_KEY", "")
 POLLINATIONS_API_KEY = os.getenv("POLLINATIONS_API_KEY", "")
 TYPHOON_API_KEY = os.getenv("TYPHOON_API_KEY", "")
+CEREBRAS_API_KEY = os.getenv("CEREBRAS_API_KEY", "")  # R283: free tier ~1M tokens/day
 MODELSCOPE_API_KEY = os.getenv("MODELSCOPE_API_KEY", "")
 ZEN_API_KEY = os.getenv("ZEN_API_KEY", "")
 VAAYA_API_KEY = os.getenv("VAAYA_API_KEY", "")  # R221: dormant — secret dalté hi 200K tokens/din AMAR

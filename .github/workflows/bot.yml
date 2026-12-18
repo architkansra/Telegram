@@ -17,6 +17,7 @@ permissions:
   contents: write
   actions: write  # R239-REMEDY: self-chain dispatch
   pages: write
+  models: read    # R283: GitHub Models free inference brain (GITHUB_TOKEN se)
 
 concurrency:
   group: telegram-bot
