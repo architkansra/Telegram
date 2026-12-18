@@ -29,11 +29,10 @@
   "last_commit": "7a97fc2d952081f9a6007e34ab01b27778e0c926",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Exclusive | Banks Facing AI-Fueled Cyberattacks Suspected From China, State Actors - WSJ",
-    "until": 1797581493.0780792,
-    "started_by": "devto",
+    "topic": "HSBC prevents AI agents from accessing customer accounts - The Guardian",
+    "until": 1797587564.2545986,
+    "started_by": "hashnode",
     "used_by": [
-      "devto",
       "hashnode",
       "pinterest",
       "telegraph",
@@ -43,9 +42,7 @@
       "mastodon",
       "nostr",
       "buttondown",
-      "telegram_channel",
-      "stars_paid_media",
-      "star_subscriptions"
+      "telegram_channel"
     ]
   },
   "content_bank_used": {
@@ -181,8 +178,13 @@
   },
   "warmup": {
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
     "last_run": "2026-12-18 03:48",
     "spent": 0,
+=======
+    "last_run": "2026-12-18 03:58",
+    "spent": 13,
+>>>>>>> Stashed changes
     "queue_posts": 5,
 =======
     "last_run": "2026-12-18 03:53",
@@ -195,7 +197,8 @@
   "initial_fill_done": true,
   "topic_blocklist": {
     "chaos-phase-of-cyber-security-is-here-how-one-ai-tool-is-sup": 1797559854.666542,
-    "microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash": 1797563452.0613482
+    "microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash": 1797563452.0613482,
+    "exclusive-banks-facing-ai-fueled-cyberattacks-suspected-from": 1797565964.2250214
   },
   "today": {
     "date": "2026-12-18",
