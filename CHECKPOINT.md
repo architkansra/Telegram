@@ -5339,3 +5339,26 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 - Bot-side A-to-Z already: sources→clip→hashtags→platforms-guard→post→alarm (R265-R270); user ka ONLY step = CR submit 30 min
 
 **Tests:** compile ✅; offline 6/6 — raise+dedupe, WAV valid 2s, tick text+voice, interval, alarmoff, rules block.
+
+## R277 — DAILY POSTING SCHEDULE (3-7 PM IST, 4 SLOTS, ROUND-ROBIN)
+
+**User spec:** posting sirf 3 PM–7 PM IST, 4 hourly slots (3,4,5,6 baje); har slot me 1 video (ek campaign ka, IG+YT dono); har campaign ko din me max 1 video; Day 1 = campaigns 1-4, Day 2 = 5-8... pointer round-robin — sab cover ho jaye to restart; 7 PM ke baad posting OFF, sirf NEXT-DAY PREP (clips ready).
+
+**Naya `posting_schedule.py`:**
+- `SLOTS_IST = (15,16,17,18)`, `WINDOW_END = 19`, `BATCH_SIZE = 4`
+- `tick()` — naya din → `_new_day` (batch = pointer se agle 4 campaigns, pointer aage badh jata hai); window me + slot due → batch[slots_posted] ka clip post; same slot dobara → idle (no double-post); window ke bahar (>=19 ya <15) → `_prep_next_day`
+- `_post_campaign_clip(brand)` — ready_clips me brand match → `ig_poster.post_reel` + `yt_poster.post_video` (DRY_RUN/DANGER guards posters me hi hain); ready nahi → on-demand `clip_pipeline.run_once(preferred_brand=brand)`; fail hua to agli slot pe retry (bot ka slot nahi khata)
+- `_prep_next_day` — kal ke batch ke campaigns jinke clips ready nahi, har tick pe 1 banata hai (7 PM ke baad content pref ready)
+- Missed slot (bot down): slot_index < slots_posted ho to skip, warna aaj ke batch ke agla campaign agli slot me post hoga — line-wise queue maintain rehti hai
+- `_save(state)` har post/new-day pe — local backup; `instant_commit()` GitHub pe (commit_site_file) — mid-round backup rule follow
+- `/schedule` command (DM + dispatch map) — batch, slots posted, posted_today, pointer, queue length, window status
+
+**Wiring:** `poster.py` micro-run loop me alarm tick ke baad `posting_schedule.tick(bot)`; `main.py` run_once me bhi + `/schedule` handler.
+
+**State:** `state/posting_schedule.json` — day, batch, slots_posted, posted_today, pointer, queue_len.
+
+**Tests:** compile ✅; offline 8/8 — new-day batch (C1-C4, pointer 4), wrap-around (C5,C6,C1,C2), window logic, prep mode @20h, slot post IG+YT, no-double-post same slot, hourly advance (C2 @16h), current_status shape.
+
+**NOTE:** Real posts tabhi honge jab `IG_DRY_RUN` / `YT_DRY_RUN` repo variables OFF honge — abhi dono ON hain, slot fail log hoga "dono platform dry-run/fail".
+
+**NEXT:** DRY_RUN flags off karke pehli real scheduled post dekhna; per-platform stagger + best-hour optimization (user se puchhna).

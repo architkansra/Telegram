@@ -108,6 +108,12 @@ async def main() -> None:
         await alarm_mod.tick(bot=executors._bot())
     except Exception:
         pass
+    try:
+        import posting_schedule
+
+        await posting_schedule.tick(bot=executors._bot())
+    except Exception:
+        pass
 
 
 def approvals_queue():

@@ -212,8 +212,11 @@ def mark_posted(campaign: str, video_id: str) -> None:
             pass
 
 
-def run_once(max_clips: int = 1) -> dict:
+def run_once(max_clips: int = 1, preferred_brand: str = "") -> dict:
     tg = targets()
+    if preferred_brand:
+        preferred = [t for t in tg if t["campaign"].get("brand", "").lower() == preferred_brand.lower()]
+        tg = preferred if preferred else []
     made = 0
     details = []
     for t in tg:

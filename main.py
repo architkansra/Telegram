@@ -329,6 +329,33 @@ async def route_off_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         logging.exception("routeoff fail")
 
 
+async def schedule_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    try:
+        if _owner_chat_ids() and not _is_owner(update):
+            await _reject_stranger(update)
+            return
+        import posting_schedule
+
+        s = posting_schedule.current_status()
+        batch = "\n".join(f"  {i+1}. {b}" for i, b in enumerate(s.get("batch", []))) or "  (khali)"
+        mode = "🟢 POSTING WINDOW" if s.get("in_window") else "🌙 PREP MODE (7 PM ke baad next-day clips)"
+        posted = s.get("posted_today") or {}
+        posted_txt = "\n".join(f"  ✅ {k} → {v.get('platforms', '?')}" for k, v in posted.items()) or "  (abhi koi nahi)"
+        await update.message.reply_text(
+            "📅 POSTING SCHEDULE (3-7 PM IST, 4 slots)\n"
+            f"🕐 Abhi: {s.get('now_ist')} IST — {mode}\n"
+            f"🎯 Aaj ka batch:\n{batch}\n"
+            f"✅ Slots done: {s.get('slots_posted', 0)}/4\n"
+            f"Posted:\n{posted_txt}\n"
+            f"📚 Queue: {s.get('queue_len', 0)} campaigns | pointer: {s.get('pointer', 0)}"
+        )
+    except Exception as exc:
+        logging.exception("schedule cmd fail")
+        import errorbox
+
+        errorbox.record_error("posting_schedule", f"schedule cmd fail: {type(exc).__name__}: {str(exc)[:120]}")
+
+
 async def alarmoff_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     try:
         if _owner_chat_ids() and not _is_owner(update):
@@ -1222,6 +1249,7 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         "/routehere": route_here_cmd,
         "/routeoff": route_off_cmd,
         "/alarmoff": alarmoff_cmd,
+        "/schedule": schedule_cmd,
     }
     handler = handlers.get(cmd)
     if handler is None:
@@ -1581,6 +1609,15 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("alarm tick fail")
         errorbox.record_error("alarm", f"tick fail: {type(exc).__name__}: {str(exc)[:100]}")
+    try:
+        import posting_schedule
+
+        sched = await posting_schedule.tick(bot=application.bot if application else None)
+        if sched.get("action") == "post":
+            errorbox.record_event("schedule_tick", "posting_schedule", str(sched)[:120])
+    except Exception as exc:
+        logging.exception("posting schedule tick fail")
+        errorbox.record_error("posting_schedule", f"tick fail: {type(exc).__name__}: {str(exc)[:100]}")
     try:
         import ig_poster
 
@@ -2090,6 +2127,7 @@ def main() -> None:
     application.add_handler(CommandHandler("routeoff", route_off_cmd))
     application.add_handler(CommandHandler("routes", routes_cmd))
     application.add_handler(CommandHandler("alarmoff", alarmoff_cmd))
+    application.add_handler(CommandHandler("schedule", schedule_cmd))
     application.add_handler(CommandHandler("track", track_cmd))
     application.add_handler(CommandHandler("pending", pending))
     application.add_handler(CommandHandler("status", status))
