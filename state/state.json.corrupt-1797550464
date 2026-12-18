@@ -1,0 +1,206 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+  "last_run": {
+    "report": 1797549353.841659,
+    "social": 1797549353.841659,
+    "article": 1797549353.841659,
+    "devto": 1797549353.841659,
+    "bluesky": 1797549353.841659,
+    "mastodon": 1797549353.841659,
+    "nostr": 1797549353.841659,
+    "hashnode": 1797549353.841659,
+    "pinterest": 1797549353.841659,
+    "medium": 1797549353.841659,
+    "telegram_channel": 1797549353.841659,
+    "affiliate_deals": 1797549353.841659,
+    "telegraph": 1797549353.841659,
+    "stars_paid_media": 1797549353.841659,
+    "wordpress": 1797549353.841659,
+    "buttondown": 1797549353.841659
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "today": {
+    "date": "2026-12-17",
+    "counts": {
+      "report": 1,
+      "social": 1,
+      "article": 1,
+      "devto": 1,
+      "bluesky": 1,
+      "mastodon": 1,
+      "nostr": 1,
+      "hashnode": 1,
+      "pinterest": 1,
+      "medium": 1,
+      "telegram_channel": 1,
+      "affiliate_deals": 1,
+      "telegraph": 1,
+      "stars_paid_media": 1,
+      "wordpress": 1,
+      "buttondown": 1
+    },
+    "posted": {
+      "social": 1,
+      "article": 1,
+      "bluesky": 1,
+      "mastodon": 1,
+      "nostr": 1,
+      "telegram_channel": 1,
+      "affiliate_deals": 1,
+      "telegraph": 1,
+      "stars_paid_media": 1
+    },
+    "failed": {
+      "devto": 1,
+      "hashnode": 1,
+      "wordpress": 1
+    },
+    "draft": {
+      "buttondown": 1
+    },
+    "last_link": {
+      "social": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vmdrzgv62f",
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4vmgrsdzw2f",
+      "mastodon": "https://mastodon.social/@Sanchitkansra_1/117804209560728379",
+      "telegram_channel": "https://t.me/saanchitagents/58",
+      "telegraph": "https://telegra.ph/Microsoft-says-AI-speaks-in-a-secret-neuralese-language---Mashable-12-17-2",
+      "stars_paid_media": "https://t.me/saanchitagents/59"
+    },
+    "last_result_ts": {
+      "social": "2026-12-17T23:16:08Z",
+      "article": "2026-12-17T23:16:18Z",
+      "devto": "2026-12-17T23:16:45Z",
+      "bluesky": "2026-12-17T23:17:48Z",
+      "mastodon": "2026-12-17T23:19:45Z",
+      "nostr": "2026-12-17T23:22:54Z",
+      "hashnode": "2026-12-17T23:24:13Z",
+      "telegram_channel": "2026-12-17T23:26:14Z",
+      "affiliate_deals": "2026-12-17T23:27:07Z",
+      "telegraph": "2026-12-17T23:28:58Z",
+      "stars_paid_media": "2026-12-17T23:29:38Z",
+      "wordpress": "2026-12-17T23:31:11Z",
+      "buttondown": "2026-12-17T23:33:13Z"
+    }
+  },
+  "heartbeat": 1797549343.1446488,
+  "pending_reminders": {},
+  "content_hashes": {
+    "social": [
+      "ab5cc01faaf7638a"
+    ],
+    "article": [
+      "cc1264e40308cdd2",
+      "53801522bce97f1b"
+    ],
+    "devto": [
+      "1862d8202892cfd1"
+    ],
+    "bluesky": [
+      "66b688a1668ea911",
+      "59d4ab79bcf6dfc4"
+    ],
+    "mastodon": [
+      "e3b7e127174f99ca",
+      "5031417ca8b65785"
+    ],
+    "nostr": [
+      "3aa6a25d2a10cbbd",
+      "00d324cc2bc9011b"
+    ],
+    "hashnode": [
+      "58eb837d27368645"
+    ],
+    "telegram_channel": [
+      "6805ef358834d551",
+      "1d88b70815274028"
+    ],
+    "affiliate_deals": [
+      "77056b806e0393d9",
+      "c609e2785826f1f3"
+    ],
+    "telegraph": [
+      "c41dda49df24fbca",
+      "154a70f6b2ffedfe"
+    ],
+    "stars_paid_media": [
+      "97b91c2122b50ed5"
+    ],
+    "wordpress": [
+      "b0c8cf4cd172f4bf"
+    ],
+    "buttondown": [
+      "6d8fc58fd565cb98"
+    ]
+  },
+  "content_bank_used": {
+    "devto": [
+      "automation-side-hustles"
+    ],
+    "hashnode": [
+      "zero-cost-automation"
+    ]
+  },
+  "posted_slugs": {
+    "devto": [
+      "automation-side-hustles"
+    ],
+    "bluesky": [
+      "microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash"
+    ],
+    "mastodon": [
+      "microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash"
+    ],
+    "nostr": [
+      "microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash"
+    ],
+    "hashnode": [
+      "zero-cost-automation"
+    ],
+    "telegram_channel": [
+      "microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash"
+    ],
+    "affiliate_deals": [
+      "microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash"
+    ],
+    "telegraph": [
+      "microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash"
+    ],
+    "stars_paid_media": [
+      "microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash"
+    ],
+    "wordpress": [
+      "microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash"
+    ],
+    "buttondown": [
+      "microsoft-says-ai-speaks-in-a-secret-neuralese-language-mash"
+    ]
+  },
+  "campaign": {
+    "topic": "Microsoft says AI speaks in a secret 'neuralese' language - Mashable",
+    "until": 1797570978.4820347,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "bluesky",
+      "mastodon",
+      "nostr",
+      "hashnode",
+      "telegram_channel",
+      "telegraph",
+      "stars_paid_media",
+      "wordpress",
+      "buttondown"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-17 23:33",
+    "spent": 0,
+    "queue_posts": 0,
+    "bank_posts": 7
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+}
