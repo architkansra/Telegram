@@ -373,8 +373,13 @@
 >>>>>>> Stashed changes
 {"type": "error", "work": "watchdog", "detail": "bot DEAD (koi heartbeat nahi - state file missing/broken)", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-18T13:18:57Z"}
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-18T13:18:59Z"}
+<<<<<<< Updated upstream
 =======
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-18T13:12:32Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-18T13:45:46Z"}
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: The AI-Powered Future of Sales Performance Management - SAP ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T13:45:54Z"}
+>>>>>>> Stashed changes
+=======
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-18T13:55:30Z"}
+{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-18T13:59:08Z"}
 >>>>>>> Stashed changes

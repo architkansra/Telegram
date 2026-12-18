@@ -6,6 +6,7 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
+<<<<<<< Updated upstream
     "topic": "How one AI tool is fuelling the 'chaos phase of cyber-security' - BBC",
     "until": 1797623154.9341667,
     "started_by": "telegraph",
@@ -57,4 +58,22 @@
       }
     ]
   }
+=======
+    "topic": "Carrying the Baton on AI Diffusion: A Case for India-Africa Collaboration - orfonline.org",
+    "until": 1797623440.3333807,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-18 14:02",
+    "spent": 0,
+    "queue_posts": 0,
+    "bank_posts": 5
+  },
+  "posting_pause": false,
+  "initial_fill_done": true
+>>>>>>> Stashed changes
 }
