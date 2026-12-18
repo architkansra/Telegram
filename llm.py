@@ -235,11 +235,11 @@ _OLLAMA_LADDER = tuple(
     m.strip()
     for m in os.getenv(
         "OLLAMA_LOCAL_MODEL",
-        # R287: 18-model offline pool — sab ollama library ke public models, zero account.
-        # Chhote pehle (fast pull), bade baad me. Per-model 6h cooldown fail hone pe.
-        "qwen2.5:0.5b,smollm2:360m,smollm:360m,tinyllama,tinydolphin,qwen2.5:1.7b,"
-        "qwen2.5-coder:0.5b,llama3.2:1b,gemma3:1b,gemma2:2b,phi3:mini,deepseek-r1:1.5b,"
-        "stablelm2:1.6b,dolphin3:1.6b,smollm2:1.7b,qwen2.5:3b,llama3.2:3b,gemma3:4b",
+        # R287b: 18-model offline pool, SMARTEST-FIRST — bade model pehle (zyada samajhdaar),
+        # chhote backup. Sab ollama library ke public models, zero account. Per-model 6h cooldown.
+        "gemma3:4b,qwen2.5:3b,llama3.2:3b,phi3:mini,gemma2:2b,qwen2.5:1.7b,"
+        "smollm2:1.7b,deepseek-r1:1.5b,dolphin3:1.6b,stablelm2:1.6b,llama3.2:1b,gemma3:1b,"
+        "qwen2.5:0.5b,qwen2.5-coder:0.5b,tinyllama,smollm2:360m,smollm:360m,dolphin-mistral:7b",
     ).split(",")
     if m.strip()
 )  # R283d/e + R287: offline ladder — pehla jo pull+chat ho, wahi use (sab public models, zero account)
@@ -314,26 +314,26 @@ async def _ollama_local(messages: list, temperature: float, max_tokens: int, for
 
 
 _GGUF_POOL = (
-    # R287: 18 public GGUF quants (HF, zero auth) — Q4_K_M, ~300MB-2GB each.
-    # Format: (model_name, url). Per-model 6h cooldown on download/inference fail.
-    ("qwen2.5-0.5b", "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"),
-    ("smollm2-360m", "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF/resolve/main/smollm2-360m-instruct-q4_k_m.gguf"),
-    ("smollm2-1.7b", "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF/resolve/main/smollm2-1.7b-instruct-q4_k_m.gguf"),
-    ("llama3.2-1b", "https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf"),
+    # R287b: 18 public GGUF quants (HF, zero auth) — SMARTEST-FIRST (bade model pehle).
+    # Format: (model_name, url). Q4_K_M. Per-model 6h cooldown on fail.
     ("llama3.2-3b", "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf"),
-    ("qwen2.5-1.5b", "https://huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf"),
     ("qwen2.5-3b", "https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF/resolve/main/Qwen2.5-3B-Instruct-Q4_K_M.gguf"),
-    ("qwen2.5-coder-0.5b", "https://huggingface.co/bartowski/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-0.5B-Instruct-Q4_K_M.gguf"),
-    ("gemma-2-2b", "https://huggingface.co/bartowski/gemma-2-2b-it-GGUF/resolve/main/gemma-2-2b-it-Q4_K_M.gguf"),
-    ("phi-3.5-mini", "https://huggingface.co/bartowski/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct-Q4_K_M.gguf"),
-    ("stablelm2-1.6b", "https://huggingface.co/bartowski/stablelm-2-1_6b-chat-GGUF/resolve/main/stablelm-2-1_6b-chat-Q4_K_M.gguf"),
-    ("tinyllama", "https://huggingface.co/bartowski/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/TinyLlama-1.1B-Chat-v1.0-Q4_K_M.gguf"),
-    ("smollm-360m", "https://huggingface.co/HuggingFaceTB/SmolLM-360M-Instruct-GGUF/resolve/main/smollm-360m-instruct-q4_k_m.gguf"),
-    ("falcon3-1b", "https://huggingface.co/tiiuae/Falcon3-1B-Instruct-GGUF/resolve/main/Falcon3-1B-Instruct-Q4_K_M.gguf"),
-    ("danube2-1.8b", "https://huggingface.co/bartowski/HuggingFaceTB-SmolLM2-1.7B-Instruct-GGUF/resolve/main/HuggingFaceTB-SmolLM2-1.7B-Instruct-Q4_K_M.gguf"),
-    ("minicpm-2b", "https://huggingface.co/openbmb/MiniCPM-2B-sft-GGUF/resolve/main/MiniCPM-2B-sft-q4_k_m.gguf"),
-    ("deepseek-r1-1.5b", "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf"),
     ("smollm3-3b", "https://huggingface.co/unsloth/SmolLM3-3B-GGUF/resolve/main/SmolLM3-3B-Q4_K_M.gguf"),
+    ("phi-3.5-mini", "https://huggingface.co/bartowski/Phi-3.5-mini-instruct-GGUF/resolve/main/Phi-3.5-mini-instruct-Q4_K_M.gguf"),
+    ("gemma-2-2b", "https://huggingface.co/bartowski/gemma-2-2b-it-GGUF/resolve/main/gemma-2-2b-it-Q4_K_M.gguf"),
+    ("minicpm-2b", "https://huggingface.co/openbmb/MiniCPM-2B-sft-GGUF/resolve/main/MiniCPM-2B-sft-q4_k_m.gguf"),
+    ("qwen2.5-coder-1.5b", "https://huggingface.co/bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-1.5B-Instruct-Q4_K_M.gguf"),
+    ("qwen2.5-1.5b", "https://huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf"),
+    ("smollm2-1.7b", "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF/resolve/main/smollm2-1.7b-instruct-q4_k_m.gguf"),
+    ("deepseek-r1-1.5b", "https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf"),
+    ("llama3.2-1b", "https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf"),
+    ("falcon3-1b", "https://huggingface.co/tiiuae/Falcon3-1B-Instruct-GGUF/resolve/main/Falcon3-1B-Instruct-Q4_K_M.gguf"),
+    ("stablelm2-1.6b", "https://huggingface.co/bartowski/stablelm-2-1_6b-chat-GGUF/resolve/main/stablelm-2-1_6b-chat-Q4_K_M.gguf"),
+    ("smollm2-360m", "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF/resolve/main/smollm2-360m-instruct-q4_k_m.gguf"),
+    ("smollm-360m", "https://huggingface.co/HuggingFaceTB/SmolLM-360M-Instruct-GGUF/resolve/main/smollm-360m-instruct-q4_k_m.gguf"),
+    ("qwen2.5-0.5b", "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"),
+    ("qwen2.5-coder-0.5b", "https://huggingface.co/bartowski/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-0.5B-Instruct-Q4_K_M.gguf"),
+    ("tinyllama", "https://huggingface.co/bartowski/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/TinyLlama-1.1B-Chat-v1.0-Q4_K_M.gguf"),
 )
 _GGUF_DIR = os.path.join(os.getenv("HOME", "/tmp"), ".cache", "gguf")
 
@@ -402,19 +402,19 @@ async def _llama_cpp_local(messages: list, temperature: float, max_tokens: int, 
 
 
 _HF_POOL = (
-    # R287: 12 public HF models (zero auth) — sabse chhote pehle.
-    "HuggingFaceTB/SmolLM2-135M-Instruct",
-    "HuggingFaceTB/SmolLM2-360M-Instruct",
-    "HuggingFaceTB/SmolLM-135M-Instruct",
-    "HuggingFaceTB/SmolLM2-1.7B-Instruct",
-    "Qwen/Qwen2.5-0.5B-Instruct",
-    "Qwen/Qwen2.5-1.5B-Instruct",
-    "meta-llama/Llama-3.2-1B-Instruct",
+    # R287b: 12 public HF models (zero auth) — SMARTEST-FIRST (bade model pehle).
     "microsoft/Phi-3-mini-4k-instruct",
     "google/gemma-2-2b-it",
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "Qwen/Qwen2.5-1.5B-Instruct",
     "stabilityai/stablelm-2-1_6b-chat",
     "tiiuae/Falcon3-1B-Instruct",
-    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+    "meta-llama/Llama-3.2-1B-Instruct",
+    "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "Qwen/Qwen2.5-0.5B-Instruct",
+    "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "HuggingFaceTB/SmolLM-135M-Instruct",
 )
 
 
