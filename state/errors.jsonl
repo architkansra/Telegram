@@ -1,5 +1,3 @@
-{"type": "error", "work": "managers", "detail": "manager medium run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:40:57Z"}
-{"type": "error", "work": "managers", "detail": "manager mastodon run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:40:57Z"}
 {"type": "error", "work": "managers", "detail": "manager nostr run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:40:57Z"}
 {"type": "error", "work": "managers", "detail": "manager buttondown run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:40:57Z"}
 {"type": "error", "work": "managers", "detail": "manager telegram_channel run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-17T22:40:57Z"}
@@ -397,4 +395,10 @@
 {"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T00:51:20Z"}
 {"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T00:51:50Z"}
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T00:52:20Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-18T00:57:03Z"}
+=======
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Microsoft says AI speaks in a secret 'neuralese' language - ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T00:58:22Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-18T01:00:26Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-18T01:01:42Z"}
+>>>>>>> Stashed changes

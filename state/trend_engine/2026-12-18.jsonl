@@ -1,3 +1,7 @@
 {"ts": "2026-12-18T00:17:55.899440+00:00", "sources": {"tavily": -1, "brave": -1, "exa": -1, "firecrawl": -1, "linkup": -1, "serpsearch": -1, "parallel": -1}, "topics": []}
 {"ts": "2026-12-18T00:39:12.474969+00:00", "sources": {"tavily": -1, "brave": -1, "exa": -1, "firecrawl": -1, "linkup": -1, "serpsearch": -1, "parallel": -1}, "topics": []}
+<<<<<<< Updated upstream
 {"ts": "2026-12-18T00:54:50.729099+00:00", "sources": {"tavily": -1, "brave": -1, "exa": -1, "firecrawl": -1, "linkup": -1, "serpsearch": -1, "parallel": -1}, "topics": []}
+=======
+{"ts": "2026-12-18T00:52:54.356732+00:00", "sources": {"tavily": -1, "brave": -1, "exa": -1, "firecrawl": -1, "linkup": -1, "serpsearch": -1, "parallel": -1}, "topics": []}
+>>>>>>> Stashed changes
