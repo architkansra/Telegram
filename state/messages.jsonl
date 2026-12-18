@@ -1,19 +1,3 @@
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T16:40:24Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: Freelancing with AI agents (posting nahi rukegi)", "ts": "2026-12-18T16:40:44Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Freelancing with AI agents", "ts": "2026-12-18T16:40:44Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T16:40:46Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T16:40:56Z"}
-{"type": "emergency_bank", "id": "devto", "work": "devto", "detail": "brains down - emergency bank se post: AI tools for passive income (posting nahi rukegi)", "ts": "2026-12-18T16:41:16Z"}
-{"type": "ready_queue_fill", "id": "devto", "work": "devto", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI tools for passive income", "ts": "2026-12-18T16:41:16Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Leading AI Adoption in the Public Sector: From Sim", "ts": "2026-12-18T16:41:18Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Leading AI Adoption in the Public Sector: From Sim", "ts": "2026-12-18T16:41:28Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T16:41:48Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T16:41:48Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T16:41:58Z"}
-{"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Zero-cost automation (posting nahi rukegi)", "ts": "2026-12-18T16:42:18Z"}
-{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Zero-cost automation", "ts": "2026-12-18T16:42:18Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T16:42:20Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T16:42:30Z"}
 {"type": "emergency_bank", "id": "hashnode", "work": "hashnode", "detail": "brains down - emergency bank se post: Developer productivity with AI (posting nahi rukegi)", "ts": "2026-12-18T16:42:50Z"}
 {"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Developer productivity with AI", "ts": "2026-12-18T16:42:50Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T16:42:52Z"}
@@ -397,3 +381,20 @@
 {"type": "runs", "id": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "work": "tick budget se kata (420s): bluesky — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T18:08:47Z"}
 {"type": "runs", "id": "cycle budget khatam (1500s) — 20 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 20 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T18:08:47Z"}
 {"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T18:08:50Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T18:27:59Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T18:27:59Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:27:59Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:27:59Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:28:48Z"}
+{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:30:53Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:32:56Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:33:58Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:34:57Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:35:17Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: The draft ignores the provided research brief entirely — zero references to IBM, CNBC, WSJ, Targeted Onc, BBC, GitHub Bl - usi waqt remake", "ts": "2026-12-18T18:35:17Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:36:36Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:36:57Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:37:55Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:38:38Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:39:45Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 6, bank total 0", "ts": "2026-12-18T18:39:59Z"}
