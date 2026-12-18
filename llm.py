@@ -226,6 +226,67 @@ def _mark_brain_status(name: str, status_code: int) -> None:
     _save_cooldowns()
 
 
+_OLLAMA_MODEL = os.getenv("OLLAMA_LOCAL_MODEL", "qwen2.5:0.5b")
+
+
+async def _ollama_local(messages: list, temperature: float, max_tokens: int, force: bool = False) -> str:
+    """R283b: OFFLINE last-resort brain — ollama + chhota model Actions CPU pe. Zero quota, kabhi down nahi hota."""
+    if not _cooldown_ok("ollama_local"):
+        return ""
+    import shutil as _shutil
+
+    async def _run(cmd: str, timeout_s: int) -> bool:
+        try:
+            proc = await asyncio.create_subprocess_exec(
+                "bash", "-c", cmd,
+                stdout=asyncio.subprocess.DEVNULL,
+                stderr=asyncio.subprocess.DEVNULL,
+            )
+            return await asyncio.wait_for(proc.wait(), timeout=timeout_s)
+        except Exception:
+            return False
+
+    if not _shutil.which("ollama"):
+        if not await _run("curl -fsSL https://ollama.com/install.sh | sh", 300):
+            _BRAIN_COOLDOWN["ollama_local"] = time.time() + 6 * 3600
+            _save_cooldowns()
+            return ""
+    await _run(f"ollama pull {_OLLAMA_MODEL}", 420)
+    try:
+        async with httpx.AsyncClient(timeout=3) as c:
+            await c.get("http://127.0.0.1:11434/")
+    except Exception:
+        try:
+            asyncio.create_subprocess_exec(
+                "ollama", "serve",
+                stdout=asyncio.subprocess.DEVNULL,
+                stderr=asyncio.subprocess.DEVNULL,
+                start_new_session=True,
+            )
+            await asyncio.sleep(3)
+        except Exception:
+            pass
+    prompt = "\n".join(f"{m.get('role', 'user')}: {m.get('content', '')}" for m in messages)[-6000:]
+    try:
+        async with httpx.AsyncClient(timeout=300) as c:
+            response = await c.post(
+                "http://127.0.0.1:11434/api/chat",
+                json={
+                    "model": _OLLAMA_MODEL,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "stream": False,
+                    "options": {"temperature": temperature, "num_predict": max_tokens},
+                },
+            )
+            response.raise_for_status()
+            data = response.json()
+            return (data.get("message") or {}).get("content", "") or ""
+    except Exception:
+        _BRAIN_COOLDOWN["ollama_local"] = time.time() + 1800
+        _save_cooldowns()
+        return ""
+
+
 _DEAD_MODELS_FILE = os.path.join(str(getattr(config, "STATE_DIR", "state")), "dead_models.json")
 _DEAD_MODELS: dict = {}
 _MODEL_DEAD_S = 24 * 3600
@@ -1626,6 +1687,18 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
                     "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya",
                 )
                 return text
+        # R283b: OFFLINE last-resort — ollama local (Actions CPU), quota zero, kaam kabhi nahi rukega
+        try:
+            text = final_text(await _ollama_local(messages, 0.8, max_tok, force=True))
+            if text:
+                errorbox.record_event(
+                    "offline_brain_used",
+                    "ollama_local",
+                    "saare online brains fail - LOCAL ollama ne bacha liya (zero quota)",
+                )
+                return text
+        except Exception:
+            pass
         import errorbox
 
         errorbox.record_event(

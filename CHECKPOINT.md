@@ -5459,3 +5459,20 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Tests:** compile ✅; rotation 15 brains; endpoint live-probe HTTP 200 ✅.
 
 **USER TASK:** GitHub → repo Settings → Actions → Workflow permissions — GITHUB_TOKEN pe models read default hai permissions block se; Cerebras key (cloud.cerebras.ai) → secret `CEREBRAS_API_KEY` add karo.
+
+## R283b — OFFLINE LAST-RESORT BRAIN (ollama local, zero quota)
+
+**User demand:** offline jugaad bhi banao taki kaam KABHI na ruke.
+
+**`_ollama_local` brain (llm.py):**
+- Trigger: sirf jab rotation + reserve + BANK-2 **sab fail** (fallback chain ka aakhri brick, `reserve_fail` se pehle)
+- Actions CPU pe: ollama install (missing ho to, 5min timeout) → `ollama pull qwen2.5:0.5b` → `ollama serve` spawn → localhost:11434 /api/chat
+- **Zero quota, zero key, zero signup** — model Actions runner pe hi chalta hai
+- Fail-safe: install fail → 6h cooldown; chat fail → 30min cooldown (baar-baar 5min waste nahi)
+- `OLLAMA_LOCAL_MODEL` env se model badal sakte hain
+
+**Fallback order ab:** 15 rotation brains → reserve tank → BANK-2 → **LOCAL OLLAMA** → "SABHII BRAINS DOWN"
+
+**Tests:** compile ✅; graceful-degradation test (install fail → "", 6h cooldown) ✅.
+
+**NOTE:** quality chhoti (0.5b) hai — sirf emergency content ke liye. Quality chahiye to `OLLAMA_LOCAL_MODEL=llama3.2:3b` env badlo (slow but better).
