@@ -5407,3 +5407,17 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **LIMITATION:** CR public API minimum-payout-threshold nahi deta — user join karte waqt site pe khud check kare (view threshold < 5k best).
 
 **NEXT:** user clips-lane binding dobara (/routehere clips); joined.jsonl khali — digest ke ✅ button se join karna hoga.
+
+## R281 — BRAIN DOWN POST-MORTEM + 404 QUARANTINE
+
+**User ask:** saare brains kyu down — deep inspect, jo fix ho sake karo.
+
+**Autopsy (28 brains, errors.jsonl):** 429 quota-exhausted x8 (groq/cohere/ovh/llm7/anyapi/electronhub/router9/plugsky — daily reset, kal subah wapas), 402 credits-khatam x7 (deepseek/sambanova/sarvam/jina/ollama/freeai/synap — top-up ya dead), 403 revoked x6 + 401 x1 (nayi keys chahiye), 400/404/410 endpoint-badal-gaya x5, timeouts x5 (gemini/nim/blockrun/kilo/zai — transient).
+
+**LIVE probe:** pollinations HTTP 200 — zinda hai, model alias valid. 400 transient tha, cooldown expiry pe auto-recover.
+
+**Existing system already solid (llm.py):** 400/402/410→6h, 401/403→6h, 429→30min, timeout→30min cooldowns + daily budget + dead-model tracking.
+
+**Fix applied:** `_QUOTA_STATUSES` me **404 add** — dead endpoint ab 6h quarantine (pehle 5-min retry loop me tha, har run time waste). Tests: 404→6h ✅, 429→30min ✅.
+
+**Manual (user):** naye free API keys (groq/gemini AI studio) secrets me — 402/403 wale brains ke replacement.
