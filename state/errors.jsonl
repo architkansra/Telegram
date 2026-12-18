@@ -1,4 +1,3 @@
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-18T07:08:30Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Robotic and generic tone: The content relies on standard AI filler phrases like 'bigger picture,' 'era of... is ending,' and 'existential threats' wit - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:11:00Z"}
 {"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-18T07:13:57Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('Use') in the final section, making it unusable as a final post.; The connection between the rese - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:14:38Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "watchdog", "detail": "bot DEAD (koi heartbeat nahi - state file missing/broken)", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-18T21:19:13Z"}
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 1 fail / 25 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-18T21:19:14Z"}
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 1 fail / 26 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-18T22:11:16Z"}
+{"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: Staying in the loop: Measuring human oversight of agent-medi) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T22:40:58Z"}
