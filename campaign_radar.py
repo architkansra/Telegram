@@ -454,7 +454,7 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
     target_chat = clip_chat or router_chat or chat_id
     if eligible and bot is not None and target_chat:
         _ref_ts = state.get("last_nudge_ts") if is_nudge else last_digest
-        cooldown_ok = bool(force)
+        cooldown_ok = True
         if _ref_ts and not force:
             try:
                 age_min = (datetime.now(timezone.utc) - datetime.fromisoformat(_ref_ts)).total_seconds() / 60
