@@ -96,7 +96,7 @@ def _save_rules_file(camp: dict) -> str:
             f"- Application required: {'haan' if camp['needs_application'] else 'nahi'}\n"
             f"- Recorded: {datetime.now(timezone.utc).isoformat()}\n\n"
             f"## Video sources (description se)\n{srcs}\n\n"
-            f"## Rules (campaign description)\n{camp['rules'] or '(khaali)'}\n"
+            f"## Rules (campaign description)\n{camp.get('rules') or '(khaali)'}\n"
         )
         with open(path, "w", encoding="utf-8") as handle:
             handle.write(body)
@@ -120,6 +120,40 @@ def _save_state(state: dict) -> None:
             json.dump(state, handle)
     except OSError:
         pass
+
+
+async def instant_commit() -> int:
+    """R275: radar state run ke dauran hi GitHub pe commit — 55-min cancel se bachao.
+
+    Pehle ye state run ke END wale 'Commit state' step par depend karti thi,
+    par python step 55-min pe cancel hota hai to wo step kabhi nahi chalta —
+    isliye joined.jsonl / state.json / rules kabhi repo me pahunchi hi nahi.
+    """
+    try:
+        import executors
+
+        files = {STATE_PATH: ""}
+        if os.path.exists(JOINED_PATH):
+            files[JOINED_PATH] = ""
+        if os.path.exists(CLIP_CHAT_PATH):
+            files[CLIP_CHAT_PATH] = ""
+        for name in os.listdir(RULES_DIR) if os.path.isdir(RULES_DIR) else []:
+            path = os.path.join(RULES_DIR, name)
+            if os.path.isfile(path):
+                files[path] = ""
+        committed = 0
+        for path in files:
+            try:
+                with open(path, encoding="utf-8") as handle:
+                    content = handle.read()
+                rel = os.path.relpath(path, os.path.dirname(config.STATE_DIR)).replace(os.sep, "/")
+                if await executors.commit_site_file(rel, content):
+                    committed += 1
+            except Exception:
+                continue
+        return committed
+    except Exception:
+        return 0
 
 
 def get_clip_chat() -> int | None:
@@ -285,7 +319,15 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
     state["recent"] = dict(sorted(recent.items(), key=lambda kv: kv[1].get("budget_left") or 0, reverse=True)[:60])
     sent = 0
     clip_chat = get_clip_chat()
-    target_chat = clip_chat or chat_id
+    router_chat = None
+    try:
+        import router as router_mod
+
+        route = router_mod.get_route("clips")
+        router_chat = route.get("chat_id") if route else None
+    except Exception:
+        router_chat = None
+    target_chat = clip_chat or router_chat or chat_id
     if eligible and bot is not None and target_chat:
         cooldown_ok = True
         if last_digest:
@@ -309,6 +351,7 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
     state["last_new"] = len(all_new)
     state["sites"] = site_status
     _save_state(state)
+    await instant_commit()
     return {
         "new": len(all_new),
         "eligible": len(eligible),

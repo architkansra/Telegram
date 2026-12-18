@@ -5306,3 +5306,40 @@ Poora codebase scan (har api.telegram.org/send_message site): live_manager sirf 
 **Tests:** compile ✅; offline 6/6 — owner-in-group pass, stranger reject, DM owner, dispatch map, send_lane DM fallback, _content_changed.
 
 **User action (agli bot run ke baad):** har group me `/routehere <lane>` dobara bhejo — ab accept hoga, `state/message_routes.json` banega, autocommit persist karega, aur us lane ke messages usi group me aayenge.
+
+## R273 — TOKEN FAILS (user report): YT scopes + IG page-link
+
+**YT "insufficient authentication scopes":** refresh token us scope set se bana jo verify (channels?mine=true → youtube.readonly) + upload (youtube.upload) dono cover nahi karta. Fix user-side: OAuth Playground me scope `https://www.googleapis.com/auth/youtube` (master scope — read+upload dono) se re-auth, naya refresh token → YT_REFRESH_TOKEN secret update.
+
+**IG "kisi FB page se IG Business linked nahi":** /me/accounts me koi page with instagram_business_account nahi mila — ya IG Business account kisi FB Page se linked nahi hai, ya token me pages_show_list nahi. Code improvement: verify() ab `pages_found` list + `pages_error` report karta hai — agli fail me exact pata chalega.
+
+**NEXT:** user YT re-auth + IG page-link/token; agli run pe verify.
+
+## R274 — ROUTES INSTANT COMMIT (reverse-engineering result)
+
+**Evidence:** message_routes.json aaj tak main pe exist nahi karti — binding kabhi persist nahi hui. Timeline: pichle /routehere purani code wali runs ne consume kiye (purane dispatch map me /routehere gayab tha) — silent drop. Nayi code wali run 23:59 se chal rahi hai.
+
+**Fix:** route_here_cmd ab binding save hote hi `executors.commit_site_file("state/message_routes.json", ...)` se INSTANT commit karta hai — run beech me mare to bhi binding repo me safe. (Pehle run-end commit par depend tha — 55-min runs cancel hoti thi to binding udd jati.)
+
+**NEXT:** user bindings dobara bheje — nayi run pe ✅ reply aayega + routes file main pe dikhegi.
+
+## R275 — CLIPS LANE ZERO-MESSAGE ROOT CAUSE + FIX
+
+**User report:** 7 lanes me messages aa rahe, clips group me ek bhi nahi.
+
+**Root-cause chain (evidence):**
+1. `state/message_routes.json` me **clips lane bound hi nahi** (7/8) — clips group ko koi route nahi.
+2. **`state/clip_chat.json` missing** — campaign digest (join buttons wala) sirf owner DM me jata tha. `/cliphere` kabhi chala hi nahi.
+3. **`state/campaign_radar/` kabhi repo me pahunchi hi nahi** (dono branches pe zero files) — joined.jsonl empty → clip_pipeline.targets() = [] → **0 clips kabhi bane** → clips lane me bhejne ko kuch tha hi nahi.
+4. **Kyun radar state persist nahi hui:** radar/clip section run_once ke END me chalta hai; python step 55-min pe CANCEL hota hai → uske baad wala "Commit state" step kabhi nahi chalta → radar ka state har run me runner ke sath mar jata tha. (Warmup/poster isliye bache kyunki wo apne step ke andar khud commit karte hain.)
+5. Run-log evidence: deal_radar errors 03:31/08:30 (radar pahuncha), campaign_radar ke ZERO errors (kabhi crash record tak nahi hua matlab state local likha par commit step tak nahi pahuncha).
+
+**Fix (R275):**
+1. `campaign_radar.instant_commit()` — state.json + joined.jsonl + clip_chat.json + rules/*.md run ke dauran hi GitHub API se commit (55-min cancel-proof).
+2. run_once end pe instant_commit; main.py crjoin button ke baad bhi instant_commit (joined state turant persist).
+3. Digest target ab: clip_chat → **router clips route** → owner DM — clips group bound hai to digest wahi jayega.
+4. `_save_rules_file` KeyError('rules') fix (camp.get) — latent crash jo adapter variation pe pura radar section maar deta.
+
+**Tests:** compile ✅; offline 3/3 — instant_commit 3 files, empty-state no-crash, digest → clips group route + rules file saved.
+
+**User actions:** clips group me `/routehere clips` bhejna (8th binding); phir digest buttons wala campaign message clips group me aayega.
