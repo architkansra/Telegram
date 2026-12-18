@@ -100,23 +100,18 @@
 {"type": "error", "work": "managers", "detail": "manager live_manager run fail: TypeError: run_manager() got an unexpected keyword argument 'deadline'", "heal": "", "ts": "2026-12-18T03:35:08Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog report missing: file bani hi nahi", "heal": "watchdog cron (2,17,32,47) + GitHub Actions scheduler check karo", "ts": "2026-12-18T03:35:08Z"}
 {"type": "error", "work": "watchdog", "detail": "audit manager: aaj ki report missing - manager nahi chal raha", "heal": "agle cycle pe report khud ban jayegi", "ts": "2026-12-18T03:35:08Z"}
-=======
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-18T03:10:58Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-18T03:13:55Z"}
 {"type": "error", "work": "brain", "detail": "apillmfree: HTTP 403", "heal": "", "ts": "2026-12-18T03:26:02Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-18T03:44:22Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-18T03:47:10Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T03:47:10Z"}
->>>>>>> Stashed changes
-=======
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T03:42:25Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-18T03:42:48Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-18T03:43:21Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-18T03:43:22Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T03:43:22Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-18T03:44:15Z"}
->>>>>>> Stashed changes
-=======
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-18T03:51:10Z"}
 {"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (28 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-18T03:51:10Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Exclusive | Banks Facing AI-Fueled Cyberattacks Suspected Fr) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T03:52:44Z"}
@@ -146,8 +141,6 @@
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-18T04:08:16Z"}
 {"type": "error", "work": "brain", "detail": "apiaifree: HTTP 403", "heal": "", "ts": "2026-12-18T04:10:18Z"}
 {"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-18T04:10:56Z"}
->>>>>>> Stashed changes
-=======
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-18T04:36:25Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T04:38:44Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-18T04:38:44Z"}
@@ -158,13 +151,11 @@
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T04:39:53Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-18T04:40:44Z"}
 {"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-18T04:40:44Z"}
-=======
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The research brief is not actually used — the 8 sources are listed as a bullet menu but never integrated into specific claims, quotes, or data points; - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T04:47:01Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: 'Chaos phase of cyber security is here' - how one AI tool is) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T04:49:17Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-18T04:52:37Z"}
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-18T05:09:42Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The excerpt cuts off mid-sentence ('...as equivalent r'), making the output incomplete and unusable as a final post.; The tone is slightly robotic and - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T05:12:47Z"}
->>>>>>> Stashed changes
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Robotic/AI-sounding tone: The opening ('I used to think AI agents were magic boxes') is a cliché AI writing trope that feels generic and lacks the spe - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T06:03:29Z"}
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Exclusive | Banks Facing AI-Fueled Cyberattacks Suspected Fr) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T06:04:19Z"}
 {"type": "error", "work": "brain", "detail": "apiaifree: HTTP 403", "heal": "", "ts": "2026-12-18T06:06:17Z"}
@@ -178,13 +169,10 @@
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: The making of McKinsey’s AI Wrapped - McKinsey & Company) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T06:25:37Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Valuefy’s Sharad Singh on What Is Emerging with AI in Wealth) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T06:28:04Z"}
 {"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: Goodbye Electron: Native desktop and web on Rune) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T06:31:09Z"}
-=======
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-18T06:28:20Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T06:28:20Z"}
 {"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-18T06:28:20Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-18T06:30:37Z"}
->>>>>>> Stashed changes
-=======
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T06:37:53Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T06:41:40Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Mistral 5. Nano and Flash - Mistral AI) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T06:41:52Z"}
@@ -221,7 +209,6 @@
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Robotic and generic tone: The content relies on standard AI filler phrases like 'bigger picture,' 'era of... is ending,' and 'existential threats' wit - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:11:00Z"}
 {"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-18T07:13:57Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence ('Use') in the final section, making it unusable as a final post.; The connection between the rese - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:14:38Z"}
->>>>>>> Stashed changes
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content is heavily generic and reads like a template rather than a specific report on the 'SukhaRakshak' workshop. It lacks specific details, quot - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:17:46Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('It uses Claude to analyze the co') in the 'Code Review Agent' section, making it unusable as a fi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:20:10Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content is incomplete and cuts off mid-sentence in the final section, making it unusable as a final post.; The 'Executive Summary' claims to synth - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T07:22:50Z"}
@@ -293,13 +280,10 @@
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T09:51:01Z"}
 {"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T09:54:02Z"}
 {"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T09:55:36Z"}
-<<<<<<< Updated upstream
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: The work behind the words: AI as an equaliser for frontline ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T10:05:49Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-18T10:11:19Z"}
-=======
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-18T10:08:53Z"}
 {"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-18T10:15:37Z"}
->>>>>>> Stashed changes
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-18T10:18:47Z"}
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-18T10:18:48Z"}
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-18T10:18:48Z"}
@@ -356,7 +340,6 @@
 {"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T10:57:16Z"}
 {"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-18T11:04:32Z"}
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-18T11:13:13Z"}
-<<<<<<< Updated upstream
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-18T11:13:47Z"}
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-18T11:13:47Z"}
 {"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-18T11:13:47Z"}
@@ -380,10 +363,7 @@
 {"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-18T11:27:38Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/recycled content – the executive summary repeats points already covered in section 1 and reuses generic statistics without fresh insight.; P - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T11:30:33Z"}
 {"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): Hallucinated specific data points: The draft cites 'EY’s 2026 Trend Radar' finding '68% of enterprises' and a specific 'mid-size SaaS company' case st - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T11:35:43Z"}
-=======
-=======
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-18T11:13:19Z"}
->>>>>>> Stashed changes
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-18T11:20:29Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-18T11:23:14Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-18T11:23:14Z"}
@@ -395,6 +375,5 @@
 {"type": "error", "work": "brain", "detail": "vaaya: HTTP 403", "heal": "", "ts": "2026-12-18T11:30:59Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Duplicate/recycled-feeling content: The $12,000 cloud compute anecdote and generic compliance warnings appear to be repurposed from generic AI risk ar - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T11:38:55Z"}
 {"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Generic filler: The draft references research sources but does not provide concrete, specific details from those sources (e.g., exact findings from EY - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T11:42:20Z"}
->>>>>>> Stashed changes
 {"type": "error", "work": "watchdog", "detail": "bot DEAD (koi heartbeat nahi - state file missing/broken)", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-18T12:01:46Z"}
 {"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 0 fail / 25 cancel (24h) - 🔴 koi run success nahi hua", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-18T12:01:47Z"}
