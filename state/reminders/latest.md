@@ -1,6 +1,6 @@
 # 🔔 REMINDER MANAGER — 2026-12-18
 
-Updated: 20:50 IST | Pending manual: 14 | Naye scan me: 28
+Updated: 21:46 IST | Pending manual: 14 | Naye scan me: 29
 
 - [key] medium: secret MEDIUM_TOKEN missing - add karo (since 2026-12-13, id: key:medium:MEDIUM_TOKEN)
 - [setup] mastodon: setup/secret fail - secrets missing: MASTODON_TOKEN (since 2026-12-15, id: user:9a955c98630e)
