@@ -1,9 +1,3 @@
-{"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-18T08:20:22Z"}
-{"type": "error", "work": "brain", "detail": "synap: HTTP 402", "heal": "", "ts": "2026-12-18T08:20:22Z"}
-{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-18T08:20:22Z"}
-{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-18T08:20:30Z"}
-{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-18T08:20:46Z"}
-{"type": "error", "work": "brain", "detail": "moondream: HTTP 401", "heal": "", "ts": "2026-12-18T08:20:46Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-18T08:25:50Z"}
 {"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-18T08:25:50Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T08:25:50Z"}
@@ -398,3 +392,9 @@
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-18T22:57:10Z"}
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-18T22:58:00Z"}
 {"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete output (cut off mid-sentence) causing unusable content - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T23:05:47Z"}
+{"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-18T23:18:14Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Missing closing tag for the <u> tag, causing incomplete HTML - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T23:23:48Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Generic, recycled structure lacking concrete, research‑based specifics; steps are generic Google Workspace instructions rather than detailed, source‑b - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T23:26:49Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): No concrete, checkable detail that generic AI could not invent - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T23:29:02Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): The research citations are fabricated — the 2026-12-18 brief and its sections (§3.2, §4.1, §5.3, §6.2) do not exist in any of the 8 real sources provi - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T23:31:23Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-18T23:31:55Z"}
