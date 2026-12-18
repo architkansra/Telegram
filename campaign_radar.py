@@ -454,10 +454,10 @@ async def run_once(bot=None, chat_id: int | None = None) -> dict:
         if cooldown_ok:
             pass
         elif is_nudge:
-            # nudge apna chhota cooldown use karta hai — joins zero ho to jaldi yaad dilao
+            # nudge 30-min cooldown — joins zero ho to HAR AADHE GHANTE yaad dilao
             try:
                 age_min = (datetime.now(timezone.utc) - datetime.fromisoformat(last_digest)).total_seconds() / 60
-                cooldown_ok = age_min >= 120
+                cooldown_ok = age_min >= 30
             except Exception:
                 cooldown_ok = True
         if cooldown_ok:
