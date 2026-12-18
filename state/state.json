@@ -12,14 +12,15 @@
     "used_by": [
       "devto",
       "hashnode",
-      "pinterest"
+      "pinterest",
+      "telegraph"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-18 07:14",
-    "spent": 1,
+    "last_run": "2026-12-18 07:35",
+    "spent": 4,
     "queue_posts": 0,
-    "bank_posts": 7
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true
