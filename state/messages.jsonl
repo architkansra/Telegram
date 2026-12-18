@@ -1,40 +1,3 @@
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Self evolving AI in practice: Six emerging enterpr", "ts": "2026-12-18T17:03:51Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-18T17:04:02Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Carrying the Baton on AI Diffusion: A Case for Ind - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:04:02Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:04:09Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: Carrying the Baton on AI Diffusion: A Case for India-Africa ) - post BLOCK", "ts": "2026-12-18T17:04:14Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T17:04:14Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Carrying the Baton on AI Diffusion: A Case for Ind", "ts": "2026-12-18T17:04:14Z"}
-{"type": "bank_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "evergreen draft gate pass nahi hua - freezer skip: Passive income systems", "ts": "2026-12-18T17:04:24Z"}
-{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: Leading AI Adoption in the Public Sector: From Sim - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:04:24Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:04:31Z"}
-{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: Leading AI Adoption in the Public Sector: From Simple Automa) - post BLOCK", "ts": "2026-12-18T17:04:35Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Leading AI Adoption in the Public Sector: From Sim", "ts": "2026-12-18T17:04:35Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Leading AI Adoption in the Public Sector: From Sim", "ts": "2026-12-18T17:04:35Z"}
-{"type": "bank_bake_reject", "id": "wordpress", "work": "wordpress", "detail": "evergreen draft gate pass nahi hua - freezer skip: Agent pipelines", "ts": "2026-12-18T17:04:45Z"}
-{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: OpenAI Releases New GPT-6.3 Astra AI Model Amid Ye - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:04:45Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:04:48Z"}
-{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Rev) - post BLOCK", "ts": "2026-12-18T17:04:52Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: OpenAI Releases New GPT-6.3 Astra AI Model Amid Ye", "ts": "2026-12-18T17:04:52Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): OpenAI Releases New GPT-6.3 Astra AI Model Amid Ye", "ts": "2026-12-18T17:04:52Z"}
-{"type": "bank_bake_reject", "id": "bluesky", "work": "bluesky", "detail": "evergreen draft gate pass nahi hua - freezer skip: Earning online", "ts": "2026-12-18T17:05:02Z"}
-{"type": "campaign_start", "id": "medium", "work": "medium", "detail": "topic: AI Scan adds alerts for weak and classical cryptog - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:05:02Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:05:09Z"}
-{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: AI Scan adds alerts for weak and classical cryptography - Th) - post BLOCK", "ts": "2026-12-18T17:05:13Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI Scan adds alerts for weak and classical cryptog", "ts": "2026-12-18T17:05:13Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI Scan adds alerts for weak and classical cryptog", "ts": "2026-12-18T17:05:13Z"}
-{"type": "bank_bake_reject", "id": "medium", "work": "medium", "detail": "evergreen draft gate pass nahi hua - freezer skip: Creator economy tools", "ts": "2026-12-18T17:05:20Z"}
-{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: How one AI tool is fuelling the 'chaos phase of cy - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:05:20Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:05:25Z"}
-{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: How one AI tool is fuelling the 'chaos phase of cyber-securi) - post BLOCK", "ts": "2026-12-18T17:05:27Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T17:05:27Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): How one AI tool is fuelling the 'chaos phase of cy", "ts": "2026-12-18T17:05:27Z"}
-{"type": "bank_bake_reject", "id": "mastodon", "work": "mastodon", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation tips", "ts": "2026-12-18T17:05:33Z"}
-{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: Bill C-22's passage is a generational mistake - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:05:33Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:05:38Z"}
-{"type": "gate_reject", "id": "nostr", "work": "nostr", "detail": "final gate reject (topic: Bill C-22's passage is a generational mistake) - post BLOCK", "ts": "2026-12-18T17:05:42Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T17:05:42Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Bill C-22's passage is a generational mistake", "ts": "2026-12-18T17:05:42Z"}
 {"type": "bank_bake_reject", "id": "nostr", "work": "nostr", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents", "ts": "2026-12-18T17:05:53Z"}
 {"type": "campaign_start", "id": "buttondown", "work": "buttondown", "detail": "topic: Goodbye Electron: Native desktop and web on Rune - 6h window, sab content works isko use karenge", "ts": "2026-12-18T17:05:53Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T17:05:59Z"}
@@ -398,3 +361,40 @@
 {"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:51:27Z"}
 {"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:52:15Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 8, bank total 0", "ts": "2026-12-18T18:52:22Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T18:52:53Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T18:52:53Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:52:53Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T18:52:53Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:53:49Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:54:16Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:55:06Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:55:58Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:56:39Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T18:57:45Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-18T18:59:04Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T18:59:46Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:00:25Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:01:13Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Missing concrete, checkable details specific to the research sources; the excerpt relies on anecdotal tracing and generi - usi waqt remake", "ts": "2026-12-18T19:01:13Z"}
+{"type": "ready_queue_fill", "id": "hashnode", "work": "hashnode", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): 1Password autofill leaked name, email and partial ", "ts": "2026-12-18T19:02:04Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:02:43Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:03:06Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:04:01Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:04:58Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:05:59Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:06:58Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:07:18Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The excerpt ends abruptly mid-sentence ('short-lived access toke') — incomplete and unusable output for its platform; No - usi waqt remake", "ts": "2026-12-18T19:07:18Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:08:17Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-18T19:08:17Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T19:08:53Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:09:12Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:10:00Z"}
+{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:10:59Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:11:53Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:13:04Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:14:08Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:15:09Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T19:15:46Z"}
+{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: Incomplete output — content cuts off mid-sentence at 'These numbers reflect my curren', making it unusable for posting;  - usi waqt remake", "ts": "2026-12-18T19:15:46Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 9, bank total 0", "ts": "2026-12-18T19:16:17Z"}
