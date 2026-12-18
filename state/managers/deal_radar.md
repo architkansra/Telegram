@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: deal_radar
 
-Updated: 04:31 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 16 | Events: 0 | autofix 1 / manual 0 / escalate 9
+Updated: 05:19 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 14 | Events: 0 | autofix 1 / manual 0 / escalate 9
 
 ## Fails & wajah (10 recent)
 
@@ -40,18 +40,18 @@ Errors (ledger): 16 | Events: 0 | autofix 1 / manual 0 / escalate 9
   - heal: agle run me dobara try hoga
   - manager action: escalated: human deep-check pending
 
-- [2026-12-18T22:48] appsumo: non-200 (404) - is run me skip
+- [2026-12-18T23:15] appsumo: non-200 (404) - is run me skip
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agle run me dobara try hoga
   - manager action: escalated: human deep-check pending
 
-- [2026-12-18T22:48] producthunt: non-200 (403) - is run me skip
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agle run me dobara try hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-18T22:52] itchio_sales: non-200 (429) - is run me skip
+- [2026-12-18T23:15] itchio_sales: non-200 (429) - is run me skip
   - wajah (autofix): pace slow karunga (interval badha)
   - heal: agle run me dobara try hoga
   - manager action: pace fix skip (interval unknown)
+
+- [2026-12-18T23:15] producthunt: non-200 (403) - is run me skip
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agle run me dobara try hoga
+  - manager action: escalated: human deep-check pending
 
