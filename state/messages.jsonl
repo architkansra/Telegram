@@ -1,3 +1,146 @@
+<<<<<<< Updated upstream
+=======
+>>>>>>> Stashed changes
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Mistral 5. Nano and Flash - Mistral AI", "ts": "2026-12-18T03:14:02Z"}
+{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:14:22Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T03:14:22Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T03:14:32Z"}
+{"type": "gate_bridge_stop", "id": "telegraph", "work": "telegraph", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T03:14:52Z"}
+{"type": "drafted", "id": "telegraph", "work": "telegraph", "detail": "Telegraph article: AI workflows", "ts": "2026-12-18T03:14:52Z"}
+{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/AI-workflows-12-18-2 (8/8 keywords, 2861 chars)", "ts": "2026-12-18T03:14:54Z"}
+{"type": "platform_ok", "id": "telegraph", "work": "telegraph", "detail": "https://telegra.ph/AI-workflows-12-18-2", "ts": "2026-12-18T03:14:54Z"}
+{"type": "message", "id": "261218-031454-81d3", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Telegraph article: AI workflows", "ok": true, "detail": "", "ts": "2026-12-18T03:14:55Z"}
+{"type": "campaign_join", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "campaign topic: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:14:55Z"}
+{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:14:55Z"}
+{"type": "draft_retry", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:15:05Z"}
+{"type": "ready_queue_pop", "id": "wordpress", "work": "wordpress", "detail": "pre-gated content instant publish (zero brains wait): Creator economy", "ts": "2026-12-18T03:15:25Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:15:25Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:15:35Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:15:55Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T03:15:55Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T03:16:05Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:16:25Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Conversational AI tool makes it easier to learn wh", "ts": "2026-12-18T03:16:25Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Conversational AI tool makes it easier to learn wh", "ts": "2026-12-18T03:16:35Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:16:55Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Mistral 5. Nano and Flash - Mistral AI", "ts": "2026-12-18T03:16:55Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Mistral 5. Nano and Flash - Mistral AI", "ts": "2026-12-18T03:17:05Z"}
+{"type": "runs", "id": "tick budget se kata (420s): wordpress — agli cycle me wahi se continue", "work": "tick budget se kata (420s): wordpress — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T03:17:23Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 10 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 10 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T03:17:23Z"}
+{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T03:17:24Z"}
+{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "4 pending items remind kiye", "ts": "2026-12-18T03:17:24Z"}
+
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T03:17:38Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-18T03:17:38Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-18T03:17:39Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 1 naye videos ready, kind={'youtube': 1, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T03:17:40Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T03:17:42Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T03:17:42Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T03:17:42Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T03:17:42Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:17:43Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:17:53Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:18:13Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T03:18:13Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T03:18:23Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:18:43Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: The making of McKinsey’s AI Wrapped - McKinsey & C", "ts": "2026-12-18T03:18:43Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: The making of McKinsey’s AI Wrapped - McKinsey & C", "ts": "2026-12-18T03:18:53Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:19:13Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Conversational AI tool makes it easier to learn wh", "ts": "2026-12-18T03:19:13Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Conversational AI tool makes it easier to learn wh", "ts": "2026-12-18T03:19:23Z"}
+{"type": "gate_bridge", "id": "wordpress", "work": "wordpress", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:19:43Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T03:19:43Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T03:19:53Z"}
+{"type": "gate_bridge_stop", "id": "wordpress", "work": "wordpress", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T03:20:13Z"}
+{"type": "ready_queue_pop", "id": "buttondown", "work": "buttondown", "detail": "pre-gated content instant publish (zero brains wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-18T03:20:13Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:20:13Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:20:23Z"}
+{"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:20:43Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T03:20:43Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T03:20:53Z"}
+{"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:21:13Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: The making of McKinsey’s AI Wrapped - McKinsey & C", "ts": "2026-12-18T03:21:13Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: The making of McKinsey’s AI Wrapped - McKinsey & C", "ts": "2026-12-18T03:21:23Z"}
+{"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:21:43Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Conversational AI tool makes it easier to learn wh", "ts": "2026-12-18T03:21:43Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Conversational AI tool makes it easier to learn wh", "ts": "2026-12-18T03:21:53Z"}
+{"type": "gate_bridge", "id": "buttondown", "work": "buttondown", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:22:13Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T03:22:13Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T03:22:23Z"}
+{"type": "gate_bridge_stop", "id": "buttondown", "work": "buttondown", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T03:22:43Z"}
+{"type": "drafted", "id": "buttondown", "work": "buttondown", "detail": "Newsletter issue: The Evergreen Weekly: Automation Ideas That Do Not Expire", "ts": "2026-12-18T03:22:43Z"}
+{"type": "message", "id": "261218-032245-c00e", "target": "6168543054", "title": "📝 Draft ready (review karo): Newsletter issue: The Evergreen Weekly: Automation Ideas That Do Not Expire", "ok": true, "detail": "", "ts": "2026-12-18T03:22:45Z"}
+{"type": "campaign_join", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "campaign topic: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:22:45Z"}
+{"type": "draft_retry", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:22:45Z"}
+{"type": "draft_retry", "id": "star_subscriptions", "work": "star_subscriptions", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:22:55Z"}
+{"type": "draft_retry", "id": "suggested_posts", "work": "suggested_posts", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:23:15Z"}
+{"type": "draft_retry", "id": "suggested_posts", "work": "suggested_posts", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:23:25Z"}
+{"type": "draft_retry", "id": "ads_revenue", "work": "ads_revenue", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:23:45Z"}
+{"type": "draft_retry", "id": "ads_revenue", "work": "ads_revenue", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:23:55Z"}
+{"type": "teepublic_batch", "id": "teepublic", "work": "teepublic", "detail": "4 designs: Exclusive | Banks Facing AI-Fueled Cyber ...", "ts": "2026-12-18T03:24:15Z"}
+{"type": "drafted", "id": "teepublic", "work": "teepublic", "detail": "TeePublic design x4", "ts": "2026-12-18T03:24:15Z"}
+{"type": "message", "id": "261218-032428-1686", "target": "6168543054", "title": "📝 Draft ready (review karo): TeePublic design x4", "ok": true, "detail": "", "ts": "2026-12-18T03:24:28Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:24:28Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:24:38Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:24:58Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T03:24:58Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T03:25:08Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:25:28Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: The making of McKinsey’s AI Wrapped - McKinsey & C", "ts": "2026-12-18T03:25:28Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: The making of McKinsey’s AI Wrapped - McKinsey & C", "ts": "2026-12-18T03:25:38Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:25:58Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Conversational AI tool makes it easier to learn wh", "ts": "2026-12-18T03:25:58Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Conversational AI tool makes it easier to learn wh", "ts": "2026-12-18T03:26:08Z"}
+{"type": "gate_bridge", "id": "itchio", "work": "itchio", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-18T03:26:28Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T03:26:28Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T03:26:38Z"}
+{"type": "gate_bridge_stop", "id": "itchio", "work": "itchio", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-18T03:26:59Z"}
+{"type": "draft_retry", "id": "apify", "work": "apify", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:26:59Z"}
+{"type": "draft_retry", "id": "apify", "work": "apify", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:27:09Z"}
+{"type": "draft_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:27:30Z"}
+{"type": "draft_retry", "id": "rapidapi", "work": "rapidapi", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:27:40Z"}
+{"type": "draft_retry", "id": "github_sponsors", "work": "github_sponsors", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:28:00Z"}
+{"type": "draft_retry", "id": "github_sponsors", "work": "github_sponsors", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:28:10Z"}
+{"type": "draft_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:28:30Z"}
+{"type": "draft_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T03:28:40Z"}
+{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-18T03:31:02Z"}
+{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1139 chars, full 12111 archived)", "ts": "2026-12-18T03:31:05Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T03:31:19Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 1 change pakde", "ts": "2026-12-18T03:31:19Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-18T03:31:20Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T03:31:21Z"}
+{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/AI-workflows-12-18-2", "ts": "2026-12-18T03:31:47Z"}
+{"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "matching full article nahi mila - repair skip", "ts": "2026-12-18T03:31:48Z"}
+{"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "repeat-flag auto-delete: deleted @saanchitagents/67", "ts": "2026-12-18T03:32:18Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-18T03:33:23Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T03:33:30Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-18T03:33:30Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-18T03:33:31Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T03:33:32Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-18T03:34:58Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T03:35:05Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-18T03:35:05Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-18T03:35:06Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T03:35:07Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-18T03:36:23Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T03:36:30Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-18T03:36:30Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-18T03:36:30Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-18T03:36:30Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T03:36:32Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-18T03:37:24Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T03:37:30Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-18T03:37:30Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-18T03:37:30Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-18T03:37:31Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T03:37:32Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "10 state files flush (R251 throttle)", "ts": "2026-12-18T03:38:30Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T03:38:37Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-18T03:38:37Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 21 bade-budget", "ts": "2026-12-18T03:38:37Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T03:38:39Z"}
+>>>>>>> Stashed changes
 =======
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T03:05:44Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T03:05:44Z"}
@@ -234,6 +377,7 @@
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 7", "ts": "2026-12-18T04:19:27Z"}
 >>>>>>> Stashed changes
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T04:19:48Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T04:19:48Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T04:19:48Z"}
@@ -259,6 +403,8 @@
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T04:39:48Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/40, queue total 0, bank total 7", "ts": "2026-12-18T04:39:48Z"}
 =======
+=======
+>>>>>>> Stashed changes
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T04:36:18Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T04:36:18Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T04:36:18Z"}
@@ -269,6 +415,7 @@
 {"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3788 -> 3599 chars)", "ts": "2026-12-18T04:45:04Z"}
 {"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T04:48:18Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 0, bank total 5", "ts": "2026-12-18T04:48:18Z"}
+<<<<<<< Updated upstream
 >>>>>>> Stashed changes
 {"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 0 change pakde", "ts": "2026-12-18T04:48:27Z"}
 {"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $120,000 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T04:48:27Z"}
@@ -398,3 +545,101 @@
 {"type": "runs", "id": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "work": "tick budget se kata (420s): mastodon — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T05:13:31Z"}
 {"type": "runs", "id": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 19 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T05:13:31Z"}
 {"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T05:13:33Z"}
+=======
+=======
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T04:40:16Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T04:40:16Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T04:40:16Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T04:40:16Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T04:40:33Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3763 -> 3763 chars)", "ts": "2026-12-18T04:41:32Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T04:42:37Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: Exclusive | Banks Facing AI-Fueled Cyberattacks Suspected Fr) - post BLOCK", "ts": "2026-12-18T04:43:07Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T04:43:07Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-18T04:43:07Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T04:44:19Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T04:46:49Z"}
+{"type": "post_gate_remake", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate reject: Duplicate/recycled content – TL;DR and section headings repeat ideas already covered later, and the list of 8 data point - usi waqt remake", "ts": "2026-12-18T04:46:49Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T04:47:01Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI tools for passive income", "ts": "2026-12-18T04:47:01Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: 'Chaos phase of cyber security is here' - how one  - 6h window, sab content works isko use karenge", "ts": "2026-12-18T04:47:01Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (3457 -> 2992 chars)", "ts": "2026-12-18T04:47:32Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T04:47:53Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T04:48:26Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T04:49:17Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: 'Chaos phase of cyber security is here' - how one AI tool is) - post BLOCK", "ts": "2026-12-18T04:49:17Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: 'Chaos phase of cyber security is here' - how one ", "ts": "2026-12-18T04:49:17Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): 'Chaos phase of cyber security is here' - how one ", "ts": "2026-12-18T04:49:17Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T04:49:51Z"}
+{"type": "campaign_start", "id": "pinterest", "work": "pinterest", "detail": "topic: HSBC prevents AI agents from accessing customer ac - 6h window, sab content works isko use karenge", "ts": "2026-12-18T04:53:17Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:53:17Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:53:27Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Automation merch quote (posting nahi rukegi)", "ts": "2026-12-18T04:53:47Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Automation merch quote", "ts": "2026-12-18T04:53:47Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:53:49Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:53:59Z"}
+{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-18T04:54:19Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-18T04:54:19Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T04:54:21Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Microsoft says AI speaks in a secret 'neuralese' l", "ts": "2026-12-18T04:54:32Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:54:52Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:54:52Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:55:02Z"}
+{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-18T04:55:22Z"}
+{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-18T04:55:22Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:55:24Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:55:34Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:55:54Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:55:54Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:56:04Z"}
+{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-18T04:56:24Z"}
+{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-18T04:56:24Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:56:26Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:56:36Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:56:56Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:56:56Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:57:06Z"}
+{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-18T04:57:26Z"}
+{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-18T04:57:26Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:57:28Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:57:38Z"}
+{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:57:58Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:57:58Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:58:08Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:58:28Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:58:28Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:58:38Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:58:58Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:58:58Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:59:08Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:59:28Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:59:28Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T04:59:38Z"}
+{"type": "emergency_bank", "id": "buttondown", "work": "buttondown", "detail": "brains down - emergency bank se post: The Evergreen Weekly: Automation Ideas That Do Not (posting nahi rukegi)", "ts": "2026-12-18T04:59:58Z"}
+{"type": "ready_queue_fill", "id": "buttondown", "work": "buttondown", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): The Evergreen Weekly: Automation Ideas That Do Not", "ts": "2026-12-18T04:59:58Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T05:00:00Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: HSBC prevents AI agents from accessing customer ac", "ts": "2026-12-18T05:00:10Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 14/40, queue total 6, bank total 5", "ts": "2026-12-18T05:00:30Z"}
+>>>>>>> Stashed changes
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T05:00:57Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T05:00:57Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T05:00:57Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T05:00:57Z"}
+{"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T05:00:57Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Bill C-22's passage is a generational mistake - 6h window, sab content works isko use karenge", "ts": "2026-12-18T05:01:05Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5459 -> 2911 chars)", "ts": "2026-12-18T05:02:33Z"}
+{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T05:06:34Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T05:08:57Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (6007 -> 3852 chars)", "ts": "2026-12-18T05:09:42Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Incomplete excerpt – ends abruptly mid‑sentence, making the output unusable; Process miss – relies on generic statements - usi waqt remake", "ts": "2026-12-18T05:12:12Z"}
+{"type": "polish_empty", "id": "hashnode", "work": "hashnode", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-18T05:12:47Z"}
+{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: The content is incomplete and cut off mid-sentence ('Return JSON: {\"appro'), making it unusable as a final post.; The ex - usi waqt remake", "ts": "2026-12-18T05:16:41Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Bill C-22's passage is a generational mistake", "ts": "2026-12-18T05:16:47Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (5419 -> 5441 chars)", "ts": "2026-12-18T05:17:44Z"}
+{"type": "last_brain_guard", "id": "apillmfree", "work": "apillmfree", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T05:19:34Z"}
+{"type": "post_gate_pass", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T05:19:45Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Bill C-22's passage is a generational mistake", "ts": "2026-12-18T05:19:45Z"}
+{"type": "humanize_pass", "id": "humanizer", "work": "humanizer", "detail": "draft humanize ho gaya (4908 -> 2989 chars)", "ts": "2026-12-18T05:20:52Z"}
+{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-18T05:23:47Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 1/40, queue total 1, bank total 7", "ts": "2026-12-18T05:23:47Z"}
+>>>>>>> Stashed changes
