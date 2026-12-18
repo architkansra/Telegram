@@ -177,14 +177,8 @@
     "telegram_channel": []
   },
   "warmup": {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    "last_run": "2026-12-18 03:48",
-    "spent": 0,
-=======
     "last_run": "2026-12-18 03:58",
     "spent": 13,
->>>>>>> Stashed changes
     "queue_posts": 5,
 =======
     "last_run": "2026-12-18 03:53",
