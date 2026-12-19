@@ -1,11 +1,3 @@
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T22:14:26Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T22:14:36Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T22:14:46Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T22:15:06Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T22:15:16Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T22:15:36Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T22:15:46Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T22:16:06Z"}
 {"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T22:16:16Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T22:16:36Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T22:16:46Z"}
@@ -398,3 +390,11 @@
 {"type": "manager_escalate", "id": "report", "work": "report", "detail": "unknown fail: overdue: 4h se nahi chala (interval 3600s)", "ts": "2026-12-19T23:14:44Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-19T23:17:25Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1151 chars, full 11305 archived)", "ts": "2026-12-19T23:17:29Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "33 state files flush (R251 throttle)", "ts": "2026-12-19T23:18:22Z"}
+{"type": "pace_behind", "id": "2026-12-19", "work": "2026-12-19", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 0/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me ", "ts": "2026-12-19T23:18:22Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-19T23:18:28Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-19T23:18:29Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 0 naye, 20 bade-budget", "ts": "2026-12-19T23:18:29Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9, 'twitch': 1}", "ts": "2026-12-19T23:18:34Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-19T23:18:35Z"}
+{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "router9: HTTP 403 -> human/manual", "ts": "2026-12-19T23:18:35Z"}
