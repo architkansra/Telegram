@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 02:52 IST | Aaj: 0 posted / 2 failed / 0 draft
-Errors (ledger): 9 | Events: 3 | autofix 0 / manual 0 / escalate 9
+Updated: 04:44 IST | Aaj: 0 posted / 3 failed / 0 draft
+Errors (ledger): 10 | Events: 19 | autofix 0 / manual 0 / escalate 10
 
-## Fails & wajah (9 recent)
-
-- [2026-12-18T15:52] brains ne approve nahi kiya (topic: Self evolving AI in practice: Six emerging enterprise patter) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (10 recent)
 
 - [2026-12-18T18:17] brains ne approve nahi kiya (topic: Google launches Gemini Helium AI model that can cut coding c) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -47,6 +42,16 @@ Archive: drafts/hashnode/2026-12-18-194602-zero-cost-automation.md
 
 - [2026-12-19T17:53] Hashnode publish FAIL (API error) - agli run me retry
 Archive: drafts/hashnode/2026-12-19-175349-developer-productivity-with-ai.md
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-19T22:42] Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id="dpl_HuWCsVxeaB
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agle run me auto-retry
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-19T22:42] Hashnode publish FAIL (API error) - agli run me retry
+Archive: drafts/hashnode/2026-12-19-224222-ai-agent-workflows.md
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
