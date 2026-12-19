@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 08:54 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 12 | Events: 19 | autofix 0 / manual 2 / escalate 8
+Updated: 08:57 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 12 | Events: 3 | autofix 0 / manual 2 / escalate 8
 
 ## Fails & wajah (10 recent)
 
