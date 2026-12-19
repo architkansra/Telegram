@@ -117,8 +117,11 @@ def sync(branch, paths, message):
             return 1
         rebased = _run(["git", "rebase", f"origin/{branch}"])
         if rebased.returncode != 0:
-            _run(["git", "rebase", "--abort"])
-            print("state sync stopped: rebase conflict; conflicted state was not committed", file=sys.stderr)
+            aborted = _run(["git", "rebase", "--abort"])
+            if aborted.returncode != 0:
+                print(_output(aborted) or "git rebase abort failed", file=sys.stderr)
+                return 1
+            print("state sync skipped: rebase conflict; push refused to protect state", file=sys.stderr)
             return 1
         errors = validate_tree(paths)
         if errors:
