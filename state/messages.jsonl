@@ -1,49 +1,3 @@
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:05:49Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:06:09Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:06:19Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:06:39Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:06:49Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:07:09Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:07:19Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:07:39Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:07:49Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:08:09Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:08:19Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:08:39Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:08:49Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:09:09Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:09:19Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:09:39Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:09:49Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:10:09Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:10:19Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:10:39Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:10:49Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T15:11:09Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T15:11:34Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T15:11:34Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T15:11:34Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T15:11:34Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:11:41Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:11:51Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:12:11Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:12:22Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:12:42Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:12:52Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:13:12Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:13:22Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:13:42Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:13:52Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:14:12Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:14:22Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:14:42Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:14:52Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:15:12Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:15:22Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:15:42Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:15:52Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:16:12Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:16:22Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:16:42Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:16:52Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:17:12Z"}
@@ -398,3 +352,49 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T16:39:29Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T16:39:39Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 7, bank total 0", "ts": "2026-12-19T16:39:59Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T16:48:01Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T16:48:01Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T16:48:02Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T16:48:02Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz - 6h window, sab content works isko use karenge", "ts": "2026-12-19T16:48:11Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:48:11Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:48:21Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:48:41Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:48:41Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:48:51Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:49:11Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:49:11Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:49:21Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:49:41Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:49:41Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:49:51Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:50:11Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:50:11Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:50:21Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:50:41Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:50:41Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:50:51Z"}
+{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:51:11Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:51:11Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:51:21Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:51:42Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:51:42Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:51:52Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:52:12Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:52:12Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:52:22Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:52:42Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:52:42Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:52:52Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T16:53:13Z"}
+{"type": "gate_reject", "id": "buttondown", "work": "buttondown", "detail": "final gate reject (topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organizations - i) - post BLOCK", "ts": "2026-12-19T16:53:14Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:53:14Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T16:53:14Z"}
+{"type": "campaign_start", "id": "telegram_channel", "work": "telegram_channel", "detail": "topic: Young people fear AI is taking their jobs. Mountin - 6h window, sab content works isko use karenge", "ts": "2026-12-19T16:53:14Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T16:53:14Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T16:53:24Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T16:53:44Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T16:53:54Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T16:54:14Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T16:54:24Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 7, bank total 0", "ts": "2026-12-19T16:54:44Z"}
