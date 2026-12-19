@@ -1,55 +1,37 @@
 # Automation side hustles
 
-# Automating Side Hustles for Consistent Income  
+# Automation Side Hustles That Pay Without a Clock
 
-I have turned repetitive digital chores into a side income stream by packaging simple automations for clients.  
+I first got interested in automation because I was tired of trading hours for dollars on gigs that never scaled. What started as a way to save time turned into a modest stream of income that continues running in the background, even when I’m focused on other projects.
 
-## 1. Identify a repetitive task  
-I look for manual steps that take at least 2 hours per week. Common examples are:  
-- Adding form responses to a spreadsheet  
-- Pulling sales data from an e‑commerce platform into a bookkeeping system  
-- Sending follow‑up emails on a schedule  
+## How I Built the First Automated Flow
 
-## 2. Choose the right tool  
-- **Zapier** – visual connector for web apps, free tier up to 100 tasks/month.  
-- **Make.com** – scenario builder with a free plan that allows 1,000 operations.  
-- **Python + AWS Lambda** – for custom scripts, the free tier provides 1 M requests per month.  
+I started by identifying a repetitive task I did weekly: pulling data from a few web forms, cleaning it, and exporting a summary for a client. Instead of doing it manually each time, I mapped the steps on paper, then translated them into a simple no-code workflow.
 
-## 3. Build the workflow – step by step  
+**Tools I used (and why they remain useful):**
+- A visual integration platform that lets you connect apps by dragging triggers and actions. The free tier is generous enough for low-volume side hustles, and the interface hasn’t changed fundamentally in years, so the tutorials I relied on are still valid.
+- A spreadsheet tool with built-in scripting. I wrote a short script that ran nightly, pulled new entries, and formatted a report. The script was under fifty lines, and I could pick it back up months later without re-learning the logic.
+- A file-folder watcher that triggers when a new document appears in a designated directory. From there, a simple processor renames, moves, and emails it to a set list of recipients.
 
-**Example 1 – Lead capture for a real‑estate agent**  
-1. Trigger: New entry in a Google Form.  
-2. Action: Create a row in an Airtable base.  
-3. Action: Post a message to a Slack channel.  
+**Steps I followed, still relevant:**
+1. List the exact inputs and outputs you need moving between systems.
+2. Choose one platform to act as the “brain.” For beginners, a visual builder works; for more control, a lightweight script in a language you already know.
+3. Set up the trigger: “When X happens, do Y.”
+4. Test with a single piece of data. Verify the output matches what you’d produce by hand.
+5. Once confirmed, let it run on a schedule or on-demand. The first full automation I set up took about fifteen minutes to configure, and it has been executing without intervention ever since.
 
-The entire flow is built in under 30 minutes and runs automatically.  
+## What It Actually Earns
 
-**Example 2 – Hourly product‑price scrape**  
-1. Set up a Python script that uses `requests` and `BeautifulSoup` to pull price data from a public listing page.  
-2. Deploy the script to AWS Lambda (free tier).  
-3. Schedule the Lambda with CloudWatch Events to run every hour.  
-4. Write results to a Google Sheet via the Google Sheets API.  
+I won’t claim this replaces a full-time salary, but it covers a recurring expense or two each month. One automation I maintain pulls leads from a form, tags them in a CRM, and sends a welcome email sequence. Another monitors a specific folder and converts incoming PDFs into organized CSV rows for a client’s internal tracking. Both run on autopilot; my only input is checking the results once a week to ensure nothing stuck.
 
-The script costs about $2 per month in compute and saves the client roughly 5 hours of manual data entry each week.  
+The income varies based on how many flows I have active and how much data each processes, but the pattern is consistent: set it up once, and it continues generating value without hourly input.
 
-**Example 3 – Shopify inventory sync**  
-1. Use Make.com to watch the Shopify order CSV export.  
-2. Parse the CSV and update the corresponding rows in QuickBooks Online.  
-3. Add a final step that emails a weekly summary to the store owner.  
+## One Honest Limitation
 
-The client reports saving $150 per month in bookkeeping labor.  
+The trade-off is that these tools depend on the platforms they connect to. API changes, rate limits, or tier upgrades can require a quick update to the workflow. I’ve had a flow stop running because the downstream app changed its authentication method, and fixing it took about an hour of poking through documentation. It’s not “set and forever forget,” but the maintenance is minimal compared to the ongoing manual work it replaces.
 
-## 4. Price and scale  
-I charge a flat monthly retainer based on the number of automations and expected runtime. Typical rates are:  
-- Simple 1‑step Zap: $50 per month.  
-- Multi‑step scenario with API calls: $150‑$300 per month.  
-- Custom Python Lambda solution: $250‑$500 per month, depending on frequency and data volume.  
+## Why This Approach Still Works
 
-Clients see a clear ROI because the time saved translates directly into higher billable hours or reduced outsourcing costs.  
+What I appreciate most is that the core idea doesn’t age. Whether you’re automating data entry, file organization, client communication, or social media posting, the framework is the same: identify a repetitive loop, choose a tool that can mimic your actions, and test it with real data. The specific software may evolve, but the principle of removing yourself from routine execution remains evergreen.
 
-## 5. Honest limitation  
-The biggest trade‑off is dependence on third‑party APIs. If a service changes its rate limits, deprecates an endpoint, or alters authentication, the workflow can break and require immediate attention. This means I must stay vigilant and allocate time for maintenance, which can erode the “set‑and‑forget” appeal.  
-
----  
-
-By focusing on tasks that consume repetitive time, selecting reliable automation platforms, and pricing based on measurable value, I have built a sustainable side hustle that continues to generate income regardless of market fluctuations.
+If you’re curious about starting your own, pick one task you do more than once a week and ask yourself: “Could a script or integration handle the middle step?” From there, the path is usually clearer than you’d expect, and the first working automation is often closer than you think.
