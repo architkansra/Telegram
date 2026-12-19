@@ -33,7 +33,6 @@
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
     "topic": "Anthropic's Rattle Language",
-<<<<<<< HEAD
     "until": 1797665777.3139842,
     "started_by": "pinterest",
     "used_by": [
@@ -41,26 +40,13 @@
       "telegraph",
       "wordpress",
       "bluesky",
-=======
-    "until": 1797656931.660231,
-    "started_by": "medium",
-    "used_by": [
->>>>>>> 5ed896eaf2 (prospect state update)
       "medium",
       "mastodon",
       "nostr",
       "buttondown",
       "telegram_channel",
       "devto",
-<<<<<<< HEAD
       "hashnode"
-=======
-      "hashnode",
-      "pinterest",
-      "telegraph",
-      "wordpress",
-      "bluesky"
->>>>>>> 5ed896eaf2 (prospect state update)
     ]
   },
   "topic_blocklist": {
@@ -78,7 +64,6 @@
     "leading-google-ai-researcher-resigns-warning-of-ai-chernobyl": 1797624405.0940678,
     "anna-s-archive-torrent-swarm-triage": 1797629589.826367,
     "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia": 1797631841.789176,
-<<<<<<< HEAD
     "anthropic-wants-to-pace-ai-development-wall-street-is-bettin": 1797632613.0903678,
     "staying-in-the-loop-measuring-human-oversight-of-agent-media": 1797639071.6341946,
     "who-should-control-the-context-that-powers-ai-brookings": 1797641994.5024188,
@@ -86,12 +71,6 @@
   },
   "warmup": {
     "last_run": "2026-12-19 01:56",
-=======
-    "anthropic-wants-to-pace-ai-development-wall-street-is-bettin": 1797632613.0903678
-  },
-  "warmup": {
-    "last_run": "2026-12-18 23:40",
->>>>>>> 5ed896eaf2 (prospect state update)
     "spent": 13,
     "queue_posts": 9,
     "bank_posts": 0
