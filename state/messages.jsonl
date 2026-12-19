@@ -1,9 +1,3 @@
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Anthropic's Rattle Language", "ts": "2026-12-19T02:27:00Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Anthropic's Rattle Language", "ts": "2026-12-19T02:27:20Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Anthropic's Rattle Language", "ts": "2026-12-19T02:27:30Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Anthropic's Rattle Language", "ts": "2026-12-19T02:27:50Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Anthropic's Rattle Language", "ts": "2026-12-19T02:28:00Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Anthropic's Rattle Language", "ts": "2026-12-19T02:28:20Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Anthropic's Rattle Language", "ts": "2026-12-19T02:28:30Z"}
 {"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Anthropic's Rattle Language", "ts": "2026-12-19T02:28:50Z"}
 {"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Anthropic's Rattle Language", "ts": "2026-12-19T02:29:00Z"}
@@ -398,3 +392,9 @@
 {"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 20 bade-budget", "ts": "2026-12-19T03:36:15Z"}
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-19T03:36:18Z"}
 {"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-19T03:36:19Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "45 state files flush (R251 throttle)", "ts": "2026-12-19T03:38:18Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-19T03:38:24Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-19T03:38:25Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 20 bade-budget", "ts": "2026-12-19T03:38:26Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-19T03:38:29Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-19T03:38:30Z"}
