@@ -1,4 +1,4 @@
-# ANTI-BLOCKING POLICY — YouTube transcript + web scraping pipeline (R223, user-approved)
+# PUBLIC VIDEO POLICY — YouTube transcript + web scraping pipeline (R223)
 
 ## GOLDEN RULE
 1 request = 1 video, gap 60s+ between requests to the same service. Burst = flag = RequestBlocked.
@@ -11,12 +11,6 @@
 5. **Captions-band video pe 1 hi try** — TranscriptsDisabled permanent hota hai, retry bekaar.
 6. Sirf **public videos** — private/age-restricted pe force nahi (policy + bekaar).
 7. Timing: UTC raat (India subah) pe YouTube ke blocks thode dheele — heavy batches wahi.
-
-## OBSCURA (stealth browser) RULES
-8. **CF site = 1 attempt per hour** — interstitial loop me 3+ baar mat atko, IP aur kharab hota hai.
-9. `--storage-dir` hamesha — cookies persist, challenge dobara na ho.
-10. `--eval` + `--wait N` JS-apps ke liye; shell-page mila to samjho IP-limited hai — aage mat maro.
-11. Same domain pe obscura+httpx dono se hammering KABHI nahi — ek hi rasta, ek hi time pe.
 
 ## MIRRORS (invidious/piped) RULES
 12. Ek kaam ke liye max 2 instances try — poora instance-list scan nahi (log bhi dekh lete hain).
