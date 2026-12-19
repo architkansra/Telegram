@@ -1620,7 +1620,7 @@ def _rotation_brain() -> str:
 
 async def _rotated_head(messages: list, temperature: float, max_tokens: int) -> str:
     name = _rotation_brain()
-    if not _cooldown_ok(name):
+    if not _cooldown_ok(name) or not _budget_left(name):
         return ""
     try:
         text = await _BRAIN_CALLS[name](messages, temperature, max_tokens) or ""
@@ -1644,7 +1644,7 @@ _RESERVE_BANK_2 = ("anyapi", "electronhub", "router9")  # R239: CSV brains — R
 
 
 def _reserve_needed() -> bool:
-    live = sum(1 for n in _ROTATION if _cooldown_ok(n))
+    live = sum(1 for n in _ROTATION if _cooldown_ok(n) and _budget_left(n))
     return live <= 4
 
 
