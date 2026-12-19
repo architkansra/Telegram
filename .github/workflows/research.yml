@@ -29,9 +29,4 @@ jobs:
         run: |
           git config user.name "saanchit-agents"
           git config user.email "actions@users.noreply.github.com"
-          git add state/research/
-          git diff --cached --quiet || git commit -m "kimi research: free marketing master plan"
-          for i in 1 2 3 4 5 6 7 8; do
-            git pull --rebase -X ours > /dev/null 2>&1 && git push > /dev/null 2>&1 && break
-            sleep 15
-          done
+          python3 state_guard.py --branch "${{ github.ref_name }}" --message "kimi research: free marketing master plan" state/research/

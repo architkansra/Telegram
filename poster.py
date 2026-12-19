@@ -18,29 +18,25 @@ POST_MAX_TICKS = int(os.getenv("POST_MAX_TICKS", "6"))
 
 
 def _git_sync(reason: str) -> None:
-    """Har tick ke baad turant commit+push (warmup._autocommit jaisa)."""
-    import subprocess
-
     try:
+        import errorbox
         import state_guard
 
-        state_guard.scrub_all()
-        subprocess.run(["git", "add", "state/", "bank/"], check=False, capture_output=True, timeout=30)
-        r = subprocess.run(
-            ["git", "commit", "-m", f"poster autocommit: {reason}"],
-            check=False, capture_output=True, timeout=30,
+        result = state_guard.sync("main", ("state/", "bank/"), f"poster autocommit: {reason}")
+        if result:
+            errorbox.record_error(
+                "state_sync",
+                f"poster sync failed: {reason}",
+                heal="manual rebase resolution zaroori",
+            )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "state_sync",
+            f"poster sync exception: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agli run me retry",
         )
-        if r.returncode == 0:
-            for _ in range(3):
-                p = subprocess.run(["git", "push", "origin", "HEAD"], check=False, capture_output=True, timeout=60)
-                if p.returncode == 0:
-                    break
-                subprocess.run(
-                    ["git", "pull", "--rebase", "--autostash", "origin", "main"],
-                    check=False, capture_output=True, timeout=60,
-                )
-    except Exception:
-        pass
 
 
 async def main() -> None:

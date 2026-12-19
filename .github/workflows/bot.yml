@@ -138,20 +138,10 @@ jobs:
           MASTODON_BASE: ${{ secrets.MASTODON_BASE }}
           NOSTR_NSEC: ${{ secrets.NOSTR_NSEC }}
       - name: Commit state (post-warmup, 55-min killer se fill bachao)
-        continue-on-error: true
         run: |
           git config user.name "earning-bot"
           git config user.email "action@github.com"
-          git pull --rebase --autostash origin ${{ github.ref_name }} || true
-          find state -type f \( -name "*.json" -o -name "*.jsonl" \) -exec sed -i "/^<<<<<<< /d; /^=======$/d; /^>>>>>>> /d" {} + 2>/dev/null || true
-          python3 -c "import base64;exec(base64.b64decode('CmltcG9ydCBqc29uLCBvcywgc3VicHJvY2VzcywgdGltZQpmb3Igcm9vdCwgXywgZmlsZXMgaW4gb3Mud2Fsaygnc3RhdGUnKToKICAgIGZvciBmIGluIGZpbGVzOgogICAgICAgIHAgPSBvcy5wYXRoLmpvaW4ocm9vdCwgZikKICAgICAgICBpZiBub3QgZi5lbmRzd2l0aCgnLmpzb24nKToKICAgICAgICAgICAgY29udGludWUKICAgICAgICB0cnk6CiAgICAgICAgICAgIGpzb24ubG9hZChvcGVuKHAsIGVuY29kaW5nPSd1dGYtOCcpKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgICAgIG9zLnJlbmFtZShwLCBwICsgJy5jb3JydXB0LScgKyBzdHIoaW50KHRpbWUudGltZSgpKSkpCiAgICAgICAgICAgIHN1YnByb2Nlc3MucnVuKFsnZ2l0JywgJ2NoZWNrb3V0JywgJ0hFQUR+MScsICctLScsIHBdLCBjYXB0dXJlX291dHB1dD1UcnVlKQogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBqc29uLmxvYWQob3BlbihwLCBlbmNvZGluZz0ndXRmLTgnKSkKICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgIHN1YnByb2Nlc3MucnVuKFsnZ2l0JywgJ2NoZWNrb3V0JywgJ0hFQUQnLCAnLS0nLCBwXSwgY2FwdHVyZV9vdXRwdXQ9VHJ1ZSkK'))" 2>/dev/null || true
-          git add state/ bank/ 2>/dev/null || git add state/
-          if git diff --cached --quiet; then
-            echo "no warmup state changes"
-          else
-            git commit -m "warmup state update" || true
-            git push || true
-          fi
+          python3 state_guard.py --branch "${{ github.ref_name }}" --message "warmup state update" state/ bank/
       - name: Run one bot cycle
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.mode }}" = "firedrill" ]; then
@@ -242,23 +232,7 @@ jobs:
         run: |
           git config user.name "earning-bot"
           git config user.email "action@github.com"
-          git pull --rebase --autostash origin ${{ github.ref_name }} || true
-          find state -type f \( -name "*.json" -o -name "*.jsonl" \) -exec sed -i "/^<<<<<<< /d; /^=======$/d; /^>>>>>>> /d" {} + 2>/dev/null || true
-          python3 -c "import base64;exec(base64.b64decode('CmltcG9ydCBqc29uLCBvcywgc3VicHJvY2VzcywgdGltZQpmb3Igcm9vdCwgXywgZmlsZXMgaW4gb3Mud2Fsaygnc3RhdGUnKToKICAgIGZvciBmIGluIGZpbGVzOgogICAgICAgIHAgPSBvcy5wYXRoLmpvaW4ocm9vdCwgZikKICAgICAgICBpZiBub3QgZi5lbmRzd2l0aCgnLmpzb24nKToKICAgICAgICAgICAgY29udGludWUKICAgICAgICB0cnk6CiAgICAgICAgICAgIGpzb24ubG9hZChvcGVuKHAsIGVuY29kaW5nPSd1dGYtOCcpKQogICAgICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgICAgIG9zLnJlbmFtZShwLCBwICsgJy5jb3JydXB0LScgKyBzdHIoaW50KHRpbWUudGltZSgpKSkpCiAgICAgICAgICAgIHN1YnByb2Nlc3MucnVuKFsnZ2l0JywgJ2NoZWNrb3V0JywgJ0hFQUR+MScsICctLScsIHBdLCBjYXB0dXJlX291dHB1dD1UcnVlKQogICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICBqc29uLmxvYWQob3BlbihwLCBlbmNvZGluZz0ndXRmLTgnKSkKICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgIHN1YnByb2Nlc3MucnVuKFsnZ2l0JywgJ2NoZWNrb3V0JywgJ0hFQUQnLCAnLS0nLCBwXSwgY2FwdHVyZV9vdXRwdXQ9VHJ1ZSkK'))" 2>/dev/null || true
-          git diff --name-only --diff-filter=U | while read -r f; do
-            git checkout --theirs -- "$f" 2>/dev/null || git checkout -- "$f" || rm -f "$f"
-          done
-          for f in $(grep -rlE '^(<{7} |={7}$|>{7} )' state/ 2>/dev/null || true); do
-            echo "conflict markers in $f - local version restore"
-            git checkout -- "$f" 2>/dev/null || rm -f "$f"
-          done
-          git add state/
-          if git diff --cached --quiet; then
-            echo "no state changes"
-          else
-            git commit -m "bot state update" || true
-            git push || true
-          fi
+          python3 state_guard.py --branch "${{ github.ref_name }}" --message "bot state update" state/
       - name: Self-chain (scheduler redundancy - cron-job.org mare to bhi chalta rahe)
         if: always()
         env:
