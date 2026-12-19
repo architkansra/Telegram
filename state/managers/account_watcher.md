@@ -1,11 +1,11 @@
 # 🧑‍💼 MANAGER: account_watcher
 
-Updated: 19:12 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 1 | Events: 1 | autofix 0 / manual 0 / escalate 1
+Updated: 08:57 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
 
-- [2026-12-13T00:31] audit manager: aaj ki report missing - manager nahi chal raha
+- [2026-12-19T03:25] audit manager: aaj ki report missing - manager nahi chal raha
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agle cycle pe report khud ban jayegi
   - manager action: escalated: human deep-check pending
