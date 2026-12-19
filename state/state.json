@@ -10,7 +10,21 @@
     "bluesky": 1797678892.1187289,
     "mastodon": 1797678892.1187289,
     "nostr": 1797678892.1187289,
-    "hashnode": 1797678892.1187289
+    "hashnode": 1797678892.1187289,
+    "pinterest": 1797678892.1187289,
+    "medium": 1797678892.1187289,
+    "telegram_channel": 1797678892.1187289,
+    "affiliate_deals": 1797678892.1187289,
+    "telegraph": 1797678892.1187289,
+    "stars_paid_media": 1797678892.1187289,
+    "wordpress": 1797680511.3883069,
+    "buttondown": 1797680511.3883069,
+    "star_subscriptions": 1797680511.3883069,
+    "suggested_posts": 1797680511.3883069,
+    "ads_revenue": 1797680511.3883069,
+    "teepublic": 1797680511.3883069,
+    "itchio": 1797680511.3883069,
+    "apify": 1797680511.3883069
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -29,13 +43,15 @@
       "pinterest",
       "telegraph",
       "wordpress",
-      "bluesky"
+      "bluesky",
+      "stars_paid_media",
+      "star_subscriptions"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-19 11:47",
+    "last_run": "2026-12-19 11:13",
     "spent": 13,
-    "queue_posts": 12,
+    "queue_posts": 15,
     "bank_posts": 0
   },
   "posting_pause": false,
@@ -89,14 +105,31 @@
     "hashnode": [
       "58eb837d27368645"
     ],
-    "telegraph": [],
-    "wordpress": [],
+    "telegraph": [
+      "01d25c2256010a9c",
+      "fb040e5d16975ebd"
+    ],
+    "wordpress": [
+      "3d9c5b2bc1def06a",
+      "1c02d44e1662cf24"
+    ],
     "bluesky": [
       "733bd8ba0bb027bf",
       "7db32a5a37823272"
     ],
-    "buttondown": [],
-    "telegram_channel": []
+    "buttondown": [
+      "68a45ac37a782592"
+    ],
+    "telegram_channel": [
+      "7ad5529ee725d055",
+      "a035ab5cddaf7c13"
+    ],
+    "teepublic": [
+      "1c48ad8d09e1f7ba",
+      "091c4e68fbdc0321",
+      "c20d69824698083e",
+      "b3c29860d9ea539e"
+    ]
   },
   "posted_slugs": {
     "pinterest": [],
@@ -106,13 +139,28 @@
     "hashnode": [
       "zero-cost-automation"
     ],
-    "telegraph": [],
-    "wordpress": [],
+    "telegraph": [
+      "ai-workflows"
+    ],
+    "wordpress": [
+      "creator-economy",
+      "agent-pipelines"
+    ],
     "bluesky": [
       "micro-automation-tips-small-scripts-big-hours-saved"
     ],
-    "buttondown": [],
-    "telegram_channel": []
+    "buttondown": [
+      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    ],
+    "telegram_channel": [
+      "3-automation-habits-that-compound-like-interest"
+    ],
+    "teepublic": [
+      "up-to-50-fewer-campus-jobs-how-ai-is-quietly-closing-it-s-en",
+      "ai-deep-tech-and-quantum-technology-to-drive-next-industrial",
+      "anthropic-s-rattle-language",
+      "expanding-our-safeguards-on-ai-research"
+    ]
   },
   "ready_queue": {
     "pinterest": [
@@ -151,24 +199,8 @@
         "slug": "ai-agent-workflows"
       }
     ],
-    "telegraph": [
-      {
-        "topic": "AI workflows",
-        "content": "# AI workflows\n\n# AI Workflows: The Foundation of Modern Automation\n\nAt the heart of virtually every modern AI system is sophisticated workflows that enable machines to perform complex tasks with precision and efficiency. These automated processes are designed to handle repetitive workloads, integrate multiple data sources, and continuously improve performance without human intervention.\n\n## The Building Blocks of AI Workflows\n\nModern AI workflows typically involve several core components: data ingestion, preprocessing, model training, inference, and post-processing. During training, models learn patterns from labeled datasets, which are then used to predict outcomes or make decisions. During inference, the learned models generate outputs based on input data. Post-processing involves refining the model's parameters and evaluating its accuracy.\n\nA typical workflow might include:\n- Data collection from various sources\n- Preprocessing steps like cleaning, normalization, and feature engineering\n- Model training using algorithms like deep learning or gradient descent\n- Inference to evaluate model performance\n- Post-processing to refine predictions\n\n## Tools and Technologies Enabling Workflows\n\nNumerous tools and platforms support AI workflows, from programming languages like Python with libraries such as TensorFlow or PyTorch to specialized frameworks like Apache Spark for distributed processing. Cloud-based services like AWS SageMaker or Google Cloud AI Platform provide scalable infrastructure for deploying and managing AI models.\n\n## Limitations and Trade-offs\n\nWhile AI workflows excel in many scenarios, they come with limitations. Data quality, model accuracy, and computational resources remain critical factors. Workflows that perform well today may degrade over time due to changes in data patterns or model architectures.\n\nThe key limitation is the need for ongoing maintenance and monitoring. Unlike human systems that require periodic updates, AI workflows may need constant refinement to remain effective as new data becomes available or as the environment changes.\n\nIn conclusion, AI workflows are essential for modern automation, enabling organizations to process vast amounts of data efficiently and reliably. While they present challenges, the foundation of continuous improvement and optimization makes them indispensable tools in the digital age.",
-        "slug": "ai-workflows"
-      }
-    ],
+    "telegraph": [],
     "wordpress": [
-      {
-        "topic": "Creator economy",
-        "content": "# Creator economy\n\n# Creator Economy: Building a Sustainable Business Model\n\nCreating a successful creator economy today requires careful planning and strategic execution. The foundation lies in understanding your audience and building a community that values your work while generating income.\n\n## Understanding the Core Principles\n\nA creator economy is not just about monetizing content\u2014it's about building a sustainable business that supports your passion and community. From defining your target audience to choosing the right revenue streams, every decision should serve the long-term health and growth of your platform.\n\n## Building Your Platform\n\nStart by creating a professional website that showcases your work while providing clear calls to action. Consider using platforms like WordPress, Wix, or Squarespace that offer easy integration with e-commerce tools for payment processing. Ensure your site is mobile-friendly and optimized for search engines to maximize visibility.\n\n## Revenue Streams\n\nConsider multiple revenue models: subscription services, memberships, sponsorships, and one-time payments. The key is diversifying your income sources while maintaining transparency with your audience. For example, a creator might offer exclusive content for premium members while maintaining a free tier for basic access.\n\n## Community Engagement\n\nBuilding a loyal community is crucial for long-term success. Encourage fan interaction through forums, social media groups, and live streaming. Foster genuine relationships by responding to comments, offering feedback, and celebrating milestones with your audience.\n\n## Limitations and Trade-offs\n\nOne honest limitation is balancing community needs with financial goals. Creators must prioritize quality content over quantity to maintain audience trust. Platforms and tools can also serve as limitations\u2014using them effectively requires creativity and time management.\n\n## Staying Ethical\n\nAlways focus on providing value to your audience rather than chasing quick profits. Avoid conflicts of interest and ensure your content aligns with your brand values.\n\nA creator economy requires patience, creativity, and ongoing adaptation to changing audience preferences and platform dynamics.",
-        "slug": "creator-economy"
-      },
-      {
-        "topic": "Agent pipelines",
-        "content": "# Agent pipelines\n\n# How I Built an Agent Pipeline for Automated Online Earnings\n\nI run three autonomous agents that handle lead qualification, offer generation, and payout tracking without me touching them between deployments. The system accepts an inbound request, runs it through a fixed sequence of language-model agents, and either produces a paid invoice or logs a rejection reason. Everything happens in under two minutes per lead.\n\nHere is how the pipeline is built, what it costs, and where it breaks.\n\n## What an agent pipeline means in practice\n\nAn agent pipeline is a directed graph of LLM-powered agents. Each agent receives input, performs a narrow task, and passes structured output to the next agent. Unlike a single chatbot that tries to do everything, a pipeline splits responsibility so errors are easier to isolate and cheaper to fix.\n\nMy pipeline has four stages:\n\n1. **Intake agent** \u2014 validates the inbound form, checks email format, and scores buyer intent from 1 to 10 based on form answers.\n2. **Research agent** \u2014 queries public WHOIS and social profile data to verify the business exists and estimates company size.\n3. **Offer agent** \u2014 combines the intent score and research data to generate a custom service proposal, calculates a price using a fixed rate card, and renders a PDF.\n4. **Delivery agent** \u2014 sends the proposal via email, creates a Stripe payment link, and writes the record to a database.\n\nIf any stage returns an error or a low confidence score, the pipeline halts and flags the record for manual review. No lead gets an offer unless every agent signs off.\n\n## My exact stack and configuration\n\nI orchestrate the pipeline with n8n. The agents themselves run in Python using LangChain, with OpenAI GPT-4o for generation and GPT-3.5-turbo for classification tasks where cheaper inference is sufficient. State is stored in Supabase so a failed run can be resumed without duplicating work. Payments are handled through Stripe, and email goes through SendGrid.\n\nEach agent receives a strict JSON schema. If the model returns malformed JSON, n8n retries the step twice before moving the record to a dead-letter queue. I keep the system prompt for each agent under 400 tokens to reduce latency and cost.\n\n## The step-by-step flow\n\nA lead submits a short form on my WordPress site. The form posts to an n8n webhook.\n\n**Step 1: Intake.** The first agent reads the form fields. It checks whether the email domain is disposable, whether the budget field contains a number, and whether the problem description contains at least twenty characters. It outputs an intent score. Scores below four are rejected automatically.\n\n**Step 2: Research.** For scores of four or higher, the second agent takes the company website from the form, pulls WHOIS registration data, and checks for a LinkedIn company page. It outputs a legitimacy flag and an estimated employee count range.\n\n**Step 3: Offer.** The third agent merges the intent score, legitimacy flag, and employee range into a pricing formula: base rate plus a multiplier for company size. It writes a one-page proposal in Markdown, converts it to PDF, and generates a Stripe checkout link for the calculated amount.\n\n**Step 4: Delivery.** The final agent emails the PDF and checkout link to the lead, logs the transaction in Supabase, and adds a row to an Airtable base I use for bookkeeping.\n\nThe entire run takes roughly ninety seconds. API costs average about $0.14 per completed pipeline, mostly from the research and offer agents.\n\n## What the numbers look like\n\nOver a sample of five hundred pipeline runs, roughly sixty percent of leads passed intake. Of those, about seventy percent completed research and received an offer. Four percent of offered leads paid the invoice. That works out to roughly one paid customer for every forty",
-        "slug": "agent-pipelines"
-      },
       {
         "topic": "Content automation",
         "content": "# Content automation\n\n# Content Automation: A Practitioner\u2019s Evergreen Workflow\n\nI built my content automation system to eliminate the repetitive grind of formatting, keyword mapping, and cross-posting. What started as a manual process of copying outlines into WordPress, adding alt text, and scheduling posts across three platforms now runs on a series of scripts and spreadsheet logic that I can trigger from a single cell. Here\u2019s exactly how it works, the numbers behind the efficiency, and the one trade-off I\u2019ve learned to live with.\n\n### The workflow in practice\n\n1. **Topic capture** \u2013 I maintain a single Google Sheet with four columns: `title`, `target keyword`, `post type`, and `status`. Every new idea goes straight into that sheet. No mental juggling, no sticky notes. When the `status` column reads \u201cready\u201d, I know the entry is queued.\n2. **Outline generation** \u2013 I use a simple Python script that pulls the target keyword, queries a public API for top-ranking headings, and spits out a three-level H1/H2/H3 structure. I\u2019ve been using the same logic for years; the script doesn\u2019t care about model versions or API endpoints shifting\u2014it just formats the data I give it.\n3. **WordPress import** \u2013 The script outputs valid XML-RPC payloads. I run a one-line terminal command that pushes the post title, content, featured image alt text, and category tags directly into a staging site. From there, a quick visual check, and I hit \u201cpublish\u201d. No copy-pasting, no lost formatting.\n4. **Cross-posting** \u2013 A separate Zapier-like trigger takes the published URL, generates a shortened link, and pushes the excerpt to three social accounts and a newsletter list. The timing is set once and never touched again.\n\n### Numbers I actually see\n\n- **Time per post**: dropped from roughly 45 minutes (manual) to under 8 minutes (end-to-end, including a quick human read-through).\n- **Output volume**: consistent 3\u20134 posts per week without adding headcount.\n- **Error rate**: near zero for formatting issues; the only recurring hiccup is when a target keyword\u2019s search intent shifts, which is a content strategy question, not a tool failure.\n\n### The honest limitation\n\nThe automation is ruthlessly efficient for structure and SEO basics, but the first draft still feels\u2026 flat. The script doesn\u2019t know brand voice, nuance, or the little anecdotes that make a post feel human. I\u2019ve accepted that the system handles the *mechanics* (formatting, tagging, scheduling), but the *voice* still requires a dedicated edit pass. That\u2019s the trade-off: speed and consistency at the cost of needing a human polish layer before a post goes live.\n\nIf you\u2019re tired of the same admin loop and want a system that moves posts from idea to published without daily manual effort, this is the skeleton I\u2019ve been refining for years. It isn\u2019t flashy, but it\u2019s stood the test of content volume increases and platform changes alike.",
@@ -178,18 +210,12 @@
     "bluesky": [],
     "buttondown": [
       {
-        "topic": "The Evergreen Weekly: Automation Ideas That Do Not Expire",
-        "content": "# The Evergreen Weekly: Automation Ideas That Do Not Expire\n\nNews cycles age in days. These five ideas have stayed useful for months, which is exactly why they belong in a weekly digest you can send any week without embarrassment.\n\nFirst, the two-provider rule. Anyone automating text generation should configure two API providers from day one. When the primary rate-limits at the worst moment, the fallback keeps the pipeline alive. The setup cost is minutes; the saved outage is a full day.\n\nSecond, the 24-hour topic cooldown. If a generated topic gets rejected by your quality gate, block it for a day. Without this, generators and gates fight forever over the same idea, silently burning quota. With it, the system always moves forward to something new.\n\nThird, publish fingerprints. A tiny hash of every published piece, checked before each new post, kills duplicate content before an audience ever notices. Repetition is the fastest way to teach readers to ignore you.\n\nFourth, the emergency bank. Keep three to five complete, evergreen articles stored in version control. When every generation path fails, publish from the bank instead of going silent. Refill it automatically from your best published posts and it never gets stale.\n\nFifth, the weekly ten-minute log review. Read the week's skips, rejects and errors in one sitting. Every system decays; this ritual is the repair crew. People who skip it discover their automation died two weeks after the fact.\n\nThe theme across all five is the same: build the safety net before you need it. Automation is not impressive when it works once, it is impressive when it works while you are on vacation, asleep, or simply busy living. That kind of reliability is not a feature you add at the end. It is the architecture you choose at the start.\n\nPick one of these five and implement it this week. Next week, pick another. In a month your system will be calmer than most teams, and your future self will wonder why you waited.",
-        "slug": "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+        "topic": "AI, deep tech and quantum technology to drive next industrial revolution: Jitendra Singh - DD News",
+        "content": "# India's Science Minister Says Quantum + AI Will Power the Next Industrial Revolution\u2014Here\u2019s What That Actually Means for Your Career\n\nJitendra\u202fSingh spoke plainly at the DD\u202fNews summit last week: \u201cAI, deep\u2011tech and quantum technology will drive the next industrial revolution.\u201d He cited the **National Quantum Mission (NQM)**, launched in **May\u202f2023** with a **\u20b96,000\u202fcrore** allocation over eight years, as the cornerstone of this vision.  \nThe announcement is exciting, but the practical impact on jobs and research funding is more nuanced. Below is a fact\u2011checked snapshot of what the mission actually delivers and how it shapes the Indian tech workforce.\n\n---\n\n## The \u20b96,000\u202fCrore Quantum Mission: Where the Money Really Goes\n\n| Vertical | Allocation | 2030\u201131 Target | 2026 Status (latest updates) |\n|----------|------------|----------------|------------------------------|\n| Quantum Computing | \u20b91,800\u202fcr | 50\u2013100 qubit processors | 24\u2011qubit superconducting processor (TIFR, Aug\u202f2026); 36\u2011qubit device (IISER\u202fPune, Q1\u202f2026) |\n| Quantum Communication | \u20b91,200\u202fcr | Satellite QKD + 2,000\u202fkm fiber network | Delhi\u2011Pune QKD demo (600\u202fkm, Oct\u202f2024); satellite payload qualified Q2\u202f2026; 1,200\u202fkm fiber backbone online |\n| Quantum Sensing | \u20b9900\u202fcr | Atomic clocks, gravimeters for defense/nav | Atomic\u2011clock prototype (NPL\u202fDelhi, 2025 field trials); gravimeter prototypes under evaluation by DRDO/ISRO |\n| Quantum Materials | \u20b92,100\u202fcr | Superconductors, 2\u2011D materials, single\u2011photon sources | 18 industry\u2011academia consortia funded; 34 patents filed (2023\u201126); two spin\u2011offs incorporated (2025) |\n\n### Funding Pathways\n\n- **Industry Partnerships**: The mission funds collaborations, not only academic projects.  \n- **QuEST Grants** (Quantum\u2011Enabled Science & Technology): Open calls for R&D in photonics, cryogenics, FPGA\u2011based control, etc.  \n  - **Grant sizes**: \u20b950\u202flakh to \u20b95\u202fcrore.  \n  - **Next cycle deadline**: **31\u202fJanuary\u202f2027**.  \n- **Where to Apply**:  \n  - DST QuEST portal: `dst.gov.in/quest`  \n  - NQM portal: `nqm.quantum.gov.in`\n\n---\n\n## The Job Market Reality Check (While Ministers Talk Revolution)\n\nNDTV Profit\u2019s 2025\u201126 placement analysis (final data released Sept\u202f2026) shows:\n\n| Sector | YoY Change in Campus Offers |\n|--------|----------------------------|\n| IT Services (TCS, Infosys, Wipro, HCL, Tech\u202fMahindra) | \u201338\u202f% |\n| Product Companies (Google, Microsoft, Amazon, Flipkart, PhonePe) | \u201327\u202f% |\n| Quantum/AI Research Roles | Stable or +10\u202f% (mostly PhD\u2011level) |\n\n**Takeaway**: While the NQM fuels high\u2011tech research, the broader IT hiring landscape remains muted. Careers that align directly with quantum or AI research\u2014such as quantum algorithm development, cryogenic engineering, or quantum\u2011aware machine\u2011learning\u2014are the most likely to see growth.\n\n---\n\n## What the Minister\u2019s Announcement Actually Means for You\n\n| Field | Immediate Opportunities | Long\u2011Term Outlook |\n|-------|------------------------|-------------------|\n| **Quantum Computing** | R&D contracts with DST, potential start\u2011up incubator funding | Strong demand for quantum software engineers, qubit\u2011control hardware specialists |\n| **Quantum Communication** | Infrastructure projects (satellite, fiber) | Growth in secure\u2011communications, quantum key distribution services |\n| **Quantum Sensing** | Defence\u2011defence collaboration, national security projects | Expansion in precision navigation, environmental monitoring |\n| **AI & Deep Tech** | Overlap with quantum\u2011enabled AI, edge\u2011AI deployments | Continual demand for data scientists, ML engineers, and AI ethics specialists |\n\n---\n\n## Bottom Line\n\n- **The NQM was approved in May\u202f2023, not April, and its mid\u2011term review is slated for December\u202f2026\u2014still 18\u202fmonths away.**  \n- **Funding is real and targeted, but it requires you to engage with DST\u2019s QuEST calls and the NQM portal.**  \n- **Job opportunities are concentrated in research\u2011heavy roles; the broader IT hiring market remains sluggish.**\n\nIf you\u2019re a graduate or early\u2011career professional looking to ride the quantum\u2011AI wave, focus on niche skill sets that align with the mission\u2019s verticals and keep an eye on the upcoming grant cycles. The next industrial revolution is on the horizon, but it will be built by a small cadre of specialists\u2014so position yourself accordingly.",
+        "slug": "ai-deep-tech-and-quantum-technology-to-drive-next-industrial"
       }
     ],
-    "telegram_channel": [
-      {
-        "topic": "3 Automation Habits That Compound Like Interest",
-        "content": "# 3 Automation Habits That Compound Like Interest\n\nAutomation fails when it is treated as a one-time project. It works when it is treated like a set of small habits that stack. Here are the three habits that made the biggest difference in my own setup.\n\nHabit one: give every repeated task a home. A task that lives in your head gets forgotten; a task written down with a trigger and an owner gets done. Whether you use a scheduler, a bot or a simple checklist file, the point is the same: the system remembers so you do not have to. My rule is simple, if I do something manually twice, it gets a written trigger the same day.\n\nHabit two: log every failure with a reason. A failed post with no reason is a mystery you will solve with guessing. A failed post with \"draft was empty, provider rate-limited\" is a five-minute fix. The habit costs one line per event and pays back the first time you diagnose anything. Every skip, retry and reject in my system writes one line to a log, and that log is the most valuable file I own.\n\nHabit three: review weekly, repair immediately. Automation rots quietly. A link dies, an API changes a response format, a platform updates its rules. A fixed weekly session where you read the log and fix the top issue keeps the machine healthy. The trap is skipping the review because everything looks fine. The week you skip it is the week three things break together.\n\nThe compounding effect is real. Each automated task saves minutes daily, but the real gain is attention: every task the machine owns is attention you get back for decisions only you can make. Start with one habit this week, add the next when the first feels boring. Boring is the sign it is working.",
-        "slug": "3-automation-habits-that-compound-like-interest"
-      }
-    ]
+    "telegram_channel": []
   },
   "today": {
     "date": "2026-12-19",
@@ -201,25 +227,52 @@
       "bluesky": 1,
       "mastodon": 1,
       "nostr": 1,
-      "hashnode": 1
+      "hashnode": 1,
+      "pinterest": 1,
+      "medium": 1,
+      "telegram_channel": 1,
+      "affiliate_deals": 1,
+      "telegraph": 1,
+      "stars_paid_media": 1,
+      "wordpress": 1,
+      "buttondown": 1,
+      "star_subscriptions": 1,
+      "suggested_posts": 1,
+      "ads_revenue": 1,
+      "teepublic": 1,
+      "itchio": 1,
+      "apify": 1
     },
     "posted": {
-      "bluesky": 1
+      "bluesky": 1,
+      "telegram_channel": 1,
+      "telegraph": 1
     },
     "failed": {
       "devto": 1,
-      "hashnode": 1
+      "hashnode": 1,
+      "wordpress": 1
     },
-    "draft": {},
+    "draft": {
+      "buttondown": 1,
+      "teepublic": 1
+    },
     "last_link": {
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4zfeqilg223"
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4zfeqilg223",
+      "telegram_channel": "https://t.me/saanchitagents/74",
+      "telegraph": "https://telegra.ph/AI-workflows-12-19"
     },
     "last_result_ts": {
       "devto": "2026-12-19T11:19:30Z",
       "bluesky": "2026-12-19T11:22:03Z",
-      "hashnode": "2026-12-19T11:29:54Z"
+      "hashnode": "2026-12-19T11:29:54Z",
+      "telegram_channel": "2026-12-19T11:32:28Z",
+      "telegraph": "2026-12-19T11:37:31Z",
+      "wordpress": "2026-12-19T11:44:40Z",
+      "buttondown": "2026-12-19T11:49:20Z",
+      "teepublic": "2026-12-19T11:51:01Z"
     }
   },
-  "heartbeat": 1797678832.8875105,
+  "heartbeat": 1797680452.4618084,
   "pending_reminders": {}
 }
