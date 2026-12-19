@@ -1,44 +1,3 @@
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:15:35Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:15:55Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:16:05Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 7, bank total 0", "ts": "2026-12-19T17:16:25Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T17:16:51Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T17:16:52Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T17:16:52Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T17:16:52Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:17:00Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:17:10Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:17:30Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:17:40Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:18:00Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:18:10Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:18:30Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:18:40Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:19:00Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:19:10Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:19:30Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:19:40Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:20:00Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:20:10Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:20:30Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:20:40Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:21:00Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:21:10Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:21:30Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:21:40Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:22:00Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:22:10Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:22:30Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:22:40Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:23:00Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:23:10Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 7, bank total 0", "ts": "2026-12-19T17:23:30Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T17:23:58Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T17:23:58Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T17:23:58Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T17:23:58Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:24:11Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:24:21Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:24:41Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:24:51Z"}
 {"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:25:11Z"}
@@ -398,3 +357,44 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:27:36Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:27:46Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T18:28:06Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T18:28:40Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T18:28:40Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T18:28:40Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T18:28:40Z"}
+{"type": "radar_source", "id": "news", "work": "news", "detail": "non-200 (503) - ye source is run me khali rahega", "ts": "2026-12-19T18:28:46Z"}
+{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:28:48Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:28:48Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:28:58Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:29:18Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:29:18Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:29:28Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:29:48Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:29:48Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:29:58Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:30:18Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:30:18Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:30:28Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:30:48Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:30:48Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:30:58Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:31:18Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:31:18Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:31:28Z"}
+{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:31:48Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:31:48Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:31:58Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:32:18Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:32:18Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:32:28Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:32:48Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:32:48Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:32:58Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T18:33:18Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T18:33:28Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T18:33:48Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T18:33:58Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T18:34:18Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T18:34:28Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T18:34:48Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T18:34:58Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T18:35:18Z"}

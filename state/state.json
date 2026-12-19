@@ -37,11 +37,20 @@
     "started_by": "buttondown",
     "used_by": [
       "buttondown",
-      "telegram_channel"
+      "telegram_channel",
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress",
+      "bluesky",
+      "medium",
+      "mastodon",
+      "nostr"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-19 18:28",
+    "last_run": "2026-12-19 18:35",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
