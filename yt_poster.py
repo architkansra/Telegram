@@ -16,6 +16,7 @@ import os
 import httpx
 
 import config
+import campaign_compliance
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
@@ -163,6 +164,14 @@ async def post_video(clip: dict) -> bool:
         errorbox.record_error("yt_poster", "post skip: clip file missing", heal="pehle clip banao")
         return False
     caption = open(clip["caption"], encoding="utf-8").read() if clip.get("caption") and os.path.exists(clip["caption"]) else ""
+    caption_errors = campaign_compliance.validate_caption(clip, caption)
+    if caption_errors:
+        errorbox.record_error(
+            "yt_poster",
+            f"caption compliance fail: {'; '.join(caption_errors)}",
+            heal="campaign rules/caption fix karo",
+        )
+        return False
     title = (clip.get("title") or clip.get("campaign") or "Short")[:95]
     body = {
         "snippet": {"title": title, "description": caption[:4900], "categoryId": "24", "tags": ["shorts", "clips"]},

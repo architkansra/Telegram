@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 import cr_radar
 
 import config
+import campaign_compliance
 
 STATE_DIR = os.path.join(config.STATE_DIR, "campaign_radar")
 RULES_DIR = os.path.join(STATE_DIR, "rules")
@@ -94,7 +95,8 @@ def _save_rules_file(camp: dict) -> str:
             f"- Application required: {'haan' if camp['needs_application'] else 'nahi'}\n"
             f"- Recorded: {datetime.now(timezone.utc).isoformat()}\n\n"
             f"## Video sources (description se)\n{srcs}\n\n"
-            f"## Rules (campaign description)\n{camp.get('rules') or '(khaali)'}\n"
+            f"## Rules (campaign description)\n{camp.get('rules') or '(khaali)'}\n\n"
+            f"## Compliance checklist\n{campaign_compliance.checklist(camp)}\n"
         )
         with open(path, "w", encoding="utf-8") as handle:
             handle.write(body)
@@ -334,6 +336,9 @@ def handle_button(cid: str, joined: bool) -> str:
     if joined and not _eligible(camp):
         return "❌ Is campaign ke rules match nahi karte — sirf 1000 views payment + score 4–10 wale campaigns join ho sakte hain"
     if joined:
+        conflicts = campaign_compliance.assessment(camp)["conflicts"]
+        if conflicts:
+            return "❌ " + " | ".join(conflicts)
         seen_joined = {j.get("id") for j in joined_campaigns()}
         if cid not in seen_joined:
             _append_joined({
@@ -445,6 +450,9 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
             "budget_left": camp["budget_left"],
             "join_url": camp["join_url"],
             "sources": camp["sources"][:3],
+            "rules": camp.get("rules", ""),
+            "platforms": camp.get("platforms") or [],
+            "needs_application": camp.get("needs_application", False),
             "score": camp["_score"]["score"],
             "verdict": camp["_score"]["verdict"],
         }
