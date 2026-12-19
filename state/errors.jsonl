@@ -1,3 +1,4 @@
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-18T11:27:00Z"}
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-18T11:27:50Z"}
 {"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-18T11:29:54Z"}
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-18T11:30:24Z"}
@@ -398,3 +399,4 @@
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organizations - i) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T17:25:43Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_HuWCsVxeaB", "heal": "agle run me auto-retry", "ts": "2026-12-19T17:53:31Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-19-175349-developer-productivity-with-ai.md", "heal": "", "ts": "2026-12-19T17:53:51Z"}
+{"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: ‘AI Chernobyl’: Google DeepMind researcher Neel Nanda quits,) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T17:56:18Z"}
