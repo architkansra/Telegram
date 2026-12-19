@@ -43,11 +43,14 @@
       "mastodon",
       "nostr",
       "buttondown",
-      "telegram_channel"
+      "telegram_channel",
+      "devto",
+      "hashnode",
+      "pinterest"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-19 17:30",
+    "last_run": "2026-12-19 17:37",
     "spent": 13,
     "queue_posts": 7,
     "bank_posts": 0
