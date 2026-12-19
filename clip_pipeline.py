@@ -21,7 +21,6 @@ from datetime import datetime, timezone
 import config
 
 import errorbox
-import supoclip_client
 
 STATE_DIR = os.path.join(config.STATE_DIR, "clip_pipeline")
 MANIFEST_PATH = os.path.join(STATE_DIR, "manifest.jsonl")
@@ -96,23 +95,6 @@ def make_clip(campaign: dict, video: dict) -> dict | None:
     caption_path = os.path.join(out_dir, f"{vid}.txt")
     if os.path.exists(out_path) and os.path.exists(caption_path):
         return {"out": out_path, "caption": caption_path, "cached": True}
-    title = video.get("title") or vid
-    import re as _re
-
-    rule_tags = _re.findall(r"#\w{2,30}", f"{campaign.get('rules', '')} {campaign.get('description', '')}")
-    extra_tags = " ".join(dict.fromkeys(t.lower() for t in rule_tags))[:200]
-    caption = (
-        f"{title}\n\n"
-        f"{campaign.get('brand', '')} ke saath clip.\n"
-        "#ad #clipping\n"
-        f"Source: {video.get('url', '')}"
-    )
-    if extra_tags:
-        caption += f"\n{extra_tags}"
-    with open(caption_path, "w", encoding="utf-8") as handle:
-        handle.write(caption)
-    if supoclip_client.make_clip(video, out_path):
-        return {"out": out_path, "caption": caption_path, "cached": False}
     tmp = os.path.join(tempfile.gettempdir(), f"dl_{vid}.mp4")
     section = f"{video.get('clip_start') or '00:00:30'}-{video.get('clip_end') or '00:02:15'}"
     dl_cmd = [
@@ -184,6 +166,21 @@ def make_clip(campaign: dict, video: dict) -> dict | None:
             heal="agle cycle me dobara try hoga",
         )
         return None
+    title = video.get("title") or vid
+    import re as _re
+
+    rule_tags = _re.findall(r"#\w{2,30}", f"{campaign.get('rules', '')} {campaign.get('description', '')}")
+    extra_tags = " ".join(dict.fromkeys(t.lower() for t in rule_tags))[:200]
+    caption = (
+        f"{title}\n\n"
+        f"{campaign.get('brand', '')} ke saath clip.\n"
+        "#ad #clipping\n"
+        f"Source: {video.get('url', '')}"
+    )
+    if extra_tags:
+        caption += f"\n{extra_tags}"
+    with open(caption_path, "w", encoding="utf-8") as handle:
+        handle.write(caption)
     return {"out": out_path, "caption": caption_path, "cached": False}
 
 
