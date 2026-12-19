@@ -398,3 +398,6 @@
 {"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-19T08:44:47Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-19T08:44:47Z"}
 {"type": "error", "work": "watchdog", "detail": "bot DEAD (koi heartbeat nahi - state file missing/broken)", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-19T09:09:00Z"}
+{"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-19T08:51:49Z"}
+{"type": "error", "work": "hashnode_article", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete excerpt – the workflow description ends abruptly with \"The workflow is a linear chain of nodes:\" and no further detail, making the output u - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T09:09:47Z"}
+{"type": "error", "work": "pinterest_design_pin", "detail": "post gate dono baar reject (remake ke baad bhi): Missing final sentence (truncated at \"Anth\") causing incomplete output; Recycled structure and generic framing lacking unique human imperfection - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T09:12:04Z"}
