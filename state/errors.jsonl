@@ -398,3 +398,5 @@
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Inworld AI Releases Realtime STT-1.5: 58 ms Speech-to-Text a) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T19:27:34Z"}
 {"type": "error", "work": "devto", "detail": "dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'\nFor more information check: https://developer.mozi", "heal": "agle run me auto-retry", "ts": "2026-12-19T20:01:29Z"}
 {"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-19-200147-ai-tools-for-passive-income.md", "heal": "", "ts": "2026-12-19T20:01:48Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-19T19:57:51Z"}
+{"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: ‘Everyone is a target now’: AI-enabled hacks leave cybersecu) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T19:57:51Z"}
