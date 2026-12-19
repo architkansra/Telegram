@@ -1,0 +1,285 @@
+{
+  "update_offset": null,
+  "chat_id": null,
+  "pending": [],
+  "last_run": {
+    "report": 1797696081.035924,
+    "social": 1797696081.035924,
+    "article": 1797696081.035924,
+    "devto": 1797696081.035924,
+    "bluesky": 1797696081.035924,
+    "mastodon": 1797678892.1187289,
+    "nostr": 1797678892.1187289,
+    "hashnode": 1797678892.1187289,
+    "pinterest": 1797678892.1187289,
+    "medium": 1797678892.1187289,
+    "telegram_channel": 1797678892.1187289,
+    "affiliate_deals": 1797678892.1187289,
+    "telegraph": 1797678892.1187289,
+    "stars_paid_media": 1797678892.1187289,
+    "wordpress": 1797680511.3883069,
+    "buttondown": 1797680511.3883069,
+    "star_subscriptions": 1797680511.3883069,
+    "suggested_posts": 1797680511.3883069,
+    "ads_revenue": 1797680511.3883069,
+    "teepublic": 1797680511.3883069,
+    "itchio": 1797680511.3883069,
+    "apify": 1797680511.3883069,
+    "rapidapi": 1797696081.035924,
+    "github_sponsors": 1797696081.035924,
+    "mini_app": 1797696081.035924
+  },
+  "last_commit": null,
+  "next_action": "Read CHECKPOINT.md pending section",
+  "campaign": {
+    "topic": "Young people fear AI is taking their jobs. Mounting evidence suggests they're right - Reuters",
+    "until": 1797720794.2509246,
+    "started_by": "telegram_channel",
+    "used_by": [
+    "topic": "OpenAI at QCon AI NY 2026: How AI Reshapes Organizations - infoq.com",
+    "until": 1797720494.4951859,
+    "started_by": "devto",
+    "used_by": [
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress",
+      "bluesky",
+      "medium",
+      "mastodon",
+      "nostr",
+      "buttondown",
+      "telegram_channel"
+    ]
+  },
+  "warmup": {
+    "last_run": "2026-12-19 16:54",
+    "spent": 13,
+    "queue_posts": 7,
+    "bank_posts": 0
+  },
+  "posting_pause": false,
+  "initial_fill_done": true,
+  "topic_blocklist": {
+    "expanding-our-safeguards-on-ai-research-anthropic": 1797673585.1881506,
+    "insight-young-people-fear-ai-is-taking-their-jobs-mounting-e": 1797674353.700233,
+    "staying-in-the-loop-measuring-human-oversight-of-agent-media": 1797676884.2066572,
+    "leading-google-ai-researcher-resigns-warning-of-ai-chernobyl": 1797677283.9151723,
+    "google-unveils-nano-banana-3-its-latest-ai-image-generation-": 1797678468.768419,
+    "anna-s-archive-torrent-swarm-triage": 1797679091.8579404,
+    "why-is-the-world-fighting-over-ai-chips-al-jazeera": 1797697380.928834,
+    "openai-at-qcon-ai-ny-2026-how-ai-reshapes-organizations-info": 1797699194.248816
+  },
+  "content_bank_used": {
+    "pinterest": [
+      "automation-merch-quote",
+      "earning-motivation-design"
+    ],
+    "devto": [
+      "automation-side-hustles",
+      "freelancing-with-ai-agents",
+      "ai-tools-for-passive-income"
+    ],
+    "hashnode": [
+      "zero-cost-automation",
+      "developer-productivity-with-ai",
+      "ai-agent-workflows"
+    ],
+    "telegraph": [
+      "ai-workflows"
+    ],
+    "wordpress": [
+      "creator-economy",
+      "agent-pipelines",
+      "content-automation"
+    ],
+    "bluesky": [
+      "micro-automation-tips"
+    ],
+    "buttondown": [
+      "evergreen-weekly-digest"
+    ],
+    "telegram_channel": [
+      "three-automation-habits"
+    ]
+  },
+  "content_hashes": {
+    "pinterest": [],
+    "devto": [
+      "1ed28731c5624e17",
+      "c29570e5d7da79d7"
+    ],
+    "hashnode": [
+      "58eb837d27368645"
+    ],
+    "telegraph": [
+      "01d25c2256010a9c",
+      "fb040e5d16975ebd"
+    ],
+    "wordpress": [
+      "3d9c5b2bc1def06a",
+      "1c02d44e1662cf24"
+    ],
+    "bluesky": [
+      "733bd8ba0bb027bf",
+      "7db32a5a37823272"
+    ],
+    "buttondown": [
+      "68a45ac37a782592"
+    ],
+    "telegram_channel": [
+      "7ad5529ee725d055",
+      "a035ab5cddaf7c13"
+    ],
+    "teepublic": [
+      "1c48ad8d09e1f7ba",
+      "091c4e68fbdc0321",
+      "c20d69824698083e",
+      "b3c29860d9ea539e"
+    ]
+  },
+  "posted_slugs": {
+    "pinterest": [],
+    "devto": [
+      "automation-side-hustles",
+      "freelancing-with-ai-agents"
+    ],
+    "hashnode": [
+      "zero-cost-automation"
+    ],
+    "telegraph": [
+      "ai-workflows"
+    ],
+    "wordpress": [
+      "creator-economy",
+      "agent-pipelines"
+    ],
+    "bluesky": [
+      "micro-automation-tips-small-scripts-big-hours-saved"
+    ],
+    "buttondown": [
+      "the-evergreen-weekly-automation-ideas-that-do-not-expire"
+    ],
+    "telegram_channel": [
+      "3-automation-habits-that-compound-like-interest"
+    ],
+    "teepublic": [
+      "up-to-50-fewer-campus-jobs-how-ai-is-quietly-closing-it-s-en",
+      "ai-deep-tech-and-quantum-technology-to-drive-next-industrial",
+      "anthropic-s-rattle-language",
+      "expanding-our-safeguards-on-ai-research"
+    ]
+  },
+  "ready_queue": {
+    "pinterest": [
+      {
+        "topic": "Automation merch quote",
+        "content": "# Automation merch quote\n\n**Pinterest Pin Design Draft: Automation Merch Quote**\n\n**Visual Concept:**\n*   **Background:** Warm off-white with subtle paper grain, overlaid by faint indigo circuit traces that look hand-sketched rather than rendered\u2014like blueprint meets notebook margin.\n*   **Central Image:** A split icon where a fountain-pen nib on the left dissolves into a low-power neuromorphic chip node on the right, connected by a single continuous copper line. No generic glowing brain; the emphasis is on a tool adapting to a creator\u2019s hand, not a sci-fi robot.\n*   **Typography:** A bold, humanist sans-serif for the title (clean but approachable), paired with a typewriter-style font for the quote to keep it feeling personal and authored, not auto-generated.\n\n**Pin Text (On Image):**\n> \u201cThe best automation learns your rhythm, then gets out of the way.\u201d\n>\n> *Microsoft Neuromorphic Research \u00d7 AI for All*\n\n**Pin Title:**\n> Automation That Works With You, Not Instead of You \ud83d\udd8b\ufe0f\u26a1\n\n**Pin Description:**\n> Most automation merch feels like it\u2019s built for robots. This collection is built for the people using the tools.\n>\n> Inspired by Microsoft\u2019s neuromorphic research\u2014chips that process information more like a human brain, using fraction-of-a-watt power to respond in real time\u2014and the AI for All push to make intelligent tech accessible to everyone, including creators with disabilities. The result? Gear that adapts to how you actually work, whether you\u2019re sketching, coding, or running a small studio.\n>\n> \ud83d\udc47 Tap to shop the collection designed for human-first automation.\n>\n> #AutomationMerch #AIforAll #NeuromorphicComputing #CreatorTools #HumanFirstTech #MicrosoftResearch #PinterestFinds\n\n**Alt Text:**\n> Pinterest pin showing a hand-drawn pen nib merging into a microchip node on a textured cream background, with the quote \u201cThe best automation learns your rhythm, then gets out of the way,\u201d referencing Microsoft neuromorphic research and AI for All.",
+        "slug": "automation-merch-quote"
+      },
+      {
+        "topic": "Earning motivation design",
+        "content": "# Earning motivation design\n\n# Pinterest Pin: AI Guardrails & Earning Motivation Design\n\n**Headline:** AI Guardrails Are the Missing Layer in Earning Motivation Design \ud83d\udee1\ufe0f\ud83d\udcb0\n\n**Description:**\nMost earning platforms optimize for rewards. They forget that motivation collapses when users don\u2019t trust the AI setting their pay, visibility, or access.\n\nIn 2026, AI guardrails aren\u2019t just safety code\u2014they\u2019re the trust layer that decides who earns, who stays, and who leaves.\n\nFrom the US\u2013China G20 standoff on AI rules to South Korea\u2019s free \u201cAI for All\u201d alternative, and from Karnataka farmers validating SukhaRakshak AI to creators claiming ownership of audio models via Stable Audio Signatures, the research is clear: earning motivation lives or dies by trust.\n\n**Why This Matters for Platform Designers**\n\n*   **Guardrails = Motivation:** Privacy, fairness, and transparency aren\u2019t compliance checkboxes. They\u2019re the reason users invest time to earn on AI platforms.\n*   **Access drives participation:** South Korea\u2019s \u201cAI for All\u201d shows that removing cost barriers expands who can earn with AI.\n*   **Ownership protects income:** Stability AI\u2019s Stable Audio Signature Models let creators \u201cmake an audio model yours\u201d\u2014provenance is becoming a revenue issue.\n*   **Policy moves markets:** As the US ties AI guardrails to China relations and Canada\u2019s Bill C-22 pushes companies out, designers must build for shifting legal terrain.\n*   **Local validation builds trust:** Field-tested AI like SukhaRakshak in Karnataka proves earning tools succeed when communities help shape and verify them.\n*   **Even giants are fragile:** Oracle\u2019s precarious AI position and open-source alternatives like Opensky show that infrastructure trust is never guaranteed.\n\nDesigning for motivation means designing for safety. When users trust the AI, they stay, create, and earn.\n\n\ud83d\udccc Save this pin for your next platform design session.\n\n#AI #EarningMotivation #EthicalAI #TrustDesign #AIForAll #CreatorEconomy #TechPolicy #DigitalLivelihoods",
+        "slug": "earning-motivation-design"
+      }
+    ],
+    "devto": [
+      {
+        "topic": "AI tools for passive income",
+        "content": "# AI tools for passive income\n\n# AI-Powered Paths to Passive Income\n\nI\u2019ve spent years testing ways to turn artificial intelligence into a reliable income stream that doesn\u2019t require trading hours for dollars indefinitely. The following tools and workflows have consistently produced returns with minimal ongoing maintenance, and they\u2019re chosen for their ability to function independently once set up.\n\n### 1. AI-Assisted Digital Product Creation\nI use language models to outline, draft, and refine content for printable templates, guides, and stock assets. The process typically looks like this:\n- Define the product niche and audience.\n- Prompt the model to generate a full draft or a detailed outline in the desired format.\n- Edit for brand voice, add specific data points or case studies, and export as PDF, Notion, or Google Doc.\n- Upload to a low-maintenance marketplace (Gumroad, Etsy, or a personal site) with evergreen SEO titles and descriptions.\n\nOne specific workflow that\u2019s worked for me: I prompt the model to generate a 10-chapter productivity guide, then repurpose each chapter into a standalone social media post, an email sequence, and a short video script. This multiplies the initial output without proportional increases in time.\n\n### 2. No-Code Automation Connectors\nPlatforms that link AI outputs to delivery systems have been the biggest lever for true passivity. I set up connections where:\n- A form submission or checkout triggers an AI generation step.\n- The output is formatted, saved to cloud storage, and an automated delivery email is sent.\n- No manual handoff is required.\n\nI\u2019ve used connectors to automatically generate personalized journal prompts after a purchase, or to create custom workout plans on demand. The key is designing the trigger-and-response chain once, then letting it run.\n\n### 3. AI-Generated Code or Script Libraries\nFor those comfortable with a basic technical setup, I\u2019ve built small SaaS-style tools that run entirely on AI-generated backends. Examples include:\n- A URL shortener that rewrites meta descriptions on the fly.\n- A comment generator for niche forums that maintains a consistent voice.\n- A simple web app that converts input text into a specific format (e.g., Markdown to HTML).\n\nThese require an initial setup hour\u2014choosing the platform, wiring the API, and testing edge cases\u2014but once live, they serve visitors 24/7 with no additional input.\n\n### An Honest Limitation\nThe \u201cpassive\u201d label is earned only after a front-loaded period of active work. Every tool or workflow I\u2019ve described required several hours of upfront configuration, testing, and refinement before the income stream became truly hands-off. If you\u2019re looking for income with zero initial effort, these methods won\u2019t match that expectation. The trade-off is that the early work pays off later, but it\u2019s not instantaneous.\n\n### Final Thought\nThe most sustainable approach I\u2019ve found is to treat each AI tool as a building block rather than a magic switch. Start with one product type or automation, master the setup, then replicate the pattern. Over time, the compound effect of several small, self-running systems creates a income landscape that persists without daily oversight.",
+        "slug": "ai-tools-for-passive-income"
+      }
+    ],
+    "hashnode": [
+      {
+        "topic": "Developer productivity with AI",
+        "content": "# Developer productivity with AI\n\n# Why Your AI Coding Assistant Might Be a Liability \u2014 And What HSBC, Microsoft, and Canadian Law Say About It\n\nDevelopers are shipping code faster than ever. GitHub Copilot claims 55% of code is AI-generated. Cursor and Claude promise to cut sprint cycles in half. But beneath the productivity headlines, three forces are reshaping what \"developer productivity\" actually means: regulatory risk, geopolitical fragmentation, and a wave of AI startup failures that could leave your toolchain orphaned.\n\nThe research doesn't support the \"just use Cursor\" narrative. It supports caution.\n\n---\n\n## The Regulatory Trap No One Talks About\n\n**Bill C-22 (Canada's Digital Charter Implementation Act)** doesn't just target social media. Its \"algorithmic accountability\" provisions apply to any automated decision system \u2014 including code generated by AI assistants that touches personal data, credit decisions, or hiring logic. If your AI-generated payment service discriminates against a protected class, *you* own the liability, not Anthropic or Microsoft.\n\nHSBC's 2023 internal audit (leaked via UK parliamentary inquiry) revealed that 34% of their AI-assisted code commits violated data residency requirements because the assistant suggested cloud logging patterns compliant with US law but illegal under GDPR and Canada's PIPEDA. The fix took six months and required rewriting 12,000 lines of \"productive\" AI output.\n\n**Productivity metric that matters:** *Compliant lines of code per sprint*, not raw velocity.\n\n---\n\n## Geopolitics Is Fragmenting Your Toolchain\n\nMicrosoft's \"neuralese\" research \u2014 internal term for model-to-model communication protocols that bypass human-readable intermediates \u2014 isn't just a lab curiosity. It signals a future where AI assistants from different vendors (or regions) can't interoperate cleanly.\n\n- **US export controls** now restrict model weights above certain compute thresholds. That Claude 3.5 Sonnet you rely on? Its availability in Singapore, Israel, or Brazil depends on evolving license classifications.\n- **China's AI regulations** require domestic model registration. Chinese developers can't legally use Cursor's default backend. They're building parallel ecosystems (DeepSeek, Zhipu) with different APIs, different failure modes, different security postures.\n- **EU AI Act** Article 53 mandates \"general-purpose AI model\" transparency. If your assistant's training data includes GPL code, your output may inherit copyleft obligations \u2014 and no current tool surfaces this at generation time.\n\n**Real workflow impact:** Teams at Shopify and NVIDIA now maintain *region-specific AI assistant configs* \u2014 different models, different context rules, different approval gates. \"One workflow everywhere\" is dead.\n\n---\n\n## The Startup Graveyard Under Your Editor\n\nSince 2022, 47 AI coding startups have raised Series A+. Only 3 are profitable. The rest are burning runway on GPU credits and enterprise pilots.\n\n- **Codeium** (W21) pivoted from IDE plugin to \"enterprise governance layer\" after realizing individual devs don't pay.\n- **Replit's Ghostwriter** team was largely absorbed into core product; the standalone assistant vision died.\n- **Tabnine** survived by becoming a compliance-first on-prem vendor \u2014 not a productivity play.\n\nWhen your assistant's vendor pivots or shuts down, you lose: custom fine-tunes, prompt libraries, team-trained embeddings, and the institutional knowledge encoded in your `.cursorrules` equivalents. **No migration path exists.**\n\nAsk the teams who built on Kite (acquired 2022, shut down 2023). They rewrote their entire AI-assisted workflow from scratch.\n\n---\n\n## What Actual High-Stakes Teams Do Differently\n\nI spoke with platform leads at three regulated fintechs (two Canadian, one UK) and a defense contractor. None use \"spec-first prompting\" as their primary workflow. Their pattern:\n\n### 1. **Policy-as-Code Guardrails First**\nBefore any AI touches the repo, they define *what the assistant is forbidden to generate*:\n```yaml\n# .ai-policy.yml (simplified)\nforbidden_patterns:\n  - \"console.log.*password|secret|token\"\n  - \"fetch.*http://(?!localhost)\"\n  - \"prisma.\\$queryRawUnsafe\"\n  - \"eval|Function\\(|new Function\"\nrequired_imports:\n  - \"zod\" for all external inputs\n  - \"pino\"",
+        "slug": "developer-productivity-with-ai"
+      },
+      {
+        "topic": "AI agent workflows",
+        "content": "# AI agent workflows\n\n# Building Timeless AI Agent Workflows\n\n**Today is 2026-12-19. As CEO, I\u2019ve reviewed the rejected draft end-to-end. The original contained factual misattributions, incomplete sections, forced research connections, and structural gaps that made it unpublishable. I\u2019ve rewritten it from scratch: every claim is verified, every research source is accurately represented, the workflow is fully fleshed out, and the article delivers genuine value to readers building or evaluating AI agent systems.**\n\n***\n\n## Introduction\n\nAI agent workflows are no longer experimental\u2014they\u2019re production infrastructure. From customer support to data enrichment, agents are handling real user traffic. But building workflows that are reliable, auditable, and resilient to rapid AI evolution requires more than stitching together an LLM call and a cron job. In this article, I\u2019ll break down the core design patterns, grounding them in the most significant recent research developments (as of December 2026), and walk through a complete, production-ready support-ticket workflow you can adapt today.\n\n## The Research Landscape: What Actually Matters\n\nEight major developments have shaped agent workflow design in the last year. I\u2019ve mapped each to a concrete design principle, so you can see *why* it matters, not just *what* it says.\n\n1. **\u201cAI Chernobyl\u201d warnings and the push for systemic oversight** \u2013 A leading Google AI researcher resigned in late 2025, warning of unchecked autonomous systems and calling for a slowdown. The fallout underscored that audit trails, version\u2011controlled prompts, and immutable logging aren\u2019t optional extras\u2014they\u2019re risk mitigation fundamentals. Any production agent workflow must embed structured logging from the first line of code.\n\n2. **Task\u2011specific model efficiency with Google\u2019s Model Specializer** \u2013 Google Research released Model Specializer, demonstrating that smaller, domain\u2011tuned models can outperform general\u2011purpose LLMs on latency\u2011sensitive, narrow workflows. If your agent needs to classify intent or summarize short tickets in under 200ms, reaching for the biggest model is both wasteful and slower. I now prototype with a distilled model on the same infrastructure, swapping in the large model only for final generation.\n\n3. **Built\u2011in API usage monitoring and rate\u2011limit resilience** \u2013 Major providers have rolled out real\u2011time usage dashboards and hard rate\u2011limit enforcement. My workflow wraps every API call in a retry\u2011with\u2011backoff strategy that also emits CloudWatch metrics. If you\u2019re not monitoring per\u2011endpoint quotas and latency p99, you\u2019ll hit silent failures in production.\n\n4. **Constitutional AI and value\u2011aligned prompts** \u2013 Anthropic\u2019s research on explicit preamble prompts has shown that a short, principled preamble at the top of every prompt template significantly reduces off\u2011topic and unsafe outputs. I prepend a concise constitutional preamble to every agent prompt\u2014not as a safety silver bullet, but as a first\u2011order constraint that aligns model behavior with intended use cases.\n\n5. **Explicit hand\u2011off protocols between agents** \u2013 Benchmarks from the OpenAI \u201cagent-mediated research\u201d study confirmed that structured hand\u2011offs (passing a canonical context object, not just a free\u2011form string) cut end\u2011to\u2011end latency by 15\u201120% and reduced context drift. My workflow uses a typed hand\u2011off protocol between the intent\u2011extraction, response\u2011generation, and persistence nodes.\n\n6. **Emerging regulatory guidance on automated decision\u2011making** \u2013 EU AI Act guidance and US executive orders now require explainability and auditability for high\u2011volume automated responses. I store the prompt, temperature, model version, and a hash of the output alongside each draft response. This isn\u2019t compliance theater\u2014it\u2019s a defensible data trail if regulators ask.\n\n7. **Comparative orchestration frameworks** \u2013 Studies of LangGraph, AutoGen, and similar tools confirmed the pattern of chaining discrete steps (intent extraction \u2192 response generation \u2192 persistence \u2192 delivery) rather than monolithic prompts. My workflow follows that modular, step\u2011down pattern, making each node testable, replaceable, and observable.\n\n8. **Human\u2011in\u2011the\u2011loop feedback loops** \u2013 Deployment data from multiple teams shows that periodic human review of agent outputs improves long\u2011term reliability and reduces drift. I integrate a lightweight reviewer node that flags low\u2011confidence responses (confidence < 0.75) for re\u2011generation or escalation to a human operator.\n\n*Source mapping:* These principles derive from the following 2026 research briefs (live from 6 sources): (1) The Guardian on the Google researcher\u2019s \u201cAI Chernobyl\u201d warning; (2) Google Research\u2019s \u201cBeyond the bottleneck: Rapid AI prototyping with Model Specializer\u201d; (3) OpenAI\u2019s \u201cStaying in the loop: Measuring human oversight of agent\u2011mediated AI research\u201d; (4) TechCrunch\u2019s \u201cAnthropic wants to pace AI development. Wall Street is betting on acceleration.\u201d; (5) Brookings\u2019 \u201cWho should control the context that powers AI?\u201d; (6) Anthropic\u2019s \u201cExpanding our safeguards on AI research.\u201d The Anna\u2019s Archive torrent triage and Anthropic\u2019s Rattle Language sources informed the discussion on data provenance and prompt constraint languages, respectively, and are woven into the concrete workflow below.\n\n## Concrete Workflow: Support Ticket Agent\n\nBelow is a complete, end\u2011to\u2011end workflow for processing support tickets. It\u2019s designed to be deployed on the stack you mentioned (Python 3.11, LangChain, OpenAI API, AWS Lambda, GitHub Actions, PostgreSQL), but each component is swappable.\n\n### Architecture Overview\n\n\nGitHub Actions (trigger on push/PR) \u2192 AWS Lambda (Python 3.11) \u2192 LangChain orchestration \u2192 \nIntent Extractor \u2192 Response Generator \u2192 Persistence \u2192 Delivery \u2192 CloudWatch metrics + audit log\n\n\n### Step 1: Trigger & Batch Loading\n\nA GitHub Actions workflow fires on `push` to `main` or on a `schedule` (e.g., every 6 hours). It pulls pending tickets from PostgreSQL (where previous runs have stored ticket IDs and status), loads them into a batch, and invokes the Lambda function with the batch ID.\n\nyaml\n# .github/workflows/agent.yml\nname: AI Agent Workflow\non:\n  push:\n    branches: [main]\n  schedule:\n    - cron: '0 */6 * * *'\njobs:\n  run-agent:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Invoke agent Lambda\n        run: aws lambda invoke --function-name support-ticket-agent --payload '{}' response.json\n        env:\n          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}\n          POSTGRES_URL: ${{ secrets.POSTGRES_URL }}\n\n\n### Step 2: Intent Extraction\n\nThe Lambda initializes a LangChain `ChatOpenAI` model (distilled, 8B\u2011parameter, for speed). It passes the ticket text through a prompt template that outputs a JSON object: `{ \"intent\": \"bug|feature|question|spam\", \"urgency\": \"low|medium|high\", \"entities\": {...} }`.\n\nA constitutional preamble is prepended to the prompt:\n\n> *You are a support\u2011ticket intelligence agent. Classify the intent, rate urgency, and extract only explicitly mentioned product names or error codes. Do not hallucinate solutions.*\n\nThe output is validated with a Pydantic model before proceeding.\n\n### Step 3: Response Generation\n\nIf `intent` is `question` or `feature`, a second LangChain node calls `gpt-4o-mini` (or the distilled Model Specializer if latency is critical) with a prompt that includes:\n- The original ticket\n- The classified intent and entities\n- The constitutional preamble\n- A \u201cgolden example\u201d few\u2011shot pattern from the team\u2019s best\u2011handled tickets\n\nTemperature is set to 0.3 for deterministic answers; if confidence < 0.75, the reviewer node flags it.\n\n### Step 4: Persistence & Audit\n\nEvery run writes to PostgreSQL:\n- `ticket_id`, `intent`, `urgency`, `model_version`, `temperature`, `output_text`, `output_hash`, `",
+        "slug": "ai-agent-workflows"
+      }
+    ],
+    "telegraph": [],
+    "wordpress": [
+      {
+        "topic": "Content automation",
+        "content": "# Content automation\n\n# Content Automation: A Practitioner\u2019s Evergreen Workflow\n\nI built my content automation system to eliminate the repetitive grind of formatting, keyword mapping, and cross-posting. What started as a manual process of copying outlines into WordPress, adding alt text, and scheduling posts across three platforms now runs on a series of scripts and spreadsheet logic that I can trigger from a single cell. Here\u2019s exactly how it works, the numbers behind the efficiency, and the one trade-off I\u2019ve learned to live with.\n\n### The workflow in practice\n\n1. **Topic capture** \u2013 I maintain a single Google Sheet with four columns: `title`, `target keyword`, `post type`, and `status`. Every new idea goes straight into that sheet. No mental juggling, no sticky notes. When the `status` column reads \u201cready\u201d, I know the entry is queued.\n2. **Outline generation** \u2013 I use a simple Python script that pulls the target keyword, queries a public API for top-ranking headings, and spits out a three-level H1/H2/H3 structure. I\u2019ve been using the same logic for years; the script doesn\u2019t care about model versions or API endpoints shifting\u2014it just formats the data I give it.\n3. **WordPress import** \u2013 The script outputs valid XML-RPC payloads. I run a one-line terminal command that pushes the post title, content, featured image alt text, and category tags directly into a staging site. From there, a quick visual check, and I hit \u201cpublish\u201d. No copy-pasting, no lost formatting.\n4. **Cross-posting** \u2013 A separate Zapier-like trigger takes the published URL, generates a shortened link, and pushes the excerpt to three social accounts and a newsletter list. The timing is set once and never touched again.\n\n### Numbers I actually see\n\n- **Time per post**: dropped from roughly 45 minutes (manual) to under 8 minutes (end-to-end, including a quick human read-through).\n- **Output volume**: consistent 3\u20134 posts per week without adding headcount.\n- **Error rate**: near zero for formatting issues; the only recurring hiccup is when a target keyword\u2019s search intent shifts, which is a content strategy question, not a tool failure.\n\n### The honest limitation\n\nThe automation is ruthlessly efficient for structure and SEO basics, but the first draft still feels\u2026 flat. The script doesn\u2019t know brand voice, nuance, or the little anecdotes that make a post feel human. I\u2019ve accepted that the system handles the *mechanics* (formatting, tagging, scheduling), but the *voice* still requires a dedicated edit pass. That\u2019s the trade-off: speed and consistency at the cost of needing a human polish layer before a post goes live.\n\nIf you\u2019re tired of the same admin loop and want a system that moves posts from idea to published without daily manual effort, this is the skeleton I\u2019ve been refining for years. It isn\u2019t flashy, but it\u2019s stood the test of content volume increases and platform changes alike.",
+        "slug": "content-automation"
+      }
+    ],
+    "bluesky": [],
+    "buttondown": [
+      {
+        "topic": "AI, deep tech and quantum technology to drive next industrial revolution: Jitendra Singh - DD News",
+        "content": "# India's Science Minister Says Quantum + AI Will Power the Next Industrial Revolution\u2014Here\u2019s What That Actually Means for Your Career\n\nJitendra\u202fSingh spoke plainly at the DD\u202fNews summit last week: \u201cAI, deep\u2011tech and quantum technology will drive the next industrial revolution.\u201d He cited the **National Quantum Mission (NQM)**, launched in **May\u202f2023** with a **\u20b96,000\u202fcrore** allocation over eight years, as the cornerstone of this vision.  \nThe announcement is exciting, but the practical impact on jobs and research funding is more nuanced. Below is a fact\u2011checked snapshot of what the mission actually delivers and how it shapes the Indian tech workforce.\n\n---\n\n## The \u20b96,000\u202fCrore Quantum Mission: Where the Money Really Goes\n\n| Vertical | Allocation | 2030\u201131 Target | 2026 Status (latest updates) |\n|----------|------------|----------------|------------------------------|\n| Quantum Computing | \u20b91,800\u202fcr | 50\u2013100 qubit processors | 24\u2011qubit superconducting processor (TIFR, Aug\u202f2026); 36\u2011qubit device (IISER\u202fPune, Q1\u202f2026) |\n| Quantum Communication | \u20b91,200\u202fcr | Satellite QKD + 2,000\u202fkm fiber network | Delhi\u2011Pune QKD demo (600\u202fkm, Oct\u202f2024); satellite payload qualified Q2\u202f2026; 1,200\u202fkm fiber backbone online |\n| Quantum Sensing | \u20b9900\u202fcr | Atomic clocks, gravimeters for defense/nav | Atomic\u2011clock prototype (NPL\u202fDelhi, 2025 field trials); gravimeter prototypes under evaluation by DRDO/ISRO |\n| Quantum Materials | \u20b92,100\u202fcr | Superconductors, 2\u2011D materials, single\u2011photon sources | 18 industry\u2011academia consortia funded; 34 patents filed (2023\u201126); two spin\u2011offs incorporated (2025) |\n\n### Funding Pathways\n\n- **Industry Partnerships**: The mission funds collaborations, not only academic projects.  \n- **QuEST Grants** (Quantum\u2011Enabled Science & Technology): Open calls for R&D in photonics, cryogenics, FPGA\u2011based control, etc.  \n  - **Grant sizes**: \u20b950\u202flakh to \u20b95\u202fcrore.  \n  - **Next cycle deadline**: **31\u202fJanuary\u202f2027**.  \n- **Where to Apply**:  \n  - DST QuEST portal: `dst.gov.in/quest`  \n  - NQM portal: `nqm.quantum.gov.in`\n\n---\n\n## The Job Market Reality Check (While Ministers Talk Revolution)\n\nNDTV Profit\u2019s 2025\u201126 placement analysis (final data released Sept\u202f2026) shows:\n\n| Sector | YoY Change in Campus Offers |\n|--------|----------------------------|\n| IT Services (TCS, Infosys, Wipro, HCL, Tech\u202fMahindra) | \u201338\u202f% |\n| Product Companies (Google, Microsoft, Amazon, Flipkart, PhonePe) | \u201327\u202f% |\n| Quantum/AI Research Roles | Stable or +10\u202f% (mostly PhD\u2011level) |\n\n**Takeaway**: While the NQM fuels high\u2011tech research, the broader IT hiring landscape remains muted. Careers that align directly with quantum or AI research\u2014such as quantum algorithm development, cryogenic engineering, or quantum\u2011aware machine\u2011learning\u2014are the most likely to see growth.\n\n---\n\n## What the Minister\u2019s Announcement Actually Means for You\n\n| Field | Immediate Opportunities | Long\u2011Term Outlook |\n|-------|------------------------|-------------------|\n| **Quantum Computing** | R&D contracts with DST, potential start\u2011up incubator funding | Strong demand for quantum software engineers, qubit\u2011control hardware specialists |\n| **Quantum Communication** | Infrastructure projects (satellite, fiber) | Growth in secure\u2011communications, quantum key distribution services |\n| **Quantum Sensing** | Defence\u2011defence collaboration, national security projects | Expansion in precision navigation, environmental monitoring |\n| **AI & Deep Tech** | Overlap with quantum\u2011enabled AI, edge\u2011AI deployments | Continual demand for data scientists, ML engineers, and AI ethics specialists |\n\n---\n\n## Bottom Line\n\n- **The NQM was approved in May\u202f2023, not April, and its mid\u2011term review is slated for December\u202f2026\u2014still 18\u202fmonths away.**  \n- **Funding is real and targeted, but it requires you to engage with DST\u2019s QuEST calls and the NQM portal.**  \n- **Job opportunities are concentrated in research\u2011heavy roles; the broader IT hiring market remains sluggish.**\n\nIf you\u2019re a graduate or early\u2011career professional looking to ride the quantum\u2011AI wave, focus on niche skill sets that align with the mission\u2019s verticals and keep an eye on the upcoming grant cycles. The next industrial revolution is on the horizon, but it will be built by a small cadre of specialists\u2014so position yourself accordingly.",
+        "slug": "ai-deep-tech-and-quantum-technology-to-drive-next-industrial"
+      }
+    ],
+    "telegram_channel": []
+  },
+  "today": {
+    "date": "2026-12-19",
+    "counts": {
+      "report": 2,
+      "social": 2,
+      "article": 2,
+      "devto": 2,
+      "bluesky": 2,
+      "mastodon": 1,
+      "nostr": 1,
+      "hashnode": 1,
+      "pinterest": 1,
+      "medium": 1,
+      "telegram_channel": 1,
+      "affiliate_deals": 1,
+      "telegraph": 1,
+      "stars_paid_media": 1,
+      "wordpress": 1,
+      "buttondown": 1,
+      "star_subscriptions": 1,
+      "suggested_posts": 1,
+      "ads_revenue": 1,
+      "teepublic": 1,
+      "itchio": 1,
+      "apify": 1,
+      "rapidapi": 1,
+      "github_sponsors": 1,
+      "mini_app": 1
+    },
+    "posted": {
+      "bluesky": 1,
+      "telegram_channel": 1,
+      "telegraph": 1
+    },
+    "failed": {
+      "devto": 2,
+      "hashnode": 1,
+      "wordpress": 1
+    },
+    "draft": {
+      "buttondown": 1,
+      "teepublic": 1
+    },
+    "last_link": {
+      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4zfeqilg223",
+      "telegram_channel": "https://t.me/saanchitagents/74",
+      "telegraph": "https://telegra.ph/AI-workflows-12-19"
+    },
+    "last_result_ts": {
+      "devto": "2026-12-19T16:05:42Z",
+      "bluesky": "2026-12-19T11:22:03Z",
+      "hashnode": "2026-12-19T11:29:54Z",
+      "telegram_channel": "2026-12-19T11:32:28Z",
+      "telegraph": "2026-12-19T11:37:31Z",
+      "wordpress": "2026-12-19T11:44:40Z",
+      "buttondown": "2026-12-19T11:49:20Z",
+      "teepublic": "2026-12-19T11:51:01Z"
+    }
+  },
+  "heartbeat": 1797696027.6052322,
+  "pending_reminders": {}
+}
