@@ -1,7 +1,10 @@
+<<<<<<< Updated upstream
 {"type": "error", "work": "brain", "detail": "ollama: HTTP 402", "heal": "", "ts": "2026-12-18T10:20:35Z"}
 {"type": "error", "work": "brain", "detail": "freeai: HTTP 402", "heal": "", "ts": "2026-12-18T10:20:35Z"}
 {"type": "error", "work": "social", "detail": "social post gate dono baar reject: Duplicate/recycled content: The post reuses the exact phrasing structure from prior Mistral AI announcements without fre", "heal": "agli cycle fresh topic auto-try karegi", "ts": "2026-12-18T10:20:45Z"}
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-18T10:21:45Z"}
+=======
+>>>>>>> Stashed changes
 {"type": "error", "work": "brain", "detail": "deepseek: HTTP 402", "heal": "", "ts": "2026-12-18T10:21:50Z"}
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-18T10:23:22Z"}
 {"type": "error", "work": "brain", "detail": "jina: HTTP 402", "heal": "", "ts": "2026-12-18T10:23:22Z"}
@@ -397,4 +400,12 @@
 {"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-19T07:31:22Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-19T07:32:13Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-19T07:32:13Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "watchdog", "detail": "bot 10h+ se DEAD (heartbeat stale) - schedule skip hua ya run fail hua", "heal": "bot run khud dispatch kar diya - resurrect ho gaya", "ts": "2026-12-19T08:43:11Z"}
+=======
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-19T08:43:17Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 402", "heal": "", "ts": "2026-12-19T08:43:17Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-19T08:43:17Z"}
+{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-19T08:44:47Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-19T08:44:47Z"}
+>>>>>>> Stashed changes
