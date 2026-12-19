@@ -1,19 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 05:27 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 8 | Events: 3 | autofix 0 / manual 0 / escalate 8
+Updated: 08:54 IST | Aaj: 0 posted / 1 failed / 0 draft
+Errors (ledger): 12 | Events: 19 | autofix 0 / manual 0 / escalate 10
 
-## Fails & wajah (8 recent)
-
-- [2026-12-18T12:29] brains ne approve nahi kiya (topic: Rogue AI agents: Why guardrails are becoming critical for bu) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-18T16:04] Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id="dpl_6KUWT499Ti
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agle run me auto-retry
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (10 recent)
 
 - [2026-12-18T16:04] Hashnode publish FAIL (API error) - agli run me retry
 Archive: drafts/hashnode/2026-12-18-160438-zero-cost-automation.md
@@ -43,6 +33,26 @@ Archive: drafts/hashnode/2026-12-18-194602-zero-cost-automation.md
 - [2026-12-18T21:44] brains ne approve nahi kiya (topic: Staying in the loop: Measuring human oversight of agent-medi) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-19T00:11] brains ne approve nahi kiya (topic: Staying in the loop: Measuring human oversight of agent-medi) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-19T00:53] brains ne approve nahi kiya (topic: Why Make an AI Daily Research Brief - Communications of the ) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-19T03:02] Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id="dpl_6KUWT499Ti
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agle run me auto-retry
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-19T03:03] Hashnode publish FAIL (API error) - agli run me retry
+Archive: drafts/hashnode/2026-12-19-030306-developer-productivity-with-ai.md
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
 
