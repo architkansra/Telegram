@@ -1,19 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 02:52 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 8 | Events: 4 | autofix 0 / manual 0 / escalate 8
+Updated: 04:44 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (8 recent)
-
-- [2026-12-18T16:30] live manager: broken - The post title is keyword-stuffed/garbled and the body cuts off mid-sentence at "enabling organizations to", making it incomplete.
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: Rewrite the title cleanly and complete the final sentence so the post is not cut off.
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-18T15:56] brains ne approve nahi kiya (topic: Carrying the Baton on AI Diffusion: A Case for India-Africa ) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-18T18:31] brains ne approve nahi kiya (topic: AI-Grade Shows Prognostic Power in NSABP B-20 Breast Cancer ) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
