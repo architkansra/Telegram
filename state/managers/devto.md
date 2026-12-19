@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 02:52 IST | Aaj: 0 posted / 2 failed / 0 draft
-Errors (ledger): 10 | Events: 3 | autofix 0 / manual 2 / escalate 8
+Updated: 04:44 IST | Aaj: 0 posted / 2 failed / 0 draft
+Errors (ledger): 11 | Events: 0 | autofix 0 / manual 2 / escalate 8
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-18T19:25] brains ne approve nahi kiya (topic: Frontier AI | How to build your cyber resilience - Deloitte) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-18T19:33] brains ne approve nahi kiya (topic: Gmail "Send as" for third-party accounts is staying) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -55,6 +50,11 @@ For more information check: https://developer.mozi
 - [2026-12-19T20:01] dev.to publish FAIL (API error) - agli run me retry
 Archive: drafts/devto/2026-12-19-200147-ai-tools-for-passive-income.md
   - wajah (escalate): unknown reason - over to human/manual deep-check
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-19T22:00] brains ne approve nahi kiya (topic: UN chief urges talks on global AI safety framework, warns of) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
 
