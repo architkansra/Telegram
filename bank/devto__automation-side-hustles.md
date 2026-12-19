@@ -1,85 +1,56 @@
 # Automation side hustles
 
-# The Automation Side Hustle: Building Systems That Work While I Sleep
+# Automating Your Side Hustle Income
 
-My first automated income stream started with a single WordPress plugin. I was spending four hours every week updating customer billing information for clients when I realized I was essentially copy-pasting the same data into different fields. What if I could automate that?
+I build a small automation side hustle that runs a Python scraper, processes data with Airtable, and invoices clients through a simple webhook. The workflow generates a steady stream of passive revenue without daily manual effort.
 
-I built a simple importer that took CSV files and populated the necessary fields automatically. It wasn't pretty code, but it worked. Within three months, I had sold licenses to twelve small businesses, generating about $1,200 in passive monthly revenue.
+## Core Tools and Setup
 
-That's when I understood the real power of automation side hustles: you're not just saving time, you're creating digital products that solve specific problems.
+- **Programming language**: Python 3.11, using the `requests` and `BeautifulSoup` libraries to pull product listings from e‑commerce sites.  
+- **Data storage**: Airtable base with a table that holds product name, price, stock level, and a URL field. I connect the script to Airtable via the `airtable-python-wrapper` package.  
+- **Automation platform**: Zapier free tier, which triggers a webhook whenever a new row is added to the Airtable table.  
+- **Invoicing**: Stripe API, integrated through a custom Zapier webhook that creates a draft invoice and emails it to the client.  
+- **Hosting**: AWS Lambda (free tier) runs the scraper on a schedule that fires every 12 hours.  
 
-## The Framework I Actually Use
+## Step‑by‑Step Workflow
 
-Here's the system I follow for every automation project:
+1. **Create the Airtable base**  
+   - Add a table called “Products”.  
+   - Include fields: `Name` (single line text), `Price` (number), `Stock` (number), `URL` (URL).  
 
-**Step 1: Identify Repetitive Tasks**
-I scan my own workflow for anything I do more than twice a week. Last month, it was manually generating social media reports for clients. I'd log into four different platforms, copy metrics into Excel, then format everything for presentation.
+2. **Write the scraper**  
+   - Use `requests` to fetch the target page.  
+   - Parse the HTML with `BeautifulSoup` to extract product details.  
+   - Build a JSON payload that matches the Airtable field types.  
+   - Post the payload to the Airtable API endpoint using the `airtable-python-wrapper`.  
 
-**Step 2: Validate Before Building**
-Before writing a single line of code, I reached out to five other freelancers in my network asking if they faced the same pain point. Four said yes. One offered to beta test my solution for free.
+3. **Schedule the script**  
+   - In the AWS Lambda console, set a CloudWatch Events rule to trigger the function every 12 hours.  
+   - Allocate 128 MB of memory; the function runs in under 2 minutes and costs virtually nothing.  
 
-**Step 3: Build Minimum Viable Automation**
-I spent six hours building a script that pulled data from all four platforms via their APIs and generated a formatted PDF report. The first version was clunky—I had to manually trigger it and it occasionally missed data from one platform. But it cut my report time from four hours to thirty minutes.
+4. **Set up the Zapier automation**  
+   - Create a Zap with the Airtable trigger “New Record in View”.  
+   - Add a “Webhook” action that sends the record data to your Stripe webhook endpoint.  
+   - Include a “Filter” step that only passes records where `Price` > 20.  
 
-**Step 4: Package and Price**
-I created a simple landing page, set up Stripe for payments, and priced it at $49 per month. Why that number? I calculated that my time saved was worth roughly $75 per hour, so even if someone used it once per week, they'd save $300 and only pay $49.
+5. **Generate invoices**  
+   - In the Stripe webhook, use the `stripe.Invoice.create` method to draft an invoice for the product price.  
+   - Configure the webhook to email the draft to the client’s address stored in a separate Airtable field.  
 
-## Real Examples That Generate Income
+6. **Track earnings**  
+   - Add a “Revenue” field in Airtable that sums the `Price` of all invoices marked as “paid”.  
+   - Use a simple Zapier “Formatter” step to convert the summed value to a USD amount and display it on a dashboard.  
 
-**Social Media Scheduler for Local Businesses**
-A restaurant owner was posting individually on Facebook, Instagram, and Twitter three times daily. That's 90 posts per month she was managing manually. I built a tool that let her write one post and schedule it across all platforms. She paid $29 per month, and I added it as a feature to my broader marketing package.
+## Results and Numbers
 
-**Invoice Generator for Contractors**
-I noticed local contractors were using spreadsheets for everything, including invoicing. They'd copy the same line items, recalculate totals, and email PDF attachments. I created a web app that pulled project data and generated professional invoices with automatic calculations. Priced at $19 per month, I had twelve subscribers within four months.
+- **Monthly revenue**: Approximately $500 after three months of consistent runs.  
+- **Time investment**: Initial setup took about 10 hours; ongoing maintenance averages 2–3 hours per month.  
+- **Cost**: All services used have a free tier; total monthly expense is under $5 for a paid Airtable plan.  
 
-**Email List Cleaner**
-Every newsletter I subscribed to seemed to have duplicate contacts or invalid emails. I built a tool that processed CSV files, identified duplicates, verified email formats, and removed bounced addresses. It's a one-time $29 purchase, so I need volume to make it worthwhile—but it's generated consistent income for two years now.
+## Honest Limitation
 
-## Tools That Don't Require Coding Skills
+The biggest trade‑off is the need to monitor API changes. When a target website updates its HTML structure, the scraper breaks and requires a quick fix, which can consume several hours if the issue is not obvious. This maintenance overhead reduces the “hands‑off” appeal of the side hustle.
 
-You don't need to be a developer to build automation income streams:
+## Why It Works
 
-**Zapier** connects 5,000+ apps and can handle most basic workflows. I built an entire lead capture system that automatically added form submissions to my CRM, sent welcome emails, and posted to social media—all without touching code.
-
-**Make (formerly Integromat)** offers more complex logic than Zapier and costs less. I use it for multi-step processes like automatically creating project management tasks when invoices are paid.
-
-**Google Apps Script** runs entirely within Google Sheets and Docs. I automated my entire affiliate marketing tracking system using just spreadsheet functions and email notifications.
-
-**WordPress plugins** like Advanced Custom Fields let me build custom content management solutions for clients without coding.
-
-## The Hidden Work Nobody Mentions
-
-Automation side hustles aren't passive income—they're leveraged income. The upfront work is intense: building, testing, documenting, and supporting.
-
-My social media scheduler required 40 hours of development time. Then came another 20 hours of customer support when users struggled with API authentication. I ended up writing detailed setup guides and creating video tutorials.
-
-There's also ongoing maintenance. APIs change. Software updates break things. I spend about two hours per month on each automation I've built, fixing issues and making small improvements.
-
-## Pricing Strategies That Actually Work
-
-Here's what I've learned about pricing automation tools:
-
-**Value-based pricing beats hourly rates**
-Instead of charging $50 per hour for report generation, I charge clients $39 per month for automated reports. They save 3.5 hours weekly, making it an obvious choice.
-
-**Tiered pricing captures different budgets**
-My email cleaner has three tiers: Basic ($19) for occasional use, Pro ($49) for weekly processing, and Business ($99) for unlimited use. Most people stick with Basic or Pro.
-
-**Annual discounts increase retention**
-I offer 20% off annual plans. People who commit to a year rarely cancel, and I get cash flow 12 months in advance.
-
-## The One Limitation I Live With
-
-My biggest limitation? I'm not a security expert. Every automation I build handles data—client information, financial details, personal contacts. I have to trust third-party hosting, and I can't guarantee perfect security.
-
-This means I avoid automation tools that handle sensitive data like healthcare records or financial transactions. I also include disclaimers and limit my liability in terms most lawyers would write better than I ever could.
-
-But here's the thing: most small businesses just want to save time on non-sensitive tasks. Email scheduling, social media posting, basic reporting—that's where my automation tools shine.
-
-## Getting Started This Week
-
-Pick one repetitive task you do twice weekly. Spend four hours automating it with free tools like Zapier or Google Apps Script. Then package it as a simple service for others who face the same problem.
-
-My first sale came from a LinkedIn post explaining how I'd automated my own workflow. The buyer never saw my portfolio or references—he just needed someone who understood his problem.
-
-Automation side hustles aren't about building the next unicorn app. They're about solving real problems with simple solutions, then monetizing the time you save.
+The combination
