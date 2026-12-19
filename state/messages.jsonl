@@ -1,38 +1,3 @@
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T06:11:08Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T06:11:08Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T06:11:08Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T06:11:08Z"}
-{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:11:23Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:11:23Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:11:33Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:11:53Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:12:03Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:12:23Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:12:33Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:12:53Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:13:03Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:13:23Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:13:33Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:13:53Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:14:03Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:14:23Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:14:33Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:14:53Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:15:03Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:15:23Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:15:33Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:15:53Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:16:03Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:16:23Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:16:33Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:16:53Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:17:03Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:17:23Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:17:33Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T06:17:53Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T06:18:17Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T06:18:17Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T06:18:17Z"}
 {"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T06:18:17Z"}
 {"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:18:24Z"}
 {"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:18:34Z"}
@@ -398,3 +363,38 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:55:23Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:55:33Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T07:55:53Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T07:56:38Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T07:56:38Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:56:38Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:56:38Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:56:49Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:56:59Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:57:19Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:57:29Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:57:49Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:57:59Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:58:19Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:58:29Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T07:59:37Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T08:00:19Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: SaaS firm Savitar raises $45M for energy and utilities AI pl) - post BLOCK", "ts": "2026-12-19T08:01:20Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T08:01:20Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:01:20Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:01:30Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:01:50Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:02:00Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:02:20Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:02:30Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:02:50Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:03:00Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:03:20Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:03:30Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:03:50Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:04:00Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:04:20Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:04:30Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:04:50Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:05:00Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:05:20Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:05:30Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T08:05:50Z"}
