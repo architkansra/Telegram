@@ -746,7 +746,10 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
                     await campaign_radar_mod.instant_commit()
                 except Exception:
                     pass
-            await query.answer()
+            try:
+                await query.answer()
+            except Exception:
+                pass
             if query.message is not None:
                 try:
                     await query.edit_message_reply_markup(reply_markup=None)
