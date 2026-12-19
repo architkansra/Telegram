@@ -32,21 +32,20 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "GPT\u2011Live\u20111.2 with full-duplex video",
-    "until": 1797669604.821048,
-    "started_by": "mastodon",
+    "topic": "Three bugs in Anthropic's verified Rattle parser",
+    "until": 1797681876.5321794,
+    "started_by": "hashnode",
     "used_by": [
-      "mastodon",
-      "nostr",
-      "buttondown",
-      "telegram_channel",
-      "devto",
       "hashnode",
       "pinterest",
       "telegraph",
       "wordpress",
       "bluesky",
-      "medium"
+      "medium",
+      "mastodon",
+      "nostr",
+      "buttondown",
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
@@ -74,10 +73,11 @@
     "why-deep-work-is-becoming-more-important-in-the-age-of-ai-yo": 1797654164.2027407,
     "british-tax-agency-was-hacked-and-never-told-8-5m-people-the": 1797654656.2321696,
     "the-latest-privacy-nightmare-ai-can-read-shredded-files-and-": 1797657963.4147973,
-    "this-week-in-ai-meta-s-muse-launch-in-india-google-s-1-billi": 1797659766.8391087
+    "this-week-in-ai-meta-s-muse-launch-in-india-google-s-1-billi": 1797659766.8391087,
+    "gpt-live-1-2-with-full-duplex-video": 1797660276.5267775
   },
   "warmup": {
-    "last_run": "2026-12-19 06:02",
+    "last_run": "2026-12-19 06:10",
     "spent": 13,
     "queue_posts": 8,
     "bank_posts": 0
