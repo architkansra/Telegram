@@ -398,3 +398,4 @@
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-19T19:57:51Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: ‘Everyone is a target now’: AI-enabled hacks leave cybersecu) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T19:57:51Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: How Is AI Changing the Admissions Process? - LLM Guide) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T20:27:59Z"}
+{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-19T20:30:08Z"}
