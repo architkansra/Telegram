@@ -1,34 +1,3 @@
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:29:24Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:29:44Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:29:54Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:30:14Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:30:24Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 7, bank total 0", "ts": "2026-12-19T17:30:44Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T17:31:10Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T17:31:10Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T17:31:10Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T17:31:10Z"}
-{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:31:18Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:31:18Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:31:28Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:31:48Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:31:48Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:31:58Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:32:18Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:32:18Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:32:29Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:32:49Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:32:59Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:33:19Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:33:29Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:33:49Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:33:59Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:34:19Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:34:29Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:34:49Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:34:59Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:35:19Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:35:29Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:35:49Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:35:59Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:36:19Z"}
@@ -398,3 +367,34 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:41:54Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:42:04Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T18:42:24Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T18:42:50Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T18:42:50Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T18:42:50Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T18:42:50Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:42:58Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:43:08Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:43:28Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:43:38Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:43:58Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:44:08Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:44:28Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:44:38Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:44:58Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:45:08Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:45:28Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:45:38Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:45:58Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:46:08Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:46:28Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:46:38Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:46:58Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:47:08Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:47:28Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:47:38Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:47:58Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:48:08Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:48:28Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:48:38Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:48:58Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T18:49:08Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T18:49:28Z"}
