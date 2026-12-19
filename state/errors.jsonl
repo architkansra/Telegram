@@ -398,3 +398,4 @@
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-19T07:55:23Z"}
 {"type": "error", "work": "telegraph", "detail": "brains ne approve nahi kiya (topic: SaaS firm Savitar raises $45M for energy and utilities AI pl) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T08:01:20Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-19T08:25:35Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-19T08:28:51Z"}
