@@ -77,7 +77,7 @@
       "title": "[live:github_sponsors] Complete step 5 and any following sections; ensure post has proper ending",
       "category": "fix_order",
       "since": "2026-12-17T22:39:33Z",
-      "last_reminded": 1797563844.617368,
+      "last_reminded": 1797650751.5454345,
       "status": "open",
       "last_seen": "2026-12-18T23:55:42Z"
     },
@@ -86,7 +86,7 @@
       "title": "[live:ads_revenue] Remove the post entirely and replace it with a complete, original article if needed.",
       "category": "fix_order",
       "since": "2026-12-17T22:38:27Z",
-      "last_reminded": 1797563844.617368,
+      "last_reminded": 1797650751.5454345,
       "status": "open",
       "last_seen": "2026-12-17T22:41:06Z"
     },
@@ -277,7 +277,7 @@
       "since": "2026-12-15T11:10:25Z",
       "last_reminded": 1797600528.4163866,
       "status": "open",
-      "last_seen": "2026-12-18T20:26:11Z"
+      "last_seen": "2026-12-19T03:11:16Z"
     },
     {
       "id": "key:medium:MEDIUM_TOKEN",
@@ -384,6 +384,6 @@
       "last_seen": "2026-12-12T00:21:42Z"
     }
   ],
-  "updated": "2026-12-18T23:58:17Z",
-  "last_digest": 1797637286.8480504
+  "updated": "2026-12-19T03:25:51Z",
+  "last_digest": 1797650751.544734
 }
