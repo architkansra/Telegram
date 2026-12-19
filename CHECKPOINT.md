@@ -1,5 +1,23 @@
 # CHECKPOINT — Telegram Earning Bot (Project Diary)
 
+## R291–R299 CLIP FACTORY end-to-end fix (2026-12-18/19) — join→content→post chain khula
+
+**Root-cause chain (har ek live-log se prove hua):**
+- R291/R295: campaign_radar crashes — nudge `recent` UnboundLocalError + sort pe None score/budget (TypeError) → digest 5+ cycles blocked. Fix: `_recent = state.get("recent") or {}` + `.get() or 0` sorts.
+- R295b: first-nudge bug — `last_nudge_ts` None pe `cooldown_ok = bool(force)` False rehta tha → PEHLA nudge kabhi nahi jata. Fix: `cooldown_ok = True` default.
+- R296: **ROOT CAUSE of DM mystery** — `router.get_route()` INT return karta hai, code `route.get("chat_id")` likhta tha → AttributeError chup-chaap except me → `router_chat = None` → HAR digest/nudge owner-DM me fallback. alarm.py me same bug. Fix: `int(route) if route else None`.
+- R298: **BUTTON BLACK HOLE** — `process_update()` saare callback_queries `resolve_and_reply` (approvals) me bhejta tha; `on_button` (crjoin/crskip) manual path me kabhi call hi nahi hota tha → ✅ joins kabhi record nahi hue. Fix: process_update me `crjoin/crskip` → `on_button(update, SimpleNamespace(bot=bot))`; `_is_owner_press` me bound-group press allow.
+- R299: Twitch source support — rules description se handle parse (`twitch.tv/x` ya `twitch @x`), yt-dlp flat-playlist se VODs, `ready_videos` ab youtube+twitch dono. NOTE: Irubyana channel par 0 VODs/0 clips (verify kiya) — CR campaign description jhootha; Clipping Culture = UGC (manual content chahiye).
+
+**Verified milestones:**
+- Pehla digest GROUP me gaya (user screenshot 5:11 AM IST, Clip Factory -1005736439307).
+- Pehle REAL joins: Clipping Culture (6.0) + Irubyanaclips (4.0) @ 03:24 UTC — joined.jsonl live.
+- posting_schedule: aaj ka batch dono brands, 3-7 PM IST slots ready.
+- R297/R297b: MIN_SEND_SCORE filter (4.0, env CAMPAIGN_MIN_SCORE) — sirf passing campaigns bhejte.
+- R294: clip pipeline + schedule sab lanes pe Clip Factory ko notify karte hain.
+
+**Pending (user-side):** IG_DRY_RUN/YT_DRY_RUN → false flip (post live karne ke liye); CR site pe campaigns Accept; Clipping Culture ke liye 1 UGC reel manual; CEREBRAS_API_KEY; DEVTO token (401).
+
 ## R250 PINTEREST policy-compliant (2026-12-16) — owner-approval gate
 
 **User ka case:** Pinterest API application email pe REJECT hua. Deep policy study (developer-guidelines + access-tiers official pages): Pinterest **full-autopilot pin posting mana karta hai** — "end users must specifically consider EACH action" (scheduling me bhi har pin pe human choice), spam apps not permitted, privacy policy + detailed app description = common Trial denial reasons, business account required (Sept 14 2026 ke baad personal = 403 PINNER_DATA_ACCESS_DENIED), Standard access = OAuth video demo chahiye.
