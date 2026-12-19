@@ -64,12 +64,13 @@
     "leading-google-ai-researcher-resigns-warning-of-ai-chernobyl": 1797624405.0940678,
     "anna-s-archive-torrent-swarm-triage": 1797629589.826367,
     "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia": 1797631841.789176,
-    "anthropic-wants-to-pace-ai-development-wall-street-is-bettin": 1797632613.0903678
+    "anthropic-wants-to-pace-ai-development-wall-street-is-bettin": 1797632613.0903678,
+    "staying-in-the-loop-measuring-human-oversight-of-agent-media": 1797639071.6341946
   },
   "warmup": {
-    "last_run": "2026-12-18 23:40",
-    "spent": 13,
-    "queue_posts": 9,
+    "last_run": "2026-12-19 00:11",
+    "spent": 0,
+    "queue_posts": 7,
     "bank_posts": 0
   },
   "posting_pause": false,
