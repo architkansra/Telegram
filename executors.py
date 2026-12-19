@@ -1550,6 +1550,9 @@ async def _put_contents(path: str, content: str) -> bool:
     body = {"message": f"site update: {path}", "content": encoded, "branch": config.GITHUB_BRANCH}
     try:
         async with httpx.AsyncClient(timeout=60) as client:
+            current = await client.get(f"{url}?ref={config.GITHUB_BRANCH}", headers=headers)
+            if current.status_code == 200:
+                body["sha"] = current.json()["sha"]
             response = await client.put(url, headers=headers, json=body)
             if response.status_code == 422:
                 sha = await client.get(f"{url}?ref={config.GITHUB_BRANCH}", headers=headers)

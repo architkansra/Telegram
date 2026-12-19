@@ -130,6 +130,9 @@ async def instant_commit() -> int:
     isliye joined.jsonl / state.json / rules kabhi repo me pahunchi hi nahi.
     """
     try:
+        import hashlib
+        import json
+
         import executors
 
         files = {STATE_PATH: ""}
@@ -141,16 +144,32 @@ async def instant_commit() -> int:
             path = os.path.join(RULES_DIR, name)
             if os.path.isfile(path):
                 files[path] = ""
+        cache_path = os.path.join(config.STATE_DIR, "campaign_radar_commit_cache.json")
+        try:
+            with open(cache_path, encoding="utf-8") as handle:
+                cache = json.load(handle)
+        except (OSError, ValueError):
+            cache = {}
         committed = 0
         for path in files:
             try:
                 with open(path, encoding="utf-8") as handle:
                     content = handle.read()
                 rel = os.path.relpath(path, os.path.dirname(config.STATE_DIR)).replace(os.sep, "/")
+                digest = hashlib.sha256(content.encode()).hexdigest()
+                if cache.get(rel) == digest:
+                    continue
                 if await executors.commit_site_file(rel, content):
+                    cache[rel] = digest
                     committed += 1
             except Exception:
                 continue
+        try:
+            os.makedirs(config.STATE_DIR, exist_ok=True)
+            with open(cache_path, "w", encoding="utf-8") as handle:
+                json.dump(cache, handle)
+        except OSError:
+            pass
         return committed
     except Exception:
         return 0

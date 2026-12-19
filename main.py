@@ -1800,7 +1800,7 @@ async def run_once() -> None:
                 errorbox.record_error("pages", f"mid-run state commit fail: {type(exc).__name__}: {str(exc)[:120]}")
     state["last_commit"] = os.getenv("GITHUB_SHA", state.get("last_commit"))
 
-    state["update_offset"] = max(offset, _LIVE_OFFSET or 0)
+    state["update_offset"] = max(offset or 0, _LIVE_OFFSET or 0)
     state["pending"] = [
         proposal.to_dict()
         for proposal in (approval_queue.get(pid) for pid in approval_queue.pending_ids())
