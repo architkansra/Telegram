@@ -1,35 +1,3 @@
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Insight: Young people fear AI is taking their jobs. Mounting) - post BLOCK", "ts": "2026-12-19T09:59:13Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Insight: Young people fear AI is taking their jobs", "ts": "2026-12-19T09:59:13Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T09:59:13Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T09:59:23Z"}
-{"type": "emergency_bank", "id": "pinterest", "work": "pinterest", "detail": "brains down - emergency bank se post: Earning motivation design (posting nahi rukegi)", "ts": "2026-12-19T09:59:43Z"}
-{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Earning motivation design", "ts": "2026-12-19T09:59:43Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Leading Google AI researcher resigns, warning of ‘", "ts": "2026-12-19T09:59:45Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Leading Google AI researcher resigns, warning of ‘", "ts": "2026-12-19T09:59:55Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:00:15Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:00:15Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:00:25Z"}
-{"type": "emergency_bank", "id": "telegraph", "work": "telegraph", "detail": "brains down - emergency bank se post: AI workflows (posting nahi rukegi)", "ts": "2026-12-19T10:00:45Z"}
-{"type": "ready_queue_fill", "id": "telegraph", "work": "telegraph", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): AI workflows", "ts": "2026-12-19T10:00:45Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:00:48Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:00:58Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:01:18Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:01:18Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:01:28Z"}
-{"type": "emergency_bank", "id": "wordpress", "work": "wordpress", "detail": "brains down - emergency bank se post: Creator economy (posting nahi rukegi)", "ts": "2026-12-19T10:01:48Z"}
-{"type": "ready_queue_fill", "id": "wordpress", "work": "wordpress", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Creator economy", "ts": "2026-12-19T10:01:48Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:01:50Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:02:00Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:02:20Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:02:20Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:02:30Z"}
-{"type": "emergency_bank", "id": "bluesky", "work": "bluesky", "detail": "brains down - emergency bank se post: Micro-Automation Tips: Small Scripts, Big Hours Sa (posting nahi rukegi)", "ts": "2026-12-19T10:02:50Z"}
-{"type": "ready_queue_fill", "id": "bluesky", "work": "bluesky", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): Micro-Automation Tips: Small Scripts, Big Hours Sa", "ts": "2026-12-19T10:02:50Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:02:52Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:03:02Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:03:22Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:03:22Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:03:32Z"}
 {"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:03:52Z"}
 {"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:03:52Z"}
 {"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-19T10:04:02Z"}
@@ -398,3 +366,35 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:39:45Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:39:55Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-19T11:40:15Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T11:40:42Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T11:40:42Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T11:40:42Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T11:40:42Z"}
+{"type": "anything_api", "id": "arxiv:listRecent", "work": "arxiv:listRecent", "detail": "fail: ", "ts": "2026-12-19T11:40:46Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:40:50Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:41:00Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:41:20Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:41:30Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:41:50Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:42:00Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:42:20Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:42:30Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:42:50Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:43:00Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:43:20Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:43:30Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:43:50Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:44:00Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:44:20Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:44:30Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:44:50Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:45:00Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:45:20Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:45:30Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:45:50Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:46:00Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:46:20Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:46:30Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:46:50Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Up To 50% Fewer Campus Jobs: How AI Is Quietly Clo", "ts": "2026-12-19T11:47:00Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-19T11:47:20Z"}
