@@ -107,6 +107,10 @@ def current_status() -> dict:
     }
 
 
+def _schedule_alarm_id(brand: str) -> str:
+    return f"schedule-post:{brand}"
+
+
 async def tick(bot=None) -> dict:
     """Har ticker call pe: slot due → post; window ke bahar → prep."""
     import errorbox
@@ -140,8 +144,24 @@ async def tick(bot=None) -> dict:
         return {"action": "idle", "reason": "aaj ke batch ke saare slots done"}
 
     campaign_brand = batch[slots_posted]
+    try:
+        import alarm
+
+        alarm.raise_alarm(
+            _schedule_alarm_id(campaign_brand),
+            f"🚨 POST DUE — {campaign_brand}\nSlot {SLOTS_IST[slots_posted]}:00 IST",
+            interval_min=5,
+        )
+    except Exception:
+        pass
     result = await _post_campaign_clip(campaign_brand, state, bot)
     if result.get("posted"):
+        try:
+            import alarm
+
+            alarm.stop_alarm(_schedule_alarm_id(campaign_brand))
+        except Exception:
+            pass
         state["slots_posted"] = slots_posted + 1
         state.setdefault("posted_today", {})[campaign_brand] = result
         errorbox.record_event(
@@ -240,7 +260,7 @@ async def _post_campaign_clip(brand: str, state: dict, bot=None) -> dict:
         if not clips:
             return {"posted": False, "reason": "clip bana par manifest me nahi mila"}
     clip = clips[-1]
-    slim_clip = {k: clip[k] for k in ("campaign", "out", "last_link", "title", "description", "hashtags") if clip.get(k) is not None}
+    slim_clip = dict(clip)
     posted_ig = False
     try:
         import ig_poster

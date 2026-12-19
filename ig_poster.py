@@ -161,11 +161,15 @@ async def verify() -> dict:
     if result.get("ok", False) or (not result.get("error") and result.get("has_publish")):
         result["ok"] = True
         fresh = await exchange_long_lived()
+        cache = _load_cached()
+        cache["ig_user_id"] = result["ig_user_id"]
+        cache["ig_username"] = result.get("ig_username", "")
         if fresh:
-            cache = _load_cached()
             cache["long_lived"] = fresh
             cache["refreshed"] = datetime.now(timezone.utc).isoformat()
             result["token_source"] = "long-lived-60d" if _save_cached(cache) else "long-lived (cache save fail)"
+        else:
+            _save_cached(cache)
         _report(result)
     else:
         _report(result)

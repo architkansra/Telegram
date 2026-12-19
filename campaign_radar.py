@@ -31,7 +31,7 @@ DIGEST_COOLDOWN_MIN = 180
 MIN_BUDGET_USD = 500.0
 MIN_SEND_SCORE = float(os.getenv("CAMPAIGN_MIN_SCORE", "4.0"))
 MAX_SEND_SCORE = float(os.getenv("CAMPAIGN_MAX_SCORE", "10.0"))
-PUBLIC_VIDEO_DOMAINS = ("youtube.com", "youtu.be", "twitch.tv", "kick.com")
+PUBLIC_VIDEO_DOMAINS = ("youtube.com", "youtu.be", "twitch.tv")
 
 CR_JOIN = "https://contentrewards.com/c/campaigns/{}"
 

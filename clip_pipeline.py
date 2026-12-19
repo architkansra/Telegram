@@ -184,6 +184,10 @@ def make_clip(campaign: dict, video: dict) -> dict | None:
     return {"out": out_path, "caption": caption_path, "cached": False}
 
 
+def _clip_alarm_id(campaign: str, video_id: str) -> str:
+    return f"clip-ready:{campaign}:{video_id}"
+
+
 def ready_clips(limit: int = 10) -> list[dict]:
     out = []
     for m in reversed(_load_manifest()):
@@ -203,6 +207,12 @@ def mark_posted(campaign: str, video_id: str) -> None:
             m["posted_ts"] = datetime.now(timezone.utc).isoformat()
             changed = True
     if changed:
+        try:
+            import alarm
+
+            alarm.stop_alarm(_clip_alarm_id(campaign, video_id))
+        except Exception:
+            pass
         try:
             os.makedirs(STATE_DIR, exist_ok=True)
             with open(MANIFEST_PATH, "w", encoding="utf-8") as handle:
@@ -236,6 +246,7 @@ def run_once(max_clips: int = 1, preferred_brand: str = "") -> dict:
             "video_id": t["video"].get("video_id", ""),
             "title": t["video"].get("title", ""),
             "url": t["video"].get("url", ""),
+            "raw_url": t["video"].get("raw_url", ""),
             "join_url": t["campaign"].get("join_url", ""),
             "platforms": t["campaign"].get("platforms", []),
             "tags": rule_tags,
@@ -251,6 +262,16 @@ def run_once(max_clips: int = 1, preferred_brand: str = "") -> dict:
             import router as router_mod
 
             router_mod.send_lane("clips", f"🎬 CLIP READY — {t['campaign'].get('brand', '?')}: {t['video'].get('title', '')[:60]}", fallback_chat=os.environ.get("CHAT_ID", ""))
+        except Exception:
+            pass
+        try:
+            import alarm
+
+            alarm.raise_alarm(
+                _clip_alarm_id(t["campaign"].get("brand", ""), t["video"].get("video_id", "")),
+                f"🎬 CLIP READY — {t['campaign'].get('brand', '?')}\n{t['video'].get('title', '')}",
+                interval_min=5,
+            )
         except Exception:
             pass
 

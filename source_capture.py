@@ -175,6 +175,41 @@ def _twitch_vods(handle: str) -> list[dict]:
         return []
 
 
+def _youtube_videos(url: str) -> list[dict]:
+    try:
+        import subprocess
+
+        proc = subprocess.run(
+            [
+                "yt-dlp",
+                "--flat-playlist",
+                "--print",
+                "%(id)s\t%(title)s\t%(upload_date)s",
+                "--playlist-items",
+                "1-5",
+                "--no-warnings",
+                url,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        if proc.returncode != 0:
+            return []
+        out = []
+        for line in proc.stdout.splitlines():
+            parts = line.split("\t")
+            if parts and parts[0]:
+                out.append({
+                    "video_id": parts[0],
+                    "title": parts[1] if len(parts) > 1 else "",
+                    "published": parts[2] if len(parts) > 2 else "",
+                })
+        return out
+    except Exception:
+        return []
+
+
 async def run_once() -> dict:
     seen = set()
     for entry in _load_jsonl(VIDEOS_PATH):
@@ -208,6 +243,31 @@ async def run_once() -> dict:
                         "title": vid["title"],
                         "published": vid["published"],
                         "url": f"https://www.youtube.com/watch?v={vid['video_id']}",
+                        "status": "ready",
+                    })
+                    new += 1
+                    per_kind["youtube"] += 1
+            elif "youtube.com/" in low or "youtu.be/" in low:
+                videos = _youtube_videos(url)
+                if not videos:
+                    if url not in seen:
+                        seen.add(url)
+                        _append_video({"ts": _now(), "campaign": brand, "source": url, "kind": "youtube", "status": "unresolved"})
+                    continue
+                for vid in videos:
+                    video_id = vid.get("video_id")
+                    if not video_id or video_id in seen:
+                        continue
+                    seen.add(video_id)
+                    _append_video({
+                        "ts": _now(),
+                        "campaign": brand,
+                        "source": url,
+                        "kind": "youtube",
+                        "video_id": video_id,
+                        "title": vid.get("title", ""),
+                        "published": vid.get("published", ""),
+                        "url": f"https://www.youtube.com/watch?v={video_id}",
                         "status": "ready",
                     })
                     new += 1
