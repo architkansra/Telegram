@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: devto
 
-Updated: 08:57 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 12 | Events: 3 | autofix 0 / manual 2 / escalate 8
+Updated: 02:44 IST | Aaj: 0 posted / 2 failed / 0 draft
+Errors (ledger): 13 | Events: 0 | autofix 0 / manual 2 / escalate 8
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-18T15:54] dev.to publish FAIL (API error) - agli run me retry
-Archive: drafts/devto/2026-12-18-155415-freelancing-with-ai-agents.md
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
 
 - [2026-12-18T19:25] brains ne approve nahi kiya (topic: Frontier AI | How to build your cyber resilience - Deloitte) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -36,24 +31,29 @@ Archive: drafts/devto/2026-12-18-193536-automation-side-hustles.md
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
-- [2026-12-19T00:59] brains ne approve nahi kiya (topic: Who should control the context that powers AI? - Brookings) - post BLOCK
+- [2026-12-19T11:07] brains ne approve nahi kiya (topic: Google unveils Nano Banana 3, its latest AI image generation) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
-- [2026-12-19T00:51] brains ne approve nahi kiya (topic: Who should control the context that powers AI? - Brookings) - post BLOCK
+- [2026-12-19T18:59] brains ne approve nahi kiya (topic: Young people fear AI is taking their jobs. Mounting evidence) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
-- [2026-12-19T02:57] dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'
+- [2026-12-19T19:27] brains ne approve nahi kiya (topic: Inworld AI Releases Realtime STT-1.5: 58 ms Speech-to-Text a) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-19T20:01] dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'
 For more information check: https://developer.mozi
   - wajah (manual): key/secret ya setup chahiye - manager fix nahi kar sakta, over to human/manual
   - heal: agle run me auto-retry
   - manager action: escalated: human/human ko over (report me likha hai)
 
-- [2026-12-19T02:57] dev.to publish FAIL (API error) - agli run me retry
-Archive: drafts/devto/2026-12-19-025746-freelancing-with-ai-agents.md
+- [2026-12-19T20:01] dev.to publish FAIL (API error) - agli run me retry
+Archive: drafts/devto/2026-12-19-200147-ai-tools-for-passive-income.md
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
