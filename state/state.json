@@ -32,12 +32,21 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Expanding our safeguards on AI research - Anthropic",
-    "until": 1797693319.5768259,
+    "topic": "OpenAI at QCon AI NY 2026: How AI Reshapes Organizations - infoq.com",
+    "until": 1797727150.5687008,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode"
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress",
+      "bluesky",
+      "medium",
+      "mastodon",
+      "nostr",
+      "buttondown",
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
@@ -73,10 +82,10 @@
     "saas-firm-savitar-raises-45m-for-energy-and-utilities-ai-pla": 1797667280.0757496
   },
   "warmup": {
-    "last_run": "2026-12-19 09:27",
-    "spent": 3,
-    "queue_posts": 0,
-    "bank_posts": 6
+    "last_run": "2026-12-19 18:45",
+    "spent": 13,
+    "queue_posts": 9,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
