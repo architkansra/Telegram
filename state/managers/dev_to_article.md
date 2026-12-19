@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: dev_to_article
 
-Updated: 02:44 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
+Updated: 02:52 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 3 | autofix 0 / manual 0 / escalate 4
 
-## Fails & wajah (5 recent)
-
-- [2026-12-18T14:19] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle dobara try karega
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (4 recent)
 
 - [2026-12-18T16:05] post gate dono baar reject (remake ke baad bhi): Missing concrete detail on trust barrier (incomplete thought ending with "that tells"); No verifiable source for 400K farmer claim despite referencing 
   - wajah (escalate): unknown reason - over to human/manual deep-check
