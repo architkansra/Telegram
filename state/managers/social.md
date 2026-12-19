@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: social
 
-Updated: 02:44 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 2 | Events: 0 | autofix 0 / manual 0 / escalate 2
+Updated: 02:52 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 2 | autofix 0 / manual 0 / escalate 1
 
-## Fails & wajah (2 recent)
-
-- [2026-12-18T14:07] 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: A Year in a Galaxy Far, Far Away... [community]
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agle cycle me fresh topic + fresh draft auto-try hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (1 recent)
 
 - [2026-12-18T17:48] 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Magnolia, a free post-quantum CA operated in Europe
   - wajah (escalate): unknown reason - over to human/manual deep-check
