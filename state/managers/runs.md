@@ -1,11 +1,11 @@
 # 🧑‍💼 MANAGER: runs
 
-Updated: 08:57 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 1 | Events: 1 | autofix 0 / manual 0 / escalate 1
+Updated: 02:44 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
 
-- [2026-12-19T02:53] heartbeat gap 4h - beech ke runs miss/cancel hue
+- [2026-12-19T20:36] heartbeat gap 2h - beech ke runs miss/cancel hue
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Actions queue/limits check karo
   - manager action: escalated: human deep-check pending
