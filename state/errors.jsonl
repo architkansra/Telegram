@@ -1,5 +1,3 @@
-{"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:26:44Z"}
-{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:27:14Z"}
 {"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:27:44Z"}
 {"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:28:14Z"}
 {"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:28:44Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-19T07:26:57Z"}
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-19T07:28:43Z"}
 {"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Insight: Young people fear AI is taking their jobs. Mounting) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T07:28:49Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-19T07:55:23Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-19T07:55:23Z"}
