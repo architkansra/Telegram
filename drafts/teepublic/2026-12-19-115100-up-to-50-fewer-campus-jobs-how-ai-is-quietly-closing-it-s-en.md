@@ -1,0 +1,1 @@
+batch designs: Up To 50% Fewer Campus Jobs: How AI Is Quietly Closing IT's  | AI, deep tech and quantum technology to drive next industria | Anthropic's Rattle Language | Expanding our safeguards on AI research
