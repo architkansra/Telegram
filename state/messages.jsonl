@@ -1,3 +1,128 @@
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:15:45Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:15:55Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:16:15Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:16:25Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:16:45Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:16:55Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:17:15Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:17:25Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:17:46Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:17:56Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:18:16Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:18:26Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:18:46Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:18:56Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:19:16Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:19:26Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:19:46Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:19:56Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:20:17Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:20:27Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:20:47Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:20:57Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 14, bank total 0", "ts": "2026-12-18T21:21:17Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T21:21:14Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T21:21:14Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:21:15Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:21:15Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:21:27Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:21:37Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:21:58Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:22:08Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:22:28Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:22:39Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:22:59Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:23:10Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:23:30Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:23:41Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:24:01Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:24:12Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:24:32Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:24:43Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:25:03Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:25:14Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:25:34Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:25:44Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:26:05Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:26:15Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:26:36Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:26:47Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:27:07Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:27:18Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:27:38Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:27:48Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 14, bank total 0", "ts": "2026-12-18T21:28:09Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T21:28:39Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T21:28:39Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:28:39Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:28:40Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:28:54Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:29:04Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T21:29:56Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:30:49Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:32:07Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:34:08Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:34:38Z"}
+{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T21:34:38Z"}
+{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation side hustles", "ts": "2026-12-18T21:34:38Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:36:03Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:36:57Z"}
+{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T21:36:57Z"}
+{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Freelancing with AI agents", "ts": "2026-12-18T21:36:57Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:38:38Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T21:41:38Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Staying in the loop: Measuring human oversight of agent-medi) - post BLOCK", "ts": "2026-12-18T21:44:53Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:44:53Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-18T21:45:58Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T21:46:46Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: What Will Happen in AI in 2027? Eight Predictions from Stanf) - post BLOCK", "ts": "2026-12-18T21:47:10Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): What Will Happen in AI in 2027? Eight Predictions ", "ts": "2026-12-18T21:47:10Z"}
+{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-18T21:48:14Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T21:49:14Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T21:49:24Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 4/40, queue total 10, bank total 0", "ts": "2026-12-18T21:49:45Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T21:50:12Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T21:50:12Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:50:12Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:50:12Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:50:26Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:50:36Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:50:56Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:51:06Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:51:26Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:51:36Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:51:57Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:52:07Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:52:27Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:52:37Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:52:58Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:53:08Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:53:28Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:53:38Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:53:59Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:54:09Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:54:29Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:54:39Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:54:59Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:55:09Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:55:30Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:55:40Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:56:00Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:56:10Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:56:31Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:56:41Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T21:57:01Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T21:57:27Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T21:57:27Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:57:27Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:57:27Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:57:42Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:57:52Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:58:12Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:58:22Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:58:42Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:58:52Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:59:12Z"}
 {"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:59:22Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:59:42Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:59:52Z"}
@@ -398,3 +523,60 @@
 {"type": "button", "id": "20d56579-a0c2-46dd-96d3-3f68df810602", "work": "20d56579-a0c2-46dd-96d3-3f68df810602", "detail": "crskip dabaya gaya", "ts": "2026-12-18T23:50:09Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-18T23:52:06Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1232 chars, full 12101 archived)", "ts": "2026-12-18T23:52:09Z"}
+{"type": "pace_behind", "id": "2026-12-18", "work": "2026-12-18", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 0/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me ", "ts": "2026-12-18T23:52:17Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T23:52:24Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-18T23:52:24Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-18T23:52:24Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 20 bade-budget", "ts": "2026-12-18T23:52:25Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 1 naye videos ready, kind={'youtube': 1, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T23:53:10Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T23:53:11Z"}
+{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: garbled - Published raw Telegram embed script instead of actual post content — viewers see code, not the m", "ts": "2026-12-18T23:53:12Z"}
+{"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "repeat-flag auto-delete: deleted @saanchitagents/73", "ts": "2026-12-18T23:53:26Z"}
+{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/AI-workflows-12-18-5", "ts": "2026-12-18T23:53:30Z"}
+{"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "matching full article nahi mila - repair skip", "ts": "2026-12-18T23:53:30Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "46 state files flush (R251 throttle)", "ts": "2026-12-18T23:55:18Z"}
+{"type": "pace_behind", "id": "2026-12-18", "work": "2026-12-18", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 0/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me ", "ts": "2026-12-18T23:55:18Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T23:55:25Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-18T23:55:25Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 20 bade-budget", "ts": "2026-12-18T23:55:26Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T23:55:29Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T23:55:30Z"}
+{"type": "manager_escalate", "id": "github_sponsors", "work": "github_sponsors", "detail": "unknown fail: live manager: off_topic - Post discusses OpenAI AI research oversight metrics and workflows, unrelated to GitHub Sponsor", "ts": "2026-12-18T23:55:31Z"}
+{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/Staying-in-the-loop-Measuring-human-overs", "ts": "2026-12-18T23:55:42Z"}
+{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "47 state files flush (R251 throttle)", "ts": "2026-12-18T23:57:31Z"}
+{"type": "pace_behind", "id": "2026-12-18", "work": "2026-12-18", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 0/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me ", "ts": "2026-12-18T23:57:32Z"}
+{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T23:57:38Z"}
+{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-18T23:57:38Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-18T23:57:38Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 20 bade-budget", "ts": "2026-12-18T23:57:39Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T23:57:43Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T23:57:44Z"}
+{"type": "manager_escalate", "id": "github_sponsors", "work": "github_sponsors", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at step 5 of workflow — incomplete content", "ts": "2026-12-18T23:57:44Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T23:40:59Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T23:40:59Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T23:41:00Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T23:41:00Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Staying in the loop: Measuring human oversight of  - 6h window, sab content works isko use karenge", "ts": "2026-12-18T23:41:13Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:41:48Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T23:46:46Z"}
+{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T23:48:59Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:50:01Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-18T23:54:33Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T23:54:33Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:55:32Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: Staying in the loop: Measuring human oversight of agent-medi) - post BLOCK", "ts": "2026-12-18T23:56:05Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T23:56:05Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T23:56:05Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: AI in finance—guidance from DHL Supply Chain - Ora - 6h window, sab content works isko use karenge", "ts": "2026-12-18T23:56:05Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:57:00Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: AI in finance—guidance from DHL Supply Chain - Oracle Blogs) - post BLOCK", "ts": "2026-12-18T23:57:15Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T23:57:15Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T23:57:15Z"}
+{"type": "bank_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "evergreen draft gate pass nahi hua - freezer skip: Online earning basics", "ts": "2026-12-18T23:58:12Z"}
+{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: Who should control the context that powers AI? - B - 6h window, sab content works isko use karenge", "ts": "2026-12-18T23:58:12Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Who should control the context that powers AI? - B", "ts": "2026-12-18T23:59:14Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T00:00:31Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: Who should control the context that powers AI? - Brookings) - post BLOCK", "ts": "2026-12-19T00:01:15Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Who should control the context that powers AI? - B", "ts": "2026-12-19T00:01:15Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Who should control the context that powers AI? - B", "ts": "2026-12-19T00:01:15Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 8, bank total 0", "ts": "2026-12-19T00:01:15Z"}

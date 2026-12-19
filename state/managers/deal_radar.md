@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: deal_radar
 
-Updated: 05:19 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 14 | Events: 0 | autofix 1 / manual 0 / escalate 9
+Updated: 05:23 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 14 | Events: 2 | autofix 1 / manual 0 / escalate 9
 
 ## Fails & wajah (10 recent)
 
