@@ -398,3 +398,5 @@
 {"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-19T04:30:56Z"}
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: British tax agency was hacked and never told 8.5M people the) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T04:30:56Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: The Latest Privacy Nightmare: AI Can Read Shredded Files and) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T05:26:03Z"}
+{"type": "error", "work": "brain", "detail": "nim: HTTP 429", "heal": "", "ts": "2026-12-19T05:35:29Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: The Latest Privacy Nightmare: AI Can Read Shredded Files and) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T05:35:54Z"}
