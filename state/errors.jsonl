@@ -1,9 +1,3 @@
-{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:23:43Z"}
-{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:24:13Z"}
-{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:24:43Z"}
-{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:25:13Z"}
-{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:25:43Z"}
-{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:26:13Z"}
 {"type": "error", "work": "no_draft", "detail": "mastodon: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:26:44Z"}
 {"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:27:14Z"}
 {"type": "error", "work": "no_draft", "detail": "buttondown: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T15:27:44Z"}
@@ -398,3 +392,9 @@
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: GPT‑Live‑1.2 with full-duplex video) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T06:04:36Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Missing concrete, checkable detail (e.g., exact issue number, source link, or verifiable parser code path) for the bugs described; Generic, AI‑style p - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T06:27:09Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Expanding our safeguards on AI research) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T06:55:52Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-19T07:26:55Z"}
+{"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-19T07:26:57Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-19T07:26:57Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-19T07:26:57Z"}
+{"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-19T07:28:43Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Insight: Young people fear AI is taking their jobs. Mounting) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T07:28:49Z"}
