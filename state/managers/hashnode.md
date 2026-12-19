@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 02:44 IST | Aaj: 0 posted / 2 failed / 0 draft
-Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
+Updated: 02:52 IST | Aaj: 0 posted / 2 failed / 0 draft
+Errors (ledger): 9 | Events: 3 | autofix 0 / manual 0 / escalate 9
 
-## Fails & wajah (10 recent)
-
-- [2026-12-18T16:04] Hashnode publish FAIL (API error) - agli run me retry
-Archive: drafts/hashnode/2026-12-18-160438-zero-cost-automation.md
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (9 recent)
 
 - [2026-12-18T15:52] brains ne approve nahi kiya (topic: Self evolving AI in practice: Six emerging enterprise patter) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
