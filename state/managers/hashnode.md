@@ -1,7 +1,7 @@
 # 🧑‍💼 MANAGER: hashnode
 
-Updated: 09:06 IST | Aaj: 0 posted / 1 failed / 0 draft
-Errors (ledger): 12 | Events: 3 | autofix 0 / manual 0 / escalate 10
+Updated: 02:44 IST | Aaj: 0 posted / 2 failed / 0 draft
+Errors (ledger): 11 | Events: 0 | autofix 0 / manual 0 / escalate 10
 
 ## Fails & wajah (10 recent)
 
@@ -35,23 +35,23 @@ Archive: drafts/hashnode/2026-12-18-194602-zero-cost-automation.md
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
-- [2026-12-19T00:11] brains ne approve nahi kiya (topic: Staying in the loop: Measuring human oversight of agent-medi) - post BLOCK
+- [2026-12-19T09:46] brains ne approve nahi kiya (topic: Expanding our safeguards on AI research - Anthropic) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
-- [2026-12-19T00:53] brains ne approve nahi kiya (topic: Why Make an AI Daily Research Brief - Communications of the ) - post BLOCK
+- [2026-12-19T09:59] brains ne approve nahi kiya (topic: Insight: Young people fear AI is taking their jobs. Mounting) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
-- [2026-12-19T03:02] Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id="dpl_6KUWT499Ti
+- [2026-12-19T17:53] Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id="dpl_HuWCsVxeaB
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agle run me auto-retry
   - manager action: escalated: human deep-check pending
 
-- [2026-12-19T03:03] Hashnode publish FAIL (API error) - agli run me retry
-Archive: drafts/hashnode/2026-12-19-030306-developer-productivity-with-ai.md
+- [2026-12-19T17:53] Hashnode publish FAIL (API error) - agli run me retry
+Archive: drafts/hashnode/2026-12-19-175349-developer-productivity-with-ai.md
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
