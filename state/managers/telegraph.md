@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 02:44 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
+Updated: 02:52 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 8 | Events: 4 | autofix 0 / manual 0 / escalate 8
 
-## Fails & wajah (7 recent)
+## Fails & wajah (8 recent)
 
 - [2026-12-18T16:30] live manager: broken - The post title is keyword-stuffed/garbled and the body cuts off mid-sentence at "enabling organizations to", making it incomplete.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -38,5 +38,10 @@ Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 - [2026-12-19T19:57] brains ne approve nahi kiya (topic: ‘Everyone is a target now’: AI-enabled hacks leave cybersecu) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-19T21:16] live manager: broken - The article ends abruptly with an incomplete sentence: "enabling organizations to".
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: Delete the post entirely.
   - manager action: escalated: human deep-check pending
 
