@@ -1,71 +1,40 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income: My 6-Month Experiment
+# AI Tools for Passive Income
 
-When I first heard about AI generating ebook content, I was skeptical. Could machines really create sellable material without constant oversight? I decided to test this systematically rather than jumping in blindly.
+I explore AI tools that let me earn money without constant active work. One setup I use is a combination of OpenAI's API for content generation and a Make.com automation that publishes and monetizes the output.
 
-## My Starting Setup
+## Choose a niche and product  
+I focus on short, SEO‑optimized blog posts that can be monetized through ad networks. The niche is broad enough to avoid saturation but specific enough to attract targeted traffic.
 
-I began with three core tools: Claude for content generation, Canva for design, and Amazon KDP for publishing. The total initial investment was $29 for Canva Pro and $9 for a basic AI writing tool subscription. No fancy equipment needed—I used my existing laptop.
+## Generate content with the API  
+I send a prompt such as “Write a 500‑word article about sustainable home office ideas for freelancers” to the API. In under a minute I receive a polished draft that requires only minor editing. I typically generate 10 articles per week, each costing about $0.02 in API fees.
 
-## The Ebook Approach That Actually Worked
+## Refine and schedule  
+I run each draft through a lightweight grammar checker and add a featured image created with DALL·E. The final version is saved to a Google Sheet via a Zapier webhook.
 
-Instead of trying to write a massive 500-page novel, I focused on 15,000-word guides targeting specific problems. My first successful ebook addressed "Fixing Samsung TV Sound Issues" after spending two hours researching common forum complaints. 
+## Automate publishing  
+A Make.com scenario watches the Google Sheet. When a new row appears, the scenario:  
+1. Posts the article to a WordPress site using the WP REST API.  
+2. Inserts the ad network code block.  
+3. Sends a tweet with a scheduled link using Twitter’s API.
 
-The process:
-1. Prompt Claude with detailed outlines based on problem-solving steps
-2. Generate 3-4 chapter drafts
-3. Edit manually for accuracy (takes 45 minutes)
-4. Design cover in Canva using proven templates
-5. Upload to KDP with proper keywords
+## Monetization  
+The site earns roughly $2 per 1,000 page views. With an average of 5,000 monthly page views per article, the passive revenue per article is about $10. Running 10 articles a week yields approximately $400 per month, covering the API and automation costs and generating net profit.
 
-## Scaling Beyond Books
+## Concrete tools and numbers  
+- OpenAI API (GPT‑4): $0.02 per 1,000 tokens, $10 monthly usage.  
+- DALL·E: $0.015 per image, $5 monthly.  
+- Make.com: free tier for up to 1,000 operations, $9 for additional scenarios.  
+- WordPress hosting: $5 per month.  
+- Total monthly expense: $24.  
+- Estimated monthly passive income: $400.  
+- Net profit: $376.
 
-I expanded to two other income streams using similar principles:
+## One honest limitation  
+The biggest trade‑off is the initial time required to design reliable prompts and test the automation workflow. It can take several days to achieve consistent output quality, and any change in the API’s behavior may break the pipeline, requiring quick adjustments.
 
-**Spreadsheet Templates**: Using Google Sheets and basic AI prompts, I created budget trackers and meal planners. Each sells for $7-12 on Gumroad. The key was solving problems I actually faced—like organizing side hustle income.
+## Why it works  
+Because the AI handles the heavy lifting of writing and image creation, the only ongoing effort is monitoring the automation and making occasional edits. This reduces the need for daily writing sessions while still delivering a steady stream of content that drives ad revenue.
 
-**Social Media Templates**: Canva Plus ($12.99/month) let me create Instagram story templates for small businesses. I sold bundles of 10-15 stories for $15 each.
-
-## Realistic Timeline and Effort
-
-Here's what I won't sugarcoat: initial results were disappointing. First month earned $37 total. By month three, consistent sales reached $200-300 monthly. Six months in, I'm averaging $450 per month with minimal daily involvement.
-
-The catch? I spend 2-3 hours weekly monitoring and updating content. Zero maintenance means zero income—Amazon changes algorithms, competitors flood markets, and stale content dies.
-
-## My Current Workflow Optimization
-
-After five iterations, I've streamlined to this system:
-- Monday: Brainstorm 3 new topics using Google Trends and Reddit research
-- Tuesday-Wednesday: Generate and edit content
-- Thursday: Design and upload
-- Friday: Promote on relevant Facebook groups and Pinterest
-- Weekend: Minimal monitoring
-
-Tools I actually use consistently:
-- **Fireflies.ai** ($10/month) - Records and transcribes brainstorming calls
-- **Grammarly** ($12/month) - Essential for professional quality
-- **KDP Rocket** (one-time $67) - Keyword research tool that pays for itself quickly
-
-## The Hardest Part Nobody Mentions
-
-Balancing AI assistance with human expertise killed my first two attempts. I initially let Claude write technical tutorials without verifying steps myself. Customers reported broken links and outdated information, costing me credibility and refunds.
-
-Now I treat AI as a research assistant, not a replacement. Every piece of content gets my direct input on accuracy, especially for technical topics or financial advice.
-
-## What's Worth Your Time
-
-Not every AI tool creates passive income. I tested dozens that generated nothing. The winners share common traits: they solve specific frustrations, have established marketplaces (Amazon, Etsy, Gumroad), and require minimal ongoing work once published.
-
-My current portfolio includes:
-- 12 ebooks generating $200-400 monthly
-- 8 spreadsheet templates at $150 monthly
-- 3 template bundles contributing $100 monthly
-
-Total monthly revenue: ~$450 with 5-8 hours weekly maintenance.
-
-## The Reality Check
-
-This isn't retirement money yet. I'm not working on it full-time, and results vary dramatically by niche and execution quality. However, I've never had to spend money to maintain these income streams once created. The $200 I make monthly covers my tool subscriptions while requiring less time than a single consulting client.
-
-The limitation I've accepted: these tools work best for informational products, not high-value services. If you need complex customization or relationship-building sales, human involvement remains essential.
+If you are comfortable with a modest upfront setup time, this combination of AI APIs and low‑code automation can create a reliable passive income stream that continues to run even when you are not actively engaged.
