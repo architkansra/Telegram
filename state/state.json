@@ -3,11 +3,11 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797678892.1187289,
-    "social": 1797678892.1187289,
-    "article": 1797678892.1187289,
-    "devto": 1797678892.1187289,
-    "bluesky": 1797678892.1187289,
+    "report": 1797696081.035924,
+    "social": 1797696081.035924,
+    "article": 1797696081.035924,
+    "devto": 1797696081.035924,
+    "bluesky": 1797696081.035924,
     "mastodon": 1797678892.1187289,
     "nostr": 1797678892.1187289,
     "hashnode": 1797678892.1187289,
@@ -24,7 +24,10 @@
     "ads_revenue": 1797680511.3883069,
     "teepublic": 1797680511.3883069,
     "itchio": 1797680511.3883069,
-    "apify": 1797680511.3883069
+    "apify": 1797680511.3883069,
+    "rapidapi": 1797696081.035924,
+    "github_sponsors": 1797696081.035924,
+    "mini_app": 1797696081.035924
   },
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
@@ -50,7 +53,6 @@
   },
   "warmup": {
     "last_run": "2026-12-19 16:00",
-    "last_run": "2026-12-19 16:02",
     "spent": 13,
     "queue_posts": 8,
     "bank_posts": 0
@@ -101,7 +103,8 @@
   "content_hashes": {
     "pinterest": [],
     "devto": [
-      "1ed28731c5624e17"
+      "1ed28731c5624e17",
+      "c29570e5d7da79d7"
     ],
     "hashnode": [
       "58eb837d27368645"
@@ -135,7 +138,8 @@
   "posted_slugs": {
     "pinterest": [],
     "devto": [
-      "automation-side-hustles"
+      "automation-side-hustles",
+      "freelancing-with-ai-agents"
     ],
     "hashnode": [
       "zero-cost-automation"
@@ -178,11 +182,6 @@
     ],
     "devto": [
       {
-        "topic": "Freelancing with AI agents",
-        "content": "# Freelancing with AI agents\n\n# How I Structure a Sustainable Freelance Practice Around AI Agents\n\nI used to spend my mornings scrolling through job boards, pitching clients, and manually tracking deliverables. A couple of years ago, I started experimenting with AI agents to handle the repetitive parts of freelancing\u2014things like initial client vetting, draft generation, and invoice tracking. What began as a time-saving experiment became the backbone of how I run my practice today.\n\n### What an AI agent actually does for me\n\nI don\u2019t treat an AI agent as a replacement for my expertise. Instead, I use it as a force multiplier for tasks that are high-volume but low-judgment. Here\u2019s the workflow I\u2019ve built:\n\n1. **Intake & screening** \u2013 I\u2019ve set up an agent that reads incoming project inquiries, checks budget ranges, and replies with a standardized set of questions. It only flags conversations that meet my minimum criteria (budget over $X, clear scope, reasonable timeline). This cuts my initial response time by roughly 60 percent.\n\n2. **First drafts** \u2013 For content or report-type work, I prompt the agent with a structured outline, my preferred tone, and a few reference links. I then edit, fact-check, and restructure the output. The agent gives me a 80-percent starting point instead of a blank page.\n\n3. **Administrative automation** \u2013 I connect the agent to a spreadsheet via a simple API so that time logs, payment reminders, and follow-up emails happen without me logging into multiple tools each day.\n\nThe specific tools I use have evolved, but the pattern remains the same: define the agent\u2019s boundaries, give it access to the data it needs, and review every output before it reaches a client.\n\n### Concrete numbers from my practice\n\n- **Time saved:** About 12 hours per week on admin and initial client contact, which I redirect toward billable work or skill development.\n- **Response rate:** Inquiries that pass the agent\u2019s screen have a 35-percent higher conversion rate to signed contracts, because they\u2019re pre\u2011qualified.\n- **Output speed:** First drafts come in 40 percent faster than if I started from scratch, without sacrificing the depth clients expect.\n\n### The honest limitation I keep in mind\n\nThe trade-off is that AI agents work best when the task has clear rules and measurable output. Creative strategy, nuanced stakeholder management, and anything that requires deep contextual understanding still need a human in the loop. I\u2019ve learned not to hand off client-facing communication entirely; the agent handles the \u201cwhat\u201d and \u201chow,\u201d but I own the \u201cwhy\u201d and the final relationship.\n\nIf you\u2019re thinking about adding an agent to your freelance setup, start small. Pick one repeatable task\u2014like email triage or proposal drafting\u2014define exactly what success looks like for that task, and build the agent\u2019s prompts around those constraints. The goal isn\u2019t to automate your livelihood; it\u2019s to offload the parts that eat up time without adding value, so you can focus on the work that only you can do.",
-        "slug": "freelancing-with-ai-agents"
-      },
-      {
         "topic": "AI tools for passive income",
         "content": "# AI tools for passive income\n\n# AI-Powered Paths to Passive Income\n\nI\u2019ve spent years testing ways to turn artificial intelligence into a reliable income stream that doesn\u2019t require trading hours for dollars indefinitely. The following tools and workflows have consistently produced returns with minimal ongoing maintenance, and they\u2019re chosen for their ability to function independently once set up.\n\n### 1. AI-Assisted Digital Product Creation\nI use language models to outline, draft, and refine content for printable templates, guides, and stock assets. The process typically looks like this:\n- Define the product niche and audience.\n- Prompt the model to generate a full draft or a detailed outline in the desired format.\n- Edit for brand voice, add specific data points or case studies, and export as PDF, Notion, or Google Doc.\n- Upload to a low-maintenance marketplace (Gumroad, Etsy, or a personal site) with evergreen SEO titles and descriptions.\n\nOne specific workflow that\u2019s worked for me: I prompt the model to generate a 10-chapter productivity guide, then repurpose each chapter into a standalone social media post, an email sequence, and a short video script. This multiplies the initial output without proportional increases in time.\n\n### 2. No-Code Automation Connectors\nPlatforms that link AI outputs to delivery systems have been the biggest lever for true passivity. I set up connections where:\n- A form submission or checkout triggers an AI generation step.\n- The output is formatted, saved to cloud storage, and an automated delivery email is sent.\n- No manual handoff is required.\n\nI\u2019ve used connectors to automatically generate personalized journal prompts after a purchase, or to create custom workout plans on demand. The key is designing the trigger-and-response chain once, then letting it run.\n\n### 3. AI-Generated Code or Script Libraries\nFor those comfortable with a basic technical setup, I\u2019ve built small SaaS-style tools that run entirely on AI-generated backends. Examples include:\n- A URL shortener that rewrites meta descriptions on the fly.\n- A comment generator for niche forums that maintains a consistent voice.\n- A simple web app that converts input text into a specific format (e.g., Markdown to HTML).\n\nThese require an initial setup hour\u2014choosing the platform, wiring the API, and testing edge cases\u2014but once live, they serve visitors 24/7 with no additional input.\n\n### An Honest Limitation\nThe \u201cpassive\u201d label is earned only after a front-loaded period of active work. Every tool or workflow I\u2019ve described required several hours of upfront configuration, testing, and refinement before the income stream became truly hands-off. If you\u2019re looking for income with zero initial effort, these methods won\u2019t match that expectation. The trade-off is that the early work pays off later, but it\u2019s not instantaneous.\n\n### Final Thought\nThe most sustainable approach I\u2019ve found is to treat each AI tool as a building block rather than a magic switch. Start with one product type or automation, master the setup, then replicate the pattern. Over time, the compound effect of several small, self-running systems creates a income landscape that persists without daily oversight.",
         "slug": "ai-tools-for-passive-income"
@@ -221,11 +220,11 @@
   "today": {
     "date": "2026-12-19",
     "counts": {
-      "report": 1,
-      "social": 1,
-      "article": 1,
-      "devto": 1,
-      "bluesky": 1,
+      "report": 2,
+      "social": 2,
+      "article": 2,
+      "devto": 2,
+      "bluesky": 2,
       "mastodon": 1,
       "nostr": 1,
       "hashnode": 1,
@@ -242,7 +241,10 @@
       "ads_revenue": 1,
       "teepublic": 1,
       "itchio": 1,
-      "apify": 1
+      "apify": 1,
+      "rapidapi": 1,
+      "github_sponsors": 1,
+      "mini_app": 1
     },
     "posted": {
       "bluesky": 1,
@@ -250,7 +252,7 @@
       "telegraph": 1
     },
     "failed": {
-      "devto": 1,
+      "devto": 2,
       "hashnode": 1,
       "wordpress": 1
     },
@@ -264,7 +266,7 @@
       "telegraph": "https://telegra.ph/AI-workflows-12-19"
     },
     "last_result_ts": {
-      "devto": "2026-12-19T11:19:30Z",
+      "devto": "2026-12-19T16:05:42Z",
       "bluesky": "2026-12-19T11:22:03Z",
       "hashnode": "2026-12-19T11:29:54Z",
       "telegram_channel": "2026-12-19T11:32:28Z",
@@ -274,6 +276,6 @@
       "teepublic": "2026-12-19T11:51:01Z"
     }
   },
-  "heartbeat": 1797680452.4618084,
+  "heartbeat": 1797696027.6052322,
   "pending_reminders": {}
 }
