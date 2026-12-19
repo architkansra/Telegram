@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 import cr_radar
 
 import config
+import campaign_compliance
 
 STATE_DIR = os.path.join(config.STATE_DIR, "campaign_radar")
 RULES_DIR = os.path.join(STATE_DIR, "rules")
@@ -27,12 +28,10 @@ CLIP_CHAT_PATH = os.path.join(config.STATE_DIR, "clip_chat.json")
 BANNER = "🎬🎬🎬 CLIP FACTORY 🎬🎬🎬"
 DIGEST_MAX = 5
 DIGEST_COOLDOWN_MIN = 180
-MIN_BUDGET_USD = 500.0
 MIN_SEND_SCORE = float(os.getenv("CAMPAIGN_MIN_SCORE", "4.0"))
+MAX_SEND_SCORE = 10.0
 
 CR_JOIN = "https://contentrewards.com/c/campaigns/{}"
-
-INDIA_PAY_SITES = {"content_rewards"}
 
 
 def _norm_cr(camp: dict) -> dict:
@@ -92,12 +91,12 @@ def _save_rules_file(camp: dict) -> str:
             f"- Rate: {camp['rate']} / 1k views\n"
             f"- Budget: ${camp['budget_left']:,.0f} bacha / ${camp['budget_total']:,.0f} total\n"
             f"- Platforms: {plats}\n"
-            f"- India payout: haan ({camp['site']} INDIA_PAY_SITES me hai)\n"
             f"- Category: {camp['category']} | Creators: {camp['creators']}\n"
             f"- Application required: {'haan' if camp['needs_application'] else 'nahi'}\n"
             f"- Recorded: {datetime.now(timezone.utc).isoformat()}\n\n"
             f"## Video sources (description se)\n{srcs}\n\n"
-            f"## Rules (campaign description)\n{camp.get('rules') or '(khaali)'}\n"
+            f"## Rules (campaign description)\n{camp.get('rules') or '(khaali)'}\n\n"
+            f"## Compliance checklist\n{campaign_compliance.checklist(camp)}\n"
         )
         with open(path, "w", encoding="utf-8") as handle:
             handle.write(body)
@@ -175,6 +174,28 @@ def set_clip_chat(chat_id: int, title: str = "") -> None:
         pass
 
 
+def _rate_value(camp: dict) -> float | None:
+    raw = str(camp.get("rate") or "").lstrip("$").strip()
+    match = re.search(r"\d+(?:\.\d+)?", raw)
+    if not match:
+        return None
+    try:
+        return float(match.group())
+    except ValueError:
+        return None
+
+
+def _score_value(camp: dict) -> float:
+    sc = camp.get("_score") or {}
+    raw = sc.get("score") if isinstance(sc, dict) else None
+    if raw is None:
+        raw = camp.get("score", 0)
+    try:
+        return float(raw or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def score_campaign(camp: dict) -> dict:
     """GOLDEN RULES scorer — rate, minimum-risk, budget, competition, platforms, sources.
 
@@ -183,14 +204,8 @@ def score_campaign(camp: dict) -> dict:
     """
     score = 0.0
     reasons = []
-    raw_rate = str(camp.get("rate", "?")).lstrip("$")
-    rate = None
-    try:
-        if raw_rate.replace(".", "", 1).isdigit():
-            rate = float(raw_rate)
-    except Exception:
-        rate = None
-    if rate is None:
+    rate = _rate_value(camp)
+    if rate is None or rate <= 0:
         reasons.append("rate ?")
     elif rate >= 4.0:
         score += 3.0
@@ -257,7 +272,7 @@ def score_campaign(camp: dict) -> dict:
 
 
 def _digest(camps: list[dict], extra: int) -> str:
-    parts = [BANNER, "", f"🎯 CAMPAIGN RADAR — {len(camps)} naye campaign{'s' if len(camps) != 1 else ''} mile", ""]
+    parts = [BANNER, "", f"🎯 CAMPAIGN RADAR — {len(camps)} eligible campaign{'s' if len(camps) != 1 else ''} mile", ""]
     for n, c in enumerate(camps, 1):
         plats = ", ".join(c["platforms"]) or "?"
         sc = c.get("_score") or {}
@@ -309,12 +324,21 @@ def joined_campaigns() -> list[dict]:
         return []
 
 
+def eligible_joined_campaigns() -> list[dict]:
+    return [camp for camp in joined_campaigns() if _eligible(camp)]
+
+
 def handle_button(cid: str, joined: bool) -> str:
     state = _load_state()
     camp = (state.get("recent") or {}).get(cid)
     if not camp:
         return "❌ Ye campaign abhi list me nahi hai — naya digest aane pe wahi dabao"
+    if joined and not _eligible(camp):
+        return "❌ Is campaign ke rules match nahi karte — sirf 1000 views payment + score 4–10 wale campaigns join ho sakte hain"
     if joined:
+        conflicts = campaign_compliance.assessment(camp)["conflicts"]
+        if conflicts:
+            return "❌ " + " | ".join(conflicts)
         seen_joined = {j.get("id") for j in joined_campaigns()}
         if cid not in seen_joined:
             _append_joined({
@@ -342,10 +366,9 @@ def handle_button(cid: str, joined: bool) -> str:
 
 
 def _eligible(camp: dict) -> bool:
-    if (camp.get("budget_left") or 0) < MIN_BUDGET_USD:
-        return False
-    yt_ig = {"instagram", "youtube"}
-    return yt_ig.intersection(p.lower() for p in camp["platforms"]) or not camp["platforms"]
+    rate = _rate_value(camp)
+    score = _score_value(camp)
+    return rate is not None and rate > 0 and MIN_SEND_SCORE <= score <= MAX_SEND_SCORE
 
 
 def _delivery_note(chat: int, kind: str, n: int) -> None:
@@ -388,11 +411,9 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
     seen = state.get("seen") or {}
     last_digest = state.get("last_digest_ts") or ""
     all_new: list[dict] = []
+    fetched: list[dict] = []
     site_status = {}
     for name, adapter in ADAPTERS.items():
-        if name not in INDIA_PAY_SITES:
-            site_status[name] = "skip (india payout supported nahi)"
-            continue
         try:
             camps, err = await adapter()
         except Exception as exc:
@@ -402,6 +423,7 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
             _record(f"{name}: {err}", error=True)
             continue
         site_status[name] = f"{len(camps)} campaigns"
+        fetched.extend(camps)
         for camp in camps:
             if camp["id"] in seen:
                 continue
@@ -414,49 +436,13 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
     all_new.sort(key=lambda c: c.get("budget_left") or 0, reverse=True)
     for camp in all_new:
         _save_rules_file(camp)
-    eligible = [c for c in all_new if _eligible(c)]
-    # R291 JOIN NUDGE: koi naya campaign nahi, par joined bhi ZERO — top recent
-    # campaigns ka reminder digest (live ✅ buttons ke saath) dobara bhejo.
-    # Nudge ALAG timestamp use karta hai (last_nudge_ts) — naye campaigns ka
-    # 180-min cooldown nudge se reset NAHI hota, aur bheje-hue dubara "naye"
-    # nahi bante (seen untouched). ➖ skip kiye hue campaigns nudge me nahi aate.
-    is_nudge = False
-    if not eligible:
-        try:
-            with open(JOINED_PATH, encoding="utf-8") as _fh:
-                _joined = sum(1 for _ln in _fh if _ln.strip())
-        except OSError:
-            _joined = 0
-        skipped_ids = set((state.get("skipped") or {}).keys())
-        _recent = state.get("recent") or {}
-        if _joined == 0 and _recent:
-            picks = []
-            for cid, c in sorted(_recent.items(), key=lambda kv: kv[1].get("score") or 0, reverse=True)[:DIGEST_MAX * 2]:
-                if cid in skipped_ids:
-                    continue
-                if (c.get("score") or 0) < MIN_SEND_SCORE:
-                    continue
-                rc = dict(c, platforms=c.get("platforms") or [])
-                if not _eligible(rc):
-                    continue
-                picks.append(
-                    dict(
-                        rc,
-                        id=cid,
-                        _score={"score": c.get("score"), "verdict": c.get("verdict", "")},
-                    )
-                )
-                if len(picks) >= DIGEST_MAX:
-                    break
-            if picks:
-                eligible = picks
-                is_nudge = True
-    for camp in all_new:
+    for camp in fetched:
         camp["_score"] = score_campaign(camp)
-    eligible = [c for c in eligible if ((c.get("_score") or {}).get("score") or 0) >= MIN_SEND_SCORE]
+    skipped_ids = set((state.get("skipped") or {}).keys())
+    eligible = [c for c in fetched if c["id"] not in skipped_ids and _eligible(c)]
     eligible.sort(key=lambda c: (c["_score"].get("score") or 0, c.get("budget_left") or 0), reverse=True)
     recent = state.get("recent") or {}
-    for camp in all_new:
+    for camp in fetched:
         recent[camp["id"]] = {
             "brand": camp["brand"],
             "title": camp["title"],
@@ -464,10 +450,13 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
             "budget_left": camp["budget_left"],
             "join_url": camp["join_url"],
             "sources": camp["sources"][:3],
+            "rules": camp.get("rules", ""),
+            "platforms": camp.get("platforms") or [],
+            "needs_application": camp.get("needs_application", False),
             "score": camp["_score"]["score"],
             "verdict": camp["_score"]["verdict"],
         }
-    state["recent"] = dict(sorted(recent.items(), key=lambda kv: kv[1].get("budget_left") or 0, reverse=True)[:60])
+    state["recent"] = dict(sorted(recent.items(), key=lambda kv: kv[1].get("budget_left") or 0, reverse=True))
     sent = 0
     clip_chat = get_clip_chat()
     router_chat = None
@@ -480,46 +469,36 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
         router_chat = None
     target_chat = clip_chat or router_chat or chat_id
     if eligible and bot is not None and target_chat:
-        _ref_ts = state.get("last_nudge_ts") if is_nudge else last_digest
         cooldown_ok = True
-        if _ref_ts and not force:
+        if last_digest and not force:
             try:
-                age_min = (datetime.now(timezone.utc) - datetime.fromisoformat(_ref_ts)).total_seconds() / 60
-                cooldown_ok = age_min >= (30 if is_nudge else DIGEST_COOLDOWN_MIN)
+                age_min = (datetime.now(timezone.utc) - datetime.fromisoformat(last_digest)).total_seconds() / 60
+                cooldown_ok = age_min >= DIGEST_COOLDOWN_MIN
             except Exception:
                 cooldown_ok = True
         if cooldown_ok:
-            digest = _digest(eligible[:DIGEST_MAX], max(0, len(eligible) - DIGEST_MAX))
-            if is_nudge:
-                digest = (
-                    "🔁 REMINDER — abhi tak ZERO joins hue. Ye top picks hain: "
-                    "pehle link kholo, site pe JOIN karo, phir wapas aake ✅ dabao.\n\n" + digest
-                )
-            keyboard = _keyboard(eligible[:DIGEST_MAX])
-            try:
-                await bot.send_message(chat_id=target_chat, text=digest, reply_markup=keyboard)
-                sent = len(eligible[:DIGEST_MAX])
-                _delivery_note(target_chat, "NUDGE" if is_nudge else "DIGEST", sent)
-                if is_nudge:
-                    state["last_nudge_ts"] = datetime.now(timezone.utc).isoformat()
-                else:
-                    state["last_digest_ts"] = datetime.now(timezone.utc).isoformat()
-                _record(f"digest bheja → chat {target_chat}: {sent} campaigns ({'NUDGE — joins zero' if is_nudge else 'naye'})")
-            except Exception as exc:
-                _record(f"digest send fail ({target_chat}): {type(exc).__name__}: {str(exc)[:80]}", error=True)
-                # R291d FALLBACK: direct send fail → clips lane se bhejo (route + owner fallback)
+            for start in range(0, len(eligible), DIGEST_MAX):
+                batch = eligible[start:start + DIGEST_MAX]
+                digest = _digest(batch, 0)
+                keyboard = _keyboard(batch)
                 try:
-                    import router as router_mod
+                    await bot.send_message(chat_id=target_chat, text=digest, reply_markup=keyboard)
+                    sent += len(batch)
+                    _delivery_note(target_chat, "DIGEST", len(batch))
+                except Exception as exc:
+                    _record(f"digest send fail ({target_chat}): {type(exc).__name__}: {str(exc)[:80]}", error=True)
+                    try:
+                        import router as router_mod
 
-                    ok_fb = router_mod.send_lane("clips", digest[:4000], fallback_chat=os.environ.get("CHAT_ID", ""))
-                    _delivery_note(target_chat, f"NUDGE-FALLBACK-DM ({target_chat} fail)" if is_nudge else "DIGEST-FALLBACK-DM", sent)
-                    if is_nudge:
-                        state["last_nudge_ts"] = datetime.now(timezone.utc).isoformat()
-                    else:
-                        state["last_digest_ts"] = datetime.now(timezone.utc).isoformat()
-                    _record(f"digest fallback lane se bheja ({sent} campaigns)")
-                except Exception as exc2:
-                    _record(f"fallback bhi fail: {type(exc2).__name__}: {str(exc2)[:80]}", error=True)
+                        router_mod.send_lane("clips", digest[:4000], fallback_chat=os.environ.get("CHAT_ID", ""))
+                        sent += len(batch)
+                        _delivery_note(target_chat, "DIGEST-FALLBACK-DM", len(batch))
+                        _record(f"digest fallback lane se bheja ({len(batch)} campaigns)")
+                    except Exception as exc2:
+                        _record(f"fallback bhi fail: {type(exc2).__name__}: {str(exc2)[:80]}", error=True)
+            if sent:
+                state["last_digest_ts"] = datetime.now(timezone.utc).isoformat()
+                _record(f"digest bheja → chat {target_chat}: {sent} campaigns")
     state["seen"] = seen
     state["last_run"] = datetime.now(timezone.utc).isoformat()
     state["last_new"] = len(all_new)

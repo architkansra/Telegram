@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 import httpx
 
 import config
+import campaign_compliance
 
 GRAPH = "https://graph.facebook.com/v21.0"
 ENC_PATH = os.path.join(config.STATE_DIR, "ig_token.enc")
@@ -237,6 +238,14 @@ async def post_reel(clip: dict) -> bool:
     ig_id = _load_cached().get("ig_user_id") or ""
     video_url = clip.get("raw_url", "")
     caption = open(clip["caption"], encoding="utf-8").read() if clip.get("caption") and os.path.exists(clip["caption"]) else ""
+    caption_errors = campaign_compliance.validate_caption(clip, caption)
+    if caption_errors:
+        errorbox.record_error(
+            "ig_poster",
+            f"caption compliance fail: {'; '.join(caption_errors)}",
+            heal="campaign rules/caption fix karo",
+        )
+        return False
     if not (ig_id and video_url):
         errorbox.record_error("ig_poster", "post skip: ig_user_id ya raw_url missing", heal="pehle verify chalao")
         return False

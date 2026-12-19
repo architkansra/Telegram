@@ -21,11 +21,11 @@ from datetime import datetime, timezone
 import config
 
 import errorbox
+import campaign_compliance
 
 STATE_DIR = os.path.join(config.STATE_DIR, "clip_pipeline")
 MANIFEST_PATH = os.path.join(STATE_DIR, "manifest.jsonl")
 CLIPS_DIR = os.path.join("drafts", "clips")
-DL_SECTION = "00:00:30-00:02:15"
 CLIP_SECONDS = 60
 
 
@@ -58,6 +58,44 @@ def _ffmpeg_bin() -> str:
         return "ffmpeg"
 
 
+def _supports_drawtext() -> bool:
+    try:
+        probe = subprocess.run(
+            [_ffmpeg_bin(), "-hide_banner", "-filters"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        return probe.returncode == 0 and "drawtext" in probe.stdout
+    except Exception:
+        return False
+
+
+def _drawtext_escape(text: str) -> str:
+    return re.sub(r"([\\':,])", r"\\\1", text).replace("\n", " ")
+
+
+def _compliance_drawtext(campaign: dict, video: dict) -> list[str]:
+    if not _supports_drawtext():
+        return []
+    assessed = campaign_compliance.assessment(campaign)
+    filters = [
+        "drawtext=text='#ad':x=90:y=280:fontsize=42:fontcolor=white:box=1:boxcolor=black@0.6:enable='lt(t,4)':expansion=none"
+    ]
+    if assessed["watermark_text"]:
+        watermark = _drawtext_escape(assessed["watermark_text"])
+        filters.append(
+            f"drawtext=text='{watermark}':x=90:y=350:fontsize=30:fontcolor=white:box=1:boxcolor=black@0.4:expansion=none"
+        )
+    hook = " ".join(str(video.get("title") or "").split()[:8])
+    if hook:
+        hook = _drawtext_escape(hook)
+        filters.append(
+            f"drawtext=text='{hook}':x=90:y=420:fontsize=44:fontcolor=white:box=1:boxcolor=black@0.5:enable='lt(t,4)':expansion=none"
+        )
+    return filters
+
+
 def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (text or "campaign").lower()).strip("-")[:40] or "campaign"
 
@@ -68,11 +106,13 @@ def targets() -> list[dict]:
         import campaign_radar
         import source_capture
 
-        joined = campaign_radar.joined_campaigns()
+        joined = campaign_radar.eligible_joined_campaigns()
         vids = [v for v in source_capture.ready_videos(limit=50)]
     except Exception:
         return []
-    manifest = {(m.get("campaign"), m.get("video_id")) for m in _load_manifest()}
+    manifest_entries = _load_manifest()
+    manifest = {(m.get("campaign"), m.get("video_id")) for m in manifest_entries}
+    manifest_video_ids = {m.get("video_id") for m in manifest_entries if m.get("status") in ("ready_to_post", "posted")}
     joined_brands = {j.get("brand", "").lower(): j for j in joined}
     out = []
     for v in vids:
@@ -80,7 +120,7 @@ def targets() -> list[dict]:
         if not j:
             continue
         key = (v.get("campaign"), v.get("video_id"))
-        if key in manifest:
+        if key in manifest or v.get("video_id") in manifest_video_ids:
             continue
         out.append({"campaign": j, "video": v})
     return out
@@ -96,13 +136,41 @@ def make_clip(campaign: dict, video: dict) -> dict | None:
     caption_path = os.path.join(out_dir, f"{vid}.txt")
     if os.path.exists(out_path) and os.path.exists(caption_path):
         return {"out": out_path, "caption": caption_path, "cached": True}
+    title = video.get("title") or vid
+    import re as _re
+
+    rule_tags = _re.findall(r"#\w{2,30}", f"{campaign.get('rules', '')} {campaign.get('description', '')}")
+    extra_tags = " ".join(dict.fromkeys(t.lower() for t in rule_tags))[:200]
+    caption = (
+        f"#ad\n\n"
+        f"{title}\n\n"
+        f"{campaign.get('brand', '')} ke saath clip.\n"
+        "#ad #clipping\n"
+        f"Source: {video.get('url', '')}"
+    )
+    if extra_tags:
+        caption += f"\n{extra_tags}"
+    extras = campaign_compliance.caption_extras(campaign, caption)
+    if extras:
+        caption += f"\n{extras}"
+    caption_errors = campaign_compliance.validate_caption(campaign, caption)
+    if caption_errors:
+        errorbox.record_error(
+            "clip_pipeline",
+            f"caption compliance fail ({vid}): {'; '.join(caption_errors)}",
+            heal="campaign rules/caption fix karo",
+        )
+        return None
+    with open(caption_path, "w", encoding="utf-8") as handle:
+        handle.write(caption)
     tmp = os.path.join(tempfile.gettempdir(), f"dl_{vid}.mp4")
+    section = f"{video.get('clip_start') or '00:00:30'}-{video.get('clip_end') or '00:02:15'}"
     dl_cmd = [
         "yt-dlp",
         "-f",
         "best[height<=720][ext=mp4]/best[height<=720]/best",
         "--download-sections",
-        f"*{DL_SECTION}",
+        f"*{section}",
         "--force-keyframes-at-cuts",
         "-o",
         tmp,
@@ -127,34 +195,38 @@ def make_clip(campaign: dict, video: dict) -> dict | None:
             )
             return None
         tmp = actual
-    cut = subprocess.run(
-        [
-            _ffmpeg_bin(),
-            "-y",
-            "-i",
-            tmp,
-            "-t",
-            str(CLIP_SECONDS),
-            "-vf",
-            "crop='min(iw,ih*9/16)':'min(ih,iw*16/9)',scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-crf",
-            "26",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "96k",
-            "-movflags",
-            "+faststart",
-            out_path,
-        ],
-        capture_output=True,
-        text=True,
-        timeout=300,
-    )
+    base_filter = "crop='min(iw,ih*9/16)':'min(ih,iw*16/9)',scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2"
+    drawtext = _compliance_drawtext(campaign, video)
+    video_filter = base_filter + ("," + ",".join(drawtext) if drawtext else "")
+    cut_cmd = [
+        _ffmpeg_bin(),
+        "-y",
+        "-i",
+        tmp,
+        "-t",
+        str(CLIP_SECONDS),
+        "-vf",
+        video_filter,
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "26",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "96k",
+        "-movflags",
+        "+faststart",
+        out_path,
+    ]
+    cut = subprocess.run(cut_cmd, capture_output=True, text=True, timeout=300)
+    warnings = []
+    if cut.returncode != 0 and drawtext:
+        warnings.append("drawtext fail; on-screen disclosure/hook manually verify karo")
+        cut_cmd[cut_cmd.index("-vf") + 1] = base_filter
+        cut = subprocess.run(cut_cmd, capture_output=True, text=True, timeout=300)
     try:
         os.remove(tmp)
     except OSError:
@@ -166,22 +238,16 @@ def make_clip(campaign: dict, video: dict) -> dict | None:
             heal="agle cycle me dobara try hoga",
         )
         return None
-    title = video.get("title") or vid
-    import re as _re
-
-    rule_tags = _re.findall(r"#\w{2,30}", f"{campaign.get('rules', '')} {campaign.get('description', '')}")
-    extra_tags = " ".join(dict.fromkeys(t.lower() for t in rule_tags))[:200]
-    caption = (
-        f"{title}\n\n"
-        f"{campaign.get('brand', '')} ke saath clip.\n"
-        "#ad #clipping\n"
-        f"Source: {video.get('url', '')}"
-    )
-    if extra_tags:
-        caption += f"\n{extra_tags}"
-    with open(caption_path, "w", encoding="utf-8") as handle:
-        handle.write(caption)
-    return {"out": out_path, "caption": caption_path, "cached": False}
+    clip_errors, clip_warnings = campaign_compliance.validate_clip(campaign, out_path, caption_path)
+    warnings.extend(clip_warnings)
+    if clip_errors:
+        errorbox.record_error(
+            "clip_pipeline",
+            f"clip QA fail ({vid}): {'; '.join(clip_errors)}",
+            heal="clip settings/QA fix karo",
+        )
+        return None
+    return {"out": out_path, "caption": caption_path, "cached": False, "warnings": warnings}
 
 
 def ready_clips(limit: int = 10) -> list[dict]:
@@ -237,8 +303,13 @@ def run_once(max_clips: int = 1, preferred_brand: str = "") -> dict:
             "title": t["video"].get("title", ""),
             "url": t["video"].get("url", ""),
             "join_url": t["campaign"].get("join_url", ""),
+            "rules": t["campaign"].get("rules", ""),
+            "description": t["campaign"].get("description", ""),
+            "rate": t["campaign"].get("rate", ""),
+            "score": t["campaign"].get("score"),
             "platforms": t["campaign"].get("platforms", []),
             "tags": rule_tags,
+            "warnings": result.get("warnings", []),
             "out": result["out"],
             "caption": result["caption"],
             "status": "ready_to_post",

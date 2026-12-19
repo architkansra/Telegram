@@ -68,7 +68,7 @@ def _queue() -> list[dict]:
     try:
         import campaign_radar
 
-        return campaign_radar.joined_campaigns()
+        return campaign_radar.eligible_joined_campaigns()
     except Exception:
         return []
 
