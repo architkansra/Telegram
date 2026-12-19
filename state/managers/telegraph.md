@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 05:25 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 5 | Events: 7 | autofix 0 / manual 0 / escalate 5
+Updated: 08:54 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 0 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (5 recent)
+## Fails & wajah (6 recent)
 
 - [2026-12-18T16:30] live manager: broken - The post title is keyword-stuffed/garbled and the body cuts off mid-sentence at "enabling organizations to", making it incomplete.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -28,5 +28,10 @@ Errors (ledger): 5 | Events: 7 | autofix 0 / manual 0 / escalate 5
 - [2026-12-18T23:53] live manager: broken - The post ends abruptly mid-sentence, indicating it is cut off and incomplete.
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: Complete the sentence and ensure the post ends with a coherent concluding statement.
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-18T23:57] brains ne approve nahi kiya (topic: AI in finance—guidance from DHL Supply Chain - Oracle Blogs) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
