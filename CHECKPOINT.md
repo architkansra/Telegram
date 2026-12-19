@@ -1,5 +1,7 @@
 # CHECKPOINT — Telegram Earning Bot (Project Diary)
 
+> **SAFETY OVERRIDE — state sync:** Ab state commit sirf `state_guard.py` ke fail-closed `validate_tree()` + `sync()` se hoga. Neeche ke purane `autostash`, `-X ours`, `checkout --theirs`, aur scrub/base64 instructions historical hain; unhe follow mat karna. Invalid JSON, JSONL, ya conflict markers mile to commit/push refuse hoga.
+
 ## R291–R299 CLIP FACTORY end-to-end fix (2026-12-18/19) — join→content→post chain khula
 
 **Root-cause chain (har ek live-log se prove hua):**

@@ -61,21 +61,7 @@ jobs:
           ZEN_API_KEY: ${{ secrets.ZEN_API_KEY }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
       - name: Commit prospect state
-        continue-on-error: true
         run: |
           git config user.name "earning-bot"
           git config user.email "action@github.com"
-          for i in 1 2 3 4 5; do
-            git pull --rebase --autostash origin ${{ github.ref_name }} || true
-            git add state/
-            if git diff --cached --quiet; then
-              echo "no prospect changes"
-              break
-            fi
-            git commit -m "prospect state update" || true
-            if git push origin HEAD:${{ github.ref_name }}; then
-              echo "prospect push ok"
-              break
-            fi
-            sleep 5
-          done
+          python3 state_guard.py --branch "${{ github.ref_name }}" --message "prospect state update" state/

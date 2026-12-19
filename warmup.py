@@ -12,37 +12,29 @@ AUTOCOMMIT = os.getenv("WARMUP_AUTOCOMMIT", "1") != "0"
 
 
 def _autocommit(reason: str) -> None:
-    """R239-REMEDY: har work ke baad turant push — run cancel/kill ho to bhi progress bacha rahe."""
-    import subprocess
-
     if not AUTOCOMMIT:
         return
     try:
+        import config
+        import errorbox
         import state_guard
 
-        state_guard.scrub_all()
-        subprocess.run(
-            ["git", "add", "state/", "bank/"],
-            check=False, capture_output=True, timeout=30,
+        branch = getattr(config, "GITHUB_BRANCH", "main")
+        result = state_guard.sync(branch, ("state/", "bank/"), f"warmup autocommit: {reason}")
+        if result:
+            errorbox.record_error(
+                "state_sync",
+                f"warmup sync failed: {reason}",
+                heal="manual rebase resolution zaroori",
+            )
+    except Exception as exc:
+        import errorbox
+
+        errorbox.record_error(
+            "state_sync",
+            f"warmup sync exception: {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agli run me retry",
         )
-        r = subprocess.run(
-            ["git", "commit", "-m", f"warmup autocommit: {reason}"],
-            check=False, capture_output=True, timeout=30,
-        )
-        if r.returncode == 0:
-            for _ in range(3):
-                p = subprocess.run(
-                    ["git", "push", "origin", "HEAD"],
-                    check=False, capture_output=True, timeout=60,
-                )
-                if p.returncode == 0:
-                    break
-                subprocess.run(
-                    ["git", "pull", "--rebase", "--autostash", "origin", "main"],
-                    check=False, capture_output=True, timeout=60,
-                )
-    except Exception:
-        pass
 
 
 

@@ -97,14 +97,7 @@ jobs:
         run: |
           git config user.name "earning-bot"
           git config user.email "action@github.com"
-          git pull --rebase --autostash origin main || true
-          git add state/ bank/ 2>/dev/null || git add state/
-          if git diff --cached --quiet; then
-            echo "no post changes"
-          else
-            git commit -m "poster state update" || true
-            git push origin HEAD:main || true
-          fi
+          python3 state_guard.py --branch "main" --message "poster state update" state/ bank/
       - name: Self-chain
         if: always()
         env:
