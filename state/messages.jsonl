@@ -1,3 +1,42 @@
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: ‘Everyone is a target now’: AI-enabled hacks leave cybersecu) - post BLOCK", "ts": "2026-12-19T19:57:51Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): ‘Everyone is a target now’: AI-enabled hacks leave", "ts": "2026-12-19T19:57:51Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T19:57:51Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T19:58:01Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T19:58:21Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T19:58:31Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T19:58:51Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T19:59:01Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T19:59:21Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T19:59:31Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T19:59:51Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:00:01Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:00:21Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:00:31Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:00:51Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:01:01Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:01:21Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:01:31Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:01:51Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:02:01Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T20:02:21Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T20:10:00Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T20:10:00Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T20:10:00Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T20:10:00Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:10:09Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:10:19Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:10:39Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:10:49Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:11:09Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:11:19Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:11:39Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:11:49Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:12:09Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:12:19Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:12:39Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:12:49Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:13:09Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:13:19Z"}
 {"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:13:39Z"}
 {"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:13:49Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Being smart with AI - The Hindu", "ts": "2026-12-19T20:14:09Z"}
@@ -398,3 +437,256 @@
 {"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "10 pending items remind kiye", "ts": "2026-12-19T21:21:51Z"}
 {"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-19T21:21:54Z"}
 {"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1192 chars, full 11570 archived)", "ts": "2026-12-19T21:21:59Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T20:30:55Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T20:30:55Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T20:30:55Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T20:30:55Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:31:08Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:31:18Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:31:38Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:31:48Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:32:08Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:32:18Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:32:38Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:32:48Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:33:08Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:33:18Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:33:38Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:33:48Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:34:08Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:34:18Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:34:38Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:34:48Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:35:08Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:35:18Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:35:38Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:35:48Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:36:08Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:36:18Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:36:39Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:36:49Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:37:09Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T20:37:19Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T20:37:39Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T20:38:05Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T20:38:05Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T20:38:05Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T20:38:05Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:38:13Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:38:23Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:38:43Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:38:53Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:39:13Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:39:23Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:39:43Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:39:53Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:40:13Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:40:23Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:40:43Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:40:53Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:41:13Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:41:23Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:41:43Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:41:53Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:42:13Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:42:23Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:42:43Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:42:53Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:43:13Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:43:23Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:43:43Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:43:53Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:44:13Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:44:23Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T20:44:43Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T20:45:09Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T20:45:09Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T20:45:09Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T20:45:09Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:45:17Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:45:27Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:45:47Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:45:57Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:46:17Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:46:27Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:46:47Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:46:57Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:47:17Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:47:27Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:47:47Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:47:57Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:48:17Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:48:27Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:48:47Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:48:57Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:49:17Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:49:27Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:49:47Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:49:57Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:50:17Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:50:27Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:50:47Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:50:57Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:51:17Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:51:27Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T20:51:47Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T20:52:13Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T20:52:13Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T20:52:13Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T20:52:13Z"}
+{"type": "anything_api", "id": "hacker-news:search", "work": "hacker-news:search", "detail": "fail: no json: ", "ts": "2026-12-19T20:52:18Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:52:21Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:52:31Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:52:51Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:53:01Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:53:21Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:53:31Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:53:51Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:54:01Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:54:21Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:54:31Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:54:51Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:55:01Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:55:21Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:55:31Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:55:51Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:56:01Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:56:21Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:56:31Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:56:51Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:57:01Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:57:21Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:57:31Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:57:51Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T20:58:03Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T20:58:25Z"}
+{"type": "post_gate_remake", "id": "affiliate_deal_post", "work": "affiliate_deal_post", "detail": "final gate reject: Missing concrete, checkable details for key claims (e.g., no specific source cited for the $1.2 trillion automation savi - usi waqt remake", "ts": "2026-12-19T20:58:25Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T20:59:16Z"}
+{"type": "polish_empty", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-19T20:59:16Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:59:16Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T20:59:26Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T20:59:46Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T21:00:11Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T21:00:11Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T21:00:11Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T21:00:11Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:00:19Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:00:29Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:00:49Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:00:59Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:01:19Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:01:29Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:01:49Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:01:59Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:02:19Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:02:29Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:02:49Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:02:59Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:03:19Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:03:29Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:03:49Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:03:59Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:04:19Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:04:29Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:04:49Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:04:59Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:05:19Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:05:29Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:05:49Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:05:59Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:06:19Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:06:29Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T21:06:49Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T21:07:15Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T21:07:15Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T21:07:15Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T21:07:15Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:07:26Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:07:36Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:07:56Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:08:06Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:08:26Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:08:36Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:08:56Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:09:06Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:09:26Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:09:36Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:09:56Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:10:06Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:10:26Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:10:36Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:10:56Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:11:06Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:11:26Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:11:36Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:11:56Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:12:06Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:12:26Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:12:36Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:12:56Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:13:06Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:13:26Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:13:36Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T21:13:56Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T21:14:36Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T21:14:36Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T21:14:36Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T21:14:36Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:14:47Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:14:57Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:15:17Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:15:27Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:15:47Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:15:57Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:16:17Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:16:27Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:16:47Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:16:57Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:17:17Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:17:27Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:17:47Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:17:57Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:18:17Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:18:27Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:18:47Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:18:57Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:19:17Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:19:27Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:19:47Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:19:57Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:20:17Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:20:27Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:20:47Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: 2026 AI Predictions Reviewed — AI Limits, New Mode", "ts": "2026-12-19T21:20:57Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T21:21:17Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T21:21:58Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T21:21:58Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T21:21:58Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T21:21:58Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:22:10Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:22:20Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:22:40Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:22:50Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:23:10Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:23:20Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:23:40Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:23:50Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:24:10Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:24:20Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:24:40Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:24:50Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:25:10Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:25:20Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:25:40Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:25:50Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:26:10Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:26:20Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:26:41Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:26:51Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:27:11Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:27:21Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:27:41Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:27:51Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:28:11Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Exclusive | Banks Facing AI-Fueled Cyberattacks Su", "ts": "2026-12-19T21:28:21Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T21:28:41Z"}
