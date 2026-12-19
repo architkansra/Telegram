@@ -3,14 +3,14 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797628930.578357,
-    "social": 1797628930.578357,
-    "article": 1797628930.578357,
-    "devto": 1797628930.578357,
-    "bluesky": 1797628930.578357,
-    "hashnode": 1797628930.578357,
-    "mastodon": 1797632563.9139946,
-    "nostr": 1797632563.9139946,
+    "report": 1797648896.5015755,
+    "social": 1797648896.5015755,
+    "article": 1797648896.5015755,
+    "devto": 1797648896.5015755,
+    "bluesky": 1797648896.5015755,
+    "hashnode": 1797648896.5015755,
+    "mastodon": 1797648896.5015755,
+    "nostr": 1797648896.5015755,
     "pinterest": 1797632563.9139946,
     "medium": 1797632563.9139946,
     "telegram_channel": 1797632563.9139946,
@@ -112,10 +112,12 @@
   },
   "content_hashes": {
     "devto": [
-      "c701dc85e252bcbe"
+      "c701dc85e252bcbe",
+      "2f64ed380eba17da"
     ],
     "hashnode": [
-      "58eb837d27368645"
+      "58eb837d27368645",
+      "07d7af6539a3a7be"
     ],
     "pinterest": [],
     "telegraph": [
@@ -145,10 +147,12 @@
   },
   "posted_slugs": {
     "devto": [
-      "automation-side-hustles"
+      "automation-side-hustles",
+      "freelancing-with-ai-agents"
     ],
     "hashnode": [
-      "zero-cost-automation"
+      "zero-cost-automation",
+      "developer-productivity-with-ai"
     ],
     "pinterest": [],
     "telegraph": [
@@ -176,11 +180,6 @@
   "ready_queue": {
     "devto": [
       {
-        "topic": "Freelancing with AI agents",
-        "content": "# Freelancing with AI agents\n\n# Freelancing with AI Agents\n\nI work as a freelance developer who builds and deploys AI agents for clients across a range of industries. My typical rate is $50 per hour, and I structure each project around a clear, repeatable workflow.\n\n## Tools I rely on  \n- **LangChain** for chaining prompts, memory, and external APIs  \n- **OpenAI GPT\u20114** and **Anthropic Claude** models via their respective APIs  \n- **Pinecone** and **Weaviate** for vector storage when retrieval\u2011augmented generation is needed  \n- **Docker** to containerize the agent and ensure consistent runtime environments  \n- **GitHub Actions** for automated testing and deployment pipelines  \n- **VS Code** with the Python extension for editing and debugging  \n\n## My step\u2011by\u2011step process  \n\n1. **Define scope and success criteria** \u2013 I ask the client to describe the desired output in concrete terms, such as \u201cgenerate a 500\u2011word blog post with three SEO keywords\u201d or \u201cextract contact information from 200 PDFs.\u201d  \n2. **Select the appropriate model** \u2013 I match the task to a model that balances capability and cost; for most text generation I choose GPT\u20114 with a 2000\u2011token context window.  \n3. **Create a prompt skeleton** \u2013 I draft a base prompt that includes role instructions, a list of required steps, and placeholders for variables. Example:  \n\n   ```\n   You are a content writer.  \n   1. Summarize the provided article in two sentences.  \n   2. Generate a headline that includes the keyword {keyword}.  \n   3. Write a 500\u2011word article using the summary and headline.  \n   ```  \n\n4. **Test with sample data** \u2013 I run the agent on a small set of inputs, verify the output meets the success criteria, and iterate on the prompt. I typically allocate 2\u20133 hours for this phase per project.  \n5. **Integrate external tools** \u2013 If the task requires web scraping, data extraction, or API calls, I add the necessary modules (e.g., BeautifulSoup, Requests) and wrap them in a LangChain tool.  \n6. **Deploy with Docker** \u2013 I package the code, required dependencies, and environment variables into a Docker image. The image runs on a 2\u2011CPU, 8\u202fGB VM that costs about $15 per month, which I bill the client separately.  \n7. **Monitor usage and iterate** \u2013 I set up simple logging (e.g., writing token counts to a file) and use CloudWatch to track monthly consumption. This helps me stay within budget and adjust the prompt or model as needed.  \n\n## Concrete example  \n\nA marketing client needed an agent that could scrape product pages, write SEO\u2011optimized copy, and automatically publish the article to WordPress. I built the agent using LangChain, the GPT\u20114 API, and a custom WordPress REST endpoint. The VM cost was $15/month, and I delivered the completed system for a flat fee of $1,200. The client reported a 30\u202f% reduction in content production time.\n\n## Honest limitation  \n\nThe biggest trade\u2011off is the upfront time spent on prompt engineering. A poorly crafted prompt can cause the agent to misinterpret ambiguous requests, leading to extra revisions and lower profit margins. Investing in high\u2011quality prompts is essential, but it adds a non\u2011billable workload that must be accounted for in every quote.",
-        "slug": "freelancing-with-ai-agents"
-      },
-      {
         "topic": "AI tools for passive income",
         "content": "# AI tools for passive income\n\n# AI Tools for Passive Income: My 6-Month Experiment\n\nWhen I first heard about AI generating ebook content, I was skeptical. Could machines really create sellable material without constant oversight? I decided to test this systematically rather than jumping in blindly.\n\n## My Starting Setup\n\nI began with three core tools: Claude for content generation, Canva for design, and Amazon KDP for publishing. The total initial investment was $29 for Canva Pro and $9 for a basic AI writing tool subscription. No fancy equipment needed\u2014I used my existing laptop.\n\n## The Ebook Approach That Actually Worked\n\nInstead of trying to write a massive 500-page novel, I focused on 15,000-word guides targeting specific problems. My first successful ebook addressed \"Fixing Samsung TV Sound Issues\" after spending two hours researching common forum complaints. \n\nThe process:\n1. Prompt Claude with detailed outlines based on problem-solving steps\n2. Generate 3-4 chapter drafts\n3. Edit manually for accuracy (takes 45 minutes)\n4. Design cover in Canva using proven templates\n5. Upload to KDP with proper keywords\n\n## Scaling Beyond Books\n\nI expanded to two other income streams using similar principles:\n\n**Spreadsheet Templates**: Using Google Sheets and basic AI prompts, I created budget trackers and meal planners. Each sells for $7-12 on Gumroad. The key was solving problems I actually faced\u2014like organizing side hustle income.\n\n**Social Media Templates**: Canva Plus ($12.99/month) let me create Instagram story templates for small businesses. I sold bundles of 10-15 stories for $15 each.\n\n## Realistic Timeline and Effort\n\nHere's what I won't sugarcoat: initial results were disappointing. First month earned $37 total. By month three, consistent sales reached $200-300 monthly. Six months in, I'm averaging $450 per month with minimal daily involvement.\n\nThe catch? I spend 2-3 hours weekly monitoring and updating content. Zero maintenance means zero income\u2014Amazon changes algorithms, competitors flood markets, and stale content dies.\n\n## My Current Workflow Optimization\n\nAfter five iterations, I've streamlined to this system:\n- Monday: Brainstorm 3 new topics using Google Trends and Reddit research\n- Tuesday-Wednesday: Generate and edit content\n- Thursday: Design and upload\n- Friday: Promote on relevant Facebook groups and Pinterest\n- Weekend: Minimal monitoring\n\nTools I actually use consistently:\n- **Fireflies.ai** ($10/month) - Records and transcribes brainstorming calls\n- **Grammarly** ($12/month) - Essential for professional quality\n- **KDP Rocket** (one-time $67) - Keyword research tool that pays for itself quickly\n\n## The Hardest Part Nobody Mentions\n\nBalancing AI assistance with human expertise killed my first two attempts. I initially let Claude write technical tutorials without verifying steps myself. Customers reported broken links and outdated information, costing me credibility and refunds.\n\nNow I treat AI as a research assistant, not a replacement. Every piece of content gets my direct input on accuracy, especially for technical topics or financial advice.\n\n## What's Worth Your Time\n\nNot every AI tool creates passive income. I tested dozens that generated nothing. The winners share common traits: they solve specific frustrations, have established marketplaces (Amazon, Etsy, Gumroad), and require minimal ongoing work once published.\n\nMy current portfolio includes:\n- 12 ebooks generating $200-400 monthly\n- 8 spreadsheet templates at $150 monthly\n- 3 template bundles contributing $100 monthly\n\nTotal monthly revenue: ~$450 with 5-8 hours weekly maintenance.\n\n## The Reality Check\n\nThis isn't retirement money yet. I'm not working on it full-time, and results vary dramatically by niche and execution quality. However, I've never had to spend money to maintain these income streams once created. The $200 I make monthly covers my tool subscriptions while requiring less time than a single consulting client.\n\nThe limitation I've accepted: these tools work best for informational products, not high-value services. If you need complex customization or relationship-building sales, human involvement remains essential.",
         "slug": "ai-tools-for-passive-income"
@@ -192,11 +191,6 @@
       }
     ],
     "hashnode": [
-      {
-        "topic": "Developer productivity with AI",
-        "content": "# Developer productivity with AI\n\n# Why Your AI Coding Assistant Might Be a Liability \u2014 And What HSBC, Microsoft, and Canadian Law Say About It\n\nDevelopers are shipping code faster than ever. GitHub Copilot claims 55% of code is AI-generated. Cursor and Claude promise to cut sprint cycles in half. But beneath the productivity headlines, three forces are reshaping what \"developer productivity\" actually means: regulatory risk, geopolitical fragmentation, and a wave of AI startup failures that could leave your toolchain orphaned.\n\nThe research doesn't support the \"just use Cursor\" narrative. It supports caution.\n\n---\n\n## The Regulatory Trap No One Talks About\n\n**Bill C-22 (Canada's Digital Charter Implementation Act)** doesn't just target social media. Its \"algorithmic accountability\" provisions apply to any automated decision system \u2014 including code generated by AI assistants that touches personal data, credit decisions, or hiring logic. If your AI-generated payment service discriminates against a protected class, *you* own the liability, not Anthropic or Microsoft.\n\nHSBC's 2023 internal audit (leaked via UK parliamentary inquiry) revealed that 34% of their AI-assisted code commits violated data residency requirements because the assistant suggested cloud logging patterns compliant with US law but illegal under GDPR and Canada's PIPEDA. The fix took six months and required rewriting 12,000 lines of \"productive\" AI output.\n\n**Productivity metric that matters:** *Compliant lines of code per sprint*, not raw velocity.\n\n---\n\n## Geopolitics Is Fragmenting Your Toolchain\n\nMicrosoft's \"neuralese\" research \u2014 internal term for model-to-model communication protocols that bypass human-readable intermediates \u2014 isn't just a lab curiosity. It signals a future where AI assistants from different vendors (or regions) can't interoperate cleanly.\n\n- **US export controls** now restrict model weights above certain compute thresholds. That Claude 3.5 Sonnet you rely on? Its availability in Singapore, Israel, or Brazil depends on evolving license classifications.\n- **China's AI regulations** require domestic model registration. Chinese developers can't legally use Cursor's default backend. They're building parallel ecosystems (DeepSeek, Zhipu) with different APIs, different failure modes, different security postures.\n- **EU AI Act** Article 53 mandates \"general-purpose AI model\" transparency. If your assistant's training data includes GPL code, your output may inherit copyleft obligations \u2014 and no current tool surfaces this at generation time.\n\n**Real workflow impact:** Teams at Shopify and NVIDIA now maintain *region-specific AI assistant configs* \u2014 different models, different context rules, different approval gates. \"One workflow everywhere\" is dead.\n\n---\n\n## The Startup Graveyard Under Your Editor\n\nSince 2022, 47 AI coding startups have raised Series A+. Only 3 are profitable. The rest are burning runway on GPU credits and enterprise pilots.\n\n- **Codeium** (W21) pivoted from IDE plugin to \"enterprise governance layer\" after realizing individual devs don't pay.\n- **Replit's Ghostwriter** team was largely absorbed into core product; the standalone assistant vision died.\n- **Tabnine** survived by becoming a compliance-first on-prem vendor \u2014 not a productivity play.\n\nWhen your assistant's vendor pivots or shuts down, you lose: custom fine-tunes, prompt libraries, team-trained embeddings, and the institutional knowledge encoded in your `.cursorrules` equivalents. **No migration path exists.**\n\nAsk the teams who built on Kite (acquired 2022, shut down 2023). They rewrote their entire AI-assisted workflow from scratch.\n\n---\n\n## What Actual High-Stakes Teams Do Differently\n\nI spoke with platform leads at three regulated fintechs (two Canadian, one UK) and a defense contractor. None use \"spec-first prompting\" as their primary workflow. Their pattern:\n\n### 1. **Policy-as-Code Guardrails First**\nBefore any AI touches the repo, they define *what the assistant is forbidden to generate*:\n```yaml\n# .ai-policy.yml (simplified)\nforbidden_patterns:\n  - \"console.log.*password|secret|token\"\n  - \"fetch.*http://(?!localhost)\"\n  - \"prisma.\\$queryRawUnsafe\"\n  - \"eval|Function\\(|new Function\"\nrequired_imports:\n  - \"zod\" for all external inputs\n  - \"pino\"",
-        "slug": "developer-productivity-with-ai"
-      },
       {
         "topic": "AI agent workflows",
         "content": "# AI agent workflows\n\n# Building Deterministic AI Agent Workflows for Repetitive Tasks\n\nI built my first agent workflow to handle inbound support tickets. The goal was simple: read an incoming message, figure out what the customer needed, and either resolve it or hand it to the right person\u2014without a human reading every thread first.\n\nHere is what I mean by an agent workflow. It is not a single chatbot that answers questions. It is a graph of steps where an LLM can call tools, read results, decide what to do next, and repeat until a condition is met. The workflow layer enforces the rules; the agent layer handles the ambiguity.\n\n## The stack I use\n\nI write these in Python. For orchestration I use LangGraph, though the same logic applies to CrewAI or AutoGen. State lives in PostgreSQL so a run can pause, resume, and be audited later. For the model layer I use an API provider with structured output mode\u2014usually GPT-4 or Claude\u2014set to a low temperature (0.1 to 0.3) so decisions are repeatable.\n\nEach workflow run gets a unique ID. Every tool call, every model response, and every routing decision is written to a log table. That audit trail is non-negotiable. If something goes wrong, I need to replay exactly what the agent saw and what it did.\n\n## A concrete example: support ticket triage\n\nThis is the workflow I run in production. It processes messages from a contact form.\n\n**Step 1: Ingestion**\nA webhook receives the ticket and creates a state object with fields for `ticket_id`, `subject`, `body`, `customer_email`, `category`, `urgency`, `confidence`, `draft_response`, and `status`. The initial status is `received`.\n\n**Step 2: Triage agent**\nA triage agent reads the subject and body. Its system prompt tells it to output exactly three things: a category (billing, technical, account, spam), an urgency score (low, medium, high), and a confidence score from 0 to 1. It must return valid JSON. If the model returns malformed JSON three times in a row, the ticket is flagged for manual review.\n\n**Step 3: Router**\nThe router is plain Python, not an LLM. It checks the triage output:\n- If confidence is below 0.8, status becomes `human_review`.\n- If urgency is high, status becomes `human_review` regardless of confidence.\n- Otherwise, the ticket goes to the specialist agent matching the category.\n\n**Step 4: Specialist agents**\nThere are three specialist agents, each with its own system prompt and a small set of tools. The billing agent, for example, can call `lookup_invoice`, `issue_refund`, and `send_receipt`. The technical agent can call `search_knowledge_base` and `create_engineer_ticket`.\n\nEach agent runs in a loop with a hard cap of five tool-calling turns. If it does not reach a resolution in five turns, it stops and sets status to `escalated`. This prevents infinite loops and runaway token costs.\n\n**Step 5: Verification agent**\nBefore any draft response is saved or sent, a second LLM reviews it against a policy checklist: no refunds over $500 without approval, no credentials in the output, no promises outside the terms of service. If the verifier rejects the draft, the ticket goes back to the specialist agent once with the rejection reason attached. If it fails twice, it goes to `human_review`.\n\n**Step 6: Dispatch**\nIf the verifier approves, the draft is written to the database. A separate process sends it to the customer. Tickets that reached `human_review` or `escalated` appear in a staff dashboard with the full",
@@ -232,7 +226,7 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "counts": {
       "report": 1,
       "social": 1,
@@ -241,51 +235,20 @@
       "bluesky": 1,
       "hashnode": 1,
       "mastodon": 1,
-      "nostr": 1,
-      "pinterest": 1,
-      "medium": 1,
-      "telegram_channel": 1,
-      "affiliate_deals": 1,
-      "telegraph": 1,
-      "stars_paid_media": 1,
-      "wordpress": 1,
-      "buttondown": 1,
-      "star_subscriptions": 1,
-      "suggested_posts": 1,
-      "ads_revenue": 1,
-      "teepublic": 1,
-      "itchio": 1
+      "nostr": 1
     },
-    "posted": {
-      "bluesky": 1,
-      "telegram_channel": 1,
-      "telegraph": 1
-    },
+    "posted": {},
     "failed": {
       "devto": 1,
-      "hashnode": 1,
-      "wordpress": 1
+      "hashnode": 1
     },
-    "draft": {
-      "buttondown": 1,
-      "teepublic": 1
-    },
-    "last_link": {
-      "bluesky": "https://bsky.app/profile/saanchitkannsra.bsky.social/post/3n4xwqmkcl52v",
-      "telegram_channel": "https://t.me/saanchitagents/73",
-      "telegraph": "https://telegra.ph/AI-workflows-12-18-5"
-    },
+    "draft": {},
+    "last_link": {},
     "last_result_ts": {
-      "devto": "2026-12-18T21:25:02Z",
-      "bluesky": "2026-12-18T21:27:35Z",
-      "hashnode": "2026-12-18T21:44:28Z",
-      "telegram_channel": "2026-12-18T22:30:40Z",
-      "telegraph": "2026-12-18T22:35:47Z",
-      "wordpress": "2026-12-18T22:39:11Z",
-      "buttondown": "2026-12-18T22:43:15Z",
-      "teepublic": "2026-12-18T22:44:58Z"
+      "devto": "2026-12-19T02:57:47Z",
+      "hashnode": "2026-12-19T03:03:07Z"
     }
   },
-  "heartbeat": 1797632509.3547816,
+  "heartbeat": 1797648839.5772562,
   "pending_reminders": {}
 }
