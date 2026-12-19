@@ -398,3 +398,4 @@
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-19T21:35:57Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: UN chief urges talks on global AI safety framework, warns of) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T22:00:49Z"}
 {"type": "error", "work": "brain", "detail": "nim: HTTP 400", "heal": "", "ts": "2026-12-19T22:26:43Z"}
+{"type": "error", "work": "brain", "detail": "nim: HTTP 400", "heal": "", "ts": "2026-12-19T22:28:20Z"}
