@@ -1,39 +1,3 @@
-{"type": "gate_bridge_stop", "id": "hashnode", "work": "hashnode", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-19T03:02:48Z"}
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Developer productivity with AI", "ts": "2026-12-19T03:02:48Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-19-030248-dev", "ts": "2026-12-19T03:02:50Z"}
-{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-19-030255-dev", "ts": "2026-12-19T03:02:56Z"}
-{"type": "message", "id": "261219-030307-6841", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Hashnode article: Developer productivity with AI", "ok": true, "detail": "", "ts": "2026-12-19T03:03:08Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T03:03:08Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T03:03:18Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T03:03:38Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:03:38Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:03:48Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T03:04:08Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: British tax agency was hacked and never told 8.5M ", "ts": "2026-12-19T03:04:08Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: British tax agency was hacked and never told 8.5M ", "ts": "2026-12-19T03:04:18Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T03:04:38Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T03:04:38Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T03:04:48Z"}
-{"type": "gate_bridge", "id": "mastodon", "work": "mastodon", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T03:05:08Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: ऑस्ट्रेलिया राष्ट्रीय क्रिकेट टीम", "ts": "2026-12-19T03:05:08Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: ऑस्ट्रेलिया राष्ट्रीय क्रिकेट टीम", "ts": "2026-12-19T03:05:18Z"}
-{"type": "gate_bridge_stop", "id": "mastodon", "work": "mastodon", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-19T03:05:38Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T03:05:38Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T03:05:50Z"}
-{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T03:06:58Z"}
-{"type": "post_gate_remake", "id": "nostr_post", "work": "nostr_post", "detail": "final gate reject: {\n  \"verdict\": \"reject\",\n  \"issues\": [\n    \"The - usi waqt remake", "ts": "2026-12-19T03:06:58Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T03:07:19Z"}
-{"type": "polish_empty", "id": "nostr", "work": "nostr", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-19T03:07:19Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T03:07:19Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:07:19Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:07:29Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T03:07:49Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: British tax agency was hacked and never told 8.5M ", "ts": "2026-12-19T03:07:49Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: British tax agency was hacked and never told 8.5M ", "ts": "2026-12-19T03:07:59Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T03:08:19Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T03:08:19Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T03:08:29Z"}
-{"type": "gate_bridge", "id": "nostr", "work": "nostr", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T03:08:49Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: ऑस्ट्रेलिया राष्ट्रीय क्रिकेट टीम", "ts": "2026-12-19T03:08:49Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: ऑस्ट्रेलिया राष्ट्रीय क्रिकेट टीम", "ts": "2026-12-19T03:08:59Z"}
 {"type": "gate_bridge_stop", "id": "nostr", "work": "nostr", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-19T03:09:19Z"}
@@ -398,3 +362,39 @@
 {"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:10:47Z"}
 {"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:11:57Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 7, bank total 0", "ts": "2026-12-19T04:12:37Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T04:13:07Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T04:13:07Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T04:13:07Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T04:13:08Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T04:13:50Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:14:35Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:15:30Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:16:34Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:18:41Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:20:26Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T04:21:49Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Why deep work is becoming more important in the age of AI - ) - post BLOCK", "ts": "2026-12-19T04:22:44Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Why deep work is becoming more important in the ag", "ts": "2026-12-19T04:22:44Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:24:04Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:26:14Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T04:27:18Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:27:36Z"}
+{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:27:49Z"}
+{"type": "post_gate_pass", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-19T04:27:49Z"}
+{"type": "ready_queue_fill", "id": "pinterest", "work": "pinterest", "detail": "agle cycle ke liye pre-gated content ready (gates passed, bas post ka wait): GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T04:27:49Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T04:28:23Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:29:06Z"}
+{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:29:56Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: British tax agency was hacked and never told 8.5M people the) - post BLOCK", "ts": "2026-12-19T04:30:56Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): British tax agency was hacked and never told 8.5M ", "ts": "2026-12-19T04:30:56Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T04:30:56Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T04:31:06Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T04:31:26Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T04:31:36Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T04:31:56Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T04:32:06Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T04:32:26Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T04:32:36Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T04:32:56Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T04:33:06Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 6/40, queue total 8, bank total 0", "ts": "2026-12-19T04:33:26Z"}

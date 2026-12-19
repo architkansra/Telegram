@@ -1,8 +1,5 @@
 # AI tools for passive income
 
-<<<<<<< HEAD
-**Building a Steady Stream of Income with AI-Powered Tools**
-===========
 
 As a developer, I've always been fascinated by the potential of artificial intelligence to automate tasks and generate passive income. In this article, I'll share my experiences with various AI tools that can help you build a steady stream of income, without requiring constant monitoring or manual intervention.
 
@@ -131,4 +128,3 @@ Total monthly revenue: ~$450 with 5-8 hours weekly maintenance.
 This isn't retirement money yet. I'm not working on it full-time, and results vary dramatically by niche and execution quality. However, I've never had to spend money to maintain these income streams once created. The $200 I make monthly covers my tool subscriptions while requiring less time than a single consulting client.
 
 The limitation I've accepted: these tools work best for informational products, not high-value services. If you need complex customization or relationship-building sales, human involvement remains essential.
->>>>>>> 5ed896eaf2 (prospect state update)
