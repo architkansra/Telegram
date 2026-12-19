@@ -6,34 +6,26 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Staying in the loop: Measuring human oversight of agent-mediated AI research - OpenAI",
-    "until": 1797695425.1937718,
-    "started_by": "pinterest",
+    "topic": "Leading Google AI researcher resigns, warning of \u2018AI Chernobyl\u2019 and calling for slowdown - The Guardian",
+    "until": 1797698484.2102096,
+    "started_by": "telegraph",
     "used_by": [
-      "pinterest",
-      "devto",
-      "hashnode",
       "telegraph",
-      "wordpress",
-      "bluesky",
-      "medium",
-      "mastodon",
-      "nostr",
-      "buttondown",
-      "telegram_channel"
+      "wordpress"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-19 10:07",
-    "spent": 25,
-    "queue_posts": 13,
-    "bank_posts": 0
+    "last_run": "2026-12-19 10:43",
+    "spent": 9,
+    "queue_posts": 11,
+    "bank_posts": 1
   },
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
     "expanding-our-safeguards-on-ai-research-anthropic": 1797673585.1881506,
-    "insight-young-people-fear-ai-is-taking-their-jobs-mounting-e": 1797674353.700233
+    "insight-young-people-fear-ai-is-taking-their-jobs-mounting-e": 1797674353.700233,
+    "staying-in-the-loop-measuring-human-oversight-of-agent-media": 1797676884.2066572
   },
   "content_bank_used": {
     "pinterest": [
@@ -54,7 +46,8 @@
       "ai-workflows"
     ],
     "wordpress": [
-      "creator-economy"
+      "creator-economy",
+      "agent-pipelines"
     ],
     "bluesky": [
       "micro-automation-tips"
@@ -145,6 +138,11 @@
         "topic": "Creator economy",
         "content": "# Creator economy\n\n# Creator Economy: Building a Sustainable Business Model\n\nCreating a successful creator economy today requires careful planning and strategic execution. The foundation lies in understanding your audience and building a community that values your work while generating income.\n\n## Understanding the Core Principles\n\nA creator economy is not just about monetizing content\u2014it's about building a sustainable business that supports your passion and community. From defining your target audience to choosing the right revenue streams, every decision should serve the long-term health and growth of your platform.\n\n## Building Your Platform\n\nStart by creating a professional website that showcases your work while providing clear calls to action. Consider using platforms like WordPress, Wix, or Squarespace that offer easy integration with e-commerce tools for payment processing. Ensure your site is mobile-friendly and optimized for search engines to maximize visibility.\n\n## Revenue Streams\n\nConsider multiple revenue models: subscription services, memberships, sponsorships, and one-time payments. The key is diversifying your income sources while maintaining transparency with your audience. For example, a creator might offer exclusive content for premium members while maintaining a free tier for basic access.\n\n## Community Engagement\n\nBuilding a loyal community is crucial for long-term success. Encourage fan interaction through forums, social media groups, and live streaming. Foster genuine relationships by responding to comments, offering feedback, and celebrating milestones with your audience.\n\n## Limitations and Trade-offs\n\nOne honest limitation is balancing community needs with financial goals. Creators must prioritize quality content over quantity to maintain audience trust. Platforms and tools can also serve as limitations\u2014using them effectively requires creativity and time management.\n\n## Staying Ethical\n\nAlways focus on providing value to your audience rather than chasing quick profits. Avoid conflicts of interest and ensure your content aligns with your brand values.\n\nA creator economy requires patience, creativity, and ongoing adaptation to changing audience preferences and platform dynamics.",
         "slug": "creator-economy"
+      },
+      {
+        "topic": "Agent pipelines",
+        "content": "# Agent pipelines\n\n# How I Built an Agent Pipeline for Automated Online Earnings\n\nI run three autonomous agents that handle lead qualification, offer generation, and payout tracking without me touching them between deployments. The system accepts an inbound request, runs it through a fixed sequence of language-model agents, and either produces a paid invoice or logs a rejection reason. Everything happens in under two minutes per lead.\n\nHere is how the pipeline is built, what it costs, and where it breaks.\n\n## What an agent pipeline means in practice\n\nAn agent pipeline is a directed graph of LLM-powered agents. Each agent receives input, performs a narrow task, and passes structured output to the next agent. Unlike a single chatbot that tries to do everything, a pipeline splits responsibility so errors are easier to isolate and cheaper to fix.\n\nMy pipeline has four stages:\n\n1. **Intake agent** \u2014 validates the inbound form, checks email format, and scores buyer intent from 1 to 10 based on form answers.\n2. **Research agent** \u2014 queries public WHOIS and social profile data to verify the business exists and estimates company size.\n3. **Offer agent** \u2014 combines the intent score and research data to generate a custom service proposal, calculates a price using a fixed rate card, and renders a PDF.\n4. **Delivery agent** \u2014 sends the proposal via email, creates a Stripe payment link, and writes the record to a database.\n\nIf any stage returns an error or a low confidence score, the pipeline halts and flags the record for manual review. No lead gets an offer unless every agent signs off.\n\n## My exact stack and configuration\n\nI orchestrate the pipeline with n8n. The agents themselves run in Python using LangChain, with OpenAI GPT-4o for generation and GPT-3.5-turbo for classification tasks where cheaper inference is sufficient. State is stored in Supabase so a failed run can be resumed without duplicating work. Payments are handled through Stripe, and email goes through SendGrid.\n\nEach agent receives a strict JSON schema. If the model returns malformed JSON, n8n retries the step twice before moving the record to a dead-letter queue. I keep the system prompt for each agent under 400 tokens to reduce latency and cost.\n\n## The step-by-step flow\n\nA lead submits a short form on my WordPress site. The form posts to an n8n webhook.\n\n**Step 1: Intake.** The first agent reads the form fields. It checks whether the email domain is disposable, whether the budget field contains a number, and whether the problem description contains at least twenty characters. It outputs an intent score. Scores below four are rejected automatically.\n\n**Step 2: Research.** For scores of four or higher, the second agent takes the company website from the form, pulls WHOIS registration data, and checks for a LinkedIn company page. It outputs a legitimacy flag and an estimated employee count range.\n\n**Step 3: Offer.** The third agent merges the intent score, legitimacy flag, and employee range into a pricing formula: base rate plus a multiplier for company size. It writes a one-page proposal in Markdown, converts it to PDF, and generates a Stripe checkout link for the calculated amount.\n\n**Step 4: Delivery.** The final agent emails the PDF and checkout link to the lead, logs the transaction in Supabase, and adds a row to an Airtable base I use for bookkeeping.\n\nThe entire run takes roughly ninety seconds. API costs average about $0.14 per completed pipeline, mostly from the research and offer agents.\n\n## What the numbers look like\n\nOver a sample of five hundred pipeline runs, roughly sixty percent of leads passed intake. Of those, about seventy percent completed research and received an offer. Four percent of offered leads paid the invoice. That works out to roughly one paid customer for every forty",
+        "slug": "agent-pipelines"
       }
     ],
     "bluesky": [
