@@ -1,153 +1,3 @@
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: Lies, Damned Lies, and AI Benchmarks", "ts": "2026-12-19T02:36:12Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Lies, Damned Lies, and AI Benchmarks", "ts": "2026-12-19T02:36:12Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Lies, Damned Lies, and AI Benchmarks", "ts": "2026-12-19T02:36:22Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T02:37:30Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T02:38:36Z"}
-{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: Lies, Damned Lies, and AI Benchmarks) - post BLOCK", "ts": "2026-12-19T02:40:04Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Lies, Damned Lies, and AI Benchmarks", "ts": "2026-12-19T02:40:04Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Lies, Damned Lies, and AI Benchmarks", "ts": "2026-12-19T02:40:04Z"}
-{"type": "campaign_start", "id": "mastodon", "work": "mastodon", "detail": "topic: GPT‑Live‑1.2 with full-duplex video - 6h window, sab content works isko use karenge", "ts": "2026-12-19T02:40:04Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:40:04Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:40:14Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:40:34Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:40:34Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:40:44Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:41:04Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:41:04Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:41:14Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:41:34Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:41:34Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:41:44Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:42:04Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:42:14Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:42:34Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:42:44Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 9, bank total 0", "ts": "2026-12-19T02:43:05Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T02:47:13Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T02:47:13Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T02:47:13Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T02:47:13Z"}
-{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:47:26Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:47:26Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:47:36Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:47:56Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:47:56Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:48:06Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:48:26Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:48:26Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:48:36Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:48:56Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:48:56Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:49:06Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:49:26Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:49:26Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:49:36Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:49:56Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:49:56Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:50:06Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:50:26Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:50:26Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:50:36Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:50:56Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:51:06Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:51:26Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:51:36Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:51:56Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:52:06Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:52:26Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:52:36Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:52:56Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:53:06Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:53:26Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:53:36Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 9, bank total 0", "ts": "2026-12-19T02:53:56Z"}
-{"type": "new_day", "id": "2026-12-19", "work": "2026-12-19", "detail": "naya posting circle shuru - kal ka score: 3 posted, 3 failed", "ts": "2026-12-19T02:53:59Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-19T02:54:06Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $119,949 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,021 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $21,165 bacha, ⁦$1.50–$2⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $16,944 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $16,660 bacha, 2.40/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $14,248 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $12,422 bacha, 0.80/1k, instagram,tiktok", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,023 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $10,014 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $9,305 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $9,066 bacha, 2.25/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $7,967 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,835 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $5,489 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $3,932 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,690 bacha, 1.75/1k, instagram,tiktok,x,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $2,832 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $1,674 bacha, ⁦$0.50–$1⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,390 bacha, 1.50/1k, tiktok", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $1,342 bacha, ⁦$0.50–$1⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-19T02:54:07Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 24 naye, 21 bade-budget", "ts": "2026-12-19T02:54:07Z"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "NUDGE \u2192 chat -1005736439307: 2 campaigns", "ts": "2026-12-19T02:54:08.550013+00:00"}
-{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja → chat -1005736439307: 2 campaigns (NUDGE — joins zero)", "ts": "2026-12-19T02:54:08Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-19T02:54:54Z"}
-{"type": "distill_lessons", "id": "distill", "work": "distill", "detail": "6 gate-pass winners se lessons update (704 chars) — offline brains ko gyan transfer", "ts": "2026-12-19T02:54:54Z"}
-{"type": "tech_brief", "id": "distill", "work": "distill", "detail": "daily tech brief update (454 chars) — offline brains aaj ke tech se aware", "ts": "2026-12-19T02:54:55Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-19T02:54:55Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T02:54:56Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T02:54:56Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T02:54:56Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T02:54:56Z"}
-{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): Freelancing with AI agents", "ts": "2026-12-19T02:54:58Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:54:58Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:55:08Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T02:55:28Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:55:28Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:55:38Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T02:55:58Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: British tax agency was hacked and never told 8.5M ", "ts": "2026-12-19T02:55:58Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: British tax agency was hacked and never told 8.5M ", "ts": "2026-12-19T02:56:08Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T02:56:28Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T02:56:28Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T02:56:38Z"}
-{"type": "gate_bridge", "id": "devto", "work": "devto", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T02:56:58Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: ऑस्ट्रेलिया राष्ट्रीय क्रिकेट टीम", "ts": "2026-12-19T02:56:58Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: ऑस्ट्रेलिया राष्ट्रीय क्रिकेट टीम", "ts": "2026-12-19T02:57:08Z"}
-{"type": "gate_bridge_stop", "id": "devto", "work": "devto", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-19T02:57:28Z"}
-{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Freelancing with AI agents", "ts": "2026-12-19T02:57:28Z"}
-{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-19-025729-freelanc", "ts": "2026-12-19T02:57:30Z"}
-{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-19-025735-freelanc", "ts": "2026-12-19T02:57:36Z"}
-{"type": "message", "id": "261219-025747-3940", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): dev.to article: Freelancing with AI agents", "ok": true, "detail": "", "ts": "2026-12-19T02:57:48Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:57:48Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T02:57:58Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T02:58:18Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:58:18Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T02:58:28Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T02:58:48Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: British tax agency was hacked and never told 8.5M ", "ts": "2026-12-19T02:58:48Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: British tax agency was hacked and never told 8.5M ", "ts": "2026-12-19T02:58:58Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T02:59:18Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T02:59:18Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T02:59:28Z"}
-{"type": "gate_bridge", "id": "bluesky", "work": "bluesky", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T02:59:48Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: ऑस्ट्रेलिया राष्ट्रीय क्रिकेट टीम", "ts": "2026-12-19T02:59:48Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: ऑस्ट्रेलिया राष्ट्रीय क्रिकेट टीम", "ts": "2026-12-19T02:59:58Z"}
-{"type": "gate_bridge_stop", "id": "bluesky", "work": "bluesky", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-19T03:00:18Z"}
-{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): Developer productivity with AI", "ts": "2026-12-19T03:00:18Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T03:00:18Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T03:00:28Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T03:00:48Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:00:48Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:00:58Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T03:01:18Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: British tax agency was hacked and never told 8.5M ", "ts": "2026-12-19T03:01:18Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: British tax agency was hacked and never told 8.5M ", "ts": "2026-12-19T03:01:28Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T03:01:48Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T03:01:48Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T03:01:58Z"}
-{"type": "gate_bridge", "id": "hashnode", "work": "hashnode", "detail": "attempt 4/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-19T03:02:18Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: ऑस्ट्रेलिया राष्ट्रीय क्रिकेट टीम", "ts": "2026-12-19T03:02:18Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: ऑस्ट्रेलिया राष्ट्रीय क्रिकेट टीम", "ts": "2026-12-19T03:02:28Z"}
 {"type": "gate_bridge_stop", "id": "hashnode", "work": "hashnode", "detail": "5 attempts me pass nahi hua - agli cycle fresh (quota bachaya)", "ts": "2026-12-19T03:02:48Z"}
 {"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: Developer productivity with AI", "ts": "2026-12-19T03:02:48Z"}
 {"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-19-030248-dev", "ts": "2026-12-19T03:02:50Z"}
@@ -524,3 +374,27 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:49:49Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:49:59Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 7, bank total 0", "ts": "2026-12-19T03:50:19Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T03:50:49Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T03:50:49Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T03:50:49Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T03:50:49Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:51:06Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:51:16Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:51:36Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:51:46Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:52:07Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:52:17Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T03:52:37Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T03:53:28Z"}
+{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T03:55:28Z"}
+{"type": "last_brain_guard", "id": "nim", "work": "nim", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T03:58:55Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:00:13Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T04:01:23Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:02:41Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:04:03Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:06:22Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T04:08:59Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:09:52Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:10:47Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T04:11:57Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 7, bank total 0", "ts": "2026-12-19T04:12:37Z"}
