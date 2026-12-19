@@ -398,3 +398,41 @@
 {"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T01:02:56Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T01:04:41Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 7, bank total 0", "ts": "2026-12-19T01:07:54Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T00:49:33Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T00:49:34Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T00:49:34Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T00:49:34Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T00:50:30Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: Who should control the context that powers AI? - Brookings) - post BLOCK", "ts": "2026-12-19T00:51:16Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Who should control the context that powers AI? - B", "ts": "2026-12-19T00:51:16Z"}
+{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Freelancing with AI agents", "ts": "2026-12-19T00:52:39Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T00:53:12Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Why Make an AI Daily Research Brief - Communications of the ) - post BLOCK", "ts": "2026-12-19T00:53:57Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Why Make an AI Daily Research Brief - Communicatio", "ts": "2026-12-19T00:53:57Z"}
+{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agent workflows", "ts": "2026-12-19T00:54:59Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T00:55:33Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: Anthropic's Rattle Language) - post BLOCK", "ts": "2026-12-19T00:56:10Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Anthropic's Rattle Language", "ts": "2026-12-19T00:56:10Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Anthropic's Rattle Language", "ts": "2026-12-19T00:56:10Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: Lies, Damned Lies, and AI Benchmarks - 6h window, sab content works isko use karenge", "ts": "2026-12-19T00:56:10Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Lies, Damned Lies, and AI Benchmarks", "ts": "2026-12-19T00:57:08Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Lies, Damned Lies, and AI Benchmarks", "ts": "2026-12-19T00:58:18Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Lies, Damned Lies, and AI Benchmarks", "ts": "2026-12-19T00:59:29Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Lies, Damned Lies, and AI Benchmarks", "ts": "2026-12-19T01:01:00Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Lies, Damned Lies, and AI Benchmarks", "ts": "2026-12-19T01:01:10Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T01:02:15Z"}
+{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: Lies, Damned Lies, and AI Benchmarks) - post BLOCK", "ts": "2026-12-19T01:03:17Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Lies, Damned Lies, and AI Benchmarks", "ts": "2026-12-19T01:03:17Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Lies, Damned Lies, and AI Benchmarks", "ts": "2026-12-19T01:03:17Z"}
+{"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: GPT‑Live‑1.2 with full-duplex video - 6h window, sab content works isko use karenge", "ts": "2026-12-19T01:07:17Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T01:07:31Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: GPT‑Live‑1.2 with full-duplex video) - post BLOCK", "ts": "2026-12-19T01:08:33Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T01:08:33Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): GPT‑Live‑1.2 with full-duplex video", "ts": "2026-12-19T01:08:33Z"}
+{"type": "bank_bake_reject", "id": "bluesky", "work": "bluesky", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents", "ts": "2026-12-19T01:09:07Z"}
+{"type": "campaign_start", "id": "medium", "work": "medium", "detail": "topic: British tax agency was hacked and never told 8.5M  - 6h window, sab content works isko use karenge", "ts": "2026-12-19T01:09:07Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T01:09:25Z"}
+{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: British tax agency was hacked and never told 8.5M people the) - post BLOCK", "ts": "2026-12-19T01:10:48Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: British tax agency was hacked and never told 8.5M ", "ts": "2026-12-19T01:10:48Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): British tax agency was hacked and never told 8.5M ", "ts": "2026-12-19T01:10:48Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 5/40, queue total 9, bank total 0", "ts": "2026-12-19T01:10:48Z"}

@@ -32,21 +32,11 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Anthropic's Rattle Language",
-    "until": 1797656931.660231,
+    "topic": "British tax agency was hacked and never told 8.5M people their data was stolen",
+    "until": 0,
     "started_by": "medium",
     "used_by": [
-      "medium",
-      "mastodon",
-      "nostr",
-      "buttondown",
-      "telegram_channel",
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph",
-      "wordpress",
-      "bluesky"
+      "medium"
     ]
   },
   "topic_blocklist": {
@@ -72,6 +62,17 @@
     "last_run": "2026-12-19 01:07",
     "spent": 0,
     "queue_posts": 7,
+    "who-should-control-the-context-that-powers-ai-brookings": 1797641476.933659,
+    "why-make-an-ai-daily-research-brief-communications-of-the-ac": 1797641637.6151934,
+    "anthropic-s-rattle-language": 1797641770.0437953,
+    "lies-damned-lies-and-ai-benchmarks": 1797642197.6132357,
+    "gpt-live-1-2-with-full-duplex-video": 1797642513.6407473,
+    "british-tax-agency-was-hacked-and-never-told-8-5m-people-the": 1797642648.0707972
+  },
+  "warmup": {
+    "last_run": "2026-12-19 01:10",
+    "spent": 5,
+    "queue_posts": 9,
     "bank_posts": 0
   },
   "posting_pause": false,
