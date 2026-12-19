@@ -1,46 +1,3 @@
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:58:03Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:58:13Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:58:33Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:58:43Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:59:03Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:59:13Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:59:33Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T15:59:43Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:00:03Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:00:13Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:00:33Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:00:43Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:01:03Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:01:13Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:01:33Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:01:43Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:02:03Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:02:13Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T16:02:33Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T16:03:01Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T16:03:01Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T16:03:01Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T16:03:02Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:03:15Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:03:25Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:03:45Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:03:55Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:04:15Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:04:25Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:04:45Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:04:55Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:05:15Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:05:25Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:05:45Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:05:55Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:06:15Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:06:25Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:06:45Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:06:55Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:07:15Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:07:25Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:07:45Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:07:55Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:08:15Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:08:25Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Why is the world fighting over AI chips? - Al Jaze", "ts": "2026-12-19T16:08:45Z"}
@@ -398,3 +355,46 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:23:00Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:23:10Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 7, bank total 0", "ts": "2026-12-19T17:23:30Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T17:23:58Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T17:23:58Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T17:23:58Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T17:23:58Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:24:11Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:24:21Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:24:41Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:24:51Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:25:11Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:25:21Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T17:25:43Z"}
+{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organizations - i) - post BLOCK", "ts": "2026-12-19T17:25:43Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:25:43Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T17:25:43Z"}
+{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: ‘AI Chernobyl’: Google DeepMind researcher Neel Na - 6h window, sab content works isko use karenge", "ts": "2026-12-19T17:25:43Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:25:43Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:25:53Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:26:13Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:26:13Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:26:23Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:26:43Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:26:43Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:26:53Z"}
+{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:27:13Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:27:13Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:27:23Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:27:43Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:27:43Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:27:53Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:28:13Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:28:13Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:28:23Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:28:43Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:28:43Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:28:53Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:29:13Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:29:13Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:29:24Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:29:44Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:29:54Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:30:14Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: ‘AI Chernobyl’: Google DeepMind researcher Neel Na", "ts": "2026-12-19T17:30:24Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 7, bank total 0", "ts": "2026-12-19T17:30:44Z"}

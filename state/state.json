@@ -32,13 +32,10 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "OpenAI at QCon AI NY 2026: How AI Reshapes Organizations - infoq.com",
-    "until": 1797720931.4970844,
-    "started_by": "devto",
+    "topic": "\u2018AI Chernobyl\u2019: Google DeepMind researcher Neel Nanda quits, says \u2018industry doing something very risky\u2019 - ThePrint",
+    "until": 1797722743.7403064,
+    "started_by": "telegraph",
     "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest",
       "telegraph",
       "wordpress",
       "bluesky",
@@ -50,7 +47,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-19 17:23",
+    "last_run": "2026-12-19 17:30",
     "spent": 13,
     "queue_posts": 7,
     "bank_posts": 0
@@ -64,7 +61,8 @@
     "leading-google-ai-researcher-resigns-warning-of-ai-chernobyl": 1797677283.9151723,
     "google-unveils-nano-banana-3-its-latest-ai-image-generation-": 1797678468.768419,
     "anna-s-archive-torrent-swarm-triage": 1797679091.8579404,
-    "why-is-the-world-fighting-over-ai-chips-al-jazeera": 1797697380.928834
+    "why-is-the-world-fighting-over-ai-chips-al-jazeera": 1797697380.928834,
+    "openai-at-qcon-ai-ny-2026-how-ai-reshapes-organizations-info": 1797701143.7354975
   },
   "content_bank_used": {
     "pinterest": [
