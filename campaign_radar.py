@@ -14,6 +14,7 @@ import json
 import os
 import re
 from datetime import datetime, timezone
+from urllib.parse import urlparse
 
 import cr_radar
 
@@ -29,6 +30,8 @@ DIGEST_MAX = 5
 DIGEST_COOLDOWN_MIN = 180
 MIN_BUDGET_USD = 500.0
 MIN_SEND_SCORE = float(os.getenv("CAMPAIGN_MIN_SCORE", "4.0"))
+MAX_SEND_SCORE = float(os.getenv("CAMPAIGN_MAX_SCORE", "10.0"))
+PUBLIC_VIDEO_DOMAINS = ("youtube.com", "youtu.be", "twitch.tv", "kick.com")
 
 CR_JOIN = "https://contentrewards.com/c/campaigns/{}"
 
@@ -341,6 +344,23 @@ def handle_button(cid: str, joined: bool) -> str:
     return f"➖ Skip: {camp['brand']} — agli baar nahi bhejunga"
 
 
+def _has_public_video_link(camp: dict) -> bool:
+    sources = camp.get("sources") or []
+    if isinstance(sources, str):
+        sources = [sources]
+    text = " ".join(str(source) for source in sources)
+    text += " " + str(camp.get("rules") or camp.get("description") or "")
+    for url in re.findall(r"https?://[^\s|)\]]+", text):
+        host = (urlparse(url).hostname or "").lower()
+        if any(host == domain or host.endswith("." + domain) for domain in PUBLIC_VIDEO_DOMAINS):
+            return True
+    return False
+
+
+def _score_in_range(score) -> bool:
+    return MIN_SEND_SCORE <= (score or 0) <= MAX_SEND_SCORE
+
+
 def _eligible(camp: dict) -> bool:
     if (camp.get("budget_left") or 0) < MIN_BUDGET_USD:
         return False
@@ -414,7 +434,7 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
     all_new.sort(key=lambda c: c.get("budget_left") or 0, reverse=True)
     for camp in all_new:
         _save_rules_file(camp)
-    eligible = [c for c in all_new if _eligible(c)]
+    eligible = [c for c in all_new if _eligible(c) and _has_public_video_link(c)]
     # R291 JOIN NUDGE: koi naya campaign nahi, par joined bhi ZERO — top recent
     # campaigns ka reminder digest (live ✅ buttons ke saath) dobara bhejo.
     # Nudge ALAG timestamp use karta hai (last_nudge_ts) — naye campaigns ka
@@ -434,10 +454,10 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
             for cid, c in sorted(_recent.items(), key=lambda kv: kv[1].get("score") or 0, reverse=True)[:DIGEST_MAX * 2]:
                 if cid in skipped_ids:
                     continue
-                if (c.get("score") or 0) < MIN_SEND_SCORE:
+                if not _score_in_range(c.get("score")):
                     continue
                 rc = dict(c, platforms=c.get("platforms") or [])
-                if not _eligible(rc):
+                if not _eligible(rc) or not _has_public_video_link(rc):
                     continue
                 picks.append(
                     dict(
@@ -453,7 +473,10 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
                 is_nudge = True
     for camp in all_new:
         camp["_score"] = score_campaign(camp)
-    eligible = [c for c in eligible if ((c.get("_score") or {}).get("score") or 0) >= MIN_SEND_SCORE]
+    eligible = [
+        c for c in eligible
+        if _score_in_range((c.get("_score") or {}).get("score")) and _has_public_video_link(c)
+    ]
     eligible.sort(key=lambda c: (c["_score"].get("score") or 0, c.get("budget_left") or 0), reverse=True)
     recent = state.get("recent") or {}
     for camp in all_new:
@@ -463,7 +486,7 @@ async def run_once(bot=None, chat_id: int | None = None, force: bool = False) ->
             "rate": camp["rate"],
             "budget_left": camp["budget_left"],
             "join_url": camp["join_url"],
-            "sources": camp["sources"][:3],
+            "sources": camp["sources"],
             "score": camp["_score"]["score"],
             "verdict": camp["_score"]["verdict"],
         }
