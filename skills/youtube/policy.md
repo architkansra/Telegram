@@ -9,7 +9,7 @@
 3. **Control-test pehle**: agar error pattern naya hai, pehle 1 famous public video se tool check — IP problem ya video problem, pehle hi pata chalega.
 4. **Cache zaroori**: transcript ek baar mila = local file me save. Same video dobara fetch NAHI.
 5. **Captions-band video pe 1 hi try** — TranscriptsDisabled permanent hota hai, retry bekaar.
-6. Sirf **public videos** — private/age-restricted pe force nahi (policy + bekaar).
+6. **Public/authorized websites aur videos allowed** hain, jab tak kisi account ko harm, private data access, ya access-control bypass na ho.
 7. Timing: UTC raat (India subah) pe YouTube ke blocks thode dheele — heavy batches wahi.
 
 ## MIRRORS (invidious/piped) RULES
