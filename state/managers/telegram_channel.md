@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: telegram_channel
 
-Updated: 05:25 IST | Aaj: 1 posted / 0 failed / 0 draft
-Errors (ledger): 4 | Events: 4 | autofix 0 / manual 0 / escalate 4
+Updated: 08:54 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 14 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (4 recent)
+## Fails & wajah (5 recent)
 
 - [2026-12-18T16:30] live manager: broken - Post contains only raw Telegram embed script and UI labels with no actual content, making it incomplete and unviewable.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -23,5 +23,10 @@ Errors (ledger): 4 | Events: 4 | autofix 0 / manual 0 / escalate 4
 - [2026-12-18T23:53] live manager: repeat-flag 2x (broken) - brains ke bina auto-delete
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: garbled post delete - repeat escalation
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-19T03:15] brains ne approve nahi kiya (topic: Expanding our safeguards on AI research - Anthropic) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
 
