@@ -25,7 +25,6 @@ import errorbox
 STATE_DIR = os.path.join(config.STATE_DIR, "clip_pipeline")
 MANIFEST_PATH = os.path.join(STATE_DIR, "manifest.jsonl")
 CLIPS_DIR = os.path.join("drafts", "clips")
-DL_SECTION = "00:00:30-00:02:15"
 CLIP_SECONDS = 60
 
 
@@ -68,7 +67,7 @@ def targets() -> list[dict]:
         import campaign_radar
         import source_capture
 
-        joined = campaign_radar.joined_campaigns()
+        joined = campaign_radar.eligible_joined_campaigns()
         vids = [v for v in source_capture.ready_videos(limit=50)]
     except Exception:
         return []
@@ -97,12 +96,13 @@ def make_clip(campaign: dict, video: dict) -> dict | None:
     if os.path.exists(out_path) and os.path.exists(caption_path):
         return {"out": out_path, "caption": caption_path, "cached": True}
     tmp = os.path.join(tempfile.gettempdir(), f"dl_{vid}.mp4")
+    section = f"{video.get('clip_start') or '00:00:30'}-{video.get('clip_end') or '00:02:15'}"
     dl_cmd = [
         "yt-dlp",
         "-f",
         "best[height<=720][ext=mp4]/best[height<=720]/best",
         "--download-sections",
-        f"*{DL_SECTION}",
+        f"*{section}",
         "--force-keyframes-at-cuts",
         "-o",
         tmp,

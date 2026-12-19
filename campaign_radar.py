@@ -322,6 +322,10 @@ def joined_campaigns() -> list[dict]:
         return []
 
 
+def eligible_joined_campaigns() -> list[dict]:
+    return [camp for camp in joined_campaigns() if _eligible(camp)]
+
+
 def handle_button(cid: str, joined: bool) -> str:
     state = _load_state()
     camp = (state.get("recent") or {}).get(cid)

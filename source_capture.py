@@ -11,6 +11,7 @@ Har naya video state/source_capture/videos.jsonl me "ready" status ke saath
 jata hai — clipping ke waqt wahi se uthaya jayega.
 """
 
+import html
 import json
 import os
 import re
@@ -100,11 +101,9 @@ async def _resolve_youtube_channel(client: httpx.AsyncClient, handle_url: str) -
         return None
 
 
-async def _latest_youtube(client: httpx.AsyncClient, channel_id: str) -> list[dict]:
+async def _latest_youtube_feed(client: httpx.AsyncClient, feed_url: str) -> list[dict]:
     try:
-        response = await client.get(
-            f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
-        )
+        response = await client.get(feed_url)
         if response.status_code != 200:
             return []
         entries = re.findall(
@@ -113,11 +112,15 @@ async def _latest_youtube(client: httpx.AsyncClient, channel_id: str) -> list[di
             re.S,
         )
         return [
-            {"video_id": vid, "title": title, "published": pub}
+            {"video_id": vid, "title": html.unescape(title), "published": pub}
             for vid, title, pub in entries[:VIDEOS_PER_SOURCE]
         ]
     except Exception:
         return []
+
+
+async def _latest_youtube(client: httpx.AsyncClient, channel_id: str) -> list[dict]:
+    return await _latest_youtube_feed(client, f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}")
 
 
 def _campaign_twitch_handles() -> list[tuple[str, str]]:
@@ -141,8 +144,7 @@ def _campaign_twitch_handles() -> list[tuple[str, str]]:
     return out
 
 
-def _twitch_vods(handle: str) -> list[dict]:
-    """Channel ki latest VODs — yt-dlp flat playlist (no login)."""
+def _flat_playlist_vods(url: str) -> list[dict]:
     try:
         import subprocess
 
@@ -151,16 +153,18 @@ def _twitch_vods(handle: str) -> list[dict]:
                 "yt-dlp",
                 "--flat-playlist",
                 "--print",
-                "%(id)s\t%(title)s\t%(upload_date)s",
+                "%(id)s\t%(title)s\t%(upload_date)s\t%(webpage_url)s",
                 "--playlist-items",
                 "1-5",
                 "--no-warnings",
-                f"https://www.twitch.tv/{handle}/videos",
+                url,
             ],
             capture_output=True,
             text=True,
             timeout=120,
         )
+        if proc.returncode != 0:
+            return []
         out = []
         for line in proc.stdout.splitlines():
             parts = line.split("\t")
@@ -169,10 +173,216 @@ def _twitch_vods(handle: str) -> list[dict]:
                     "video_id": parts[0],
                     "title": parts[1] if len(parts) > 1 else "",
                     "published": parts[2] if len(parts) > 2 else "",
+                    "url": parts[3] if len(parts) > 3 and parts[3] else "",
                 })
         return out
     except Exception:
         return []
+
+
+def _time_range(title: str) -> dict:
+    match = re.search(r"\((\d{1,2}:\d{2}:\d{2})\s*-\s*(\d{1,2}:\d{2}:\d{2})\)", title or "")
+    if not match:
+        return {}
+    return {"clip_start": match.group(1), "clip_end": match.group(2)}
+
+
+def _direct_video(url: str, title: str = "") -> dict | None:
+    match = re.search(r"twitch\.tv/videos/(\d+)", url)
+    if match:
+        return {
+            "video_id": match.group(1),
+            "title": title or f"Twitch {match.group(1)}",
+            "published": "",
+            "url": url,
+            "kind": "twitch",
+            **_time_range(title),
+        }
+    match = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{6,20})", url)
+    if match:
+        return {
+            "video_id": match.group(1),
+            "title": title or match.group(1),
+            "published": "",
+            "url": url,
+            "kind": "youtube",
+            **_time_range(title),
+        }
+    match = re.search(r"tiktok\.com/@([^/]+)/video/(\d+)", url)
+    if match:
+        return {
+            "video_id": match.group(2),
+            "title": title or match.group(2),
+            "published": "",
+            "url": url,
+            "kind": "tiktok",
+            **_time_range(title),
+        }
+    match = re.search(r"instagram\.com/(?:p|reel)/([A-Za-z0-9_-]+)", url)
+    if match:
+        return {
+            "video_id": match.group(1),
+            "title": title or match.group(1),
+            "published": "",
+            "url": url,
+            "kind": "instagram",
+            **_time_range(title),
+        }
+    match = re.search(r"(?:x\.com|twitter\.com)/[^/]+/status(?:es)?/(\d+)", url)
+    if match:
+        return {
+            "video_id": match.group(1),
+            "title": title or match.group(1),
+            "published": "",
+            "url": url,
+            "kind": "x",
+            **_time_range(title),
+        }
+    if re.search(r"\.mp4(?:$|\?)", url, re.I):
+        return {
+            "video_id": re.sub(r"[^a-zA-Z0-9_-]", "_", url)[-80:],
+            "title": title or "Direct video",
+            "published": "",
+            "url": url,
+            "kind": "direct",
+            **_time_range(title),
+        }
+    return None
+
+
+async def _reachclipping_resources(client: httpx.AsyncClient, url: str) -> tuple[list[dict], str]:
+    try:
+        response = await client.get(url, headers=HEADERS, cookies=COOKIES)
+    except Exception as exc:
+        return [], f"{type(exc).__name__}: {str(exc)[:80]}"
+    if response.status_code != 200:
+        return [], f"non-200 ({response.status_code})"
+    resources = []
+    for tag in re.findall(r'<a\b[^>]*class="docs-resource-card"[^>]*>.*?</a>', response.text, re.S):
+        href_match = re.search(r'href="([^"]+)"', tag)
+        title_match = re.search(r'<div class="docs-resource-title">(.*?)</div>', tag, re.S)
+        if not href_match or not title_match:
+            continue
+        title = html.unescape(re.sub(r"<[^>]+>", "", title_match.group(1))).strip()
+        resources.append({
+            "url": html.unescape(href_match.group(1)),
+            "title": title,
+            **_time_range(title),
+        })
+    return resources, ""
+
+
+async def _anything_youtube(url: str) -> list[dict] | None:
+    try:
+        import anything_api
+
+        low = url.lower()
+        if "playlist" in low:
+            match = re.search(r"[?&]list=([A-Za-z0-9_-]+)", url)
+            if not match:
+                return None
+            result = await anything_api.call(
+                "youtube",
+                "listPlaylistVideos",
+                {"playlistId": match.group(1)},
+                fields="videoId,title,channel,duration",
+            )
+            if not result.get("ok"):
+                return None
+            rows = result.get("data") if isinstance(result.get("data"), list) else []
+            out = []
+            for row in rows:
+                video_id = row.get("videoId") or row.get("id")
+                if video_id:
+                    out.append({
+                        "video_id": video_id,
+                        "title": row.get("title") or video_id,
+                        "published": "",
+                        "url": f"https://www.youtube.com/watch?v={video_id}",
+                        "kind": "youtube",
+                    })
+            return out[:VIDEOS_PER_SOURCE]
+        match = re.search(r"youtube\.com/@([^/?]+)", url)
+        if not match:
+            return None
+        result = await anything_api.call(
+            "youtube",
+            "listChannelVideos",
+            {"handle": match.group(1)},
+            fields="id,title,published",
+        )
+        if not result.get("ok"):
+            return None
+        rows = result.get("data") if isinstance(result.get("data"), list) else []
+        out = []
+        for row in rows:
+            video_id = row.get("id") or row.get("videoId")
+            if video_id:
+                out.append({
+                    "video_id": video_id,
+                    "title": row.get("title") or video_id,
+                    "published": row.get("published") or "",
+                    "url": f"https://www.youtube.com/watch?v={video_id}",
+                    "kind": "youtube",
+                })
+        return out[:VIDEOS_PER_SOURCE]
+    except Exception:
+        return None
+
+
+async def _youtube_rss(url: str, client: httpx.AsyncClient) -> list[dict]:
+    low = url.lower()
+    if "playlist" in low:
+        match = re.search(r"[?&]list=([A-Za-z0-9_-]+)", url)
+        if not match:
+            return []
+        return await _latest_youtube_feed(client, f"https://www.youtube.com/feeds/videos.xml?playlist_id={match.group(1)}")
+    channel_id = None
+    match = re.search(r"channel/(UC[\w-]{22})", url)
+    if match:
+        channel_id = match.group(1)
+    if not channel_id and ("youtube.com/@" in low or "youtube.com/c/" in low):
+        channel_id = await _resolve_youtube_channel(client, url)
+    if not channel_id:
+        return []
+    return await _latest_youtube(client, channel_id)
+
+
+async def _anything_instagram(url: str) -> tuple[list[dict], str]:
+    try:
+        import anything_api
+
+        match = re.search(r"instagram\.com/([^/?]+)", url)
+        if not match:
+            return [], "invalid instagram url"
+        result = await anything_api.call(
+            "instagram",
+            "getPosts",
+            {"username": match.group(1)},
+            fields="node.code,node.media_type,node.caption.text,node.accessibility_caption",
+        )
+        if not result.get("ok"):
+            return [], str(result.get("reason") or "api-anything fail")[:80]
+        rows = result.get("data") if isinstance(result.get("data"), list) else []
+        out = []
+        for row in rows:
+            code = row.get("node.code")
+            if not code:
+                continue
+            media_type = str(row.get("node.media_type") or "").lower()
+            if media_type and "video" not in media_type and "reel" not in media_type:
+                continue
+            title = row.get("node.caption.text") or row.get("node.accessibility_caption") or code
+            out.append({
+                "video_id": code,
+                "title": title,
+                "published": "",
+                "url": f"https://www.instagram.com/p/{code}/",
+                "kind": "instagram",
+            })
+        return out[:VIDEOS_PER_SOURCE], ""
+    except Exception as exc:
+        return [], f"{type(exc).__name__}: {str(exc)[:80]}"
 
 
 async def run_once() -> dict:
@@ -180,89 +390,142 @@ async def run_once() -> dict:
     for entry in _load_jsonl(VIDEOS_PATH):
         seen.add(entry.get("video_id") or entry.get("url"))
     sources = _campaign_sources()
+    queue = [(brand, url, "") for brand, url in sources]
+    queue.extend(
+        (brand, f"https://www.twitch.tv/{handle}/videos", "")
+        for brand, handle in _campaign_twitch_handles()
+    )
+    source_count = len(queue)
+    processed = set()
     new = 0
     per_kind = {"youtube": 0, "kick": 0, "manual": 0, "twitch": 0}
+
+    def add_ready(brand: str, source: str, vid: dict) -> None:
+        nonlocal new
+        key = vid.get("video_id") or vid.get("url")
+        if not key or key in seen:
+            return
+        seen.add(key)
+        kind = vid.get("kind") or "direct"
+        entry = {
+            "ts": _now(),
+            "campaign": brand,
+            "source": source,
+            "kind": kind,
+            "video_id": vid.get("video_id") or "",
+            "title": vid.get("title") or "",
+            "published": vid.get("published") or "",
+            "url": vid.get("url") or source,
+            "status": "ready",
+        }
+        for field in ("clip_start", "clip_end"):
+            if vid.get(field):
+                entry[field] = vid[field]
+        _append_video(entry)
+        new += 1
+        per_kind[kind] = per_kind.get(kind, 0) + 1
+
+    def add_other(brand: str, source: str, kind: str, status: str) -> None:
+        if source in seen:
+            return
+        seen.add(source)
+        _append_video({
+            "ts": _now(),
+            "campaign": brand,
+            "source": source,
+            "kind": kind,
+            "status": status,
+        })
+        per_kind[kind] = per_kind.get(kind, 0) + 1
+
     async with httpx.AsyncClient(timeout=TIMEOUT, follow_redirects=True, headers=HEADERS, cookies=COOKIES) as client:
-        for brand, url in sources:
+        while queue:
+            brand, url, title = queue.pop(0)
+            key = (brand, url)
+            if key in processed:
+                continue
+            processed.add(key)
             low = url.lower()
-            if "youtube.com/@" in low or "youtube.com/c/" in low or "youtube.com/channel/" in low:
-                cid = None
-                m = re.search(r"channel/(UC[\w-]{22})", url)
-                if m:
-                    cid = m.group(1)
-                if not cid:
-                    cid = await _resolve_youtube_channel(client, url)
-                if not cid:
-                    _append_video({"ts": _now(), "campaign": brand, "source": url, "kind": "youtube", "status": "unresolved"})
+            direct = _direct_video(url, title)
+            if direct:
+                add_ready(brand, url, direct)
+                continue
+            if "reachclipping.com/" in low:
+                resources, err = await _reachclipping_resources(client, url)
+                if err:
+                    add_other(brand, url, "reachclipping", "unresolved")
+                    _record(f"reachclipping {url}: {err}", error=True)
                     continue
-                for vid in await _latest_youtube(client, cid):
-                    if vid["video_id"] in seen:
-                        continue
-                    seen.add(vid["video_id"])
-                    _append_video({
-                        "ts": _now(),
-                        "campaign": brand,
-                        "source": url,
-                        "kind": "youtube",
-                        "video_id": vid["video_id"],
-                        "title": vid["title"],
-                        "published": vid["published"],
-                        "url": f"https://www.youtube.com/watch?v={vid['video_id']}",
-                        "status": "ready",
-                    })
-                    new += 1
-                    per_kind["youtube"] += 1
-            elif "kick.com/" in low:
+                if not resources:
+                    add_other(brand, url, "reachclipping", "unresolved")
+                for resource in resources:
+                    queue.append((brand, resource["url"], resource["title"]))
+                continue
+            if "youtube.com/" in low or "youtu.be" in low:
+                videos = await _anything_youtube(url)
+                if not videos:
+                    videos = await _youtube_rss(url, client)
+                if not videos:
+                    add_other(brand, url, "youtube", "unresolved")
+                    continue
+                for vid in videos:
+                    vid.setdefault("kind", "youtube")
+                    vid["url"] = vid.get("url") or f"https://www.youtube.com/watch?v={vid['video_id']}"
+                    add_ready(brand, url, vid)
+                continue
+            if "twitch.tv/" in low:
+                playlist_url = url if "/videos" in low else url.rstrip("/") + "/videos"
+                vods = _flat_playlist_vods(playlist_url)
+                if not vods:
+                    add_other(brand, url, "twitch", "unresolved")
+                    continue
+                for vod in vods:
+                    vod.setdefault("kind", "twitch")
+                    vod["url"] = vod.get("url") or f"https://www.twitch.tv/videos/{vod['video_id']}"
+                    add_ready(brand, url, vod)
+                continue
+            if "kick.com/" in low:
+                playlist_url = url if "/videos" in low else url.rstrip("/") + "/videos"
+                vods = _flat_playlist_vods(playlist_url)
+                if not vods:
+                    add_other(brand, url, "kick", "unresolved")
+                    continue
                 slug = url.rstrip("/").split("/")[-1]
-                try:
-                    response = await client.get(f"https://kick.com/api/v2/channels/{slug}")
-                    ok = response.status_code == 200
-                except Exception:
-                    ok = False
-                _append_video({
-                    "ts": _now(),
-                    "campaign": brand,
-                    "source": url,
-                    "kind": "kick",
-                    "status": "ready" if ok else "unresolved",
-                })
-                per_kind["kick"] += 1
-            else:
-                if url in seen:
-                    continue
-                seen.add(url)
-                _append_video({"ts": _now(), "campaign": brand, "source": url, "kind": "manual", "status": "manual"})
-                per_kind["manual"] += 1
-        for brand, twitch_handle in _campaign_twitch_handles():
-            key = f"twitch:{twitch_handle.lower()}"
-            if key in seen:
+                if slug == "videos":
+                    slug = url.rstrip("/").split("/")[-2]
+                for vod in vods:
+                    vod.setdefault("kind", "kick")
+                    vod["url"] = vod.get("url") or f"https://kick.com/{slug}/videos/{vod['video_id']}"
+                    add_ready(brand, url, vod)
                 continue
-            seen.add(key)
-            vods = _twitch_vods(twitch_handle)
-            if not vods:
-                _append_video({"ts": _now(), "campaign": brand, "source": f"https://www.twitch.tv/{twitch_handle}", "kind": "twitch", "status": "unresolved"})
-                per_kind["twitch"] = per_kind.get("twitch", 0) + 1
-                continue
-            for vod in vods:
-                if vod["video_id"] in seen:
+            if "instagram.com/" in low:
+                videos, err = await _anything_instagram(url)
+                if err:
+                    add_other(brand, url, "instagram", "unresolved")
+                    _record(f"instagram {url}: {err}", error=True)
                     continue
-                seen.add(vod["video_id"])
-                _append_video({
-                    "ts": _now(),
-                    "campaign": brand,
-                    "source": f"https://www.twitch.tv/{twitch_handle}",
-                    "kind": "twitch",
-                    "video_id": vod["video_id"],
-                    "title": vod["title"],
-                    "published": vod["published"],
-                    "url": f"https://www.twitch.tv/videos/{vod['video_id']}",
-                    "status": "ready",
-                })
-                new += 1
-                per_kind["twitch"] = per_kind.get("twitch", 0) + 1
+                if not videos:
+                    add_other(brand, url, "instagram", "unresolved")
+                    continue
+                for vid in videos:
+                    add_ready(brand, url, vid)
+                continue
+            if "tiktok.com/@" in low:
+                vods = _flat_playlist_vods(url)
+                if not vods:
+                    add_other(brand, url, "manual", "manual")
+                    continue
+                for vod in vods:
+                    vod.setdefault("kind", "tiktok")
+                    handle = re.search(r"tiktok\.com/@([^/]+)", url)
+                    if handle and vod.get("video_id"):
+                        vod["url"] = vod.get("url") or f"https://www.tiktok.com/@{handle.group(1)}/video/{vod['video_id']}"
+                    add_ready(brand, url, vod)
+                continue
+            add_other(brand, url, "manual", "manual")
     state = {
         "last_run": _now(),
-        "sources": len(sources),
+        "sources": source_count,
         "new_videos": new,
         "per_kind": per_kind,
     }
@@ -272,14 +535,14 @@ async def run_once() -> dict:
             json.dump(state, handle)
     except OSError:
         pass
-    _record(f"{len(sources)} sources, {new} naye videos ready, kind={per_kind}")
+    _record(f"{source_count} sources, {new} naye videos ready, kind={per_kind}")
     return state
 
 
 def ready_videos(limit: int = 5) -> list[dict]:
     out = []
     for entry in reversed(_load_jsonl(VIDEOS_PATH)):
-        if entry.get("status") == "ready" and entry.get("kind") in ("youtube", "twitch"):
+        if entry.get("status") == "ready" and (entry.get("video_id") or entry.get("url")):
             out.append(entry)
             if len(out) >= limit:
                 break
