@@ -1,14 +1,9 @@
 # 🧑‍💼 MANAGER: dev_to_article
 
-Updated: 08:57 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 7 | Events: 3 | autofix 0 / manual 0 / escalate 7
+Updated: 09:03 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 6 | Events: 3 | autofix 0 / manual 0 / escalate 6
 
-## Fails & wajah (7 recent)
-
-- [2026-12-18T11:46] post gate dono baar reject (remake ke baad bhi): cut-off lagta hai - sentence adhura khatam hua, poora content remake karo - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (6 recent)
 
 - [2026-12-18T14:12] post gate dono baar reject (remake ke baad bhi): The excerpt ends mid-sentence at "resource-" with no resolution, making it unusable as a publishable unit despite the note about length; a dev.to exce 
   - wajah (escalate): unknown reason - over to human/manual deep-check
