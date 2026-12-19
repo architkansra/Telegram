@@ -14,12 +14,18 @@
       "mastodon",
       "nostr",
       "buttondown",
-      "telegram_channel"
+      "telegram_channel",
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress",
+      "bluesky"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-19 10:51",
-    "spent": 14,
+    "last_run": "2026-12-19 10:58",
+    "spent": 13,
     "queue_posts": 15,
     "bank_posts": 0
   },
