@@ -1,17 +1,9 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 09:06 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 126 | Events: 2 | autofix 8 / manual 0 / escalate 2
+Updated: 09:08 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 125 | Events: 2 | autofix 8 / manual 0 / escalate 2
 
 ## Fails & wajah (10 recent)
-
-- [2026-12-19T01:35] groq: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-19T01:36] ovh: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
 - [2026-12-19T01:36] llm7: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
@@ -43,6 +35,14 @@ Errors (ledger): 126 | Events: 2 | autofix 8 / manual 0 / escalate 2
   - manager action: pace fix skip (interval unknown)
 
 - [2026-12-19T03:25] electronhub: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-19T03:36] groq: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-19T03:36] gemini: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
 
