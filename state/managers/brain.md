@@ -1,47 +1,48 @@
 # 🧑‍💼 MANAGER: brain
 
-Updated: 05:27 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 142 | Events: 3 | autofix 8 / manual 0 / escalate 2
+Updated: 08:54 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 136 | Events: 0 | autofix 8 / manual 0 / escalate 2
 
 ## Fails & wajah (10 recent)
 
-- [2026-12-18T23:07] zen: HTTP 400
+- [2026-12-19T00:56] nim: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-19T01:02] github_models: JSONDecodeError
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - manager action: escalated: human deep-check pending
 
-- [2026-12-18T23:11] nim: HTTP 429
+- [2026-12-19T01:35] gemini: HTTP 429
   - wajah (autofix): pace slow karunga (interval badha)
   - manager action: pace fix skip (interval unknown)
 
-- [2026-12-18T23:18] github_models: JSONDecodeError
+- [2026-12-19T01:35] groq: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-19T01:36] ovh: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-19T01:36] llm7: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-19T01:45] cohere: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-19T01:47] plugsky: ConnectTimeout
+  - wajah (autofix): transient - agle run me auto-retry hoga
+  - manager action: retry built-in hai (3x) - agle run me khud try hoga
+
+- [2026-12-19T03:06] plugsky: HTTP 429
+  - wajah (autofix): pace slow karunga (interval badha)
+  - manager action: pace fix skip (interval unknown)
+
+- [2026-12-19T03:15] SABHII BRAINS DOWN (15 rotation + nim+gemini+groq sab empty) - content generation ruk gaya
   - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: quota/key check karo - circuit breaker 5 min me auto-retry karega
   - manager action: escalated: human deep-check pending
-
-- [2026-12-18T23:43] zai: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-18T23:47] gemini: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-18T23:47] groq: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-18T23:47] plugsky: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-18T23:48] llm7: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-18T23:48] ovh: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
-
-- [2026-12-18T23:51] electronhub: HTTP 429
-  - wajah (autofix): pace slow karunga (interval badha)
-  - manager action: pace fix skip (interval unknown)
 
