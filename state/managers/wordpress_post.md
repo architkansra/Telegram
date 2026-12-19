@@ -1,16 +1,11 @@
 # 🧑‍💼 MANAGER: wordpress_post
 
-Updated: 02:40 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 2 | Events: 2 | autofix 0 / manual 0 / escalate 2
+Updated: 02:44 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
 
-## Fails & wajah (2 recent)
+## Fails & wajah (1 recent)
 
-- [2026-12-13T07:55] remake ke baad final gate down - bina voting post nahi hoga - post BLOCK
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle dobara try karega
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-13T11:30] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
+- [2026-12-19T10:18] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle dobara try karega
   - manager action: escalated: human deep-check pending
