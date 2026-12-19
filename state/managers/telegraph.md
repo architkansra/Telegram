@@ -1,9 +1,9 @@
 # 🧑‍💼 MANAGER: telegraph
 
-Updated: 08:57 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 3 | autofix 0 / manual 0 / escalate 6
+Updated: 02:44 IST | Aaj: 1 posted / 0 failed / 0 draft
+Errors (ledger): 7 | Events: 0 | autofix 0 / manual 0 / escalate 7
 
-## Fails & wajah (6 recent)
+## Fails & wajah (7 recent)
 
 - [2026-12-18T16:30] live manager: broken - The post title is keyword-stuffed/garbled and the body cuts off mid-sentence at "enabling organizations to", making it incomplete.
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -31,6 +31,11 @@ Errors (ledger): 6 | Events: 3 | autofix 0 / manual 0 / escalate 6
   - manager action: escalated: human deep-check pending
 
 - [2026-12-18T23:57] brains ne approve nahi kiya (topic: AI in finance—guidance from DHL Supply Chain - Oracle Blogs) - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-19T19:57] brains ne approve nahi kiya (topic: ‘Everyone is a target now’: AI-enabled hacks leave cybersecu) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
