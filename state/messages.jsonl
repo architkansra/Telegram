@@ -1,38 +1,3 @@
-{"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: Bill C-22's passage is a generational mistake) - post BLOCK", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: ‘AI Chernobyl’: Google DeepMind researcher Neel Nanda quits,) - post BLOCK", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: Carrying the Baton on AI Diffusion: A Case for India-Africa ) - post BLOCK", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: Goodbye Electron: Native desktop and web on Rune) - post BLOCK", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organizations - i) - post BLOCK", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: broken - Post contains only raw Telegram embed script and UI labels with no actual content, making it inco", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: brains ne approve nahi kiya (topic: Unshredding the Epstein Files) - post BLOCK", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: garbled - Published raw Telegram embed script instead of actual post content — viewers see code, not the m", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "unknown fail: brains ne approve nahi kiya (topic: The Hacker News community in your city) - post BLOCK", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "itchio", "work": "itchio", "detail": "unknown fail: brains ne approve nahi kiya (topic: NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card) - post BLOCK", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "github_sponsors", "work": "github_sponsors", "detail": "unknown fail: live manager: off_topic - Post discusses OpenAI AI research oversight metrics and workflows, unrelated to GitHub Sponsor", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "github_sponsors", "work": "github_sponsors", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at step 5 of workflow — incomplete content", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "mini_app", "work": "mini_app", "detail": "unknown fail: Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). Repo Settings -> Pag", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: appsumo: non-200 (404) - is run me skip", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: producthunt: non-200 (403) - is run me skip", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: A Year in a Galaxy Far, Far Away... [commun", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Magnolia, a free post-quantum CA operated i", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Missing concrete detail on trust barrier (incomplete thought ending wit", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): No research-based specifics from the provided 2026-12-18 brief (Google ", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "archive", "work": "archive", "detail": "unknown fail: draft commit fail bluesky: HTTP 409: {\"message\":\"is at 0c7cfcaa832e7506dbb0174aaef000e6a810893b but expected 50b2594d9a3", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: nim: HTTP 400", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: pollinations: HTTP 400", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: typhoon: HTTP 400", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "ig_poster", "work": "ig_poster", "detail": "unknown fail: verify fail: Error validating access token: Session has expired on Friday, 18-Dec-26 07:00:00 PST. The current time is S", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: watchdog stale: 49 min", "ts": "2026-12-19T21:14:07Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-19T21:14:08Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-19T21:14:08Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): {\"verdict\": \"reject\", \"issues\": [\"Generic recycled tech-news angle with", "ts": "2026-12-19T21:14:08Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Wrong platform format: this is a long-form article, not a Pinterest des", "ts": "2026-12-19T21:14:08Z"}
-{"type": "manager_escalate", "id": "state", "work": "state", "detail": "unknown fail: state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "ts": "2026-12-19T21:14:08Z"}
-{"type": "manager_escalate", "id": "expiry", "work": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-19T21:14:08Z"}
-{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MEDIUM_TOKEN for work medium", "ts": "2026-12-19T21:14:08Z"}
-{"type": "manager_escalate", "id": "campaign_radar", "work": "campaign_radar", "detail": "unknown fail: cycle crash: UnboundLocalError: cannot access local variable 'recent' where it is not associated with a value", "ts": "2026-12-19T21:14:08Z"}
-{"type": "manager_escalate", "id": "campaign_radar", "work": "campaign_radar", "detail": "unknown fail: cycle crash: TypeError: '<' not supported between instances of 'float' and 'NoneType'", "ts": "2026-12-19T21:14:08Z"}
 {"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-19T21:14:08Z"}
 {"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Missing concrete, checkable detail: The GitHub Copilot Workspace study ", "ts": "2026-12-19T21:14:08Z"}
 {"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The excerpt claims validation at 'OpenAI's Agentic Research Group', 'An", "ts": "2026-12-19T21:14:08Z"}
@@ -398,3 +363,38 @@
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T21:50:33Z"}
 {"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 1/6", "ts": "2026-12-19T21:51:33Z"}
 {"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 2/6", "ts": "2026-12-19T21:51:34Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T21:57:43Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T21:57:43Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T21:57:43Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T21:57:43Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: UN chief urges talks on global AI safety framework", "ts": "2026-12-19T21:57:52Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: UN chief urges talks on global AI safety framework", "ts": "2026-12-19T21:58:02Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T21:59:00Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T22:00:49Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: UN chief urges talks on global AI safety framework, warns of) - post BLOCK", "ts": "2026-12-19T22:00:49Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): UN chief urges talks on global AI safety framework", "ts": "2026-12-19T22:00:49Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:00:49Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:00:59Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:01:19Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:01:29Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:01:49Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:01:59Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:02:19Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:02:29Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:02:49Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:02:59Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:03:19Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:03:29Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:03:49Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:03:59Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:04:19Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:04:29Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:04:49Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:04:59Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:05:19Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:05:29Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:05:49Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:06:00Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:06:20Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-19T22:06:30Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-19T22:06:50Z"}
