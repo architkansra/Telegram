@@ -1,19 +1,9 @@
 # 🧑‍💼 MANAGER: pinterest_design_pin
 
-Updated: 05:23 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 3 | autofix 0 / manual 0 / escalate 6
+Updated: 08:57 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 4 | Events: 3 | autofix 0 / manual 0 / escalate 4
 
-## Fails & wajah (6 recent)
-
-- [2026-12-18T11:38] post gate dono baar reject (remake ke baad bhi): Duplicate/recycled-feeling content: The $12,000 cloud compute anecdote and generic compliance warnings appear to be repurposed from generic AI risk ar 
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-18T11:42] post gate dono baar reject (remake ke baad bhi): Generic filler: The draft references research sources but does not provide concrete, specific details from those sources (e.g., exact findings from EY 
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (4 recent)
 
 - [2026-12-18T15:56] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check

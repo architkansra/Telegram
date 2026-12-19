@@ -1,582 +1,431 @@
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:15:45Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:15:55Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:16:15Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:16:25Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:16:45Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:16:55Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:17:15Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:17:25Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:17:46Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:17:56Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:18:16Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:18:26Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:18:46Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:18:56Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:19:16Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:19:26Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:19:46Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:19:56Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:20:17Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:20:27Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:20:47Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:20:57Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 14, bank total 0", "ts": "2026-12-18T21:21:17Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T21:21:14Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T21:21:14Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:21:15Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:21:15Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:21:27Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:21:37Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:21:58Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:22:08Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:22:28Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:22:39Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:22:59Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:23:10Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:23:30Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:23:41Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:24:01Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:24:12Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:24:32Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:24:43Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:25:03Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:25:14Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:25:34Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:25:44Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:26:05Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:26:15Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:26:36Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:26:47Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:27:07Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:27:18Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:27:38Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:27:48Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 14, bank total 0", "ts": "2026-12-18T21:28:09Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T21:28:39Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T21:28:39Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:28:39Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:28:40Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:28:54Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:29:04Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T21:29:56Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:30:49Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:32:07Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:34:08Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:34:38Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T21:34:38Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Automation side hustles", "ts": "2026-12-18T21:34:38Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:36:03Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:36:57Z"}
-{"type": "post_gate_pass", "id": "dev_to_article", "work": "dev_to_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T21:36:57Z"}
-{"type": "bank_bake", "id": "devto", "work": "devto", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Freelancing with AI agents", "ts": "2026-12-18T21:36:57Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T21:38:38Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T21:41:38Z"}
-{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Staying in the loop: Measuring human oversight of agent-medi) - post BLOCK", "ts": "2026-12-18T21:44:53Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:44:53Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-18T21:45:58Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T21:46:46Z"}
-{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: What Will Happen in AI in 2027? Eight Predictions from Stanf) - post BLOCK", "ts": "2026-12-18T21:47:10Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): What Will Happen in AI in 2027? Eight Predictions ", "ts": "2026-12-18T21:47:10Z"}
-{"type": "bank_bake_reject", "id": "pinterest", "work": "pinterest", "detail": "evergreen draft gate pass nahi hua - freezer skip: AI agents tee design", "ts": "2026-12-18T21:48:14Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T21:49:14Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Google launches Gemini Helium AI model that can cu", "ts": "2026-12-18T21:49:24Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 4/40, queue total 10, bank total 0", "ts": "2026-12-18T21:49:45Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T21:50:12Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T21:50:12Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:50:12Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:50:12Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:50:26Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:50:36Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:50:56Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:51:06Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:51:26Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:51:36Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:51:57Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:52:07Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:52:27Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:52:37Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:52:58Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:53:08Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:53:28Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:53:38Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:53:59Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:54:09Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:54:29Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:54:39Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:54:59Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:55:09Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:55:30Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:55:40Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:56:00Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:56:10Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:56:31Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T21:56:41Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T21:57:01Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T21:57:27Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T21:57:27Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:57:27Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T21:57:27Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:57:42Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:57:52Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:58:12Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:58:22Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:58:42Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:58:52Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:59:12Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:59:22Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:59:42Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T21:59:52Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:00:12Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:00:22Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:00:43Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:00:53Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:01:13Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:01:23Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:01:43Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:01:53Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:02:13Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:02:23Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:02:43Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:02:54Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:03:14Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:03:24Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:03:44Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:03:54Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T22:04:14Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T22:04:56Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T22:04:56Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:04:56Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:04:56Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:05:13Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:05:23Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:05:44Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:05:54Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:06:14Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:06:25Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:06:45Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:06:55Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:07:16Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:07:26Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:07:47Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:07:57Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:08:17Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:08:28Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:08:48Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:08:58Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:09:19Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:09:29Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:09:50Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:10:00Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:10:20Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:10:31Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:10:51Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:11:01Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:11:22Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:11:32Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T22:11:52Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T22:12:20Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T22:12:20Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:12:20Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:12:20Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:12:33Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:12:44Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:13:04Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:13:15Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:13:35Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:13:46Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:14:06Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:14:16Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:14:37Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:14:47Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:15:08Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:15:18Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:15:39Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:15:49Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:16:10Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:16:20Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:16:41Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:16:51Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:17:12Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:17:22Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:17:42Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:17:53Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:18:13Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:18:24Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:18:44Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:18:54Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T22:20:12Z"}
-{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T22:20:45Z"}
-{"type": "gate_reject", "id": "itchio", "work": "itchio", "detail": "final gate reject (topic: Beyond the bottleneck: Rapid AI prototyping with Model Speci) - post BLOCK", "ts": "2026-12-18T22:21:46Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T22:21:46Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T22:21:46Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T22:22:14Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T22:22:14Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:22:14Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:22:14Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:22:22Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:22:32Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:22:53Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:23:03Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:23:24Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:23:34Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:23:55Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:24:06Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:24:26Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:24:37Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:24:57Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:25:08Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:25:28Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:25:39Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:25:59Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:26:10Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:26:31Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:26:41Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:27:01Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:27:12Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:27:33Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:27:43Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:28:04Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:28:14Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:28:35Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:28:45Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T22:29:05Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T22:29:32Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T22:29:32Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:29:32Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:29:32Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:29:49Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:29:59Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:30:20Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:30:30Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:30:50Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:31:00Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:31:20Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:31:31Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:31:51Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:32:01Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:32:21Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:32:31Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:32:52Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:33:02Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:33:22Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:33:32Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:33:52Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:34:02Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:34:23Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:34:33Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:34:53Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:35:03Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:35:24Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:35:34Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:35:54Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Anthropic wants to pace AI development. Wall Stree", "ts": "2026-12-18T22:36:04Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 12, bank total 0", "ts": "2026-12-18T22:36:24Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T22:37:06Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T22:37:06Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:37:07Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:37:07Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:37:20Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:37:30Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:37:51Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:38:01Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:38:21Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:38:32Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:38:52Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:39:03Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:39:23Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:39:33Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:39:54Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:40:04Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:40:25Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:40:35Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T22:40:57Z"}
-{"type": "gate_reject", "id": "medium", "work": "medium", "detail": "final gate reject (topic: Staying in the loop: Measuring human oversight of agent-medi) - post BLOCK", "ts": "2026-12-18T22:40:58Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T22:40:58Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Anthropic's Rattle Language", "ts": "2026-12-18T22:40:58Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Anthropic's Rattle Language", "ts": "2026-12-18T22:41:08Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Anthropic's Rattle Language", "ts": "2026-12-18T22:41:29Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Anthropic's Rattle Language", "ts": "2026-12-18T22:41:39Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Anthropic's Rattle Language", "ts": "2026-12-18T22:42:00Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Anthropic's Rattle Language", "ts": "2026-12-18T22:42:10Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Anthropic's Rattle Language", "ts": "2026-12-18T22:42:31Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Anthropic's Rattle Language", "ts": "2026-12-18T22:42:41Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Anthropic's Rattle Language", "ts": "2026-12-18T22:43:02Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Anthropic's Rattle Language", "ts": "2026-12-18T22:43:12Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Anthropic's Rattle Language", "ts": "2026-12-18T22:43:33Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Anthropic's Rattle Language", "ts": "2026-12-18T22:43:43Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 10, bank total 0", "ts": "2026-12-18T22:44:03Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T22:44:43Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T22:44:43Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:44:43Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T22:44:43Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:44:54Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:45:04Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:45:24Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:45:34Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:45:54Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:46:04Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:46:25Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:46:35Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:46:55Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:47:05Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:47:25Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:47:35Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:47:55Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:48:05Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:48:25Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:48:35Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:48:55Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:49:05Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:49:25Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:49:35Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:49:55Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:50:05Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:50:26Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:50:36Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:50:56Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T22:51:06Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 10, bank total 0", "ts": "2026-12-18T22:51:26Z"}
-{"type": "prospect_cycle", "id": "prospector", "work": "prospector", "detail": "examined 10, added 0, total known 12 (budget left 4)", "ts": "2026-12-18T22:44:47Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T23:05:17Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T23:05:17Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T23:05:17Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T23:05:17Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:06:03Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T23:08:01Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T23:11:14Z"}
-{"type": "bank_bake_reject", "id": "devto", "work": "devto", "detail": "evergreen draft gate pass nahi hua - freezer skip: Automation side hustles", "ts": "2026-12-18T23:11:14Z"}
-{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: Beyond the bottleneck: Rapid AI prototyping with M - 6h window, sab content works isko use karenge", "ts": "2026-12-18T23:11:14Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:11:14Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:11:24Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:11:45Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:11:45Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:11:55Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:12:15Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:12:15Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:12:25Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:12:46Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:12:46Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:12:56Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:13:16Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:13:16Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:13:26Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:13:47Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:13:47Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:13:57Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:14:17Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:14:17Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:14:27Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:14:48Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:14:48Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-18T23:14:58Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 8/30, queue total 10, bank total 0", "ts": "2026-12-18T23:15:18Z"}
-{"type": "pace_behind", "id": "2026-12-18", "work": "2026-12-18", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 0/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me ", "ts": "2026-12-18T23:15:33Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 0 change pakde", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $119,956 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $22,029 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $21,581 bacha, ⁦$1.50–$2⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $16,946 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $16,924 bacha, 2.40/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $14,669 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $12,999 bacha, 0.80/1k, instagram,tiktok", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $10,111 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $10,043 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $9,466 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $9,070 bacha, 2.25/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $7,997 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,853 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $5,592 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,693 bacha, 1.75/1k, instagram,tiktok,x,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $2,863 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $1,679 bacha, ⁦$0.50–$1⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,391 bacha, 1.50/1k, tiktok", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $1,342 bacha, ⁦$0.50–$1⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:15:35Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 23 naye, 20 bade-budget", "ts": "2026-12-18T23:15:35Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 9 naye videos ready, kind={'youtube': 9, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T23:16:23Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T23:16:25Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T23:16:25Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T23:16:25Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T23:16:25Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T23:16:25Z"}
-{"type": "distill_lessons", "id": "distill", "work": "distill", "detail": "5 gate-pass winners se lessons update (1972 chars) — offline brains ko gyan transfer", "ts": "2026-12-18T23:16:47Z"}
-{"type": "tech_brief", "id": "distill", "work": "distill", "detail": "daily tech brief update (1262 chars) — offline brains aaj ke tech se aware", "ts": "2026-12-18T23:17:10Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:17:11Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T23:18:13Z"}
-{"type": "post_gate_remake", "id": "apify_actor_spec", "work": "apify_actor_spec", "detail": "final gate reject: Opening paragraph confesses to fabricating research in a previous draft — this meta-commentary belongs in an editor's no - usi waqt remake", "ts": "2026-12-18T23:20:17Z"}
-{"type": "polish_empty", "id": "apify", "work": "apify", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-18T23:21:09Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:22:01Z"}
-{"type": "post_gate_remake", "id": "rapidapi_listing", "work": "rapidapi_listing", "detail": "final gate reject: Missing concrete, checkable detail (e.g., specific metric values, exact date of OpenAI brief, named source for the frame - usi waqt remake", "ts": "2026-12-18T23:26:49Z"}
-{"type": "polish_empty", "id": "rapidapi", "work": "rapidapi", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-18T23:27:34Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:28:20Z"}
-{"type": "post_gate_remake", "id": "sponsors_project_update", "work": "sponsors_project_update", "detail": "final gate reject: Recycled structure and generic AI-sounding tone with no unique, concrete details beyond cited percentages and names, fai - usi waqt remake", "ts": "2026-12-18T23:34:19Z"}
-{"type": "runs", "id": "tick budget se kata (420s): github_sponsors — agli cycle me wahi se continue", "work": "tick budget se kata (420s): github_sponsors — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T23:34:34Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:36:40Z"}
-{"type": "last_brain_guard", "id": "zai", "work": "zai", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T23:39:58Z"}
-{"type": "post_gate_remake", "id": "mini_app_milestone", "work": "mini_app_milestone", "detail": "final gate reject: Incomplete output (truncated mid-sentence); Recycled structure and generic framework without unique concrete detail; Rob - usi waqt remake", "ts": "2026-12-18T23:40:53Z"}
-{"type": "runs", "id": "tick budget se kata (420s): mini_app — agli cycle me wahi se continue", "work": "tick budget se kata (420s): mini_app — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-18T23:41:25Z"}
-{"type": "runs", "id": "cycle budget khatam (1500s) — 1 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 1 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-18T23:41:25Z"}
-{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-18T23:41:26Z"}
-{"type": "manual_reminder", "id": "reminder", "work": "reminder", "detail": "4 pending items remind kiye", "ts": "2026-12-18T23:41:26Z"}
-{"type": "pace_behind", "id": "2026-12-18", "work": "2026-12-18", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 0/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me ", "ts": "2026-12-18T23:41:34Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T23:41:40Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 1 change pakde", "ts": "2026-12-18T23:41:41Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,362 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-18T23:41:41Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 1 naye, 20 bade-budget", "ts": "2026-12-18T23:41:41Z"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "NUDGE \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-18T23:41:42.886429+00:00"}
-{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja → chat -1005736439307: 5 campaigns (NUDGE — joins zero)", "ts": "2026-12-18T23:41:42Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T23:42:28Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T23:42:29Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T23:42:30Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T23:42:30Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T23:42:30Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T23:42:30Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:43:16Z"}
-{"type": "post_gate_pass", "id": "sponsors_project_update", "work": "sponsors_project_update", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T23:47:29Z"}
-{"type": "drafted", "id": "github_sponsors", "work": "github_sponsors", "detail": "Sponsors project update: Staying in the loop: Measuring human oversight of agent-mediated AI research - OpenAI", "ts": "2026-12-18T23:47:29Z"}
-{"type": "link_content_ok", "id": "publish", "work": "publish", "detail": "https://telegra.ph/Staying-in-the-loop-Measuring-human-oversight-of-agent-mediated-AI-research---OpenAI-12-18 (8/8 keywords, 3437 chars)", "ts": "2026-12-18T23:47:32Z"}
-{"type": "message", "id": "261218-234732-365d", "target": "6168543054", "title": "✅ Manager approved + auto-posted: Sponsors project update: Staying in the loop: Measuring human oversight of agent-media", "ok": true, "detail": "", "ts": "2026-12-18T23:47:32Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:47:45Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T23:47:52Z"}
-{"type": "button", "id": "2b32d783-7b45-40ac-b7aa-127f000e09fa", "work": "2b32d783-7b45-40ac-b7aa-127f000e09fa", "detail": "crjoin dabaya gaya", "ts": "2026-12-18T23:48:06Z"}
-{"type": "button", "id": "d8f10d9f-5207-4268-8069-b6da45a23b67", "work": "d8f10d9f-5207-4268-8069-b6da45a23b67", "detail": "crjoin dabaya gaya", "ts": "2026-12-18T23:49:07Z"}
-{"type": "post_gate_pass", "id": "mini_app_milestone", "work": "mini_app_milestone", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-18T23:49:28Z"}
-{"type": "drafted", "id": "mini_app", "work": "mini_app", "detail": "Mini App milestone: Staying in the loop: Measuring human oversight of agent-mediated AI research - OpenAI", "ts": "2026-12-18T23:49:28Z"}
-{"type": "post_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 1/3: Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). ", "ts": "2026-12-18T23:49:31Z"}
-{"type": "post_retry", "id": "mini_app", "work": "mini_app", "detail": "attempt 2/3: Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). ", "ts": "2026-12-18T23:49:39Z"}
-{"type": "message", "id": "261218-234952-d7c5", "target": "6168543054", "title": "⚠️ Post FAIL (agle run me retry): Mini App milestone: Staying in the loop: Measuring human oversight of agent-mediated A", "ok": true, "detail": "", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: brains ne approve nahi kiya (topic: Carrying the Baton on AI Diffusion: A Case for India-Africa ) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'\nFor more information -> human/manual", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-155415-freelancing-with-ai-agents.m", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: Rogue AI agents: Why guardrails are becoming critical for bu) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><htm", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-18-160438-zero-cost-automation.md", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: The AI-Powered Future of Sales Performance Management - SAP ) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: Self evolving AI in practice: Six emerging enterprise patter) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: What Will Happen in AI in 2027? Eight Predictions from Stanf) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: live manager: broken - The post title is keyword-stuffed/garbled and the body cuts off mid-sentence at \"enabling organiz", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: Carrying the Baton on AI Diffusion: A Case for India-Africa ) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "telegraph", "work": "telegraph", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI-Grade Shows Prognostic Power in NSABP B-20 Breast Cancer ) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: WordPress fail: HTTPStatusError: Client error '403 Forbidden' for url 'https://public-api.wordpress.com/rest/v1.1/sites/", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: WordPress publish FAIL (API error) - agli run me retry\nArchive: drafts/wordpress/2026-12-18-161539-creator-economy.md", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "wordpress", "work": "wordpress", "detail": "unknown fail: brains ne approve nahi kiya (topic: OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Rev) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: The AI-Powered Future of Sales Performance Management - SAP ) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "bluesky", "work": "bluesky", "detail": "unknown fail: brains ne approve nahi kiya (topic: OpenAI Releases New GPT-6.3 Astra AI Model Amid Year-End Rev) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "medium", "work": "medium", "detail": "unknown fail: brains ne approve nahi kiya (topic: How one AI tool is fuelling the 'chaos phase of cyber-securi) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "medium", "work": "medium", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI Scan adds alerts for weak and classical cryptography - Th) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "medium", "work": "medium", "detail": "unknown fail: brains ne approve nahi kiya (topic: Staying in the loop: Measuring human oversight of agent-medi) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "mastodon", "work": "mastodon", "detail": "unknown fail: brains ne approve nahi kiya (topic: The AI-Powered Future of Sales Performance Management - SAP ) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "mastodon", "work": "mastodon", "detail": "unknown fail: brains ne approve nahi kiya (topic: AI Scan adds alerts for weak and classical cryptography - Th) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "mastodon", "work": "mastodon", "detail": "unknown fail: brains ne approve nahi kiya (topic: Self evolving AI in practice: Six emerging enterprise patter) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "nostr", "work": "nostr", "detail": "unknown fail: brains ne approve nahi kiya (topic: Bill C-22's passage is a generational mistake) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: Carrying the Baton on AI Diffusion: A Case for India-Africa ) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "buttondown", "work": "buttondown", "detail": "unknown fail: brains ne approve nahi kiya (topic: Goodbye Electron: Native desktop and web on Rune) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: broken - Post contains only raw Telegram embed script and UI labels with no actual content, making it inco", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: brains ne approve nahi kiya (topic: Unshredding the Epstein Files) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "unknown fail: brains ne approve nahi kiya (topic: The Hacker News community in your city) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "itchio", "work": "itchio", "detail": "unknown fail: brains ne approve nahi kiya (topic: NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "mini_app", "work": "mini_app", "detail": "unknown fail: Mini App site bana diya (https://architkansra.github.io/Telegram/) par Pages enable nahi hua (403). Repo Settings -> Pag", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: typhoon: HTTP 400", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: zen: HTTP 400", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "brain", "work": "brain", "detail": "unknown fail: github_models: JSONDecodeError", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Unshredding the Epstein Files", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: social post gate dono baar reject: Duplicate/recycled content: The post reuses the exact phrasing structure from prior M", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "social", "work": "social", "detail": "unknown fail: 3 QA rounds ke baad bhi reject - post skip (junk public nahi jayega), topic: Self evolving AI in practice: Six emerging ", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The content feels generic and robotic, relying on a standard 'multi-sou", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft claims to use 8 research sources but only explicitly integrat", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "dev_to_article", "work": "dev_to_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('Small farmers cons", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "bluesky_post", "work": "bluesky_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler in points 2 and 4: 'Major updates from Anthropic on safe", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "bluesky_post", "work": "bluesky_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete output: The draft cuts off mid-sentence ('The Wall Street Jo", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "bluesky_post", "work": "bluesky_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Robotic and generic filler: The section 'From Hours to Output' relies o", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "state", "work": "state", "detail": "unknown fail: state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "expiry", "work": "expiry", "detail": "unknown fail: PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "setup", "work": "setup", "detail": "unknown fail: missing key MEDIUM_TOKEN for work medium", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: producthunt: non-200 (403) - is run me skip", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "deal_radar", "work": "deal_radar", "detail": "unknown fail: appsumo: non-200 (404) - is run me skip", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "ig_poster", "work": "ig_poster", "detail": "unknown fail: verify fail: kisi FB page se IG Business account linked nahi mila (token me koi FB page nahi aaya — pages_show_list scop", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "ig_poster", "work": "ig_poster", "detail": "unknown fail: verify fail: Error validating access token: Session has expired on Friday, 18-Dec-26 07:00:00 PST. The current time is F", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "blog_article", "work": "blog_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The article is incomplete and cuts off mid-sentence in the final sectio", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "mastodon_post", "work": "mastodon_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Robotic tone: The structure is formulaic (list of 5 items followed by a", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "mastodon_post", "work": "mastodon_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence at the end ('inject'), making it an inc", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "mastodon_post", "work": "mastodon_post", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The post claims to be based on research from 8 specific sources (includ", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Duplicate/recycled-feeling content: The $12,000 cloud compute anecdote ", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Generic filler: The draft references research sources but does not prov", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): The draft lacks concrete, checkable details from the 7 research sources", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "hashnode_article", "work": "hashnode_article", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Missing concrete, checkable detail: The GitHub Copilot Workspace study ", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "archive", "work": "archive", "detail": "unknown fail: draft commit fail bluesky: HTTP 409: {\"message\":\"is at 0c7cfcaa832e7506dbb0174aaef000e6a810893b but expected 50b2594d9a3", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "auditor", "work": "auditor", "detail": "unknown fail: watchdog stale: 49 min", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "suggestion_manager", "work": "suggestion_manager", "detail": "unknown fail: council down (sab brains empty) - is round suggestion nahi bana", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "campaign_radar", "work": "campaign_radar", "detail": "unknown fail: cycle crash: UnboundLocalError: cannot access local variable 'recent' where it is not associated with a value", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "campaign_radar", "work": "campaign_radar", "detail": "unknown fail: cycle crash: TypeError: '<' not supported between instances of 'float' and 'NoneType'", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: bot DEAD (koi heartbeat nahi - state file missing/broken)", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "watchdog", "work": "watchdog", "detail": "unknown fail: GitHub Actions 24h me failed runs: 0 ok / 1 fail / 25 cancel (24h) - 🔴 failures dekho", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "apify_actor_spec", "work": "apify_actor_spec", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): No concrete, checkable detail from the cited research sources (OpenAI '", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "rapidapi_listing", "work": "rapidapi_listing", "detail": "unknown fail: post gate dono baar reject (remake ke baad bhi): Incomplete and unusable output – the excerpt ends mid‑section with an e", "ts": "2026-12-18T23:49:53Z"}
-{"type": "manager_escalate", "id": "wrong_platform", "work": "wrong_platform", "detail": "unknown fail: github_sponsors: link https://telegra.ph/Staying-in-the-loop-Measuring-human-oversight-of-agent-mediated-AI-rese is plat", "ts": "2026-12-18T23:49:53Z"}
-{"type": "button", "id": "fb653d6c-ab53-4f6f-8c0f-4052709f625b", "work": "fb653d6c-ab53-4f6f-8c0f-4052709f625b", "detail": "crskip dabaya gaya", "ts": "2026-12-18T23:50:08Z"}
-{"type": "button", "id": "91c4b670-f731-456f-9d69-681271317fc5", "work": "91c4b670-f731-456f-9d69-681271317fc5", "detail": "crskip dabaya gaya", "ts": "2026-12-18T23:50:08Z"}
-{"type": "button", "id": "20d56579-a0c2-46dd-96d3-3f68df810602", "work": "20d56579-a0c2-46dd-96d3-3f68df810602", "detail": "crskip dabaya gaya", "ts": "2026-12-18T23:50:09Z"}
-{"type": "pace_override_stale", "id": "master", "work": "master", "detail": "stale overrides CATALOG se bahar: printify, x", "ts": "2026-12-18T23:52:06Z"}
-{"type": "master_report", "id": "master", "work": "master", "detail": "hourly boss report ready (1232 chars, full 12101 archived)", "ts": "2026-12-18T23:52:09Z"}
-{"type": "pace_behind", "id": "2026-12-18", "work": "2026-12-18", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 0/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me ", "ts": "2026-12-18T23:52:17Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T23:52:24Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-18T23:52:24Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-18T23:52:24Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 20 bade-budget", "ts": "2026-12-18T23:52:25Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 1 naye videos ready, kind={'youtube': 1, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T23:53:10Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T23:53:11Z"}
-{"type": "manager_escalate", "id": "telegram_channel", "work": "telegram_channel", "detail": "unknown fail: live manager: garbled - Published raw Telegram embed script instead of actual post content — viewers see code, not the m", "ts": "2026-12-18T23:53:12Z"}
-{"type": "live_delete", "id": "telegram_channel", "work": "telegram_channel", "detail": "repeat-flag auto-delete: deleted @saanchitagents/73", "ts": "2026-12-18T23:53:26Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/AI-workflows-12-18-5", "ts": "2026-12-18T23:53:30Z"}
-{"type": "live_repair_fail", "id": "telegraph", "work": "telegraph", "detail": "matching full article nahi mila - repair skip", "ts": "2026-12-18T23:53:30Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "46 state files flush (R251 throttle)", "ts": "2026-12-18T23:55:18Z"}
-{"type": "pace_behind", "id": "2026-12-18", "work": "2026-12-18", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 0/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me ", "ts": "2026-12-18T23:55:18Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T23:55:25Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-18T23:55:25Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 20 bade-budget", "ts": "2026-12-18T23:55:26Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T23:55:29Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T23:55:30Z"}
-{"type": "manager_escalate", "id": "github_sponsors", "work": "github_sponsors", "detail": "unknown fail: live manager: off_topic - Post discusses OpenAI AI research oversight metrics and workflows, unrelated to GitHub Sponsor", "ts": "2026-12-18T23:55:31Z"}
-{"type": "peek_suppress", "id": "live_manager", "work": "live_manager", "detail": "ghost post 24h peek-off (brain quota bachao): https://telegra.ph/Staying-in-the-loop-Measuring-human-overs", "ts": "2026-12-18T23:55:42Z"}
-{"type": "state_flush", "id": "cycle_end", "work": "cycle_end", "detail": "47 state files flush (R251 throttle)", "ts": "2026-12-18T23:57:31Z"}
-{"type": "pace_behind", "id": "2026-12-18", "work": "2026-12-18", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 0/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me ", "ts": "2026-12-18T23:57:32Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-18T23:57:38Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-18T23:57:38Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-18T23:57:38Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 0 naye, 20 bade-budget", "ts": "2026-12-18T23:57:39Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9}", "ts": "2026-12-18T23:57:43Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-18T23:57:44Z"}
-{"type": "manager_escalate", "id": "github_sponsors", "work": "github_sponsors", "detail": "unknown fail: live manager: broken - Post cuts off mid-sentence at step 5 of workflow — incomplete content", "ts": "2026-12-18T23:57:44Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-18T23:40:59Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T23:40:59Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-18T23:41:00Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-18T23:41:00Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Staying in the loop: Measuring human oversight of  - 6h window, sab content works isko use karenge", "ts": "2026-12-18T23:41:13Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:41:48Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-18T23:46:46Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T23:48:59Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:50:01Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Developer productivity with AI", "ts": "2026-12-18T23:54:33Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T23:54:33Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:55:32Z"}
-{"type": "gate_reject", "id": "pinterest", "work": "pinterest", "detail": "final gate reject (topic: Staying in the loop: Measuring human oversight of agent-medi) - post BLOCK", "ts": "2026-12-18T23:56:05Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T23:56:05Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Staying in the loop: Measuring human oversight of ", "ts": "2026-12-18T23:56:05Z"}
-{"type": "campaign_start", "id": "telegraph", "work": "telegraph", "detail": "topic: AI in finance—guidance from DHL Supply Chain - Ora - 6h window, sab content works isko use karenge", "ts": "2026-12-18T23:56:05Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-18T23:57:00Z"}
-{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: AI in finance—guidance from DHL Supply Chain - Oracle Blogs) - post BLOCK", "ts": "2026-12-18T23:57:15Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T23:57:15Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): AI in finance—guidance from DHL Supply Chain - Ora", "ts": "2026-12-18T23:57:15Z"}
-{"type": "bank_bake_reject", "id": "telegraph", "work": "telegraph", "detail": "evergreen draft gate pass nahi hua - freezer skip: Online earning basics", "ts": "2026-12-18T23:58:12Z"}
-{"type": "campaign_start", "id": "wordpress", "work": "wordpress", "detail": "topic: Who should control the context that powers AI? - B - 6h window, sab content works isko use karenge", "ts": "2026-12-18T23:58:12Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Who should control the context that powers AI? - B", "ts": "2026-12-18T23:59:14Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T00:00:31Z"}
-{"type": "gate_reject", "id": "wordpress", "work": "wordpress", "detail": "final gate reject (topic: Who should control the context that powers AI? - Brookings) - post BLOCK", "ts": "2026-12-19T00:01:15Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Who should control the context that powers AI? - B", "ts": "2026-12-19T00:01:15Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Who should control the context that powers AI? - B", "ts": "2026-12-19T00:01:15Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 3/40, queue total 8, bank total 0", "ts": "2026-12-19T00:01:15Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:38:46Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Three bugs in Anthropic's verified Rattle parser", "ts": "2026-12-19T06:38:56Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 12/30, queue total 8, bank total 0", "ts": "2026-12-19T06:39:16Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T06:54:15Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T06:54:15Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T06:54:15Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T06:54:15Z"}
+{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: Expanding our safeguards on AI research", "ts": "2026-12-19T06:54:25Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T06:55:02Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T06:55:52Z"}
+{"type": "gate_reject", "id": "devto", "work": "devto", "detail": "final gate reject (topic: Expanding our safeguards on AI research) - post BLOCK", "ts": "2026-12-19T06:55:52Z"}
+{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Expanding our safeguards on AI research", "ts": "2026-12-19T06:55:52Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Expanding our safeguards on AI research", "ts": "2026-12-19T06:55:52Z"}
+{"type": "campaign_start", "id": "hashnode", "work": "hashnode", "detail": "topic: GTA VI Now Playable at 30 FPS on Linux - 6h window, sab content works isko use karenge", "ts": "2026-12-19T06:55:52Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:55:52Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:56:02Z"}
+{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:56:22Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:56:22Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:56:32Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:56:52Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:56:52Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:57:02Z"}
+{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:57:22Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:57:22Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:57:32Z"}
+{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:57:52Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:57:52Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:58:02Z"}
+{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:58:22Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:58:22Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:58:32Z"}
+{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:58:52Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:58:52Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:59:02Z"}
+{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:59:22Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:59:22Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:59:32Z"}
+{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:59:52Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T06:59:52Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:00:02Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:00:22Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:00:22Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:00:32Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:00:52Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:01:02Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:01:22Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:01:32Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T07:01:52Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T07:02:21Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T07:02:21Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:02:21Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:02:21Z"}
+{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:02:38Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:02:38Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:02:48Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:03:08Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:03:18Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:03:38Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:03:48Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:04:08Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:04:18Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:04:38Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:04:48Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:05:08Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:05:18Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:05:38Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:05:48Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:06:08Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:06:18Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:06:38Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:06:48Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:07:08Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:07:18Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:07:38Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:07:48Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:08:08Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:08:18Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:08:38Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:08:48Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T07:09:08Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T07:09:37Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T07:09:37Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:09:37Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:09:37Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:09:45Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:09:55Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:10:15Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:10:25Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:10:45Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:10:55Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:11:15Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:11:25Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:11:45Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:11:55Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:12:15Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:12:25Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:12:45Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:12:55Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:13:15Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:13:25Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:13:45Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:13:55Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:14:15Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:14:25Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:14:45Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:14:55Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:15:15Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:15:25Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:15:45Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:15:55Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T07:16:15Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T07:16:49Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T07:16:49Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:16:49Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:16:49Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:17:05Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:17:15Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:17:35Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:17:45Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:18:05Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:18:15Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:18:35Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:18:45Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:19:05Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:19:15Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:19:35Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:19:45Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:20:05Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:20:15Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:20:35Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:20:45Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:21:06Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:21:16Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:21:36Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:21:46Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:22:06Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:22:16Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:22:36Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:22:46Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:23:06Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:23:16Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T07:23:36Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T07:24:08Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T07:24:08Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:24:08Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:24:08Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Insight: Young people fear AI is taking their jobs", "ts": "2026-12-19T07:24:26Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Insight: Young people fear AI is taking their jobs", "ts": "2026-12-19T07:24:36Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Insight: Young people fear AI is taking their jobs", "ts": "2026-12-19T07:24:56Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T07:25:07Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T07:27:04Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T07:28:26Z"}
+{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T07:28:49Z"}
+{"type": "gate_reject", "id": "hashnode", "work": "hashnode", "detail": "final gate reject (topic: Insight: Young people fear AI is taking their jobs. Mounting) - post BLOCK", "ts": "2026-12-19T07:28:49Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Insight: Young people fear AI is taking their jobs", "ts": "2026-12-19T07:28:49Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:28:49Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:28:59Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:29:19Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:29:29Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:29:49Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:29:59Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:30:19Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:30:29Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:30:49Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:30:59Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:31:19Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:31:29Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:31:49Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:31:59Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:32:19Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:32:29Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:32:49Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:33:00Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:33:20Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:33:30Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:33:50Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:34:00Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T07:34:20Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T07:34:47Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T07:34:47Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:34:47Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:34:47Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:35:00Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:35:10Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:35:30Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:35:40Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:36:00Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:36:10Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:36:30Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:36:40Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:37:00Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:37:10Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:37:30Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:37:40Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:38:00Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:38:10Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:38:30Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:38:40Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:39:00Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:39:10Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:39:30Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:39:40Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:40:00Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:40:10Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:40:30Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:40:40Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:41:00Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:41:10Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T07:41:30Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T07:42:10Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T07:42:10Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:42:10Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:42:10Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:42:20Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:42:30Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:42:50Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:43:00Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:43:20Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:43:30Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:43:50Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:44:00Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:44:20Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:44:30Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:44:50Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:45:00Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:45:20Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:45:30Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:45:50Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:46:00Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:46:20Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:46:30Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:46:50Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:47:00Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:47:20Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:47:30Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:47:50Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:48:00Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:48:20Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: GTA VI Now Playable at 30 FPS on Linux", "ts": "2026-12-19T07:48:30Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T07:48:50Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T07:49:15Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T07:49:15Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:49:15Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:49:15Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:49:22Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:49:32Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:49:52Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:50:02Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:50:22Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:50:32Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:50:52Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:51:02Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:51:22Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:51:32Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:51:53Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:52:03Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:52:23Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:52:33Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:52:53Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:53:03Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:53:23Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:53:33Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:53:53Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:54:03Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:54:23Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:54:33Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:54:53Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:55:03Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:55:23Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T07:55:33Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T07:55:53Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T07:56:38Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T07:56:38Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:56:38Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T07:56:38Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:56:49Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:56:59Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:57:19Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:57:29Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:57:49Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:57:59Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:58:19Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T07:58:29Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T07:59:37Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T08:00:19Z"}
+{"type": "gate_reject", "id": "telegraph", "work": "telegraph", "detail": "final gate reject (topic: SaaS firm Savitar raises $45M for energy and utilities AI pl) - post BLOCK", "ts": "2026-12-19T08:01:20Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): SaaS firm Savitar raises $45M for energy and utili", "ts": "2026-12-19T08:01:20Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:01:20Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:01:30Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:01:50Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:02:00Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:02:20Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:02:30Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:02:50Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:03:00Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:03:20Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:03:30Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:03:50Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:04:00Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:04:20Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:04:30Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:04:50Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:05:00Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:05:20Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: New versions of CockroachDB are going to be closed", "ts": "2026-12-19T08:05:30Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T08:05:50Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T08:06:17Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T08:06:17Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T08:06:17Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T08:06:17Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:06:25Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:06:35Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:06:55Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:07:05Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:07:25Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:07:35Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:07:55Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:08:05Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:08:25Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:08:35Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:08:55Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:09:05Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:09:25Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:09:35Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:09:55Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:10:05Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:10:25Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:10:35Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:10:55Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:11:05Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:11:25Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:11:35Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:11:55Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:12:05Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:12:25Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:12:35Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T08:12:55Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T08:13:19Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T08:13:19Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T08:13:19Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T08:13:19Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:13:26Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:13:36Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:13:56Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:14:06Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:14:26Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:14:36Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:14:57Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:15:07Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:15:27Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:15:37Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:15:57Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:16:07Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:16:27Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:16:37Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:16:57Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:17:07Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:17:27Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:17:37Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:17:57Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:18:07Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:18:27Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:18:37Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:18:57Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:19:07Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:19:27Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:19:37Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T08:19:57Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T08:19:48Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T08:19:48Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T08:19:48Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T08:19:48Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:20:04Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:20:14Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:20:34Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:20:44Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:21:04Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:21:14Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:21:34Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:21:44Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:22:04Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:22:14Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:22:34Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:22:44Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:23:04Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:23:14Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:23:34Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:23:44Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:24:04Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:24:14Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:24:34Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:24:44Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:25:04Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:25:14Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:25:35Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:25:45Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:26:05Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:26:15Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 8, bank total 0", "ts": "2026-12-19T08:26:35Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T08:20:28Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T08:20:29Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T08:20:29Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T08:20:29Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:20:37Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:20:47Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:21:07Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:21:17Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:21:37Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:21:47Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:22:07Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:22:17Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:22:37Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:22:47Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:23:07Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:23:17Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:23:37Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:23:47Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:24:07Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:24:17Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:24:37Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:24:47Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:25:07Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:25:17Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T08:27:06Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:29:07Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:29:17Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:29:37Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:29:47Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:30:07Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:30:17Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 8, bank total 0", "ts": "2026-12-19T08:30:37Z"}

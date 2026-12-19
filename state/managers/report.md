@@ -1,12 +1,12 @@
 # 🧑‍💼 MANAGER: report
 
-Updated: 03:14 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 1 | Events: 0 | autofix 0 / manual 0 / escalate 1
+Updated: 08:57 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 1 | Events: 1 | autofix 0 / manual 0 / escalate 1
 
 ## Fails & wajah (1 recent)
 
-- [2026-12-10T18:39] overdue: 8h se nahi chala (interval 3600s)
-  - wajah (escalate): unknown reason - over to Mistral/manual deep-check
+- [2026-12-19T02:53] overdue: 5h se nahi chala (interval 3600s)
+  - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: timer reset
-  - manager action: escalated: Mistral deep-check pending
+  - manager action: escalated: human deep-check pending
 
