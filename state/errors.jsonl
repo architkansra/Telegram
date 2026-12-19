@@ -1,10 +1,3 @@
-{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-18T10:23:23Z"}
-{"type": "error", "work": "brain", "detail": "dream: HTTP 404", "heal": "", "ts": "2026-12-18T10:24:10Z"}
-{"type": "error", "work": "brain", "detail": "electronhub: HTTP 429", "heal": "", "ts": "2026-12-18T10:24:10Z"}
-{"type": "error", "work": "brain", "detail": "modelscope: HTTP 403", "heal": "", "ts": "2026-12-18T10:24:33Z"}
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-18T10:24:52Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:ReadTimeout", "heal": "", "ts": "2026-12-18T10:26:22Z"}
-{"type": "error", "work": "brain", "detail": "sarvam: HTTP 402", "heal": "", "ts": "2026-12-18T10:26:23Z"}
 {"type": "error", "work": "blog_article", "detail": "post gate dono baar reject (remake ke baad bhi): The article is incomplete and cuts off mid-sentence in the final section ('The Technical Edge:'), making it unusable for publication.; The content rel - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T10:26:49Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The content feels generic and robotic, relying on a standard 'multi-source analysis' template rather than offering fresh, specific insights derived fr - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T10:28:46Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft claims to use 8 research sources but only explicitly integrates 2 (Paul Daley and Mistral), leaving 6 sources (India Development Review, Eri - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T10:30:37Z"}
@@ -403,3 +396,5 @@
 {"type": "error", "work": "brain", "detail": "council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback", "heal": "kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo", "ts": "2026-12-19T09:31:55Z"}
 {"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: Expanding our safeguards on AI research - Anthropic) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T09:31:55Z"}
 {"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-19T09:32:57Z"}
+{"type": "error", "work": "hashnode", "detail": "brains ne approve nahi kiya (topic: Expanding our safeguards on AI research - Anthropic) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T09:46:25Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-19T09:47:50Z"}

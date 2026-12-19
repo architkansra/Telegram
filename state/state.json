@@ -6,20 +6,42 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Expanding our safeguards on AI research - Anthropic",
-    "until": 1797693319.5768259,
-    "started_by": "devto",
+    "topic": "Staying in the loop: Measuring human oversight of agent-mediated AI research - OpenAI",
+    "until": 1797695425.1937718,
+    "started_by": "pinterest",
     "used_by": [
-      "devto",
-      "hashnode"
+      "pinterest"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-19 09:27",
-    "spent": 3,
-    "queue_posts": 0,
-    "bank_posts": 6
+    "last_run": "2026-12-19 09:53",
+    "spent": 8,
+    "queue_posts": 1,
+    "bank_posts": 7
   },
   "posting_pause": false,
-  "initial_fill_done": true
+  "initial_fill_done": true,
+  "topic_blocklist": {
+    "expanding-our-safeguards-on-ai-research-anthropic": 1797673585.1881506
+  },
+  "content_bank_used": {
+    "pinterest": [
+      "automation-merch-quote"
+    ]
+  },
+  "content_hashes": {
+    "pinterest": []
+  },
+  "posted_slugs": {
+    "pinterest": []
+  },
+  "ready_queue": {
+    "pinterest": [
+      {
+        "topic": "Automation merch quote",
+        "content": "# Automation merch quote\n\n**Pinterest Pin Design Draft: Automation Merch Quote**\n\n**Visual Concept:**\n*   **Background:** Warm off-white with subtle paper grain, overlaid by faint indigo circuit traces that look hand-sketched rather than rendered\u2014like blueprint meets notebook margin.\n*   **Central Image:** A split icon where a fountain-pen nib on the left dissolves into a low-power neuromorphic chip node on the right, connected by a single continuous copper line. No generic glowing brain; the emphasis is on a tool adapting to a creator\u2019s hand, not a sci-fi robot.\n*   **Typography:** A bold, humanist sans-serif for the title (clean but approachable), paired with a typewriter-style font for the quote to keep it feeling personal and authored, not auto-generated.\n\n**Pin Text (On Image):**\n> \u201cThe best automation learns your rhythm, then gets out of the way.\u201d\n>\n> *Microsoft Neuromorphic Research \u00d7 AI for All*\n\n**Pin Title:**\n> Automation That Works With You, Not Instead of You \ud83d\udd8b\ufe0f\u26a1\n\n**Pin Description:**\n> Most automation merch feels like it\u2019s built for robots. This collection is built for the people using the tools.\n>\n> Inspired by Microsoft\u2019s neuromorphic research\u2014chips that process information more like a human brain, using fraction-of-a-watt power to respond in real time\u2014and the AI for All push to make intelligent tech accessible to everyone, including creators with disabilities. The result? Gear that adapts to how you actually work, whether you\u2019re sketching, coding, or running a small studio.\n>\n> \ud83d\udc47 Tap to shop the collection designed for human-first automation.\n>\n> #AutomationMerch #AIforAll #NeuromorphicComputing #CreatorTools #HumanFirstTech #MicrosoftResearch #PinterestFinds\n\n**Alt Text:**\n> Pinterest pin showing a hand-drawn pen nib merging into a microchip node on a textured cream background, with the quote \u201cThe best automation learns your rhythm, then gets out of the way,\u201d referencing Microsoft neuromorphic research and AI for All.",
+        "slug": "automation-merch-quote"
+      }
+    ]
+  }
 }
