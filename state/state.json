@@ -3,18 +3,18 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797662409.8516898,
-    "social": 1797662409.8516898,
-    "article": 1797648896.5015755,
-    "devto": 1797648896.5015755,
-    "bluesky": 1797648896.5015755,
-    "hashnode": 1797648896.5015755,
-    "mastodon": 1797648896.5015755,
-    "nostr": 1797648896.5015755,
-    "pinterest": 1797662409.8516898,
-    "medium": 1797662409.8516898,
-    "telegram_channel": 1797662409.8516898,
-    "affiliate_deals": 1797662409.8516898,
+    "report": 1797706008.5830054,
+    "social": 1797706008.5830054,
+    "article": 1797706008.5830054,
+    "devto": 1797706008.5830054,
+    "bluesky": 1797706008.5830054,
+    "hashnode": 1797706008.5830054,
+    "mastodon": 1797706008.5830054,
+    "nostr": 1797706008.5830054,
+    "pinterest": 0,
+    "medium": 0,
+    "telegram_channel": 0,
+    "affiliate_deals": 0,
     "telegraph": 1797662409.8516898,
     "stars_paid_media": 1797662409.8516898,
     "wordpress": 1797632563.9139946,
@@ -82,7 +82,7 @@
     "saas-firm-savitar-raises-45m-for-energy-and-utilities-ai-pla": 1797667280.0757496
   },
   "warmup": {
-    "last_run": "2026-12-19 18:56",
+    "last_run": "2026-12-19 18:45",
     "spent": 13,
     "queue_posts": 9,
     "bank_posts": 0
@@ -123,11 +123,13 @@
   "content_hashes": {
     "devto": [
       "c701dc85e252bcbe",
-      "2f64ed380eba17da"
+      "2f64ed380eba17da",
+      "c25c2ed06cfa00cc"
     ],
     "hashnode": [
       "58eb837d27368645",
-      "07d7af6539a3a7be"
+      "07d7af6539a3a7be",
+      "04b141f4c7762fed"
     ],
     "pinterest": [],
     "telegraph": [
@@ -158,11 +160,13 @@
   "posted_slugs": {
     "devto": [
       "automation-side-hustles",
-      "freelancing-with-ai-agents"
+      "freelancing-with-ai-agents",
+      "ai-tools-for-passive-income"
     ],
     "hashnode": [
       "zero-cost-automation",
-      "developer-productivity-with-ai"
+      "developer-productivity-with-ai",
+      "ai-agent-workflows"
     ],
     "pinterest": [],
     "telegraph": [
@@ -190,22 +194,12 @@
   "ready_queue": {
     "devto": [
       {
-        "topic": "AI tools for passive income",
-        "content": "# AI tools for passive income\n\n# AI Tools for Passive Income: My 6-Month Experiment\n\nWhen I first heard about AI generating ebook content, I was skeptical. Could machines really create sellable material without constant oversight? I decided to test this systematically rather than jumping in blindly.\n\n## My Starting Setup\n\nI began with three core tools: Claude for content generation, Canva for design, and Amazon KDP for publishing. The total initial investment was $29 for Canva Pro and $9 for a basic AI writing tool subscription. No fancy equipment needed\u2014I used my existing laptop.\n\n## The Ebook Approach That Actually Worked\n\nInstead of trying to write a massive 500-page novel, I focused on 15,000-word guides targeting specific problems. My first successful ebook addressed \"Fixing Samsung TV Sound Issues\" after spending two hours researching common forum complaints. \n\nThe process:\n1. Prompt Claude with detailed outlines based on problem-solving steps\n2. Generate 3-4 chapter drafts\n3. Edit manually for accuracy (takes 45 minutes)\n4. Design cover in Canva using proven templates\n5. Upload to KDP with proper keywords\n\n## Scaling Beyond Books\n\nI expanded to two other income streams using similar principles:\n\n**Spreadsheet Templates**: Using Google Sheets and basic AI prompts, I created budget trackers and meal planners. Each sells for $7-12 on Gumroad. The key was solving problems I actually faced\u2014like organizing side hustle income.\n\n**Social Media Templates**: Canva Plus ($12.99/month) let me create Instagram story templates for small businesses. I sold bundles of 10-15 stories for $15 each.\n\n## Realistic Timeline and Effort\n\nHere's what I won't sugarcoat: initial results were disappointing. First month earned $37 total. By month three, consistent sales reached $200-300 monthly. Six months in, I'm averaging $450 per month with minimal daily involvement.\n\nThe catch? I spend 2-3 hours weekly monitoring and updating content. Zero maintenance means zero income\u2014Amazon changes algorithms, competitors flood markets, and stale content dies.\n\n## My Current Workflow Optimization\n\nAfter five iterations, I've streamlined to this system:\n- Monday: Brainstorm 3 new topics using Google Trends and Reddit research\n- Tuesday-Wednesday: Generate and edit content\n- Thursday: Design and upload\n- Friday: Promote on relevant Facebook groups and Pinterest\n- Weekend: Minimal monitoring\n\nTools I actually use consistently:\n- **Fireflies.ai** ($10/month) - Records and transcribes brainstorming calls\n- **Grammarly** ($12/month) - Essential for professional quality\n- **KDP Rocket** (one-time $67) - Keyword research tool that pays for itself quickly\n\n## The Hardest Part Nobody Mentions\n\nBalancing AI assistance with human expertise killed my first two attempts. I initially let Claude write technical tutorials without verifying steps myself. Customers reported broken links and outdated information, costing me credibility and refunds.\n\nNow I treat AI as a research assistant, not a replacement. Every piece of content gets my direct input on accuracy, especially for technical topics or financial advice.\n\n## What's Worth Your Time\n\nNot every AI tool creates passive income. I tested dozens that generated nothing. The winners share common traits: they solve specific frustrations, have established marketplaces (Amazon, Etsy, Gumroad), and require minimal ongoing work once published.\n\nMy current portfolio includes:\n- 12 ebooks generating $200-400 monthly\n- 8 spreadsheet templates at $150 monthly\n- 3 template bundles contributing $100 monthly\n\nTotal monthly revenue: ~$450 with 5-8 hours weekly maintenance.\n\n## The Reality Check\n\nThis isn't retirement money yet. I'm not working on it full-time, and results vary dramatically by niche and execution quality. However, I've never had to spend money to maintain these income streams once created. The $200 I make monthly covers my tool subscriptions while requiring less time than a single consulting client.\n\nThe limitation I've accepted: these tools work best for informational products, not high-value services. If you need complex customization or relationship-building sales, human involvement remains essential.",
-        "slug": "ai-tools-for-passive-income"
-      },
-      {
         "topic": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer - Google Research",
         "content": "# Beyond the Bottleneck: How Google's Model Specializer Cuts AI Prototyping from Weeks to Hours\n\nI've spent the last six months building internal tooling for a 40-person ML team at a Series B startup. Our biggest bottleneck wasn't model architecture or data quality\u2014it was the *iteration cycle*. Every new task meant: collect data \u2192 annotate \u2192 train \u2192 evaluate \u2192 debug \u2192 repeat. Three weeks minimum per experiment.\n\nThen I found Google Research's **Model Specializer** (published December 2024). It's not a new foundation model. It's a *method* that takes a general-purpose LLM and automatically distills it into a tiny, task-specific model\u2014without labeled data for the target task.\n\nHere's what actually happens when you put it into production.\n\n---\n\n## The Core Insight: Specialization Without Supervision\n\nTraditional distillation needs a labeled dataset for the target task. Model Specializer flips this: **it generates its own training data using the general model, then trains a small student on that synthetic data.**\n\nThe pipeline:\n1. **Seed prompts** \u2014 You provide 10\u201350 representative inputs (unlabeled)\n2. **Teacher generation** \u2014 A large model (Gemini 1.5 Pro, GPT-4o, etc.) produces outputs\n3. **Quality filtering** \u2014 Automatic scoring keeps only high-confidence samples\n4. **Student training** \u2014 A 1B\u20137B parameter model learns from the filtered pairs\n5. **Iterative refinement** \u2014 Student errors get fed back as new seed prompts\n\nGoogle's paper reports **92\u201398% teacher performance recovery** on tasks like SQL generation, code summarization, and structured extraction\u2014with models **1/50th the size**.\n\n---\n\n## What This Looks Like in Practice: A Real Migration\n\n**Before Model Specializer (our old workflow):**\n| Stage | Time | Cost |\n|-------|------|------|\n| Data collection + annotation | 10 days | $3,200 (vendor) |\n| Training runs (3\u20135 experiments) | 8 days | $1,800 GPU |\n| Evaluation + error analysis | 3 days | \u2014 |\n| **Total per task** | **~21 days** | **~$5,000** |\n\n**After (first production task: PII extraction from support tickets):**\n| Stage | Time | Cost |\n|-------|------|------|\n| Seed prompt curation (50 examples) | 2 hours | \u2014 |\n| Teacher generation (Gemini 1.5 Flash) | 45 min | $12 API |\n| Filtering + student training (3B Llama) | 3 hours | $40 GPU |\n| Evaluation + one refinement loop | 2 hours | $8 API |\n| **Total per task** | **~6 hours** | **~$60** |\n\n**Result:** 3B parameter model, 94% F1 vs. teacher's 96%, **84x cost reduction**, **80x speedup**.\n\nWe've since deployed 12 specialized models this way: ticket routing, config validation, log anomaly detection, API parameter extraction. All running on single T4 GPUs ($0.35/hr on GCP).\n\n---\n\n## The Tools You Actually Need (With Prices)\n\n| Component | What We Use | Monthly Cost (12 models) | Notes |\n|-----------|-------------|--------------------------|-------|\n| Teacher LLM | Gemini 1.5 Flash API | $180 | 1.5M tokens/day avg |\n| Student base | Llama-3.2-3B-Instruct | Free (weights) | Quantized to 4-bit |\n| Training framework | Unsloth + LoRA | Free | 5x faster than HF Trainer |\n| GPU compute | 1\u00d7 A10G (GCP spot) | $120 | 4 hrs/day batch training |\n| Evaluation | Custom + LLM-as-judge | $40 | GPT-4o-mini for scoring |\n| Serving | vLLM on Cloud Run | $90 | Scales to zero |\n| **Total** | | **~$430/mo** | vs. ~$18K for full-size APIs |\n\n**Recurring commission note:** If you're building this for clients, the GPU/compute line items are where recurring revenue lives\u2014managed specialization as a service.\n\n---\n\n## Where It Breaks: Honest Limitations\n\n**1. Seed quality determines ceiling.**  \nIf your 50 seed prompts don't cover edge cases, the student *won't* learn them. We lost 6% F1 on PII extraction because seeds missed \"credit card in free-text notes\" format. Fixed by adding 8 targeted seeds + one refinement loop.\n\n**2. Teacher hallucinations propagate.**  \nGemini 1.5 Flash occasionally invents PII patterns (fake SSN formats). The filter catches ~80%. The rest require human spot-checks on 200 samples per model. Budget 30 min per deployment.\n\n**3. Domain shift kills you silently.**  \nA model trained on English support tickets fails on Spanish ones\u2014even if the teacher handles both. You *must* include multilingual seeds if that's your traffic. We learned this the hard way on ticket routing.\n\n**4. No free lunch on reasoning.**  \nTasks requiring multi-step logic (e.g., \"infer root cause from these 5 log lines\") still need larger students (7B+) or chain-of-thought distillation. 3B models plateau at ~85% teacher parity here.\n\n**5. Evaluation is still manual.**  \nLLM-as-judge correlates 0.89 with human labels on our tasks\u2014but the 0.11 gap matters for compliance workflows. We keep a 5% human audit sample.\n\n---\n\n## The Migration Checklist (Copy-Paste Ready)\n\n```markdown\n## Model Specializer Migration Checklist\n\n### Prerequisites\n- [ ] 50+ representative unlabeled inputs (JSONL)\n- [ ] Teacher API access (Gemini/GPT-4o/Claude)\n- [ ] GPU quota: 1",
         "slug": "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia"
       }
     ],
     "hashnode": [
-      {
-        "topic": "AI agent workflows",
-        "content": "# AI agent workflows\n\n# Building Deterministic AI Agent Workflows for Repetitive Tasks\n\nI built my first agent workflow to handle inbound support tickets. The goal was simple: read an incoming message, figure out what the customer needed, and either resolve it or hand it to the right person\u2014without a human reading every thread first.\n\nHere is what I mean by an agent workflow. It is not a single chatbot that answers questions. It is a graph of steps where an LLM can call tools, read results, decide what to do next, and repeat until a condition is met. The workflow layer enforces the rules; the agent layer handles the ambiguity.\n\n## The stack I use\n\nI write these in Python. For orchestration I use LangGraph, though the same logic applies to CrewAI or AutoGen. State lives in PostgreSQL so a run can pause, resume, and be audited later. For the model layer I use an API provider with structured output mode\u2014usually GPT-4 or Claude\u2014set to a low temperature (0.1 to 0.3) so decisions are repeatable.\n\nEach workflow run gets a unique ID. Every tool call, every model response, and every routing decision is written to a log table. That audit trail is non-negotiable. If something goes wrong, I need to replay exactly what the agent saw and what it did.\n\n## A concrete example: support ticket triage\n\nThis is the workflow I run in production. It processes messages from a contact form.\n\n**Step 1: Ingestion**\nA webhook receives the ticket and creates a state object with fields for `ticket_id`, `subject`, `body`, `customer_email`, `category`, `urgency`, `confidence`, `draft_response`, and `status`. The initial status is `received`.\n\n**Step 2: Triage agent**\nA triage agent reads the subject and body. Its system prompt tells it to output exactly three things: a category (billing, technical, account, spam), an urgency score (low, medium, high), and a confidence score from 0 to 1. It must return valid JSON. If the model returns malformed JSON three times in a row, the ticket is flagged for manual review.\n\n**Step 3: Router**\nThe router is plain Python, not an LLM. It checks the triage output:\n- If confidence is below 0.8, status becomes `human_review`.\n- If urgency is high, status becomes `human_review` regardless of confidence.\n- Otherwise, the ticket goes to the specialist agent matching the category.\n\n**Step 4: Specialist agents**\nThere are three specialist agents, each with its own system prompt and a small set of tools. The billing agent, for example, can call `lookup_invoice`, `issue_refund`, and `send_receipt`. The technical agent can call `search_knowledge_base` and `create_engineer_ticket`.\n\nEach agent runs in a loop with a hard cap of five tool-calling turns. If it does not reach a resolution in five turns, it stops and sets status to `escalated`. This prevents infinite loops and runaway token costs.\n\n**Step 5: Verification agent**\nBefore any draft response is saved or sent, a second LLM reviews it against a policy checklist: no refunds over $500 without approval, no credentials in the output, no promises outside the terms of service. If the verifier rejects the draft, the ticket goes back to the specialist agent once with the rejection reason attached. If it fails twice, it goes to `human_review`.\n\n**Step 6: Dispatch**\nIf the verifier approves, the draft is written to the database. A separate process sends it to the customer. Tickets that reached `human_review` or `escalated` appear in a staff dashboard with the full",
-        "slug": "ai-agent-workflows"
-      },
       {
         "topic": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer - Google Research",
         "content": "# Beyond the Bottleneck: How Google's Model Specializer Cut My Prototype Cycle from Weeks to Days\n\nI've been building production ML systems for eight years. The pattern never changes: you spend 80% of your time wrestling with infrastructure, data plumbing, and model iteration loops, then 20% actually solving the problem. Last month, Google Research dropped **Model Specializer**\u2014a framework that automates the specialization of foundation models for specific tasks\u2014and it genuinely shifted that ratio for my team.\n\nHere's what actually happened when we put it through its paces on three real projects.\n\n---\n\n## What Model Specializer Actually Does (In Plain English)\n\nModel Specializer takes a general-purpose foundation model (think Gemma, Llama, or any Hugging Face checkpoint) and automatically produces a smaller, faster, task-specific variant. It handles the full pipeline: **data curation \u2192 distillation \u2192 quantization \u2192 deployment packaging**.\n\nThe paper frames it as \"rapid prototyping.\" In practice, it's a **compiler for model specialization**. You give it a task description and a few dozen examples; it gives you a deployable model artifact optimized for latency, cost, or quality\u2014whichever you constrain.\n\n**Key spec from the paper:**\n- 10\u201350\u00d7 parameter reduction vs. base model\n- 5\u201320\u00d7 inference speedup on CPU\n- 90\u201398% quality retention on target tasks\n- End-to-end automation: ~2 hours wall-clock for a 7B\u21921B specialization on A100\n\n---\n\n## Project 1: Customer Support Intent Classifier (Production)\n\n**The ask:** Replace a 1.3B parameter BERT classifier serving 12K requests/day with something cheaper to run on our existing CPU fleet.\n\n**Before Model Specializer:**\n- Fine-tuning BERT: 3 days GPU time, 47 experiments to hit 94.2% F1\n- Serving cost: $187/month on c6i.4xlarge (4 vCPU, 32GB RAM)\n- Latency p99: 240ms\n\n**With Model Specializer (Gemma-2B \u2192 specialized):**\n- Input: 2,400 labeled examples + task prompt (\"Classify customer support tickets into 18 categories\")\n- Wall time: 2.3 hours on single A100 (colab pro, $1.74/hr)\n- Result: 340M parameter model, 93.8% F1 (0.4% drop)\n- Serving cost: $31/month on c6i.large (2 vCPU, 16GB RAM) \u2014 **83% cost reduction**\n- Latency p99: 42ms \u2014 **5.7\u00d7 faster**\n\n**The catch:** The specialized model hallucinated on 3 low-frequency categories (<0.5% of traffic). We added a fallback router to the original BERT for those. Net savings still held.\n\n---\n\n## Project 2: Internal Code Review Assistant (Prototype \u2192 Kill Decision)\n\n**The ask:** Build a PR summarizer that flags security anti-patterns in Go code. Needed to prove viability before committing engineering headcount.\n\n**Old way:** 2 weeks to curate data, 1 week training, 3 days eval, 1 week wrapping API. **~4 weeks minimum.**\n\n**Model Specializer path:**\n- Day 1 morning: Scraped 800 PRs with security labels from our GitHub (internal tool, 45 min)\n- Day 1 afternoon: Ran specialization on CodeGemma-7B \u2192 1.2B model targeting \"security finding extraction\"\n- Day 2 morning: Evaluated on held-out 200 PRs. Precision 78%, Recall 61% \u2014 **not production ready**\n- Day 2 afternoon: Killed the project. **Total investment: 1.5 days, $12 GPU time**\n\nThis is the real value: **fast negative results**. We avoided a month of engineering on a dead end because the specialization loop was cheap enough to run as a spike.\n\n---\n\n## Project 3: Edge Deployment for IoT Anomaly Detection (The Hard Constraint)\n\n**The ask:** Run anomaly detection on ESP32-S3 (512KB SRAM, no NPU) for vibration sensor data. Model budget: <400KB quantized.\n\n**Model Specializer doesn't officially support microcontroller targets.** But the distillation + quantization pipeline is modular. We:\n1. Specialized Gemma-2B \u2192 800M on time-series classification task (10K labeled windows)\n2. Exported ONNX \u2192 applied custom INT4 quantization via ONNX Runtime quantization tools\n3. Compiled to TensorFlow Lite Micro with operator pruning\n\n**Result:** 387KB model, 89% anomaly detection F1 (vs 92% on 7B teacher). Runs inference in 23ms on ESP32-S3 @ 240MHz.\n\n**Limitation:** We had to hand-tune the quantization calibration dataset. The automated INT8 path produced 12% accuracy drop. **Model Specializer's quantization awareness stops at server/edge GPU\u2014microcontroller is still manual.**\n\n---\n\n## The Workflow That Actually Works (Copy-Paste Ready)\n\n```bash\n# 1. Install (requires Python 3.10+, CUDA 12.1+)\npip install model-specializer[gpu] --extra-index-url https://pypi.google-research.dev\n\n# 2. Prepare data (JSONL: {\"input\": \"...\", \"output\": \"",
@@ -248,14 +242,14 @@
   "today": {
     "date": "2026-12-19",
     "counts": {
-      "report": 2,
-      "social": 2,
-      "article": 1,
-      "devto": 1,
-      "bluesky": 1,
-      "hashnode": 1,
-      "mastodon": 1,
-      "nostr": 1,
+      "report": 3,
+      "social": 3,
+      "article": 2,
+      "devto": 2,
+      "bluesky": 2,
+      "hashnode": 2,
+      "mastodon": 2,
+      "nostr": 2,
       "pinterest": 1,
       "medium": 1,
       "telegram_channel": 1,
@@ -265,16 +259,16 @@
     },
     "posted": {},
     "failed": {
-      "devto": 1,
-      "hashnode": 1
+      "devto": 2,
+      "hashnode": 2
     },
     "draft": {},
     "last_link": {},
     "last_result_ts": {
-      "devto": "2026-12-19T02:57:47Z",
-      "hashnode": "2026-12-19T03:03:07Z"
+      "devto": "2026-12-19T18:49:39Z",
+      "hashnode": "2026-12-19T19:00:00Z"
     }
   },
-  "heartbeat": 1797662358.4370427,
+  "heartbeat": 1797705944.9023578,
   "pending_reminders": {}
 }
