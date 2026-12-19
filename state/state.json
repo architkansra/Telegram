@@ -3,20 +3,20 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797648896.5015755,
-    "social": 1797648896.5015755,
+    "report": 1797662409.8516898,
+    "social": 1797662409.8516898,
     "article": 1797648896.5015755,
     "devto": 1797648896.5015755,
     "bluesky": 1797648896.5015755,
     "hashnode": 1797648896.5015755,
     "mastodon": 1797648896.5015755,
     "nostr": 1797648896.5015755,
-    "pinterest": 1797632563.9139946,
-    "medium": 1797632563.9139946,
-    "telegram_channel": 1797632563.9139946,
-    "affiliate_deals": 1797632563.9139946,
-    "telegraph": 1797632563.9139946,
-    "stars_paid_media": 1797632563.9139946,
+    "pinterest": 1797662409.8516898,
+    "medium": 1797662409.8516898,
+    "telegram_channel": 1797662409.8516898,
+    "affiliate_deals": 1797662409.8516898,
+    "telegraph": 1797662409.8516898,
+    "stars_paid_media": 1797662409.8516898,
     "wordpress": 1797632563.9139946,
     "buttondown": 1797632563.9139946,
     "star_subscriptions": 1797632563.9139946,
@@ -32,21 +32,13 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Three bugs in Anthropic's verified Rattle parser",
-    "until": 1797681876.5321794,
-    "started_by": "hashnode",
+    "topic": "Expanding our safeguards on AI research",
+    "until": 1797684192.4995737,
+    "started_by": "telegram_channel",
     "used_by": [
-      "hashnode",
-      "pinterest",
-      "telegraph",
-      "wordpress",
-      "bluesky",
-      "medium",
-      "mastodon",
-      "nostr",
-      "buttondown",
       "telegram_channel",
-      "devto"
+      "telegraph",
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
@@ -75,11 +67,10 @@
     "british-tax-agency-was-hacked-and-never-told-8-5m-people-the": 1797654656.2321696,
     "the-latest-privacy-nightmare-ai-can-read-shredded-files-and-": 1797657963.4147973,
     "this-week-in-ai-meta-s-muse-launch-in-india-google-s-1-billi": 1797659766.8391087,
-    "gpt-live-1-2-with-full-duplex-video": 1797660276.5267775
+    "gpt-live-1-2-with-full-duplex-video": 1797660276.5267775,
+    "three-bugs-in-anthropic-s-verified-rattle-parser": 1797662592.4977715
   },
   "warmup": {
-    "last_run": "2026-12-19 06:33",
-    "spent": 13,
     "last_run": "2026-12-19 06:39",
     "spent": 12,
     "queue_posts": 8,
@@ -241,14 +232,20 @@
   "today": {
     "date": "2026-12-19",
     "counts": {
-      "report": 1,
-      "social": 1,
+      "report": 2,
+      "social": 2,
       "article": 1,
       "devto": 1,
       "bluesky": 1,
       "hashnode": 1,
       "mastodon": 1,
-      "nostr": 1
+      "nostr": 1,
+      "pinterest": 1,
+      "medium": 1,
+      "telegram_channel": 1,
+      "affiliate_deals": 1,
+      "telegraph": 1,
+      "stars_paid_media": 1
     },
     "posted": {},
     "failed": {
@@ -262,6 +259,6 @@
       "hashnode": "2026-12-19T03:03:07Z"
     }
   },
-  "heartbeat": 1797648839.5772562,
+  "heartbeat": 1797662358.4370427,
   "pending_reminders": {}
 }
