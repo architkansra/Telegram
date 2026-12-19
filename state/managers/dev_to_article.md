@@ -1,19 +1,9 @@
 # 🧑‍💼 MANAGER: dev_to_article
 
-Updated: 09:03 IST | Aaj: 0 posted / 0 failed / 0 draft
-Errors (ledger): 6 | Events: 3 | autofix 0 / manual 0 / escalate 6
+Updated: 02:44 IST | Aaj: 0 posted / 0 failed / 0 draft
+Errors (ledger): 5 | Events: 0 | autofix 0 / manual 0 / escalate 5
 
-## Fails & wajah (6 recent)
-
-- [2026-12-18T14:12] post gate dono baar reject (remake ke baad bhi): The excerpt ends mid-sentence at "resource-" with no resolution, making it unusable as a publishable unit despite the note about length; a dev.to exce 
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
-
-- [2026-12-18T14:16] post gate dono baar reject (remake ke baad bhi): The revenue section is incomplete — cuts off mid-sentence at 'At $15 average, t' — making the output unusable for publication.; The 'Tools I Use' sect 
-  - wajah (escalate): unknown reason - over to human/manual deep-check
-  - heal: agli cycle fresh topic se regen hoga
-  - manager action: escalated: human deep-check pending
+## Fails & wajah (5 recent)
 
 - [2026-12-18T14:19] final gate par saare brains down (last-brain sweep bhi fail) - post BLOCK
   - wajah (escalate): unknown reason - over to human/manual deep-check
@@ -31,6 +21,11 @@ Errors (ledger): 6 | Events: 3 | autofix 0 / manual 0 / escalate 6
   - manager action: escalated: human deep-check pending
 
 - [2026-12-18T18:02] post gate dono baar reject (remake ke baad bhi): The draft cuts off mid-sentence at "When I compare mod" — incomplete and unusable for publishing. Finish the article before resubmitting. - post BLOCK
+  - wajah (escalate): unknown reason - over to human/manual deep-check
+  - heal: agli cycle fresh topic se regen hoga
+  - manager action: escalated: human deep-check pending
+
+- [2026-12-19T15:55] post gate dono baar reject (remake ke baad bhi): Recycled structure and generic angle with no unique, checkable detail beyond common statistics; Robotic, AI‑sounding tone lacking human imperfections; 
   - wajah (escalate): unknown reason - over to human/manual deep-check
   - heal: agli cycle fresh topic se regen hoga
   - manager action: escalated: human deep-check pending
