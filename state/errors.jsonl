@@ -1,4 +1,3 @@
-{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-18T11:13:19Z"}
 {"type": "error", "work": "state", "detail": "state.json corrupt (JSONDecodeError) - backup + fresh start, timers reset", "heal": "backup state/*.corrupt me saved hai", "ts": "2026-12-18T11:20:29Z"}
 {"type": "error", "work": "brain", "detail": "sambanova: HTTP 402", "heal": "", "ts": "2026-12-18T11:23:14Z"}
 {"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-18T11:23:14Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "bluesky_post", "detail": "post gate dono baar reject (remake ke baad bhi): The draft uses generic, recycled structure common in AI-generated security content (e.g., generic bullet points for costs, vague 'kicker' claims witho - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T14:15:46Z"}
 {"type": "error", "work": "brain", "detail": "plugsky: ConnectTimeout", "heal": "", "ts": "2026-12-19T15:54:41Z"}
 {"type": "error", "work": "dev_to_article", "detail": "post gate dono baar reject (remake ke baad bhi): Recycled structure and generic angle with no unique, checkable detail beyond common statistics; Robotic, AI‑sounding tone lacking human imperfections; - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T15:55:32Z"}
+{"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: Why is the world fighting over AI chips? - Al Jazeera) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T16:23:00Z"}
