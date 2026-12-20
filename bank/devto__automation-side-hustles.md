@@ -1,89 +1,22 @@
 # Automation side hustles
 
-# Building Automation Side Hustles That Actually Pay the Bills
+# I Sell Automated Lead Research to Small Agencies
 
-I've built three automation side projects that now generate $2,400/month combined. The fourth one lost money. Here's what separated them.
+I run a side business that turns public business data into verified lead lists for marketing agencies. I do not cold call. I do not send spam. My product is a clean spreadsheet of names, emails, and company details, delivered on a schedule the client chooses.
 
-## The Ones That Worked
+The core of the operation is a Make scenario that watches a Typeform intake. When a client submits their ideal customer profile—industry, location, employee count—the scenario fires a Google Places search for matching businesses, passes the domains to Hunter.io for email discovery, and writes valid results to an Airtable base. Invalid or missing emails get filtered out automatically. Once the list hits the minimum count, I get a Slack notification, export a CSV, and email it to the client.
 
-**Project 1: Shopify Order Sync for a Local Print Shop**
-- **Problem**: Owner manually copied 40-60 orders/day from Shopify into their production software
-- **Solution**: Python script using Shopify Admin API + their ERP's REST endpoint
-- **Time to build**: 3 weekends (≈28 hours)
-- **Charge**: $300/month + $150 setup
-- **Maintenance**: 2 hours/month (API version bumps, occasional webhook failures)
-- **Stack**: Python, Requests, SQLite for idempotency keys, deployed on a $5 DigitalOcean droplet
+Here is the exact stack I use:
 
-**Project 2: Real Estate Lead Enrichment**
-- **Problem**: Agent spent 90 minutes daily Googling leads, checking county records, finding phone numbers
-- **Solution**: Zapier → Hunter.io → county API → Google Sheets → auto-dialer CSV
-- **Time to build**: 2 evenings (≈6 hours)
-- **Charge**: $150/month per agent, 4 agents
-- **Maintenance**: Near zero. Zapier handles auth refreshes.
-- **Trade-off**: Zapier costs $49/month on their Team plan. Eats 8% of revenue.
+- Typeform for client intake
+- Make.com for workflow orchestration
+- Google Places API for business discovery
+- Hunter.io for email verification
+- Airtable for lead storage and deduplication
+- Gmail for delivery
 
-**Project 3: Invoice PDF → QuickBooks for a Landscaping Company**
-- **Problem**: 12 crews text photos of paper invoices. Office manager typed them in.
-- **Solution**: Twilio MMS → OCR.space API → regex parsing → QuickBooks Online API
-- **Time to build**: 5 weekends (≈40 hours)
-- **Charge**: $400/month
-- **Maintenance**: 3-4 hours/month. OCR accuracy on crumpled receipts is 87%. Manual review queue handles the rest.
+Pricing is straightforward. I charge $0.50 per verified lead with a 500-lead minimum per order. Most clients order between 1,000 and 3,000 leads per month. My monthly revenue from this side hustle ranges between $1,200 and $1,800, depending on order volume. API and tool subscriptions cost me under $40 per month. Building the initial automation took one weekend. Onboarding a new client takes about four hours, mostly spent clarifying their target criteria and testing the first batch.
 
-## The One That Failed
+The honest limitation is platform dependency. If Hunter.io changes its pricing or Google tightens Places API quotas, my automation breaks. I have spent entire weekends rebuilding scenarios because a third-party endpoint changed without notice. That maintenance time is unpaid and directly eats into the margin. I mitigate it by keeping backup data providers documented, but I cannot eliminate the risk entirely.
 
-**Automated Cold Email Outreach for Agencies**
-- **Built**: Full stack — domain rotation, warmup schedules, reply detection, unsubscribe handling
-- **Time**: 6 weeks nights/weekends (≈80 hours)
-- **Revenue**: $0. Couldn't get a single paying beta user.
-- **Why**: Agencies already use Instantly, Smartlead, or Apollo. My "custom" solution had worse deliverability and no support team. I built a worse version of existing tools.
-
-**Lesson**: Don't automate a workflow if a mature SaaS already owns it. Build where the SaaS doesn't fit — weird ERPs, legacy systems, industry-specific compliance, or "too small for enterprise, too complex for Zapier."
-
-## How I Find These Now
-
-1. **Talk to 5-10 people in one industry** (not "entrepreneurs" — actual operators). Ask: "What's the most annoying spreadsheet you update weekly?"
-2. **Calculate the labor cost**. If a $22/hr employee spends 10 hrs/week on it, that's $950/month in labor. You can charge $300-500.
-3. **Verify API access exists**. No API = no deal. Screen scraping breaks monthly.
-4. **Quote a fixed setup + monthly**. Never hourly. Clients hate open-ended bills.
-5. **Build the MVP in 2 weekends max**. If it takes longer, the scope is wrong.
-
-## Pricing Formula I Use
-
-```
-Monthly price = (Hours saved per month × Employee hourly rate × 0.3) + Infrastructure buffer
-```
-
-Example: 40 hrs saved × $25/hr × 0.3 = $300. Infrastructure (droplet, API costs, monitoring) = $30. Quote $300-350/month.
-
-## The Honest Limitation
-
-**You become on-call for someone else's business process.**
-
-When the print shop's ERP pushes a breaking update at 2 AM, orders stop flowing. The owner texts you. You fix it. That's the job. I budget 15% of revenue for "emergency maintenance" and still sometimes work Saturday mornings.
-
-If you want passive income, buy index funds. This is a trade: technical leverage for operational dependency.
-
-## Tools I Actually Use
-
-| Layer | Tool | Monthly Cost |
-|-------|------|--------------|
-| Hosting | DigitalOcean App Platform / Droplets | $5-12 |
-| Monitoring | Uptime Kuma (self-hosted) + Discord webhook | $0 |
-| Secrets | Doppler (free tier) | $0 |
-| Scheduling | Cron on the droplet / GitHub Actions | $0 |
-| Logging | Logtail (free tier) or Papertrail | $0-7 |
-| Error tracking | Sentry (free tier) | $0 |
-
-Total infrastructure: ~$15/month per project.
-
-## One Concrete Starting Point This Week
-
-Pick one industry you know (your cousin's HVAC business, your friend's insurance agency, your old warehouse job). Message three people there:
-
-> "Hey, curious — what's the most tedious data-entry thing your team does every week? The kind where someone's copying numbers between two screens?"
-
-Listen. Don't pitch. Just map the workflow. If you hear the same answer twice, you have a product.
-
----
-
-*Built 4 automation side projects. 3 pay rent. 1 taught me to respect existing SaaS. Currently maintaining 2, handed 1 off to a junior dev for 30% revenue share.*
+If you want to start something similar, pick one narrow task that businesses currently do by hand—lead research, invoice parsing, social media caption formatting, or review aggregation—and automate just that one handoff. Do not try to replace an entire department. Sell the output, not the software.

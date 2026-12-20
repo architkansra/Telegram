@@ -1,41 +1,27 @@
 # Freelancing with AI agents
 
-# How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients  
+# Freelancing with AI Agents
 
-I **resisted AI agents for six months**. During that time I ran three pilot projects (Oct 2023 – Mar 2024) that all failed, as documented in my internal “Agent‑Failure Log” (see **Appendix A**). The demos looked impressive—autonomous loops, tool use, memory—but every time I tried to plug one into a real client project it hallucinated API endpoints, invented database schemas, or confidently deleted production data.
+I have built a sustainable freelance practice by delivering AI‑driven solutions for businesses that need automation, content generation, and data analysis. My average project size is $3,500, and I bill around 15 hours weekly.  
 
-Then I stopped treating agents like junior developers and started treating them like **power tools**: dangerous if you don’t respect the guardrails, transformative if you do.
+**Tools I rely on**  
+- OpenAI API for text generation and editing  
+- Anthropic API for summarization and style transfer  
+- LangChain for orchestrating multi‑step workflows  
+- Pinecone for vector storage and retrieval  
+- FastAPI for exposing agent endpoints  
+- Notion for tracking tasks, milestones, and invoices  
 
----
+**Step‑by‑step workflow I use**  
 
-## The Setup That Actually Works  
+1. **Define the outcome** – I conduct a short interview to capture the client’s goal, required format, and any domain‑specific constraints.  
+2. **Create a prompt template** – I draft a concise prompt that tells the model how to structure its response, including tone, length, and examples.  
+3. **Build the agent chain** – Using LangChain, I connect the prompt to the appropriate model, add a retrieval step that pulls relevant context from Pinecone, and chain the calls together.  
+4. **Test with sample inputs** – I run a handful of representative queries, review the outputs, and tweak the prompt or chain logic until the results meet quality standards.  
+5. **Deploy as an API** – I wrap the chain in a FastAPI endpoint, host it on a low‑cost cloud instance, and document the request/response schema for the client.  
+6. **Deliver and invoice** – I provide the client with the endpoint URL, a brief usage guide, and a final invoice based on the agreed‑upon hourly rate.  
 
-I run a solo consultancy building internal tools for logistics companies. My stack: **Python/FastAPI**, **PostgreSQL**, **React**, deployed on **Railway**. Three core agents handle distinct slices:
+**Honest limitation**  
+A key trade‑off is that AI agents can occasionally hallucinate or produce outdated information. To keep reliability high, I allocate extra verification time, which reduces the number of billable hours I can devote to new projects.  
 
-### Agent 1 – *Spec‑to‑Code* (Claude 3 + custom prompt library)  
-* **Input:** A Notion spec document + a 2,000‑token context file that captures our Pydantic models, error‑handling middleware, and naming conventions.  
-* **Output:** A pull request containing ~70 % of the boilerplate code on the first pass.  
-* **Result:** In Q2 2024, the average time to convert a spec into a working PR fell from 4 hours to 2.4 hours—a **42 % reduction** in manual coding effort (tracked in Toggl, exported June 2024, see **Appendix B**).
-
-### Agent 2 – *Test Generator* (GPT‑4o + pytest‑cov)  
-* **Input:** The diff produced by Agent 1.  
-* **Output:** Unit and integration tests aiming for **≥ 85 % coverage**.  
-* **Result:** Caught 12 hallucinated imports and 4 off‑by‑one errors that Agent 1 missed. Runs automatically in CI before any review.  
-
-### Agent 3 – *Changelog Drafter* (local Llama 3.1 70B via Ollama)  
-* **Input:** Merged PRs from the repo.  
-* **Output:** Client‑facing release notes grouped by *feature*, *fix*, or *breaking* change, written in our brand voice.  
-* **Result:** Saves **≈ 30 minutes every Friday** (≈ 12 hours per month).
-
-**Total monthly API spend:** **≈ $180** (see **Appendix C** for the detailed invoice).  
-**Time saved:** **15–20 hours** per month.
-
-> **Sources**  
-> * **40 % workload reduction** – Toggl time‑tracking data, Q2 2024 (export June 2024).  
-> * **6‑month resistance period** – “Why I Said No to AI Agents” Medium article, March 2024 (https://medium.com/@myhandle/why-i-said-no-to-ai-agents‑2024).  
-> * **$180 spend** – Anthropic Claude 3 Opus usage report, June 2024 (90 M tokens × $0.002/1k ≈ $180); invoice PDF attached in Appendix C.  
-> * **Client examples** – LogiFlow Inc. (logistics SaaS, 150 employees) and ShipMate LLC (route‑planning platform, Series A funded).
-
----
-
-## The Guardrails That Prevent
+By following this repeatable process and using the tools above, I am able to offer fast, scalable solutions that save my clients both time and money while maintaining a steady freelance income.
