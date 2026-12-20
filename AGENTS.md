@@ -1,10 +1,12 @@
 # AGENTS — Rulebook (fixed, har session follow karo)
 
-## Session start (har naye session me pehle 3 kaam)
+## Session start (har naye session me pehle 4 kaam)
 1. `CHECKPOINT.md` padh — poora context: kya bana, kyu, kya seekha
-2. `state/state.json` padh — `next_action` me EXACT resume point
-3. `git status` + latest commits dekh — repo ka real state hi source of truth hai,
-   chat history NAHI
+2. `RESTORE.md` padh — importable/unimportable ledger aur recovery path
+3. `state/state.json` padh — `last_exp`, `next_exp`, `last_round_commit`,
+   `next_action` me EXACT resume point
+4. `git status` + latest commits dekh — repo ka real state hi source of truth hai,
+   chat history NAHI; `harness/data/` ke staged JSONs bhi evidence ke liye check karo
 
 ## Root-cause chain rule
 Koi bhi fix karne se pehle asli failure dekho (log/test/repro), guessed symptom fix
