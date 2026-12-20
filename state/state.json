@@ -32,25 +32,21 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Don't pay Claude API rates",
-    "until": 1797770624.3838058,
-    "started_by": "telegram_channel",
+    "topic": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash \u2013 812 token/s",
+    "until": 1797790993.045,
+    "started_by": "wordpress",
     "used_by": [
-      "telegram_channel",
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph",
       "wordpress",
       "bluesky",
       "medium",
       "mastodon",
       "nostr",
-      "buttondown"
+      "buttondown",
+      "telegram_channel"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-20 12:20",
+    "last_run": "2026-12-20 12:27",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -85,7 +81,8 @@
     "ai-disruption-could-turn-indian-it-firms-into-global-ai-depl": 1797764005.2286305,
     "ai-chernobyl-why-indian-researcher-neel-nanda-quit-google-de": 1797764389.1953619,
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797765795.6645904,
-    "what-is-rattle-anthropic-s-new-programming-language-to-verif": 1797767585.5627978
+    "what-is-rattle-anthropic-s-new-programming-language-to-verif": 1797767585.5627978,
+    "don-t-pay-claude-api-rates": 1797769393.041279
   },
   "content_bank_used": {
     "pinterest": [
