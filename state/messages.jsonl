@@ -1,35 +1,3 @@
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:41:13Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:41:23Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:41:43Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:41:53Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:42:13Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:42:23Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:42:43Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:42:53Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:43:13Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:43:23Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:43:43Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:43:53Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:44:13Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:44:23Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:44:43Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:44:53Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:45:13Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:45:23Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:45:43Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:45:53Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:46:13Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:46:23Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:46:43Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:46:53Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:47:13Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:47:23Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T16:47:43Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T16:48:07Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T16:48:07Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T16:48:07Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T16:48:07Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:48:21Z"}
 {"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Uttam pitches for AI-driven irrigation for timely ", "ts": "2026-12-20T16:48:31Z"}
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-20T16:48:52Z"}
 {"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-20T16:49:13Z"}
@@ -398,3 +366,35 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:29:01Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:29:11Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T18:29:31Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T18:29:56Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T18:29:57Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T18:29:57Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T18:29:57Z"}
+{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:30:09Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:30:09Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:30:19Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:30:39Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:30:49Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:31:09Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:31:20Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:31:40Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:31:50Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:32:10Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:32:20Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:32:40Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:32:50Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:33:10Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:33:20Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:33:40Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:33:50Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:34:10Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:34:20Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:34:40Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:34:50Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:35:10Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:35:20Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:35:40Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:35:50Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:36:10Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T18:36:20Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T18:36:40Z"}
