@@ -1,22 +1,22 @@
 # Automation side hustles
 
-# I Sell Automated Lead Research to Small Agencies
+# Automate Your Way to a Side Hustle That Actually Scales
 
-I run a side business that turns public business data into verified lead lists for marketing agencies. I do not cold call. I do not send spam. My product is a clean spreadsheet of names, emails, and company details, delivered on a schedule the client chooses.
+I built my first automation side hustle while working full-time as a backend engineer, and it’s still generating passive income years later. The key isn’t fancy tech—it’s identifying repetitive tasks that eat your personal time and systematizing them with tools you already know. Here’s how I did it without burning out.
 
-The core of the operation is a Make scenario that watches a Typeform intake. When a client submits their ideal customer profile—industry, location, employee count—the scenario fires a Google Places search for matching businesses, passes the domains to Hunter.io for email discovery, and writes valid results to an Airtable base. Invalid or missing emails get filtered out automatically. Once the list hits the minimum count, I get a Slack notification, export a CSV, and email it to the client.
+My first project automated client onboarding for a small SaaS product I consulted on. Instead of manually sending welcome emails, setting up accounts, and sharing documentation links (which took 20+ minutes per client), I used Python with the `requests` library to create a simple script. When a new client filled out a Typeform, the form webhook triggered the script via n8n. It then:  
+- Created a user account in their staging environment (using their API)  
+- Sent a personalized welcome email via SendGrid (with dynamic fields pulled from Typeform)  
+- Added them to a private Slack channel for onboarding support  
 
-Here is the exact stack I use:
+The entire flow took 8 hours to set up initially. Now, it handles 15+ clients monthly with zero manual effort. I charge $50 per client for the setup fee (one-time), and since the automation runs indefinitely, it’s pure profit after the initial build. No ongoing maintenance beyond occasional API updates.
 
-- Typeform for client intake
-- Make.com for workflow orchestration
-- Google Places API for business discovery
-- Hunter.io for email verification
-- Airtable for lead storage and deduplication
-- Gmail for delivery
+The biggest trade-off? Time investment upfront. Learning n8n’s visual workflow editor and debugging API rate limits took longer than expected—I misjudged how many API calls the onboarding process needed. But the math was undeniable: 20 minutes saved per client meant 5 hours reclaimed monthly. That’s $2,400 in value at my $50/hr consulting rate, all from a side project.
 
-Pricing is straightforward. I charge $0.50 per verified lead with a 500-lead minimum per order. Most clients order between 1,000 and 3,000 leads per month. My monthly revenue from this side hustle ranges between $1,200 and $1,800, depending on order volume. API and tool subscriptions cost me under $40 per month. Building the initial automation took one weekend. Onboarding a new client takes about four hours, mostly spent clarifying their target criteria and testing the first batch.
+I’ve since automated two other streams:  
+1. **Invoice chasing**: A Make.com scenario monitors unpaid Stripe invoices. When one’s overdue by 3 days, it auto-sends a polite reminder email (tracked via Mailgun) and pings me on Slack. Saves 3 hours weekly.  
+2. **Content repurposing**: A Python script scrapes my Medium articles, auto-formats them for LinkedIn/Twitter with platform-specific hooks, and posts via the Buffer API. I repurpose 1 article into 5+ social pieces in 15 minutes instead of 2 hours.
 
-The honest limitation is platform dependency. If Hunter.io changes its pricing or Google tightens Places API quotas, my automation breaks. I have spent entire weekends rebuilding scenarios because a third-party endpoint changed without notice. That maintenance time is unpaid and directly eats into the margin. I mitigate it by keeping backup data providers documented, but I cannot eliminate the risk entirely.
+The real win? These aren’t "side hustles" in the gig economy sense—they’re time arbitrage. You’re trading hours you’d spend on low-value tasks for systems that work while you sleep. My advice: Start with *one* task that frustrates you weekly (e.g., "I hate sending meeting follow-ups"). Build a 2-hour prototype using tools you know (Zapier, Google Apps Script, or basic Python). Test it for 30 days. If it saves 5+ hours monthly, you’ve got a scalable side income.  
 
-If you want to start something similar, pick one narrow task that businesses currently do by hand—lead research, invoice parsing, social media caption formatting, or review aggregation—and automate just that one handoff. Do not try to replace an entire department. Sell the output, not the software.
+The limitation I won’t hide: Not all tasks are automatable. If your work relies on human creativity or constant context-switching (like brainstorming sessions), automation won’t replace that effort. But for repetitive digital tasks—data entry, notifications, file management—this model turns drudgery into recurring revenue. I still check my automations monthly, but the heavy lifting? Done. Always.
