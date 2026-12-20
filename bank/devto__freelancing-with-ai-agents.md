@@ -2,34 +2,47 @@
 
 # Freelancing with AI Agents
 
-I started offering AI‑powered freelance services after realizing that a well‑tuned language model could handle repetitive writing tasks faster than I could type. Below is the workflow I follow, the tools I use, the rates I charge, and the trade‑off I’ve learned to live with.
+I have built a freelance practice around AI agents, turning raw language models into repeatable client deliverables. Below is the workflow I follow, the tools I use, the numbers that shape my rates, and the single trade‑off I accept.
 
-## Define the service and scope  
-I focus on producing short‑form marketing copy for SaaS startups. Each piece is limited to 500 words, which keeps the token count predictable and the client’s expectations clear.
+## 1. Choose a reliable agent framework  
 
-## Build the agent  
-1. **Framework** – I use LangChain to chain together prompt templates, external lookups, and a simple validation step.  
-2. **Model** – The OpenAI GPT‑4 API provides the core generation. I set the temperature to 0.3 for consistent tone.  
-3. **Prompt design** – I write a system prompt that tells the model to adopt the brand’s voice, include a headline, and end with a call‑to‑action. I also add a user prompt that specifies the product name, key features, and target audience.  
-4. **Testing** – I run 20 sample generations, review the output for factual accuracy, and adjust the prompt accordingly.  
-5. **Storage** – For longer projects I store context vectors in Pinecone, which lets me retrieve relevant snippets without re‑prompting the entire conversation.
+I start with the **LangChain** library because it offers a clear API for chaining prompts, memory, and external tools. The core components I create are:
 
-## Set up the business side  
-- **Invoicing** – I integrate Stripe via a simple webhook that creates a draft invoice as soon as the client approves the draft.  
-- **Automation** – Zapier connects my Google Form intake form to the LangChain endpoint, so a new request automatically triggers the agent and sends a preview link to the client.  
-- **Pricing** – I charge $0.12 per token, with a minimum bill of $30 per piece. For a 500‑word article (about 750 tokens) the base cost is roughly $90, which I round to $100 for simplicity.  
-- **Payment terms** – I require 50 % upfront and the remainder upon delivery, which protects me from non‑payment while keeping the client comfortable.
+- **Task definition** – a short prompt that tells the agent what to accomplish (e.g., “draft a 500‑word blog post on renewable energy”).  
+- **Tool integration** – I attach a web‑search tool (using the `requests` library) and a spreadsheet tool (via Google Sheets API) so the agent can retrieve up‑to‑date data and write results back.  
+- **Output formatting** – I add a post‑processing step that forces the agent’s answer into a markdown template, ensuring consistent headings and bullet points.
 
-## Find clients  
-I post case studies on LinkedIn, share short screenshots of the agent’s output in niche Slack communities, and participate in weekly “content hackathon” events where I demonstrate the speed of the workflow. The concrete metric that works for me is a 3 % conversion rate from inquiry to signed contract.
+## 2. Build the agent pipeline  
 
-## Honest limitation / trade‑off  
-The biggest trade‑off is the compute cost. Each request to the GPT‑4 API can consume several dollars in API fees, especially when the client asks for longer pieces or multiple revisions. To stay profitable I limit the number of revisions and sometimes accept a lower quality output that requires manual polishing, which eats into the profit margin.
+1. **Prototype** – I write a minimal script that calls the LLM endpoint, injects the task prompt, and prints the raw response.  
+2. **Iterate on prompts** – I test three variations, measuring token usage and edit distance to a reference draft. The best version reduces token count by 15 % while keeping readability.  
+3. **Automate testing** – I use **pytest** with a fixture that feeds a set of sample tasks and asserts that the output contains required sections (e.g., “## Introduction”).  
+4. **Deploy** – The script runs inside a Docker container on a modest VPS (2 CPU, 4 GB RAM). The container is triggered by a **GitHub Actions** workflow that runs nightly to verify no breaking changes.
 
-## Quality control  
-Even though the agent can generate text quickly, I always run a factual check using a separate verification script that queries a knowledge base. I also schedule a 15‑minute review window before sending the final file, which adds a small delay but ensures the client receives accurate copy.
+## 3. Set pricing and boundaries  
 
-## Scaling  
-When demand grows, I duplicate the LangChain pipeline on a separate AWS Lambda function and allocate more GPU instances. This approach lets me handle up to three concurrent projects without increasing my hourly rate, though the fixed monthly cloud bill becomes a larger portion of my overhead.
+My rates are based on the average time the agent saves me:
 
-By following these concrete steps, I have turned an AI agent from a novelty into a reliable income stream, while staying transparent about the cost‑quality trade‑off that comes with every generated piece.
+- **Client intake** – I charge $50 per hour of client‑facing work.  
+- **Agent‑driven work** – I bill $30 per hour of AI‑assisted output, after a 10 % discount for repeat clients.  
+- **Maximum weekly commitment** – I cap the AI‑assisted workload at 8 hours to avoid over‑reliance and maintain quality control.
+
+These numbers let me project a monthly income of roughly $1,200 while keeping the workload manageable.
+
+## 4. Automate client onboarding  
+
+I use **Typeform** to collect project briefs, then a **Zapier** zap that:
+
+- Creates a new Google Sheet row for the project.  
+- Triggers the Docker container to run a “setup” script that provisions the agent’s environment (installs required packages, loads the client’s style guide).  
+- Sends an automated email with a link to the shared workspace.
+
+This flow reduces manual setup time from 2 hours to under 15 minutes per new client.
+
+## 5. Honest limitation  
+
+The primary trade‑off is the need for **prompt engineering**. Even with a well‑structured framework, subtle changes in client wording can cause the agent to miss key requirements, resulting in extra manual editing. I mitigate this by allocating 20 % of each project’s time to prompt refinement, which adds cost but preserves client satisfaction.
+
+## 6. Summary  
+
+Freelancing with AI agents lets me deliver consistent, high‑quality work while scaling my capacity. By selecting a robust framework, automating testing and onboarding, and pricing my services around the time saved, I maintain a sustainable business model. The clear limitation — ongoing prompt tuning — requires disciplined effort

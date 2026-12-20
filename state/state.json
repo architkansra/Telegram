@@ -32,11 +32,12 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "India, U.S. and eight other nations sign declaration to safeguard AI supply chains - News On AIR",
-    "until": 0,
+    "topic": "AI bot phone calls are turning the tables on call centres - BBC",
+    "until": 1797804094.3566375,
     "started_by": "devto",
     "used_by": [
-      "devto"
+      "devto",
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -44,9 +45,9 @@
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797779243.557987
   },
   "warmup": {
-    "last_run": "2026-12-20 15:16",
-    "spent": 6,
-    "queue_posts": 1,
+    "last_run": "2026-12-20 16:11",
+    "spent": 5,
+    "queue_posts": 5,
     "bank_posts": 0
   },
   "posting_pause": false,
@@ -184,6 +185,11 @@
         "topic": "India, U.S. and eight other nations sign declaration to safeguard AI supply chains - News On AIR",
         "content": "# India, the U.S., and 8 Other Countries Just Signed a Declaration to Protect AI Supply Chains\n\nIndia, the U.S., and eight other countries have signed a declaration to tighten security around AI supply chains. The agreement brings ten nations together to protect every stage of the AI lifecycle\u2014from data and models to compute infrastructure and distribution.\n\n## What\u2019s in the Declaration\n\nThe signatories agreed to focus on three main areas:\n\n- **Trusted sourcing** of AI components  \n- **Transparency** about where models come from  \n- **Coordinated response** to AI supply-chain incidents  \n\nIf you work in engineering or procurement, here\u2019s the practical takeaway: governments are starting to treat AI artifacts\u2014like models, weights, and container images\u2014much like critical software dependencies. Expect things like **software bills of materials (SBOMs)** for models, signed model weights, and verifiable build pipelines to show up in vendor security questionnaires and procurement requirements.\n\n## Why It Matters\n\nMost AI supply-chain compromises happen in the surrounding infrastructure, not in the models themselves. Here are the main risks:\n\n- **Tampered pre-trained weights** \u2013 Bad actors can modify base models from public hubs, slipping in backdoors that affect downstream apps.  \n- **Malicious package hijacking** \u2013 Fake versions of popular Python packages can sneak into production pipelines if you\u2019re not verifying hashes.  \n- **Unsigned container images** \u2013 Inference workloads running from images without provenance records are easy targets for anyone with registry access.  \n- **Exposed secrets in model cards** \u2013 API keys or cloud credentials can end up in publicly shared models by accident.  \n\n## What This Means for Your Team\n\nTeams that deploy, fine-tune, or host AI models should prepare for stricter compliance expectations. A few practical steps to consider:\n\n- Keep **SBOMs** for model artifacts and all dependencies.  \n- Use **signed releases** for model weights and container images.  \n- Scan dependencies and transitive packages in inference pipelines.  \n- Audit public model repositories for embedded credentials.  \n\nThe declaration doesn\u2019t mandate specific tools, but it signals that model provenance and dependency security are moving from \u201cnice-to-have\u201d practices to baseline compliance expectations for anyone supplying or using AI.",
         "slug": "india-u-s-and-eight-other-nations-sign-declaration-to-safegu"
+      },
+      {
+        "topic": "AI bot phone calls are turning the tables on call centres - BBC",
+        "content": "# AI Bot Phone Calls Are Turning the Tables on Call Centres\n\nThe BBC recently reported that AI-powered phone calls are \u201cturning the tables\u201d on call centres, signalling a shift in how businesses manage customer service. For decades, call centres have depended on teams of agents working through scripted responses and rigid phone menus. Today, conversational AI voice agents are answering the phone\u2014and reshaping what those centres look like.\n\n## From phone trees to conversational agents\n\nTraditional interactive voice response (IVR) systems asked callers to press numbers and navigate long menus before reaching a person. Modern AI voice bots use speech recognition and large language models to understand natural speech, so customers can speak in full sentences and get immediate answers. These systems can manage routine tasks\u2014checking balances, tracking deliveries, resetting passwords, or booking appointments\u2014without involving a human agent.\n\nThe effect is a reallocation of human labour. Instead of spending most of their shift on repetitive inquiries, call centre staff can focus on complex issues that require empathy, judgment, or creative problem-solving.\n\n## What the shift means for operations\n\nBusinesses adopting AI voice agents generally point to three practical changes:\n\n* **Routine call volume drops:** AI handles a large share of simple, repetitive questions, reducing pressure on human queues.\n* **24/7 availability:** Voice bots do not work shifts, so customers can get help outside standard business hours.\n* **Agent roles evolve:** Staff move away from script-reading toward troubleshooting, retention, and handling escalated cases.\n\nThat said, the technology is not without friction. Some customers still prefer speaking to a person, especially when emotions are high or the issue is nuanced. Poorly designed bots can frustrate callers with circular responses or repeated misunderstandings. Privacy and data security also remain concerns, particularly when AI systems process sensitive personal information over the phone.\n\n## The human side of automation\n\nThe rise of AI phone agents raises questions about employment in the sector. While some entry-level call centre roles may shrink, new positions are emerging in bot training, conversation design, and AI supervision. Many companies are adopting a hybrid model\u2014AI for the straightforward stuff, humans for everything else\u2014rather than replacing agents outright.\n\nFor workers, this often means retraining. Skills such as de-escalation, complex troubleshooting, and customer relationship management are becoming more valuable than the ability to follow a call script.\n\n## What comes next\n\nAI phone calls are unlikely to eliminate call centres entirely, but they are changing their purpose. The centres of the future may employ fewer people answering routine calls and more specialists managing difficult conversations, supported by AI tools that transcribe calls, suggest responses, and flag customer sentiment in real time.\n\nAs the BBC\u2019s coverage suggests, the technology has moved past experiment and into everyday operations. The challenge for businesses now is not whether to adopt voice AI, but how to implement it without losing the human element that customers still value.",
+        "slug": "ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb"
       }
     ],
     "pinterest": [
