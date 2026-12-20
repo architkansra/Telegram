@@ -32,25 +32,24 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash \u2013 812 token/s",
-    "until": 1797790993.045,
-    "started_by": "wordpress",
+    "topic": "Tetris and Pong could slow down AI cyberattacks, researchers say - Mashable",
+    "until": 1797812611.387011,
+    "started_by": "hashnode",
     "used_by": [
+      "hashnode",
+      "pinterest",
+      "telegraph",
       "wordpress",
       "bluesky",
       "medium",
       "mastodon",
       "nostr",
       "buttondown",
-      "telegram_channel",
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph"
+      "telegram_channel"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-20 18:22",
+    "last_run": "2026-12-20 18:29",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
