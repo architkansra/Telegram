@@ -32,15 +32,12 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "\u2018Everyone is a target now\u2019: AI-enabled hacks leave cybersecurity firms \u2018maxed out\u2019 - The Guardian",
-    "until": 1797750872.662379,
+    "topic": "CLAT 2027 Results Face Backlash Over Alleged AI Usage, Wrong Answers & Rank Disparities - Live Law",
+    "until": 1797777473.9194121,
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode",
-      "telegram_channel",
-      "telegraph",
-      "stars_paid_media"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -64,9 +61,9 @@
     "inworld-ai-releases-realtime-stt-1-5-58-ms-speech-to-text-at": 1797717063.4645867
   },
   "warmup": {
-    "last_run": "2026-12-20 06:57",
-    "spent": 7,
-    "queue_posts": 1,
+    "last_run": "2026-12-20 08:49",
+    "spent": 4,
+    "queue_posts": 3,
     "bank_posts": 0
   },
   "posting_pause": false,

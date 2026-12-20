@@ -1,54 +1,61 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: My Setup and the Trade-Offs
+# Freelancing with AI Agents: My Client Workflow
 
-I bill clients for outcomes, not hours, but my agents do the hours.
+I was skeptical the first time I let an agent write a client deliverable without me drafting it first. The project was a content audit for a software site. I had three days and a fixed budget. Instead of manually crawling pages, I gave an agent a list of URLs, a rubric, and access to a scraping tool. It returned a spreadsheet with gaps, opportunities, and priority scores. I reviewed it, edited the tone, and delivered it in six hours. The client paid $1,200. That was the moment I stopped treating AI as a writing assistant and started treating it as a junior team member.
 
-I started freelancing as a developer who wrote scripts and moved data between apps. Over the last few years, I shifted to building small autonomous loops—AI agents—that watch an inbox, draft replies, update a CRM, and flag exceptions for me to review. I now run three of these loops across two clients, and they handle roughly 150 tasks a week that I used to do manually.
+## What I actually delegate
 
-Here is how I set it up, what I charge, and where it breaks.
+I split freelance work into three buckets:
 
-## What I mean by an agent
+1. Research and data collection
+2. First drafts and repetitive production
+3. Quality assurance and formatting
 
-I do not mean a chatbot you talk to in a sidebar. I mean a program that receives a trigger, reasons through a task using a large language model, takes action in other tools, and writes the result back somewhere. The loop looks like this:
-
-1. **Trigger:** A new email arrives in a shared support inbox, or a row is added to a Google Sheet.
-2. **Reasoning:** An LLM reads the message, checks past tickets in a vector database, and decides what to do.
-3. **Action:** It drafts a response, creates a task in a project board, or updates a database record.
-4. **Review:** The draft sits in a pending folder. I approve, edit, or reject it before anything goes to the client.
-
-That last step is non-negotiable. I never let an agent send something without a human checkpoint.
+I do not delegate client strategy, final sign-off, or relationship management. The agent does the labor; I do the judgment.
 
 ## My stack
 
-I keep the stack boring and replaceable. If one service changes its pricing or shuts down, I can rebuild the loop in a weekend.
+I run a lightweight stack that costs under $100 per month:
 
-- **Orchestration:** n8n or Make. I use n8n for self-hosted workflows and Make when a client needs something they can tweak themselves.
-- **Language model:** Anthropic Claude or OpenAI GPT, depending on which handles the client's document format better. I switch models per task, not per project.
-- **Memory:** Supabase with pgvector. I store previous tickets, client style guides, and product FAQs there so the agent can retrieve context instead of guessing.
-- **Authentication:** OAuth2 through the individual platforms (Gmail, Slack, Notion, etc.). I never paste API keys into a chat interface.
+- **n8n** for workflow automation and API connections
+- **CrewAI** for multi-agent orchestration
+- **Claude via API** for reasoning and long-form writing
+- **Supabase** for storing client briefs, project context, and agent outputs
+- **Notion** for client delivery and project tracking
 
-Costs stay low. The API calls for a loop that handles 150 items a week usually run under $30 a month. The real expense is the time I spend writing prompts and monitoring edge cases.
+If a client needs code, I add GitHub and a Python sandbox. If they need design, I export agent-generated copy into Figma drafts myself.
 
-## A concrete client example
+## A typical project flow
 
-One client runs an e-commerce store. Customers email about order status, returns, and product compatibility. Before I built the agent, my client spent four hours every morning sorting those emails.
+**Step 1: Client intake.** I use a Typeform that feeds directly into Supabase. When a submission arrives, an n8n workflow creates a Notion page and notifies me.
 
-I built a loop that:
+**Step 2: Scoping.** I paste the brief into an agent with instructions to extract deliverables, dependencies, and a timeline. It returns a markdown project plan. I edit it, then send it to the client for approval.
 
-- Watches the support inbox via IMAP.
-- Classifies each email into one of five categories using the LLM.
-- Pulls the order number and checks it against the Shopify API.
-- Drafts a reply in Gmail using the client's tone guide stored in Supabase.
-- Marks the email as "needs review" and leaves it in a draft folder.
+**Step 3: Execution.** For a blog writing project, I run three agents in sequence:
+- Agent one researches the topic and compiles source material.
+- Agent two writes the first draft based on an outline I approve.
+- Agent three checks for factual inconsistencies and formatting errors.
 
-My client reviews the drafts in about 20 minutes each morning and hits send. The agent does not process refunds or change shipping addresses. Those actions require my manual approval through a separate button in the workflow.
+Each agent writes to a separate Supabase table so I can trace where a claim came from.
 
-## How I price this work
+**Step 4: Review.** I read every line. I change roughly 30 to 40 percent of agent-generated copy. I never send raw agent output to a client.
 
-I do not charge by the hour for the agent's runtime. I charge for the system.
+**Step 5: Delivery.** I move the final document to Notion, tag the client, and archive the agent transcripts in Supabase for future reference.
 
-- **Build fee:** $2,000 to $5,000 per agent, depending on how many tools it touches and how much cleanup the client's data needs.
-- **Monthly retainer:** $500 to $1,500 per agent for monitoring, prompt tuning, and handling API changes.
+## Numbers that matter
 
-The retain
+- A standard 1,500-word article takes me about 90 minutes from brief to delivery, down from four hours when I did it manually.
+- I typically run three to five agent projects per month alongside my solo work.
+- My effective hourly rate on agent-assisted projects is roughly double my manual rate because I bill per project, not per hour.
+- I spend about 15 minutes per project debugging agent failures, usually API timeouts or malformed JSON.
+
+## The honest trade-off
+
+Agents hallucinate. They will invent statistics, misattribute quotes, and confidently summarize a source they never read. I treat every agent output as untrusted until I verify it. The time I save on production I spend on verification. If you are not comfortable editing aggressively and taking responsibility for errors, this workflow will cost you clients.
+
+## When not to use agents
+
+I turn agents off for high-stakes creative work, legal or medical content, and anything where a client explicitly asks for human-only production. I also avoid using them for the first two weeks of a new client relationship. Trust comes before automation.
+
+Freel
