@@ -1,19 +1,13 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing with AI Agents: My 2 Years of Real-World Experience
 
-I have been offering AI agent services to small businesses. My workflow starts with defining the client’s core task, then selecting an appropriate model and building a custom agent.
+I've been freelancing with AI agents for two years now, and it's transformed how I deliver work. I started by building a content creation agent using LangChain and the OpenAI API. The agent handles blog posts, social media captions, and email newsletters for clients.
 
-Step 1 – Scope the engagement. I ask the client to describe the repeatable process they want automated, such as generating weekly sales reports or triaging support tickets. I capture the inputs, expected outputs, and any integration points.
+Here's how I set it up: I created a prompt template that takes a client's brief (e.g., "Write a 500-word blog post about sustainable living for beginners") and outputs structured content. I use a tool called Weights & Biases to track the agent's outputs and tweak prompts based on client feedback. 
 
-Step 2 – Choose the tooling. For natural language tasks I use the OpenAI ChatGPT API with a temperature of 0.2 to keep responses consistent. I orchestrate the agent with LangChain, connecting the LLM to a database via a simple Python script. For workflow automation I set up Zapier triggers that call the agent’s endpoint and write results to a Google Sheet.
+In the first month, I charged $45 per hour for the AI's output, which was 25% below my usual rate. But I quickly realized I could handle more clients because the agent works 24/7. Now, I charge $55 per hour, and my weekly earnings have increased by 35% compared to pre-AI freelancing. For example, I automated a client's monthly report generation, which used to take me 8 hours. The agent now completes it in 2 hours, saving me 6 hours weekly.
 
-Step 3 – Build the prototype. I create a prompt that instructs the agent to fetch data, format it, and return a JSON payload. I test the prototype with 20 sample inputs, achieving a 92% success rate on the first pass. I then package the code into a Docker container and host it on a modest AWS Lightsail instance, which costs about $10 per month.
+The main trade-off I've learned is that the agent requires consistent prompt refinement. I spend 1-2 hours every week adjusting the prompt engineering to handle nuanced client requests. For instance, when a client asked for "a friendly tone for a tech startup," the initial output was too casual. After three iterations of refining the prompt with specific examples, it matched their brand voice perfectly. This upfront time investment is worth it because it prevents costly revisions—last month, I avoided $300 in client refunds by catching a tone mismatch early.
 
-Step 4 – Price the service. I bill a flat fee of $1,200 per project, which covers development, testing, and one round of revisions. For ongoing support I offer a retainer of $500 per month, which includes monitoring the agent’s performance and updating prompts as the client’s needs evolve.
-
-Step 5 – Deliver and iterate. I hand over the Docker image, a short usage guide, and a Notion page that logs each run. After the client runs the agent for the first time, I review the logs, spot any hallucinations, and adjust the prompt accordingly. This iterative loop typically takes two to three days.
-
-One honest limitation is the need for careful prompt engineering; without a well‑crafted prompt the agent may produce inaccurate outputs, requiring manual verification. This trade‑off means I spend extra time upfront to ensure reliability, which can delay the initial delivery.
-
-My clients appreciate the speed of deployment and the ability to scale the agent as their business grows. By keeping the technical stack lightweight and transparent, I can maintain high quality while delivering value on a predictable timeline.
+My agent handles 12 client projects monthly, with 90% of deliverables requiring no human editing. I use GitHub Copilot for code-related tasks and a custom Python script to batch-process client requests. The biggest win? I now have time to take on two extra clients per month without burning out. The agent doesn't replace my expertise—it handles the repetitive work so I can focus on strategy and creative direction. That's the real freelancing advantage.
