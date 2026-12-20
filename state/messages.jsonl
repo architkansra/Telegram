@@ -1,93 +1,3 @@
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:45:40Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:45:50Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:46:10Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:46:20Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:46:40Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:46:50Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:47:10Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:47:20Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:47:40Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:47:50Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:48:10Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:48:20Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:48:40Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:48:50Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:50:40Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Young people fear AI is taking their jobs. Mountin", "ts": "2026-12-19T08:50:50Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 11/40, queue total 8, bank total 0", "ts": "2026-12-19T08:51:10Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T08:51:49Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T08:51:49Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T08:51:49Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T08:51:49Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Expanding our safeguards on AI research - Anthropi - 6h window, sab content works isko use karenge", "ts": "2026-12-19T08:52:02Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T08:52:37Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T08:54:32Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T08:56:47Z"}
-{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T08:58:33Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T08:59:49Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T09:02:34Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T09:03:00Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T09:07:14Z"}
-{"type": "post_gate_pass", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-19T09:07:14Z"}
-{"type": "bank_bake", "id": "hashnode", "work": "hashnode", "detail": "freezer me fresh evergreen roti (koi date/time nahi): Developer productivity with AI", "ts": "2026-12-19T09:07:14Z"}
-{"type": "post_gate_remake", "id": "hashnode_article", "work": "hashnode_article", "detail": "final gate reject: Recycled-feeling structure and generic AI pipeline narrative without truly novel, checkable specifics - usi waqt remake", "ts": "2026-12-19T09:09:32Z"}
-{"type": "bank_bake_reject", "id": "hashnode", "work": "hashnode", "detail": "evergreen draft gate pass nahi hua - freezer skip: Zero-cost automation", "ts": "2026-12-19T09:09:47Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Expanding our safeguards on AI research - Anthropi", "ts": "2026-12-19T09:09:47Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-19T09:09:59Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T09:10:15Z"}
-{"type": "last_brain_guard", "id": "blockrun", "work": "blockrun", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-19T09:11:18Z"}
-{"type": "post_gate_remake", "id": "pinterest_design_pin", "work": "pinterest_design_pin", "detail": "final gate reject: No concrete, specific, checkable detail from the provided research sources. The draft reads as generic AI-generated comm - usi waqt remake", "ts": "2026-12-19T09:11:43Z"}
-{"type": "polish_empty", "id": "pinterest", "work": "pinterest", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-19T09:12:04Z"}
-{"type": "pause_retired", "id": "system", "work": "system", "detail": "R239-REMEDY: pause system permanently retired - posting + fill dono hamesha chalenge", "ts": "2026-12-19T09:12:04Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 2/40, queue total 0, bank total 8", "ts": "2026-12-19T09:12:04Z"}
-{"type": "prospect_cycle", "id": "prospector", "work": "prospector", "detail": "examined 12, added 0, total known 21 (budget left 3)", "ts": "2026-12-19T13:09:17Z"}
-{"type": "prospect_cycle", "id": "prospector", "work": "prospector", "detail": "examined 13, added 0, total known 12 (budget left 0)", "ts": "2026-12-19T17:32:39Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T18:38:55Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T18:38:55Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T18:38:55Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T18:38:55Z"}
-{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz - 6h window, sab content works isko use karenge", "ts": "2026-12-19T18:39:10Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:39:10Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:39:20Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:39:40Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:39:40Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:39:50Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:40:10Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:40:10Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:40:20Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:40:40Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:40:40Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:40:51Z"}
-{"type": "campaign_join", "id": "wordpress", "work": "wordpress", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:41:11Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:41:11Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:41:21Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:41:41Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:41:41Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:41:51Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:42:11Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:42:11Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:42:21Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:42:41Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:42:41Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:42:51Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:43:11Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:43:11Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:43:21Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:43:41Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:43:41Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:43:51Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:44:11Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:44:11Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:44:21Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:44:41Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:44:51Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:45:11Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:45:21Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/30, queue total 9, bank total 0", "ts": "2026-12-19T18:45:41Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-19T18:49:54Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-19T18:49:54Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T18:49:54Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-19T18:49:54Z"}
 {"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:50:07Z"}
 {"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:50:17Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: OpenAI at QCon AI NY 2026: How AI Reshapes Organiz", "ts": "2026-12-19T18:50:37Z"}
@@ -398,3 +308,93 @@
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:20:35Z"}
 {"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:21:32Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 8/30, queue total 3, bank total 0", "ts": "2026-12-20T02:22:40Z"}
+{"type": "new_day", "id": "2026-12-20", "work": "2026-12-20", "detail": "naya posting circle shuru - kal ka score: 0 posted, 4 failed", "ts": "2026-12-20T02:22:43Z"}
+{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 0 change pakde", "ts": "2026-12-20T02:22:49Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Eclipse — $21,993 bacha, 3.50/1k, instagram,tiktok", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $21,139 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $18,410 bacha, ⁦$1.50–$2⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $16,664 bacha, 2.00/1k, instagram,tiktok,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $12,343 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $9,830 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $9,475 bacha, 0.80/1k, instagram,tiktok", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $9,336 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $9,079 bacha, 2.25/1k, instagram,tiktok,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $7,774 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,753 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "The Clip Ship — $5,815 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $5,023 bacha, 2.40/1k, instagram,tiktok,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $3,231 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,145 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $2,380 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Irubyanaclips — $1,915 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $1,603 bacha, ⁦$0.50–$1⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,379 bacha, 1.50/1k, tiktok", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,330 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-20T02:22:50Z"}
+{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 24 naye, 20 bade-budget", "ts": "2026-12-20T02:22:50Z"}
+{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-20T02:23:44Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: HTTP 429", "ts": "2026-12-20T02:23:46Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: not sent: instagram answered rate at 2026-12-20T02:23:46.013Z (HTTP 429), so nothing goes to it unti", "ts": "2026-12-20T02:23:48Z"}
+{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: not sent: instagram answered rate at 2026-12-20T02:23:46.013Z (HTTP 429), so nothing goes to it unti", "ts": "2026-12-20T02:23:55Z"}
+{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "14 sources, 33 naye videos ready, kind={'youtube': 15, 'kick': 1, 'manual': 3, 'twitch': 5, 'instagram': 3, 'tiktok': 15}", "ts": "2026-12-20T02:23:55Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-20T02:24:43Z"}
+{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-20T02:24:43Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T02:24:44Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "qwen2.5:3b cached — offline tank ready", "ts": "2026-12-20T02:24:44Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T02:24:44Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T02:24:44Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T02:24:44Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:25:28Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:25:45Z"}
+{"type": "distill_lessons", "id": "distill", "work": "distill", "detail": "12 gate-pass winners se lessons update (1540 chars) — offline brains ko gyan transfer", "ts": "2026-12-20T02:25:45Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 1/3): Lack of clear connection to the latest research on AI; Tone and language feel ov", "ts": "2026-12-20T02:25:47Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:26:03Z"}
+{"type": "tech_brief", "id": "distill", "work": "distill", "detail": "daily tech brief update (813 chars) — offline brains aaj ke tech se aware", "ts": "2026-12-20T02:26:03Z"}
+{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-20T02:26:30Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 2/3): Lack of relevance to current AI trend discussions; Tone and language feel unnatu", "ts": "2026-12-20T02:26:52Z"}
+{"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-20T02:27:24Z"}
+{"type": "reject", "id": "social", "work": "social", "detail": "QA reject (round 3/3): Lack of clarity on the main topic of the research; Tendency to sound robotic and", "ts": "2026-12-20T02:27:47Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:27:54Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-20T02:27:54Z"}
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-20T02:27:54Z"}
+{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: ‘Everyone is a target now’: AI-enabled hacks leave", "ts": "2026-12-20T02:27:54Z"}
+{"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-20T02:28:16Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-20T02:28:16Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:29:14Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:30:02Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:30:55Z"}
+{"type": "post_gate_pass", "id": "telegram_channel_post", "work": "telegram_channel_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-20T02:32:07Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:32:29Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-20T02:32:29Z"}
+{"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-20T02:33:35Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:34:32Z"}
+{"type": "runs", "id": "tick budget se kata (420s): telegram_channel — agli cycle me wahi se continue", "work": "tick budget se kata (420s): telegram_channel — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-20T02:35:15Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:35:38Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-20T02:35:38Z"}
+{"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-20T02:37:48Z"}
+{"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-20T02:38:55Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:39:53Z"}
+{"type": "post_gate_pass", "id": "affiliate_deal_post", "work": "affiliate_deal_post", "detail": "final gate approve - post jaa sakti hai", "ts": "2026-12-20T02:41:03Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:41:19Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-20T02:41:19Z"}
+{"type": "runs", "id": "tick budget se kata (420s): affiliate_deals — agli cycle me wahi se continue", "work": "tick budget se kata (420s): affiliate_deals — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-20T02:42:15Z"}
+{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: ‘Everyone is a target now’: AI-enabled hacks leave", "ts": "2026-12-20T02:42:15Z"}
+{"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-20T02:42:42Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-20T02:42:42Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:43:50Z"}
+{"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-20T02:45:03Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:45:48Z"}
+{"type": "post_gate_remake", "id": "telegraph_article", "work": "telegraph_article", "detail": "final gate reject: {\"verdict\": \"reject\", \"issues\": [\"[1] The article lacks a specific, checkable detail (number/name/date/source) that gene - usi waqt remake", "ts": "2026-12-20T02:47:05Z"}
+{"type": "reserve_bank2_used", "id": "anyapi", "work": "anyapi", "detail": "reserve tank bhi fail - BANK-2 (CSV brains) ne bacha liya", "ts": "2026-12-20T02:47:33Z"}
+{"type": "polish_empty", "id": "telegraph", "work": "telegraph", "detail": "draft polish fail-closed (brains down/gate block) - agli cycle auto-retry", "ts": "2026-12-20T02:47:53Z"}
+{"type": "gate_bridge", "id": "telegraph", "work": "telegraph", "detail": "attempt 1/5 fail - next candidate turant try (fresh topic, reject cooldown me)", "ts": "2026-12-20T02:47:53Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T02:48:14Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-20T02:48:14Z"}
+{"type": "runs", "id": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "work": "tick budget se kata (420s): telegraph — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-20T02:49:15Z"}
+{"type": "campaign_join", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "campaign topic: ‘Everyone is a target now’: AI-enabled hacks leave", "ts": "2026-12-20T02:49:15Z"}
+{"type": "runs", "id": "tick budget se kata (420s): stars_paid_media — agli cycle me wahi se continue", "work": "tick budget se kata (420s): stars_paid_media — agli cycle me wahi se continue", "detail": "", "ts": "2026-12-20T02:49:44Z"}
+{"type": "runs", "id": "cycle budget khatam (1500s) — 17 due agents agli cycle me (overdue-order pehle chale)", "work": "cycle budget khatam (1500s) — 17 due agents agli cycle me (overdue-order pehle chale)", "detail": "", "ts": "2026-12-20T02:49:45Z"}
+{"type": "runs", "id": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "work": "post-loop budget se kata (1500s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)", "detail": "", "ts": "2026-12-20T02:49:47Z"}
