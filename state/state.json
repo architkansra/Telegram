@@ -61,9 +61,9 @@
     "inworld-ai-releases-realtime-stt-1-5-58-ms-speech-to-text-at": 1797717063.4645867
   },
   "warmup": {
-    "last_run": "2026-12-20 08:49",
-    "spent": 4,
-    "queue_posts": 3,
+    "last_run": "2026-12-20 09:43",
+    "spent": 6,
+    "queue_posts": 1,
     "bank_posts": 0
   },
   "posting_pause": false,
