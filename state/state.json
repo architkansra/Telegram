@@ -30,7 +30,10 @@
     "mini_app": 1797635381.6259906
   },
   "last_commit": null,
-  "next_action": "Read CHECKPOINT.md pending section",
+  "last_exp": "youtube-data-api-metadata",
+  "next_exp": "durable-resume-setting-verification",
+  "last_round_commit": "386b79f1ad8e2ce390e73d2d1f6794260ed3749c",
+  "next_action": "Is durable-resume PR ke CI checks verify karo; phir PR #18 YouTube Data API metadata verification complete karo",
   "campaign": {
     "topic": "CLAT 2027 Results Face Backlash Over Alleged AI Usage, Wrong Answers & Rank Disparities - Live Law",
     "until": 1797777473.9194121,
