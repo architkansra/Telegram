@@ -395,3 +395,5 @@
 {"type": "error", "work": "archive", "detail": "draft commit fail hashnode: HTTP 500: ", "heal": "draft card me safe hai - agli approval pe dobara archive hoga", "ts": "2026-12-20T23:01:25Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry", "heal": "", "ts": "2026-12-20T23:01:25Z"}
 {"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: How Accurate Were Our 2026 AI Predictions? - Forbes) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-20T23:23:22Z"}
+{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-20T23:53:18Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Nine predictions for 2027 from a generative AI realist - Mar) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-20T23:53:18Z"}

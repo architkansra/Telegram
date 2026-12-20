@@ -50,7 +50,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-20 23:52",
+    "last_run": "2026-12-20 23:59",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -58,7 +58,6 @@
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
-    "ai-toys-and-why-child-development-experts-are-concerned-abou": 1797723607.9862144,
     "from-principles-to-practice-putting-ai-ethics-to-work-in-lon": 1797725322.6668327,
     "anthropic-is-becoming-one-of-the-greatest-threats-to-scienti": 1797729071.9378026,
     "his-stunning-exam-results-sparked-suspicions-of-ai-cheating-": 1797735114.0238671,
@@ -86,7 +85,8 @@
     "semiconductor-and-ai-revolution-press-information-bureau": 1797803669.9556491,
     "as-ai-upends-cybersecurity-bug-bounty-hunters-navigate-a-rap": 1797805360.3207242,
     "anthropic-to-block-claude-from-being-used-to-pretrain-new-ai": 1797807168.8960578,
-    "how-accurate-were-our-2026-ai-predictions-forbes": 1797809002.3027587
+    "how-accurate-were-our-2026-ai-predictions-forbes": 1797809002.3027587,
+    "nine-predictions-for-2027-from-a-generative-ai-realist-marcu": 1797810798.6124606
   },
   "content_bank_used": {
     "pinterest": [
