@@ -32,8 +32,8 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Tetris and Pong could slow down AI cyberattacks, researchers say - Mashable",
-    "until": 1797812611.387011,
+    "topic": "As AI upends cybersecurity, \u2018bug bounty\u2019 hunters navigate a rapidly changing industry - The Guardian",
+    "until": 1797818801.7408295,
     "started_by": "hashnode",
     "used_by": [
       "hashnode",
@@ -45,12 +45,11 @@
       "mastodon",
       "nostr",
       "buttondown",
-      "telegram_channel",
-      "devto"
+      "telegram_channel"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-20 19:41",
+    "last_run": "2026-12-20 20:12",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -58,12 +57,6 @@
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
-    "openai-at-qcon-ai-ny-2026-how-ai-reshapes-organizations-info": 1797701143.7354975,
-    "wix-refunded-my-com-domain-transfer-locked-my-account-and-no": 1797702979.6484454,
-    "ai-chernobyl-google-deepmind-researcher-neel-nanda-quits-say": 1797704766.5033402,
-    "young-people-fear-ai-is-taking-their-jobs-mounting-evidence-": 1797706765.3988001,
-    "inworld-ai-releases-realtime-stt-1-5-58-ms-speech-to-text-at": 1797708454.9140477,
-    "everyone-is-a-target-now-ai-enabled-hacks-leave-cybersecurit": 1797710271.1749735,
     "how-is-ai-changing-the-admissions-process-llm-guide": 1797712079.4795423,
     "un-chief-urges-talks-on-global-ai-safety-framework-warns-of-": 1797717649.7030966,
     "being-smart-with-ai-the-hindu": 1797721777.0974817,
@@ -90,7 +83,8 @@
     "ai-could-wipe-out-millions-of-jobs-why-microsoft-ai-chief-mu": 1797780432.414823,
     "leading-google-ai-researcher-resigns-warning-of-ai-chernobyl": 1797783629.6348047,
     "uttam-pitches-for-ai-driven-irrigation-for-timely-water-supp": 1797785353.9706082,
-    "ai-engineers-cash-in-on-salary-premiums-as-global-hiring-slo": 1797787147.6006463
+    "ai-engineers-cash-in-on-salary-premiums-as-global-hiring-slo": 1797787147.6006463,
+    "tetris-and-pong-could-slow-down-ai-cyberattacks-researchers-": 1797797201.7374349
   },
   "content_bank_used": {
     "pinterest": [
