@@ -50,7 +50,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-20 10:09",
+    "last_run": "2026-12-20 10:16",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -58,8 +58,6 @@
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
-    "expanding-our-safeguards-on-ai-research-anthropic": 1797673585.1881506,
-    "insight-young-people-fear-ai-is-taking-their-jobs-mounting-e": 1797674353.700233,
     "staying-in-the-loop-measuring-human-oversight-of-agent-media": 1797676884.2066572,
     "leading-google-ai-researcher-resigns-warning-of-ai-chernobyl": 1797677283.9151723,
     "google-unveils-nano-banana-3-its-latest-ai-image-generation-": 1797678468.768419,
@@ -86,7 +84,8 @@
     "could-ai-job-cuts-slow-bengaluru-home-sales-here-s-how-it-wo": 1797747206.0954244,
     "tell-hn-opus-5-5-refuses-to-work-on-any-biology-adjacent-cod": 1797749024.3797574,
     "the-rise-of-ai-hackers-how-swarms-of-malicious-agents-exploi": 1797750854.1465116,
-    "ai-can-code-but-who-takes-the-blame-when-it-breaks-anthropic": 1797756724.7649114
+    "ai-can-code-but-who-takes-the-blame-when-it-breaks-anthropic": 1797756724.7649114,
+    "ai-for-cancer-research-may-speed-drug-discovery-but-hurdles-": 1797761813.5003858
   },
   "content_bank_used": {
     "pinterest": [
