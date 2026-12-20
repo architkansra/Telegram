@@ -1,34 +1,47 @@
 # Freelancing with AI agents
 
-**The AI Freelancer's Dilemma: How to Leverage Automation for Success**
-====
+# How I Freelance Using AI Agents
 
-As a freelancer, I've always been fascinated by the potential of artificial intelligence to revolutionize the way we work. The idea of outsourcing repetitive tasks to AI agents and focusing on high-value tasks that require creativity, empathy, and human intuition has been tantalizing. In recent years, I've experimented with integrating AI into my freelance workflow, and I'm here to share my experiences and insights with you.
+I billed $4,200 for a project that took me 11 hours of direct work. Six of those hours were spent reviewing agent output, not writing code or drafting copy. The rest was handled by a small team of AI agents I orchestrate between client calls.
 
-**My AI-Assisted Freelance Workflow**
------------------------------------
+Here is how I run it, what it costs, and where it breaks.
 
-I began by automating tasks that were consuming a significant amount of my time and energy, such as data entry and research. I used a tool like Zapier to integrate my workflow with various AI-powered services, including Google Drive, Trello, and Grammarly. With these tools, I was able to streamline my workflow and focus on higher-level tasks, such as content creation and project management.
+## What I mean by agents
 
-One of the most significant benefits of using AI in my freelance work was the reduction in administrative tasks. With AI handling tasks like invoicing and expense tracking, I was able to free up more time to focus on high-value activities. In fact, I found that I was able to complete more projects and deliver higher-quality results within the same timeframe.
+I do not mean a chatbot you prompt once and hope for the best. An agent, in my setup, is an autonomous loop: it receives a goal, selects tools, executes steps, evaluates its own output, and corrects course until the task is done or it hands off to me. I use them for repeatable freelance deliverables—content audits, lead list enrichment, boilerplate code generation, and documentation drafts.
 
-**The AI Agent I Used and Why**
--------------------------------
+## My stack
 
-I used an AI agent called Google's Cloud Functions to automate certain tasks, such as generating reports and summaries. Cloud Functions allowed me to write custom code that could be executed on demand, and I was able to use its built-in machine learning capabilities to improve the accuracy and relevance of my reports.
+I keep the stack boring so I can debug it at 2 a.m. without learning a new framework:
 
-Another AI agent I used was IBM's Watson, which I employed to analyze data and provide insights on client projects. Watson's natural language processing capabilities allowed me to quickly understand complex data and provide actionable recommendations to clients.
+- **Orchestration:** CrewAI
+- **Language models:** OpenAI Assistant API via API keys
+- **Workflow triggers:** n8n self-hosted on a $5 VPS
+- **Storage and version control:** Private GitHub repository plus Notion for client-facing briefs
+- **Authentication:** OAuth tokens stored in environment variables, never in code
 
-**The Limitation of AI-Assisted Freelancing**
------------------------------------------
+Total monthly tooling cost runs around $60 to $90 depending on API usage.
 
-While AI has been a game-changer for my freelance business, there is one significant limitation: creativity. While AI can excel at generating reports and summaries, it struggles to replicate the creativity and nuance of human thought. I've found that AI agents are best used to augment my work, rather than replace it.
+## A typical project workflow
 
-In fact, I've come to realize that the most valuable aspect of freelancing is the human touch – the ability to empathize with clients, understand their needs, and provide customized solutions. While AI can handle routine tasks, it's not yet able to replicate the emotional intelligence and creativity that's essential to building strong client relationships.
+1. **Intake.** The client fills a Typeform. n8n catches the submission, creates a Notion page, and drops a folder in GitHub.
+2. **Brief parsing.** One agent reads the brief, extracts requirements, and writes a task list in Markdown.
+3. **Execution crew.** I spin up three agents: a researcher (scrapes public URLs and sitemaps), a writer (drafts the deliverable), and a reviewer (checks against the original requirements and flags missing items).
+4. **Human checkpoint.** I review the reviewer’s notes in a shared Google Doc. I make edits directly. The agents do not touch client-facing work without my pass.
+5. **Delivery.** An agent assembles the final files into a zip and emails the link. I send the invoice separately.
 
-**Conclusion**
-----------
+## Real numbers from one project
 
-Leveraging AI agents in your freelance workflow can be a game-changer, but it's essential to understand the limitations and trade-offs. While AI can automate routine tasks and provide insights, it's not yet able to replicate the creativity and nuance of human thought.
+A SaaS client hired me for a competitive content audit. Manually, I estimated 20 hours: crawling two sitemaps, extracting H1/H2 structures, comparing topic coverage, and building a spreadsheet.
 
-By integrating AI into your workflow and using it to augment your work, you can free up more time to focus on high-value tasks and deliver higher-quality results. However, it's essential to remember that the most valuable aspect of freelancing is the human touch – the ability to empathize with clients, understand their needs, and provide customized solutions.
+The agents handled the crawl and extraction. I spent three hours reviewing the CSV output, cleaning mismatches, and writing the executive summary. I charged $3,000 flat. API token costs for the run were $14. My effective rate was roughly $986 per hour of my time.
+
+## The honest limitation
+
+Agents hallucinate links and credentials. On one early project, an agent drafted a client email that referenced a fake API endpoint. The client caught it before I did. Now I treat every agent as a junior subcontractor: fast, cheap, and unsupervised only for internal drafts. Anything client-facing gets a human review pass. The trade-off is speed versus accountability—I save time, but I remain legally and professionally responsible for every output.
+
+## How to start without breaking a client project
+
+Pick one repeatable task you do for at least three clients. Build a single agent for that task, not a swarm. Set a hard monthly cap on API spending so a runaway loop does not surprise you. Require yourself to review the first ten outputs manually before you trust the agent unattended.
+
+Agents handle the execution layer. I still own the client relationship, the pricing, and the quality bar. That split is what makes the economics work.

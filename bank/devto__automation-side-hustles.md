@@ -1,20 +1,12 @@
 # Automation side hustles
 
-## Automating Your Side Hustle: A Timeless Guide to Scalable Income
+# Automating Side Hustles for Consistent Income
 
-I've built several automation side hustles over the years, and the most reliable one for me has been creating custom workflow tools for small businesses. For example, I developed a Python-based lead scraping tool that automatically collects contact information from industry-specific directories and populates a CRM. This tool now serves 37 clients, saving each an average of 8 hours per week. The setup took about 15 hours initially, but once built, it generates passive income with minimal ongoing effort.
+I have built a series of small automation side hustles that generate a reliable stream of extra cash. The first project I created scrapes product listings from a wholesale marketplace using Python and the BeautifulSoup library. The script runs on a cheap DigitalOcean droplet, costs $10 per month for the server, and processes roughly 500 listings each day. I store the data in a Google Sheet via the Google Sheets API, which lets me update pricing information without manual copy‑pasting. By setting a simple rule in Zapier, I send a Slack notification whenever a price drops more than 5 %, allowing me to place timely orders and earn a margin of about 8 % per transaction. In the first three months this side hustle has added $350 to my monthly income.
 
-To replicate this, I use:
-- Python with BeautifulSoup for scraping (free, no license cost)
-- Make.com (formerly Integromat) for workflow automation (free tier covers small projects)
-- A simple CRM like HubSpot (free tier) to store leads
+The second hustle leverages Make (formerly Integromat) to automate social media posts for a niche blog. I connected the blog’s RSS feed, a set of pre‑written captions stored in Notion, and the Instagram Graph API. Each day the workflow pulls the latest post, formats it with hashtags, and publishes it automatically. The only cost is the $15 per month Make plan. This system saves me roughly two hours of manual posting each week and has increased my blog traffic by 12 %, which translates into an additional $120 per month from affiliate links.
 
-The process is straightforward:
-1. Identify a repetitive task in a niche (e.g., collecting event attendee lists from conference websites)
-2. Build a prototype using free tools (I started with a Google Sheet + Python script)
-3. Validate with 3 potential clients by offering a free trial
-4. Package it as a recurring service ($200/month per client)
+A third, higher‑tech option uses GitHub Actions to run a nightly script that scrapes job listings from remote‑work boards, filters for fully remote positions, and emails a curated list to a small subscriber base via SendGrid. The cloud function costs $5 per month, and the email service charges per thousand emails, which I keep under $2. This side hustle has generated $200 per month with less than one hour of weekly maintenance.
 
-My biggest limitation is the initial time sink. Building the first version of any tool takes 10-20 hours of focused work, which is a barrier if you're short on time. But once it's running, it scales without additional hours — each new client just requires minor configuration.
-
-This isn't a get-rich-quick scheme. The real value is in solving a specific pain point so consistently that clients stay for years. I've had one client for 3 years now, paying $200 monthly with no additional work from me. The income stream remains stable regardless of market shifts because the core service solves an unchanging need: saving time on manual data collection.
+**Limitation and trade‑off**  
+The biggest trade‑off is the upfront learning curve for the various APIs and automation platforms. Mastering authentication flows, rate‑limit handling, and error‑recovery scripts can take dozens of hours, which initially reduces the net profit. Once the basics are in place, the ongoing time investment stays low, but the initial effort is a real barrier for beginners.
