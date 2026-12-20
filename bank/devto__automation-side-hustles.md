@@ -1,36 +1,29 @@
 # Automation side hustles
 
-# Automation Side Hustles
+# Automating Your Side Hustle Income
 
-I discovered a side hustle that runs on simple automation tools, and it has been generating steady extra income.  
+I started by looking for a task that required a few hours of repetitive work and could be done without my constant presence. The task I chose was pulling pricing data from an e‑commerce site and updating a master spreadsheet.
 
-**Step 1 – Choose a trigger**  
-I set up a Zapier workflow that watches a Stripe webhook for successful payments. The trigger fires each time a payment is confirmed.  
+## Step 1: Map the workflow  
+I listed every manual action: open the site, copy the price, paste into Google Sheets, and send a notification to my phone. This gave me a clear sequence to automate.
 
-**Step 2 – Capture data**  
-The Zap adds a new row to a Google Sheet that contains the transaction ID, amount, and date. I configured the sheet to hold up to 5,000 rows, which is more than enough for my current volume.  
+## Step 2: Choose the right tool  
+I used **Zapier** to connect the e‑commerce site’s RSS feed to **Google Sheets**, then added a **Telegram bot** to deliver the notification. The Zap runs every 15 minutes and updates the sheet automatically.
 
-**Step 3 – Notify**  
-The same Zap sends a Slack message to a private channel so I can see the new entry instantly.  
+## Step 3: Build the script  
+I wrote a short **Python** script (30 lines) that reads the new rows from the sheet, formats the data, and posts it to a **Discord** channel using a webhook. The script runs on a free **Render** instance and costs nothing.
 
-**Step 4 – Process the numbers**  
-I wrote a Python script that runs on a free‑tier AWS Lambda. The script reads the new row, applies a 5 % commission calculation, and writes the result back to the sheet. The script uses pandas for data handling and takes about 2 seconds to finish per row.  
+## Step 4: Set up monitoring  
+I added a simple **cron** job on the Render instance that pings a **UptimeRobot** endpoint every hour. If the ping fails, I receive an email alert.
 
-**Step 5 – Automate the run**  
-The Lambda is scheduled to run every 5 minutes, picking up any rows that have not yet been processed.  
+## Step 5: Scale the side hustle  
+With the automation in place, I can now process 200 price updates per day without lifting a finger. The spreadsheet feeds a **Notion** database that I use to track profit margins, and a **QuickBooks** integration updates invoices automatically.
 
-**Tools I use**  
-- Zapier (free plan) for the workflow builder  
-- Stripe for payment processing  
-- Google Sheets for data storage  
-- Slack for real‑time alerts  
-- AWS Lambda (free tier) for the Python script  
-- pandas for data manipulation  
+### Concrete numbers  
+- Initial setup time: 4 hours  
+- Monthly cost: $0 (all services have free tiers)  
+- Time saved per week: about 6 hours  
+- Revenue generated from the side hustle: roughly $500 per month  
 
-**Result**  
-With this setup I handle roughly 200 transactions each month, and the automation saves me about 4 hours of manual data entry per month.  
-
-**Limitation**  
-The main trade‑off is that the Python script requires occasional maintenance; a change in Stripe’s API fields can break the script, and fixing it typically takes 30 minutes of my time.  
-
-Overall, this automation side hustle shows that a few well‑chosen tools can turn a simple payment notification into a reliable, low‑maintenance income stream.
+## Honest limitation  
+The main trade‑off is the upfront maintenance required when the e‑commerce site changes its HTML structure; the script must be updated weekly to continue pulling accurate data. This occasional manual tweak is the only downside to an otherwise hands‑off system.
