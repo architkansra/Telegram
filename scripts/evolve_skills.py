@@ -208,7 +208,7 @@ async def run(force: bool = False) -> list:
         return [{"result": "skip", "reason": "koi live API key nahi"}]
     examples = _harvest_examples()
     results = []
-    for name in ("content", "gate", "council", "radar", "sentinel"):
+    for name in ("content", "gate", "radar", "sentinel"):
         try:
             results.append(await evolve_skill(name, examples))
         except Exception as exc:

@@ -413,32 +413,6 @@ def _main_audit_section() -> list:
         return [f"🛡️ Main audit section fail: {type(exc).__name__}: {str(exc)[:80]}"]
 
 
-def _suggestion_section() -> list:
-    try:
-        path = os.path.join(config.STATE_DIR, "suggestion_manager", f"{time.strftime('%Y-%m-%d')}.md")
-        if not os.path.exists(path):
-            return ["💡 SUGGESTIONS: abhi report nahi bani (agla run banayega)"]
-        with open(path, encoding="utf-8") as handle:
-            content = handle.read()
-        head = [ln for ln in content.splitlines() if ln.startswith("Updated:")]
-        body = []
-        in_reports = False
-        for ln in content.splitlines():
-            if ln.startswith("## 🧠"):
-                in_reports = True
-                continue
-            if in_reports:
-                if ln.startswith(SEP) or ln.startswith("## "):
-                    break
-                if ln.startswith("### ") or (ln.strip() and not ln.startswith("#")):
-                    body.append(ln)
-            if len(body) >= 8:
-                break
-        return ["💡 SUGGESTION MANAGER (13-brain independent reports, har 30 min naya focus):"] + head[:1] + [""] + body
-    except Exception as exc:
-        return [f"💡 Suggestion section fail: {type(exc).__name__}: {str(exc)[:80]}"]
-
-
 def _posting_table_section(state: dict) -> list:
     try:
         import works
@@ -824,8 +798,6 @@ def build_report() -> str:
     lines.extend(_live_peek_section())
     lines.extend(["", SEP, ""])
     lines.extend(_main_audit_section())
-    lines.extend(["", SEP, ""])
-    lines.extend(_suggestion_section())
     lines.extend(["", SEP, ""])
     reminder_lines, manual_items = _reminder_section()
     lines.extend(reminder_lines)

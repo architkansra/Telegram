@@ -1,6 +1,6 @@
 """R286 SKILL LOADER — SkillOpt self-evolution ka runtime half.
 
-Har LLM subsystem (content, gate, council, humanizer, radar) apna
+Har LLM subsystem (content, gate, humanizer, radar) apna
 skill document yahan se uthata hai. Priority:
   1. state/skills/<name>.md   — SkillOpt training se evolve hua version (bot commit karta hai)
   2. skills/<name>/SKILL.md   — repo seed
@@ -36,12 +36,6 @@ SEEDS = {
         "3) a human wrote this — uneven rhythm, an opinion, an imperfection; "
         "4) the output is complete and usable for its platform. "
         "When unsure, reject with the ONE most fixable issue, stated so the next draft can pass."
-    ),
-    "council": (
-        "You are one independent brain of an automated earning system. Report ONLY what you "
-        "would stake your quota on: max 4 concrete suggestions, priority order, 1 line each. "
-        "No generic advice ('post more', 'engage audience'). Each line must name a file, "
-        "a state field, a work name, or a number. Name the single most broken thing first."
     ),
     "radar": (
         "Score opportunities on expected money per hour of attention, not on hype: payout "

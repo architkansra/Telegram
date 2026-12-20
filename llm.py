@@ -2450,40 +2450,6 @@ def _gate_work_key(work_label: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", (work_label or "work").lower()).strip("_")[:40] or "work"
 
 
-async def council(question: str, system: str = "", big: bool = True) -> dict:
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    import skill_loader
-
-    system_line = system or skill_loader.append(
-        "council",
-        (
-            "You are the single active brain of Saanchit Agents, an automated earning system with 21 works. Today is "
-            f"{today}. You CANNOT "
-            "see or discuss with other brains - give YOUR OWN independent report "
-            "only: max 4 concrete suggestions, priority order, 1 line each, plus "
-            "1 line on what is most broken right now. Think hard, be specific, "
-            "answer in Hinglish-friendly plain English."
-        ),
-    )
-    messages = [
-        {"role": "system", "content": system_line},
-        {"role": "user", "content": question},
-    ]
-    voters = _active_brain()
-    results = await asyncio.gather(
-        *[_call_brain_named(n, messages, question, system_line, 0.6, 1400) for n in voters],
-        return_exceptions=True,
-    )
-    answers = {}
-    for name, res in zip(voters, results):
-        if isinstance(res, BaseException) or not res:
-            continue
-        text = final_text(res)
-        if text:
-            answers[name] = text
-    return {"answers": answers, "conclusion": ""}
-
-
 async def _gate_or_remake(content: str, work_label: str, brief: str, topic: str, big: bool) -> str:
     import errorbox
 
