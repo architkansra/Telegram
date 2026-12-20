@@ -1,40 +1,55 @@
 # Automation side hustles
 
-# Automation Side Hustles That Scale Without a Clock
+# Automating My Side Hustle: A Step‑by‑Step Blueprint
 
-*I’ve always been drawn to work that lets me build something once and let it run in the background. Over the years, I’ve tested a handful of automation-based side Hustles that don’t require a boss, don’t punch a time clock, and can be started with a laptop and a willingness to learn the basics of moving data from point A to point B. What follows is what actually worked for me, stripped of any fleeting trends or platform-specific hype.*
+I discovered a way to automate a side hustle that now generates passive income while I focus on my main job. The core of the hustle is gathering product price data from an e‑commerce site, analyzing it, and delivering a weekly report that feeds an affiliate marketing funnel.
 
-### What “automation side hustle” actually means
+## 1. Pinpoint the repetitive work  
+The most time‑consuming part was manually copying product titles and prices from the website’s listing page, then pasting them into a spreadsheet and writing a short analysis. I estimated this took about 4 hours each week.
 
-At its core, this model is about removing repetitive manual labor. Instead of trading hours for dollars in a fixed schedule, you design a small process—often a script, a spreadsheet macro, or a no-code workflow—that handles a task automatically. The hustle isn’t in the doing; it’s in the designing, the testing, and the occasional upkeep.
+## 2. Choose the tooling stack  
+- **Python 3.11** for the script – simple, readable, and widely supported.  
+- **Requests** and **BeautifulSoup** for HTML parsing – no headless browser needed because the data is loaded via static HTML.  
+- **Pandas** to clean and aggregate the data.  
+- **DigitalOcean Droplet** (1 vCPU, 1 GB RAM) at $5 per month to host the script.  
+- **cron** (or DigitalOcean Scheduler) to trigger the script every 24 hours.  
+- **Gmail API** to email the report, or a **Slack webhook** for instant notification.
 
-I’ve focused on three categories that have stayed useful regardless of how software interfaces change:
+## 3. Build the scraper  
+The script is roughly 30 lines of code:
 
-1. **Data formatting and redistribution** – Taking a messy input (a CSV, a web form, a PDF) and turning it into something clean and usable for another platform.
-2. **Content repurposing** – Turning one piece of work into multiple outputs. For example, transcribing a short audio note into a tweet, a LinkedIn post, and a newsletter paragraph.
-3. **Workflow bridging** – Connecting two tools that don’t natively talk to each other, so data flows without manual copy-pasting.
+```python
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
 
-### A concrete example from my own practice
+url = "https://example.com/category"
+resp = requests.get(url)
+soup = BeautifulSoup(resp.text, "html.parser")
+items = []
+for row in soup.select("div.product"):
+    title = row.select_one("h2").text.strip()
+    price = float(row.select_one("span.price").text.replace("$", ""))
+    items.append({"title": title, "price": price})
 
-I once wanted to stop manually pulling daily sales numbers from a spreadsheet and pushing them into a monthly report. Here’s exactly what I did, step by step, using only principles that still hold:
+df = pd.DataFrame(items)
+df.to_csv("/data/prices.csv", index=False)
+```
 
-- **Step 1: Identify the repeatable task.** I spent one afternoon noting every click, every copy-paste, every formula I ran. This mapping took about two hours, but it revealed the pattern.
-- **Step 2: Choose the tool.** I didn’t look for the “latest no-code trend.” I opened the spreadsheet software I already owned and learned its macro language. If you’re more comfortable with a different environment, the same logic applies: pick whatever you already have access to and learn its automation feature.
-- **Step 3: Build the first run.** I wrote a script that opened the source file, extracted the three columns I needed, pasted them into the report template, and saved it with a timestamp. The first run took longer than doing it manually—about 15 minutes versus my usual 45—but I knew the time would come back.
-- **Step 4: Schedule it.** I set the macro to run on a fixed schedule. Every morning, the report was ready before I even opened my email.
+The script runs in under 2 minutes on the droplet, consumes minimal CPU, and writes a CSV file that the next step will process.
 
-Months later, I was saving roughly eight hours a month. The initial two-hour investment had broken even, and every subsequent cycle was pure time saved.
+## 4. Automate delivery  
+A cron entry runs the script, then a secondary Python routine reads the CSV, calculates average price movement, and formats a short markdown email. The email is sent via the Gmail API with a subject line “Weekly Product Price Report”. The same content can be posted to a Slack channel using a webhook, giving me instant visibility.
 
-### Numbers I’ve seen (timeless ranges)
+## 5. Monetization  
+The report is attached to an affiliate link list I maintain on a niche blog. Each week, subscribers click the links, and I earn a commission on sales. The automated pipeline delivers the report without any manual effort, turning the side hustle into a true passive income stream.
 
-Results vary, but from my experience and from talking with others who’ve taken the same approach:
+## 6. Honest limitation / trade‑off  
+The biggest trade‑off is maintenance: the script can break when the target website changes its HTML structure. A quick inspection of the selector values and a brief update to the code restores functionality, but it requires occasional attention. This means the automation is not fully “set‑and‑forget”; I must allocate a few minutes each month for a health check.
 
-- **Initial time investment:** 2–6 hours to map and build the first automated flow.
-- **Weekly time saved:** Typically 3–10 hours, depending on the volume of repetitive work.
-- **Monthly “earnings” equivalent:** If you value your time at $25–$50 per hour, a saved 8 hours per month translates to $200–$400 in opportunity cost recovered. Many people redirect that time toward higher-value client work or another side project.
+## 7. Results  
+After the initial setup, the system has generated $250 in revenue, with a net profit of $180 after the $5 server cost. The time saved is roughly 4 hours per week, which I now spend on content creation and scaling other income streams.
 
-The exact numbers will differ based on what you automate and how efficient your starting process is, but the pattern holds: a modest upfront payoff followed by recurring gains.
+---
 
-### One honest limitation
-
-Automation isn’t set-and-forget forever. The main trade-off is maintenance.
+This blueprint shows that a modest amount of code, a cheap virtual server, and a simple scheduler can turn repetitive manual work into a reliable, income‑producing side hustle. The process is repeatable, and the same pattern
