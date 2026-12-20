@@ -1,5 +1,3 @@
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T08:01:22Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T08:01:42Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T08:01:52Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T08:02:12Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T08:02:22Z"}
@@ -398,3 +396,5 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:47:42Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:47:52Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T09:48:12Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 1/6", "ts": "2026-12-20T09:52:07Z"}
+{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 2/6", "ts": "2026-12-20T09:52:07Z"}
