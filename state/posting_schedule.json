@@ -1,11 +1,13 @@
 {
-  "day": "2026-12-20",
+  "day": "2026-12-21",
   "batch": [
     "Clipping Culture",
-    "Irubyanaclips"
+    "Irubyanaclips",
+    "Eclipse",
+    "The Clip Ship"
   ],
   "slots_posted": 0,
   "posted_today": {},
   "pointer": 0,
-  "queue_len": 2
+  "queue_len": 4
 }
