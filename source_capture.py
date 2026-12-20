@@ -2,8 +2,8 @@
 
 Campaign radar jo video-source links nikaalta hai (rules files me), unke
 piiche ke NAYE videos pakadta hai — zero-cost, no login:
-- YouTube: @handle → channel page se channel_id (public HTML), phir official
-  RSS feed (youtube.com/feeds/videos.xml) — ye official public feed hai.
+- YouTube: official Data API v3 (existing OAuth) se video/channel/playlist
+  metadata; credentials missing/fail ho to official RSS feed fallback.
 - Kick: public channel API (koi key nahi chahiye; fail ho to honest skip).
 - Instagram/X: public fetch possible nahi — "manual" mark, jhooth nahi.
 
@@ -272,62 +272,118 @@ async def _reachclipping_resources(client: httpx.AsyncClient, url: str) -> tuple
     return resources, ""
 
 
-async def _anything_youtube(url: str) -> list[dict] | None:
-    try:
-        import anything_api
+async def _youtube_api_get(client: httpx.AsyncClient, token: str, path: str, params: dict) -> dict:
+    import yt_poster
 
-        low = url.lower()
-        if "playlist" in low:
-            match = re.search(r"[?&]list=([A-Za-z0-9_-]+)", url)
-            if not match:
-                return None
-            result = await anything_api.call(
-                "youtube",
-                "listPlaylistVideos",
-                {"playlistId": match.group(1)},
-                fields="videoId,title,channel,duration",
-            )
-            if not result.get("ok"):
-                return None
-            rows = result.get("data") if isinstance(result.get("data"), list) else []
-            out = []
-            for row in rows:
-                video_id = row.get("videoId") or row.get("id")
-                if video_id:
-                    out.append({
-                        "video_id": video_id,
-                        "title": row.get("title") or video_id,
-                        "published": "",
-                        "url": f"https://www.youtube.com/watch?v={video_id}",
-                        "kind": "youtube",
-                    })
-            return out[:VIDEOS_PER_SOURCE]
-        match = re.search(r"youtube\.com/@([^/?]+)", url)
+    try:
+        response = await client.get(
+            f"{yt_poster.API_URL}/{path}",
+            params=params,
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        if response.status_code != 200:
+            _record(f"youtube data api {path}: HTTP {response.status_code}", error=True)
+            return {}
+        data = response.json()
+        if data.get("error"):
+            _record(f"youtube data api {path}: {data['error'].get('message', '?')[:120]}", error=True)
+            return {}
+        return data
+    except Exception as exc:
+        _record(f"youtube data api {path}: {type(exc).__name__}: {str(exc)[:80]}", error=True)
+        return {}
+
+
+def _youtube_entry(item: dict) -> dict | None:
+    snippet = item.get("snippet") or {}
+    details = item.get("contentDetails") or {}
+    resource = snippet.get("resourceId") or {}
+    raw_id = item.get("id")
+    if isinstance(raw_id, dict):
+        raw_id = raw_id.get("videoId")
+    video_id = details.get("videoId") or resource.get("videoId") or raw_id or ""
+    if not video_id:
+        return None
+    title = snippet.get("title") or video_id
+    return {
+        "video_id": video_id,
+        "title": title,
+        "published": snippet.get("publishedAt") or "",
+        "url": f"https://www.youtube.com/watch?v={video_id}",
+        "kind": "youtube",
+        **_time_range(title),
+    }
+
+
+async def _youtube_playlist_entries(client: httpx.AsyncClient, token: str, playlist_id: str) -> list[dict]:
+    data = await _youtube_api_get(
+        client,
+        token,
+        "playlistItems",
+        {
+            "part": "snippet,contentDetails",
+            "playlistId": playlist_id,
+            "maxResults": VIDEOS_PER_SOURCE,
+        },
+    )
+    out = []
+    for item in data.get("items") or []:
+        entry = _youtube_entry(item)
+        if entry:
+            out.append(entry)
+    return out[:VIDEOS_PER_SOURCE]
+
+
+async def _official_youtube(client: httpx.AsyncClient, url: str, token: str | None = None) -> list[dict] | None:
+    import yt_poster
+
+    if token is None:
+        token = await yt_poster.access_token(client)
+    if not token:
+        return None
+    low = url.lower()
+    if "playlist" in low:
+        match = re.search(r"[?&]list=([A-Za-z0-9_-]+)", url)
         if not match:
             return None
-        result = await anything_api.call(
-            "youtube",
-            "listChannelVideos",
-            {"handle": match.group(1)},
-            fields="id,title,published",
+        return await _youtube_playlist_entries(client, token, match.group(1)) or None
+    match = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{6,20})", url)
+    if match:
+        data = await _youtube_api_get(
+            client,
+            token,
+            "videos",
+            {"part": "snippet,contentDetails,statistics", "id": match.group(1)},
         )
-        if not result.get("ok"):
-            return None
-        rows = result.get("data") if isinstance(result.get("data"), list) else []
         out = []
-        for row in rows:
-            video_id = row.get("id") or row.get("videoId")
-            if video_id:
-                out.append({
-                    "video_id": video_id,
-                    "title": row.get("title") or video_id,
-                    "published": row.get("published") or "",
-                    "url": f"https://www.youtube.com/watch?v={video_id}",
-                    "kind": "youtube",
-                })
-        return out[:VIDEOS_PER_SOURCE]
-    except Exception:
+        for item in data.get("items") or []:
+            entry = _youtube_entry(item)
+            if entry:
+                out.append(entry)
+        return out[:1] or None
+    channel_id = None
+    match = re.search(r"channel/(UC[\w-]{22})", url)
+    if match:
+        channel_id = match.group(1)
+    handle = None
+    match = re.search(r"youtube\.com/@([^/?]+)", url)
+    if match:
+        handle = match.group(1)
+    if not channel_id and not handle:
         return None
+    params = {"part": "contentDetails,snippet"}
+    if channel_id:
+        params["id"] = channel_id
+    else:
+        params["forHandle"] = handle if handle.startswith("@") else f"@{handle}"
+    data = await _youtube_api_get(client, token, "channels", params)
+    items = data.get("items") or []
+    if not items:
+        return None
+    uploads = (items[0].get("contentDetails") or {}).get("relatedPlaylists", {}).get("uploads")
+    if not uploads:
+        return None
+    return await _youtube_playlist_entries(client, token, uploads) or None
 
 
 async def _youtube_rss(url: str, client: httpx.AsyncClient) -> list[dict]:
@@ -439,6 +495,16 @@ async def run_once() -> dict:
         per_kind[kind] = per_kind.get(kind, 0) + 1
 
     async with httpx.AsyncClient(timeout=TIMEOUT, follow_redirects=True, headers=HEADERS, cookies=COOKIES) as client:
+        youtube_token: str | None = None
+
+        async def official_youtube(url: str):
+            nonlocal youtube_token
+            if youtube_token is None:
+                import yt_poster
+
+                youtube_token = await yt_poster.access_token(client)
+            return await _official_youtube(client, url, youtube_token)
+
         while queue:
             brand, url, title = queue.pop(0)
             key = (brand, url)
@@ -448,6 +514,11 @@ async def run_once() -> dict:
             low = url.lower()
             direct = _direct_video(url, title)
             if direct:
+                if direct.get("kind") == "youtube":
+                    videos = await official_youtube(url)
+                    if videos:
+                        add_ready(brand, url, {**direct, **videos[0]})
+                        continue
                 add_ready(brand, url, direct)
                 continue
             if "reachclipping.com/" in low:
@@ -462,7 +533,7 @@ async def run_once() -> dict:
                     queue.append((brand, resource["url"], resource["title"]))
                 continue
             if "youtube.com/" in low or "youtu.be" in low:
-                videos = await _anything_youtube(url)
+                videos = await official_youtube(url)
                 if not videos:
                     videos = await _youtube_rss(url, client)
                 if not videos:
