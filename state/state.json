@@ -3,20 +3,20 @@
   "chat_id": null,
   "pending": [],
   "last_run": {
-    "report": 1797706008.5830054,
-    "social": 1797706008.5830054,
+    "report": 1797733484.4035747,
+    "social": 1797733484.4035747,
     "article": 1797706008.5830054,
     "devto": 1797706008.5830054,
     "bluesky": 1797706008.5830054,
     "hashnode": 1797706008.5830054,
     "mastodon": 1797706008.5830054,
     "nostr": 1797706008.5830054,
-    "pinterest": 0,
-    "medium": 0,
+    "pinterest": 1797733484.4035747,
+    "medium": 1797733484.4035747,
     "telegram_channel": 0,
     "affiliate_deals": 0,
-    "telegraph": 1797662409.8516898,
-    "stars_paid_media": 1797662409.8516898,
+    "telegraph": 0,
+    "stars_paid_media": 0,
     "wordpress": 1797632563.9139946,
     "buttondown": 1797632563.9139946,
     "star_subscriptions": 1797632563.9139946,
@@ -37,7 +37,10 @@
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode"
+      "hashnode",
+      "telegram_channel",
+      "telegraph",
+      "stars_paid_media"
     ]
   },
   "topic_blocklist": {
@@ -127,13 +130,17 @@
     ],
     "telegram_channel": [
       "7ad5529ee725d055",
-      "a035ab5cddaf7c13"
+      "a035ab5cddaf7c13",
+      "c5c70f6e130c02a5"
     ],
     "teepublic": [
       "9e975a764242d442",
       "b925c9af9f34c621",
       "c20d69824698083e",
       "b5397e82af4f7d4e"
+    ],
+    "affiliate_deals": [
+      "69e4d3a79c581f00"
     ]
   },
   "posted_slugs": {
@@ -161,13 +168,17 @@
       "the-evergreen-weekly-automation-ideas-that-do-not-expire"
     ],
     "telegram_channel": [
-      "3-automation-habits-that-compound-like-interest"
+      "3-automation-habits-that-compound-like-interest",
+      "everyone-is-a-target-now-ai-enabled-hacks-leave-cybersecurit"
     ],
     "teepublic": [
       "staying-in-the-loop-measuring-human-oversight-of-agent-media",
       "what-will-happen-in-ai-in-2027-eight-predictions-from-stanfo",
       "anthropic-s-rattle-language",
       "ip-address-retention-by-isps-approved-in-germany"
+    ],
+    "affiliate_deals": [
+      "everyone-is-a-target-now-ai-enabled-hacks-leave-cybersecurit"
     ]
   },
   "ready_queue": {
@@ -219,35 +230,18 @@
     "telegram_channel": []
   },
   "today": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "counts": {
-      "report": 3,
-      "social": 3,
-      "article": 2,
-      "devto": 2,
-      "bluesky": 2,
-      "hashnode": 2,
-      "mastodon": 2,
-      "nostr": 2,
+      "report": 1,
+      "social": 1,
       "pinterest": 1,
-      "medium": 1,
-      "telegram_channel": 1,
-      "affiliate_deals": 1,
-      "telegraph": 1,
-      "stars_paid_media": 1
+      "medium": 1
     },
     "posted": {},
-    "failed": {
-      "devto": 2,
-      "hashnode": 2
-    },
+    "failed": {},
     "draft": {},
-    "last_link": {},
-    "last_result_ts": {
-      "devto": "2026-12-19T18:49:39Z",
-      "hashnode": "2026-12-19T19:00:00Z"
-    }
+    "last_link": {}
   },
-  "heartbeat": 1797705944.9023578,
+  "heartbeat": 1797733363.0552807,
   "pending_reminders": {}
 }
