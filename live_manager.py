@@ -52,73 +52,27 @@ def _parse_verdict(raw: str) -> dict:
 
 
 async def _consensus_json(system: str, prompt: str) -> dict:
-    from llm import _VOTERS, _call_brain_named
+    from llm import _active_brain, _call_brain_named
 
+    voters = _active_brain()
+    if not voters:
+        return {}
+    name = voters[0]
     messages = [
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
     try:
-        results = await asyncio.gather(
-            *[_call_brain_named(n, messages, prompt, system, 0.2, 400) for n in _VOTERS],
-            return_exceptions=True,
-        )
+        res = await _call_brain_named(name, messages, prompt, system, 0.2, 400)
     except Exception:
         return {}
-    votes = {}
-    for name, res in zip(_VOTERS, results):
-        if isinstance(res, BaseException) or not res:
-            continue
-        data = _parse_verdict(final_text_safe(res))
-        if data.get("verdict"):
-            votes[name] = data
-    if not votes:
+    if not res:
         return {}
-
-    def tally(vote_map):
-        counts = {}
-        for d in vote_map.values():
-            counts[d["verdict"]] = counts.get(d["verdict"], 0) + 1
-        return counts
-
-    counts = tally(votes)
-    if len(counts) > 1:
-        majority = max(counts.items(), key=lambda kv: kv[1])[0]
-        minority = [n for n, d in votes.items() if d["verdict"] != majority]
-        try:
-            deb = await asyncio.gather(
-                *[
-                    _call_brain_named(
-                        n,
-                        messages,
-                        prompt
-                        + "\n\nDusre brains ke verdicts (debate - sab EK point par agree karo):\n"
-                        + "\n".join(f"- {o}: {d['verdict']}" for o, d in votes.items() if o != n)
-                        + '\n\nApna final verdict dobara do. Sirf JSON: {"verdict": "ok" or "fix" or "delete", "problem": "...", "reason": "...", "order": "..."}',
-                        system,
-                        0.2,
-                        400,
-                    )
-                    for n in minority
-                ],
-                return_exceptions=True,
-            )
-            for name, res in zip(minority, deb):
-                if isinstance(res, BaseException) or not res:
-                    continue
-                data = _parse_verdict(final_text_safe(res))
-                if data.get("verdict"):
-                    votes[name] = data
-        except Exception:
-            pass
-        counts = tally(votes)
-    majority = max(counts.items(), key=lambda kv: kv[1])[0]
-    for d in votes.values():
-        if d["verdict"] == majority:
-            out = dict(d)
-            out["votes"] = f"{counts[majority]}/{len(votes)}"
-            return out
-    return {}
+    data = _parse_verdict(final_text_safe(res))
+    if not data.get("verdict"):
+        return {}
+    data["votes"] = "1/1"
+    return data
 
 
 def final_text_safe(res) -> str:

@@ -95,9 +95,9 @@ def _system_snapshot(state: dict) -> str:
 
 def _topic_question(key: str, snapshot: str, market_brief: str) -> str:
     try:
-        from llm import _VOTERS
+        from llm import _active_brain
 
-        brains_count = len(_VOTERS)
+        brains_count = len(_active_brain()) or 1
     except Exception:
         brains_count = 21
     base = (
@@ -161,9 +161,7 @@ async def _market_brief() -> str:
 
 async def run_suggestions(state: dict) -> dict:
     import errorbox
-    from llm import council, _VOTERS
-
-    total_brains = len(_VOTERS)
+    from llm import council
 
     today = time.strftime("%Y-%m-%d", time.gmtime())
     out_dir = _report_dir()
@@ -202,11 +200,11 @@ async def run_suggestions(state: dict) -> dict:
         "# 💡 SUGGESTION MANAGER",
         "",
         f"Updated: {time.strftime('%H:%M', time.gmtime(time.time() + 19800))} IST | "
-        f"Focus: {label} | Independent reports: {len(voices)}/{total_brains} | Round: {cursor + 1}",
+        f"Focus: {label} | Active brain reports: {len(voices)}/1 | Round: {cursor + 1}",
         "",
         SEP,
         "",
-        f"## 🧠 Har brain ki INDEPENDENT report - {label} (aapas me baat nahi hui)",
+        f"## 🧠 Active brain report - {label}",
         "",
     ]
     for name, text in voices.items():
@@ -214,7 +212,7 @@ async def run_suggestions(state: dict) -> dict:
         lines.append("")
         lines.append(text[:900])
         lines.append("")
-    lines.extend([SEP, "", "## System snapshot jo sab brains ko diya gaya", ""])
+    lines.extend([SEP, "", "## System snapshot jo active brain ko diya gaya", ""])
     lines.append(snapshot)
     lines.append("")
     if old.strip() and not old.startswith("# 💡"):
