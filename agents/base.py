@@ -135,28 +135,12 @@ class BaseAgent:
         links = raw_links
         if links:
             body += "\n\n\U0001f517 PUBLISHED LINKS\n" + "\n".join(dict.fromkeys(links))
-        if status == "posted" and links:
-            import errorbox
-
-            try:
-                await errorbox.check_links(list(dict.fromkeys(links)))
-                await errorbox.verify_link_content(list(dict.fromkeys(links)), proposal.body)
-                errorbox.verify_platform_links(proposal.job, links)
-            except Exception as exc:
-                errorbox.record_error(
-                    proposal.job,
-                    f"link verification fail: {type(exc).__name__}: {str(exc)[:120]}",
-                    heal="post live hai - sirf link-check skip hua, summary aage jayegi",
-                )
         if status == "failed":
             import errorbox
 
-            fixes = errorbox.diagnose(result)
-            if fixes:
-                body += "\n\n\U0001fa7a AUTO-DIAGNOSIS\n" + "\n".join(f"- {fix}" for fix in fixes)
             errorbox.record_error(proposal.job, result, "")
         prefix = {
-            "posted": "\u2705 Manager approved + auto-posted: ",
+            "posted": "\u2705 Posted: ",
             "draft": "\U0001f4dd Draft ready (review karo): ",
             "failed": "\u26a0\ufe0f Post FAIL (agle run me retry): ",
         }.get(status, f"\u274c {status}: ")
@@ -168,7 +152,8 @@ class BaseAgent:
             requires_approval=False,
             payload={"post_status": status},
         )
-        await self.notifier(report)
+        if status in {"posted", "failed"}:
+            await self.notifier(report)
 
     async def propose(self) -> list[Proposal]:
         raise NotImplementedError

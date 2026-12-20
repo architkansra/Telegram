@@ -4,14 +4,6 @@ on:
   schedule:
     - cron: "17,47 * * * *"
   workflow_dispatch:
-    inputs:
-      mode:
-        description: "run = normal cycle, firedrill = force-fire all works"
-        default: run
-        type: choice
-        options:
-          - run
-          - firedrill
 
 permissions:
   contents: write
@@ -147,12 +139,7 @@ jobs:
           git config user.email "action@github.com"
           python3 state_guard.py --branch "${{ github.ref_name }}" --message "warmup state update" state/ bank/
       - name: Run one bot cycle
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.mode }}" = "firedrill" ]; then
-            python main.py --fire-drill
-          else
-            python main.py --run-once
-          fi
+        run: python main.py --run-once
         env:
           BOT_CYCLE_BUDGET_SEC: "1500"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
