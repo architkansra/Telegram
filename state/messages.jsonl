@@ -1,34 +1,3 @@
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:56:02Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:56:12Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:56:32Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:56:42Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T07:57:03Z"}
-{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): AI tools for passive income", "ts": "2026-12-20T08:02:17Z"}
-{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: AI tools for passive income", "ts": "2026-12-20T08:02:17Z"}
-{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-20-080217-ai-tools", "ts": "2026-12-20T08:02:18Z"}
-{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-20-080223-ai-tools", "ts": "2026-12-20T08:02:24Z"}
-{"type": "approval_needed", "id": "devto", "work": "devto", "detail": "poster: ⚠️ Post FAIL (agle run me retry): dev.to article: AI tools for passive income", "ts": "2026-12-20T08:02:36Z"}
-{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-20T08:02:36Z"}
-{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-20T08:02:36Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T07:57:28Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T07:57:28Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T07:57:28Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T07:57:28Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:57:42Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:57:52Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:58:12Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:58:22Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:58:42Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:58:52Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:59:12Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:59:22Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:59:42Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T07:59:52Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T08:00:12Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T08:00:22Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T08:00:42Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T08:00:52Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T08:01:12Z"}
 {"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T08:01:22Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T08:01:42Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI Can Code, But Who Takes the Blame When It Break", "ts": "2026-12-20T08:01:52Z"}
@@ -398,3 +367,34 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:40:28Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:40:38Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T09:40:58Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T09:41:25Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T09:41:25Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T09:41:25Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T09:41:25Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:41:41Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:41:51Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:42:11Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:42:21Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:42:41Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:42:51Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:43:11Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:43:21Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:43:41Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:43:51Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:44:11Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:44:21Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:44:41Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:44:52Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:45:12Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:45:22Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:45:42Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:45:52Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:46:12Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:46:22Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:46:42Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:46:52Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:47:12Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:47:22Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:47:42Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:47:52Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T09:48:12Z"}
