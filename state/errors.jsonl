@@ -1,3 +1,20 @@
+<<<<<<< Updated upstream
+=======
+{"type": "error", "work": "no_draft", "detail": "hashnode: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T23:11:45Z"}
+{"type": "error", "work": "no_draft", "detail": "pinterest: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T23:12:15Z"}
+{"type": "error", "work": "no_draft", "detail": "telegraph: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T23:12:45Z"}
+{"type": "error", "work": "no_draft", "detail": "wordpress: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T23:13:16Z"}
+{"type": "error", "work": "no_draft", "detail": "bluesky: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T23:13:46Z"}
+{"type": "error", "work": "no_draft", "detail": "medium: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T23:14:17Z"}
+{"type": "error", "work": "no_draft", "detail": "nostr: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T23:15:18Z"}
+{"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-18T23:15:33Z"}
+{"type": "error", "work": "setup", "detail": "missing key MEDIUM_TOKEN for work medium", "heal": "GitHub secrets me add karo", "ts": "2026-12-18T23:15:33Z"}
+{"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-18T23:15:34Z"}
+{"type": "error", "work": "deal_radar", "detail": "itchio_sales: non-200 (429) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-18T23:15:35Z"}
+{"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-18T23:15:35Z"}
+{"type": "error", "work": "ig_poster", "detail": "verify fail: Error validating access token: Session has expired on Friday, 18-Dec-26 07:00:00 PST. The current time is Friday, 18-Dec-26 15:16:24 PST.", "heal": "token regenerate ya permissions re-check — agli run me dobara", "ts": "2026-12-18T23:16:24Z"}
+{"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-18T23:18:37Z"}
+>>>>>>> Stashed changes
 {"type": "error", "work": "apify_actor_spec", "detail": "post gate dono baar reject (remake ke baad bhi): No concrete, checkable detail from the cited research sources (OpenAI 'Staying in the loop' paper, Anthropic Rattle Language, Anna's Archive, BBC cybe - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T23:21:09Z"}
 {"type": "error", "work": "rapidapi_listing", "detail": "post gate dono baar reject (remake ke baad bhi): Incomplete and unusable output – the excerpt ends mid‑section with an empty table, leaving the content unfinished and not ready for publication - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-18T23:27:34Z"}
 {"type": "error", "work": "ig_poster", "detail": "verify fail: Error validating access token: Session has expired on Friday, 18-Dec-26 07:00:00 PST. The current time is Friday, 18-Dec-26 15:42:28 PST.", "heal": "token regenerate ya permissions re-check — agli run me dobara", "ts": "2026-12-18T23:42:28Z"}
@@ -383,6 +400,7 @@
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: AI engineers cash in on salary premiums as global hiring slo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-20T17:19:07Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_HuWCsVxeaB", "heal": "agle run me auto-retry", "ts": "2026-12-20T17:53:13Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-20-175330-ai-agent-workflows.md", "heal": "", "ts": "2026-12-20T17:53:31Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Tetris and Pong could slow down AI cyberattacks, researchers) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-20T20:06:41Z"}
 {"type": "error", "work": "brain", "detail": "SABHII BRAINS DOWN (15 rotation + nim+gemini+groq sab empty) - content generation ruk gaya", "heal": "quota/key check karo - circuit breaker 5 min me auto-retry karega", "ts": "2026-12-20T20:11:52Z"}
 {"type": "error", "work": "no_draft", "detail": "devto: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-20T20:13:52Z"}
@@ -398,3 +416,6 @@
 {"type": "error", "work": "no_draft", "detail": "telegram_channel: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-20T20:18:52Z"}
 {"type": "error", "work": "no_draft", "detail": "affiliate_deals: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-20T20:19:22Z"}
 {"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-20T20:19:52Z"}
+=======
+{"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-20-202723-ai-tools-for-passive-income.md", "heal": "", "ts": "2026-12-20T20:27:24Z"}
+>>>>>>> Stashed changes
