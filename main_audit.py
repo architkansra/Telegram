@@ -69,35 +69,6 @@ async def run_all(state: dict) -> dict:
     return results
 
 
-async def run_suggestions_standalone(state: dict) -> dict:
-    import errorbox
-    import executors
-
-    try:
-        import suggestion_manager as suggestion_manager_mod
-
-        result = await suggestion_manager_mod.run_suggestions(state)
-        if result.get("path"):
-            with open(result["path"], encoding="utf-8") as handle:
-                await executors.commit_site_file(result["path"], handle.read())
-        if not result.get("conclusion"):
-            errorbox.record_error(
-                "suggestion_manager",
-                "council down (sab brains empty) - is round suggestion nahi bana",
-                heal="circuit breaker 5 min me auto-retry karega",
-            )
-            return {"ok": False}
-        errorbox.record_event(
-            "suggestion",
-            "council",
-            f"{result.get('topic', '')[:180]} (voices: {result.get('voices', 0)})",
-        )
-        return {"ok": True, "topic": result.get("topic", ""), "voices": result.get("voices", 0)}
-    except Exception as exc:
-        logging_fail("suggestion_manager", exc)
-        return {"ok": False, "error": type(exc).__name__}
-
-
 def logging_fail(name: str, exc: Exception) -> None:
     import logging
 
@@ -127,7 +98,7 @@ async def _commit_umbrella_report(status_lines: list, results: dict) -> None:
             f"Updated: {time.strftime('%H:%M', time.gmtime(time.time() + 19800))} IST | "
             f"Managers theek: {ok_count}/{total} | Har kona bomb-wrapped",
             "",
-            f"Managers: {total} is chhat ke neeche (auditor, process-audit, account-watcher, live-peek) — suggestion manager alag khada hai",
+            f"Managers: {total} is chhat ke neeche (auditor, process-audit, account-watcher, live-peek)",
             f"Status: {ok_count}/{total} theek" + ("" if ok_count == total else " — fail wale pe bombs lage"),
             "",
             SEP,

@@ -317,7 +317,6 @@ def audit() -> dict:
         ("process audit manager", "audit_manager"),
         ("account error watcher", "account_watcher"),
         ("live peek manager", "live_manager"),
-        ("suggestion manager", "suggestion_manager"),
         ("main audit umbrella", "main_audit"),
     ):
         try:

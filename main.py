@@ -487,8 +487,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             "/status - agent status\n"
             "/processaudit - research->posting process audit report\n"
             "/accountwatch - har account ka error/duplicate report\n"
-            "/livemanager - live web se har post ka brain-verdict peek\n"
-            "/suggestions - 4-brain council ka improvement/market/money suggestion report"
+            "/livemanager - live web se har post ka brain-verdict peek"
         )
     except Exception as exc:
         logging.exception("/start fail")
@@ -969,33 +968,6 @@ async def livemanager_cmd(update, context) -> None:
         await update.message.reply_text(f"❌ Live peek manager fail hua: {type(exc).__name__}")
 
 
-async def suggestions_cmd(update, context) -> None:
-
-    if not _is_owner(update):
-        await _reject_stranger(update)
-        return
-    try:
-        import suggestion_manager as suggestion_manager_mod
-
-        path = os.path.join(config.STATE_DIR, "suggestion_manager", f"{time.strftime('%Y-%m-%d')}.md")
-        if os.path.exists(path):
-            with open(path, encoding="utf-8") as handle:
-                await update.message.reply_text(handle.read()[:4000])
-        else:
-            state = state_store.load()
-            result = await suggestion_manager_mod.run_suggestions(state)
-            if result.get("path"):
-                with open(result["path"], encoding="utf-8") as handle:
-                    await update.message.reply_text(handle.read()[:4000])
-            else:
-                await update.message.reply_text("Suggestion council abhi down hai - bomb ledger dekho.")
-    except Exception as exc:
-        import errorbox
-
-        errorbox.record_error("suggestion_manager", f"/suggestions fail: {type(exc).__name__}: {str(exc)[:120]}")
-        await update.message.reply_text(f"❌ Suggestion manager fail hua: {type(exc).__name__}")
-
-
 async def manager_cmd(update, context) -> None:
 
     if not _is_owner(update):
@@ -1310,7 +1282,6 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         "/processaudit": processaudit_cmd,
         "/accountwatch": accountwatch_cmd,
         "/livemanager": livemanager_cmd,
-        "/suggestions": suggestions_cmd,
         "/master": master_cmd,
         "/reminders": reminders_cmd,
         "/remind": remind_add_cmd,
@@ -1836,7 +1807,7 @@ async def run_once() -> None:
     if post_over_budget:
         errorbox.record_event(
             "runs",
-            f"post-loop budget se kata ({os.getenv('BOT_CYCLE_BUDGET_SEC', '1500')}s) — managers/audit/suggestions/master agli cycle me (state commits chalu rahenge)",
+            f"post-loop budget se kata ({os.getenv('BOT_CYCLE_BUDGET_SEC', '1500')}s) — managers/audit/master agli cycle me (state commits chalu rahenge)",
         )
     if not post_over_budget:
         try:
@@ -1870,28 +1841,6 @@ async def run_once() -> None:
     except Exception as exc:
         logging.exception("main audit umbrella fail")
         errorbox.record_error("main_audit", f"umbrella fail: {type(exc).__name__}: {str(exc)[:120]}")
-    try:
-        import main_audit as main_audit_mod
-
-        if not post_over_budget:
-            await main_audit_mod.run_suggestions_standalone(state)
-    except Exception as exc:
-        logging.exception("suggestion manager fail")
-        errorbox.record_error("suggestion_manager", f"standalone run fail: {type(exc).__name__}: {str(exc)[:120]}")
-    try:
-        import router as router_mod
-
-        if router_mod.get_route("suggestions") is not None:
-            recent_sugg = [m for m in errorbox.load_messages(30) if m.get("type") == "suggestion"]
-            if recent_sugg:
-                last = recent_sugg[-1]
-                await bot.send_message(
-                    chat_id=router_mod.get_route("suggestions"),
-                    text=("💡 SUGGESTIONS\n" + f"🧠 {last.get('work', 'council')}: {last.get('detail', '')[:250]}"),
-                )
-                errorbox.record_event("suggestion_sent", "suggestions", "lane pe bheja")
-    except Exception as exc:
-        logging.exception("suggestions lane send fail")
     try:
         import reminder as reminder_mod
 
