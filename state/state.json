@@ -50,7 +50,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-20 16:47",
+    "last_run": "2026-12-20 16:56",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -58,7 +58,6 @@
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
-    "why-is-the-world-fighting-over-ai-chips-al-jazeera": 1797697380.928834,
     "openai-at-qcon-ai-ny-2026-how-ai-reshapes-organizations-info": 1797701143.7354975,
     "wix-refunded-my-com-domain-transfer-locked-my-account-and-no": 1797702979.6484454,
     "ai-chernobyl-google-deepmind-researcher-neel-nanda-quits-say": 1797704766.5033402,
@@ -89,7 +88,8 @@
     "don-t-pay-claude-api-rates": 1797769393.041279,
     "beware-ai-toys-this-holiday-season-they-could-make-raising-s": 1797774816.7371166,
     "ai-could-wipe-out-millions-of-jobs-why-microsoft-ai-chief-mu": 1797780432.414823,
-    "leading-google-ai-researcher-resigns-warning-of-ai-chernobyl": 1797783629.6348047
+    "leading-google-ai-researcher-resigns-warning-of-ai-chernobyl": 1797783629.6348047,
+    "uttam-pitches-for-ai-driven-irrigation-for-timely-water-supp": 1797785353.9706082
   },
   "content_bank_used": {
     "pinterest": [
