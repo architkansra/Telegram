@@ -1,34 +1,3 @@
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T17:25:36Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T17:25:36Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T17:25:36Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T17:25:36Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:25:46Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:25:56Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:26:16Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:26:26Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:26:46Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:26:56Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:27:16Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:27:26Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:27:46Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:27:56Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:28:16Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:28:26Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:28:46Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:28:56Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:29:16Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:29:26Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:29:46Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:29:56Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:30:16Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:30:26Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:30:46Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:30:56Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:31:16Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:31:26Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:31:46Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T17:31:56Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T17:32:16Z"}
 {"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T17:32:45Z"}
 {"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T17:32:45Z"}
 {"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T17:32:45Z"}
@@ -398,3 +367,34 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:11:51Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:12:01Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T19:12:21Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T19:12:55Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T19:12:55Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T19:12:55Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T19:12:55Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:13:05Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:13:15Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:13:35Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:13:45Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:14:05Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:14:15Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:14:35Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:14:45Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:15:05Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:15:15Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:15:35Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:15:45Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:16:05Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:16:15Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:16:35Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:16:45Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:17:05Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:17:15Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:17:35Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:17:45Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:18:05Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:18:15Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:18:35Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:18:45Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:19:05Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:19:15Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T19:19:35Z"}
