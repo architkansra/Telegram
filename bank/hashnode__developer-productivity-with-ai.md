@@ -1,55 +1,34 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Losing Control  
+# AI in My Daily Developer Workflow
 
-*Published December 19, 2026 | 6-minute read*
+I inherited a 200-line Python function that parsed CSV exports from three different vendors. It was fragile, undocumented, and I needed to add a fourth vendor. My first instinct was to read every line, trace the edge cases, and write the new branch by hand. Instead, I copied the function into a chat window and asked the model to explain the control flow. It returned a structured summary in about thirty seconds. That saved me roughly fifteen minutes of reading, and it gave me a map I could verify against the actual code.
 
-I used to spend mornings staring at a blank test file, typing the same imports and mock setups over and over. Today I start with a concise prompt and finish with a quick review. AI has reshaped my daily output, but it has not shifted my responsibility for what finally ships.
+I do not treat AI as a replacement for engineering judgment. I treat it as a force multiplier for the parts of the job that are repetitive, well-bounded, and easy to verify. Here is how I use it, what tools I reach for, and where I draw the line.
 
-## Delegating Boilerplate, Not Architecture  
+## The workflow I actually follow
 
-When I need a new API endpoint, I do **not** ask the tool to “build a payment service.” Instead I ask it to generate the request validation, the response serializer, and the unit-test stubs. I still sketch the data flow, name the domain events, and decide where transactions begin and end. The model handles the repetitive typing; I handle the decisions that break production.  
+### 1. Boilerplate and scaffolding
+When I start a new service, I spend the first hour on folders, configuration files, and route registrations. I prompt the model to generate the skeleton for a REST endpoint in the framework I am using, including input validation and error handling. It usually produces 40 to 60 lines of usable code. I paste it into my IDE, run the linter, and delete what does not match our project conventions. This turns a 40-minute setup task into an eight-minute review task.
 
-In my experience, splitting the work this way means I spend far less time on scaffolding without giving up control over architecture. The AI writes the boilerplate; I decide where it fits. This approach aligns with what Google Research recently demonstrated with its *Model Specializer* system—rapid prototyping that slashes setup time, but the study emphasized that human direction remains the critical differentiator between a working prototype and maintainable code.
+### 2. Understanding legacy code
+Before I touch a module I did not write, I paste a single function—usually under 100 lines—into the model and ask for a plain-language explanation of inputs, outputs, and side effects. I compare the answer to the source code. If the model invents a behavior that does not exist, I know immediately that either the code is obscure or the explanation is wrong. Either way, I have a hypothesis to test instead of a blank page.
 
-## A Consistent Prompt Style (Not a Rigid Template)  
+### 3. Writing tests
+I write the first test case myself to define the expected behavior. Then I ask the model to generate additional cases for boundary conditions, invalid inputs, and concurrency. For a typical CRUD endpoint, this adds 15 to 20 test functions in seconds. I run the suite, fix the failures, and keep what passes. The model rarely gets the assertions perfect on the first try, but it catches edge cases I would have postponed until production.
 
-I keep my prompts short and focused so the output is predictable, but I avoid a rigid, checklist-style template. A typical prompt looks like this:
+### 4. Refactoring
+When a method grows past 60 lines, I ask the model to suggest smaller, named functions with clear responsibilities. I paste the method, request the refactor, and apply the changes manually. I never accept a refactor blindly. I run the existing test suite before and after. If coverage drops or behavior shifts, I revert.
 
-> Write a TypeScript function that takes an array of user objects and returns a map of user ID to email address. Skip users without an email. Return an empty map for empty input. Include JSDoc. Do not use external libraries.
+### 5. Documentation
+Docstrings and README sections are the first thing I delegate. I paste a function signature and a brief description of what it does, then ask for a docstring in the project’s standard format. I edit for accuracy and tone. The same goes for changelog entries: I list the bullet points, and the model formats them.
 
-The prompt supplies just enough context, constraints, and a concrete example for the model to produce code I can paste into a scratch file, run against my example, and either accept or discard within minutes. I’ve found that targeted prompts like this work better than vague instructions, but I adjust the wording every time rather than copying and pasting the same block.  
+## My setup
 
-This practice finds a parallel in Anthropic’s work on *Rattle*, a domain-specific language designed to make model interactions more predictable and less prone to “prompt drift.” While I don’t use Rattle directly, the principle is the same: structure the interaction so the model’s strengths are maximized and its guesswork minimized.
+I use an IDE extension that connects to a large language model through an API key. I keep the context window tight: one file, one function, or one error stack trace at a time. Dumping an entire codebase into the prompt produces noise and wastes tokens. I save successful prompts as snippets so I do not rewrite them.
 
-## The Review Step Is Non-Negotiable  
+For code generation, I prefer models trained heavily on public repositories. For security review, I use a separate model with a stricter system prompt that flags hardcoded secrets, SQL injection patterns, and missing authorization checks.
 
-I never merge AI-generated code into a feature branch without reading every line. My rule: if I cannot explain a line to a teammate during a code review, I delete it and write it myself.  
+## The honest limitation
 
-Instead of a bullet-point checklist, I ask myself three questions that cover the most common failure modes:
-
-1. Does the code handle the null case the way my database expects?  
-2. Are the variable names consistent with the surrounding module?  
-3. Did the tool import a library we do not use or embed a hard-coded secret?  
-
-This disciplined review loop directly echoes findings from OpenAI’s *Staying in the Loop* research, which measured human oversight in agent-mediated workflows. Their data showed that the most productive teams didn’t reduce human involvement—they restructured it. The human stays “in the loop” not as a bottleneck, but as the final quality gate. For simple functions, reviewing the output takes about as long as writing it from scratch. For repetitive tasks—data transformers, form validators, similar CRUD endpoints—I still save time because the structural scaffolding is already in place and I’m only verifying and adapting it.
-
-## Measured Time Savings  
-
-Across a typical week I track three categories of work:
-
-- **Boilerplate and tests** – a task that once required ~40 minutes of manual typing now takes about 10 minutes total: a few minutes to generate and review, then a quick sanity check.  
-- **Regex and SQL** – a query that previously demanded 20 minutes of documentation reading is now tuned in about 5 minutes, with the model suggesting patterns I verify and adapt.  
-- **Architecture and design decisions** – unchanged. These remain firmly in the human domain, and I’ve found that’s where the real value lies.
-
-Across a week of mixed work, I see a net time reduction of roughly 25–30 percent on the tasks I’ve delegated. More importantly, the quality burden has shifted: I catch fewer “silly” mistakes in production, and I have more mental bandwidth to focus on the problems that actually matter.
-
-## The Bigger Picture  
-
-I’m under no illusion that AI is a silver bullet. Reuters’ recent insight found that young people fear AI is taking their jobs, and the evidence suggests those fears are warranted in some sectors. At the same time, leading AI researchers have recently stepped forward with warnings about unchecked deployment—some calling for slower, more deliberate progress.  
-
-My approach isn’t about racing ahead; it’s about staying in the loop, keeping the human in the driver’s seat, and using AI where it adds real value without surrendering responsibility. If you try the pattern I’ve described here, I’d encourage you to measure your own time savings, but also measure your own peace of mind. The goal isn’t to do more—it’s to do work that matters, better.
-
----
-
-*If you found this useful, consider subscribing for more hands-on takes on developer tools and AI-aided workflows.*
+AI writes plausible code faster than I can read it. That is the trap. A generated function can look correct, pass a smoke test, and silently m

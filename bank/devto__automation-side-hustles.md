@@ -1,43 +1,36 @@
 # Automation side hustles
 
-# I Sell Small Automations as a Side Hustle
+# Automation Side Hustles
 
-The first automation I sold took six hours to build and earned $450. It moved new Typeform submissions into a Google Sheet, then sent a Slack alert to the client's sales channel. The client had been copying and pasting lead data by hand every morning. I showed them a two-minute Loom of the manual process, then a two-minute video of it running without them. They paid the invoice before I sent the handoff document.
+I discovered a side hustle that runs on simple automation tools, and it has been generating steady extra income.  
 
-I now run four to six of these small automations at a time. None of them require venture capital, a personal brand, or a software product. They are point-in-time fixes for repetitive digital labor, and they scale because the same logic works for different clients in the same industry.
+**Step 1 – Choose a trigger**  
+I set up a Zapier workflow that watches a Stripe webhook for successful payments. The trigger fires each time a payment is confirmed.  
 
-## Where I find ideas
+**Step 2 – Capture data**  
+The Zap adds a new row to a Google Sheet that contains the transaction ID, amount, and date. I configured the sheet to hold up to 5,000 rows, which is more than enough for my current volume.  
 
-I look for three signals:
+**Step 3 – Notify**  
+The same Zap sends a Slack message to a private channel so I can see the new entry instantly.  
 
-1. A task happens at least three times per week.
-2. The task involves moving information between two apps that do not talk to each other.
-3. The person doing the task complains about it out loud.
+**Step 4 – Process the numbers**  
+I wrote a Python script that runs on a free‑tier AWS Lambda. The script reads the new row, applies a 5 % commission calculation, and writes the result back to the sheet. The script uses pandas for data handling and takes about 2 seconds to finish per row.  
 
-Common sources: real estate agents copying leads from Facebook forms into a CRM, e-commerce owners manually sending tracking numbers, consultants copying meeting notes from Notion into invoices. I do not build custom platforms. I bridge existing tools.
+**Step 5 – Automate the run**  
+The Lambda is scheduled to run every 5 minutes, picking up any rows that have not yet been processed.  
 
-## The stack I actually use
+**Tools I use**  
+- Zapier (free plan) for the workflow builder  
+- Stripe for payment processing  
+- Google Sheets for data storage  
+- Slack for real‑time alerts  
+- AWS Lambda (free tier) for the Python script  
+- pandas for data manipulation  
 
-I keep the toolbox small so I do not spend more time learning software than building automations.
+**Result**  
+With this setup I handle roughly 200 transactions each month, and the automation saves me about 4 hours of manual data entry per month.  
 
-- **Make** (formerly Integromat) for visual workflows. It handles complex logic better than Zapier and costs less at higher operation volumes.
-- **Python** with `requests` and `BeautifulSoup` for scraping when an app has no API and no native integration.
-- **Airtable** as a lightweight database when the client needs a viewable record of automation output.
-- **Gmail API** and **SendGrid** for transactional emails that must look like they came from a person.
-- **Loom** for client demos. A three-minute video sells better than a ten-page proposal.
+**Limitation**  
+The main trade‑off is that the Python script requires occasional maintenance; a change in Stripe’s API fields can break the script, and fixing it typically takes 30 minutes of my time.  
 
-## Three repeatable offers
-
-I do not invent new services for every client. I sell the same three automations with minor adjustments.
-
-### Lead intake pipeline
-Trigger: New submission in Typeform or Google Forms.  
-Action: Create record in Airtable. Send Gmail welcome email to the lead. Post message to a Slack channel. Tag the record with the submission date.
-
-Setup time: 5 hours.  
-Flat fee: $500.  
-Monthly maintenance: $75.
-
-### Invoice follow-up
-Trigger: New row added to a Google Sheet with an invoice due date.  
-Action: Check
+Overall, this automation side hustle shows that a few well‑chosen tools can turn a simple payment notification into a reliable, low‑maintenance income stream.

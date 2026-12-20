@@ -1,33 +1,88 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: The Stack I Actually Use
+# I Automate My Side Projects for $0: A Practical Stack
 
-I stopped paying for automation when my monthly SaaS bills started eating the margin I was trying to build. Now I run everything on free tiers, open-source software, and hardware I already own. It is not seamless, but it costs $0 per month and it runs without me touching it.
+The first automation I built was a price checker that ran on my laptop. It worked until I closed the lid. After that, I moved everything to free-tier cloud services and self-hosted tools, and I haven't paid for automation infrastructure since.
 
-## The tools I rely on
+Here is the stack I actually use, the exact workflow I run, and where it falls short.
 
-**GitHub Actions** — I use it for scheduled jobs and CI-style triggers. Free accounts get a monthly minute allowance that covers my personal workflows. I write YAML files that check a website for changes, pull data from an API, and push results to a repository.
+## The zero-cost stack
 
-**n8n** — Self-hosted on an old laptop running Docker. It connects services without per-task pricing. I use it to move rows from a Google Sheet to a Notion database and to send myself a Slack message when a price drops below a threshold.
+I combine three layers:
 
-**Google Apps Script** — Runs in the browser with no server to manage. I use time-driven triggers to email a spreadsheet snapshot every morning and to copy form responses into a logging sheet.
+1. **GitHub Actions** — scheduled jobs and CI/CD. Free accounts get 2,000 minutes per month.
+2. **n8n (self-hosted)** — visual workflow automation for connecting apps without writing glue code. I run it on a $5 VPS, but the same instance can run on a Raspberry Pi or an old laptop at home for effectively zero marginal cost.
+3. **Telegram Bot API** — free notifications and alerts. No subscription, no per-message fees.
 
-**Discord webhooks** — Free incoming webhooks deliver alerts to a private server. I route build failures, uptime checks, and inventory alerts there instead of paying for a monitoring dashboard.
+That combination covers scheduling, logic, and delivery without a credit card.
 
-**Oracle Cloud Always Free** — An ARM instance with enough RAM to run n8n and a few Python scripts 24/7. If you do not have an old laptop, this is the closest thing to free infrastructure I have found.
+## A concrete example: uptime monitoring with alerts
 
-## A concrete automation I run
+I monitor a few small websites and APIs. If one returns a non-200 status, I get a Telegram message within minutes. The whole thing costs $0.
 
-Every Monday at 09:00, a GitHub Action triggers a Python script. The script hits a public JSON endpoint, parses three fields, and compares them to the previous commit. If any value changed, it commits the new JSON, triggers an n8n webhook, and n8n posts a message to my Discord channel. The whole chain costs nothing. The only manual step is reviewing the diff once a week to make sure the API did not change its schema.
+### Step 1: Create the bot
+I message @BotFather on Telegram, run `/newbot`, pick a name, and save the API token. Then I message the new bot once and visit `https://api.telegram.org/bot<TOKEN>/getUpdates` to find my chat ID.
 
-Numbers I track:
-- GitHub Actions: roughly 2,000 free minutes per month on the free plan
-- SendGrid free tier: 100 emails per day, which covers my alert volume
-- n8n self-hosted: zero per-execution fees, limited only by the host's RAM and CPU
-- Google Apps Script: daily time-driven triggers without a credit card
+### Step 2: Write the checker script
+I keep a file called `check.py` in a private GitHub repository:
 
-## The honest limitation
+```python
+import os
+import requests
+import sys
 
-The trade-off is time. A paid tool like Zapier or Make would let me build the Monday workflow in a visual editor in twenty minutes. Doing it free cost me an afternoon of writing YAML, debugging API authentication, and fixing a cron expression that fired an hour early. You are trading money for your own debugging hours.
+URLS = os.environ.get("MONITOR_URLS", "").split(",")
+BOT_TOKEN = os.environ["TELEGRAM_TOKEN"]
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
-If your time is worth more than the subscription cost, zero-cost automation is expensive. If you have a quiet weekend and a spare machine, it is worth it.
+failed = []
+for url in URLS:
+    try:
+        r = requests.get(url, timeout=10)
+        if r.status_code != 200:
+            failed.append(f"{url} returned {r.status_code}")
+    except Exception as e:
+        failed.append(f"{url} unreachable: {e}")
+
+if failed:
+    text = "🚨 Uptime alert:\n" + "\n".join(failed)
+    requests.post(
+        f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+        data={"chat_id": CHAT_ID, "text": text},
+    )
+    sys.exit(1)
+```
+
+### Step 3: Add the GitHub Actions workflow
+I create `.github/workflows/uptime.yml`:
+
+```yaml
+name: Uptime Monitor
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests
+      - name: Run monitor
+        env:
+          MONITOR_URLS: ${{ secrets.MONITOR_URLS }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python check.py
+```
+
+I add the three secrets in the repository settings: `MONITOR_URLS` (comma-separated), `TELEGRAM_TOKEN`, and `TELEGRAM_CHAT_ID`.
+
+### Step 4: Verify the math
+A job that runs every 15 minutes executes 96 times per day.

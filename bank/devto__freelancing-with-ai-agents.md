@@ -1,44 +1,57 @@
 # Freelancing with AI agents
 
-**The AI Freelancer's Dilemma: How to Leverage Automation for Success**
-====
+# How I Freelance Using AI Agents
 
-As a seasoned freelancer, I've always been fascinated by the potential of artificial intelligence (AI) to augment my work and increase my productivity. Recently, I decided to take the leap and start working with AI agents to streamline my workflow and deliver high-quality results to my clients. In this article, I'll share my experiences, successes, and limitations of freelancing with AI agents.
+I bill $120 an hour for automation work, but I do not type every line myself. Over the past two years, I shifted from doing all the execution to managing a small team of AI agents that handle research, drafting, and basic coding while I focus on client strategy and quality control.
 
-**Why Freelancers Need AI Agents**
--------------------------------
+Here is the exact system I use.
 
-As freelancers, we wear multiple hats – creative, technical, business, and administrative. With the ever-increasing demand for high-quality work, it's becoming increasingly difficult to manage the workload and deliver results on time. AI agents can help alleviate some of this pressure by taking on routine tasks, freeing up our time to focus on high-leverage work.
+## What I mean by an agent
 
-**Choosing the Right AI Agent**
--------------------------------
+An agent is not just a chat window where I paste prompts. It is a script that takes an input, decides which tools to use, calls an API or a database, checks its own output against a rule set, and returns a finished artifact. I run mine on a local machine with Python and connect them to client data through API keys. They do not replace me; they handle the repetitive middle of a project so I can bill for the edges.
 
-When selecting an AI agent, there are several factors to consider. Firstly, the task at hand needs to be well-defined and well-structured, so the AI can understand the requirements and deliver accurate results. I've found that tasks that involve data analysis, content generation, and research work well with AI agents.
+## My freelance stack
 
-I've experimented with several AI platforms, including language models like DeepMind's AlphaGo, IBM's Watson, and Google's BERT. While each has its strengths and weaknesses, I've found that language models like BERT are particularly effective for content generation and research tasks.
+I keep the toolset boring so it does not break when something updates.
 
-**Integrating AI Agents into Your Workflow**
------------------------------------------
+- **Language:** Python
+- **Reasoning:** An LLM API with structured output enabled
+- **Memory:** A local vector database that stores client briefs, style guides, and past project specs
+- **Orchestration:** A simple task runner that chains agents together in sequence
 
-Once you've chosen an AI agent, the next step is to integrate it into your workflow. This can be done through various means, including APIs, SDKs, and plugins. I've used plugins to integrate AI agents with popular productivity tools like Trello and Asana, making it easy to track progress and collaborate with team members.
+The total monthly cost for API usage and hosting runs between $40 and $80, depending on how many projects are active.
 
-**Benefits of Freelancing with AI Agents**
------------------------------------------
+## The workflow I use for every client
 
-Working with AI agents has several benefits for freelancers, including:
+### Step 1: Intake agent
+When a client sends a brief, I paste it into an intake agent. The agent extracts deliverables, deadlines, technical constraints, and success metrics. It outputs a one-page project specification that I review before sending a contract.
 
-* Increased productivity: By automating routine tasks, AI agents free up our time to focus on high-leverage work.
-* Improved accuracy: AI agents can deliver accurate results, reducing the risk of errors and improving overall quality.
-* Enhanced creativity: AI agents can assist with research and idea generation, helping us to stay inspired and creative.
+This used to take me two hours of back-and-forth email. Now it takes fifteen minutes.
 
-**Limitations and Trade-Offs**
----------------------------
+### Step 2: Research agent
+For content or technical projects, I spin up a research agent. It reads the project specification, pulls relevant context from my vector database, and summarizes industry standards or competitor approaches. I give it a list of approved sources so it does not wander into irrelevant territory.
 
-While AI agents have the potential to revolutionize the way we work, there are also limitations and trade-offs to consider. One of the biggest limitations is the need for high-quality input data. If the input data is poor or inaccurate, the output will also be poor. Additionally, AI agents require ongoing training and maintenance to ensure they remain accurate and effective.
+I save roughly four hours per project here.
 
-Another limitation is the risk of job displacement. While AI agents can augment our work, they can also potentially replace human freelancers. To mitigate this risk, it's essential to focus on developing skills that are complementary to AI, such as creativity, empathy, and problem-solving.
+### Step 3: Drafting agent
+The drafting agent produces the first version. If it is a website, it writes HTML and CSS. If it is a blog post, it writes the full draft. If it is a data cleanup script, it writes the Python code. It references the client’s style guide stored in the vector database so the tone matches their previous work.
 
-**Conclusion**
-----------
+I never send this draft to the client untouched.
 
-Freelancing with AI agents is a game-changer for productivity, accuracy, and creativity. By leveraging automation, we can focus on high-leverage work and deliver high-quality results to our clients. However, it's essential to be aware of the limitations and trade-offs involved, including the need for high-quality input data and the risk of job displacement. As AI technology continues to evolve, it's crucial to adapt and develop
+### Step 4: Review agent
+A second agent checks the draft against the original specification. It flags missing sections, wrong formatting, or contradictions. It returns a list of issues, which I fix manually or send back to the drafting agent for revision.
+
+### Step 5: Human delivery
+I review everything myself, add the client-specific nuance the agents miss, and send the final work through my normal channels. The client interacts only with me.
+
+## The numbers
+
+Before I used agents, I completed about four client projects per month. Now I handle ten to twelve without working more hours. My effective rate has gone up because I charge flat project fees based on value, not hourly rates based on keystrokes. The agents do not appear on the invoice; the client pays for the outcome.
+
+## The honest limitation
+
+Agents are excellent at execution but weak at judgment. They will confidently write code that works technically but ignores the client’s unspoken business context, or draft an email that sounds right but misses the tone of a tense negotiation. I still have to read every output and make the final call. If you treat an agent as an autopilot, you will send bad work to clients and lose them.
+
+## What I would do if I started over
+
+I would pick one repeatable service—such as SEO audits, landing page copy
