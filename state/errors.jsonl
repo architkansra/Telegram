@@ -1,4 +1,3 @@
-{"type": "error", "work": "no_draft", "detail": "rapidapi: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T16:28:06Z"}
 {"type": "error", "work": "no_draft", "detail": "github_sponsors: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T16:28:37Z"}
 {"type": "error", "work": "no_draft", "detail": "mini_app: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-18T16:29:07Z"}
 {"type": "error", "work": "auditor", "detail": "watchdog stale: 49 min", "heal": "watchdog cron (2,17,32,47) check karo", "ts": "2026-12-18T16:30:12Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 6)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T02:17:34Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 7)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T02:17:45Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 8)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T02:18:13Z"}
+{"type": "error", "work": "watchdog", "detail": "GitHub Actions 24h me failed runs: 0 ok / 2 fail / 25 cancel (24h) - 🔴 failures dekho", "heal": "fail run ka log dekho - workflow error fix karo", "ts": "2026-12-20T02:24:11Z"}
