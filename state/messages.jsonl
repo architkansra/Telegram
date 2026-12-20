@@ -1,34 +1,3 @@
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:27:13Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:27:23Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T12:27:43Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T12:28:17Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T12:28:17Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T12:28:17Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T12:28:18Z"}
-{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:28:27Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:28:27Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:28:37Z"}
-{"type": "campaign_join", "id": "hashnode", "work": "hashnode", "detail": "campaign topic: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:28:57Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:28:57Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:29:07Z"}
-{"type": "campaign_join", "id": "pinterest", "work": "pinterest", "detail": "campaign topic: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:29:27Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:29:27Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:29:37Z"}
-{"type": "campaign_join", "id": "telegraph", "work": "telegraph", "detail": "campaign topic: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:29:57Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:29:57Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Fla", "ts": "2026-12-20T12:30:07Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: What code looks like when you're blind", "ts": "2026-12-20T12:30:27Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: What code looks like when you're blind", "ts": "2026-12-20T12:30:37Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: What code looks like when you're blind", "ts": "2026-12-20T12:30:57Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: What code looks like when you're blind", "ts": "2026-12-20T12:31:07Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: What code looks like when you're blind", "ts": "2026-12-20T12:31:27Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: What code looks like when you're blind", "ts": "2026-12-20T12:31:37Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: What code looks like when you're blind", "ts": "2026-12-20T12:31:57Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: What code looks like when you're blind", "ts": "2026-12-20T12:32:07Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: What code looks like when you're blind", "ts": "2026-12-20T12:32:27Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: What code looks like when you're blind", "ts": "2026-12-20T12:32:37Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: What code looks like when you're blind", "ts": "2026-12-20T12:32:57Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: What code looks like when you're blind", "ts": "2026-12-20T12:33:07Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: What code looks like when you're blind", "ts": "2026-12-20T12:33:27Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: What code looks like when you're blind", "ts": "2026-12-20T12:33:37Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: What code looks like when you're blind", "ts": "2026-12-20T12:33:57Z"}
@@ -398,3 +367,34 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Enterprise AI buyers in 2026: Nuance, pivots and i", "ts": "2026-12-20T14:03:45Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Enterprise AI buyers in 2026: Nuance, pivots and i", "ts": "2026-12-20T14:03:55Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T14:04:15Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T14:04:40Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T14:04:40Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T14:04:40Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T14:04:40Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:04:49Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:04:59Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:05:19Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:05:29Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:05:49Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:05:59Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:06:19Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:06:29Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:06:49Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:06:59Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:07:19Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:07:29Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:07:49Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:07:59Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:08:19Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:08:29Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:08:49Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:08:59Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:09:19Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:09:29Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:09:49Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:09:59Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:10:19Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:10:29Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:10:49Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Former Infosys CEO Vishal Sikka warns AI could hur", "ts": "2026-12-20T14:10:59Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T14:11:19Z"}
