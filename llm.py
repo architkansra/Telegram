@@ -2023,7 +2023,7 @@ async def brain(prompt: str, system: str = "", big: bool = False) -> str:
         _record_call(name, ok=bool(text))
         if text:
             return text
-    if _reserve_needed():
+    if not text:
         _spawn_prewarm()  # R287c: online tank low — background me smartest offline models download
         for res_name in _RESERVE_BRAINS:
             try:
