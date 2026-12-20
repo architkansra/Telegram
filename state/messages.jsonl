@@ -1,34 +1,3 @@
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:55:30Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:55:40Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:56:00Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:56:10Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:56:30Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:56:40Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:57:00Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:57:10Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:57:36Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:57:46Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T21:58:06Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T21:58:33Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T21:58:33Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T21:58:33Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T21:58:33Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T21:58:47Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T21:58:57Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T21:59:17Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T21:59:27Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T21:59:47Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T21:59:57Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T22:00:18Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T22:00:28Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T22:00:48Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T22:00:58Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T22:01:18Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T22:01:28Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T22:01:48Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T22:01:58Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T22:02:18Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T22:02:28Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T22:02:48Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T22:02:58Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T22:03:18Z"}
@@ -398,3 +367,34 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Nine predictions for 2027 from a generative AI rea", "ts": "2026-12-20T23:37:11Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Nine predictions for 2027 from a generative AI rea", "ts": "2026-12-20T23:37:21Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T23:37:41Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T23:38:07Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T23:38:07Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T23:38:07Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T23:38:07Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:38:15Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:38:25Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:38:45Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:38:55Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:39:15Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:39:25Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:39:45Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:39:55Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:40:15Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:40:25Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:40:45Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:40:55Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:41:15Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:41:25Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:41:45Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:41:55Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:42:15Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:42:25Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:42:45Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:42:55Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:43:15Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:43:25Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:43:45Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:43:55Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:44:15Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Chinese Researcher Stirs Encryption Fears With Cla", "ts": "2026-12-20T23:44:25Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T23:44:46Z"}
