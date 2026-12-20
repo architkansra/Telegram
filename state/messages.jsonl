@@ -1,25 +1,3 @@
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $30,000 bacha, ?/1k, instagram,tiktok,x,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Eclipse — $21,283 bacha, 3.50/1k, instagram,tiktok", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $21,124 bacha, 1.50/1k, instagram,tiktok,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $17,575 bacha, ⁦$1.50–$2⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $12,300 bacha, 1/1k, instagram,tiktok", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $10,500 bacha, ?/1k, instagram,tiktok,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Freecash.com — $9,812 bacha, 3/1k, instagram,tiktok,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ClippedIn — $9,133 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $9,059 bacha, 2.25/1k, instagram,tiktok,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Farm — $7,686 bacha, 1.25/1k, instagram,x,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $7,604 bacha, ⁦$0.75–$1⁩/1k, instagram,tiktok,x,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $5,951 bacha, 1/1k, instagram,tiktok,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "The Clip Ship — $5,786 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "ArthurTV — $4,261 bacha, 1.50/1k, tiktok", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clipping Culture — $3,995 bacha, 2.40/1k, instagram,tiktok,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Reach — $3,021 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Clip Influence — $2,511 bacha, 1.40/1k, instagram,tiktok,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $2,335 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "Irubyanaclips — $1,915 bacha, 1/1k, instagram,tiktok,x,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "BloxClips — $1,583 bacha, ⁦$0.50–$1⁩/1k, instagram,tiktok,youtube", "ts": "2026-12-20T09:44:02Z"}
-{"type": "cr_radar", "id": "new", "work": "new", "detail": "S9Trades — $1,374 bacha, 1.50/1k, tiktok", "ts": "2026-12-20T09:44:02Z"}
 {"type": "cr_radar", "id": "new", "work": "new", "detail": "Global Southing Podcast — $1,307 bacha, 2/1k, instagram,tiktok,youtube", "ts": "2026-12-20T09:44:02Z"}
 {"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "23 campaigns live, 23 naye, 19 bade-budget", "ts": "2026-12-20T09:44:02Z"}
 {"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-20T09:44:50Z"}
@@ -398,3 +376,25 @@
 {"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-20T21:45:14Z"}
 {"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-20T21:45:14Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 8/30, queue total 1, bank total 0", "ts": "2026-12-20T21:45:17Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T22:29:40Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T22:29:40Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T22:29:40Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T22:29:40Z"}
+{"type": "campaign_start", "id": "devto", "work": "devto", "detail": "topic: Chinese Researcher Stirs Encryption Fears With Cla - 6h window, sab content works isko use karenge", "ts": "2026-12-20T22:29:50Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T22:30:36Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-20T22:30:36Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "gemma3:4b cached — offline tank ready", "ts": "2026-12-20T22:31:16Z"}
+{"type": "offline_prewarm", "id": "ollama", "work": "ollama", "detail": "qwen2.5:3b cached — offline tank ready", "ts": "2026-12-20T22:31:23Z"}
+{"type": "offline_prewarm", "id": "llama_cpp", "work": "llama_cpp", "detail": "llama3.2-3b gguf cached", "ts": "2026-12-20T22:31:31Z"}
+{"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-20T22:33:59Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T22:34:39Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-20T22:34:39Z"}
+{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-20T22:36:50Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-20T22:36:50Z"}
+{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-20T22:37:35Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-20T22:37:35Z"}
+{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-20T22:39:07Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-20T22:39:07Z"}
+{"type": "offline_brain_used", "id": "llama_cpp", "work": "llama_cpp", "detail": "ollama local bhi fail - agla offline layer ne bacha liya (zero quota)", "ts": "2026-12-20T22:40:48Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Freelancing with AI agents", "ts": "2026-12-20T22:40:48Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 5/30, queue total 1, bank total 0", "ts": "2026-12-20T22:40:50Z"}
