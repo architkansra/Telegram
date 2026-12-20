@@ -32,8 +32,8 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "MIT + NO CLAUDE License (MITNC-1.0)",
-    "until": 0,
+    "topic": "AI bot phone calls are turning the tables on call centres - BBC",
+    "until": 1797758628.0039797,
     "started_by": "devto",
     "used_by": [
       "devto",
@@ -50,7 +50,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-20 03:23",
+    "last_run": "2026-12-20 03:30",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
