@@ -1,15 +1,3 @@
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:44:13Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:44:23Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:44:43Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:44:53Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:45:13Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:45:23Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:45:43Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:45:53Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:46:13Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:46:23Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:46:43Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:46:53Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:47:13Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:47:23Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T01:47:43Z"}
@@ -398,3 +386,15 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Tell HN: Opus 5.5 refuses to work on any “biology-", "ts": "2026-12-20T03:22:33Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Tell HN: Opus 5.5 refuses to work on any “biology-", "ts": "2026-12-20T03:22:43Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T03:23:03Z"}
+{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): AI agent workflows", "ts": "2026-12-20T03:27:58Z"}
+{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: AI agent workflows", "ts": "2026-12-20T03:27:58Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-20-032759-ai-", "ts": "2026-12-20T03:28:00Z"}
+{"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-20-032805-ai-", "ts": "2026-12-20T03:28:06Z"}
+{"type": "approval_needed", "id": "hashnode", "work": "hashnode", "detail": "poster: ⚠️ Post FAIL (agle run me retry): Hashnode article: AI agent workflows", "ts": "2026-12-20T03:28:17Z"}
+{"type": "poster_tick", "id": "hashnode", "work": "hashnode", "detail": "poster tick 1/6", "ts": "2026-12-20T03:28:17Z"}
+{"type": "requirement_skip", "id": "pinterest", "work": "pinterest", "detail": "token EXPIRED: PINTEREST_TOKEN - re-auth ka intezaar, quota bachaya", "ts": "2026-12-20T03:28:18Z"}
+{"type": "poster_tick", "id": "pinterest", "work": "pinterest", "detail": "poster tick 2/6", "ts": "2026-12-20T03:28:18Z"}
+{"type": "requirement_skip", "id": "medium", "work": "medium", "detail": "secrets missing: MEDIUM_TOKEN", "ts": "2026-12-20T03:28:18Z"}
+{"type": "poster_tick", "id": "medium", "work": "medium", "detail": "poster tick 3/6", "ts": "2026-12-20T03:28:18Z"}
+{"type": "poster_tick", "id": "telegram_channel", "work": "telegram_channel", "detail": "poster tick 4/6", "ts": "2026-12-20T03:28:18Z"}
+{"type": "poster_tick", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "poster tick 5/6", "ts": "2026-12-20T03:28:18Z"}
