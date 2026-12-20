@@ -1,10 +1,3 @@
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T02:13:18Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T02:13:28Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T02:13:48Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T02:13:58Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T02:14:18Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T02:14:28Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T02:14:48Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T02:14:58Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T02:15:18Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: MIT + NO CLAUDE License (MITNC-1.0)", "ts": "2026-12-20T02:15:28Z"}
@@ -398,3 +391,10 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: With AI, I See A Golden Age Of Entrepreneurship Fo", "ts": "2026-12-20T03:57:55Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: With AI, I See A Golden Age Of Entrepreneurship Fo", "ts": "2026-12-20T03:58:05Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T03:58:25Z"}
+{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): AI tools for passive income", "ts": "2026-12-20T04:01:54Z"}
+{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: AI tools for passive income", "ts": "2026-12-20T04:01:54Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-20-040155-ai-tools", "ts": "2026-12-20T04:01:56Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-20-040201-ai-tools", "ts": "2026-12-20T04:02:02Z"}
+{"type": "approval_needed", "id": "devto", "work": "devto", "detail": "poster: ⚠️ Post FAIL (agle run me retry): dev.to article: AI tools for passive income", "ts": "2026-12-20T04:02:13Z"}
+{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-20T04:02:13Z"}
+{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-20T04:02:14Z"}
