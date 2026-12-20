@@ -722,6 +722,17 @@ async def resolve_and_reply(query, action: str, proposal_id: str, bot) -> None:
         )
 
 
+def _campaign_markup_after_press(markup, callback_data: str):
+    if markup is None:
+        return None
+    rows = [
+        row
+        for row in markup.inline_keyboard
+        if not any(button.callback_data == callback_data for button in row)
+    ]
+    return InlineKeyboardMarkup(rows) if rows else None
+
+
 async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     query = update.callback_query
     try:
@@ -752,7 +763,8 @@ async def on_button(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
                 pass
             if query.message is not None:
                 try:
-                    await query.edit_message_reply_markup(reply_markup=None)
+                    remaining = _campaign_markup_after_press(query.message.reply_markup, query.data)
+                    await query.edit_message_reply_markup(reply_markup=remaining)
                 except Exception:
                     pass
                 await context.bot.send_message(chat_id=query.message.chat_id, text=reply)
