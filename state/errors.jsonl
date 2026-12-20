@@ -398,3 +398,8 @@
 {"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: AI toys and why child development experts are concerned abou) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-19T23:40:07Z"}
 {"type": "error", "work": "devto", "detail": "dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'\nFor more information check: https://developer.mozi", "heal": "agle run me auto-retry", "ts": "2026-12-20T00:01:46Z"}
 {"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-20-000203-ai-tools-for-passive-income.md", "heal": "", "ts": "2026-12-20T00:02:05Z"}
+{"type": "error", "work": "brain", "detail": "zai: ReadTimeout", "heal": "", "ts": "2026-12-20T00:01:40Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:ReadTimeout;nemotron-3.5-bolt:ReadTimeout", "heal": "", "ts": "2026-12-20T00:07:06Z"}
+{"type": "error", "work": "newsletter_issue", "detail": "post gate dono baar reject (remake ke baad bhi): Inworld AI Realtime STT-1.5 is a 2023 tool (Q3 2023 announcement), not 2026 - current version is v2.1 with 58ms latency (Inworld Q1 2026 whitepaper),  - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-20T00:07:25Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-20T00:08:42Z"}
+{"type": "error", "work": "telegram_channel", "detail": "brains ne approve nahi kiya (topic: From principles to practice: Putting AI ethics to work in Lo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-20T00:08:42Z"}
