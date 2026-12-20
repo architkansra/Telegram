@@ -191,7 +191,7 @@ def _next_healthy() -> str | None:
         name = _ROTATION[idx]
         if not _cooldown_ok(name) or not _budget_left(name):
             continue
-        _BRAIN_LOAD["cursor"] = (idx + 1) % n
+        _BRAIN_LOAD["cursor"] = idx
         _save_ledger()
         return name
     return None
@@ -1632,13 +1632,6 @@ async def _rotated_head(messages: list, temperature: float, max_tokens: int) -> 
         return ""
 
 
-_VOTER_EXTRAS = ("gemini", "nim", "groq")
-_VOTERS = tuple(
-    dict.fromkeys(
-        _VOTER_EXTRAS + tuple(n for n in _ROTATION if n in _BRAIN_CALLS)
-    )
-)  # R285: God-Eye dynamic — har LIVE brain apne aap council me, dead names kabhi vote waste nahi karte
-
 _RESERVE_BRAINS = ("kilo", "pollinations", "llm7", "blockrun")  # R282: sirf live/resurrectable — 402/403 wale removed
 _RESERVE_BANK_2 = ("anyapi", "electronhub", "router9")  # R239: CSV brains — R282 me 402/401 wale hataye
 
@@ -1648,30 +1641,36 @@ def _reserve_needed() -> bool:
     return live <= 4
 
 
-def _god_eye_voters() -> tuple:
-    voters = list(_VOTERS)
-    if _reserve_needed():
-        for n in _RESERVE_BRAINS + _RESERVE_BANK_2 + ("ollama_local", "llama_cpp", "hf_local", "onnx_local"):
-            if n in _BRAIN_CALLS and n not in voters:
-                voters.append(n)
-    return tuple(voters)  # R285: reserve/offline layers bhi God-Eye council me vote karte hain jab tank low ho
+def _active_brain() -> tuple:
+    picked = _next_healthy()
+    if picked:
+        return (picked,)
+    for name in _RESERVE_BRAINS + _RESERVE_BANK_2 + ("ollama_local", "llama_cpp", "hf_local", "onnx_local"):
+        if name in _BRAIN_CALLS and _cooldown_ok(name) and _budget_left(name):
+            return (name,)
+    return ()
 
 
 async def _call_brain_named(name: str, messages: list, prompt: str, system: str, temperature: float, max_tokens: int) -> str:
-    if name == "gemini":
-        return await _gemini(prompt, system, temperature, max_tokens)
-    if name == "nim":
-        return await _nim(NIM_MODEL, messages, temperature, max_tokens)
-    if name == "groq":
-        return await _groq(BRAIN_FAST, messages, temperature, max_tokens)
-    fn = _BRAIN_CALLS.get(name)
-    if not fn:
-        return ""
     try:
-        return await fn(messages, temperature, max_tokens)
+        if name == "gemini":
+            text = await _gemini(prompt, system, temperature, max_tokens)
+        elif name == "nim":
+            text = await _nim(NIM_MODEL, messages, temperature, max_tokens)
+        elif name == "groq":
+            text = await _groq(BRAIN_FAST, messages, temperature, max_tokens)
+        else:
+            fn = _BRAIN_CALLS.get(name)
+            if not fn:
+                return ""
+            text = await fn(messages, temperature, max_tokens)
     except Exception as exc:
         logging.warning("consensus voter %s fail: %s", name, type(exc).__name__)
-        return ""
+        text = ""
+    _record_call(name, ok=bool(text))
+    if not text and _cooldown_ok(name):
+        _mark_brain_fail(name)
+    return text
 
 
 def _parse_verdict(text: str):
@@ -1701,7 +1700,7 @@ def _parse_verdict(text: str):
 async def _last_brain_sweep(messages: list, prompt: str, system: str):
     import errorbox
 
-    for n in _god_eye_voters():
+    for n in _active_brain():
         try:
             res = await _call_brain_named(n, messages, prompt, system, 0.2, 400)
         except Exception:
@@ -1723,7 +1722,7 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    healthy_voters = [n for n in _god_eye_voters() if _cooldown_ok(n) and _budget_left(n)]
+    healthy_voters = [n for n in _active_brain() if _cooldown_ok(n) and _budget_left(n)]
     # R240 TEAM: voters har vote pe ghoomte hain (random sample) - voting load sab pe bante
     voters = random.sample(healthy_voters, min(6, len(healthy_voters))) if healthy_voters else []
     try:
@@ -1739,7 +1738,7 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
         fallback = await _last_brain_sweep(messages, prompt, system)
         if fallback:
             return fallback[0], ("" if fallback[0] else fallback[1]), True
-        return False, f"saare {len(_VOTERS)} brains down - koi voting nahi ho payi, post BLOCK", False
+        return False, "saare brains down - koi voting nahi ho payi, post BLOCK", False
     votes = {}
     for name, res in zip(voters, results):
         if isinstance(res, BaseException) or not res:
@@ -1751,7 +1750,7 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
         fallback = await _last_brain_sweep(messages, prompt, system)
         if fallback:
             return fallback[0], ("" if fallback[0] else fallback[1]), True
-        return False, f"saare {len(_VOTERS)} brains down - koi voting nahi ho payi, post BLOCK", False
+        return False, "saare brains down - koi voting nahi ho payi, post BLOCK", False
     yes = [n for n, (v, _) in votes.items() if v]
     no = [n for n, (v, _) in votes.items() if not v]
 
@@ -1806,7 +1805,7 @@ async def _consensus_vote(system: str, prompt: str) -> tuple[bool, str, bool]:
     issues = "; ".join(sorted({iss for v, iss in votes.values() if (not v) and iss}))[:500]
     logging.info(
         "consensus debate done: approve=%s votes %d/%d (yes %d no %d)",
-        approve, len(votes), len(_VOTERS), len(yes2), len(no2),
+        approve, len(votes), len(voters), len(yes2), len(no2),
     )
     return approve, ("" if approve else issues), True
 
@@ -1816,7 +1815,7 @@ async def _elect_rewrite(system: str, prompt: str) -> str:
         {"role": "system", "content": system},
         {"role": "user", "content": prompt},
     ]
-    voters = _god_eye_voters()
+    voters = _active_brain()
     try:
         results = await asyncio.gather(
             *[_call_brain_named(n, messages, prompt, system, 0.4, 3500) for n in voters],
@@ -2372,6 +2371,27 @@ def _hard_gate(content: str) -> str:
     return ""
 
 
+def _reader_skim(content: str) -> str:
+    import subprocess
+    import tempfile
+
+    try:
+        with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8", delete=False) as handle:
+            handle.write(content)
+            path = handle.name
+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "skills", "first-reader", "scripts", "skim.py")
+        try:
+            result = subprocess.run(["python3", script, path], capture_output=True, text=True, timeout=30)
+            return result.stdout[:1600] if result.returncode == 0 else ""
+        finally:
+            try:
+                os.remove(path)
+            except OSError:
+                pass
+    except Exception:
+        return ""
+
+
 async def final_post_gate(content: str, work_label: str, brief: str = "") -> tuple[bool, str, bool]:
     if not config.GROQ_API_KEY and not config.GEMINI_API_KEY and not config.NVIDIA_API_KEY and not config.OPENROUTER_API_KEY and not config.CLOUDFLARE_API_KEY and not config.SAMBANOVA_API_KEY and not config.COHERE_API_KEY and not config.ZAI_API_KEY and not config.DEEPSEEK_API_KEY and not config.JINA_API_KEY and not config.OLLAMA_API_KEY and not config.PLUGSKY_API_KEY and not config.GITHUB_TOKEN:
         return True, "", False
@@ -2403,6 +2423,9 @@ async def final_post_gate(content: str, work_label: str, brief: str = "") -> tup
         prompt += f"\nFinal content about to post (sirf preview hai, poora content lamba aur complete hai - preview ke size se cut-off verdict mat do, sirf excerpt ki quality judge karo):\n{content[:2500]}"
     else:
         prompt += f"\nFinal content about to post:\n{content}"
+    skim = _reader_skim(content)
+    if skim:
+        prompt += f"\n\nFirst-reader skim evidence:\n{skim}"
     try:
         approve, issues, healthy = await _consensus_vote(system, prompt)
     except Exception as exc:
@@ -2434,8 +2457,7 @@ async def council(question: str, system: str = "", big: bool = True) -> dict:
     system_line = system or skill_loader.append(
         "council",
         (
-            f"You are one of {len(_god_eye_voters())} independent brains of Saanchit Agents, an "
-            "automated earning system with 21 works. Today is "
+            "You are the single active brain of Saanchit Agents, an automated earning system with 21 works. Today is "
             f"{today}. You CANNOT "
             "see or discuss with other brains - give YOUR OWN independent report "
             "only: max 4 concrete suggestions, priority order, 1 line each, plus "
@@ -2447,7 +2469,7 @@ async def council(question: str, system: str = "", big: bool = True) -> dict:
         {"role": "system", "content": system_line},
         {"role": "user", "content": question},
     ]
-    voters = _god_eye_voters()
+    voters = _active_brain()
     results = await asyncio.gather(
         *[_call_brain_named(n, messages, question, system_line, 0.6, 1400) for n in voters],
         return_exceptions=True,

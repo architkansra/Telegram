@@ -1,6 +1,6 @@
 """R286 SKILL LOADER — SkillOpt self-evolution ka runtime half.
 
-Har LLM subsystem (content, gate, council, humanizer, radar, sentinel) apna
+Har LLM subsystem (content, gate, council, humanizer, radar) apna
 skill document yahan se uthata hai. Priority:
   1. state/skills/<name>.md   — SkillOpt training se evolve hua version (bot commit karta hai)
   2. skills/<name>/SKILL.md   — repo seed
@@ -47,12 +47,6 @@ SEEDS = {
         "Score opportunities on expected money per hour of attention, not on hype: payout "
         "rate and minimum-risk first, budget depth second, competition (other creators) "
         "third, platform fit fourth. Flag anything with a hard deadline under 60 minutes."
-    ),
-    "sentinel": (
-        "You diagnose recurring failures in an agent pipeline. Root cause first, symptom "
-        "never. A good diagnosis names the exact component, the exact condition, and a fix "
-        "under 120 lines. If two hypotheses fit, pick the one that explains MORE errors "
-        "with FEWER changes."
     ),
 }
 
