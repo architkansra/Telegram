@@ -1,34 +1,3 @@
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-19T23:10:12Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-19T23:10:12Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-19T23:10:12Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 0 naye, 20 bade-budget", "ts": "2026-12-19T23:10:12Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9, 'twitch': 1}", "ts": "2026-12-19T23:10:16Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-19T23:10:17Z"}
-{"type": "pace_behind", "id": "2026-12-19", "work": "2026-12-19", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 0/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me ", "ts": "2026-12-19T23:11:18Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-19T23:11:25Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 1/4 pages, 1 change pakde", "ts": "2026-12-19T23:11:25Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 0 naye, 20 bade-budget", "ts": "2026-12-19T23:11:26Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9, 'twitch': 1}", "ts": "2026-12-19T23:12:17Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-19T23:12:18Z"}
-{"type": "pace_behind", "id": "2026-12-19", "work": "2026-12-19", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 0/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me ", "ts": "2026-12-19T23:13:19Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-19T23:13:25Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-19T23:13:25Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-19T23:13:25Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 0 naye, 20 bade-budget", "ts": "2026-12-19T23:13:26Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9, 'twitch': 1}", "ts": "2026-12-19T23:13:30Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-19T23:13:31Z"}
-{"type": "pace_behind", "id": "2026-12-19", "work": "2026-12-19", "detail": "din ke ant me pace se piche: devto 0/5, hashnode 0/4, pinterest 0/4, wordpress 0/4, bluesky 1/5, mastodon 0/5, nostr 0/5, telegram_channel 1/4, stars_paid_media 0/3, affiliate_deals 0/4 - agli run me ", "ts": "2026-12-19T23:14:32Z"}
-{"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "JOINED: The Clip Ship — clip pipeline target ban gaya", "ts": "2026-12-19T23:14:32Z"}
-{"type": "deal_radar", "id": "amazon_deals", "work": "amazon_deals", "detail": "page change pakda - draft ban gaya: Amazon India gold-box deals", "ts": "2026-12-19T23:14:36Z"}
-{"type": "deal_radar", "id": "itchio_sales", "work": "itchio_sales", "detail": "page change pakda - draft ban gaya: itch.io game and asset sales", "ts": "2026-12-19T23:14:36Z"}
-{"type": "deal_radar", "id": "cycle", "work": "cycle", "detail": "checked 2/4 pages, 2 change pakde", "ts": "2026-12-19T23:14:36Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "24 campaigns live, 0 naye, 20 bade-budget", "ts": "2026-12-19T23:14:37Z"}
-{"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "13 sources, 0 naye videos ready, kind={'youtube': 0, 'kick': 1, 'manual': 9, 'twitch': 1}", "ts": "2026-12-19T23:14:41Z"}
-{"type": "yt_verify_ok", "id": "yt_poster", "work": "yt_poster", "detail": "Reel Bazaar clips verified", "ts": "2026-12-19T23:14:42Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: brains ne approve nahi kiya (topic: Gmail \"Send as\" for third-party accounts is staying) - post BLOCK", "ts": "2026-12-19T23:14:44Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "dev.to fail: HTTPStatusError: Client error '401 Unauthorized' for url 'https://dev.to/api/articles'\nFor more information -> human/manual", "ts": "2026-12-19T23:14:44Z"}
-{"type": "manager_escalate", "id": "devto", "work": "devto", "detail": "unknown fail: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-18-193536-automation-side-hustles.md", "ts": "2026-12-19T23:14:44Z"}
-{"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: brains ne approve nahi kiya (topic: Google launches Gemini Helium AI model that can cut coding c) - post BLOCK", "ts": "2026-12-19T23:14:44Z"}
 {"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><htm", "ts": "2026-12-19T23:14:44Z"}
 {"type": "manager_escalate", "id": "hashnode", "work": "hashnode", "detail": "unknown fail: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-18-194602-zero-cost-automation.md", "ts": "2026-12-19T23:14:44Z"}
 {"type": "manager_escalate", "id": "pinterest", "work": "pinterest", "detail": "unknown fail: brains ne approve nahi kiya (topic: Self evolving AI in practice: Six emerging enterprise patter) - post BLOCK", "ts": "2026-12-19T23:14:44Z"}
@@ -398,3 +367,34 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:34:40Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:34:50Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T00:35:10Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T00:35:36Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T00:35:36Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T00:35:36Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T00:35:36Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:35:43Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:35:53Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:36:13Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:36:23Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:36:43Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:36:53Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:37:13Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:37:23Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:37:43Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:37:54Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:38:14Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:38:24Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:38:44Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:38:54Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:39:14Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:39:24Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:39:44Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:39:54Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:40:14Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:40:24Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:40:44Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:40:54Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:41:14Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:41:24Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:41:44Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Anthropic is becoming one of the greatest threats ", "ts": "2026-12-20T00:41:54Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T00:42:14Z"}
