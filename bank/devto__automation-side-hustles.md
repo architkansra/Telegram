@@ -1,40 +1,43 @@
 # Automation side hustles
 
-# Automating Extra Income: A Practitioner’s Approach
+# I Sell Small Automations as a Side Hustle
 
-I’ve always been drawn to systems that work while I’m away from the screen. Not because of some “get rich quick” promise, but because I’ve seen a well‑placed script turn a repetitive task into a small, reliable stream of extra income. Over the years I’ve built a few automation side hustles that don’t require a team, a budget, or even a website. Here’s exactly how I do it, the tools that make it possible, and the one honest trade‑off I’ve learned to live with.
+The first automation I sold took six hours to build and earned $450. It moved new Typeform submissions into a Google Sheet, then sent a Slack alert to the client's sales channel. The client had been copying and pasting lead data by hand every morning. I showed them a two-minute Loom of the manual process, then a two-minute video of it running without them. They paid the invoice before I sent the handoff document.
 
-### What I Automate and Why
+I now run four to six of these small automations at a time. None of them require venture capital, a personal brand, or a software product. They are point-in-time fixes for repetitive digital labor, and they scale because the same logic works for different clients in the same industry.
 
-The common thread across every side hustle I’ve started is a task that’s repetitive, rules‑based, and produces something others value. A few examples that have worked for me:
+## Where I find ideas
 
-- **Aggregating public data** into a clean spreadsheet that I later sell access to as a niche newsletter.
-- **Scraping product prices** from a handful of retailers and posting price‑drop alerts on a simple static site.
-- **Scheduling social‑media posts** for a few niche accounts using a recurring script, then earning a modest affiliate commission when followers click through.
+I look for three signals:
 
-None of these require coding expertise from day one, but each one does require a willingness to sit down and map out the steps before writing a single line of code.
+1. A task happens at least three times per week.
+2. The task involves moving information between two apps that do not talk to each other.
+3. The person doing the task complains about it out loud.
 
-### The Toolbox I Actually Use
+Common sources: real estate agents copying leads from Facebook forms into a CRM, e-commerce owners manually sending tracking numbers, consultants copying meeting notes from Notion into invoices. I do not build custom platforms. I bridge existing tools.
 
-I stay away from “no‑code” platforms that lock you into their ecosystem. Instead, I lean on tools I can own and port anywhere:
+## The stack I actually use
 
-- **Python** for the actual logic. I keep a minimal setup: `requests` for pulling data, `BeautifulSoup` or `lxml` for parsing, and `pandas` for cleaning it into a table.
-- **Cron (or a cheap VPS)** to run the script on a schedule. I’ve used a $5/month DigitalOcean droplet for years—nothing fancy, just a reliable crontab entry.
-- **Google Sheets API** (or the free Zapier/Make plans) to push the cleaned data into a spreadsheet that I can share or monetize later.
-- **GitHub Actions** for experimentation, if I want the script to run in the cloud without managing a server.
+I keep the toolbox small so I do not spend more time learning software than building automations.
 
-The total cost? Roughly $5 a month for a basic server, or zero if you already have a computer that can stay on 24/7. The time investment is upfront, not ongoing.
+- **Make** (formerly Integromat) for visual workflows. It handles complex logic better than Zapier and costs less at higher operation volumes.
+- **Python** with `requests` and `BeautifulSoup` for scraping when an app has no API and no native integration.
+- **Airtable** as a lightweight database when the client needs a viewable record of automation output.
+- **Gmail API** and **SendGrid** for transactional emails that must look like they came from a person.
+- **Loom** for client demos. A three-minute video sells better than a ten-page proposal.
 
-### A Step‑by‑Step Workflow I Follow
+## Three repeatable offers
 
-If you’re starting from scratch, here’s the exact path I took for my first automated side hustle:
+I do not invent new services for every client. I sell the same three automations with minor adjustments.
 
-1. **Pick one data source** that’s public, structured, and doesn’t require logging in. A government open‑data portal, a weather API, a product catalog—something where the output is a list of rows with a few columns.
-2. **Write a single Python function** that fetches the data, normalizes the fields you care about, and saves the result as a CSV or pushes it directly to a Google Sheet.
-3. **Test it manually** once. Verify the output looks right, the numbers add up, and nothing is breaking the script.
-4. **Schedule it** with a cron job or GitHub Action set to run daily or weekly. I usually set it for 4 AM my time, so the data is fresh when I check in later.
-5. **Decide how to monetize the output.** Options I’ve used: a simple “buy me a coffee” link in the sheet’s about section, a niche newsletter that charges a flat $5/month for early access, or just leaving it public and watching ad revenue roll in from a modest blog that embeds the sheet.
+### Lead intake pipeline
+Trigger: New submission in Typeform or Google Forms.  
+Action: Create record in Airtable. Send Gmail welcome email to the lead. Post message to a Slack channel. Tag the record with the submission date.
 
-The whole process, from idea to first scheduled run, took me about a weekend of focused work—roughly 6–8 hours total.
+Setup time: 5 hours.  
+Flat fee: $500.  
+Monthly maintenance: $75.
 
-### The
+### Invoice follow-up
+Trigger: New row added to a Google Sheet with an invoice due date.  
+Action: Check
