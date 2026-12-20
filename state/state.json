@@ -37,7 +37,8 @@
     "started_by": "devto",
     "used_by": [
       "devto",
-      "hashnode"
+      "hashnode",
+      "pinterest"
     ]
   },
   "topic_blocklist": {
@@ -45,9 +46,9 @@
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797779243.557987
   },
   "warmup": {
-    "last_run": "2026-12-20 17:06",
-    "spent": 4,
-    "queue_posts": 1,
+    "last_run": "2026-12-20 18:06",
+    "spent": 6,
+    "queue_posts": 10,
     "bank_posts": 0
   },
   "posting_pause": false,
@@ -190,6 +191,11 @@
         "topic": "AI bot phone calls are turning the tables on call centres - BBC",
         "content": "# AI Bot Phone Calls Are Turning the Tables on Call Centres\n\nThe BBC recently reported that AI-powered phone calls are \u201cturning the tables\u201d on call centres, signalling a shift in how businesses manage customer service. For decades, call centres have depended on teams of agents working through scripted responses and rigid phone menus. Today, conversational AI voice agents are answering the phone\u2014and reshaping what those centres look like.\n\n## From phone trees to conversational agents\n\nTraditional interactive voice response (IVR) systems asked callers to press numbers and navigate long menus before reaching a person. Modern AI voice bots use speech recognition and large language models to understand natural speech, so customers can speak in full sentences and get immediate answers. These systems can manage routine tasks\u2014checking balances, tracking deliveries, resetting passwords, or booking appointments\u2014without involving a human agent.\n\nThe effect is a reallocation of human labour. Instead of spending most of their shift on repetitive inquiries, call centre staff can focus on complex issues that require empathy, judgment, or creative problem-solving.\n\n## What the shift means for operations\n\nBusinesses adopting AI voice agents generally point to three practical changes:\n\n* **Routine call volume drops:** AI handles a large share of simple, repetitive questions, reducing pressure on human queues.\n* **24/7 availability:** Voice bots do not work shifts, so customers can get help outside standard business hours.\n* **Agent roles evolve:** Staff move away from script-reading toward troubleshooting, retention, and handling escalated cases.\n\nThat said, the technology is not without friction. Some customers still prefer speaking to a person, especially when emotions are high or the issue is nuanced. Poorly designed bots can frustrate callers with circular responses or repeated misunderstandings. Privacy and data security also remain concerns, particularly when AI systems process sensitive personal information over the phone.\n\n## The human side of automation\n\nThe rise of AI phone agents raises questions about employment in the sector. While some entry-level call centre roles may shrink, new positions are emerging in bot training, conversation design, and AI supervision. Many companies are adopting a hybrid model\u2014AI for the straightforward stuff, humans for everything else\u2014rather than replacing agents outright.\n\nFor workers, this often means retraining. Skills such as de-escalation, complex troubleshooting, and customer relationship management are becoming more valuable than the ability to follow a call script.\n\n## What comes next\n\nAI phone calls are unlikely to eliminate call centres entirely, but they are changing their purpose. The centres of the future may employ fewer people answering routine calls and more specialists managing difficult conversations, supported by AI tools that transcribe calls, suggest responses, and flag customer sentiment in real time.\n\nAs the BBC\u2019s coverage suggests, the technology has moved past experiment and into everyday operations. The challenge for businesses now is not whether to adopt voice AI, but how to implement it without losing the human element that customers still value.",
         "slug": "ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb"
+      },
+      {
+        "topic": "UN chief urges talks on global AI safety framework, warns of historic shift in power - Welcome to the United Nations",
+        "content": "# The UN Just Called for Global AI Safety Talks\u2014What It Actually Means for Developers\n\nUN Secretary-General Ant\u00f3nio Guterres recently warned that artificial intelligence is driving a \u201chistoric shift in power\u201d and called for formal negotiations on a global AI safety framework. If you build, fine-tune, or deploy AI systems, this isn\u2019t just another diplomatic statement. It\u2019s a signal that the era of voluntary AI ethics is ending, and governments are preparing to treat advanced AI more like nuclear or biological technology\u2014something that needs international rules, not just corporate promises.\n\n## From principles to binding talks\n\nThe Secretary-General isn\u2019t asking for more AI principles. He wants actual negotiations on a safety framework. That distinction matters. For years, AI governance has meant ethics checklists and voluntary pledges. Guterres is pushing for something closer to arms-control governance. For teams shipping models, that means compliance is shifting from a marketing talking point to a legal requirement across more jurisdictions.\n\n## A coalition is already moving on AI supply chains\n\nIndia, the United States, and eight other countries signed a declaration to safeguard AI supply chains. This isn\u2019t a UN resolution\u2014it\u2019s a concrete coalition acting on hardware, data pipelines, and model distribution. If your infrastructure relies on specific GPU vendors or training data from particular regions, expect export-style scrutiny to increase.\n\n## Safety concerns are causing talent friction inside top labs\n\nA prominent Google AI researcher recently resigned, publicly warning of an \u201cAI Chernobyl\u201d and calling for a slowdown in frontier development. What makes this notable isn\u2019t just the warning\u2014it\u2019s that it came from inside a leading lab. It shows that safety concerns are now creating real friction at the companies building the models many developers integrate.\n\n## AI engineering salaries stay high even as hiring cools\n\nAI engineers are still commanding salary premiums while overall tech hiring slows. For developers, this means demand for AI-specific skills remains concentrated and expensive, but the number of open roles isn\u2019t growing at the same pace. Specializing in safety, alignment, or governance-compliant deployment could keep you on the right side of that split.\n\n## Companies are drawing red lines in real time\n\nAnthropic and other frontier labs are beginning to publicly define what",
+        "slug": "un-chief-urges-talks-on-global-ai-safety-framework-warns-of-"
       }
     ],
     "pinterest": [

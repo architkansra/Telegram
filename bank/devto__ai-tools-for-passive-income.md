@@ -1,45 +1,53 @@
 # AI tools for passive income
 
-# Leveraging AI for Sustainable Passive Income
+# Building Passive Income with AI Tools: My Actual Stack
 
-I have built a modest passive income stream by combining a few AI‑driven tools with a disciplined workflow. Below is the exact process I follow, the tools I use, the numbers I track, and the single trade‑off I keep in mind.
+The first passive income stream I built with AI was a niche review site. I didn't start with a course or a blueprint. I started with a spreadsheet, an AI writing assistant, and a lot of bad drafts.
 
-## 1. Define a niche and pick a platform  
-I chose a niche that I am comfortable writing about—personal finance basics—and launched a Substack newsletter. Substack handles subscription management, payment processing, and email delivery, so I spend zero time on infrastructure.
+Here is the setup I use, the numbers behind it, and the one trade-off I still haven't solved.
 
-## 2. Generate content with AI  
-**Step‑by‑step:**  
-- I write a prompt for OpenAI’s ChatGPT: “Create a 1500‑word article titled ‘How to Build an Emergency Fund in 2024’ for a personal finance newsletter.”  
-- The model returns a structured outline, then a full draft that I edit for tone and accuracy.  
-- I feed the draft into Notion AI to re‑format headings, add bullet‑point summaries, and generate SEO‑friendly meta descriptions.  
+## The Core Stack
 
-**Tools:**  
-- OpenAI ChatGPT (GPT‑4) – for drafting and outlining.  
-- Notion AI – for polishing and formatting.  
+I run three income streams that share the same foundation:
 
-**Numbers:**  
-- Each article takes roughly 2 hours from prompt to final edit.  
-- I publish one article per week, which amounts to about 4 hours of AI‑assisted work per month.
+1. **A niche content site** monetized with affiliate links and display ads.
+2. **Digital templates** sold on a marketplace.
+3. **A paid newsletter** that runs on automation.
 
-## 3. Automate distribution  
-I use Zapier to connect Notion to Substack: when a page is marked “Ready to Publish,” Zapier creates a new newsletter issue, inserts the formatted content, and schedules the email for the next day. This eliminates manual copy‑pasting and ensures a consistent cadence.
+The tools I touch every week are an AI writing tool (for drafts), Canva (for visuals), Gumroad (for delivery), Notion (for tracking), and Zapier (for moving data between them). I write everything in first drafts using AI, then I edit heavily before publishing. I do not publish raw AI output.
 
-**Tool:** Zapier (Standard plan).  
-**Result:** No manual steps after the initial setup; the workflow runs continuously.
+## How the Content Site Works
 
-## 4. Monetize the audience  
-- **Ads:** Substack’s ad program pays per thousand impressions. With 5,000 subscribers and an average open rate of 35 %, I earn roughly $300 per month.  
-- **Affiliate links:** I embed affiliate links in each article. Click‑through rates average 2 %, and each sale yields a $10 commission. That adds about $50 per month.  
-- **Paid subscriptions:** I offer a “Premium Finance Toolkit” for $5 per month. Approximately 10 % of subscribers upgrade, contributing $250 monthly.
+I pick a narrow topic—something like "budget espresso gear under $200"—and build a list of 30 to 50 search queries people actually type into Google. I use AI to generate outlines and first drafts for each query.
 
-**Total monthly passive income:** ~$550, with minimal ongoing effort after the initial content library is built.
+My workflow looks like this:
 
-## 5. Track performance and iterate  
-I monitor key metrics in Google Analytics and Substack’s built‑in reports: subscriber growth, open rates, click‑through rates, and ad revenue. When a piece of content underperforms (open rate < 20 %), I revisit the headline and AI prompt to improve relevance.
+- **Keyword research:** I maintain a spreadsheet with search intent, estimated difficulty, and affiliate commission potential.
+- **AI draft:** I feed the outline into the writing tool and ask for a 1,200-word draft with specific sections: pros, cons, who this is for, and alternatives.
+- **Human edit:** I rewrite the introduction, add my own photos, verify every price and specification, and insert affiliate links. This usually takes 45 to 60 minutes per article.
+- **Publish:** I schedule one article per week.
 
-## 6. Honest limitation / trade‑off  
-The primary trade‑off is the **upfront time investment**. Building a library of high‑quality AI‑generated articles requires several weeks of consistent prompting, editing, and formatting before the system becomes truly passive. Until that library is large enough to sustain traffic, the income stream is not fully hands‑off.
+It takes about four to six months before a new article earns its first dollar. Once it ranks, it can earn between $15 and $80 per month with no additional work. My site currently runs on roughly 40 evergreen articles. The combined monthly revenue sits in the low four figures, and I spend about five hours per week maintaining it.
 
----
+## Digital Templates
 
-By following this concrete, tool‑specific workflow—prompting ChatGPT, polishing with Notion AI, automating publishing with Zapier, and monetizing through ads, affiliates, and paid subscriptions—I have created a reliable passive income source that continues to generate revenue without daily intervention. The only caveat is the initial labor required to seed the content engine, but once
+I create Notion templates and simple spreadsheet kits. AI helps me write the copy for the sales pages, the email sequences, and the tutorial documentation. I design the visuals in Canva and list them on Gumroad.
+
+The process:
+
+1. I build the template once.
+2. I write a sales page using AI for the first draft, then I cut the fluff and add screenshots.
+3. I set up an automated email sequence: welcome message, delivery link, and a follow-up seven days later asking for feedback.
+4. I drive traffic through Pinterest pins and the niche site mentioned above.
+
+A single template might sell between five and twenty copies per month at $12 to $28 each. The income is small per product, but because the delivery is fully automated, the marginal cost of each sale is near zero.
+
+## The Newsletter
+
+I run a free newsletter that converts readers to a paid tier. AI writes the first draft of the weekly curation, but I personally select every link and write the editorial commentary. Automation handles the sign-up form, the welcome sequence, and the payment wall.
+
+I spend roughly two hours per week on the newsletter. The paid tier is priced at $5 per month, and I aim for a conversion rate of 2 to 3 percent of the free list.
+
+## The Honest Limitation
+
+None of this is passive at the start. The "passive" part only arrives after months of upfront work, and even then, it requires maintenance. If Google changes how it ranks content, or if the marketplace changes its fees, revenue can drop overnight. AI speeds up production
