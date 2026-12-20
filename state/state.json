@@ -32,25 +32,21 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "With AI, I See A Golden Age Of Entrepreneurship For India: Kanwal Rekhi - Inc42",
-    "until": 1797760344.9828217,
-    "started_by": "hashnode",
+    "topic": "Higher taxes, redistribution of wealth only viable answer to AI job displacement: Microsoft AI CEO - BusinessLine",
+    "until": 1797762158.6477838,
+    "started_by": "wordpress",
     "used_by": [
-      "hashnode",
-      "pinterest",
-      "telegraph",
       "wordpress",
       "bluesky",
       "medium",
       "mastodon",
       "nostr",
       "buttondown",
-      "telegram_channel",
-      "devto"
+      "telegram_channel"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-20 04:20",
+    "last_run": "2026-12-20 04:27",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -79,7 +75,8 @@
     "anthropic-is-becoming-one-of-the-greatest-threats-to-scienti": 1797729071.9378026,
     "his-stunning-exam-results-sparked-suspicions-of-ai-cheating-": 1797735114.0238671,
     "mit-no-claude-license-mitnc-1-0": 1797736923.3846455,
-    "ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb": 1797738744.9782805
+    "ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb": 1797738744.9782805,
+    "with-ai-i-see-a-golden-age-of-entrepreneurship-for-india-kan": 1797740558.6454172
   },
   "content_bank_used": {
     "pinterest": [
