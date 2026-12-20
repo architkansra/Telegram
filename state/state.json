@@ -32,38 +32,21 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "CLAT 2027 Results Face Backlash Over Alleged AI Usage, Wrong Answers & Rank Disparities - Live Law",
-    "until": 1797777473.9194121,
+    "topic": "India, U.S. and eight other nations sign declaration to safeguard AI supply chains - News On AIR",
+    "until": 0,
     "started_by": "devto",
     "used_by": [
-      "devto",
-      "hashnode"
+      "devto"
     ]
   },
   "topic_blocklist": {
-    "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia": 1797631841.789176,
-    "anthropic-wants-to-pace-ai-development-wall-street-is-bettin": 1797632613.0903678,
-    "staying-in-the-loop-measuring-human-oversight-of-agent-media": 1797639071.6341946,
-    "who-should-control-the-context-that-powers-ai-brookings": 1797641994.5024188,
-    "why-make-an-ai-daily-research-brief-communications-of-the-ac": 1797644177.0332131,
-    "anthropic-s-rattle-language": 1797647742.5483904,
-    "lies-damned-lies-and-ai-benchmarks": 1797648004.8177056,
-    "expanding-our-safeguards-on-ai-research-anthropic": 1797650562.1843407,
-    "why-deep-work-is-becoming-more-important-in-the-age-of-ai-yo": 1797654164.2027407,
-    "british-tax-agency-was-hacked-and-never-told-8-5m-people-the": 1797654656.2321696,
-    "the-latest-privacy-nightmare-ai-can-read-shredded-files-and-": 1797657963.4147973,
-    "this-week-in-ai-meta-s-muse-launch-in-india-google-s-1-billi": 1797659766.8391087,
-    "gpt-live-1-2-with-full-duplex-video": 1797660276.5267775,
-    "three-bugs-in-anthropic-s-verified-rattle-parser": 1797662592.4977715,
-    "expanding-our-safeguards-on-ai-research": 1797663352.3756855,
-    "insight-young-people-fear-ai-is-taking-their-jobs-mounting-e": 1797665329.7033505,
-    "saas-firm-savitar-raises-45m-for-energy-and-utilities-ai-pla": 1797667280.0757496,
-    "inworld-ai-releases-realtime-stt-1-5-58-ms-speech-to-text-at": 1797717063.4645867
+    "inworld-ai-releases-realtime-stt-1-5-58-ms-speech-to-text-at": 1797717063.4645867,
+    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797779243.557987
   },
   "warmup": {
-    "last_run": "2026-12-20 14:24",
-    "spent": 8,
-    "queue_posts": 4,
+    "last_run": "2026-12-20 15:16",
+    "spent": 6,
+    "queue_posts": 1,
     "bank_posts": 0
   },
   "posting_pause": false,

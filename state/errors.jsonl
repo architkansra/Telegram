@@ -1,6 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (7683301790573399309): ERROR: You have requested downloading the video partially, but ffmpeg is not installed. Aborting\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T02:24:17Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (7686923762394025230): ERROR: You have requested downloading the video partially, but ffmpeg is not installed. Aborting\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T02:24:19Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (7696324564724321567): ERROR: You have requested downloading the video partially, but ffmpeg is not installed. Aborting\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T02:24:21Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (7707436712334593311): ERROR: You have requested downloading the video partially, but ffmpeg is not installed. Aborting\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T02:24:22Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (7720270278164516126): ERROR: You have requested downloading the video partially, but ffmpeg is not installed. Aborting\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T02:24:23Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (7720629631786781982): ERROR: You have requested downloading the video partially, but ffmpeg is not installed. Aborting\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T02:24:25Z"}
@@ -398,3 +395,6 @@
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 3)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T13:25:28Z"}
 {"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-20T14:14:27Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 7)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T14:19:33Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: India, U.S. and eight other nations sign declaration to safe) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-20T15:07:23Z"}
+{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-20T15:07:48Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-20T15:11:28Z"}
