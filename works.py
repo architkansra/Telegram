@@ -69,24 +69,12 @@ CATALOG = [
          ["Premium automation guide", "Members-only playbook"]),
     Work("star_subscriptions", "Subscriber-only post", 86400, "premium", ["TELEGRAM_CHANNEL_ID"],
          ["Monthly deep dive", "Members roadmap"]),
-    Work("suggested_posts", "Suggested posts checklist", 86400, "checklist", [],
-         ["Enable Suggested Posts on channel"]),
-    Work("ads_revenue", "Ads revenue checkpoint", 86400, "checklist", [],
-         ["Channel 1000+ subscribers status"]),
     Work("affiliate_deals", "Affiliate deal post", 17280, "deal", ["AMAZON_PARTNER_TAG"],
          ["Best AI tools deals", "Automation gear picks", "Book deals for creators"]),
     Work("teepublic", "TeePublic design", 86400, "design", [],
          ["Motivational quote tees", "AI humor merch", "Minimalist slogan designs"]),
     Work("itchio", "itch.io product", 86400, "product", ["ITCHIO_API_KEY"],
          ["Notion-style templates", "Prompt packs", "Indie toolkits"]),
-    Work("apify", "Apify actor spec", 86400, "spec", ["APIFY_TOKEN"],
-         ["Price tracker actor", "Deal scraper actor", "Review collector actor"]),
-    Work("rapidapi", "RapidAPI listing", 86400, "spec", [],
-         ["Text tools API", "Content summarizer API"]),
-    Work("github_sponsors", "Sponsors project update", 86400, "checklist", [],
-         ["Open-source tool release"]),
-    Work("mini_app", "Mini App milestone", 86400, "checklist", [],
-         ["Storefront mini app build"]),
 ]
 
 BIG_BRAIN_JOBS = {"article", "itchio"}
@@ -347,16 +335,6 @@ class GenericWorkAgent(BaseAgent):
         blocked_reason = work_blocked(self.work)
         if blocked_reason:
             errorbox.record_event("requirement_skip", self.work.name, blocked_reason)
-            if blocked_reason.startswith("secrets missing"):
-                try:
-                    import reminder
-
-                    reminder.add_item(
-                        f"{self.work.name}: setup/secret fail - {blocked_reason}",
-                        category="setup",
-                    )
-                except Exception:
-                    pass
             return []
         if self.work.name == "teepublic" or self.work.kind not in PUBLIC_KINDS:
             try:
@@ -740,31 +718,6 @@ class GenericWorkAgent(BaseAgent):
         blocked = _blocked_slugs(state_snapshot)
         taken = set(seen) | blocked
         pool = fresh or self.work.topics or [self.work.label]
-        if self.work.name == "affiliate_deals":
-            try:
-                import deal_radar
-
-                deal_pool = [
-                    t
-                    for t in deal_radar.draft_topics(3)
-                    if _slug_of(t) not in taken
-                ]
-                if deal_pool:
-                    pool = deal_pool + list(pool)
-                    import errorbox
-
-                    errorbox.record_event(
-                        "deal_radar_topic",
-                        self.work.name,
-                        f"deal radar ke fresh drafts pehle: {deal_pool[0][:50]}",
-                    )
-            except Exception as exc:
-                import errorbox
-
-                errorbox.record_error(
-                    "affiliate_deals",
-                    f"deal radar draft read fail: {type(exc).__name__}: {str(exc)[:100]}",
-                )
         open_pool = [c for c in pool if _slug_of(c) not in taken]
         if not open_pool:
             import radar as radar_mod

@@ -5,9 +5,6 @@ article:
   - AI tools for passive income
   - Freelancing tips for beginners
   - How to make money with a newsletter
-report:
-  enabled: true
-  interval_seconds: 3600
 social:
   enabled: true
   interval_seconds: 10800

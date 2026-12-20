@@ -1,14 +1,10 @@
 """MESSAGE ROUTER — har kaam ka apna group, chat scatter khatam.
 
-8 lanes:
+4 lanes:
   clips       — campaign digest + join buttons (CLIP FACTORY)
-  posts       — post success / kya kamaya
+  posts       — successful post alerts
   fails       — failed posts
-  errors      — system errors
   manual      — manual-work reminders
-  suggestions — suggestions / trend ideas
-  money       — money tracking (stars, earnings, payouts)
-  status      — bot dead/freeze/active (WATCHDOG)
 
 Jis group me `/routehere <lane>` likho wo us lane ka ghar ban jata hai.
 Lane bind nahi hai to message owner chat me jata hai (purana behavior).
@@ -20,16 +16,12 @@ import os
 import config
 
 ROUTES_PATH = os.path.join(config.STATE_DIR, "message_routes.json")
-LANES = ("clips", "posts", "fails", "errors", "manual", "suggestions", "money", "status")
+LANES = ("clips", "posts", "fails", "manual")
 LANE_LABELS = {
     "clips": "🎬 CLIP FACTORY — campaigns + join buttons",
-    "posts": "📣 POST HITS — kya post hua, kya kamaya",
+    "posts": "📣 POST SUCCESS ALERTS",
     "fails": "💥 POST FAILS — fail hue posts",
-    "errors": "🔧 SYSTEM ERRORS — bot ke andar kya toota",
     "manual": "🧑‍🔧 MANUAL REMINDERS — tere haath ke kaam",
-    "suggestions": "💡 SUGGESTIONS — ideas + trends",
-    "money": "💰 MONEY TRACKING — kamai/payout ledger",
-    "status": "🚦 BOT STATUS — dead/freeze/alive (watchdog)",
 }
 
 
@@ -104,7 +96,7 @@ def routes_summary() -> str:
 
 
 def send_lane(lane: str, text: str, token: str = "", fallback_chat: str = "") -> bool:
-    """Sync send (watchdog/CLI bhi use kar sake). Bind nahi to fallback_chat."""
+    """Sync send (bot/CLI use kar sake). Bind nahi to fallback_chat."""
     if lane not in LANES:
         return False
     chat_id = get_route(lane)
