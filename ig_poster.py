@@ -42,6 +42,10 @@ def _crypt_key() -> str:
     return os.environ.get("IG_CRYPT_KEY", "") or os.environ.get("PINTEREST_CRYPT_KEY", "")
 
 
+def _token_fingerprint(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
 def _crypt(data: bytes, key: str) -> bytes:
     stream = b""
     counter = 0
@@ -76,8 +80,13 @@ def _save_cached(data: dict) -> bool:
 
 def _working_token() -> str:
     cached = _load_cached()
-    tok = cached.get("long_lived", "")
-    return tok or _short_token()
+    long_lived = cached.get("long_lived", "")
+    short = _short_token()
+    if long_lived and short:
+        if cached.get("short_sha256") == _token_fingerprint(short):
+            return long_lived
+        return short
+    return long_lived or short
 
 
 def dry_run() -> bool:
@@ -117,7 +126,9 @@ async def verify() -> dict:
     import errorbox
     import router
 
-    result = {"ok": False, "token_source": "cached" if _load_cached().get("long_lived") else "short"}
+    short = _short_token()
+    working = _working_token()
+    result = {"ok": False, "token_source": "short" if short and working == short else "cached"}
     async with httpx.AsyncClient(timeout=TIMEOUT) as client:
         me = await _g(client, "me", fields="id,name")
         if me.get("error"):
@@ -165,6 +176,7 @@ async def verify() -> dict:
         if fresh:
             cache = _load_cached()
             cache["long_lived"] = fresh
+            cache["short_sha256"] = _token_fingerprint(_short_token())
             cache["refreshed"] = datetime.now(timezone.utc).isoformat()
             result["token_source"] = "long-lived-60d" if _save_cached(cache) else "long-lived (cache save fail)"
         _report(result)
