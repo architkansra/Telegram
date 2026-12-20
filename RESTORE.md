@@ -17,6 +17,8 @@ https://api.mistral.ai/v1/chat/completions, model mistral-small-latest.
 - `state/state.json` — pending proposals, update offset, chat_id, last_run schedule,
   next_action resume-point (har 30-min run ke baad repo me commit)
 - `state/overrides.json` — Telegram se kiye gaye schedule/topic changes
+- `harness/data/*.json` — staged screen/study evidence
+- `JOURNEY.md` — durable resume log
 - `drafts/<job>/` — approved outputs ka archive
 - `articles/` — published articles ka record (`.gitignore` me hai par PR flow me
   live repo pe commit hota hai)
