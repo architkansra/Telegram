@@ -107,8 +107,12 @@ def _load_cooldowns() -> None:
         now = time.time()
         for name, until in (data or {}).items():
             try:
-                if float(until) > now:
-                    _BRAIN_COOLDOWN[name] = float(until)
+                value = float(until)
+                if value > now:
+                    offline = name.startswith(("ollama_local", "llama_cpp", "hf_local", "onnx_local", "ollama:", "gguf:", "hf:"))
+                    if offline and value > now + _BRAIN_TIMEOUT_COOLDOWN_S:
+                        value = now + _BRAIN_TIMEOUT_COOLDOWN_S
+                    _BRAIN_COOLDOWN[name] = value
             except (TypeError, ValueError):
                 continue
     except (OSError, ValueError):
