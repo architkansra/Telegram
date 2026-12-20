@@ -396,5 +396,10 @@
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-20T20:52:07Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-20T21:52:27Z"}
 {"type": "error", "work": "bluesky", "detail": "brains ne approve nahi kiya (topic: Semiconductor and AI Revolution - Press Information Bureau) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-20T21:54:29Z"}
+<<<<<<< Updated upstream
 {"type": "error", "work": "wordpress", "detail": "brains ne approve nahi kiya (topic: As AI upends cybersecurity, ‘bug bounty’ hunters navigate a ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-20T22:22:40Z"}
 {"type": "error", "work": "mastodon", "detail": "brains ne approve nahi kiya (topic: Anthropic to block Claude from being used to pretrain new AI) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-20T22:52:48Z"}
+=======
+{"type": "error", "work": "archive", "detail": "draft commit fail hashnode: HTTP 500: ", "heal": "draft card me safe hai - agli approval pe dobara archive hoga", "ts": "2026-12-20T23:01:25Z"}
+{"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry", "heal": "", "ts": "2026-12-20T23:01:25Z"}
+>>>>>>> Stashed changes
