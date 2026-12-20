@@ -171,7 +171,7 @@ def _budget_left(name: str) -> bool:
     u = _BRAIN_LOAD["usage"].get(name)
     if not u or u.get("date") != _today():
         return True
-    return u.get("calls", 0) < _MAX_CALLS_PER_BRAIN_DAY
+    return u.get("ok", 0) < _MAX_CALLS_PER_BRAIN_DAY
 
 
 def _record_call(name: str, ok: bool = True) -> None:
@@ -264,7 +264,7 @@ async def _ollama_local(messages: list, temperature: float, max_tokens: int, for
 
     if not _shutil.which("ollama"):
         if not await _run("curl -fsSL https://ollama.com/install.sh | sh", 300):
-            _BRAIN_COOLDOWN["ollama_local"] = time.time() + 6 * 3600
+            _BRAIN_COOLDOWN["ollama_local"] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
             _save_cooldowns()
             return ""
     try:
@@ -287,7 +287,7 @@ async def _ollama_local(messages: list, temperature: float, max_tokens: int, for
         if not _cooldown_ok(mk):
             continue
         if not await _run(f"ollama pull {model}", 420):
-            _BRAIN_COOLDOWN[mk] = time.time() + 6 * 3600
+            _BRAIN_COOLDOWN[mk] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
             _save_cooldowns()
             continue
         try:
@@ -359,7 +359,7 @@ async def _llama_cpp_local(messages: list, temperature: float, max_tokens: int, 
         from llama_cpp import Llama
     except Exception:
         if not await _pip_install("llama-cpp-python"):
-            _BRAIN_COOLDOWN["llama_cpp"] = time.time() + 6 * 3600
+            _BRAIN_COOLDOWN["llama_cpp"] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
             _save_cooldowns()
             return ""
     os.makedirs(_GGUF_DIR, exist_ok=True)
@@ -379,7 +379,7 @@ async def _llama_cpp_local(messages: list, temperature: float, max_tokens: int, 
                 if await asyncio.wait_for(proc.wait(), timeout=540) != 0 or not os.path.exists(gpath):
                     raise RuntimeError("gguf download fail")
             except Exception:
-                _BRAIN_COOLDOWN[mk] = time.time() + 6 * 3600
+                _BRAIN_COOLDOWN[mk] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
                 _save_cooldowns()
                 continue
         try:
@@ -435,13 +435,13 @@ async def _hf_local(messages: list, temperature: float, max_tokens: int, force: 
         except Exception:
             ok = False
         if not ok:
-            _BRAIN_COOLDOWN["hf_local"] = time.time() + 6 * 3600
+            _BRAIN_COOLDOWN["hf_local"] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
             _save_cooldowns()
             return ""
         try:
             from transformers import pipeline
         except Exception:
-            _BRAIN_COOLDOWN["hf_local"] = time.time() + 6 * 3600
+            _BRAIN_COOLDOWN["hf_local"] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
             _save_cooldowns()
             return ""
     for model in _HF_POOL:
@@ -459,7 +459,7 @@ async def _hf_local(messages: list, temperature: float, max_tokens: int, force: 
                 return text
         except Exception:
             pass
-        _BRAIN_COOLDOWN[mk] = time.time() + 6 * 3600
+        _BRAIN_COOLDOWN[mk] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
         _save_cooldowns()
     _BRAIN_COOLDOWN["hf_local"] = time.time() + 1800
     _save_cooldowns()
@@ -526,7 +526,7 @@ async def _onnx_local(messages: list, temperature: float, max_tokens: int, force
             return text
     except Exception:
         pass
-    _BRAIN_COOLDOWN["onnx_local"] = time.time() + 6 * 3600
+    _BRAIN_COOLDOWN["onnx_local"] = time.time() + _BRAIN_TIMEOUT_COOLDOWN_S
     _save_cooldowns()
     return ""
 
