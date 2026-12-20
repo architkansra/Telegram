@@ -2,44 +2,18 @@
 
 # Freelancing with AI Agents
 
-I have built a freelance practice centered on AI agents, using tools that automate client onboarding, task execution, and reporting. The work feels like a partnership where the agent handles repetitive steps while I focus on strategy and quality.
+I have been offering AI agent services to small businesses. My workflow starts with defining the client’s core task, then selecting an appropriate model and building a custom agent.
 
-## Defining the Service
+Step 1 – Scope the engagement. I ask the client to describe the repeatable process they want automated, such as generating weekly sales reports or triaging support tickets. I capture the inputs, expected outputs, and any integration points.
 
-I start by writing a concise brief that lists the deliverables, success criteria, and any constraints. For example, a recent project required a weekly market‑analysis report of 5 pages, a data set refreshed every 24 hours, and a summary slide deck. I charge $50 per hour for my oversight and $30 per hour for the agent’s execution time.
+Step 2 – Choose the tooling. For natural language tasks I use the OpenAI ChatGPT API with a temperature of 0.2 to keep responses consistent. I orchestrate the agent with LangChain, connecting the LLM to a database via a simple Python script. For workflow automation I set up Zapier triggers that call the agent’s endpoint and write results to a Google Sheet.
 
-## Choosing the Framework
+Step 3 – Build the prototype. I create a prompt that instructs the agent to fetch data, format it, and return a JSON payload. I test the prototype with 20 sample inputs, achieving a 92% success rate on the first pass. I then package the code into a Docker container and host it on a modest AWS Lightsail instance, which costs about $10 per month.
 
-I use LangChain as the core orchestrator, combined with the OpenAI API for language understanding and LlamaIndex for vector search. My development environment runs on Python 3.11, and I store task logs in a PostgreSQL database. For client communication I rely on Slack integrations and a simple webhook that posts status updates to a shared channel.
+Step 4 – Price the service. I bill a flat fee of $1,200 per project, which covers development, testing, and one round of revisions. For ongoing support I offer a retainer of $500 per month, which includes monitoring the agent’s performance and updating prompts as the client’s needs evolve.
 
-## Building the Agent Pipeline
+Step 5 – Deliver and iterate. I hand over the Docker image, a short usage guide, and a Notion page that logs each run. After the client runs the agent for the first time, I review the logs, spot any hallucinations, and adjust the prompt accordingly. This iterative loop typically takes two to three days.
 
-1. **Prompt Design** – I craft prompt templates that include context, instructions, and output format. A typical prompt looks like:  
-   ```
-   You are a market analyst. Using the attached data, produce a 5‑page report with the following sections: executive summary, key trends, data visualizations, and actionable recommendations. Keep the tone professional and limit each section to 300 words.
-   ```  
-   I test each template with 10 sample inputs and adjust wording until the output meets a 90 % accuracy threshold in a manual review.
+One honest limitation is the need for careful prompt engineering; without a well‑crafted prompt the agent may produce inaccurate outputs, requiring manual verification. This trade‑off means I spend extra time upfront to ensure reliability, which can delay the initial delivery.
 
-2. **Data Integration** – I connect the agent to a Google Sheet that holds the raw market data. The sheet updates automatically via Zapier, and the agent pulls the latest CSV file each morning.
-
-3. **Execution Loop** – The agent runs a scheduled script that:  
-   - Retrieves the latest data file (≈ 2 MB)  
-   - Calls the OpenAI API to generate the report (average latency 12 seconds)  
-   - Saves the markdown output to a Notion page  
-   - Sends a Slack notification with a link to the new page  
-
-4. **Billing Automation** – I use Stripe to create hourly invoices based on the logged execution time. The integration logs the start and end timestamps from the agent’s run, calculates the cost, and emails the invoice to the client.
-
-## Real‑World Numbers
-
-- **Weekly workload**: The agent handles an average of 15 hours of execution per week, freeing me to focus on client strategy sessions that total 5 hours.  
-- **Time saved**: By automating data extraction and initial drafting, I reduce my manual effort by roughly 10 hours each month.  
-- **Revenue impact**: With a $50 hourly rate for my oversight, the combined billable hours generate about $1,000 per month in additional income.
-
-## One Honest Limitation
-
-The main limitation I have encountered is that vague client briefs cause the agent to misinterpret requirements, which adds 2–3 hours of rework per project. To mitigate this, I now require a minimum of three concrete data points and a clear output format before the agent begins execution. This extra clarification step reduces my billable hours for the initial setup but improves overall quality and client satisfaction.
-
-## Trade‑off Summary
-
-Setting up the agent pipeline consumes about 10–12 hours of my time before the first client payment arrives. While this upfront investment lowers my immediate earnings, it pays off after the third client, when the automation consistently delivers work with minimal supervision. The trade‑off is between short‑term lower income and long‑term
+My clients appreciate the speed of deployment and the ability to scale the agent as their business grows. By keeping the technical stack lightweight and transparent, I can maintain high quality while delivering value on a predictable timeline.
