@@ -1,0 +1,1 @@
+batch designs: I got tired of my AI chatbot either knowing too much or too  | 🐾 DEV Pet Corner #11: Show Us Your Pets! [discuss] | Don't Copy My CLAUDE.md — Install the Synthetic Scars Sourdo | trending tool: freefall — The #1 open-source alternative to 
