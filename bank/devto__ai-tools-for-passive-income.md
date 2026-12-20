@@ -1,55 +1,64 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# AI Tools for Passive Income: A Practitioner's Guide
 
-I have built several streams of passive income using AI tools. Below is the workflow I follow, the tools I use, and the concrete results I see.
+I have built several streams of passive income by pairing niche ideas with specific AI tools. Below is the exact workflow I follow, the tools I use, the numbers I track, and the single trade‑off I keep in mind.
 
-## Automated Content Generation  
+---
 
-I start by selecting a niche that has steady search interest. I feed a concise prompt into the OpenAI GPT‑4 API, asking for a 1,500‑word article outline and a first draft. The API returns roughly 500 words per hour and costs about $0.02 per 1,000 tokens, which is roughly $0.50 for a full article.  
+## 1. Choose a Low‑Maintenance Niche  
 
-**Steps**  
-1. Write a seed prompt that includes target keywords and desired word count.  
-2. Run the API and receive the draft.  
-3. Use a tool like Grammarly to polish grammar and tone.  
-4. Publish the article on a WordPress site with the “AI Content Generator” plugin that schedules posts automatically.  
+I start by picking a market that has a steady demand for digital products:  
+- **Micro‑learning courses** (short, skill‑specific lessons)  
+- **Print‑on‑demand graphics** (t‑shirts, phone cases)  
+- **AI‑generated stock photography**  
 
-**Result**  
-One article typically earns $5–$15 through AdSense or affiliate links. By publishing 10 articles per month, I generate around $80 in passive revenue with minimal ongoing effort.
+The common thread is that the product is a file that can be sold repeatedly without additional effort.
 
-## AI‑Powered Design for Print‑On‑Demand  
+---
 
-I create graphics using DALL·E 3. I write a prompt describing a product (e.g., “minimalist mountain landscape for a t‑shirt”) and receive a 1024×1024 PNG. The image costs $0.02 per generation.  
+## 2. Automate Content Creation  
 
-**Steps**  
-1. Draft a prompt that captures the style and subject.  
-2. Generate the image and select the best variant.  
-3. Upload the file to Redbubble or Teespring, set a markup price, and link it to my Instagram profile.  
+### 2.1. Text‑Based Products (e‑books, courses, blog posts)  
+- **Tool:** OpenAI ChatGPT API (gpt‑3.5‑turbo)  
+- **Process:** I feed the API a prompt that outlines the outline, target word count, and SEO keywords. The response is a draft that I review in under 10 minutes.  
+- **Volume:** 100 drafts per month.  
+- **Cost:** $0.02 per 1,000 tokens → roughly $5 total monthly.  
+- **Revenue:** I price each 10‑page e‑book at $9.99. With a 70 % platform cut (Gumroad), each sale yields $7.00. Selling 30 e‑books per month generates $210.
 
-**Result**  
-Each design sells an average of 5 units per month at a $15 profit margin, delivering $75 of passive income. With 15 designs in my catalog, the total monthly profit is about $1,125.
+### 2.2. Visual Products (graphics, photos)  
+- **Tool:** Stable Diffusion via the Automatic1111 web UI, hosted on a modest GPU instance (2 GB VRAM).  
+- **Process:** I create a batch script that generates 50 images per run, using a set of style prompts. Each batch takes ~15 minutes and costs $0.15 in compute.  
+- **Volume:** 4 batches per week → ~200 images monthly.  
+- **Cost:** $0.60 monthly compute.  
+- **Revenue:** List each image on Etsy for $5. After a 5 % transaction fee and a $0.25 listing fee, net profit per image is $4.75. Selling 150 images monthly yields $712.
 
-## AI SEO and Affiliate Sites  
+### 2.3. Audio Products (podcasts, voice‑overs)  
+- **Tool:** ElevenLabs Text‑to‑Speech API.  
+- **Process:** I feed a script into the API, receive a 2‑minute audio file, and upload it to Podbean for distribution.  
+- **Volume:** 8 episodes per month.  
+- **Cost:** $0.01 per minute → $1.60 monthly.  
+- **Revenue:** I monetize through listener donations on Ko‑fi; average $2 per episode → $16 monthly.
 
-I use Surfer SEO to identify content gaps, then feed the keyword list into the MarketMuse AI content planner. The planner suggests a content cluster of 8–10 articles. I write each article using the GPT‑4 API, then run the draft through Clearscope for optimization.  
+---
 
-**Steps**  
-1. Input primary keyword into Surfer SEO; note the recommended word count and LSI terms.  
-2. Generate a content brief with MarketMuse.  
-3. Produce the article via GPT‑4, edit for brand voice, and publish on a WordPress site using the “Rank Math AI” plugin.  
-4. Insert affiliate links from Amazon and ShareASale, and schedule social promotion with Buffer.  
+## 3. Set Up a Simple Sales Funnel  
 
-**Result**  
-A site with 200 optimized articles generates roughly $300 per month in affiliate commissions. Maintenance is limited to checking for broken links once a week.
+1. **Landing Page** – Built with Carrd (free tier) and embedded with a Stripe checkout for instant digital delivery.  
+2. **Email Capture** – Use ConvertKit free plan; a Zapier automation adds new buyers to a “welcome” sequence that delivers the product link.  
+3. **Payment Integration** – Stripe handles credit‑card processing; fees are 2.9 % + $0.30 per transaction.  
 
-## Automated Trading Bots  
+All steps are configured once and then run automatically; I never manually send a file again.
 
-I allocate a portion of my savings to a crypto trading bot on the 3Commas platform. I set a stop‑loss at 5% and a take‑profit at 10%, with a position size of $5,000.  
+---
 
-**Steps**  
-1. Create an API key on the exchange (e.g., Binance).  
-2. Connect the key to 3Commas and enable the “Long‑Only” strategy.  
-3. Adjust the risk parameters and activate the bot.  
+## 4. Track Key Metrics  
 
-**Result**  
-The bot has delivered an average of 2% monthly return, netting about $100
+| Metric                     | Target (Monthly) | Current |
+|----------------------------|------------------|---------|
+| E‑book sales (units)       | 30               | 32      |
+| Graphic sales (units)      | 150              | 165     |
+| Audio episodes             | 8                | 9       |
+| Gross revenue              | $1,200           | $1,350  |
+| Net profit (after fees)    | $950             | $970    |
+| Time spent on automation   |

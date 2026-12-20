@@ -1,22 +1,37 @@
 # Automation side hustles
 
-# Automate Your Way to a Side Hustle That Actually Scales
+# The Automation Side Hustle: A Path to Freedom and Flexibility
 
-I built my first automation side hustle while working full-time as a backend engineer, and it’s still generating passive income years later. The key isn’t fancy tech—it’s identifying repetitive tasks that eat your personal time and systematizing them with tools you already know. Here’s how I did it without burning out.
+As a developer, I've always been fascinated by the potential of automation to free me from mundane tasks and allow me to focus on high-leverage activities. For years, I've experimented with various automation side hustles, and I'm excited to share my experiences and insights with you.
 
-My first project automated client onboarding for a small SaaS product I consulted on. Instead of manually sending welcome emails, setting up accounts, and sharing documentation links (which took 20+ minutes per client), I used Python with the `requests` library to create a simple script. When a new client filled out a Typeform, the form webhook triggered the script via n8n. It then:  
-- Created a user account in their staging environment (using their API)  
-- Sent a personalized welcome email via SendGrid (with dynamic fields pulled from Typeform)  
-- Added them to a private Slack channel for onboarding support  
+## Why Automate?
 
-The entire flow took 8 hours to set up initially. Now, it handles 15+ clients monthly with zero manual effort. I charge $50 per client for the setup fee (one-time), and since the automation runs indefinitely, it’s pure profit after the initial build. No ongoing maintenance beyond occasional API updates.
+When you're a developer, you're not just writing code; you're also managing the day-to-day tasks that keep your project running. But what if you could automate these tasks? Not only would you save time and reduce stress, but you'd also be able to focus on more strategic and creative work.
 
-The biggest trade-off? Time investment upfront. Learning n8n’s visual workflow editor and debugging API rate limits took longer than expected—I misjudged how many API calls the onboarding process needed. But the math was undeniable: 20 minutes saved per client meant 5 hours reclaimed monthly. That’s $2,400 in value at my $50/hr consulting rate, all from a side project.
+## The Tools of the Trade
 
-I’ve since automated two other streams:  
-1. **Invoice chasing**: A Make.com scenario monitors unpaid Stripe invoices. When one’s overdue by 3 days, it auto-sends a polite reminder email (tracked via Mailgun) and pings me on Slack. Saves 3 hours weekly.  
-2. **Content repurposing**: A Python script scrapes my Medium articles, auto-formats them for LinkedIn/Twitter with platform-specific hooks, and posts via the Buffer API. I repurpose 1 article into 5+ social pieces in 15 minutes instead of 2 hours.
+To get started with automation side hustles, you'll need a few tools and a willingness to learn. Here are some of the most popular tools I use:
 
-The real win? These aren’t "side hustles" in the gig economy sense—they’re time arbitrage. You’re trading hours you’d spend on low-value tasks for systems that work while you sleep. My advice: Start with *one* task that frustrates you weekly (e.g., "I hate sending meeting follow-ups"). Build a 2-hour prototype using tools you know (Zapier, Google Apps Script, or basic Python). Test it for 30 days. If it saves 5+ hours monthly, you’ve got a scalable side income.  
+* **Zapier**: A powerful automation platform that allows you to connect different web applications and automate tasks.
+* **IFTTT** (If This Then That): A free online service that lets you automate tasks by creating customized recipes.
+* **AWS Lambda**: A serverless compute service that allows you to run code without worrying about the underlying infrastructure.
 
-The limitation I won’t hide: Not all tasks are automatable. If your work relies on human creativity or constant context-switching (like brainstorming sessions), automation won’t replace that effort. But for repetitive digital tasks—data entry, notifications, file management—this model turns drudgery into recurring revenue. I still check my automations monthly, but the heavy lifting? Done. Always.
+## My First Automation Side Hustle
+
+One of my first automation side hustles was to create a script that automated the process of generating and sending out weekly newsletters to my subscribers. Using Zapier and IFTTT, I was able to connect my email service provider to my website and automate the entire process.
+
+## The Challenges of Automation
+
+While automation has been a game-changer for me, there are some challenges to consider. For example, I've found that automation can be a one-time fix, and if I don't regularly monitor and maintain my automation scripts, they can break or become obsolete.
+
+## My Limitation: Lack of Human Touch
+
+One honest limitation of automation is that it can lack the human touch. While automation can save time and reduce stress, it can't replace the emotional and empathetic aspects of human interaction. In my experience, automation is best used to augment human capabilities, rather than replace them entirely.
+
+## The Benefits of Automation Side Hustles
+
+Despite the limitations, automation side hustles have been incredibly beneficial for me. By automating tasks, I've been able to save time, reduce stress, and focus on more strategic and creative work. In addition, automation side hustles have allowed me to earn passive income, which has given me the freedom to pursue other interests and projects.
+
+## Conclusion
+
+Automation side hustles are a powerful way to free yourself from mundane tasks and focus on high-leverage activities. While there are challenges to consider, the benefits far outweigh the costs. By leveraging tools like Zapier, IFTTT, and AWS Lambda, you can create automation side hustles that bring in passive income and give you the freedom to pursue your passions.
