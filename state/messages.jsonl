@@ -1,38 +1,3 @@
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:15:17Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:15:27Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:15:47Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:15:58Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:16:18Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:16:28Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:16:48Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:16:58Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:17:18Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:17:28Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:17:48Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:17:58Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:18:18Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:18:28Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:18:48Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:18:58Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T09:19:18Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T09:19:48Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T09:19:48Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T09:19:48Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T09:19:48Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:19:59Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:20:09Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:20:29Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:20:39Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:20:59Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:21:09Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:21:29Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:21:39Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:22:02Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:22:12Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:22:32Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:22:42Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:23:02Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:23:12Z"}
 {"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:23:32Z"}
 {"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:23:42Z"}
 {"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: AI for Cancer Research May Speed Drug Discovery, b", "ts": "2026-12-20T09:24:02Z"}
@@ -398,3 +363,38 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:15:11Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:15:21Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T11:15:41Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T11:16:07Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T11:16:07Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T11:16:07Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T11:16:07Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:16:20Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:16:30Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:16:50Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:17:00Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:17:20Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:17:30Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:17:50Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:18:00Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:18:20Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:18:30Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:18:50Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:19:00Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:19:20Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:19:30Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:19:50Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:20:00Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:20:20Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:20:30Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:20:50Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:21:00Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:21:20Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:21:30Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:21:50Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:22:00Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:22:20Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:22:30Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-20T11:22:53Z"}
+{"type": "last_brain_guard", "id": "plugsky", "work": "plugsky", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-20T11:23:15Z"}
+{"type": "gate_reject", "id": "itchio", "work": "itchio", "detail": "final gate reject (topic: India, U.S. and eight other nations sign declaration to safe) - post BLOCK", "ts": "2026-12-20T11:23:15Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): India, U.S. and eight other nations sign declarati", "ts": "2026-12-20T11:23:15Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T11:23:15Z"}
