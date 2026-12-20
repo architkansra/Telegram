@@ -1,38 +1,3 @@
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:25:05Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:25:15Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:25:35Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:25:45Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:26:05Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:26:15Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T19:26:35Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T19:27:03Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T19:27:03Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T19:27:03Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T19:27:03Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:27:19Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:27:29Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:27:49Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:27:59Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:28:19Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:28:29Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:28:49Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:28:59Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:29:19Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:29:29Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:29:50Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:30:00Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:30:20Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:30:30Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:30:50Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:31:00Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:31:20Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:31:30Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:31:50Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:32:00Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:32:20Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:32:30Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:32:50Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:33:00Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:33:20Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Tetris and Pong could slow down AI cyberattacks, r", "ts": "2026-12-20T19:33:30Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T19:33:50Z"}
@@ -398,3 +363,38 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:48:22Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:48:32Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T21:48:52Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-20T21:49:14Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-20T21:49:14Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T21:49:14Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-20T21:49:14Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:49:22Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:49:32Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:49:52Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:50:02Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:50:22Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:50:32Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:50:52Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:51:02Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:51:22Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:51:32Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:51:52Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:52:02Z"}
+{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-20T21:52:29Z"}
+{"type": "last_brain_guard", "id": "ovh", "work": "ovh", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-20T21:54:29Z"}
+{"type": "gate_reject", "id": "bluesky", "work": "bluesky", "detail": "final gate reject (topic: Semiconductor and AI Revolution - Press Information Bureau) - post BLOCK", "ts": "2026-12-20T21:54:29Z"}
+{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Semiconductor and AI Revolution - Press Informatio", "ts": "2026-12-20T21:54:29Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:54:29Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:54:39Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:54:59Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:55:10Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:55:30Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:55:40Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:56:00Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:56:10Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:56:30Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:56:40Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:57:00Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:57:10Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:57:36Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: As AI upends cybersecurity, ‘bug bounty’ hunters n", "ts": "2026-12-20T21:57:46Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T21:58:06Z"}
