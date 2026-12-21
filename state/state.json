@@ -38,11 +38,19 @@
     "used_by": [
       "nostr",
       "buttondown",
-      "telegram_channel"
+      "telegram_channel",
+      "devto",
+      "hashnode",
+      "pinterest",
+      "telegraph",
+      "wordpress",
+      "bluesky",
+      "medium",
+      "mastodon"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-21 05:29",
+    "last_run": "2026-12-21 05:36",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
