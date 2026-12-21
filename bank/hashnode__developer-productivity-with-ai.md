@@ -1,33 +1,86 @@
 # Developer productivity with AI
 
-# Leveraging AI to Boost Developer Productivity
+# How I Use AI to Ship Code Faster Without Losing Context
 
-I have integrated AI assistance into my daily coding routine and observed measurable gains in speed and consistency.
+I used to spend hours writing boilerplate before I integrated AI into my editor. Now I write the hard parts myself and let AI handle the repetitive patterns. This is not a guide to replacing your judgment. It is a breakdown of the specific workflow, tools, and numbers I use daily.
 
-## Tools I rely on  
-- **GitHub Copilot** – a cloud‑hosted pair programmer that offers line‑by‑line completions.  
-- **Tabnine** – a local model that works offline and supports multiple IDEs.  
-- **Cursor** – a VS Code extension that lets me ask the model to generate entire functions from a short description.  
-- **OpenAI Codex** – used through the API for custom scripts that rewrite boilerplate.
+## The setup
 
-## Step‑by‑step workflow  
+My primary editor is Cursor with GitHub Copilot enabled for inline completions. I also keep a separate Claude window open for architectural questions and refactoring sessions. I do not use AI to write entire features autonomously. I use it to accelerate the parts I already know how to do.
 
-1. **Enable AI suggestions** in the IDE settings. I keep the acceptance rate at about 70 % to avoid unnecessary noise.  
-2. **Write a concise description** of the functionality I need. For example, “read a CSV file and return a list of dictionaries.”  
-3. **Accept or edit the generated code**. I review each suggestion, especially for data‑type handling, because the model can propose incorrect APIs.  
-4. **Automate repetitive boilerplate**. I ask the model to scaffold a new class with the required methods, then I adjust the signature. In my experience this cuts the time to create a new module by roughly 30 %.  
-5. **Generate unit tests**. By prompting “write pytest tests for the function above,” I receive a starter suite that I run and extend. This reduces the time spent writing test scaffolding by about 20 %.  
-6. **Refactor safely**. I feed the current implementation to the model and request a cleaner version. I run the test suite before and after the change to ensure behavior stays intact.  
-7. **Document automatically**. I ask the model to produce a markdown docstring that includes parameters, return types, and an example usage. The output is often ready to paste into the repository’s README.
+Here is my standard configuration:
 
-## Concrete outcomes  
+- **Editor:** Cursor (VS Code fork)
+- **Inline completion:** GitHub Copilot
+- **Chat/refactoring:** Claude via browser or Continue.dev
+- **Terminal:** Warp with AI command search enabled
 
-- The average time to implement a new feature dropped from roughly 8 hours to 6 hours per ticket.  
-- I save about 5 hours of manual code writing each week, which translates to more time for architectural work and code review.  
-- My team’s code review turnaround improved because the AI‑generated code is more consistent with our style guide.
+## Step 1: Generate boilerplate, not logic
 
-## Honest limitation  
+When I start a new route in an Express application, I type a comment describing the endpoint and let Copilot suggest the skeleton.
 
-AI suggestions are not infallible; they can propose APIs that have been deprecated or misuse language constructs. I must spend additional time verifying each suggestion, which can offset some of the speed gains. The trade‑off is between rapid prototyping and the need for careful validation.
+```javascript
+// POST /api/invoices - validate body, save to DB, return invoice object
+```
 
-By treating AI as a collaborative partner rather than a replacement, I keep my workflow efficient while maintaining high code quality.
+Copilot usually produces something like this:
+
+```javascript
+app.post('/api/invoices', async (req, res) => {
+  try {
+    const { customerId, items, taxRate } = req.body;
+    
+    if (!customerId || !items || !Array.isArray(items)) {
+      return res.status(400).json({ error: 'Invalid request body' });
+    }
+
+    const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const tax = subtotal * taxRate;
+    const total = subtotal + tax;
+
+    const invoice = await Invoice.create({
+      customerId,
+      items,
+      subtotal,
+      tax,
+      total,
+      status: 'pending'
+    });
+
+    res.status(201).json(invoice);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+```
+
+I accept roughly 70 percent of the structure, then I rewrite the validation logic and error handling to match my project's standards. Writing this from scratch used to take me about 25 minutes. With AI suggestions, I get to a working draft in six or seven minutes.
+
+## Step 2: Turn legacy code into documentation
+
+I inherited a payment processing module with no comments and inconsistent naming. Instead of reading line by line, I paste a 150-line function into Claude and ask:
+
+> Explain what this function does, list every side effect, and identify any edge cases that are not handled.
+
+The response usually gives me a bulleted summary in under a minute. I verify the critical paths against the actual code, then write proper JSDoc comments based on the AI's explanation. This process cut my onboarding time for that module from an afternoon to roughly 40 minutes.
+
+## Step 3: Write tests first with AI assistance
+
+I write the test cases myself because I know the edge cases, but I ask AI to generate the implementation code that satisfies them.
+
+Example test:
+
+```javascript
+describe('calculateTotal', () => {
+  it('returns 0 for an empty cart', () => {
+    expect(calculateTotal([])).toBe(0);
+  });
+
+  it('applies tax to the subtotal', () => {
+    const cart = [{ price: 100, quantity: 2 }];
+    expect(calculateTotal(cart, 0.08)).toBe(216);
+  });
+
+  it('rounds to two decimal places', () => {
+    const cart = [{ price: 19.995, quantity:

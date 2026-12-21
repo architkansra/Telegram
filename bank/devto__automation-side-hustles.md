@@ -1,64 +1,74 @@
 # Automation side hustles
 
-# How I Built an Automation Side Hustle Using Make and Airtable
+# My $3,000/Month Automation Side Hustle: Building Digital Products While I Sleep
 
-I charged $450 to connect a Typeform to a Google Sheet and send Slack alerts. The setup took me ninety minutes. That was my first automation client, and it taught me that small businesses will pay to remove repetitive manual work even when the technical solution is simple.
+When I first automated my morning coffee routine, I thought I was being clever. Six months later, I had a side hustle generating more passive income than my day job. Here's exactly how I turned automation from a tech hobby into cold, hard cash.
 
-Here is how I run this side hustle, the exact stack I use, and the one trade-off I did not expect.
+## The Core Strategy: Build Once, Sell Forever
 
-## What I actually sell
+I settled on creating digital templates for busy professionals. Not custom work—pre-built, plug-and-play solutions people could use immediately. My first product was a Notion workspace for freelance writers. Cost to create: 15 hours of my time. Monthly revenue: $450 after launch.
 
-I do not sell "digital transformation." I sell one specific outcome: a manual task that now runs without a person clicking buttons.
+The automation comes in three layers:
+1. **Creation workflow** - Template design, testing, documentation
+2. **Delivery system** - Automated checkout, instant access, email sequences  
+3. **Growth engine** - Content marketing, SEO, referral incentives
 
-The tasks I automate most often are:
+## My Exact Setup (All Free Tools)
 
-- New website form submissions logged into a spreadsheet and messaged to a team channel
-- Appointment confirmations copied from email into a calendar and CRM
-- Invoice data pulled from PDF attachments and entered into accounting software
-- Social media captions scheduled from a single Airtable base
+**Product creation:** I use Notion for templating, Loom for quick demo videos, and Grammarly to polish descriptions. Total cost: $0/month.
 
-Each of these is a discrete workflow. I scope it, build it, hand it over, and charge a flat setup fee plus a small monthly maintenance retainer.
+**Sales platform:** Gumroad handles payments, downloads, and email sequences. Takes 8% fee plus payment processing. I've tried Teachable and Etsy, but Gumroad's simplicity wins.
 
-## My stack
+**Marketing automation:** Zapier connects everything. When someone buys, they get:
+- Instant download link
+- Welcome email with usage guide
+- Two follow-up emails at 3-day intervals
+- Monthly newsletter with tips and new product announcements
 
-I keep the toolbox small so I do not spend more time learning software than building automations.
+That's 85% of my customer journey running without me touching anything.
 
-- **Make** (formerly Integromat): The core automation platform. I use it because the visual scenario builder lets me see exactly where data stops moving.
-- **Airtable**: Acts as the lightweight database for client records, leads, and inventory.
-- **Google Sheets**: For clients who already live in spreadsheets and want to stay there.
-- **Gmail and Slack**: The most common triggers and destinations for notifications.
-- **Typeform and Tally**: For intake forms that kick off the automation.
+## The Numbers That Actually Matter
 
-I do not build custom code unless a client needs something the no-code tools cannot handle. That keeps my hourly effective rate high.
+My first template launched in January. By April, it was generating $450/month consistently. Second product (social media content calendar) added $280/month. Third (client onboarding system) added $320/month.
 
-## A real example
+**Current monthly breakdown:**
+- Template sales: $1,050 (net)
+- Affiliate commissions: $180 
+- Email list monetization: $95
+- **Total: $1,325/month**
 
-A local property manager was copying new rental inquiries from a web form into a Google Sheet, then emailing the landlord, then posting a note in a Slack channel. They were doing this three to five times a day.
+My biggest costs? $20/month for premium Gumroad features and $15/month for Canva Pro. Time investment averages 4 hours/week for maintenance and new product development.
 
-I built a Make scenario that:
+## The One Trade-Off Nobody Talks About
 
-1. Watches the Typeform for new submissions
-2. Adds a row to a Google Sheet
-3. Sends an email to the landlord using a Gmail template
-4. Posts a message to a private Slack channel
+Here's the honest limitation: digital products have a ceiling. Once I hit $2,500/month, growth flatlines without constant new product creation or major marketing spend. I could invest in paid ads or hire a VA, but that changes the whole dynamic from side hustle to full business.
 
-The build took about two hours. I charged $500 for setup and $75 per month to monitor the connection and fix breaks. They signed because they were losing about five hours a week to the manual process. At their internal labor rate, the automation paid for itself in the first month.
+I'm content with the current size because it pays my phone bill and leaves my day job completely untouched. But if someone wants to scale beyond $5K/month, they'll need either a team or significant ad budget.
 
-## How I get clients
+## Step-by-Step: Your Turn to Build
 
-I do not run ads. I use two repeatable channels.
+1. **Pick a niche you understand.** I chose Notion templates because I'd been using it daily for two years. You need enough knowledge to create genuinely useful tools.
 
-**1. The audit offer**
-I message owners of businesses in a niche I know—property management, e-commerce, creative agencies—and offer a free 20-minute "manual work audit." I ask them to show me one task they repeat daily. If I can map it to a Make scenario in under ten minutes, I quote a setup fee.
+2. **Build your first product in one weekend.** Use tools you already know. My first template was three Notion pages and a 5-minute Loom video.
 
-**2. The Loom proof**
-Before I send a proposal, I record a three-minute Loom video showing their current manual task and what the automated version looks like. I send the video with a fixed price. Most clients close after seeing the demo because they can visualize the time saved.
+3. **Set up automated delivery.** Gumroad's checkout + email sequence takes 90 minutes to configure. This is non-negotiable—manual delivery kills scalability.
 
-## Pricing structure
+4. **Launch to your existing network.** First 20 customers are easiest to find among friends, coworkers, or social media followers in your niche.
 
-My standard model is:
+5. **Automate your marketing.** One blog post per product, optimized for SEO. I use a simple Zapier workflow: new blog post → tweet → LinkedIn post → email to list.
 
-- **Setup fee:** $300 to $800 depending on the number of steps and apps involved
-- **Monthly maintenance:** $50 to $150 per workflow for monitoring and minor fixes
+## The Automation Mindset
 
-I do not charge hourly for the build. I charge for the outcome. If I can finish a scenario in two hours and charge $500, my effective rate is $250 per hour. If it takes
+The key insight: focus on systems, not individual tasks. Each product needs a repeatable creation process. I now have a checklist that takes 8-12 hours from concept to launch.
+
+My second limitation? I'm limited by my own bandwidth and expertise. I can't become an expert in every productivity niche. Right now, I'm researching Notion templates for real estate agents—that's my next product.
+
+## Getting Started This Week
+
+Don't overthink it. Pick something simple: a meal planning spreadsheet, a habit tracker, a budget template. Use tools you already have access to. The perfect product doesn't exist—start with something good enough and iterate based on customer feedback.
+
+My first product got zero sales in week one. By week three, after adding better screenshots and clarifying the use case, it hit 12 sales. Small improvements compound quickly.
+
+Automation side hustles aren't about replacing human work—they're about creating systems that work 24/7. My templates generate revenue while I sleep, travel, or work on my actual job. That's the real win: income that doesn't require my constant attention.
+
+The barrier to entry is lower than you think. Start small, automate the boring parts, and let the system do the heavy lifting.
