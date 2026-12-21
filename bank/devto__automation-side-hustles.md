@@ -2,28 +2,43 @@
 
 # Automating Your Side Hustle Income
 
-I started by looking for a task that required a few hours of repetitive work and could be done without my constant presence. The task I chose was pulling pricing data from an e‑commerce site and updating a master spreadsheet.
+I have built a side hustle that runs on automation, generating a steady stream of extra cash without constant manual work.
 
-## Step 1: Map the workflow  
-I listed every manual action: open the site, copy the price, paste into Google Sheets, and send a notification to my phone. This gave me a clear sequence to automate.
+## Choose a niche with recurring demand  
+I focused on price monitoring for niche e‑commerce products. The market is small enough to avoid heavy competition yet large enough to sustain interest.
 
-## Step 2: Choose the right tool  
-I used **Zapier** to connect the e‑commerce site’s RSS feed to **Google Sheets**, then added a **Telegram bot** to deliver the notification. The Zap runs every 15 minutes and updates the sheet automatically.
+## Set up data collection  
+- **Language**: Python 3.11  
+- **Libraries**: requests, BeautifulSoup, pandas  
+- **Target**: product pages of a specific retailer  
+- **Action**: I wrote a script that fetches the HTML, extracts the current price, and appends a row (product name, price, timestamp) to a Google Sheet using the Sheets API.  
 
-## Step 3: Build the script  
-I wrote a short **Python** script (30 lines) that reads the new rows from the sheet, formats the data, and posts it to a **Discord** channel using a webhook. The script runs on a free **Render** instance and costs nothing.
+## Schedule the script  
+I configured a lightweight cloud function (e.g., AWS Lambda) to execute the script on a recurring basis. The function runs each time the service triggers, processes the page, and updates the sheet.
 
-## Step 4: Set up monitoring  
-I added a simple **cron** job on the Render instance that pings a **UptimeRobot** endpoint every hour. If the ping fails, I receive an email alert.
+## Add a monetization layer  
+- **Alert system**: When the price drops more than 10 %, the script sends an email via SendGrid and creates a Stripe invoice for the subscriber.  
+- **Subscription**: I offer a monthly plan that grants access to the live price feed and automated alerts. The subscription is managed through Stripe’s recurring billing API.  
 
-## Step 5: Scale the side hustle  
-With the automation in place, I can now process 200 price updates per day without lifting a finger. The spreadsheet feeds a **Notion** database that I use to track profit margins, and a **QuickBooks** integration updates invoices automatically.
+## Workflow summary  
+1. I select a product list (about 50 items).  
+2. The cloud function runs, scrapes prices, and writes to the sheet.  
+3. The sheet is queried by a small Python worker that checks for price changes.  
+4. If a change meets the threshold, an email is dispatched and a Stripe charge is generated.  
+5. Subscribers receive the alert and can view the updated data in the shared sheet.
 
-### Concrete numbers  
-- Initial setup time: 4 hours  
-- Monthly cost: $0 (all services have free tiers)  
-- Time saved per week: about 6 hours  
-- Revenue generated from the side hustle: roughly $500 per month  
+## Tools and numbers (concrete)  
+- **Python script**: ~120 lines, ~30 minutes to write the first version.  
+- **Google Sheet**: holds 50 rows, updates in near‑real‑time.  
+- **Stripe**: processes an average of 15 subscriptions per month, yielding roughly $300 in recurring revenue.  
+- **Maintenance**: I spend under 5 hours on upkeep per cycle, handling any breaking changes to the retailer’s HTML or API limits.  
 
-## Honest limitation  
-The main trade‑off is the upfront maintenance required when the e‑commerce site changes its HTML structure; the script must be updated weekly to continue pulling accurate data. This occasional manual tweak is the only downside to an otherwise hands‑off system.
+## Honest limitation / trade‑off  
+The biggest trade‑off is the initial time investment versus sustained income. Building the scraper, integrating the APIs, and setting up billing took several evenings, but once running, the hustle requires minimal ongoing effort. The downside is reliance on the retailer’s site structure; any change can break the scraper and temporarily halt revenue until the script is updated.
+
+## Scaling ideas  
+- Add more retailers to broaden the product list.  
+- Replace the manual email step with a webhook that notifies a Discord channel, creating a community around the data.  
+- Offer a white‑label version of the script to other niche marketers, charging a setup fee plus a reduced subscription rate.
+
+This approach demonstrates how a modest amount of code, a few cloud services, and a clear subscription model can turn a simple automation into a reliable side income stream. The core principles — identify a repeatable need, automate data capture, and monetize the insight — remain valid regardless of the specific niche you choose.

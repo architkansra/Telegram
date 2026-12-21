@@ -49,13 +49,14 @@
     "openai-halts-experimental-ai-after-agents-pursue-their-own-g": 1797815807.077866,
     "nano-banana-3-review-the-no-slop-prompt-test-explainx-ai": 1797816127.6531644,
     "openai-halts-ai-experiment-after-agents-begin-pursuing-own-g": 1797817836.4554486,
-    "block-anthropic-traffic-from-your-websites": 1797818162.055976
+    "block-anthropic-traffic-from-your-websites": 1797818162.055976,
+    "ai-blueprint-for-gtm-how-to-build-an-ai-first-revenue-engine": 1797819292.3353877
   },
   "warmup": {
-    "last_run": "2026-12-21 02:03",
-    "spent": 10,
-    "queue_posts": 11,
-    "bank_posts": 3
+    "last_run": "2026-12-21 02:21",
+    "spent": 14,
+    "queue_posts": 6,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
