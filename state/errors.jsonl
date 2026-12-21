@@ -1,3 +1,4 @@
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-19T07:24:51Z"}
 {"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-19T07:24:52Z"}
 {"type": "error", "work": "brain", "detail": "pollinations: HTTP 400", "heal": "", "ts": "2026-12-19T07:27:38Z"}
 {"type": "error", "work": "brain", "detail": "zai: HTTP 429", "heal": "", "ts": "2026-12-19T07:30:35Z"}
@@ -398,3 +399,4 @@
 {"type": "error", "work": "brain", "detail": "nim: HTTP 400", "heal": "", "ts": "2026-12-21T08:45:36Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-21T09:06:22Z"}
 {"type": "error", "work": "devto", "detail": "dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-21-090641-ai-tools-for-passive-income.md", "heal": "", "ts": "2026-12-21T09:06:42Z"}
+{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-21T09:05:11Z"}
