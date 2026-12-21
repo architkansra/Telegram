@@ -1,35 +1,3 @@
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T17:58:03Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T17:58:13Z"}
-{"type": "campaign_join", "id": "bluesky", "work": "bluesky", "detail": "campaign topic: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T17:58:33Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T17:58:33Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T17:58:43Z"}
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T17:59:03Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T17:59:03Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T17:59:13Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T17:59:33Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T17:59:34Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T17:59:44Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:00:04Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:00:04Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:00:14Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:00:34Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:00:34Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:00:44Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:01:04Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:01:04Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:01:14Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:01:34Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:01:44Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:02:04Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:02:14Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T18:02:34Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T18:03:00Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T18:03:00Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T18:03:00Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T18:03:00Z"}
-{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:03:08Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:03:08Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:03:18Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:03:38Z"}
 {"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:03:48Z"}
 {"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Amazon strikes AI shopping deal with Instinct, end", "ts": "2026-12-21T18:04:08Z"}
@@ -398,3 +366,35 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:29:32Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:29:42Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T19:30:02Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T19:30:29Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T19:30:29Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T19:30:30Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T19:30:30Z"}
+{"type": "anything_api", "id": "arxiv:listRecent", "work": "arxiv:listRecent", "detail": "fail: no json: ", "ts": "2026-12-21T19:30:36Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:30:40Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:30:50Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:31:10Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:31:20Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:31:40Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:31:50Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:32:11Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:32:21Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:32:41Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:32:51Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:33:11Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:33:21Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:33:41Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:33:51Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:34:11Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:34:21Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:34:41Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:34:51Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:35:11Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:35:21Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:35:41Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:35:51Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:36:11Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:36:21Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:36:41Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T19:36:51Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T19:37:11Z"}
