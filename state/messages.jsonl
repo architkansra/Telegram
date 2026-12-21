@@ -1,34 +1,3 @@
-{"type": "campaign_join", "id": "medium", "work": "medium", "detail": "campaign topic: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:27:18Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:27:18Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:27:28Z"}
-{"type": "campaign_join", "id": "mastodon", "work": "mastodon", "detail": "campaign topic: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:29:18Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:29:18Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:29:28Z"}
-{"type": "campaign_join", "id": "nostr", "work": "nostr", "detail": "campaign topic: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:29:48Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:29:48Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:29:58Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:30:18Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:30:18Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:30:28Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:30:48Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:30:48Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:30:58Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:31:18Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:31:28Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:31:48Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:31:58Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T18:32:19Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T18:32:42Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T18:32:42Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T18:32:42Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T18:32:42Z"}
-{"type": "campaign_join", "id": "devto", "work": "devto", "detail": "campaign topic: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:32:49Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:32:49Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:32:59Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:33:19Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:33:29Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:33:50Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:34:00Z"}
 {"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:34:20Z"}
 {"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:34:30Z"}
 {"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:34:50Z"}
@@ -398,3 +367,34 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:05:14Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:05:24Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T20:05:44Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T20:06:11Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T20:06:11Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T20:06:11Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T20:06:11Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:06:17Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:06:27Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:06:47Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:06:57Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:07:17Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:07:27Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:07:47Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:07:57Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:08:17Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:08:27Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:08:47Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:08:57Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:09:17Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:09:27Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:09:47Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:09:57Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:10:17Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:10:27Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:10:47Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:10:57Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:11:17Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:11:27Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:11:47Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:11:57Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:12:17Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: SCOOP: OpenAI, Anthropic float multimillion-dollar", "ts": "2026-12-21T20:12:27Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T20:12:47Z"}
