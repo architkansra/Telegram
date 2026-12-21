@@ -84,6 +84,19 @@ def load(name: str, fallback: str = "") -> str:
     return text
 
 
+def load_many(names, max_chars: int = 30000) -> list[tuple[str, str]]:
+    """Load complete skill documents in order within a total prompt budget."""
+    loaded = []
+    total = 0
+    for name in names:
+        text = load(name)
+        if not text or total + len(text) > max_chars:
+            continue
+        loaded.append((name, text))
+        total += len(text)
+    return loaded
+
+
 def append(name: str, base_prompt: str, fallback: str = "") -> str:
     """Base system prompt ke end me skill jodo (agar skill khali ho to kuch nahi)."""
     skill = load(name, fallback=fallback)

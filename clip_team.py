@@ -4,6 +4,25 @@ import asyncio
 
 _running: set[str] = set()
 
+COUNCIL_SKILLS = (
+    "yt-dlp",
+    "api-anything",
+    "obscura",
+    "reverse-api-engineer",
+    "skills-cli",
+    "youtube-search-downloader",
+    "youtube-search-app",
+    "universal-video",
+    "streamlink",
+    "scraping-tiktok-videos-by-hashtag",
+    "tiktok-scraper",
+    "web-crawler",
+    "bilibili-video-download",
+    "youtube-downloader",
+    "download-video",
+    "blocker-playbook",
+)
+
 
 async def _alternate_videos(video: dict, limit: int = 3) -> list[dict]:
     import source_capture
@@ -25,23 +44,10 @@ async def _council_plan(obstacle: str, campaign: dict, video: dict) -> dict:
     import llm
     import skill_loader
 
-    names = (
-        "yt-dlp",
-        "api-anything",
-        "obscura",
-        "reverse-api-engineer",
-        "skills-cli",
-        "youtube-search-downloader",
-        "youtube-search-app",
-        "universal-video",
-        "streamlink",
-        "blocker-playbook",
-    )
-    skills = []
-    for name in names:
-        text = skill_loader.load(name)
-        if text:
-            skills.append(f"[{name}]\n{text}")
+    skills = [
+        f"[{name}]\n{text}"
+        for name, text in skill_loader.load_many(COUNCIL_SKILLS)
+    ]
     question = (
         f"Clipping obstacle: {obstacle}\n"
         f"Campaign: {campaign.get('brand', '')}\n"
