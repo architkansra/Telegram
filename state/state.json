@@ -32,8 +32,8 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "ICAR-RCER, Patna Trains Bihar Agricultural Extension Officials in AI-Based Smart Farming Technologies - Indian Council of Agricultural Research",
-    "until": 1797877329.5815568,
+    "topic": "China vows measures against US laws to restrict AI chip exports - BBC",
+    "until": 1797900615.7782931,
     "started_by": "devto",
     "used_by": [
       "devto"
@@ -57,9 +57,9 @@
     "openai-shuts-down-ai-model-after-it-created-virtual-world-fo": 1797852536.6222203
   },
   "warmup": {
-    "last_run": "2026-12-21 17:54",
-    "spent": 10,
-    "queue_posts": 6,
+    "last_run": "2026-12-21 19:01",
+    "spent": 5,
+    "queue_posts": 1,
     "bank_posts": 0
   },
   "posting_pause": false,
