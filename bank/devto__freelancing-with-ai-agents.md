@@ -1,48 +1,50 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing with AI Agents: A Practical Guide
 
-I have built a freelance practice centered on AI agents, and I share the workflow that has kept my side‑business steady for years.
+I run a solo practice where I deliver software prototypes, data pipelines, and content automation for clients using AI agents. Below is the workflow I follow, the tools I rely on, and the numbers that shape my pricing.
 
-## Defining the Service
+## 1. Define the agent’s purpose  
+I create a dedicated agent for each distinct task – a code generator for backend services, a data‑scraper for market research, or a content‑rewriter for marketing copy. The agent’s role is described in a concise instruction that remains constant across projects.
 
-I specialize in creating custom AI agents that automate repetitive tasks for small businesses. Typical projects include a chatbot that handles customer inquiries, a data‑scraping agent that pulls market prices, and a workflow automator that syncs spreadsheets with project management tools.
+## 2. Choose the model and API  
+I use the OpenAI API with the **gpt‑4o‑mini** model. The cost is approximately **$0.002 per 1,000 tokens**. For a typical 5,000‑token request the expense is about **$0.01**, which is negligible compared with my labor fee.
 
-## Building the Agent Stack
+## 3. Prompt engineering  
+I spend roughly **2 hours** refining the prompt for each agent. The process includes:
+- Writing a clear task description.
+- Adding a few‑shot example that illustrates the desired output format.
+- Storing the final prompt in a version‑controlled file (Git) so I can reuse it without re‑engineering.
 
-1. **Choose a language model** – I use OpenAI’s GPT‑4 API, which offers a reliable balance of capability and cost. My typical request consumes about 8,000 tokens, enough for a full conversation plus a short code snippet.
-2. **Frame the logic with LangChain** – I wrap the model in a LangChain agent that includes memory, tool use, and chain construction. This lets me add external APIs (e.g., Stripe for payments) without rewriting prompts.
-3. **Prototype with GitHub Copilot** – While developing the agent, I let Copilot suggest code snippets, then verify them against the model’s output. This reduces the time spent on boilerplate.
-4. **Test in a sandbox** – I run the agent against a set of synthetic inputs stored in a Notion database. The test suite includes 150 scenarios covering edge cases, and I log the success rate (currently 96%).
-5. **Deploy with Docker** – I containerize the agent and host it on a modest VPS. The container starts in under 10 seconds and can handle 5 concurrent requests.
+## 4. Tool integration with LangChain  
+I chain the agent with **LangChain**, linking it to external utilities:
+- **GitHub API** for repository creation and file commit.
+- **SQLite** for lightweight data storage.
+- **BeautifulSoup** for web‑scraping tasks.
+- **GitHub Copilot** for supplemental code suggestions.
 
-## Pricing and Billing
+These integrations are defined in a single Python script that I run locally before sending the request to the API.
 
-I bill clients on a per‑project basis. A typical chatbot project scopes to 200 hours of development and testing, and I quote $85 per hour. That translates to roughly $17,000 for a full delivery. I receive payment through Stripe, which automatically generates invoices and tracks receipts.
+## 5. Testing and validation  
+Before delivering the final product, I run an automated test suite for **30 minutes** on a sample dataset. The suite checks:
+- Correctness of the generated code (syntax and basic functionality).
+- Accuracy of data extraction (row count and sample verification).
+- Consistency of the rewritten content (tone and length).
 
-## Client Acquisition
+## 6. Pricing model  
+My labor rate is **$80 per hour**. A typical project that requires **10 hours** of my work results in a **$800** fee. The AI API cost for the same project is under **$0.10**, so the total invoice is effectively the labor charge.
 
-My outreach combines a simple landing page built in Webflow and a LinkedIn profile that highlights concrete results. I share case studies that show a 40% reduction in support tickets for a client after deploying my chatbot. I also attend virtual meetups focused on automation, where I demonstrate a live agent for 15 minutes and answer questions.
+## 7. Workflow summary  
+1. Clarify client requirements.  
+2. Select or create the appropriate agent.  
+3. Refine the prompt (≈2 hours).  
+4. Integrate with LangChain and external tools.  
+5. Run tests (≈30 minutes).  
+6. Deliver the final artifact and invoice.
 
-## Workflow and Time Management
+## Honest limitation  
+The main trade‑off is **API cost volatility**. While the per‑token expense is low today, any change in pricing or rate limits can affect profit margins. I mitigate this by monitoring the API bill weekly and adjusting the markup on my hourly rate accordingly.
 
-I allocate 6 hours each week to client communication, 8 hours to development, and 2 hours to quality assurance. This schedule lets me maintain a steady flow of projects without burnout. I use Todoist to break each project into 2‑hour tasks, and I review progress every Friday.
+---
 
-## Tools and Integrations
-
-- **OpenAI API** – model calls and token budgeting  
-- **LangChain** – agent orchestration  
-- **GitHub Copilot** – code suggestions  
-- **Docker** – containerized deployment  
-- **Stripe** – invoicing and payment processing  
-- **Notion** – test case repository and documentation  
-
-## The Honest Limitation
-
-The biggest trade‑off is the upfront investment in prompt engineering. Crafting a precise prompt can take 10–15 hours before the agent reliably performs the desired task, which reduces the billable hours I can claim in the short term. However, once the prompt is stable, the agent runs with minimal supervision, allowing me to take on more projects without proportional increases in effort.
-
-## Delivering Value
-
-When I hand over the completed agent, I include a short training video, a README that explains how to adjust parameters, and a support window of 30 days. Clients appreciate the clarity, and repeat business often follows.
-
-By focusing on a narrow niche, using a repeatable stack, and charging transparently, I have turned AI agents
+This guide captures the concrete steps, tools, and numbers I use to freelance with AI agents, offering a repeatable process that works regardless of when the article is read.
