@@ -32,25 +32,17 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Using AI for your finances? Tread with care - Livemint",
-    "until": 1797850434.3982105,
-    "started_by": "devto",
+    "topic": "Block Anthropic traffic from your websites",
+    "until": 1797852432.1417732,
+    "started_by": "nostr",
     "used_by": [
-      "devto",
-      "hashnode",
-      "pinterest",
-      "telegraph",
-      "wordpress",
-      "bluesky",
-      "medium",
-      "mastodon",
       "nostr",
       "buttondown",
       "telegram_channel"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-21 05:22",
+    "last_run": "2026-12-21 05:29",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -58,7 +50,6 @@
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
-    "higher-taxes-redistribution-of-wealth-only-viable-answer-to-": 1797743599.5479214,
     "clat-2027-results-face-backlash-over-alleged-ai-usage-wrong-": 1797745397.535206,
     "could-ai-job-cuts-slow-bengaluru-home-sales-here-s-how-it-wo": 1797747206.0954244,
     "tell-hn-opus-5-5-refuses-to-work-on-any-biology-adjacent-cod": 1797749024.3797574,
@@ -84,7 +75,8 @@
     "openai-halts-experimental-ai-after-agents-pursue-their-own-g": 1797820723.234255,
     "openai-shuts-down-experimental-model-after-agents-create-an-": 1797822982.3256588,
     "explained-openai-s-ai-agents-got-married-and-created-a-daugh": 1797825429.8276212,
-    "15-000-messages-600-000-parameter-model-openai-halts-ai-expe": 1797827215.9254239
+    "15-000-messages-600-000-parameter-model-openai-halts-ai-expe": 1797827215.9254239,
+    "using-ai-for-your-finances-tread-with-care-livemint": 1797830832.1376743
   },
   "content_bank_used": {
     "pinterest": [
