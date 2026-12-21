@@ -71,6 +71,8 @@ def load(name: str, fallback: str = "") -> str:
         text = evolved
     else:
         text = _read(os.path.join(SKILLS_DIR, name, "SKILL.md"))
+        if not text:
+            text = _read(os.path.join(SKILLS_DIR, "video-skills", name, "SKILL.md"))
     if not text:
         text = SEEDS.get(name, "")
     if not text and name == "humanizer":

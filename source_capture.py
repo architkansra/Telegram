@@ -180,6 +180,62 @@ def _flat_playlist_vods(url: str) -> list[dict]:
         return []
 
 
+def search_youtube(query: str, limit: int = VIDEOS_PER_SOURCE) -> list[dict]:
+    query = " ".join(str(query or "").split())[:120]
+    if not query:
+        return []
+    try:
+        import subprocess
+
+        proc = subprocess.run(
+            [
+                "yt-dlp",
+                "--flat-playlist",
+                "--print",
+                "%(id)s\t%(title)s\t%(upload_date)s\t%(url)s",
+                "--no-warnings",
+                f"ytsearch{limit}:{query}",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        if proc.returncode != 0:
+            return []
+        out = []
+        for line in proc.stdout.splitlines():
+            parts = line.split("\t")
+            if len(parts) < 4 or not parts[0]:
+                continue
+            title = html.unescape(parts[1]).strip()
+            if not title or title.lower() == "private video":
+                continue
+            video_id = parts[0]
+            if video_id == "NA":
+                continue
+            published = "" if parts[2] == "NA" else parts[2]
+            url = parts[3] if parts[3] and parts[3] != "NA" else f"https://www.youtube.com/watch?v={video_id}"
+            out.append({
+                "video_id": video_id,
+                "title": title,
+                "published": published,
+                "url": url,
+                "kind": "youtube",
+            })
+        return out[:limit]
+    except Exception:
+        return []
+
+
+def _youtube_search_candidates() -> list[dict]:
+    try:
+        import campaign_radar
+
+        return [camp for camp in campaign_radar.eligible_joined_campaigns() if not camp.get("sources")]
+    except Exception:
+        return []
+
+
 def _time_range(title: str) -> dict:
     match = re.search(r"\((\d{1,2}:\d{2}:\d{2})\s*-\s*(\d{1,2}:\d{2}:\d{2})\)", title or "")
     if not match:
@@ -386,6 +442,11 @@ async def _anything_instagram(url: str) -> tuple[list[dict], str]:
 
 
 async def run_once() -> dict:
+    try:
+        with open(STATE_PATH, encoding="utf-8") as handle:
+            previous_state = json.load(handle)
+    except Exception:
+        previous_state = {}
     seen = set()
     for entry in _load_jsonl(VIDEOS_PATH):
         seen.add(entry.get("video_id") or entry.get("url"))
@@ -523,11 +584,28 @@ async def run_once() -> dict:
                     add_ready(brand, url, vod)
                 continue
             add_other(brand, url, "manual", "manual")
+    search_count = 0
+    try:
+        search_cursor = int(previous_state.get("search_cursor") or 0)
+    except (TypeError, ValueError):
+        search_cursor = 0
+    candidates = _youtube_search_candidates()
+    if candidates:
+        camp = candidates[search_cursor % len(candidates)]
+        query = " ".join(str(camp.get("brand") or camp.get("title") or "").split())[:120]
+        if query and query != "?":
+            brand = str(camp.get("brand") or query)
+            for vid in search_youtube(query):
+                add_ready(brand, f"ytsearch:{query}", vid)
+            search_count = 1
+            search_cursor += 1
     state = {
         "last_run": _now(),
         "sources": source_count,
         "new_videos": new,
         "per_kind": per_kind,
+        "searches": search_count,
+        "search_cursor": search_cursor,
     }
     try:
         os.makedirs(STATE_DIR, exist_ok=True)
@@ -535,7 +613,7 @@ async def run_once() -> dict:
             json.dump(state, handle)
     except OSError:
         pass
-    _record(f"{source_count} sources, {new} naye videos ready, kind={per_kind}")
+    _record(f"{source_count} sources, {new} naye videos ready, kind={per_kind}, searches={search_count}")
     return state
 
 

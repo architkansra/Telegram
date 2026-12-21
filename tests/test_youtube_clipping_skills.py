@@ -1,0 +1,111 @@
+import asyncio
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import clip_pipeline
+import skill_loader
+import source_capture
+
+
+class FakeAsyncClient:
+    def __init__(self, *args, **kwargs):
+        pass
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *args):
+        return False
+
+
+class YoutubeClippingSkillsTest(unittest.TestCase):
+    def test_video_skills_are_loadable(self):
+        skills_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "skills"))
+        sources = {
+            "youtube-search-downloader": "https://github.com/calvintvu/youtube-search-downloader",
+            "youtube-search-app": "https://github.com/Z-42/youtube-search-app",
+            "yt-dlp": "https://github.com/yt-dlp/yt-dlp",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(skill_loader, "STATE_DIR", tmp), patch.object(skill_loader, "SKILLS_DIR", skills_dir):
+                skill_loader._cache.clear()
+                self.addCleanup(skill_loader._cache.clear)
+                for name, source in sources.items():
+                    self.assertIn(source, skill_loader.load(name))
+
+    def test_search_youtube_parses_and_limits_results(self):
+        output = (
+            "abc12345678\tTest &amp; Video\t20260101\thttps://www.youtube.com/watch?v=abc12345678\n"
+            "private12345	private video\t20260101\t\n"
+            "def12345678\tSecond Video\tNA\tNA\n"
+        )
+        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, stdout=output, stderr="")) as run:
+            results = source_capture.search_youtube("  Test   Brand  ", limit=2)
+        self.assertEqual(len(results), 2)
+        self.assertEqual(results[0]["title"], "Test & Video")
+        self.assertEqual(results[1]["url"], "https://www.youtube.com/watch?v=def12345678")
+        self.assertEqual(results[1]["published"], "")
+        self.assertIn("ytsearch2:Test Brand", run.call_args.args[0])
+
+    def test_search_candidates_skip_campaigns_with_sources(self):
+        fake_campaign_radar = SimpleNamespace(
+            eligible_joined_campaigns=lambda: [
+                {"brand": "No Source", "sources": []},
+                {"brand": "Has Source", "sources": ["https://example.com/video"]},
+            ]
+        )
+        with patch.dict(sys.modules, {"campaign_radar": fake_campaign_radar}):
+            candidates = source_capture._youtube_search_candidates()
+        self.assertEqual([camp["brand"] for camp in candidates], ["No Source"])
+
+    def test_search_result_flows_into_clip_targets(self):
+        camp = {"brand": "Test Brand", "title": "Campaign", "sources": []}
+        search_result = {
+            "video_id": "abc12345678",
+            "title": "Test Brand video",
+            "published": "20260101",
+            "url": "https://www.youtube.com/watch?v=abc12345678",
+            "kind": "youtube",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            videos_path = os.path.join(tmp, "videos.jsonl")
+            state_path = os.path.join(tmp, "state.json")
+            with (
+                patch.object(source_capture, "STATE_DIR", tmp),
+                patch.object(source_capture, "VIDEOS_PATH", videos_path),
+                patch.object(source_capture, "STATE_PATH", state_path),
+                patch.object(source_capture, "RULES_DIR", os.path.join(tmp, "rules")),
+                patch.object(source_capture, "_campaign_sources", return_value=[]),
+                patch.object(source_capture, "_campaign_twitch_handles", return_value=[]),
+                patch.object(source_capture, "_youtube_search_candidates", return_value=[camp]),
+                patch.object(source_capture, "search_youtube", return_value=[search_result]) as search,
+                patch.object(source_capture, "_record"),
+                patch("httpx.AsyncClient", FakeAsyncClient),
+            ):
+                state = asyncio.run(source_capture.run_once())
+                self.assertEqual(state["searches"], 1)
+                self.assertEqual(state["new_videos"], 1)
+                self.assertEqual(state["search_cursor"], 1)
+                search.assert_called_once_with("Test Brand")
+                with open(videos_path, encoding="utf-8") as handle:
+                    entries = [json.loads(line) for line in handle if line.strip()]
+                self.assertEqual(entries[0]["campaign"], "Test Brand")
+                self.assertEqual(entries[0]["source"], "ytsearch:Test Brand")
+                with (
+                    patch("campaign_radar.eligible_joined_campaigns", return_value=[camp]),
+                    patch.object(clip_pipeline, "STATE_DIR", os.path.join(tmp, "clip_state")),
+                    patch.object(clip_pipeline, "MANIFEST_PATH", os.path.join(tmp, "clip_state", "manifest.jsonl")),
+                ):
+                    targets = clip_pipeline.targets()
+                self.assertEqual(len(targets), 1)
+                self.assertEqual(targets[0]["video"]["video_id"], "abc12345678")
+
+
+if __name__ == "__main__":
+    unittest.main()
