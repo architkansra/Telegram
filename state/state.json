@@ -50,7 +50,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-21 03:11",
+    "last_run": "2026-12-21 03:19",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -58,7 +58,6 @@
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
-    "his-stunning-exam-results-sparked-suspicions-of-ai-cheating-": 1797735114.0238671,
     "mit-no-claude-license-mitnc-1-0": 1797736923.3846455,
     "ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb": 1797738744.9782805,
     "with-ai-i-see-a-golden-age-of-entrepreneurship-for-india-kan": 1797740558.6454172,
@@ -85,7 +84,8 @@
     "anthropic-to-block-claude-from-being-used-to-pretrain-new-ai": 1797807168.8960578,
     "how-accurate-were-our-2026-ai-predictions-forbes": 1797809002.3027587,
     "nine-predictions-for-2027-from-a-generative-ai-realist-marcu": 1797810798.6124606,
-    "openai-halts-experimental-ai-after-agents-pursue-their-own-g": 1797820723.234255
+    "openai-halts-experimental-ai-after-agents-pursue-their-own-g": 1797820723.234255,
+    "openai-shuts-down-experimental-model-after-agents-create-an-": 1797822982.3256588
   },
   "content_bank_used": {
     "pinterest": [
