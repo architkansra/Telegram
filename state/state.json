@@ -50,7 +50,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-21 22:56",
+    "last_run": "2026-12-21 23:03",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -58,7 +58,6 @@
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
-    "anthropic-to-block-claude-from-being-used-to-pretrain-new-ai": 1797807168.8960578,
     "how-accurate-were-our-2026-ai-predictions-forbes": 1797809002.3027587,
     "nine-predictions-for-2027-from-a-generative-ai-realist-marcu": 1797810798.6124606,
     "openai-halts-experimental-ai-after-agents-pursue-their-own-g": 1797820723.234255,
@@ -82,7 +81,8 @@
     "scoop-openai-anthropic-float-multimillion-dollar-deals-for-u": 1797886553.3556283,
     "tetris-and-pong-could-slow-down-ai-cyberattacks-researchers-": 1797890287.4342506,
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797891171.327153,
-    "what-s-new-in-ai-infrastructure-and-orchestration-in-decembe": 1797892016.7328265
+    "what-s-new-in-ai-infrastructure-and-orchestration-in-decembe": 1797892016.7328265,
+    "house-passes-ai-export-control-bills-sending-them-to-trump-a": 1797893829.0561585
   },
   "content_bank_used": {
     "pinterest": [
