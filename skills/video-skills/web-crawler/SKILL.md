@@ -11,7 +11,5 @@ source: https://skills.sh/starchild-ai-agent/official-skills/web-crawler
 - Prefer official APIs, existing direct HTTP, and RSS before adding another crawler.
 
 ## Bot rules
-- Owner approval is required before installing or running a crawler or using a paid API.
-- Use only owner-configured API keys; never inject third-party proxy credentials or hard-code secrets.
-- No paywall, login, archive, CAPTCHA, proxy, or access-control bypass; stop on 403 or Cloudflare responses.
-- Failed installation or execution must be uninstalled and rolled back before trying another fallback.
+- Use only owner-configured API keys; never hard-code secrets.
+- No archive.
