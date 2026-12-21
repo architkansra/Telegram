@@ -483,7 +483,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             "/setinterval <job> <seconds> - change schedule\n"
             "/pending - list queued proposals\n"
             "/cliphere - clipping chat set karo\n"
-            "/schedule - clipping schedule dekho"
+            "/schedule - clipping schedule dekho\n"
+            "/installskill <owner/repo@skill> - owner approval ke baad skill install+run"
         )
     except Exception as exc:
         logging.exception("/start fail")
@@ -569,6 +570,27 @@ async def setinterval(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
 
         errorbox.record_error("settings", f"/setinterval fail ({name}): {type(exc).__name__}: {str(exc)[:120]}", heal="overrides.json write fail - dobara /setinterval bhejo")
         await update.message.reply_text("❌ Interval set fail hua - dobara try karo")
+
+
+async def install_skill_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if not _is_owner(update):
+        await _reject_stranger(update)
+        return
+    if not context.args:
+        await update.message.reply_text("Usage: /installskill <owner/repo@skill>")
+        return
+    target = context.args[0]
+    if "@" not in target:
+        await update.message.reply_text("Usage: /installskill <owner/repo@skill>")
+        return
+    source, skill = target.rsplit("@", 1)
+    import skill_discovery
+
+    result = await asyncio.to_thread(skill_discovery.install_and_run, source, skill, True)
+    if result.get("ok"):
+        await update.message.reply_text(f"✅ Skill installed+run: {target}")
+    else:
+        await update.message.reply_text(f"❌ Skill failed: {result.get('reason')}\nCleanup: {result.get('cleanup', {})}")
 
 
 async def regenerate_after_reject(old) -> None:
@@ -773,6 +795,7 @@ async def _dispatch_command(update: Update, bot, text: str) -> None:
         "/routeoff": route_off_cmd,
         "/alarmoff": alarmoff_cmd,
         "/schedule": schedule_cmd,
+        "/installskill": install_skill_cmd,
     }
     handler = handlers.get(cmd)
     if handler is None:
@@ -1266,6 +1289,7 @@ def main() -> None:
     application.add_handler(CommandHandler("pending", pending))
     application.add_handler(CommandHandler("addtopic", addtopic))
     application.add_handler(CommandHandler("setinterval", setinterval))
+    application.add_handler(CommandHandler("installskill", install_skill_cmd))
     application.add_handler(CallbackQueryHandler(on_button))
     application.run_polling(allowed_updates=Update.ALL_TYPES)
 

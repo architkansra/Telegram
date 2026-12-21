@@ -191,19 +191,63 @@ class YoutubeClippingSkillsTest(unittest.TestCase):
         self.assertEqual(first[0]["url"], "https://skills.sh/vercel-labs/agent-skills/ffmpeg-help")
         get.assert_called_once_with(skill_discovery.SEARCH_URL, params={"q": "ffmpeg cut fail"}, timeout=15)
 
-    def test_record_candidates_saves_discovery_event(self):
-        candidates = [{"name": "ffmpeg-help", "url": "https://skills.sh/example/ffmpeg-help"}]
+    def test_record_candidates_saves_discovery_event_and_sends_clip_message(self):
+        candidates = [{
+            "name": "ffmpeg-help",
+            "source": "example/skills",
+            "url": "https://skills.sh/example/skills/ffmpeg-help",
+        }]
         with (
             patch.object(skill_discovery, "find_skills", return_value=candidates),
             patch("errorbox.record_event") as event,
+            patch("router.send_lane") as send_lane,
         ):
             result = skill_discovery.record_candidates("ffmpeg cut fail", work="clip_pipeline")
         self.assertEqual(result, candidates)
         event.assert_called_once_with(
             "skill_discovery",
             "clip_pipeline",
-            "ffmpeg-help https://skills.sh/example/ffmpeg-help",
+            "ffmpeg-help https://skills.sh/example/skills/ffmpeg-help",
         )
+        send_lane.assert_called_once()
+        self.assertEqual(send_lane.call_args.args[0], "clips")
+        self.assertIn("/installskill example/skills@ffmpeg-help", send_lane.call_args.args[1])
+
+    def test_install_requires_explicit_approval(self):
+        with patch("subprocess.run") as run:
+            result = skill_discovery.install_and_run("example/skills", "ffmpeg-help", False)
+        self.assertEqual(result["reason"], "approval_required")
+        run.assert_not_called()
+
+    def test_install_failure_uninstalls_skill(self):
+        with patch("subprocess.run") as run:
+            run.side_effect = [
+                subprocess.CompletedProcess([], 1, stdout="", stderr="fail"),
+                subprocess.CompletedProcess([], 0, stdout="", stderr=""),
+            ]
+            result = skill_discovery.install_and_run("example/skills", "ffmpeg-help", True)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["reason"], "install_failed")
+        self.assertTrue(result["cleanup"]["ok"])
+        self.assertEqual(run.call_args_list[1].args[0][:4], ["npx", "skills", "remove", "example/skills"])
+
+    def test_run_failure_uninstalls_skill(self):
+        with patch("subprocess.run") as run:
+            run.side_effect = [
+                subprocess.CompletedProcess([], 0, stdout="", stderr=""),
+                subprocess.CompletedProcess([], 1, stdout="", stderr="fail"),
+                subprocess.CompletedProcess([], 0, stdout="", stderr=""),
+            ]
+            result = skill_discovery.install_and_run("example/skills", "ffmpeg-help", True)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["reason"], "run_failed")
+        self.assertTrue(result["cleanup"]["ok"])
+
+    def test_finish_skill_uninstalls_on_unsuccessful_task(self):
+        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, stdout="", stderr="")) as run:
+            result = skill_discovery.finish_skill("example/skills", "ffmpeg-help", False)
+        self.assertTrue(result["uninstalled"]["ok"])
+        run.assert_called_once()
 
     def test_clip_failure_hook_requests_skill_discovery(self):
         with patch("skill_discovery.record_candidates") as record:

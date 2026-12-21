@@ -14,6 +14,7 @@ source: https://github.com/vercel-labs/skills
 
 ## Bot rules
 - Discovery is read-only and must not install or execute anything automatically.
-- Owner approval is required before `add` or `use`.
+- Owner approval is required before `add` or `use`; the bot command is `/installskill <owner/repo@skill>`.
 - Review the skill source, instructions, and permissions before approval.
+- If installation, loading, or the resulting workflow fails, uninstall the skill immediately.
 - Never use a discovered skill to bypass access controls, anti-bot protections, or platform rules.
