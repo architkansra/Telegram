@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 import clip_pipeline
 import skill_loader
@@ -31,6 +31,9 @@ class YoutubeClippingSkillsTest(unittest.TestCase):
             "youtube-search-downloader": "https://github.com/calvintvu/youtube-search-downloader",
             "youtube-search-app": "https://github.com/Z-42/youtube-search-app",
             "yt-dlp": "https://github.com/yt-dlp/yt-dlp",
+            "api-anything": "https://github.com/goodnight000/api-anything",
+            "obscura": "https://github.com/h4ckf0r0day/obscura",
+            "reverse-api-engineer": "https://github.com/kalil0321/reverse-api-engineer",
         }
         with tempfile.TemporaryDirectory() as tmp:
             with patch.object(skill_loader, "STATE_DIR", tmp), patch.object(skill_loader, "SKILLS_DIR", skills_dir):
@@ -52,6 +55,27 @@ class YoutubeClippingSkillsTest(unittest.TestCase):
         self.assertEqual(results[1]["url"], "https://www.youtube.com/watch?v=def12345678")
         self.assertEqual(results[1]["published"], "")
         self.assertIn("ytsearch2:Test Brand", run.call_args.args[0])
+
+    def test_api_anything_fallback_parses_youtube_results(self):
+        response = {
+            "ok": True,
+            "data": [
+                {"id": "abc12345678", "title": "Fallback Video", "channel": "Test Channel"},
+                {"id": "private12345", "title": "private video", "channel": "Test Channel"},
+            ],
+        }
+        with patch("anything_api.call", new=AsyncMock(return_value=response)) as call:
+            results = asyncio.run(source_capture.search_youtube_api_anything("Test Brand"))
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]["video_id"], "abc12345678")
+        self.assertEqual(results[0]["url"], "https://www.youtube.com/watch?v=abc12345678")
+        call.assert_awaited_once_with(
+            "youtube",
+            "search",
+            {"q": "Test Brand"},
+            fields="id,title,channel",
+            timeout=45,
+        )
 
     def test_search_candidates_skip_campaigns_with_sources(self):
         fake_campaign_radar = SimpleNamespace(
@@ -105,6 +129,32 @@ class YoutubeClippingSkillsTest(unittest.TestCase):
                     targets = clip_pipeline.targets()
                 self.assertEqual(len(targets), 1)
                 self.assertEqual(targets[0]["video"]["video_id"], "abc12345678")
+
+    def test_run_once_uses_api_anything_when_yt_dlp_fails(self):
+        camp = {"brand": "Test Brand", "title": "Campaign", "sources": []}
+        search_result = {
+            "video_id": "abc12345678",
+            "title": "Fallback Video",
+            "url": "https://www.youtube.com/watch?v=abc12345678",
+            "kind": "youtube",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            with (
+                patch.object(source_capture, "STATE_DIR", tmp),
+                patch.object(source_capture, "VIDEOS_PATH", os.path.join(tmp, "videos.jsonl")),
+                patch.object(source_capture, "STATE_PATH", os.path.join(tmp, "state.json")),
+                patch.object(source_capture, "RULES_DIR", os.path.join(tmp, "rules")),
+                patch.object(source_capture, "_campaign_sources", return_value=[]),
+                patch.object(source_capture, "_campaign_twitch_handles", return_value=[]),
+                patch.object(source_capture, "_youtube_search_candidates", return_value=[camp]),
+                patch.object(source_capture, "search_youtube", return_value=[]),
+                patch.object(source_capture, "search_youtube_api_anything", new=AsyncMock(return_value=[search_result])) as fallback,
+                patch.object(source_capture, "_record"),
+                patch("httpx.AsyncClient", FakeAsyncClient),
+            ):
+                state = asyncio.run(source_capture.run_once())
+            self.assertEqual(state["new_videos"], 1)
+            fallback.assert_awaited_once_with("Test Brand")
 
 
 if __name__ == "__main__":

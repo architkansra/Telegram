@@ -227,6 +227,40 @@ def search_youtube(query: str, limit: int = VIDEOS_PER_SOURCE) -> list[dict]:
         return []
 
 
+async def search_youtube_api_anything(query: str, limit: int = VIDEOS_PER_SOURCE) -> list[dict]:
+    query = " ".join(str(query or "").split())[:120]
+    if not query:
+        return []
+    try:
+        import anything_api
+
+        res = await anything_api.call(
+            "youtube",
+            "search",
+            {"q": query},
+            fields="id,title,channel",
+            timeout=45,
+        )
+        if not res.get("ok"):
+            return []
+        out = []
+        for row in res.get("data") or []:
+            video_id = str((row or {}).get("id") or "")
+            title = str((row or {}).get("title") or "").strip()
+            if not video_id or not title or title.lower() == "private video":
+                continue
+            out.append({
+                "video_id": video_id,
+                "title": title,
+                "published": "",
+                "url": f"https://www.youtube.com/watch?v={video_id}",
+                "kind": "youtube",
+            })
+        return out[:limit]
+    except Exception:
+        return []
+
+
 def _youtube_search_candidates() -> list[dict]:
     try:
         import campaign_radar
@@ -595,7 +629,10 @@ async def run_once() -> dict:
         query = " ".join(str(camp.get("brand") or camp.get("title") or "").split())[:120]
         if query and query != "?":
             brand = str(camp.get("brand") or query)
-            for vid in search_youtube(query):
+            videos = search_youtube(query)
+            if not videos:
+                videos = await search_youtube_api_anything(query)
+            for vid in videos:
                 add_ready(brand, f"ytsearch:{query}", vid)
             search_count = 1
             search_cursor += 1
