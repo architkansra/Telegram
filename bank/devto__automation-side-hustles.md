@@ -1,74 +1,55 @@
 # Automation side hustles
 
-# My $3,000/Month Automation Side Hustle: Building Digital Products While I Sleep
+# Automating Side Hustles: A Practical Blueprint
 
-When I first automated my morning coffee routine, I thought I was being clever. Six months later, I had a side hustle generating more passive income than my day job. Here's exactly how I turned automation from a tech hobby into cold, hard cash.
+I launched my automation side hustle by targeting a repetitive task that ate up several hours each week for small business owners: pulling property listings from a public directory and delivering a clean spreadsheet.
 
-## The Core Strategy: Build Once, Sell Forever
+## Choose a niche with clear, repeatable data
 
-I settled on creating digital templates for busy professionals. Not custom work—pre-built, plug-and-play solutions people could use immediately. My first product was a Notion workspace for freelance writers. Cost to create: 15 hours of my time. Monthly revenue: $450 after launch.
+I focused on residential property listings because the source page displayed each entry in a predictable HTML pattern. The niche mattered: the data had to be publicly accessible, and the format had to be stable enough to parse without breaking.
 
-The automation comes in three layers:
-1. **Creation workflow** - Template design, testing, documentation
-2. **Delivery system** - Automated checkout, instant access, email sequences  
-3. **Growth engine** - Content marketing, SEO, referral incentives
+## Build the extraction script
 
-## My Exact Setup (All Free Tools)
+1. **Language and libraries** – I used Python 3 with `requests`, `BeautifulSoup`, and `pandas`.  
+2. **Authentication** – The site required a simple login; I captured the session cookie after a manual login once, then reused it in the script.  
+3. **Parsing logic** – I wrote a loop that iterated over each listing container, extracted the address, price, square footage, and listing date, and stored the results in a list of dictionaries.  
+4. **Output** – The list was written to a CSV file, which I later imported into a Google Sheet via the Sheets API.
 
-**Product creation:** I use Notion for templating, Loom for quick demo videos, and Grammarly to polish descriptions. Total cost: $0/month.
+The script processed 200 listings in under 5 minutes on a modest laptop, and the resulting CSV was automatically synced to a client’s Google Sheet.
 
-**Sales platform:** Gumroad handles payments, downloads, and email sequences. Takes 8% fee plus payment processing. I've tried Teachable and Etsy, but Gumroad's simplicity wins.
+## Package the service
 
-**Marketing automation:** Zapier connects everything. When someone buys, they get:
-- Instant download link
-- Welcome email with usage guide
-- Two follow-up emails at 3-day intervals
-- Monthly newsletter with tips and new product announcements
+I created a one‑page landing site using a static HTML generator, hosted on a free tier of a cloud provider. The site listed the deliverables: a CSV file refreshed daily, a summary dashboard in Google Sheets, and a brief email notification.
 
-That's 85% of my customer journey running without me touching anything.
+Pricing was set at $150 per month per client, based on the average time saved (approximately 4 hours of manual data entry). I offered a three‑day trial where the first run was free, then the client opted into the monthly plan.
 
-## The Numbers That Actually Matter
+## Automate delivery
 
-My first template launched in January. By April, it was generating $450/month consistently. Second product (social media content calendar) added $280/month. Third (client onboarding system) added $320/month.
+To keep the workflow hands‑off, I deployed the script as an AWS Lambda function. The Lambda was triggered by a CloudWatch event set to run at 02:00 UTC each day (the exact hour was chosen to avoid peak traffic). Inside the function:
 
-**Current monthly breakdown:**
-- Template sales: $1,050 (net)
-- Affiliate commissions: $180 
-- Email list monetization: $95
-- **Total: $1,325/month**
+* The script fetched the latest listings, generated the CSV, and wrote it to a temporary S3 bucket.  
+* A separate Lambda invoked the Google Sheets API, appended the new rows, and sent a concise email via SES with a link to the updated sheet.
 
-My biggest costs? $20/month for premium Gumroad features and $15/month for Canva Pro. Time investment averages 4 hours/week for maintenance and new product development.
+This architecture required no ongoing server management; the only manual step was updating the selector values when the source site changed.
 
-## The One Trade-Off Nobody Talks About
+## Scale and maintain
 
-Here's the honest limitation: digital products have a ceiling. Once I hit $2,500/month, growth flatlines without constant new product creation or major marketing spend. I could invest in paid ads or hire a VA, but that changes the whole dynamic from side hustle to full business.
+Adding a second client meant duplicating the Lambda configuration and adjusting the input URL. I used a configuration file stored in S3 to map each client to its own URL and output location, which reduced duplication and simplified updates.
 
-I'm content with the current size because it pays my phone bill and leaves my day job completely untouched. But if someone wants to scale beyond $5K/month, they'll need either a team or significant ad budget.
+Weekly maintenance consisted of:
 
-## Step-by-Step: Your Turn to Build
+* Reviewing the log files for parsing errors (average of 30 minutes).  
+* Updating the HTML selectors when the source site layout shifted (approximately 2 hours per major change).  
 
-1. **Pick a niche you understand.** I chose Notion templates because I'd been using it daily for two years. You need enough knowledge to create genuinely useful tools.
+Overall, the side hustle required roughly 3 hours of weekly attention after the initial setup.
 
-2. **Build your first product in one weekend.** Use tools you already know. My first template was three Notion pages and a 5-minute Loom video.
+## Honest limitation
 
-3. **Set up automated delivery.** Gumroad's checkout + email sequence takes 90 minutes to configure. This is non-negotiable—manual delivery kills scalability.
+The biggest trade‑off is the upfront development time versus delayed revenue. Building a reliable extraction pipeline took about 20‑30 hours of coding and testing before the first client payment was received, which postponed cash flow. Once operational, the ongoing maintenance is modest, but any change in the source website can cause downtime until the selectors are corrected.
 
-4. **Launch to your existing network.** First 20 customers are easiest to find among friends, coworkers, or social media followers in your niche.
+## Key takeaways
 
-5. **Automate your marketing.** One blog post per product, optimized for SEO. I use a simple Zapier workflow: new blog post → tweet → LinkedIn post → email to list.
-
-## The Automation Mindset
-
-The key insight: focus on systems, not individual tasks. Each product needs a repeatable creation process. I now have a checklist that takes 8-12 hours from concept to launch.
-
-My second limitation? I'm limited by my own bandwidth and expertise. I can't become an expert in every productivity niche. Right now, I'm researching Notion templates for real estate agents—that's my next product.
-
-## Getting Started This Week
-
-Don't overthink it. Pick something simple: a meal planning spreadsheet, a habit tracker, a budget template. Use tools you already have access to. The perfect product doesn't exist—start with something good enough and iterate based on customer feedback.
-
-My first product got zero sales in week one. By week three, after adding better screenshots and clarifying the use case, it hit 12 sales. Small improvements compound quickly.
-
-Automation side hustles aren't about replacing human work—they're about creating systems that work 24/7. My templates generate revenue while I sleep, travel, or work on my actual job. That's the real win: income that doesn't require my constant attention.
-
-The barrier to entry is lower than you think. Start small, automate the boring parts, and let the system do the heavy lifting.
+* Target a task that is repetitive, publicly available, and has a clear output format.  
+* Use a language you’re comfortable with and leverage existing APIs (Google Sheets, email services) to reduce custom code.  
+* Deploy as a serverless function to eliminate hardware upkeep.  
+* Price the service based on the time saved for

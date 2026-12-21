@@ -1,35 +1,58 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# Freelancing with AI Agents: My Actual Workflow
 
-## Introduction  
-I have built a sustainable freelance practice by pairing my expertise with AI agents that handle repetitive tasks, generate drafts, and run simple analyses. The workflow feels like an extension of my own skill set, allowing me to take on more clients without sacrificing quality.
+I started using AI agents to handle the parts of freelancing I dislike: writing proposals, summarizing client calls, and chasing unpaid invoices. I did not build a custom platform. I connected off-the-shelf tools, wrote explicit rules for when a human must intervene, and kept my direct client relationships intact.
 
-## Choosing the Right Agent  
-I start by mapping the tasks that consume the most time. For example, I needed a tool that could:  
+## What I mean by "agent"
 
-- Summarize long PDFs (using **LangChain** with the **OpenAI** summarization model)  
-- Generate SEO‑optimized blog outlines (using **Promptify** with a custom prompt library)  
-- Conduct basic data cleaning (using **Python** scripts that call the **Claude** API)  
+In my setup, an agent is an LLM with access to tools and a defined goal. It can read an email, search my project notes, draft a response, and log the output—without me clicking through every step. I still review everything before it reaches a client.
 
-I test each agent on a small sample before committing. The **OpenAI** model handles about 15 requests per minute on my current plan, which translates to roughly 200 requests per day with a modest budget.
+## My stack
 
-## Setting Up the Workflow  
-My typical pipeline looks like this:  
+- **n8n** for workflow automation and scheduling
+- **Make** for connecting form submissions, email, and my calendar
+- **Perplexity** for background research on prospective clients
+- **Claude** for drafting proposals and call summaries
+- **Google Sheets** as a lightweight project database
+- **Stripe** for invoicing, triggered by agent-drafted reminders
 
-1. **Trigger** – a client email lands in my **Gmail** inbox. I use **Zapier** to watch the inbox and automatically create a new **Notion** page.  
-2. **Data Extraction** – a **Make.com** scenario pulls the email body, extracts key details, and stores them in a structured JSON file.  
-3. **Content Generation** – the JSON is fed to a **LangChain** chain that calls the **OpenAI** API to draft a response or outline.  
-4. **Review** – I open the draft in **Notion**, edit for tone, and add any client‑specific nuances.  
-5. **Delivery** – the final version is sent back via **Gmail** using a Zapier “send email” action.  
+I run three active agent workflows. Each one handles a specific, repeatable task that used to eat my billable hours.
 
-Each step is logged in **Google Sheets**, where I track the number of tasks completed, average turnaround time, and revenue per client. In a typical month, I process around 180 client requests, with an average turnaround of 4 hours from receipt to delivery.
+## Step 1: Lead qualification and first reply
 
-## Pricing and Packages  
-I price my services based on the complexity of the AI‑augmented workflow. A basic package, which includes email triage, outline generation, and a final draft, is $150 per client. For clients that require data cleaning and deeper analysis, I add a $75 surcharge per hour of AI‑assisted work. This structure lets me scale without overcommitting my own time.
+When someone submits my contact form, Make captures the details and sends them to an agent. The agent reads the brief, checks it against my written criteria (minimum budget, realistic timeline, tech stack I actually know), and assigns a fit score from 1 to 10. It then drafts a short reply:
 
-## Limitation and Trade‑off  
-The biggest limitation I have encountered is the need for human judgment when nuanced tone or cultural context matters. While AI can produce polished prose, it sometimes misses subtle cues that a seasoned writer would catch. To compensate, I allocate roughly 20 % of each project’s time to manual refinement, which reduces overall efficiency but preserves client satisfaction.
+- Score 8–10: Invite to book a discovery call.
+- Score 5–7: Ask clarifying questions before scheduling.
+- Score below 5: Polite decline with a referral suggestion.
 
-## Conclusion  
-Freelancing with AI agents has turned what once felt like a bottleneck into a streamlined engine. By selecting the right models, wiring them through automation platforms, and pricing transparently, I can deliver high‑quality work faster than I could alone. The trade‑off is the extra manual polish required for tasks where human intuition remains irreplaceable, but the gain in capacity and consistency makes it worthwhile.
+I review the draft and hit send. This cut my intake time from roughly 45 minutes per lead to about five minutes. I still write every final message myself; the agent only prepares the first version.
+
+## Step 2: Proposal drafting
+
+After a discovery call, I paste my rough notes and the client's stated goals into a second agent workflow. The agent:
+
+1. Pulls my standard pricing table from a Google Sheet.
+2. Structures a proposal with scope, deliverables, timeline, and payment terms.
+3. Flags anything in my notes that contradicts a previous client statement (for example, if they said "two weeks" during the call but "one month" in the email).
+
+I spend 10 to 15 minutes editing the output, then send it as a PDF. Before I used this step, a proposal took me two hours. Now it takes under 20 minutes, and I have sent roughly 40 proposals this way with no client complaints about the format.
+
+## Step 3: Weekly status drafts
+
+For ongoing projects, I maintain a private project board where I log daily progress. Every Friday, an agent reads the week's entries and drafts a status email for the client:
+
+- What was completed
+- What is blocked
+- What is planned for next week
+
+I read the draft, adjust the tone, and send it. Clients receive consistent updates, and I spend less than five minutes per client per week on status communication.
+
+## Step 4: Invoice reminders
+
+My fourth agent watches my Stripe dashboard and Google Sheet of due dates. When an invoice is three days overdue, the agent drafts a reminder email with the invoice link attached. At seven days overdue, it drafts a firmer note and pauses new work on that project until I confirm payment. I approve each reminder before it goes out. This removed the awkwardness of asking for money and reduced my average payment delay from about 12 days to five.
+
+## One honest limitation
+
+Agents are confident when they should be uncertain. Once, an agent summarized a client
