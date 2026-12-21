@@ -1,5 +1,3 @@
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Ericsson expands Cloud and AI Infrastructure Solut", "ts": "2026-12-21T16:47:39Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Ericsson expands Cloud and AI Infrastructure Solut", "ts": "2026-12-21T16:47:49Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Ericsson expands Cloud and AI Infrastructure Solut", "ts": "2026-12-21T16:48:09Z"}
 {"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Ericsson expands Cloud and AI Infrastructure Solut", "ts": "2026-12-21T16:48:19Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Ericsson expands Cloud and AI Infrastructure Solut", "ts": "2026-12-21T16:48:39Z"}
@@ -398,3 +396,5 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:38:50Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: OpenAI’s AI agents were told to optimize chips. Th", "ts": "2026-12-21T18:39:00Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T18:39:20Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 1/6", "ts": "2026-12-21T18:46:03Z"}
+{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 2/6", "ts": "2026-12-21T18:46:04Z"}
