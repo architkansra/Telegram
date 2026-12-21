@@ -11,7 +11,5 @@ source: https://skills.sh/feiskyer/video-skills/download-video
 - Download only owner-approved public sections for clipping.
 
 ## Bot rules
-- Reuse existing yt-dlp and ffmpeg dependencies; owner approval is required before installing requirements or running the skill.
-- Public read-only access only; no cookies, login, proxies, IP rotation, or access-control bypass.
-- Prefer `universal-video` for metadata and `yt-dlp` for bounded clipping.
-- Stop on unsupported domains, platform blocks, or compliance concerns, and roll back failed installations.
+- Prefer `universal-video` for metadata.
+- Stop on unsupported domains.
