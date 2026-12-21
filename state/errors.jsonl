@@ -1,9 +1,3 @@
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (2951636176): ERROR: You have requested downloading the video partially, but ffmpeg is not installed. Aborting\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T04:11:50Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (2951558522): ERROR: You have requested downloading the video partially, but ffmpeg is not installed. Aborting\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T04:11:51Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (2951606311): ERROR: You have requested downloading the video partially, but ffmpeg is not installed. Aborting\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T04:11:52Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (35S7CRl1y4U): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T04:11:53Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (spLWTB69H7U): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T04:11:54Z"}
-{"type": "error", "work": "clip_pipeline", "detail": "download fail (-d1YsaQJBNU): //github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T04:11:56Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (7674748691110038815): ERROR: You have requested downloading the video partially, but ffmpeg is not installed. Aborting\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T04:11:57Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (7683301790573399309): ERROR: You have requested downloading the video partially, but ffmpeg is not installed. Aborting\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T04:11:58Z"}
 {"type": "error", "work": "clip_pipeline", "detail": "download fail (7686923762394025230): ERROR: You have requested downloading the video partially, but ffmpeg is not installed. Aborting\n", "heal": "agle cycle me dobara try hoga", "ts": "2026-12-20T04:11:59Z"}
@@ -398,3 +392,9 @@
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 4)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T16:17:18Z"}
 {"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-21T16:59:31Z"}
 {"type": "error", "work": "brain", "detail": "kilo: ReadTimeout", "heal": "", "ts": "2026-12-21T17:06:07Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 5)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T17:46:10Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 6)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T17:48:09Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 7)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T17:50:30Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 8)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T17:51:10Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 9)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T17:52:35Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 10)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T17:54:01Z"}
