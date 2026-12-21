@@ -1,58 +1,31 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents: My Actual Workflow
+# Freelancing with AI Agents
 
-I started using AI agents to handle the parts of freelancing I dislike: writing proposals, summarizing client calls, and chasing unpaid invoices. I did not build a custom platform. I connected off-the-shelf tools, wrote explicit rules for when a human must intervene, and kept my direct client relationships intact.
+## Introduction  
 
-## What I mean by "agent"
+I have been offering AI‑augmented services to freelance clients for several years. The core idea is simple: use an autonomous agent to handle repetitive tasks, freeing me to focus on higher‑value work such as strategy, creative direction, and client communication. The model works the same whether the client is a solo entrepreneur or a small agency.
 
-In my setup, an agent is an LLM with access to tools and a defined goal. It can read an email, search my project notes, draft a response, and log the output—without me clicking through every step. I still review everything before it reaches a client.
+## Choosing the Right Agent  
 
-## My stack
+The first decision is which agent to employ. I experimented with off‑the‑shelf APIs (OpenAI GPT‑4, Anthropic Claude) and built custom agents with LangChain. A custom agent lets me embed domain‑specific knowledge directly into the prompt. For example, I created a summarization agent that consumes a client’s raw meeting transcript and outputs a concise briefing. The cost per request is roughly $0.02, which translates to a marginal expense of about $5 for a 250‑page document.
 
-- **n8n** for workflow automation and scheduling
-- **Make** for connecting form submissions, email, and my calendar
-- **Perplexity** for background research on prospective clients
-- **Claude** for drafting proposals and call summaries
-- **Google Sheets** as a lightweight project database
-- **Stripe** for invoicing, triggered by agent-drafted reminders
+## Defining the Workflow  
 
-I run three active agent workflows. Each one handles a specific, repeatable task that used to eat my billable hours.
+1. **Map the client’s process** – I ask the client to describe each step they currently perform, such as data collection, analysis, drafting, and review.  
+2. **Draft a precise prompt** – I write a prompt that tells the agent exactly what output format is required, e.g., “Return a JSON object with keys `summary`, `key_insights`, and `action_items`.”  
+3. **Integrate with the API** – Using a short Python script, I connect the prompt to the chosen API endpoint. The script handles authentication, payload formatting, and error checking.  
+4. **Automate delivery** – I set up a Zapier zap that triggers when the agent finishes processing. The zap sends the result to the client’s email and logs the transaction in a Notion database for invoicing.  
+5. **Review and refine** – I run a quick sanity check on the output, correcting any hallucinations. This step typically takes 5–10 minutes per deliverable.
 
-## Step 1: Lead qualification and first reply
+## Pricing and Delivery  
 
-When someone submits my contact form, Make captures the details and sends them to an agent. The agent reads the brief, checks it against my written criteria (minimum budget, realistic timeline, tech stack I actually know), and assigns a fit score from 1 to 10. It then drafts a short reply:
+I bill on a per‑project basis. A typical AI‑augmented market research report that would take me 10 hours of manual work is priced at $500. The AI handles data extraction and initial analysis, reducing my time to about 4 hours, which still leaves a healthy margin after accounting for API costs and my review time.
 
-- Score 8–10: Invite to book a discovery call.
-- Score 5–7: Ask clarifying questions before scheduling.
-- Score below 5: Polite decline with a referral suggestion.
+## One Honest Limitation  
 
-I review the draft and hit send. This cut my intake time from roughly 45 minutes per lead to about five minutes. I still write every final message myself; the agent only prepares the first version.
+The biggest trade‑off is the need for constant supervision. AI agents can generate plausible‑looking but inaccurate information, so I must review every output. This oversight adds roughly 15–20 % to the total effort, which means I cannot fully delegate complex judgment tasks to the agent.
 
-## Step 2: Proposal drafting
+## Conclusion  
 
-After a discovery call, I paste my rough notes and the client's stated goals into a second agent workflow. The agent:
-
-1. Pulls my standard pricing table from a Google Sheet.
-2. Structures a proposal with scope, deliverables, timeline, and payment terms.
-3. Flags anything in my notes that contradicts a previous client statement (for example, if they said "two weeks" during the call but "one month" in the email).
-
-I spend 10 to 15 minutes editing the output, then send it as a PDF. Before I used this step, a proposal took me two hours. Now it takes under 20 minutes, and I have sent roughly 40 proposals this way with no client complaints about the format.
-
-## Step 3: Weekly status drafts
-
-For ongoing projects, I maintain a private project board where I log daily progress. Every Friday, an agent reads the week's entries and drafts a status email for the client:
-
-- What was completed
-- What is blocked
-- What is planned for next week
-
-I read the draft, adjust the tone, and send it. Clients receive consistent updates, and I spend less than five minutes per client per week on status communication.
-
-## Step 4: Invoice reminders
-
-My fourth agent watches my Stripe dashboard and Google Sheet of due dates. When an invoice is three days overdue, the agent drafts a reminder email with the invoice link attached. At seven days overdue, it drafts a firmer note and pauses new work on that project until I confirm payment. I approve each reminder before it goes out. This removed the awkwardness of asking for money and reduced my average payment delay from about 12 days to five.
-
-## One honest limitation
-
-Agents are confident when they should be uncertain. Once, an agent summarized a client
+Freelancing with AI agents lets me deliver faster turnarounds and higher consistency, while still retaining the human touch that clients value. By selecting the right tool, structuring a clear workflow, and budgeting for the inevitable review step, I can run a sustainable side business that scales without sacrificing quality.
