@@ -33,6 +33,9 @@ async def _council_plan(obstacle: str, campaign: dict, video: dict) -> dict:
         "skills-cli",
         "youtube-search-downloader",
         "youtube-search-app",
+        "universal-video",
+        "streamlink",
+        "blocker-playbook",
     )
     skills = []
     for name in names:

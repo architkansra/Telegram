@@ -10,6 +10,7 @@ SUPPORTED_DOMAINS = (
     "streamable.com",
     "odysee.com",
     "rumble.com",
+    "vm.tiktok.com",
 )
 
 
