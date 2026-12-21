@@ -50,7 +50,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-21 10:52",
+    "last_run": "2026-12-21 10:59",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -58,7 +58,6 @@
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
-    "ai-disruption-could-turn-indian-it-firms-into-global-ai-depl": 1797764005.2286305,
     "ai-chernobyl-why-indian-researcher-neel-nanda-quit-google-de": 1797764389.1953619,
     "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797765795.6645904,
     "what-is-rattle-anthropic-s-new-programming-language-to-verif": 1797767585.5627978,
@@ -83,7 +82,8 @@
     "openai-agents-held-a-wedding-and-had-a-daughter-here-s-what-": 1797841767.2721434,
     "ai-has-opened-up-a-new-race-kearney": 1797847125.1488943,
     "openai-halts-ai-experiment-after-agents-begin-pursuing-own-g": 1797848925.7047865,
-    "act-now-to-avoid-an-ai-sudden-stop-to-the-economy-financial-": 1797849829.268387
+    "act-now-to-avoid-an-ai-sudden-stop-to-the-economy-financial-": 1797849829.268387,
+    "i-got-a-live-feed-of-everyone-s-gemini-chat-titles": 1797850746.241535
   },
   "content_bank_used": {
     "pinterest": [
