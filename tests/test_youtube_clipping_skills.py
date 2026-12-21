@@ -50,6 +50,12 @@ class YoutubeClippingSkillsTest(unittest.TestCase):
             "awesome-llm-apps": "https://github.com/Shubhamsaboo/awesome-llm-apps",
             "universal-video": "https://github.com/yt-dlp/yt-dlp",
             "streamlink": "https://github.com/streamlink/streamlink",
+            "scraping-tiktok-videos-by-hashtag": "https://skills.sh/apidojo-io/apidojo-skills/scraping-tiktok-videos-by-hashtag",
+            "tiktok-scraper": "https://skills.sh/apidojo-io/social-media-skills/tiktok-scraper",
+            "web-crawler": "https://skills.sh/starchild-ai-agent/official-skills/web-crawler",
+            "bilibili-video-download": "https://skills.sh/yutto-dev/yutto/bilibili-video-download",
+            "youtube-downloader": "https://skills.sh/fernandezbaptiste/claude-code-skills/youtube-downloader",
+            "download-video": "https://skills.sh/feiskyer/video-skills/download-video",
             "blocker-playbook": "https://skills.sh",
         }
         with tempfile.TemporaryDirectory() as tmp:
@@ -58,6 +64,16 @@ class YoutubeClippingSkillsTest(unittest.TestCase):
                 self.addCleanup(skill_loader._cache.clear)
                 for name, source in sources.items():
                     self.assertIn(source, skill_loader.load(name))
+                self.assertIn(
+                    "https://skills.sh/nguyendinhquocx/code-ai/youtube-downloader",
+                    skill_loader.load("youtube-downloader"),
+                )
+
+    def test_load_many_preserves_order_and_prompt_budget(self):
+        documents = {"first": "aa", "second": "bb", "third": "cc"}
+        with patch.object(skill_loader, "load", side_effect=lambda name: documents.get(name, "")):
+            loaded = skill_loader.load_many(["first", "missing", "second", "third"], max_chars=4)
+        self.assertEqual(loaded, [("first", "aa"), ("second", "bb")])
 
     def test_search_youtube_parses_and_limits_results(self):
         output = (

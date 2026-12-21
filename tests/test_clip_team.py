@@ -7,6 +7,29 @@ import clip_team
 
 
 class ClipTeamTest(unittest.TestCase):
+    def test_council_list_includes_linked_skills(self):
+        expected = {
+            "scraping-tiktok-videos-by-hashtag",
+            "tiktok-scraper",
+            "web-crawler",
+            "bilibili-video-download",
+            "youtube-downloader",
+            "download-video",
+        }
+        self.assertTrue(expected.issubset(set(clip_team.COUNCIL_SKILLS)))
+
+    def test_council_plan_uses_bounded_skill_loader(self):
+        with (
+            patch("skill_loader.load_many", return_value=[("download-video", "public only")]) as load_many,
+            patch("llm.council", new=AsyncMock(return_value={"answers": {}})) as council,
+        ):
+            result = asyncio.run(clip_team._council_plan("download fail", {"brand": "Test"}, {"title": "Video"}))
+        load_many.assert_called_once_with(clip_team.COUNCIL_SKILLS)
+        question = council.call_args.args[0]
+        self.assertIn("[download-video]\npublic only", question)
+        self.assertIn("Do not install or run new skills without owner approval.", question)
+        self.assertEqual(result, {"answers": {}})
+
     def test_fallback_success_uses_alternate_video(self):
         campaign = {"brand": "Test Brand"}
         video = {"video_id": "original123", "title": "Test video"}
