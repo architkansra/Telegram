@@ -48,6 +48,9 @@ class YoutubeClippingSkillsTest(unittest.TestCase):
             "reverse-api-engineer": "https://github.com/kalil0321/reverse-api-engineer",
             "skills-cli": "https://github.com/vercel-labs/skills",
             "awesome-llm-apps": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+            "universal-video": "https://github.com/yt-dlp/yt-dlp",
+            "streamlink": "https://github.com/streamlink/streamlink",
+            "blocker-playbook": "https://skills.sh",
         }
         with tempfile.TemporaryDirectory() as tmp:
             with patch.object(skill_loader, "STATE_DIR", tmp), patch.object(skill_loader, "SKILLS_DIR", skills_dir):

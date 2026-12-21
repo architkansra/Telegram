@@ -19,6 +19,6 @@ jobs:
       - name: Install test dependencies
         run: pip install --quiet python-dotenv httpx
       - name: Compile Python files
-        run: python -m py_compile skill_loader.py skill_discovery.py clip_team.py source_capture.py clip_pipeline.py main.py poster.py tests/test_youtube_clipping_skills.py tests/test_clip_team.py tests/test_clipping_delivery.py
+        run: python -m py_compile skill_loader.py skill_discovery.py clip_team.py universal_video.py source_capture.py clip_pipeline.py main.py poster.py tests/test_youtube_clipping_skills.py tests/test_clip_team.py tests/test_clipping_delivery.py tests/test_universal_video.py
       - name: Run offline tests
         run: python -m unittest discover -s tests -v
