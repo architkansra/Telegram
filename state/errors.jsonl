@@ -398,3 +398,5 @@
 {"type": "error", "work": "itchio", "detail": "brains ne approve nahi kiya (topic: OpenAI agents held a ‘wedding’ and had a ‘daughter’. Here’s ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-21T08:29:27Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode fail: RuntimeError: Hashnode publication: JSON nahi mila (JSONDecodeError) status=200 body='<!DOCTYPE html><html data-dpl-id=\"dpl_HuWCsVxeaB", "heal": "agle run me auto-retry", "ts": "2026-12-21T08:37:37Z"}
 {"type": "error", "work": "hashnode", "detail": "Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-21-083754-ai-agent-workflows.md", "heal": "", "ts": "2026-12-21T08:37:55Z"}
+{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-21T08:34:52Z"}
+{"type": "error", "work": "no_draft", "detail": "itchio: draft khali aaya aur bank khali - saare brains down/quota khatam?", "heal": "agle run me auto-retry", "ts": "2026-12-21T08:38:22Z"}
