@@ -617,7 +617,16 @@ async def run_once() -> dict:
                         vod["url"] = vod.get("url") or f"https://www.tiktok.com/@{handle.group(1)}/video/{vod['video_id']}"
                     add_ready(brand, url, vod)
                 continue
-            add_other(brand, url, "manual", "manual")
+            try:
+                import universal_video
+
+                universal = universal_video.probe_video_url(url)
+            except Exception:
+                universal = None
+            if universal:
+                add_ready(brand, url, universal)
+            else:
+                add_other(brand, url, "manual", "manual")
     search_count = 0
     try:
         search_cursor = int(previous_state.get("search_cursor") or 0)
