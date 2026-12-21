@@ -50,7 +50,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-21 22:19",
+    "last_run": "2026-12-21 22:27",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -58,7 +58,6 @@
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
-    "as-ai-upends-cybersecurity-bug-bounty-hunters-navigate-a-rap": 1797805360.3207242,
     "anthropic-to-block-claude-from-being-used-to-pretrain-new-ai": 1797807168.8960578,
     "how-accurate-were-our-2026-ai-predictions-forbes": 1797809002.3027587,
     "nine-predictions-for-2027-from-a-generative-ai-realist-marcu": 1797810798.6124606,
@@ -82,7 +81,8 @@
     "multi-ai-on-databricks-the-2026-models-and-how-to-choose-dat": 1797881131.898478,
     "scoop-openai-anthropic-float-multimillion-dollar-deals-for-u": 1797886553.3556283,
     "tetris-and-pong-could-slow-down-ai-cyberattacks-researchers-": 1797890287.4342506,
-    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797891171.327153
+    "india-u-s-and-eight-other-nations-sign-declaration-to-safegu": 1797891171.327153,
+    "what-s-new-in-ai-infrastructure-and-orchestration-in-decembe": 1797892016.7328265
   },
   "content_bank_used": {
     "pinterest": [
