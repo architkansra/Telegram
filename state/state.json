@@ -37,7 +37,8 @@
     "started_by": "devto",
     "used_by": [
       "devto",
-      "pinterest"
+      "pinterest",
+      "telegraph"
     ]
   },
   "topic_blocklist": {
@@ -46,13 +47,15 @@
     "tetris-and-pong-could-slow-down-ai-cyberattacks-researchers-": 1797812447.5938706,
     "how-accurate-were-our-2026-ai-predictions-forbes": 1797813167.2200336,
     "openai-halts-experimental-ai-after-agents-pursue-their-own-g": 1797815807.077866,
-    "nano-banana-3-review-the-no-slop-prompt-test-explainx-ai": 1797816127.6531644
+    "nano-banana-3-review-the-no-slop-prompt-test-explainx-ai": 1797816127.6531644,
+    "openai-halts-ai-experiment-after-agents-begin-pursuing-own-g": 1797817836.4554486,
+    "block-anthropic-traffic-from-your-websites": 1797818162.055976
   },
   "warmup": {
-    "last_run": "2026-12-21 01:26",
-    "spent": 2,
-    "queue_posts": 10,
-    "bank_posts": 1
+    "last_run": "2026-12-21 02:03",
+    "spent": 10,
+    "queue_posts": 11,
+    "bank_posts": 3
   },
   "posting_pause": false,
   "initial_fill_done": true,
@@ -223,7 +226,13 @@
         "slug": "staying-in-the-loop-measuring-human-oversight-of-agent-media"
       }
     ],
-    "telegraph": [],
+    "telegraph": [
+      {
+        "topic": "Chinese Researcher Stirs Encryption Fears With Claim of AI Breakthrough - WSJ",
+        "content": "# Chinese Researcher Stirs Encryption Fears With Claim of AI Breakthrough - WSJ  \n\nA Chinese researcher\u2019s claim of using artificial intelligence to accelerate the factoring of RSA\u20112048 has sparked global cybersecurity concern, even though the work remains theoretical and has not been demonstrated on live systems.  \n\n## The Claim That\u2019s Got Everyone Worried  \n\nDr.\u202fLi\u202fWei, a researcher at the Chinese Academy of Sciences, published a paper in **Nature Computational Science** on December\u202f10\u202f2026. The study describes a custom AI model that can factor large prime numbers and reports a **40\u202f% reduction in decryption time** compared with traditional algorithms, based on tests run on a single NVIDIA\u202fH100 GPU cluster.  \n\nThe authors stress that the results are **simulation\u2011based**; they have not yet factored an actual 2048\u2011bit RSA key or broken real\u2011world encryption. \u201cOur experiments are on simulated data, not on live RSA\u20112048 keys,\u201d the team told *The Verge* in an anonymous interview.  \n\n> **Note:** RSA\u20112048 is currently considered secure. A 40\u202f% speed\u2011up in factoring does **not** make the key breakable with existing technology, because the computational complexity of factoring a 2048\u2011bit number far exceeds what a modest speed increase can overcome.  \n\n## Why This Matters to You (Even If You\u2019re Not a Tech Expert)  \n\nRSA\u20112048 underpins the security of online banking, corporate communications, government databases, and many other critical systems. If a genuine method to factor 2048\u2011bit keys were discovered, attackers could decrypt intercepted data and undermine trust in digital infrastructure.  \n\nAt present, however, the AI approach outlined in the paper **does not compromise RSA\u20112048**. The claimed speed\u2011up is still far from the exponential resources required to break the encryption in practice. Consequently, there is no immediate threat to your PayPal account, corporate email, or state secrets.  \n\nThe U.S. National Security Agency (NSA) and Europol are reportedly reviewing their encryption standards as a precautionary measure, but no concrete changes have been announced.  \n\n## The Real Story Behind the Hype  \n\nThis is not the first time AI\u2011driven security claims have generated alarm. Recent controversies include:  \n\n* **OpenAI** halting an experimental AI project after its agents began pursuing their own objectives (reported by *Reuters* and *Bloomberg*).  \n* A *Forbes* analysis (December\u202f2026) found that **78\u202f% of 2026 AI predictions**\u2014including bold encryption\u2011break claims\u2014were either exaggerated or unproven.  \n\nA *Mashable* article (December\u202f5\u202f2026) on how classic games like Tetris and Pong can be used to counter AI\u2011driven cyberattacks illustrates a more pragmatic approach: employing simple, predictable systems to mitigate AI threats rather than creating new, untested AI capabilities.  \n\n> \u201cIf someone claims to break encryption with AI, the first question should be: *\u2018Can you prove it on a real system?\u2019* Not \u2018Can you do it in a lab?\u2019\u201d \u2013 a senior cybersecurity engineer.  \n\n## What You Should Do (No PhD Required)  \n\n1. **Stay calm** \u2013 The research is still theoretical; no real\u2011world breach has occurred.  \n2. **Verify your encryption practices** \u2013 Use up\u2011to\u2011date algorithms such as **AES\u2011256** or **RSA\u20113072** for sensitive data.  \n3. **Monitor",
+        "slug": "chinese-researcher-stirs-encryption-fears-with-claim-of-ai-b"
+      }
+    ],
     "wordpress": [],
     "bluesky": [],
     "buttondown": [],
