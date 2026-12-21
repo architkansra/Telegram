@@ -50,7 +50,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-21 03:33",
+    "last_run": "2026-12-21 04:03",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -58,8 +58,6 @@
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
-    "mit-no-claude-license-mitnc-1-0": 1797736923.3846455,
-    "ai-bot-phone-calls-are-turning-the-tables-on-call-centres-bb": 1797738744.9782805,
     "with-ai-i-see-a-golden-age-of-entrepreneurship-for-india-kan": 1797740558.6454172,
     "higher-taxes-redistribution-of-wealth-only-viable-answer-to-": 1797743599.5479214,
     "clat-2027-results-face-backlash-over-alleged-ai-usage-wrong-": 1797745397.535206,
@@ -85,7 +83,8 @@
     "how-accurate-were-our-2026-ai-predictions-forbes": 1797809002.3027587,
     "nine-predictions-for-2027-from-a-generative-ai-realist-marcu": 1797810798.6124606,
     "openai-halts-experimental-ai-after-agents-pursue-their-own-g": 1797820723.234255,
-    "openai-shuts-down-experimental-model-after-agents-create-an-": 1797822982.3256588
+    "openai-shuts-down-experimental-model-after-agents-create-an-": 1797822982.3256588,
+    "explained-openai-s-ai-agents-got-married-and-created-a-daugh": 1797825429.8276212
   },
   "content_bank_used": {
     "pinterest": [
