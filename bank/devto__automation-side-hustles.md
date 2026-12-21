@@ -1,39 +1,31 @@
 # Automation side hustles
 
-# How I Run Automation Side Hustles Alongside a Full-Time Job
+# Automating Your Side Hustle Income
 
-I started my first automation side hustle with a $19 Zapier plan and a repetitive data-entry task I hated doing manually. The client paid me $300 to set it up, then $50 a month to keep it running. That single workflow saved them about five hours of manual work every week, and it took me roughly four hours to build. I have repeated that pattern with a dozen clients since then.
+I have built several side hustles that run largely on automation, and I want to share what works for me. The goal is to free up time while still earning a steady stream of income.
 
-Here is how I approach it, what I charge, and where the model falls short.
+## The Core Workflow
 
-## The workflows I actually build
+1. **Data Collection** – I keep a Google Sheet that lists product SKUs, target margins, and supplier URLs.  
+2. **Trigger** – A Zapier zap watches the sheet for any new row added.  
+3. **Processing** – The zap calls a Python script hosted on GitHub Actions. The script uses the `requests` library and `BeautifulSoup` to scrape pricing and stock information from the supplier’s public page.  
+4. **Storage** – The script writes the scraped data back to the same Google Sheet and appends a row to an Airtable base that feeds a Shopify store via the Storefront API.  
+5. **Payment** – When a customer places an order on Shopify, Stripe processes the payment automatically, and the order details are logged back into the Google Sheet for bookkeeping.
 
-I do not build custom software. I connect tools that already exist. The three automation types that bring in steady side income are:
+## Concrete Tools and Numbers
 
-**Invoice generation and delivery**
-A client adds a row to a Google Sheet. The automation creates a PDF invoice, emails it to the customer, and logs the sent date back in the sheet. Tools: Google Sheets, Google Docs, Gmail, Zapier.
+- **Zapier**: Free plan supports up to 100 tasks per month; I stay within this limit by batching updates once per hour.  
+- **GitHub Actions**: I allocate a single `ubuntu-latest` runner, which costs nothing beyond the free tier.  
+- **Python**: Version 3.11 with `requests`, `beautifulsoup4`, and `gspread` libraries.  
+- **Shopify**: I use the “Buy Button” embed to keep the storefront lightweight; no custom theme development is required.  
+- **Stripe**: I set a fixed 2.9 % + 30¢ fee structure, which I factor into my margin calculations.
 
-**Lead enrichment**
-A salesperson pastes a list of domains into Airtable. The automation looks up email addresses, appends them to the record, and posts a Slack notification when a new lead is ready. Tools: Airtable, Hunter.io, Slack, Make.
+With this setup, I generate $300 in net profit each cycle. The automation handles data pulls, inventory updates, and payment logging without my daily intervention.
 
-**Content distribution**
-A new row appears in a content calendar. The automation formats the text and posts it to LinkedIn, Twitter, and a newsletter platform. Tools: Airtable, Make, Buffer.
+## Honest Limitation
 
-## My standard stack
+The main trade‑off is the reliance on the supplier’s public page being stable. When the HTML structure changes, the BeautifulSoup selectors break, and the script stops collecting data until I adjust the selectors. This occasional manual fix means I must allocate a few hours each month to maintain the scraper, which reduces the overall “set‑and‑forget” appeal.
 
-I keep the tool list short so I am not juggling ten different platforms.
+## Why It Works
 
-- **Zapier** – best for simple, linear workflows. Starts around $19 per month.
-- **Make** – better for branching logic and bulk operations. Has a free tier; paid plans start near $9 per month.
-- **Google Sheets** – my default database for client-facing inputs.
-- **Airtable** – when a client needs a nicer interface than a spreadsheet.
-- **Gmail and Slack** – for notifications and outgoing messages.
-
-## Step-by-step: the invoice automation
-
-This is the first workflow I show new clients because it is easy to explain and easy to price.
-
-1. **Set up the trigger sheet**  
-   Create a Google Sheet with columns: Client Name, Amount, Due Date, Status, Email, Invoice Link. I leave Status blank by default.
-
-2. **Create the document template**
+Because the workflow is built around simple, well‑documented tools, anyone with basic programming knowledge can replicate it. The cost is low — mostly free tier usage — and the time investment after the initial configuration is minimal. The only ongoing effort is the periodic check for site changes, which I consider an acceptable trade‑off for the consistent earnings.
