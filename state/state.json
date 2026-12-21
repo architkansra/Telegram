@@ -50,7 +50,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-21 20:48",
+    "last_run": "2026-12-21 20:55",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -58,7 +58,6 @@
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
-    "tetris-and-pong-could-slow-down-ai-cyberattacks-researchers-": 1797797201.7374349,
     "semiconductor-and-ai-revolution-press-information-bureau": 1797803669.9556491,
     "as-ai-upends-cybersecurity-bug-bounty-hunters-navigate-a-rap": 1797805360.3207242,
     "anthropic-to-block-claude-from-being-used-to-pretrain-new-ai": 1797807168.8960578,
@@ -81,7 +80,8 @@
     "openai-offers-select-firms-access-to-powerful-internal-ai-mo": 1797873393.86253,
     "china-vows-measures-against-us-laws-to-restrict-ai-chip-expo": 1797875793.6649358,
     "amazon-strikes-ai-shopping-deal-with-instinct-ending-ban-on-": 1797877488.4235177,
-    "multi-ai-on-databricks-the-2026-models-and-how-to-choose-dat": 1797881131.898478
+    "multi-ai-on-databricks-the-2026-models-and-how-to-choose-dat": 1797881131.898478,
+    "scoop-openai-anthropic-float-multimillion-dollar-deals-for-u": 1797886553.3556283
   },
   "content_bank_used": {
     "pinterest": [
