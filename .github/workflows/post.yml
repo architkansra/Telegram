@@ -94,10 +94,11 @@ jobs:
         run: python poster.py
       - name: Commit post state
         if: always()
+        continue-on-error: true
         run: |
           git config user.name "earning-bot"
           git config user.email "action@github.com"
-          python3 state_guard.py --branch "main" --message "poster state update" state/ bank/
+          python3 state_guard.py --branch "${{ github.ref_name }}" --message "poster state update" state/ bank/ drafts/clips/
       - name: Self-chain
         if: always()
         env:
@@ -106,7 +107,7 @@ jobs:
           ACTIVE=$(gh api "repos/${{ github.repository }}/actions/workflows/post.yml/runs?per_page=10" --jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending")] | length')
           echo "active post runs: $ACTIVE"
           if [ "${ACTIVE:-99}" -le 1 ]; then
-            gh workflow run post.yml --repo ${{ github.repository }} --ref main && echo "next post chained"
+            gh workflow run post.yml --repo ${{ github.repository }} --ref "${{ github.ref_name }}" && echo "next post chained"
           else
             echo "post run active/queued - chain skip"
           fi

@@ -1297,12 +1297,15 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    while True:
-        try:
-            main()
-        except KeyboardInterrupt:
-            logging.info("manual stop - exit")
-            break
-        except Exception as exc:
-            logging.exception("main crash: %s - 60s me khud restart hoga", type(exc).__name__)
-            time.sleep(60)
+    if len(sys.argv) > 1:
+        main()
+    else:
+        while True:
+            try:
+                main()
+            except KeyboardInterrupt:
+                logging.info("manual stop - exit")
+                break
+            except Exception as exc:
+                logging.exception("main crash: %s - 60s me khud restart hoga", type(exc).__name__)
+                time.sleep(60)
