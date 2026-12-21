@@ -1,48 +1,50 @@
 # AI tools for passive income
 
-# AI Tools for Passive Income
+# Building a Repeatable AI Income System with Digital Products
 
-I have built several streams of passive income using AI tools. Below is a concrete, step‑by‑step account of the systems I run, the tools I use, the numbers involved, and the trade‑off I accept.
+I built a small system that earns between $300 and $700 a month using AI tools and digital products. It is not fully passive on day one, but after the initial setup, it runs with a few hours of maintenance each week. Here is the exact stack and workflow I use.
 
-## 1. Content Generation with OpenAI GPT‑3.5
+## The Product Stack
 
-- **Tool**: OpenAI API (GPT‑3.5). Cost: $0.02 per 1,000 tokens.  
-- **Volume**: I generate roughly 10 articles of 500 words each per month.  
-- **Cost**: About $2 in API fees per month.  
-- **Steps**:  
-  1. Create an API key in the OpenAI dashboard.  
-  2. Write a short Python script that reads a CSV file of topic titles, constructs a prompt (“Write a 500‑word article about {topic}”), and calls the `/v1/completions` endpoint.  
-  3. Save the response as a markdown file in a `content/` directory.  
-  4. Use a static site generator (Hugo) to convert markdown to HTML and push to a GitHub Pages site.  
-  5. Schedule the script with a daily cron job so new posts appear automatically.
+I sell three types of digital products: printable planners, short-form audio stories, and niche Notion templates. Each product follows the same pipeline: generate the core asset with AI, edit it manually, list it on a marketplace, and drive traffic with automated social posts.
 
-## 2. Image Creation with Stable Diffusion XL
+### Tools I use
 
-- **Tool**: Stable Diffusion XL running on a local RTX 4090 GPU. Hardware cost: $500 (one‑time). Electricity cost: negligible.  
-- **Volume**: 5 images per article, roughly 50 images per month.  
-- **Workflow**:  
-  1. Install the Automatic1111 web UI on the GPU machine.  
-  2. Define a prompt template that includes the article title and desired style.  
-  3. Run the UI in batch mode to generate images and store them in an `images/` folder alongside the markdown files.  
-  4. Upload each image to stock platforms (e.g., Shutterstock) using their API; earnings average $0.10 per download.
+- **Writing:** Copy.ai for product descriptions, email sequences, and landing page copy.
+- **Images:** Midjourney for planner covers, template thumbnails, and story illustrations.
+- **Voice:** ElevenLabs for narrating audio stories and short meditations.
+- **Automation:** Make.com to move data between my form, my store, and my email list.
+- **Payments and delivery:** Gumroad for digital file delivery and Stripe for payouts.
+- **Organization:** Notion for tracking product ideas, customer feedback, and release dates.
 
-## 3. Affiliate Automation via Zapier
+## The Workflow
 
-- **Tool**: Zapier free tier (5 Zaps, 100 tasks per month).  
-- **Steps**:  
-  1. Create a Zap that triggers when a new file appears in the `content/` folder (via webhook).  
-  2. Add an “Extract URL” step to pull affiliate links from the article markdown.  
-  3. Add actions that post the article link to Twitter and LinkedIn, and pin a short teaser tweet.  
-  4. Set a filter to only run on weekdays to avoid weekend noise.  
-- **Metrics**: Each post receives about 200 views, 5 % click‑through, 2 % conversion, yielding roughly $5 in affiliate revenue per month.
+### Step 1: Pick a narrow niche
 
-## 4. Monetization Overview
+I do not try to serve "everyone." One planner targets freelance writers who track word counts. Another targets people managing medication schedules. Narrow niches have less competition and higher conversion rates. I validate demand by searching the niche on Gumroad and Etsy to see how many similar products have recent sales.
 
-- **Ad Revenue**: The Hugo site receives ~1,000 monthly pageviews. With a $5 CPM ad network, this generates about $5.  
-- **Stock Image Sales**: 50 downloads at $0.10 each = $5.  
-- **Affiliate Commissions**: $5.  
-- **Total Monthly Passive Income**: Approximately $15, after the one‑time GPU purchase is amortized over many months.
+### Step 2: Generate the asset
 
-## 5. Honest Limitation
+For a planner, I use Midjourney to create a cover image and interior page backgrounds. I use Copy.ai to write the prompts, checklists, and introductory text inside the document. I assemble everything in Canva or Google Slides, then export as a PDF.
 
-The primary trade‑off is the initial technical setup. Configuring the API script, installing the GPU‑based image model, and wiring the Zapier workflow each require several hours of work and a modest budget for hardware. Once established, the system
+For audio stories, I write a 1,000-word script, paste it into ElevenLabs, select a voice that matches the mood, and render the MP3. I add a simple title card made in Canva and upload the file.
+
+### Step 3: List and automate
+
+I upload the file to Gumroad, write the sales copy using a template I saved in Notion, and set the price. My products range from $7 to $27. I connect Gumroad to Make.com so that every purchase automatically adds the buyer to a MailerLite list and sends a thank-you email with a download link.
+
+### Step 4: Drive traffic without daily posting
+
+I create a batch of 12 short videos or image posts using Canva and AI-generated captions. I schedule them across a month using a social media scheduler. I also publish one medium-length article on a niche site or Medium each week that links back to the product. The goal is evergreen search traffic, not viral spikes.
+
+## Real Numbers
+
+In a typical month, I manage four active products. Two products account for about 70 percent of revenue. Conversion on Gumroad landing pages usually falls between 2 and 5 percent, depending on the traffic source. Email list subscribers convert at roughly 8 to 12 percent when I send a new-release announcement. My monthly time investment after setup is about five to eight hours, mostly answering customer messages and refreshing ad creatives.
+
+## One Honest Limitation
+
+The biggest trade-off is upfront labor. I spent roughly 40 hours building the first product before earning a dollar. AI speeds up production, but it does not remove the need for editing, customer support, or market research. If you expect money while you sleep from day one, you will be disappointed. The system becomes passive only after the assets exist and the automation is tested.
+
+## Conclusion
+
+AI tools lower the cost of creating digital products, but they do
