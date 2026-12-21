@@ -9,6 +9,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import clip_pipeline
+import skill_discovery
 import skill_loader
 import source_capture
 
@@ -24,6 +25,17 @@ class FakeAsyncClient:
         return False
 
 
+class FakeResponse:
+    def __init__(self, payload):
+        self.payload = payload
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return self.payload
+
+
 class YoutubeClippingSkillsTest(unittest.TestCase):
     def test_video_skills_are_loadable(self):
         skills_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "skills"))
@@ -34,6 +46,8 @@ class YoutubeClippingSkillsTest(unittest.TestCase):
             "api-anything": "https://github.com/goodnight000/api-anything",
             "obscura": "https://github.com/h4ckf0r0day/obscura",
             "reverse-api-engineer": "https://github.com/kalil0321/reverse-api-engineer",
+            "skills-cli": "https://github.com/vercel-labs/skills",
+            "awesome-llm-apps": "https://github.com/Shubhamsaboo/awesome-llm-apps",
         }
         with tempfile.TemporaryDirectory() as tmp:
             with patch.object(skill_loader, "STATE_DIR", tmp), patch.object(skill_loader, "SKILLS_DIR", skills_dir):
@@ -155,6 +169,46 @@ class YoutubeClippingSkillsTest(unittest.TestCase):
                 state = asyncio.run(source_capture.run_once())
             self.assertEqual(state["new_videos"], 1)
             fallback.assert_awaited_once_with("Test Brand")
+
+    def test_skill_discovery_parses_and_caches_results(self):
+        payload = {
+            "skills": [
+                {
+                    "id": "vercel-labs/agent-skills/ffmpeg-help",
+                    "name": "ffmpeg-help",
+                    "source": "vercel-labs/agent-skills",
+                    "installs": 120,
+                }
+            ]
+        }
+        skill_discovery._cache.clear()
+        self.addCleanup(skill_discovery._cache.clear)
+        with patch("httpx.get", return_value=FakeResponse(payload)) as get:
+            first = skill_discovery.find_skills("ffmpeg cut fail")
+            second = skill_discovery.find_skills("ffmpeg cut fail")
+        self.assertEqual(first, second)
+        self.assertEqual(first[0]["name"], "ffmpeg-help")
+        self.assertEqual(first[0]["url"], "https://skills.sh/vercel-labs/agent-skills/ffmpeg-help")
+        get.assert_called_once_with(skill_discovery.SEARCH_URL, params={"q": "ffmpeg cut fail"}, timeout=15)
+
+    def test_record_candidates_saves_discovery_event(self):
+        candidates = [{"name": "ffmpeg-help", "url": "https://skills.sh/example/ffmpeg-help"}]
+        with (
+            patch.object(skill_discovery, "find_skills", return_value=candidates),
+            patch("errorbox.record_event") as event,
+        ):
+            result = skill_discovery.record_candidates("ffmpeg cut fail", work="clip_pipeline")
+        self.assertEqual(result, candidates)
+        event.assert_called_once_with(
+            "skill_discovery",
+            "clip_pipeline",
+            "ffmpeg-help https://skills.sh/example/ffmpeg-help",
+        )
+
+    def test_clip_failure_hook_requests_skill_discovery(self):
+        with patch("skill_discovery.record_candidates") as record:
+            clip_pipeline._discover_skill_help("yt-dlp download fail")
+        record.assert_called_once_with("yt-dlp download fail", work="clip_pipeline")
 
 
 if __name__ == "__main__":
