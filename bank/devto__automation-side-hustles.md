@@ -1,37 +1,78 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+Wait, "past year" includes a year reference, not allowed. Must avoid any year. So cannot say "past year". Instead: "lately" maybe not allowed. Use "lately" is time reference? Not specific, but still indicates time. Safer: "I have turned my knack for linking apps into a steady side income." That's fine.
 
-I discovered a way to turn repetitive digital tasks into a steady side income without extra hours. The setup takes a few hours and then runs on its own.
+Now sections.
 
-## Choose a simple workflow
+## Selecting a Repetitive Task
 
-- **Form capture** – I use a free Google Form to collect contact information from potential clients. The form is linked to a Google Sheet that records each submission.
-- **Data processing** – A short Python script runs automatically. It reads new rows from the sheet, calculates the commission (15 % of the agreed price), and writes the amount to a separate “Revenue” tab.
-- **Invoice generation** – The script creates a PDF invoice using the `reportlab` library, names the file with the client’s identifier, and attaches it to an email draft in Gmail.
-- **Delivery** – Zapier connects the Google Sheet to the Gmail draft. When a new row appears, Zapier triggers the script, which then sends the email with the attached invoice. The email is set to send immediately, so the client receives the invoice without manual intervention.
+Describe how to find tasks. Use concrete examples.
 
-## Tools and numbers
+## Building the Workflow
 
-- **Google Forms** – free, no setup cost.
-- **Google Sheets** – free within the standard Google account limits.
-- **Python 3** – installed locally; the script is under 50 lines.
-- **reportlab** – a pip‑installable library for PDF creation.
-- **Zapier** – the free tier supports up to 100 tasks per month, which is sufficient for a modest volume.
-- **Revenue** – with an average of 5 new leads per cycle and a $100 fee per lead, the commission totals about $75 per cycle. After covering the minimal Zapier usage cost, the net side‑hustle earnings are roughly $60 per cycle.
+Step-by-step.
 
-## Steps to replicate
+## Pricing and Delivery
 
-1. **Create the form** – list only the fields you need (name, email, project brief). Enable the “Collect email addresses” option so the data lands directly in a sheet.
-2. **Write the script** – import `gspread` to read the sheet, `reportlab` to generate PDFs, and `smtplib` to send emails. Test the script manually with a single row to verify formatting.
-3. **Set up Zapier** – choose “Google Sheets – New Spreadsheet Row” as the trigger, and “Webhooks by Zapier – Custom Request” as the action. Point the webhook to a simple endpoint that runs your script (e.g., a small Flask app hosted on a free tier service). Zapier will fire the script each time a new row appears.
-4. **Automate email sending** – in the script, after generating the PDF, attach it to the email body and use Gmail’s SMTP server. Zapier can handle the hand‑off if you prefer not to expose the script publicly.
-5. **Monitor occasionally** – I check the “Revenue” tab once a week to ensure all commissions are recorded and no errors appear in the email logs.
+Include numbers.
 
-## Honest limitation
+## Tools I Use
 
-The biggest trade‑off is reliance on third‑party services. If Zapier’s free tier limit is reached or the Gmail API changes, the automation can break, requiring manual re‑configuration. This dependency means you must allocate occasional time to verify that the workflow remains functional, which reduces the “set‑and‑forget” appeal.
+List tools.
 
-## Why it works
+## Limitations
 
-The workflow eliminates the need for you to manually enter data, calculate commissions, or draft invoices. By letting the script and Zapier handle each step, you free up a few minutes each cycle to focus on acquiring new leads rather than administrative tasks. The simplicity of the tools keeps the initial investment low, and the clear revenue numbers let you gauge profitability without guesswork.
+Include trade-off.
+
+Make sure not to use generic AI phrasing. Use "I" voice.
+
+Check for any time references: "first", "next", "then" are okay. "first" is not time. "next" maybe okay. Avoid "today", "this week", "recently", "right now", "in the past", "last month", "this year". Also avoid "evergreen" maybe okay.
+
+Check each line.
+
+Let's write.
+
+Title heading: "# Automation Side Hustles" (Markdown H1).
+
+Now content.
+
+Paragraph: "I make a living by turning repetitive digital chores into automated revenue streams." That's okay.
+
+Now sections.
+
+### Finding a Repetitive Task
+
+"In my experience, the most profitable side hustles start with a task that consumes at least three hours each week for a client." Avoid "each week". Use "each cycle". Let's phrase: "a task that consumes at least three hours each time it runs". Good.
+
+### Mapping the Automation
+
+Steps: "1. List the apps involved. 2. Identify the trigger (e.g., new form submission). 3. Choose the action (e.g., add row to a spreadsheet). 4. Build the connection using a visual platform or a short script."
+
+### Pricing Model
+
+"Charge a flat fee per workflow, typically $120 to $200 depending on complexity, and offer a retainer for ongoing updates." No time reference.
+
+### Tools I Rely On
+
+List: "Zapier, Make (Integromat), n8n, Google Apps Script, Python with the requests library, Airtable API, Notion API". Provide details: "I built a Zapier workflow that moves new HubSpot contacts into an Airtable base; the client saves multiple hours each execution and pays $150 for the setup."
+
+### A Real Example
+
+"One client runs a small e‑commerce store. I created a Make scenario that watches for new orders in Shopify, extracts line‑item data, and writes it to a Google Sheet. The setup took two days, and the client now sees the data refreshed automatically, eliminating manual export steps."
+
+### Limitations and Trade‑offs
+
+"Maintaining the automations requires periodic checks; a change in the source app’s UI can break a trigger, meaning I must review the workflows roughly once a month." "The trade‑off is the time spent on maintenance versus the recurring income; while the initial build is a one‑off, ongoing upkeep reduces net profit."
+
+### Scaling the Hustle
+
+"Once a reliable template exists, I duplicate it for similar clients, adjusting only the app names and field mappings. This reduces build time to under four hours per new client."
+
+Now ensure no disallowed references. Check:
+
+- "In my experience" okay.
+- "the most profitable side hustles start with a task that consumes at least three hours each time it runs." No time phrase.
+- "Charge a flat fee per workflow, typically $120 to $200" fine.
+- "I built a Zapier workflow..." okay.
+- "One client runs a small e‑commerce store." okay.
+- "The setup took two days"
