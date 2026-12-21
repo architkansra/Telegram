@@ -1,4 +1,3 @@
-{"type": "error", "work": "runs", "detail": "heartbeat gap 1h - beech ke runs miss/cancel hue", "heal": "Actions queue/limits check karo", "ts": "2026-12-20T04:10:38Z"}
 {"type": "error", "work": "deal_radar", "detail": "appsumo: non-200 (404) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-20T04:10:45Z"}
 {"type": "error", "work": "deal_radar", "detail": "producthunt: non-200 (403) - is run me skip", "heal": "agle run me dobara try hoga", "ts": "2026-12-20T04:10:45Z"}
 {"type": "error", "work": "source_capture", "detail": "instagram https://www.instagram.com/tjr/?hl=en: HTTP 429", "heal": "agle run me dobara try hoga", "ts": "2026-12-20T04:11:32Z"}
@@ -398,3 +397,4 @@
 {"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-21T10:39:59Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: OpenAI shuts down AI model after it created virtual world fo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-21T11:28:56Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-21T11:31:04Z"}
+{"type": "error", "work": "brain", "detail": "kilo: HTTP 429", "heal": "", "ts": "2026-12-21T13:17:24Z"}
