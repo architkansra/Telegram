@@ -126,7 +126,30 @@ def targets() -> list[dict]:
     return out
 
 
-def make_clip(campaign: dict, video: dict) -> dict | None:
+def _discover_skill_help(query: str, campaign: dict | None = None, video: dict | None = None, team_retry: bool = False) -> None:
+    if team_retry:
+        return
+    if campaign is not None and video is not None:
+        try:
+            import asyncio
+
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            loop = None
+        if loop is not None:
+            import clip_team
+
+            loop.create_task(clip_team.team_solve(query, campaign, video))
+            return
+    try:
+        import skill_discovery
+
+        skill_discovery.record_candidates(query, work="clip_pipeline")
+    except Exception:
+        pass
+
+
+def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | None:
     vid = video.get("video_id")
     if not vid:
         return None
@@ -160,6 +183,7 @@ def make_clip(campaign: dict, video: dict) -> dict | None:
             f"caption compliance fail ({vid}): {'; '.join(caption_errors)}",
             heal="campaign rules/caption fix karo",
         )
+        _discover_skill_help("clip caption compliance fail", campaign, video, _team_retry)
         return None
     with open(caption_path, "w", encoding="utf-8") as handle:
         handle.write(caption)
@@ -193,6 +217,7 @@ def make_clip(campaign: dict, video: dict) -> dict | None:
                 f"download fail ({vid}): {result.stderr[-120:]}",
                 heal="agle cycle me dobara try hoga",
             )
+            _discover_skill_help("yt-dlp download fail", campaign, video, _team_retry)
             return None
         tmp = actual
     base_filter = "crop='min(iw,ih*9/16)':'min(ih,iw*16/9)',scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2"
@@ -237,6 +262,7 @@ def make_clip(campaign: dict, video: dict) -> dict | None:
             f"ffmpeg cut fail ({vid}): {cut.stderr[-120:]}",
             heal="agle cycle me dobara try hoga",
         )
+        _discover_skill_help("ffmpeg cut fail", campaign, video, _team_retry)
         return None
     clip_errors, clip_warnings = campaign_compliance.validate_clip(campaign, out_path, caption_path)
     warnings.extend(clip_warnings)

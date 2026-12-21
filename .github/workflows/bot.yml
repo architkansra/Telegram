@@ -220,11 +220,12 @@ jobs:
           PARALLEL_API_KEY: ${{ secrets.PARALLEL_API_KEY }}
           QSTASH_TOKEN: ${{ secrets.QSTASH_TOKEN }}
       - name: Commit state
+        if: always()
         continue-on-error: true
         run: |
           git config user.name "earning-bot"
           git config user.email "action@github.com"
-          python3 state_guard.py --branch "${{ github.ref_name }}" --message "bot state update" state/
+          python3 state_guard.py --branch "${{ github.ref_name }}" --message "bot state update" state/ drafts/clips/
       - name: Self-chain (scheduler redundancy - cron-job.org mare to bhi chalta rahe)
         if: always()
         env:

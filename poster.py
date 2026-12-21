@@ -22,7 +22,8 @@ def _git_sync(reason: str) -> None:
         import errorbox
         import state_guard
 
-        result = state_guard.sync("main", ("state/", "bank/"), f"poster autocommit: {reason}")
+        branch = os.getenv("GITHUB_BRANCH", "main")
+        result = state_guard.sync(branch, ("state/", "bank/", "drafts/clips/"), f"poster autocommit: {reason}")
         if result:
             errorbox.record_error(
                 "state_sync",
