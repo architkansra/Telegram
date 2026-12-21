@@ -1060,9 +1060,11 @@ async def run_once() -> None:
         logging.exception("clip pipeline fail")
         errorbox.record_error("clip_pipeline", f"cycle crash: {type(exc).__name__}: {str(exc)[:100]}", heal="agle run me auto-retry")
         try:
-            import skill_discovery
+            import clip_team
 
-            skill_discovery.record_candidates(f"clip pipeline {type(exc).__name__}", work="clip_pipeline")
+            asyncio.get_running_loop().create_task(
+                clip_team.team_solve(f"clip pipeline {type(exc).__name__}", {}, {"video_id": ""})
+            )
         except Exception:
             pass
     try:
