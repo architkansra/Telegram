@@ -1,59 +1,64 @@
 # Automation side hustles
 
-# Automating Side Hustles for Consistent Income
+# How I Built an Automation Side Hustle Using Make and Airtable
 
-I discovered a practical way to turn repetitive micro‑tasks into a side hustle that runs on autopilot. Below is the exact workflow I built, the tools I used, and the numbers that show how it generates cash without constant manual effort.
+I charged $450 to connect a Typeform to a Google Sheet and send Slack alerts. The setup took me ninety minutes. That was my first automation client, and it taught me that small businesses will pay to remove repetitive manual work even when the technical solution is simple.
 
-## Step 1 – Choose a repeatable data‑gathering task  
-I focused on pulling current product prices from an e‑commerce marketplace. The task is simple: request a product page, extract the price, and store it for later analysis. Because the request pattern never changes, it is ideal for automation.
+Here is how I run this side hustle, the exact stack I use, and the one trade-off I did not expect.
 
-## Step 2 – Build the scraper  
-I wrote a short Python script using **requests** and **BeautifulSoup**:
+## What I actually sell
 
-```python
-import requests
-from bs4 import BeautifulSoup
-import csv
+I do not sell "digital transformation." I sell one specific outcome: a manual task that now runs without a person clicking buttons.
 
-def fetch_price(url):
-    resp = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'})
-    soup = BeautifulSoup(resp.text, 'html.parser')
-    price = soup.select_one('.price').text.strip()
-    return price
+The tasks I automate most often are:
 
-with open('prices.csv', 'a', newline='') as f:
-    writer = csv.writer(f)
-    writer.writerow([url, fetch_price(url)])
-```
+- New website form submissions logged into a spreadsheet and messaged to a team channel
+- Appointment confirmations copied from email into a calendar and CRM
+- Invoice data pulled from PDF attachments and entered into accounting software
+- Social media captions scheduled from a single Airtable base
 
-The script processes **500 URLs per day**. Each request costs roughly **$0.02** in API fees, so the daily cost is about **$10**.
+Each of these is a discrete workflow. I scope it, build it, hand it over, and charge a flat setup fee plus a small monthly maintenance retainer.
 
-## Step 3 – Schedule the job  
-I added the script to a **GitHub Actions** workflow that runs at 02:00 UTC every day. The workflow checks out the repository, installs the required packages, and executes the script. No server management is needed.
+## My stack
 
-## Step 4 – Store results in a spreadsheet  
-The script appends each result to a **Google Sheet** using the **gspread** library. The sheet has three columns: *URL*, *Price*, *Timestamp*. This central location lets me view the data instantly and share it with collaborators.
+I keep the toolbox small so I do not spend more time learning software than building automations.
 
-## Step 5 – Add a simple profitability filter  
-I created a **Google Sheets** formula that calculates the profit margin:
+- **Make** (formerly Integromat): The core automation platform. I use it because the visual scenario builder lets me see exactly where data stops moving.
+- **Airtable**: Acts as the lightweight database for client records, leads, and inventory.
+- **Google Sheets**: For clients who already live in spreadsheets and want to stay there.
+- **Gmail and Slack**: The most common triggers and destinations for notifications.
+- **Typeform and Tally**: For intake forms that kick off the automation.
 
-```
-= (Price - 0.5) / Price
-```
+I do not build custom code unless a client needs something the no-code tools cannot handle. That keeps my hourly effective rate high.
 
-(0.5 is the estimated shipping cost per item). When the margin exceeds **15 %**, the sheet triggers a **Zapier** zap:
+## A real example
 
-1. **Trigger**: New row in Google Sheets where margin > 0.15.  
-2. **Action 1**: Send a **Slack** message to my channel with the URL and price.  
-3. **Action 2**: Call the **Stripe** API to create an invoice for the product.  
-4. **Action 3**: Dispatch an email via **SendGrid** confirming the order.
+A local property manager was copying new rental inquiries from a web form into a Google Sheet, then emailing the landlord, then posting a note in a Slack channel. They were doing this three to five times a day.
 
-## Step 6 – Measure the output  
-In the first month of operation, the workflow generated **$250** in invoiced sales, while the total operating cost (API fees + Zapier usage) stayed under **$30**. The net profit margin was therefore roughly **88 %**.
+I built a Make scenario that:
 
-## Honest limitation / trade‑off  
-The main trade‑off is the **up‑front time investment**. Building the scraper, configuring the scheduler, and wiring the Zapier steps required several hours of work before any revenue appeared. This initial effort can delay the first payout, but once the pipeline is live, it runs continuously with minimal day‑to‑day oversight.
+1. Watches the Typeform for new submissions
+2. Adds a row to a Google Sheet
+3. Sends an email to the landlord using a Gmail template
+4. Posts a message to a private Slack channel
 
----
+The build took about two hours. I charged $500 for setup and $75 per month to monitor the connection and fix breaks. They signed because they were losing about five hours a week to the manual process. At their internal labor rate, the automation paid for itself in the first month.
 
-By following these concrete steps — writing a small Python scraper, scheduling it with GitHub Actions, logging to Google Sheets, and automating invoicing through Stripe and email — you can create a side hustle that delivers steady income without needing to be present at the computer. The system scales with the number of URLs you
+## How I get clients
+
+I do not run ads. I use two repeatable channels.
+
+**1. The audit offer**
+I message owners of businesses in a niche I know—property management, e-commerce, creative agencies—and offer a free 20-minute "manual work audit." I ask them to show me one task they repeat daily. If I can map it to a Make scenario in under ten minutes, I quote a setup fee.
+
+**2. The Loom proof**
+Before I send a proposal, I record a three-minute Loom video showing their current manual task and what the automated version looks like. I send the video with a fixed price. Most clients close after seeing the demo because they can visualize the time saved.
+
+## Pricing structure
+
+My standard model is:
+
+- **Setup fee:** $300 to $800 depending on the number of steps and apps involved
+- **Monthly maintenance:** $50 to $150 per workflow for monitoring and minor fixes
+
+I do not charge hourly for the build. I charge for the outcome. If I can finish a scenario in two hours and charge $500, my effective rate is $250 per hour. If it takes

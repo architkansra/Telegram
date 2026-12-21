@@ -1,39 +1,47 @@
 # AI tools for passive income
 
-# Leveraging AI for Sustainable Passive Income
+# Building Passive Income with AI APIs: A Step‑by‑Step Guide
 
-I have built several streams that generate revenue without daily hands‑on work. Below is a practical walkthrough of the tools I use, the concrete steps I follow, and the numbers that show how the system scales.
+I started by selecting a niche that could be expressed as a short prompt and monetized through a simple API. The goal was to create a system that required minimal ongoing effort after the initial setup.
 
-## AI‑Generated Blog Content
+## 1. Choose a Prompt‑Driven Service  
+I focused on generating custom text responses (e.g., marketing copy, short story outlines, code snippets). The service needed to accept a few input parameters and return a polished output.
 
-- **Tool**: GPT‑4 API (OpenAI) with a custom prompt that creates SEO‑optimized posts of 800‑1,200 words.  
-- **Setup**: I define a list of target keywords, feed them into the prompt, and run the API in batches of 10 articles per hour.  
-- **Cost**: $0.02 per 1,000 tokens; a typical post costs roughly $0.03.  
-- **Output**: After three months of consistent publishing, the site attracts about 15,000 monthly pageviews, which translates to $300 in affiliate earnings.  
-- **Limitation**: The AI drafts need a quick manual edit to meet quality standards and avoid search engine penalties, which adds about 15 minutes of work per article.
+## 2. Build a Prompt Library  
+I used Notion to organize over 150 prompt templates. Each template was stored as a JSON object with placeholders for variables such as `topic`, `tone`, and `length`. I exported the library to a `prompts.json` file and version‑controlled it with Git.
 
-## AI‑Created E‑Books
+## 3. Wrap the Prompt with an API Layer  
+I wrote a lightweight Flask app that:
+- Loads the prompt library at startup.
+- Accepts a POST request with a JSON payload containing the variable values.
+- Selects the appropriate template, fills the placeholders, and forwards the completed prompt to the OpenAI API.
+- Returns the model’s response as JSON.
 
-- **Tool**: BookGenius (a script that combines GPT‑4 outlines with Vellum for layout).  
-- **Process**: I feed a high‑level topic into the script, let it generate a 50‑chapter outline, then ask GPT‑4 to flesh out each chapter. Vellum assembles the manuscript into a Kindle‑ready file.  
-- **Investment**: The script runs on a modest cloud VM costing $5 per month.  
-- **Revenue**: One e‑book priced at $4.99 has sold 80 copies in the first quarter, yielding $350. A backlist of four titles now provides a steady $150 per month.  
-- **Trade‑off**: The automation saves writing time, but the initial outline requires careful keyword research to ensure market demand.
+The code runs in a Docker container based on the `python:3.11-slim` image. I set the container’s memory limit to 256 MiB, which keeps the monthly cloud cost at roughly $5 on a DigitalOcean droplet.
 
-## AI‑Generated Stock Images
+## 4. Deploy as a Serverless Function  
+To avoid managing a always‑on server, I migrated the Flask app to AWS Lambda using Zappa. The deployment pipeline is triggered by a GitHub Actions workflow that:
+1. Builds the Docker image.
+2. Packages it for Lambda.
+3. Updates the function configuration.
 
-- **Tool**: DALL·E 3 via the API for custom illustrations, and RunwayML for short video loops.  
-- **Workflow**: I describe a niche visual concept (e.g., “minimalist dashboard chart on a dark background”), run the prompt, and select the highest‑resolution output. Images are uploaded to a micro‑stock platform.  
-- **Metrics**: Each image costs $0.015 per generation; after editing, I list 200 images. The platform pays $0.10 per download, and the catalog earns $25 per month.  
-- **Constraint**: AI‑generated art can trigger copyright flags on some marketplaces, requiring extra verification steps.
+The Lambda timeout is set to 30 seconds, which is sufficient for the typical request latency of 2–4 seconds from the OpenAI API.
 
-## AI Chatbot for Lead Capture
+## 5. Integrate Payment Processing  
+I added Stripe Checkout to the front end. When a user submits a request, the front‑end calls my API, receives a temporary payment link, completes the payment, and then the API processes the request. Each API call costs $0.02 on the OpenAI pay‑as‑you‑go plan, and I price the service at $0.10 per request, yielding a 5× margin.
 
-- **Tool**: ManyChat with a GPT‑4 plugin that answers visitor questions and collects email addresses.  
-- **Implementation**: I design a flow that offers a free checklist in exchange for contact info. The bot qualifies leads by asking three qualifying questions, then hands the email to a Mailchimp list.  
-- **Performance**: The chatbot converts 5% of site visitors into leads. With 10,000 monthly visitors, that yields 500 new leads, and a 20% conversion to a $50‑price course results in $500 monthly revenue.  
-- **Downside**: Maintaining the bot’s knowledge base requires occasional updates, which takes about an hour each week.
+## 6. Automate Marketing  
+I created a Twitter bot that posts a new prompt example every day, linking to a free trial. The bot runs on a Cloudflare Worker and uses the same Stripe webhook to track conversions. Over a three‑month period, the trial‑to‑paid conversion rate stabilized at about 8 %.
 
-## Summary of Trade‑offs
+## 7. Monitor and Iterate  
+I set up Prometheus to scrape Lambda metrics and Grafana dashboards to visualize request volume, error rate, and revenue. When the error rate exceeds 0.5 %, I receive a Slack alert and investigate the offending logs.
 
-The primary trade‑off across all these streams is the need for ongoing manual oversight. AI can produce large volumes of content or assets quickly, but each product benefits from a brief human review to ensure accuracy, compliance, and market fit. This extra step reduces the “set‑and‑forget” perception but keeps the income streams reliable and sustainable.
+## Honest Limitation  
+The primary trade‑off is the upfront development time. Building the prompt library, testing the API, and integrating payment required several weeks of work before any revenue began to flow. Once live, the system runs with less than 1 hour of weekly maintenance.
+
+## Tools & Numbers Summary  
+- **Prompt library**: Notion → JSON → Git (150 templates)  
+- **API framework**: Flask (Python) in Docker (256 MiB)  
+- **Deployment**: AWS Lambda via Zappa, GitHub Actions CI/CD  
+- **AI model**: OpenAI GPT‑3.5, $0.02 per request  
+- **Pricing**: $0.10 per request

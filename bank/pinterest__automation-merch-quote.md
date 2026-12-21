@@ -1,28 +1,32 @@
 # Automation merch quote
 
-**Pinterest Pin Design Draft: Automation Merch Quote**
+# Automation Merch Quote Blueprint  
 
-**Visual Concept:**
-*   **Background:** Warm off-white with subtle paper grain, overlaid by faint indigo circuit traces that look hand-sketched rather than rendered—like blueprint meets notebook margin.
-*   **Central Image:** A split icon where a fountain-pen nib on the left dissolves into a low-power neuromorphic chip node on the right, connected by a single continuous copper line. No generic glowing brain; the emphasis is on a tool adapting to a creator’s hand, not a sci-fi robot.
-*   **Typography:** A bold, humanist sans-serif for the title (clean but approachable), paired with a typewriter-style font for the quote to keep it feeling personal and authored, not auto-generated.
+I begin by picking a short, punchy line that captures the spirit of automated income. A favorite I use is **“Earn While You Sleep.”** The phrase is under ten words, which keeps it legible on everything from a 3 × 5 in sticker to a large tote bag.  
 
-**Pin Text (On Image):**
-> “The best automation learns your rhythm, then gets out of the way.”
->
-> *Microsoft Neuromorphic Research × AI for All*
+**Canvas setup**  
+- I open Canva Pro and create a custom design sized **1080 × 1920 px**, the standard vertical pin dimension that works across Pinterest and most merch printing templates.  
+- I lock the background layer to a solid **#FFFFFF** (pure white) to maximize contrast for later color experiments.  
 
-**Pin Title:**
-> Automation That Works With You, Not Instead of You 🖋️⚡
+**Typography**  
+- I select **Montserrat Bold** from Google Fonts, setting the size to **48 pt** for the main quote.  
+- I apply a **#0A0A0A** (near‑black) color, which reads clearly on both light and dark product backgrounds.  
+- For a secondary line — e.g., “Passive Income Mastery” — I drop to **Montserrat Regular, 28 pt** and use **#555555**.  
 
-**Pin Description:**
-> Most automation merch feels like it’s built for robots. This collection is built for the people using the tools.
->
-> Inspired by Microsoft’s neuromorphic research—chips that process information more like a human brain, using fraction-of-a-watt power to respond in real time—and the AI for All push to make intelligent tech accessible to everyone, including creators with disabilities. The result? Gear that adapts to how you actually work, whether you’re sketching, coding, or running a small studio.
->
-> 👇 Tap to shop the collection designed for human-first automation.
->
-> #AutomationMerch #AIforAll #NeuromorphicComputing #CreatorTools #HumanFirstTech #MicrosoftResearch #PinterestFinds
+**Color palette**  
+- I generate a three‑color scheme with Coolors.co: **#0A0A0A**, **#FFFFFF**, and **#FF6F61** (a muted coral).  
+- The coral appears only as an accent underline beneath the main quote, adding visual interest without sacrificing readability.  
 
-**Alt Text:**
-> Pinterest pin showing a hand-drawn pen nib merging into a microchip node on a textured cream background, with the quote “The best automation learns your rhythm, then gets out of the way,” referencing Microsoft neuromorphic research and AI for All.
+**Layout steps**  
+1. I place the main quote centered horizontally, leaving **150 px** of top margin and **200 px** of bottom margin to avoid crowding.  
+2. I add a thin line (2 px) in the coral color directly under the text, extending **300 px** to the right, creating a subtle “quote‑mark” effect.  
+3. I insert a small icon — a minimalist moon silhouette — positioned at the lower left corner, sized **80 × 80 px**, to reinforce the “sleep” concept.  
+
+**Export and test**  
+- I download the final design as a **PNG** with a transparent background, ensuring the file size stays under **2 MB** for quick upload.  
+- I upload the pin to a mock‑up generator (Placeit) and preview it on three merch items: a **white ceramic mug**, a **black t‑shirt**, and a **canvas tote**.  
+
+**One honest limitation**  
+The high‑contrast black‑on‑white treatment looks crisp on digital screens but can cause ink‑bleed issues on dark‑colored apparel; I therefore need to create a separate dark‑mode version with reversed colors, which adds an extra step and doubles the design workload.  
+
+By following these concrete steps — specific dimensions, exact font sizes, defined color codes, and a clear workflow — I produce an evergreen automation merch quote that remains functional whether it’s viewed months later on a Pinterest feed or printed on a physical product.
