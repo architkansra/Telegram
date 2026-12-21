@@ -1,65 +1,3 @@
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Block Anthropic traffic from your websites", "ts": "2026-12-21T05:06:47Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Block Anthropic traffic from your websites", "ts": "2026-12-21T05:07:07Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Block Anthropic traffic from your websites", "ts": "2026-12-21T05:07:17Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Block Anthropic traffic from your websites", "ts": "2026-12-21T05:07:37Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Block Anthropic traffic from your websites", "ts": "2026-12-21T05:07:47Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Block Anthropic traffic from your websites", "ts": "2026-12-21T05:08:07Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Block Anthropic traffic from your websites", "ts": "2026-12-21T05:08:17Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T05:08:37Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T05:09:04Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T05:09:04Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T05:09:04Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T05:09:04Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:09:17Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:09:27Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:09:47Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:09:57Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:10:17Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:10:27Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:10:47Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:10:57Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:11:17Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:11:27Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:11:47Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:11:57Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:12:18Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:12:28Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:12:48Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:12:58Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:13:18Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:13:28Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:13:48Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:13:58Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:14:18Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:14:28Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:14:48Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:14:58Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:15:18Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:15:28Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T05:15:48Z"}
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T05:16:13Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T05:16:13Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T05:16:13Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T05:16:13Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:16:23Z"}
-{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:16:33Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:16:53Z"}
-{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:17:03Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:17:23Z"}
-{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:17:33Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:17:53Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:18:03Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:18:23Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:18:33Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:18:53Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:19:03Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:19:23Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:19:33Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:19:53Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:20:03Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:20:23Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:20:33Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:20:54Z"}
 {"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:21:04Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:21:24Z"}
 {"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: Using AI for your finances? Tread with care - Live", "ts": "2026-12-21T05:21:34Z"}
@@ -429,3 +367,34 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:48:00Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:48:10Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T06:48:30Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T06:48:54Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T06:48:54Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T06:48:54Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T06:48:54Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:49:09Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:49:19Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:49:39Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:49:49Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:50:09Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:50:19Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:50:39Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:50:49Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:51:09Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:51:19Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:51:39Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:51:49Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:52:09Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:52:19Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:52:39Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:52:49Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:53:09Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:53:19Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:53:39Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:53:49Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:54:09Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:54:19Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:54:39Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:54:49Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:55:09Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: OpenAI shuts down experiment after agents 'get mar", "ts": "2026-12-21T06:55:19Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T06:55:39Z"}
