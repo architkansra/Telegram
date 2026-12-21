@@ -1,34 +1,3 @@
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: Anthropic to block Claude from being used to pretr", "ts": "2026-12-20T22:50:37Z"}
-{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: Anthropic to block Claude from being used to pretr", "ts": "2026-12-20T22:50:47Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: Anthropic to block Claude from being used to pretr", "ts": "2026-12-20T22:51:07Z"}
-{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: Anthropic to block Claude from being used to pretr", "ts": "2026-12-20T22:51:17Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: Anthropic to block Claude from being used to pretr", "ts": "2026-12-20T22:51:37Z"}
-{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: Anthropic to block Claude from being used to pretr", "ts": "2026-12-20T22:51:47Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: Anthropic to block Claude from being used to pretr", "ts": "2026-12-20T22:52:07Z"}
-{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: Anthropic to block Claude from being used to pretr", "ts": "2026-12-20T22:52:17Z"}
-{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: Anthropic to block Claude from being used to pretr", "ts": "2026-12-20T22:52:37Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-20T22:52:48Z"}
-{"type": "gate_reject", "id": "mastodon", "work": "mastodon", "detail": "final gate reject (topic: Anthropic to block Claude from being used to pretrain new AI) - post BLOCK", "ts": "2026-12-20T22:52:48Z"}
-{"type": "campaign_kill", "id": "system", "work": "system", "detail": "rejected topic campaign se bahar: Anthropic to block Claude from being used to pretr", "ts": "2026-12-20T22:52:48Z"}
-{"type": "topic_block", "id": "system", "work": "system", "detail": "24h deny-list (final gate reject): Anthropic to block Claude from being used to pretr", "ts": "2026-12-20T22:52:48Z"}
-{"type": "campaign_start", "id": "nostr", "work": "nostr", "detail": "topic: a16z’s Martin Casado has been so successful in AI, - 6h window, sab content works isko use karenge", "ts": "2026-12-20T22:52:48Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: a16z’s Martin Casado has been so successful in AI,", "ts": "2026-12-20T22:52:48Z"}
-{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: a16z’s Martin Casado has been so successful in AI,", "ts": "2026-12-20T22:52:58Z"}
-{"type": "campaign_join", "id": "buttondown", "work": "buttondown", "detail": "campaign topic: a16z’s Martin Casado has been so successful in AI,", "ts": "2026-12-20T22:53:18Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: a16z’s Martin Casado has been so successful in AI,", "ts": "2026-12-20T22:53:18Z"}
-{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: a16z’s Martin Casado has been so successful in AI,", "ts": "2026-12-20T22:53:28Z"}
-{"type": "campaign_join", "id": "telegram_channel", "work": "telegram_channel", "detail": "campaign topic: a16z’s Martin Casado has been so successful in AI,", "ts": "2026-12-20T22:53:48Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: a16z’s Martin Casado has been so successful in AI,", "ts": "2026-12-20T22:53:48Z"}
-{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: a16z’s Martin Casado has been so successful in AI,", "ts": "2026-12-20T22:53:58Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: a16z’s Martin Casado has been so successful in AI,", "ts": "2026-12-20T22:54:19Z"}
-{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: a16z’s Martin Casado has been so successful in AI,", "ts": "2026-12-20T22:54:29Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: a16z’s Martin Casado has been so successful in AI,", "ts": "2026-12-20T22:54:49Z"}
-{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: a16z’s Martin Casado has been so successful in AI,", "ts": "2026-12-20T22:54:59Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-20T22:55:19Z"}
-{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 1/6", "ts": "2026-12-20T22:22:16Z"}
-{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 2/6", "ts": "2026-12-20T22:22:16Z"}
-{"type": "ready_queue_pop", "id": "hashnode", "work": "hashnode", "detail": "pre-gated content instant publish (zero brains wait): AI agent workflows", "ts": "2026-12-20T23:00:58Z"}
-{"type": "drafted", "id": "hashnode", "work": "hashnode", "detail": "Hashnode article: AI agent workflows", "ts": "2026-12-20T23:00:58Z"}
 {"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 1/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-20-230058-ai-", "ts": "2026-12-20T23:00:59Z"}
 {"type": "post_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: Hashnode publish FAIL (API error) - agli run me retry\nArchive: drafts/hashnode/2026-12-20-230104-ai-", "ts": "2026-12-20T23:01:05Z"}
 {"type": "approval_needed", "id": "hashnode", "work": "hashnode", "detail": "poster: ⚠️ Post FAIL (agle run me retry): Hashnode article: AI agent workflows", "ts": "2026-12-20T23:01:25Z"}
@@ -398,3 +367,34 @@
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:45:23Z"}
 {"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:45:33Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T00:45:53Z"}
+{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-21T00:46:20Z"}
+{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-21T00:46:21Z"}
+{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T00:46:21Z"}
+{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-21T00:46:21Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:46:33Z"}
+{"type": "draft_retry", "id": "devto", "work": "devto", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:46:43Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:47:03Z"}
+{"type": "draft_retry", "id": "hashnode", "work": "hashnode", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:47:13Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:47:33Z"}
+{"type": "draft_retry", "id": "pinterest", "work": "pinterest", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:47:43Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:48:03Z"}
+{"type": "draft_retry", "id": "telegraph", "work": "telegraph", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:48:14Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:48:34Z"}
+{"type": "draft_retry", "id": "wordpress", "work": "wordpress", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:48:44Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:49:04Z"}
+{"type": "draft_retry", "id": "bluesky", "work": "bluesky", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:49:14Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:49:34Z"}
+{"type": "draft_retry", "id": "medium", "work": "medium", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:49:44Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:50:04Z"}
+{"type": "draft_retry", "id": "mastodon", "work": "mastodon", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:50:14Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:50:34Z"}
+{"type": "draft_retry", "id": "nostr", "work": "nostr", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:50:44Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:51:04Z"}
+{"type": "draft_retry", "id": "buttondown", "work": "buttondown", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:51:14Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:51:34Z"}
+{"type": "draft_retry", "id": "telegram_channel", "work": "telegram_channel", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:51:44Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:52:04Z"}
+{"type": "draft_retry", "id": "affiliate_deals", "work": "affiliate_deals", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:52:14Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 2/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:52:34Z"}
+{"type": "draft_retry", "id": "itchio", "work": "itchio", "detail": "attempt 3/3: OpenAI Halts Experimental AI After Agents Pursue T", "ts": "2026-12-21T00:52:44Z"}
+{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 13/40, queue total 6, bank total 0", "ts": "2026-12-21T00:53:04Z"}
