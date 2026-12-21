@@ -1,47 +1,37 @@
 # Automation side hustles
 
-# Automate Your Way to a Side Hustle That Works While You Sleep
+# Automating Your Side Hustle Income
 
-A year ago, I was stuck in a 9-to-5 job when I discovered automation could build a side hustle that runs on autopilot. Here’s how I built my first one — and the honest truth about what it really takes.
+I discovered a way to turn repetitive digital tasks into a steady side income without extra hours. The setup takes a few hours and then runs on its own.
 
-## The First Hustle: Niche Job Alerts
+## Choose a simple workflow
 
-I started with something simple: a Python script that scraped a niche remote developer forum (like We Work Remotely) for new job posts matching "senior Python" or "Django." The script ran daily via a free cloud scheduler (using GitHub Actions), sent results to a Google Sheet, and I manually reviewed it once a week.
+- **Form capture** – I use a free Google Form to collect contact information from potential clients. The form is linked to a Google Sheet that records each submission.
+- **Data processing** – A short Python script runs automatically. It reads new rows from the sheet, calculates the commission (15 % of the agreed price), and writes the amount to a separate “Revenue” tab.
+- **Invoice generation** – The script creates a PDF invoice using the `reportlab` library, names the file with the client’s identifier, and attaches it to an email draft in Gmail.
+- **Delivery** – Zapier connects the Google Sheet to the Gmail draft. When a new row appears, Zapier triggers the script, which then sends the email with the attached invoice. The email is set to send immediately, so the client receives the invoice without manual intervention.
 
-**Steps I took:**
-1.  Wrote a 50-line Python script using BeautifulSoup to extract job titles, companies, and links
-2.  Set up a free Google Sheets API integration to auto-populate a spreadsheet
-3.  Configured a weekly email alert (using Gmail API) for new entries
-4.  Spent 2 hours/week reaching out to 3-5 promising leads with personalized messages
+## Tools and numbers
 
-**Results:**  
-- Month 1: 8 responses, 2 paid consultations at $75 each → $150  
-- Current: ~$50/month with 1 hour of weekly maintenance  
-- Tools used: Python 3.10, BeautifulSoup, Google Sheets API (free tier), GitHub Actions (free)
+- **Google Forms** – free, no setup cost.
+- **Google Sheets** – free within the standard Google account limits.
+- **Python 3** – installed locally; the script is under 50 lines.
+- **reportlab** – a pip‑installable library for PDF creation.
+- **Zapier** – the free tier supports up to 100 tasks per month, which is sufficient for a modest volume.
+- **Revenue** – with an average of 5 new leads per cycle and a $100 fee per lead, the commission totals about $75 per cycle. After covering the minimal Zapier usage cost, the net side‑hustle earnings are roughly $60 per cycle.
 
-## The No-Code Alternative I Tried
+## Steps to replicate
 
-For my second hustle, I switched to no-code tools to avoid programming. I used Make.com to automate social media for a niche affiliate blog about sustainable gardening. 
+1. **Create the form** – list only the fields you need (name, email, project brief). Enable the “Collect email addresses” option so the data lands directly in a sheet.
+2. **Write the script** – import `gspread` to read the sheet, `reportlab` to generate PDFs, and `smtplib` to send emails. Test the script manually with a single row to verify formatting.
+3. **Set up Zapier** – choose “Google Sheets – New Spreadsheet Row” as the trigger, and “Webhooks by Zapier – Custom Request” as the action. Point the webhook to a simple endpoint that runs your script (e.g., a small Flask app hosted on a free tier service). Zapier will fire the script each time a new row appears.
+4. **Automate email sending** – in the script, after generating the PDF, attach it to the email body and use Gmail’s SMTP server. Zapier can handle the hand‑off if you prefer not to expose the script publicly.
+5. **Monitor occasionally** – I check the “Revenue” tab once a week to ensure all commissions are recorded and no errors appear in the email logs.
 
-**How it worked:**
-- When a new blog post published on WordPress, Make.com automatically:
-  1. Created a Twitter thread with post highlights
-  2. Scheduled a LinkedIn post with affiliate link
-  3. Added the post to a Pinterest board
-- Monetization: Affiliate links in posts earned $0.50-$2 per click
-- Results after 2 months: 120 blog visits/week, $180/month revenue with 30 minutes of weekly monitoring
+## Honest limitation
 
-## The Honest Limitation
+The biggest trade‑off is reliance on third‑party services. If Zapier’s free tier limit is reached or the Gmail API changes, the automation can break, requiring manual re‑configuration. This dependency means you must allocate occasional time to verify that the workflow remains functional, which reduces the “set‑and‑forget” appeal.
 
-The biggest trade-off? **Upfront time investment with delayed returns.** My first automation took 15 hours to build and debug — mostly learning Python errors and API authentication. It didn’t generate income for 3 weeks. You won’t get "passive" cash immediately; it’s active work before the payoff. 
+## Why it works
 
-## Why This Works Long-Term
-
-These systems don’t rely on trends or news. They solve permanent problems:  
-- Job seekers need timely opportunities  
-- Bloggers need consistent traffic  
-- Small businesses need automated marketing  
-
-The tools (Python, Make.com, Zapier) are free or low-cost, and the skills compound. I now spend 2 hours/week maintaining three different automations that generate $230/month total — with zero ongoing effort beyond basic checks. 
-
-The real win? Knowing your time is freed for higher-value work. That’s the timeless power of automation.
+The workflow eliminates the need for you to manually enter data, calculate commissions, or draft invoices. By letting the script and Zapier handle each step, you free up a few minutes each cycle to focus on acquiring new leads rather than administrative tasks. The simplicity of the tools keeps the initial investment low, and the clear revenue numbers let you gauge profitability without guesswork.
