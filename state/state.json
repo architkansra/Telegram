@@ -32,13 +32,10 @@
   "last_commit": null,
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Block Anthropic traffic from your websites",
-    "until": 1797852432.1417732,
-    "started_by": "nostr",
+    "topic": "OpenAI shuts down AI model after it created virtual world for 'wedding' - BBC",
+    "until": 1797874349.9603012,
+    "started_by": "devto",
     "used_by": [
-      "nostr",
-      "buttondown",
-      "telegram_channel",
       "devto",
       "hashnode",
       "pinterest",
@@ -46,11 +43,14 @@
       "wordpress",
       "bluesky",
       "medium",
-      "mastodon"
+      "mastodon",
+      "nostr",
+      "buttondown",
+      "telegram_channel"
     ]
   },
   "warmup": {
-    "last_run": "2026-12-21 11:13",
+    "last_run": "2026-12-21 11:39",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
