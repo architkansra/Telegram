@@ -50,7 +50,7 @@
     ]
   },
   "warmup": {
-    "last_run": "2026-12-21 13:48",
+    "last_run": "2026-12-21 14:03",
     "spent": 13,
     "queue_posts": 6,
     "bank_posts": 0
@@ -58,7 +58,6 @@
   "posting_pause": false,
   "initial_fill_done": true,
   "topic_blocklist": {
-    "beware-ai-toys-this-holiday-season-they-could-make-raising-s": 1797774816.7371166,
     "ai-could-wipe-out-millions-of-jobs-why-microsoft-ai-chief-mu": 1797780432.414823,
     "leading-google-ai-researcher-resigns-warning-of-ai-chernobyl": 1797783629.6348047,
     "uttam-pitches-for-ai-driven-irrigation-for-timely-water-supp": 1797785353.9706082,
@@ -80,7 +79,8 @@
     "openai-halts-ai-experiment-after-agents-begin-pursuing-own-g": 1797848925.7047865,
     "act-now-to-avoid-an-ai-sudden-stop-to-the-economy-financial-": 1797849829.268387,
     "i-got-a-live-feed-of-everyone-s-gemini-chat-titles": 1797850746.241535,
-    "icar-rcer-patna-trains-bihar-agricultural-extension-official": 1797860009.0615659
+    "icar-rcer-patna-trains-bihar-agricultural-extension-official": 1797860009.0615659,
+    "what-s-new-in-oracle-ai-agent-memory-26-11-scaling-to-billio": 1797861797.9299643
   },
   "content_bank_used": {
     "pinterest": [
