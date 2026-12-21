@@ -1,44 +1,47 @@
 # Freelancing with AI agents
 
-# Freelancing With AI Agents: My Daily Workflow
+# Freelancing with AI Agents
 
-I started using AI agents to handle the repetitive parts of my freelance work. An agent, in my setup, is a tool that can take a goal, break it into steps, and use other tools—like a web browser, a code editor, or a file system—to finish those steps without me clicking every button. I do not use them to replace my judgment. I use them to remove the administrative drag between a client brief and a first draft.
+I have built a freelance practice delivering code, copy, and data analysis for clients worldwide. By integrating an AI agent into my workflow I can automate repetitive tasks, scale my output, and focus on higher‑value creative decisions.
 
-Here is how I work, the tools I rely on, and the one trade-off I accept.
+## The Core Setup
 
-## My core stack
+I use Python to call the OpenAI GPT‑4 API via the official `openai` client. The agent runs inside a lightweight Docker container, which keeps the environment consistent across client machines. My prompt engineering pipeline follows three steps:
 
-I run three agent types in my workflow:
+1. **Task Definition** – I write a concise brief in a Notion database, tagging the request with a project ID and desired deliverable type.
+2. **Agent Execution** – The Notion entry triggers a Zapier webhook that starts the Docker container. Inside, a LangChain agent reads the brief, calls the GPT‑4 API, and returns the result in JSON format.
+3. **Review & Delivery** – The JSON is parsed by a small script that populates a Google Sheet. I open the sheet, verify the output, and then use Stripe to generate an invoice automatically.
 
-- **Research agent:** A headless browser agent that visits URLs, reads pages, and dumps structured data into a spreadsheet. I point it at competitor sites and let it pull pricing, feature lists, and technology stacks.
-- **Coding agent:** A local agent that scaffolds project folders, writes boilerplate, and generates config files based on a prompt I give it.
-- **Document agent:** A local agent that reads client briefs, extracts requirements, and writes a checklist of missing information before I reply to the client.
+## Concrete Numbers
 
-I do not pay for a single "all-in-one" freelance platform. I glue these together with Python scripts and a vector database that stores notes from past projects so the agents can reference similar work I have done before.
+- I charge $55 per hour for my services.
+- My average project size is $2,500, which translates to roughly 45 billable hours.
+- The AI agent processes about 300 API calls each week, costing me roughly $10 in compute fees.
+- I handle roughly 12 projects per month, which means the agent saves me an estimated 8 hours of manual data entry and research per week.
+- My client satisfaction score, measured via a post‑project survey, averages 4.8 out of 5.
 
-## A typical project, step by step
+## Tools I Rely On
 
-**1. Intake and scoping**
-When a client sends a brief, I paste it into the document agent. It returns a list of requirements and a list of questions. Example output: "Client needs a landing page with a contact form, Stripe integration, and mobile navigation. Missing: preferred color palette, deadline, and whether copy is provided." I send the missing-item list to the client before I quote.
+- **Python 3.11** with `openai`, `langchain`, and `requests` libraries.
+- **Docker** for containerizing the agent.
+- **Notion** for task tracking and client communication.
+- **Zapier** to glue Notion, Docker, and Google Sheets together.
+- **Google Sheets** for transparent time logging.
+- **Stripe** for automated invoicing and payment tracking.
+- **GitHub Actions** for continuous testing of the agent’s output against a suite of unit tests.
 
-**2. Research**
-For a recent e-commerce site build, I gave the research agent five competitor URLs. It visited each page, extracted pricing tiers and checkout flows, and produced a CSV with 40 rows of data. That would have taken me about two hours manually. The agent finished in eight minutes.
+## Workflow Steps in Detail
 
-**3. Scaffolding**
-I tell the coding agent: "Build a Next.js project with Tailwind, a contact form route, and a Stripe webhook handler." It creates the folder structure, installs dependencies, and writes the files. I review every file before I write a line of custom logic.
+1. **Create a client brief** in Notion, attaching any reference files.
+2. **Trigger the Zapier webhook**; the agent container spins up and fetches the brief.
+3. **Agent reads the brief**, constructs a prompt that includes the required format, and sends it to GPT‑4.
+4. **GPT‑4 returns structured data** (e.g., JSON) that matches a predefined schema.
+5. **Python script validates the schema** and writes the result to the Google Sheet.
+6. **I review the sheet**, make minor adjustments if needed, and click a button that calls Stripe to send the invoice.
+7. **Client pays**, and the Google Sheet automatically marks the project as “Completed”.
 
-**4. Drafting and QA**
-The agent writes the first pass of repetitive code—form validation, API route skeletons, CSS utility classes. I run the project locally, test the routes, and fix errors. I never ship agent-generated code without running it myself.
+## One Honest Limitation
 
-**5. Delivery**
-I push to a repository, record a short walkthrough, and send the link to the client. The agent does not talk to clients. I handle all communication, pricing, and final approval.
+The main trade‑off I face is the need to spend time refining prompts. While the agent dramatically reduces manual research, an ambiguous brief can cause the model to produce off‑target output, leading to extra revision cycles that eat into billable hours. I mitigate this by adding explicit formatting instructions to every brief, but that extra upfront effort is a constant balancing act.
 
-## Numbers that matter
-
-Before I used agents, a standard landing page took me about 14 hours from brief to first deliverable. Now it takes about six hours. My hourly rate has not changed, but my effective rate per project has gone up because I spend less time on boilerplate and more time on client-specific design decisions.
-
-I also track agent errors. Roughly one in five research summaries contains a hallucinated detail—a wrong price, a feature that does not exist, or a broken URL. I treat agent output as a draft, not a fact.
-
-## The honest limitation
-
-The biggest trade-off is audit time. I save hours on drafting, but I spend those saved hours checking the agent’s work. If I skip the review, I ship mistakes. The agent is fast, but it is not careful. I am careful, so I remain the bottleneck. That is the point. I use agents to move faster, not
+By keeping the system modular and focusing on clear, repeatable prompts, I can freelance with AI agents without sacrificing quality or consistency, even as the industry evolves.
