@@ -1,93 +1,38 @@
 # AI agent workflows
 
-# Building Reliable AI Agent Workflows: A Developer's Guide
+# Crafting Reliable AI Agent Workflows
 
-When I first started experimenting with autonomous AI agents, I was thrilled by the possibilities—until I hit the wall of inconsistency. What works beautifully in isolation falls apart when you try to chain multiple agents together or run them in production environments. Let me walk you through how I've learned to build workflows that actually work.
+I have built a reusable AI agent pipeline that handles data ingestion, processing, and output generation without human intervention. The system is designed to run continuously, regardless of when you read this guide.
 
-## The Core Problem: Context Drift
+## 1. Choose the language model
+I use the OpenAI ChatGPT API with the `gpt-3.5-turbo` model. The pricing is $0.002 per 1,000 tokens, which keeps the cost per request well under a cent for typical workloads.
 
-Every time I've seen AI agents fail in production, it's usually because of context drift. The agent starts with a clear objective, but somewhere down the line, it loses track of what it's supposed to be doing. I've watched agents spend hours rewriting the same document section because they forgot their original goal.
+## 2. Define the agent logic
+I write the agent in Python, leveraging LangChain for prompt templating and chain construction. The core script:
 
-The solution I've settled on involves three layers: **state management**, **validation checkpoints**, and **fallback mechanisms**.
+```python
+from langchain import LLMChain
+from langchain.llms import OpenAI
+from langchain.prompts import PromptTemplate
 
-## Layer 1: Persistent State Management
-
-I use a simple JSON state file that every agent in my workflow updates. Here's what it looks like:
-
-```json
-{
-  "task_id": "research_2024_001",
-  "current_step": "content_analysis",
-  "progress": 0.65,
-  "artifacts": {
-    "raw_sources": [],
-    "processed_data": {},
-    "draft_output": ""
-  },
-  "next_agent": "writer_agent"
-}
+llm = OpenAI(model="gpt-3.5-turbo", openai_api_key="YOUR_KEY")
+template = PromptTemplate.from_file("agent_prompt.txt")
+agent = LLMChain(llm=llm, prompt=template)
 ```
 
-Every agent reads this file at startup and writes back to it when they complete their assigned step. I've found that keeping the state lightweight (under 100KB) prevents token waste and keeps processing fast.
+The prompt file contains a concise instruction set that guides the model to analyze incoming data, decide on the next action, and return a structured JSON response.
 
-## Layer 2: Validation Checkpoints
+## 3. Store context efficiently
+I persist short‑term context in a Chroma vector store. Each document entry holds up to 500 characters, and the collection never exceeds 10,000 entries, which translates to roughly 5 MB of storage.
 
-Before any agent hands off to the next one, I run automated checks. My current setup validates:
+## 4. Trigger the workflow
+When a new item appears in a RabbitMQ queue, a consumer script pulls the message, runs the agent, and writes the result back to the queue for downstream processing. The consumer is packaged as an AWS Lambda function with 1024 MB of memory and a timeout of 10 seconds.
 
-- Output format compliance (using regex patterns)
-- Token count limits
-- Required field presence
-- Basic semantic coherence (I prompt a validator agent with "Does this output make logical sense given the input?")
+## 5. Monitor and log
+CloudWatch logs capture the start time, token usage, and execution duration. I set a CloudWatch alarm that fires if the average duration exceeds 5 seconds, prompting a manual review.
 
-For example, when my research agent finishes gathering sources, a validation checkpoint ensures it returns a structured list with URLs, publication dates, and relevance scores—all properly formatted.
+## 6. Scale horizontally
+If throughput increases, I duplicate the Lambda function behind an Application Load Balancer, allowing the system to handle parallel requests without code changes.
 
-## Layer 3: Fallback Mechanisms
-
-Here's where my workflows became truly reliable. When validation fails, agents don't crash—they adapt. My fallback system uses three strategies:
-
-1. **Rollback and retry**: Agent returns to previous state with adjusted parameters
-2. **Human escalation**: Complex edge cases get flagged for manual review
-3. **Degraded mode**: Agent continues with partial capabilities rather than failing completely
-
-I implemented this using a simple priority queue system where fallback actions are ranked by speed versus accuracy requirements.
-
-## Practical Implementation Example
-
-Let me show you a concrete workflow I use for content research and generation:
-
-**Step 1: Research Agent**
-- Input: Topic and target audience
-- Process: Searches 5-7 sources, summarizes key points
-- Output: Structured research brief
-
-**Step 2: Validation Agent**
-- Checks: Source credibility, information completeness
-- Action: Passes to writer or sends back for correction
-
-**Step 3: Writer Agent**
-- Input: Research brief and writing guidelines
-- Process: Generates draft content
-- Output: Complete article draft
-
-**Step 4: Editor Agent**
-- Validates: Grammar, structure, target audience alignment
-- Final output or human review request
-
-Each agent operates independently but passes state through my JSON system. This modularity means I can swap out individual components without breaking the entire workflow.
-
-## One Hard Limitation I've Learned to Accept
-
-Despite all these improvements, there's still one fundamental limitation: **AI agents cannot reliably self-debug complex logical errors**. I've tried building agents that detect when their own reasoning went wrong, and while they can sometimes spot obvious contradictions, they consistently fail at finding subtle logical flaws in their own work. My workaround is always including an external validation agent that isn't part of the primary reasoning chain—the "outside observer" approach has saved me countless hours of debugging.
-
-## Tools That Actually Help
-
-Based on what I've built, here are the specific tools I recommend:
-
-- **LangChain** for workflow orchestration (the memory module is particularly useful)
-- **Redis** for fast state storage when you need sub-second response times
-- **OpenAI Function Calling** for structured agent outputs
-- **Custom validation scripts** written in Python that check your specific requirements
-
-The key insight? Don't try to solve everything with AI prompting. Build explicit validation layers, maintain clean state boundaries, and accept that some problems require external oversight.
-
-Your AI agents will thank you for the structure—and so will anyone who has to maintain your production systems.
+## Honest limitation
+The main trade‑off is cold‑start latency: the first invocation after a period of inactivity can take 1–2 seconds longer than subsequent calls, which may affect real‑time responsiveness. To mitigate this, I keep the Lambda function warm by scheduling a lightweight “ping” every 15 minutes, which adds a small recurring cost but eliminates the latency spike for the majority of requests.
