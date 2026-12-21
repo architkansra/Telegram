@@ -1,13 +1,3 @@
-{"type": "error", "work": "brain", "detail": "groq: HTTP 429", "heal": "", "ts": "2026-12-20T02:29:46Z"}
-{"type": "error", "work": "brain", "detail": "llm7: HTTP 429", "heal": "", "ts": "2026-12-20T02:32:13Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout;inkli", "heal": "", "ts": "2026-12-20T02:37:32Z"}
-{"type": "error", "work": "telegraph_article", "detail": "post gate dono baar reject (remake ke baad bhi): The draft is incomplete: it ends after one sentence and never delivers the article body, so it is unusable for publication.; It contains no concrete r - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-20T02:47:53Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 1)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T03:09:45Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 2)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T03:10:19Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 3)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T03:10:55Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 4)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T03:11:31Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 5)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T03:12:06Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 6)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T03:12:27Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 7)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T03:13:04Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 8)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T03:14:14Z"}
 {"type": "error", "work": "expiry", "detail": "PINTEREST_TOKEN EXPIRED (2026-12-10T18:34:00Z) - re-auth karo warna kaam ruk jayega", "heal": "naya token banao", "ts": "2026-12-20T03:18:18Z"}
@@ -398,3 +388,13 @@
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 15)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T23:10:23Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 16)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T23:15:23Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 17)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T23:15:58Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Tetris and Pong could slow down AI cyberattacks, researchers) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-21T00:20:47Z"}
+{"type": "error", "work": "brain", "detail": "cohere: HTTP 429", "heal": "", "ts": "2026-12-21T00:20:47Z"}
+{"type": "error", "work": "brain", "detail": "plugsky: HTTP 429", "heal": "", "ts": "2026-12-21T00:23:27Z"}
+{"type": "error", "work": "brain", "detail": "ovh: HTTP 429", "heal": "", "ts": "2026-12-21T00:23:32Z"}
+{"type": "error", "work": "brain", "detail": "typhoon: HTTP 400", "heal": "", "ts": "2026-12-21T00:23:32Z"}
+{"type": "error", "work": "brain", "detail": "zen: HTTP 400", "heal": "", "ts": "2026-12-21T00:23:32Z"}
+{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout", "heal": "", "ts": "2026-12-21T00:32:36Z"}
+{"type": "error", "work": "brain", "detail": "github_models: JSONDecodeError", "heal": "", "ts": "2026-12-21T00:32:47Z"}
+{"type": "error", "work": "brain", "detail": "council review me koi bhi manager/CEO brain active nahi tha - human approval pe fallback", "heal": "kam se kam ek brain (nim/gemini/groq/github) ka quota/key check karo", "ts": "2026-12-21T00:32:47Z"}
+{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: How Accurate Were Our 2026 AI Predictions? - Forbes) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-21T00:32:47Z"}
