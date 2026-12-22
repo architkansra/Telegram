@@ -1,12 +1,3 @@
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-22T07:56:27Z"}
-{"type": "reserve_brain_used", "id": "blockrun", "work": "blockrun", "detail": "baaki rotation brains cooldown me the - reserve tank activate hua", "ts": "2026-12-22T07:57:18Z"}
-{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): AI tools for passive income", "ts": "2026-12-22T07:57:18Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 6/30, queue total 1, bank total 0", "ts": "2026-12-22T07:57:31Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 17 bade-budget", "ts": "2026-12-22T07:57:40Z"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-22T07:57:41.779424+00:00"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-22T07:57:42.252322+00:00"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-22T07:57:42.694604+00:00"}
-{"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 5 campaigns", "ts": "2026-12-22T07:57:43.139942+00:00"}
 {"type": "digest_sent", "id": "campaign_radar", "work": "digest", "detail": "DIGEST \u2192 chat -1005736439307: 1 campaigns", "ts": "2026-12-22T07:57:43.534759+00:00"}
 {"type": "campaign_radar", "id": "digest", "work": "digest", "detail": "digest bheja → chat -1005736439307: 21 campaigns", "ts": "2026-12-22T07:57:43Z"}
 {"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-22T07:57:50Z"}
@@ -398,3 +389,12 @@
 {"type": "campaign_start", "id": "bluesky", "work": "bluesky", "detail": "topic: I'm going on parental leave [devjournal] - 6h window, sab content works isko use karenge", "ts": "2026-12-22T12:12:40Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 20/40, queue total 14, bank total 4", "ts": "2026-12-22T12:13:27Z"}
 {"type": "poster_tick", "id": "stars_paid_media", "work": "stars_paid_media", "detail": "poster tick 1/6", "ts": "2026-12-22T12:35:02Z"}
+{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-22T13:20:03Z"}
+{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Beyond the bottleneck: Rapid AI prototyping with Model Specializer - Google Research", "ts": "2026-12-22T13:20:03Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-22-132004-beyond-t", "ts": "2026-12-22T13:20:05Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-22-132011-beyond-t", "ts": "2026-12-22T13:20:12Z"}
+{"type": "approval_needed", "id": "devto", "work": "devto", "detail": "poster: ⚠️ Post FAIL (agle run me retry): dev.to article: Beyond the bottleneck: Rapid A", "ts": "2026-12-22T13:20:23Z"}
+{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-22T13:20:23Z"}
+{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-22T13:20:24Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-22T13:20:24Z"}
+{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-22T13:20:25Z"}
