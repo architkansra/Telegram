@@ -1,13 +1,3 @@
-{"type": "trend_engine", "id": "cycle", "work": "cycle", "detail": "sources ok: koi nahi (keys missing) | topics: 0", "ts": "2026-12-22T00:11:39Z"}
-{"type": "radar_source", "id": "reddit/SideHustle", "work": "reddit/SideHustle", "detail": "non-200 (404) - ye source is run me khali rahega", "ts": "2026-12-22T00:11:39Z"}
-{"type": "radar_source", "id": "reddit/passive_income", "work": "reddit/passive_income", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T00:11:39Z"}
-{"type": "radar_source", "id": "reddit/artificial", "work": "reddit/artificial", "detail": "non-200 (429) - ye source is run me khali rahega", "ts": "2026-12-22T00:11:39Z"}
-{"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-22T00:12:17Z"}
-{"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 0/30, queue total 6, bank total 0", "ts": "2026-12-22T00:23:39Z"}
-{"type": "cr_radar", "id": "cycle", "work": "cycle", "detail": "22 campaigns live, 0 naye, 18 bade-budget", "ts": "2026-12-22T00:23:48Z"}
-{"type": "anything_api", "id": "youtube:listChannelVideos", "work": "youtube:listChannelVideos", "detail": "fail: no results for these args (embedded data not found); the example args still return data, so the oper", "ts": "2026-12-22T00:23:54Z"}
-{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: HTTP 429", "ts": "2026-12-22T00:23:56Z"}
-{"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: not sent: instagram answered rate at 2026-12-22T00:23:56.358Z (HTTP 429), so nothing goes to it unti", "ts": "2026-12-22T00:23:58Z"}
 {"type": "anything_api", "id": "instagram:getPosts", "work": "instagram:getPosts", "detail": "fail: not sent: instagram answered rate at 2026-12-22T00:23:56.358Z (HTTP 429), so nothing goes to it unti", "ts": "2026-12-22T00:24:06Z"}
 {"type": "anything_api", "id": "youtube:search", "work": "youtube:search", "detail": "fail: no results for these args (none of the 2 items has a picked field (id=videoRenderer.videoId, title=v", "ts": "2026-12-22T00:24:11Z"}
 {"type": "source_capture", "id": "cycle", "work": "cycle", "detail": "17 sources, 3 naye videos ready, kind={'youtube': 0, 'kick': 0, 'manual': 12, 'twitch': 3, 'instagram': 3, 'tiktok': 1}, searches=1", "ts": "2026-12-22T00:24:11Z"}
@@ -398,3 +388,13 @@
 {"type": "humanize_fail", "id": "humanizer", "work": "humanizer", "detail": "UnboundLocalError: cannot access local variable 'os' where it is not associated with a value - original draft gaya", "ts": "2026-12-22T05:04:47Z"}
 {"type": "last_brain_guard", "id": "llama_cpp", "work": "llama_cpp", "detail": "saare voters down the - aakhri ek brain ne sab dekh ke decide kiya", "ts": "2026-12-22T05:05:40Z"}
 {"type": "warmup", "id": "system", "work": "system", "detail": "top-up done: spent 17/30, queue total 14, bank total 3", "ts": "2026-12-22T05:05:40Z"}
+{"type": "ready_queue_pop", "id": "devto", "work": "devto", "detail": "pre-gated content instant publish (zero brains wait): Beyond the bottleneck: Rapid AI prototyping with M", "ts": "2026-12-22T05:12:54Z"}
+{"type": "survival_bake", "id": "devto", "work": "devto", "detail": "SURVIVAL bake (offline tank bhar rahe hai, hard-gate pass): Automation side hustles", "ts": "2026-12-22T05:13:19Z"}
+{"type": "drafted", "id": "devto", "work": "devto", "detail": "dev.to article: Beyond the bottleneck: Rapid AI prototyping with Model Specializer - Google Research", "ts": "2026-12-22T05:13:19Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 1/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-22-051319-beyond-t", "ts": "2026-12-22T05:13:20Z"}
+{"type": "post_retry", "id": "devto", "work": "devto", "detail": "attempt 2/3: dev.to publish FAIL (API error) - agli run me retry\nArchive: drafts/devto/2026-12-22-051325-beyond-t", "ts": "2026-12-22T05:13:26Z"}
+{"type": "approval_needed", "id": "devto", "work": "devto", "detail": "poster: ⚠️ Post FAIL (agle run me retry): dev.to article: Beyond the bottleneck: Rapid A", "ts": "2026-12-22T05:13:38Z"}
+{"type": "poster_tick", "id": "devto", "work": "devto", "detail": "poster tick 1/6", "ts": "2026-12-22T05:13:38Z"}
+{"type": "poster_tick", "id": "bluesky", "work": "bluesky", "detail": "poster tick 2/6", "ts": "2026-12-22T05:13:38Z"}
+{"type": "poster_tick", "id": "mastodon", "work": "mastodon", "detail": "poster tick 3/6", "ts": "2026-12-22T05:13:38Z"}
+{"type": "poster_tick", "id": "nostr", "work": "nostr", "detail": "poster tick 4/6", "ts": "2026-12-22T05:13:39Z"}
