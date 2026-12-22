@@ -1,7 +1,7 @@
 """CLIP PIPELINE — Part C ka engine.
 
 Joined campaigns ke ready source videos se clips banata hai:
-  yt-dlp (partial download, 0s-2min default section) → ffmpeg center-crop 9:16 →
+  yt-dlp (partial download, 0s-2min default section) → ffmpeg full-frame scale/pad 9:16 →
   drafts/clips/<campaign>/<video_id>.mp4 + caption file (#ad disclosure).
 
 Har (campaign, video) pair sirf EK baar banta hai (manifest me tracked).
@@ -315,7 +315,7 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
             _discover_skill_help("yt-dlp download fail", campaign, video, _team_retry)
             return None
         tmp = actual
-    base_filter = "crop='min(iw,ih*9/16)':'min(ih,iw*16/9)',scale=1080:1920:force_original_aspect_ratio=decrease:flags=lanczos,pad=1080:1920:(ow-iw)/2:(oh-ih)/2"
+    base_filter = "scale=1080:1920:force_original_aspect_ratio=decrease:flags=lanczos,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black,setsar=1"
     drawtext = _compliance_drawtext(campaign, video)
     video_filter = base_filter + ("," + ",".join(drawtext) if drawtext else "")
     cut_cmd = [
