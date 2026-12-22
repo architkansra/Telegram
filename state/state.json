@@ -32,11 +32,11 @@
   "last_commit": "d7a8ec68d6908cc644511900b3942272ad35e217",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "building-micro-saas-with-claude-code-sdk-for-local-service-businesses",
+    "topic": "Why my $47 Notion template outsold my $297 course \u2014 the pricing trap nobody disc",
     "until": 0,
-    "started_by": "wordpress",
+    "started_by": "bluesky",
     "used_by": [
-      "wordpress"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -181,7 +181,8 @@
     "tell-hn-upvote-interesting-stories-on-newest": 1797979928.2029889,
     "building-micro-saas-with-claude-code-sdk-earned-first-500-do": 1797980113.3813708,
     "exclusive-banks-facing-ai-fueled-cyberattacks-suspected-from": 1797980460.6567345,
-    "building-micro-saas-with-claude-code-sdk-for-local-service-b": 1797980760.3066115
+    "building-micro-saas-with-claude-code-sdk-for-local-service-b": 1797980760.3066115,
+    "why-my-47-notion-template-outsold-my-297-course-the-pricing-": 1797981029.7130644
   },
   "warmup": {
     "last_run": "2026-12-22 22:22",
