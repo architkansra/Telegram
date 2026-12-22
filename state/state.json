@@ -4,13 +4,13 @@
   "pending": [],
   "last_run": {
     "report": 1797733484.4035747,
-    "social": 1797964465.7109568,
+    "social": 1797978219.220713,
     "article": 1797967279.4950995,
-    "devto": 1797963301.607375,
-    "bluesky": 1797963301.607375,
+    "devto": 1797978219.220713,
+    "bluesky": 1797978219.220713,
     "hashnode": 1797974882.7974303,
-    "mastodon": 1797963301.607375,
-    "nostr": 1797963301.607375,
+    "mastodon": 1797978219.220713,
+    "nostr": 1797978219.220713,
     "pinterest": 1797974882.7974303,
     "medium": 1797974882.7974303,
     "telegram_channel": 1797974882.7974303,
@@ -29,14 +29,14 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "9277bdaf7897bf8c3326b5c0a86dcfece2017117",
+  "last_commit": "d7a8ec68d6908cc644511900b3942272ad35e217",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "The uncomfortable truth about selling AI-generated Notion templates on Gumroad: ",
+    "topic": "The hidden cost of running 50 autonomous agents on Railway: real invoices, real ",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "nostr",
     "used_by": [
-      "hashnode"
+      "nostr"
     ]
   },
   "topic_blocklist": {
@@ -157,7 +157,27 @@
     "how-i-automated-client-onboarding-with-a-29-zapier-template-": 1797976921.6662064,
     "agent-pipelines": 1797977038.0599556,
     "how-i-made-3k-month-selling-notion-templates-built-by-claude": 1797977607.4293268,
-    "the-uncomfortable-truth-about-selling-ai-generated-notion-te": 1797977930.7368412
+    "the-uncomfortable-truth-about-selling-ai-generated-notion-te": 1797977930.7368412,
+    "how-i-built-a-3k-mo-dataset-annotation-pipeline-using-label-": 1797978269.3909338,
+    "why-my-first-ai-affiliate-site-got-deindexed-after-3-weeks-t": 1797978303.1776009,
+    "building-gemini-agent-micro-workflows-that-replace-upwork-gi": 1797978365.093521,
+    "how-i-built-a-3k-month-micro-saas-using-only-ai-generated-co": 1797978395.3651896,
+    "the-3-200-month-i-lost-chasing-fully-automated-content-sites": 1797978430.9360816,
+    "micro-saas-revenue-stacking-with-no-code-ai-wrappers": 1797978481.9602265,
+    "how-i-automated-37-client-onboarding-emails-with-a-single-n8": 1797978511.7278204,
+    "building-micro-saas-tools-with-no-code-ai-agents-that-solve-": 1797978560.88865,
+    "how-bluesky-s-granular-notification-controls-let-ai-content-": 1797978592.0670018,
+    "how-to-automate-a-niche-e-commerce-store-using-gpt-4-for-pro": 1797978730.5986562,
+    "how-i-built-a-300-mo-passive-income-stream-selling-ai-genera": 1797978764.0485086,
+    "how-i-built-a-3k-month-micro-saas-using-gpt-4o-to-write-and-": 1797978803.137121,
+    "building-a-3k-mo-micro-saas-with-a-single-ai-agent-that-writ": 1797978833.2395084,
+    "micro-saas-revenue-stacking-with-gpt-4o-apis-for-niche-b2b-t": 1797978873.6346488,
+    "how-i-built-a-3-200-mo-micro-saas-using-gpt-4o-mini-and-zero": 1797978917.639594,
+    "reverse-engineering-high-ticket-ai-service-funnels-for-solo-": 1797978959.5366027,
+    "the-hidden-cost-of-running-autonomous-ai-agents-on-aws-lambd": 1797979014.264934,
+    "micro-saas-revenue-breakdown-3-200-month-from-a-single-gpt-4": 1797979058.061594,
+    "how-i-built-a-3-200-mo-micro-saas-using-gpt-4o-and-zero-code": 1797979086.6356523,
+    "the-hidden-cost-of-running-50-autonomous-agents-on-railway-r": 1797979125.4963274
   },
   "warmup": {
     "last_run": "2026-12-22 22:22",
@@ -202,7 +222,8 @@
     "devto": [
       "c701dc85e252bcbe",
       "2f64ed380eba17da",
-      "c25c2ed06cfa00cc"
+      "c25c2ed06cfa00cc",
+      "3184a8e347d76797"
     ],
     "hashnode": [
       "58eb837d27368645",
@@ -261,7 +282,8 @@
     "devto": [
       "automation-side-hustles",
       "freelancing-with-ai-agents",
-      "ai-tools-for-passive-income"
+      "ai-tools-for-passive-income",
+      "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia"
     ],
     "hashnode": [
       "zero-cost-automation",
@@ -300,13 +322,7 @@
     ]
   },
   "ready_queue": {
-    "devto": [
-      {
-        "topic": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer - Google Research",
-        "content": "# Beyond the Bottleneck: How Google's Model Specializer Cuts AI Prototyping from Weeks to Hours\n\nI've spent the last six months building internal tooling for a 40-person ML team at a Series B startup. Our biggest bottleneck wasn't model architecture or data quality\u2014it was the *iteration cycle*. Every new task meant: collect data \u2192 annotate \u2192 train \u2192 evaluate \u2192 debug \u2192 repeat. Three weeks minimum per experiment.\n\nThen I found Google Research's **Model Specializer** (published December 2024). It's not a new foundation model. It's a *method* that takes a general-purpose LLM and automatically distills it into a tiny, task-specific model\u2014without labeled data for the target task.\n\nHere's what actually happens when you put it into production.\n\n---\n\n## The Core Insight: Specialization Without Supervision\n\nTraditional distillation needs a labeled dataset for the target task. Model Specializer flips this: **it generates its own training data using the general model, then trains a small student on that synthetic data.**\n\nThe pipeline:\n1. **Seed prompts** \u2014 You provide 10\u201350 representative inputs (unlabeled)\n2. **Teacher generation** \u2014 A large model (Gemini 1.5 Pro, GPT-4o, etc.) produces outputs\n3. **Quality filtering** \u2014 Automatic scoring keeps only high-confidence samples\n4. **Student training** \u2014 A 1B\u20137B parameter model learns from the filtered pairs\n5. **Iterative refinement** \u2014 Student errors get fed back as new seed prompts\n\nGoogle's paper reports **92\u201398% teacher performance recovery** on tasks like SQL generation, code summarization, and structured extraction\u2014with models **1/50th the size**.\n\n---\n\n## What This Looks Like in Practice: A Real Migration\n\n**Before Model Specializer (our old workflow):**\n| Stage | Time | Cost |\n|-------|------|------|\n| Data collection + annotation | 10 days | $3,200 (vendor) |\n| Training runs (3\u20135 experiments) | 8 days | $1,800 GPU |\n| Evaluation + error analysis | 3 days | \u2014 |\n| **Total per task** | **~21 days** | **~$5,000** |\n\n**After (first production task: PII extraction from support tickets):**\n| Stage | Time | Cost |\n|-------|------|------|\n| Seed prompt curation (50 examples) | 2 hours | \u2014 |\n| Teacher generation (Gemini 1.5 Flash) | 45 min | $12 API |\n| Filtering + student training (3B Llama) | 3 hours | $40 GPU |\n| Evaluation + one refinement loop | 2 hours | $8 API |\n| **Total per task** | **~6 hours** | **~$60** |\n\n**Result:** 3B parameter model, 94% F1 vs. teacher's 96%, **84x cost reduction**, **80x speedup**.\n\nWe've since deployed 12 specialized models this way: ticket routing, config validation, log anomaly detection, API parameter extraction. All running on single T4 GPUs ($0.35/hr on GCP).\n\n---\n\n## The Tools You Actually Need (With Prices)\n\n| Component | What We Use | Monthly Cost (12 models) | Notes |\n|-----------|-------------|--------------------------|-------|\n| Teacher LLM | Gemini 1.5 Flash API | $180 | 1.5M tokens/day avg |\n| Student base | Llama-3.2-3B-Instruct | Free (weights) | Quantized to 4-bit |\n| Training framework | Unsloth + LoRA | Free | 5x faster than HF Trainer |\n| GPU compute | 1\u00d7 A10G (GCP spot) | $120 | 4 hrs/day batch training |\n| Evaluation | Custom + LLM-as-judge | $40 | GPT-4o-mini for scoring |\n| Serving | vLLM on Cloud Run | $90 | Scales to zero |\n| **Total** | | **~$430/mo** | vs. ~$18K for full-size APIs |\n\n**Recurring commission note:** If you're building this for clients, the GPU/compute line items are where recurring revenue lives\u2014managed specialization as a service.\n\n---\n\n## Where It Breaks: Honest Limitations\n\n**1. Seed quality determines ceiling.**  \nIf your 50 seed prompts don't cover edge cases, the student *won't* learn them. We lost 6% F1 on PII extraction because seeds missed \"credit card in free-text notes\" format. Fixed by adding 8 targeted seeds + one refinement loop.\n\n**2. Teacher hallucinations propagate.**  \nGemini 1.5 Flash occasionally invents PII patterns (fake SSN formats). The filter catches ~80%. The rest require human spot-checks on 200 samples per model. Budget 30 min per deployment.\n\n**3. Domain shift kills you silently.**  \nA model trained on English support tickets fails on Spanish ones\u2014even if the teacher handles both. You *must* include multilingual seeds if that's your traffic. We learned this the hard way on ticket routing.\n\n**4. No free lunch on reasoning.**  \nTasks requiring multi-step logic (e.g., \"infer root cause from these 5 log lines\") still need larger students (7B+) or chain-of-thought distillation. 3B models plateau at ~85% teacher parity here.\n\n**5. Evaluation is still manual.**  \nLLM-as-judge correlates 0.89 with human labels on our tasks\u2014but the 0.11 gap matters for compliance workflows. We keep a 5% human audit sample.\n\n---\n\n## The Migration Checklist (Copy-Paste Ready)\n\n```markdown\n## Model Specializer Migration Checklist\n\n### Prerequisites\n- [ ] 50+ representative unlabeled inputs (JSONL)\n- [ ] Teacher API access (Gemini/GPT-4o/Claude)\n- [ ] GPU quota: 1",
-        "slug": "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia"
-      }
-    ],
+    "devto": [],
     "hashnode": [
       {
         "topic": "India, U.S. and eight other nations sign declaration to safeguard AI supply chains - News On AIR",
@@ -379,12 +395,16 @@
       "telegraph": 1,
       "stars_paid_media": 2,
       "article": 4,
-      "social": 5,
+      "social": 6,
       "hashnode": 2,
       "pinterest": 2,
       "medium": 2,
       "telegram_channel": 2,
-      "affiliate_deals": 2
+      "affiliate_deals": 2,
+      "devto": 1,
+      "bluesky": 1,
+      "mastodon": 1,
+      "nostr": 1
     },
     "posted": {
       "telegraph": 1,
@@ -392,7 +412,8 @@
       "social": 1
     },
     "failed": {
-      "hashnode": 2
+      "hashnode": 2,
+      "devto": 1
     },
     "draft": {},
     "last_link": {
@@ -403,9 +424,10 @@
       "telegraph": "2026-12-22T00:00:21Z",
       "article": "2026-12-22T19:22:27Z",
       "social": "2026-12-22T15:15:13Z",
-      "hashnode": "2026-12-22T21:32:02Z"
+      "hashnode": "2026-12-22T21:32:02Z",
+      "devto": "2026-12-22T22:27:30Z"
     }
   },
-  "heartbeat": 1797974835.9284773,
+  "heartbeat": 1797978168.4885075,
   "pending_reminders": {}
 }
