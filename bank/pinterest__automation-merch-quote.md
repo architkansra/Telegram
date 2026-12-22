@@ -2,35 +2,87 @@
 
 # How I Automate Quote Merch Designs Without Losing My Mind
 
-I used to spend three hours hand-placing text on mugs. Now a Python script does 200 in 40 minutes while I make coffee.
+I used to spend three hours on a single quote design. Pick the font. Adjust the kerning. Center the text. Realize it looks off on a mug versus a tee. Start over. After the fiftieth design, I built a system that cuts that to twelve minutes. Here's exactly how.
 
 ## The Stack That Actually Works
 
-**Design layer:** Canva API (Pro plan, $120/year) + a custom template I built in 2019. One master file: 12×12 inches, 300 DPI, safe zone guides baked in. Text boxes are named `quote_top`, `quote_bottom`, `author_line` — the API only touches those three.
+**Canva Pro** ($12.99/month) for the design engine. **Airtable** (free tier) as the quote database. **Make.com** (formerly Integromat, $9/month for 10k operations) to connect them. **Printful** or **Printify** for fulfillment. That's the whole stack—under $25/month before sales.
 
-**Quote source:** A local SQLite database with 4,800 vetted quotes. Each row: `text`, `author`, `category`, `character_count`, `line_break_hint`. I scraped Project Gutenberg public domain works, filtered for lines under 140 characters, then manually tagged 200 categories (stoicism, parenting, dev humor, etc.). Took two weekends.
+I tried Zapier first. It chokes on Canva's API limits. Make handles the batching natively.
 
-**Automation script:** 180 lines of Python. Reads a CSV queue (`sku, quote_id, product_type, color_hex`), pulls the quote, calculates font size dynamically (formula: `min(96, 1200 / max(len(line1), len(line2)))`), pushes to Canva, exports PNG, renames file to `SKU_front.png`, drops in `/ready-to-upload/`.
+## The Airtable Base Structure
 
-**Upload:** Merch by Amazon API (invite-only, applied 2021, got access 2023) + Printful API for Shopify. Separate scripts per platform because their variant structures don't match. Merch needs `size, color, marketplace`; Printful needs `variant_id, printfile_url`.
+One table: `Quotes`. Fields:
 
-## Numbers That Matter
+- `Quote Text` (long text)
+- `Author` (single line)
+- `Niche` (single select: stoicism, gym, dev humor, mom life, etc.)
+- `Character Count` (formula: `LEN({Quote Text})`)
+- `Status` (single select: Draft, Approved, Generating, Done)
+- `Canva Template ID` (single line—more on this)
+- `Output Folder` (attachment)
 
-- **Template build time:** 6 hours upfront
-- **Quote database cleanup:** 14 hours
-- **Script writing/debugging:** 22 hours over three weeks
-- **Current throughput:** ~1,200 designs/week
-- **Rejection rate:** 3.2% (mostly trademark flags on "just do it" type phrases)
-- **Monthly API costs:** $47 (Canva Pro + server + Printful webhook hosting)
+I keep quotes under 180 characters. Longer ones break mobile previews on Etsy and Amazon. The formula field flags anything over automatically.
 
-## The One Thing That Still Breaks
+## Building the Canva Templates
 
-Font rendering. Canva's API doesn't expose letter-spacing or line-height controls. A 12-word quote on a toddler tee sometimes wraps to three lines and clips the safe zone. My fix: a post-export check using Pillow that measures text bounding boxes and re-runs the design with `font_size - 4` if any glyph touches the 0.125" margin. Adds 8 seconds per design. Works 94% of the time. The other 6% I catch manually on Sunday mornings.
+Create one master template per product type. I have six: unisex tee, women's fitted, mug, poster, tote, phone case. Each template gets a unique ID from the URL—looks like `DAFxYzK7mNQ`.
 
-## What I'd Do Differently
+Critical setup inside each template:
+- Text box locked to center alignment
+- Max width set to 85% of safe zone
+- Font size locked at 72pt with "shrink text on overflow" enabled
+- Two text layers: one for quote, one for author (smaller, italic, 24pt)
+- Background set to transparent
 
-Start with a headless browser (Playwright) driving Canva's web UI instead of the official API. The API misses 40% of text effects (curve, outline, shadow) that make designs sell. I migrated last quarter — 300 lines of brittle selectors, but conversion on new listings jumped 18%.
+Save each as a **Brand Template** in Canva, not a regular design. Brand Templates accept variable data via API. Regular designs don't.
 
----
+## The Make Scenario
 
-*Running this on a $6/month DigitalOcean droplet. Zero maintenance since March.*
+**Trigger:** Airtable > Watch Records > Filter: `Status = Approved`
+
+**Iterator:** Split into one bundle per product type (6 iterations)
+
+**Router:** For each product type, pull the corresponding Canva Template ID from a lookup table in Airtable (separate `Templates` table)
+
+**Canva Module:** Create Design from Template
+- Template ID: from router
+- Data: `{{quote}}` → quote text layer, `{{author}}` → author layer
+
+**Canva Module:** Export Design
+- Format: PNG, 300 DPI, transparent background
+- Save to: Google Drive folder named by niche
+
+**Airtable Module:** Update Record
+- Status: Done
+- Attach exported files to `Output Folder`
+
+**Error Handler:** If Canva returns 429 (rate limit), wait 60 seconds, retry once. If it fails again, set Status to `Error` and send me a Slack notification.
+
+The scenario runs every 15 minutes. Processes ~40 quotes/hour on the $9 Make plan.
+
+## The Bottleneck Nobody Mentions
+
+**Mockups.** The automation stops at flat PNGs. You still need lifestyle mockups for listings. I use Placeit's API for this, but it adds $0.15/image and the lighting never matches across product types. I batch mockups manually on Sunday nights—two hours for 200 designs. It's the only part I haven't cracked.
+
+If you skip mockups and list flat designs, conversion drops 40% in my testing. Customers need to see the quote *on* the body.
+
+## Quality Control That Scales
+
+Every 50th design, I manually spot-check:
+- Author name spelling (Canva's API occasionally drops accent marks)
+- Line breaks on weird character counts
+- Mug wrap alignment (the seam hits differently per supplier)
+
+I built a simple Airtable view filtered to `Status = Done` + `Created Time > 7 days ago` + random sort. Click through 10, flag issues, fix the template.
+
+## The Numbers
+
+- Setup time: 6 hours (templates + scenario + Airtable)
+- Ongoing: 30 minutes/week adding quotes
+- Output: 200+ unique designs/week
+- Cost per design: $0.03 (Make operations + Canva Pro amortized)
+- Best month: $4,200 profit on 1,100 orders
+- Worst month: $380 (Q1 slump, same catalog)
+
+The system doesn't write good quotes. I still curate those manually from books, podcasts, Reddit threads. Automation handles the *execution*, not the *taste*. That's the line.
