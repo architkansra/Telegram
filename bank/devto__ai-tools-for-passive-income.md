@@ -1,100 +1,122 @@
 # AI tools for passive income
 
-# How I Built Three AI-Powered Income Streams That Actually Pay Rent
+# How I Built a $400/Month Content Pipeline Using AI (And Where It Breaks)
 
-I used to think passive income meant writing an ebook once and watching sales roll in forever. Turns out the "passive" part only kicks in after you've done an ungodly amount of active work upfront—and you keep doing maintenance work forever.
+I didn't set out to build a passive income stream. I set out to stop writing the same product descriptions for the twelfth time.
 
-After two years of experimenting with AI tools across different side projects, I've settled on three streams that collectively bring in $2,800–$3,500 monthly. None are truly hands-off. All required real skills I already had. Here's the breakdown.
+Six months later, a cluster of micro-sites I barely touch generates around $400 monthly from affiliate commissions and display ads. The content is 90% AI-generated. The remaining 10%—the part that actually matters—is human judgment.
 
----
+Here's the exact stack, the workflow, and the one thing nobody tells you about scaling this way.
 
-## Stream 1: Niche Micro-SaaS Tools ($1,400–$1,800/mo)
+## The Stack (Total Monthly Cost: $67)
 
-**What it is:** Tiny, single-purpose web apps that solve one specific problem for a specific audience. Think: "JSON to TypeScript interface converter for React developers" or "Shopify product CSV validator for dropshippers."
+| Tool | Purpose | Cost |
+|------|---------|------|
+| **Claude Pro** | Long-form drafting, outline expansion | $20 |
+| **GPT-4o (API)** | Bulk generation via custom scripts | ~$15 |
+| **Surfer SEO** | On-page optimization scoring | $89 (shared seat) |
+| **Ahrefs Lite** | Keyword research, competitor gaps | $129 (shared seat) |
+| **WordPress + GeneratePress** | Site infrastructure | $12 hosting |
+| **WP All Import** | Bulk publishing from CSV | Free |
+| **Custom Python scripts** | Workflow automation | $0 |
 
-**My stack:**
-- **Cursor** for 80% of the coding (I still write the architecture, auth, and payment logic)
-- **Vercel** for hosting ($0–$20/mo depending on traffic)
-- **Stripe** for billing (2.9% + 30¢ per transaction)
-- **PostHog** for analytics (free tier covers me)
-- **Resend** for transactional emails (free up to 3k/mo)
+I split the Ahrefs and Surfer seats with two other builders. That brings my real monthly cost to roughly $67.
 
-**The one that works:** A $9/mo tool that helps indie game developers convert Tiled map editor exports into Phaser 3 tilemap data. 180 paying users. Built in three weekends. Churn sits at 4% monthly.
+## The Keyword Strategy: Low Competition, High Intent
 
-**The one that failed:** An AI-powered SEO meta tag generator. Built in two weeks. Zero paying users after three months. Turns out SEO agencies already have internal tools for this, and solo creators don't want another subscription.
+I don't chase "best [category] 2024" keywords. Everyone does that. The SERPs are saturated with Forbes, Wirecutter, and AI-spam farms.
 
-**Hard numbers:**
-- Development time per tool: 20–40 hours
-- Time to first paying customer: 2–8 weeks (organic search + Reddit/Dev.to posts)
-- Monthly maintenance: 2–3 hours (dependency updates, support emails, Stripe dashboard review)
-- Profit margin after costs: ~85%
+Instead, I target **problem-solution pairs** with 50–300 monthly searches and KD (Keyword Difficulty) under 15:
 
-**The catch:** You need to already know how to build and deploy web apps. AI writes boilerplate fast, but it hallucinates API integrations, creates subtle security holes, and produces unmaintainable spaghetti if you don't guide it. I spend 30% of my time cleaning up Cursor's "helpful" suggestions.
+- "how to remove [specific stain] from [specific fabric]"
+- "[appliance model] error code E4 fix"
+- "can you use [product A] with [product B]"
 
----
+These convert better because the searcher has a wallet-out problem *right now*. My average RPM (revenue per thousand sessions) on these pages: $42. On "best of" pages: $18.
 
-## Stream 2: Technical Template Packs ($600–$900/mo)
+**My research process:**
+1. Export 500+ keywords from Ahrefs' "Questions" report for a seed topic
+2. Filter: KD ≤ 15, Volume ≥ 50, no major brand domains in top 3
+3. Cluster by parent topic using a simple Python script (groups by shared URL overlap in SERPs)
+4. Prioritize clusters where at least 3 keywords have affiliate programs
 
-**What it is:** Curated, opinionated starter kits for specific tech stacks. Not "React boilerplate"—that's saturated. Instead: "React + Tailwind + Supabase + Stripe + Playwright testing configured for B2B SaaS with team billing."
+This yields 20–30 publishable articles per niche site. I build 3–5 articles per cluster, interlink them heavily, and let topical authority compound.
 
-**My process:**
-1. Build a real project using the stack
-2. Strip it down to the essentials
-3. Document every decision in a `DECISIONS.md` file
-4. Add a 30-minute Loom walkthrough
-5. Sell on Gumroad (10% + processing fees)
+## The Content Pipeline: From Keyword to Published in 22 Minutes
 
-**Top seller:** "Production-Ready Next.js 14 + Supabase + Stripe Billing Template" — $49, ~35 sales/month. Built from a client project I'd already delivered.
+I timed this. Median: 22 minutes per article. Here's the breakdown:
 
-**Flop:** "AI-Powered Content Pipeline with LangChain + Pinecone" — $79, 4 sales total. Too niche, too fragile, documentation burden too high.
+### 1. Outline Generation (3 minutes)
+```python
+# Pseudocode - my actual prompt template
+prompt = f"""
+Target keyword: "{keyword}"
+Search intent: {intent_analysis}
+Competitor headings: {competitor_h2s}
 
-**Hard numbers:**
-- Creation time: 15–25 hours (mostly documentation and cleanup)
-- Update cycle: Every 2–3 months when major deps change (Next.js, Supabase client)
-- Support load: 2–3 emails/week, mostly "how do I add X?"
-- Refund rate: <1% (clear demo video sets expectations)
+Create a detailed outline with:
+- H2/H3 structure
+- Key points per section
+- Specific data points to include (model numbers, measurements, prices)
+- Internal link opportunities from my existing site map
+- FAQ schema candidates
+"""
+```
+Claude Pro handles this. I review, adjust, approve.
 
-**The catch:** Template rot is real. Next.js 13→14 broke my auth patterns. Supabase changed their client API. I spend ~8 hours quarterly updating each template or it becomes unsellable within six months. Buyers expect "buy once, update forever"—that's a commitment, not a feature.
+### 2. Section-by-Section Drafting (12 minutes)
+I feed each H2 into a specialized prompt with strict constraints:
+- **Word count target** per section (prevents fluff)
+- **Required entities** (extracted from top-ranking pages via NLP)
+- **Tone**: "experienced technician explaining to a competent DIYer"
+- **Forbidden phrases**: "in today's world," "delve," "tapestry," "unlock," "game-changer"
 
----
+GPT-4o API runs these in batch. I get a CSV back with columns: `h2, content, word_count, entities_covered`.
 
-## Stream 3: Automated Content Site Portfolio ($800–$1,000/mo)
+### 3. Human Edit Pass (5 minutes)
+This is the 10% that matters. I check:
+- **Factual accuracy**: Model numbers, voltage specs, compatibility claims
+- **Safety**: No dangerous advice (mixing chemicals, electrical work without warnings)
+- **Voice consistency**: Does it sound like *me*?
+- **Affiliate link placement**: Natural context, not stuffed
 
-**What it is:** Three niche sites (developer tools comparisons, homelab tutorials, mechanical keyboard guides) monetized via affiliate links and display ads. Content is 70% AI-assisted, 30% human-edited.
+I fix maybe 15% of sentences. The rest publishes as-is.
 
-**My pipeline:**
-- **Keywords:** Ahrefs ($129/mo) + manual validation
-- **Outlines:** Custom GPT prompt that takes a keyword, pulls top 10 SERP results, outputs structured outline with H2s, target word count, and internal link opportunities
-- **Drafting:** Claude 3.5 Sonnet via API (costs ~$0.15/article)
-- **Editing:** Me. Every article. No exceptions.
-- **Publishing:** Astro + Markdown + Cloudflare Pages (free)
-- **Images:** Midjourney for hero images ($10/mo), screenshots I take myself
+### 4. Optimization & Publish (2 minutes)
+- Paste into Surfer, hit 75+ content score (usually 82–94 first try)
+- WP All Import pushes CSV → draft posts
+- Featured images: Canva template, batch-generated (20 at a time)
+- Schema: FAQ + HowTo auto-injected via Rank Math
 
-**Traffic sources:** 85% organic search, 10% direct/brand, 5% referral.
+## The Numbers After 8 Months
 
-**Revenue breakdown:**
-- Display ads (Mediavine): $300–$400/mo (requires 50k sessions/mo)
-- Affiliate (Amazon Associates, specialized programs): $500–$600/mo
+| Metric | Value |
+|--------|-------|
+| Total articles published | 312 |
+| Indexed (GSC) | 287 |
+| Pages with ≥1 click/month | 143 |
+| Monthly sessions (organic) | ~9,400 |
+| Affiliate revenue | $280 |
+| Display ad revenue (Mediavine) | $120 |
+| **Total monthly** | **~$400** |
+| Time invested (monthly maintenance) | 3–4 hours |
 
-**Hard numbers:**
-- Articles published: ~12/mo across three sites
-- Cost per published article: ~$2.50 (API + image gen + my time valued at $0)
-- Time per article: 45 min editing + 15 min publishing
-- Time to first $100/mo from a new site: 8–12 months
-- Articles that actually rank: ~40% (the rest get <10 visits/mo)
+Traffic growth has been linear, not exponential. No viral hits. No penalties. Just compounding long-tail visibility.
 
-**The catch:** Google's helpful content updates killed two of my earlier sites. Recovery took 14 months. I now treat every article as if a human reviewer will read it—because eventually, one will. The "set and forget" fantasy is a trap. I still rewrite intros, verify code snippets run, and add original screenshots. AI drafts the skeleton; I add the soul.
+## Where This Breaks: The Honest Limitation
 
----
+**AI cannot verify physical reality.**
 
-## The Tools I Actually Pay For
+I published an article on "can you use Drano in a garbage disposal." The AI confidently said "yes, but flush with cold water." The *manufacturer's manual* says never use chemical drain cleaners—they corrode the grind ring and void the warranty.
 
-| Tool | Monthly Cost | Purpose |
-|------|-------------|---------|
-| Cursor Pro | $20 | Code generation, refactoring, debugging |
-| Claude API | ~$15 | Content drafting, outline generation |
-| Ahrefs | $129 | Keyword research, competitor analysis |
-| Midjourney | $10 | Hero images for content sites |
-| Gumroad | 10% + fees | Template sales |
-| Stripe | 2.9% + 30¢ | SaaS billing |
-| Vercel Pro | $20 |
+I caught it in the edit pass. But I've missed things before. A compatibility claim for a smart bulb that worked in testing but failed on a specific hub firmware. A torque spec off by 5 Nm.
+
+**The trade-off:** You can scale content velocity 10x, but your liability surface area scales with it. One dangerous error on a high-traffic page can destroy trust, trigger demonetization, or worse—cause actual harm.
+
+My rule now: **Any claim involving safety, warranty, electrical, chemical, or structural specifications gets verified against a primary source (manufacturer manual, UL listing, building code) before publish.** No exceptions. This adds ~3 minutes per article but it's non-negotiable.
+
+## What I'd Do Differently
+
+1. **Start with 1 site, 50 articles, full topical coverage** — I spread too thin across 4 niches initially. The site I went deep on outperforms the other three combined.
+
+2. **Build a custom fact-checking layer** — I'm currently wiring a script that cross-references specs against a local
