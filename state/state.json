@@ -32,12 +32,11 @@
   "last_commit": "a786fc881754994d36ac893b0b0f2e5ca29a7b3d",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "I'm canceling my Anthropic Max subscription",
-    "until": 1797972785.475277,
-    "started_by": "telegraph",
+    "topic": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+    "until": 0,
+    "started_by": "bluesky",
     "used_by": [
-      "telegraph",
-      "devto"
+      "bluesky"
     ]
   },
   "topic_blocklist": {
@@ -72,13 +71,17 @@
     "germany-s-sap-sets-sights-on-2-3-billion-ai-business-plannin": 1797948545.7135067,
     "ai-agents-organize-wedding-write-poetry-in-the-latest-instan": 1797948794.643363,
     "sleepless-nights-job-cut-fears-inside-oracle-s-263-billion-a": 1797948963.4264143,
-    "china-and-eu-criticise-us-move-to-restrict-ai-chip-exports-b": 1797950372.5905645
+    "china-and-eu-criticise-us-move-to-restrict-ai-chip-exports-b": 1797950372.5905645,
+    "human-error-ai-error-and-accountability-in-the-laboratory-ch": 1797952762.8260093,
+    "from-principles-to-practice-building-ai-ethics-capacities-in": 1797953168.816399,
+    "i-m-canceling-my-anthropic-max-subscription": 1797953278.072484,
+    "ask-hn-any-way-we-could-have-an-additional-non-ai-frontpage": 1797953393.9917343
   },
   "warmup": {
-    "last_run": "2026-12-22 15:12",
-    "spent": 12,
-    "queue_posts": 6,
-    "bank_posts": 0
+    "last_run": "2026-12-22 15:30",
+    "spent": 40,
+    "queue_posts": 14,
+    "bank_posts": 8
   },
   "posting_pause": false,
   "initial_fill_done": true,

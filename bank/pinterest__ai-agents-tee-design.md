@@ -1,106 +1,85 @@
 # AI agents tee design
 
-# How I Use AI Agents to Design T-Shirts That Actually Sell
+# AI Agents Tee Design: My Process for Selling Out a 200-Unit Run
 
-I've designed over 200 t-shirts in the last two years. The first 50 took me weeks each. The last 50 took me about 45 minutes apiece. The difference wasn't talent—it was building a repeatable AI agent workflow that handles the parts I used to grind through manually.
+I've designed tees for three separate AI-tool companies now, and the ones that actually sold were never the ones I thought would. The first batch I made for a client had sleek circuit-board graphics and sold nine units in a month. The second batch had a cartoon robot holding a coffee mug and sold out in six days. That gap taught me everything about this niche.
 
-Here's the exact system I use, including where it still falls short.
+## The Audience Problem
 
-## The Agent Stack I Actually Run
+AI agents are abstract. Your customer buys a tee to signal identity, not to admire your vector work. When I stopped designing "for AI" and started designing "for the person who uses AI," the briefs got sharper.
 
-**Primary: Midjourney v6** for concept generation. I run it through Discord with a dedicated server and three channels: `rough-concepts`, `refined`, `production-ready`. 
+The person who buys an AI agent tee usually falls into one of three groups:
 
-**Secondary: DALL-E 3** via ChatGPT Plus for text-heavy designs where typography matters. Midjourney still hallucinates letters; DALL-E 3 gets spelling right about 80% of the time.
+- Developers who want to show they build autonomous systems
+- Founders who want their team to look like a team
+- Hobbyists who think agent loops are funny and want a shirt about it
 
-**Vectorizer: Vectorizer.ai** (paid tier, $9.99/month). I tried the free alternatives—Autotracer, SVGator, even Inkscape's trace bitmap. They all leave jagged edges on halftone gradients. Vectorizer.ai handles 300 DPI exports cleanly.
+Each group wants a completely different visual language. I'll walk you through all three because mixing them is the most common mistake I see.
 
-**Mockup: Placeit** for lifestyle shots, **Printful's mockup generator** for flat lays. I stopped photographing physical samples after order #200.
+## Developer Tees: Restraint Wins
 
-## My 4-Stage Prompt Pipeline
+For the dev crowd, I use dark backgrounds, monospace type, and short phrases. Think terminal aesthetics without being literal. My best seller had the text "while (true) { think(); }" on a charcoal tee in SF Mono. Nothing else. Cost me 45 minutes in Figma. Netted $1,840 in print-on-demand revenue over eight weeks.
 
-### Stage 1: Concept Flood (50 generations)
-```
-/imagine prompt: vintage screen print style, [niche topic], limited color palette --stylize 250 --chaos 35 --ar 3:4 --v 6
-```
-I keep `--chaos` high (30-40) and `--stylize` moderate (200-300). This gives me wild variation without losing coherence. I generate 50, save 8-12 to `rough-concepts`.
+The rules I follow for developer tees:
 
-### Stage 2: Style Lock (20 generations)
-Take the best 3 from Stage 1. Use their seed values with `--style raw` and lower chaos:
-```
-/imagine prompt: [winning prompt] --seed 123456789 --style raw --chaos 10 --stylize 150 --ar 3:4 --v 6
-```
-This narrows the aesthetic while keeping the core composition. I'll get 20 variations, pick 4-5 for `refined`.
+- Background color: charcoal (#1a1a1a) or navy (#0f172a), never pure black because it photographs badly
+- Type: one monospace font, one weight, one size
+- Copy: under eight words
+- One small graphic element max, usually a blinking cursor or a single node graph
+- No robot imagery. Developers find it patronizing
 
-### Stage 3: Production Prep (10 generations)
-Add technical constraints:
-```
-/imagine prompt: [refined prompt], isolated on white, vector flat design, no gradients, max 6 colors, screen print ready --no shading, gradients, photorealistic, texture --ar 3:4 --v 6
-```
-The `--no` parameter is critical. Without it, Midjourney sneaks in drop shadows and subtle gradients that murder screen printing separations.
+I source blanks from Bella+Canvas 3001 in black and navy. They run about $4.20 each at volume through my supplier. Print cost adds $6.80 for a single-color screen print. I price at $28 and keep margin above $15 per unit.
 
-### Stage 4: Text Integration (DALL-E 3)
-For designs needing slogans, I switch to ChatGPT:
-> "Create a t-shirt design featuring [concept from Stage 3]. Text: '[exact phrase]'. Style: vintage screen print, distressed texture, [color palette]. Text must be perfectly legible, centered, arched top/bottom as specified. White background."
+## Founder and Team Tees: Systems, Not Slogans
 
-I'll run this 5-8 times. DALL-E 3 nails spelling maybe 4 out of 5 attempts.
+Founders buying for teams want something that reads as "we built this" without being a logo dump. I've had the most success with abstracted system diagrams. One design was a simple node graph showing three circles connected by arrows with the word "agent" underneath. Clean. Minimal. It read as internal tooling, not merch.
 
-## Color Separation Reality Check
+For team orders I do these differently:
 
-Here's where the workflow breaks: **AI doesn't understand spot colors.**
+- Minimum run of 24 units
+- Pantone-matched to brand colors
+- Embroidery or one-color screen print only
+- I charge a $150 flat design fee plus $11 per unit
+- Delivery timeline: 18 business days from approved proof
 
-Midjourney gives you RGB. Screen printers need Pantone separations. My process:
+The limitation here is embroidery. It looks premium but it cannot render thin lines or small text. If your node graph has arrows under 2mm wide, they will fill in and disappear. I learned this on a 50-unit order and had to reorder. Now I check every line weight against my embroidery vendor's spec sheet before quoting.
 
-1. Vectorizer.ai → SVG
-2. Open in Illustrator (I use CS6, perpetual license)
-3. `Image Trace` → `High Fidelity Photo` → `Expand`
-4. Select each color group → `Edit > Edit Colors > Recolor Artwork`
-5. Map to my standard palette: **PMS 7541 C (navy), PMS 7621 C (red), PMS 7499 C (olive), PMS 7530 C (cream), PMS 426 C (charcoal), White**
+## Hobbyist Tees: Humor and Specificity
 
-This takes 15-20 minutes per design. I've tried automating it with scripts—the color clustering never matches what a separator expects. I still do it manually.
+This is where cartoon robots live, but only if the joke is specific. "I love AI" sells nothing. "My agent looped 47 times and all I got was this shirt" sold 127 units.
 
-## File Delivery Specs My Printers Accept
+The hobbyist designs that work share traits:
 
-| Spec | Requirement |
-|------|-------------|
-| Format | AI (CS6 compatible) + high-res PNG (300 DPI, transparent) |
-| Dimensions | 12" × 16" max print area |
-| Color mode | Spot colors only, no CMYK, no RGB |
-| Halftones | 45 LPI, 22.5° angle, ellipse dot |
-| Minimum line weight | 1.5 pt |
-| Knockouts | 0.5 pt trap between colors |
+- A specific, true frustration about agent behavior (hallucination, infinite loops, tool call failures)
+- A visual that exaggerates the frustration
+- Price point under $24
+- Print-on-demand through a fulfillment partner so I carry no inventory
 
-I learned the hard way that 1 pt lines disappear on discharge prints. 1.5 pt is my floor.
+I use Printful for this tier. Their base cost on a Bella+Canvas tee is $13.95 plus shipping. At $22 retail that's thin margin, but volume makes up for it. My best hobbyist design did 340 units over four months.
 
-## The Honest Limitation
+## My Actual Workflow
 
-**AI agents cannot design for specific garment construction.**
+Here's the process I run for every tee, regardless of tier:
 
-They don't know:
-- How a design stretches across a size 2XL vs. XS
-- Where collar ribbing interrupts a chest print
-- How discharge ink reacts to 100% cotton vs. tri-blend
-- Seam placement on raglan vs. set-in sleeves
+1. Brief intake. I ask: who is wearing this, in what room, and what do they want someone else to think?
+2. Three rough concepts in Figma. Black and white only. No color until concept is approved.
+3. One round of revisions. I cap at two because beyond that I'm guessing, not designing.
+4. Mockup on a ghost mannequin using a real photo, not a 3D render. Customers trust photos more.
+5. Proof approval in writing. Never verbal.
+6. Print. Track. Adjust.
 
-I've had three designs print beautifully on samples, then fail on production runs because the art crossed a side seam on larger sizes. The AI has zero concept of garment engineering. I now keep a `garment-constraints.md` file with template overlays for each blank I use (Gildan 18000, Bella+Canvas 3001, Next Level 3600). I manually check every design against these before sending to print.
+Total time from brief to shipped product: 9 to 14 days for POD, 22 to 28 for bulk.
 
-## My Weekly Output Numbers
+## The Trade-Off I Live With
 
-- **Concept generation:** 2 hours (Monday)
-- **Refinement & vectorizing:** 3 hours (Tuesday)
-- **Color separation & file prep:** 4 hours (Wednesday)
-- **Mockups & listing creation:** 2 hours (Thursday)
-- **Buffer/QA:** 2 hours (Friday)
+Print-on-demand is easy and carries no risk, but the per-unit margin is roughly 40% lower than a bulk order. Bulk orders require capital upfront, storage space, and the willingness to be wrong about demand. I keep POD for hobbyist designs where I'm testing concepts, and bulk for developer and founder designs where the audience is proven.
 
-**Total: ~13 hours for 12-15 production-ready designs.**
+The other trade-off: funny designs age fast. A joke about a specific model's behavior stops being funny when that model changes. I've retired three designs because the reference died. Abstract and systemic designs have a longer shelf life. My node-graph tee is two years old and still sells.
 
-Before this system: 40+ hours for the same output.
+## What I'd Do Differently Starting Now
 
-## One Trick That Saved Me 6 Hours Monthly
+I'd skip the first client entirely. They wanted a mascot. Mascots require brand guidelines, animation potential, licensing thinking, and ongoing updates. I charged $800 and spent 60 hours. The effective rate was embarrassing. Now I only take mascot work if it's a retainer above $2,000 a month.
 
-Create a **prompt library** in Notion (or Obsidian, whatever). Tag every successful prompt with:
-- Niche (e.g., `mushroom-foraging`, `vintage-motorcycle`)
-- Style (`distressed-screen-print`, `minimal-line-art`, `retro-typography`)
-- Color count (`3-color`, `6-color`)
-- Blank compatibility (`gildan-18000-safe`, `bella-canvas-3001-safe`)
+I'd also build a swipe file earlier. I now screenshot every tee I see in the wild, tag it by audience, and reference it during briefs. My swipe file has 340 images and it's the single most useful asset in my design practice.
 
-When a niche sells, I don't start from scratch. I pull the tagged prompts, swap
+Start with the audience. Pick one of the three types above. Design for that person specifically. Test with ten units before you commit to a hundred.

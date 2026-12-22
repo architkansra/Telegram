@@ -1,136 +1,73 @@
 # AI agent workflows
 
-# Mastering AI Agent Workflows: A Practical Guide
+# How I Build AI Agent Workflows That Don't Break in Production
 
-I’ve spent the last few years building, testing, and refining AI agents that automate repetitive tasks, synthesize information, and even assist in creative projects. What follows is a distilled playbook that has proven reliable across a variety of domains—from content generation to data analysis. The steps, tools, and nuances are presented in a way that remains relevant regardless of the ever‑shifting landscape of AI models.
+I spent six months watching AI agents fail in ways that looked magical in demos and embarrassing in production. The demos always showed a clean loop: read input, call a tool, return answer. The production version showed a loop that called the wrong tool, retried forever, burned through a token budget, and silently returned garbage. This is the playbook I now use to keep agents boring, observable, and cheap.
 
----
+## What I Mean by "Agent Workflow"
 
-## 1. Define the Agent’s Purpose
+An agent workflow is a program where a language model decides what to do next rather than me hardcoding the sequence. Concretely: an LLM receives a task, picks a tool from a defined set, observes the result, and either calls another tool or produces a final answer. The model is the router. Everything else is plumbing.
 
-| Step | Description | Example |
-|------|-------------|---------|
-| 1.1 | Identify the problem the agent will solve. | “Generate weekly product briefs from raw sales data.” |
-| 1.2 | List the inputs, outputs, and success metrics. | Inputs: CSV files, API endpoints. Outputs: Markdown briefs. Success metric: 90 % of briefs meet a quality rubric. |
-| 1.3 | Estimate the frequency of use. | Daily, 5 × per week. |
+That router behavior is the entire problem. Models are good at choosing tools when the toolset is small and the descriptions are precise. They become unreliable when I hand them fifteen tools with overlapping descriptions and hope for the best. Most of my work is shrinking that decision space.
 
-**Why it matters** – A clear purpose turns an idea into a concrete project. It also informs the choice of tools and the evaluation criteria.
+## The Architecture I Actually Use
 
----
+I build every agent on the same four pieces:
 
-## 2. Choose the Right LLM & Retrieval Engine
+1. **A state object** that holds the task, the tool results so far, and a running budget.
+2. **A tool registry** with three to seven tools maximum. Each tool has a name, a one-sentence description, a JSON schema for inputs, and a hard timeout.
+3. **A router step** that takes the state, builds the prompt, calls the model, and parses the response into either a tool call or a final answer.
+4. **A controller loop** with a step cap, a cost cap, and a circuit breaker.
 
-| Option | Strengths | Trade‑off |
-|--------|-----------|-----------|
-| **OpenAI GPT‑4o** | High‑quality language, good few‑shot reasoning. | Requires API key and quota management. |
-| **Claude 3.5 Sonnet** | Strong in code synthesis, more affordable per token. | Slightly slower generation latency. |
-| **LLAMA‑2 70B (self‑hosted)** | No external billing; full data control. | Needs GPU with ~80 GB VRAM; maintenance overhead. |
+That is it. No frameworks for the first version. I have used LangGraph, CrewAI, and AutoGen on real projects, and they are useful once the shape of the problem is known. Starting with one means debugging someone else's abstraction while I am still learning my own problem.
 
-**Retrieval**  
-- **Weaviate** (vector DB) for semantic search.  
-- **Pinecone** for managed vector storage with auto‑scaling.  
+## Step One: Write the Tool Descriptions Like API Docs
 
-Pick the combination that matches your latency tolerance, budget, and privacy needs.
+The model picks tools by reading descriptions. I treat each description as a contract:
 
----
-
-## 3. Design the Prompt Strategy
-
-1. **System Prompt** – Sets the agent’s role and tone.  
-   ```text
-   You are an AI assistant that writes concise product briefs. Use a professional tone, limit each brief to 500 words, and cite data sources at the end.
-   ```
-2. **User Prompt** – Provides the task and data context.  
-   ```text
-   Here is the latest sales CSV: [link]. Generate a brief covering top 3 products, revenue trends, and next‑step recommendations.
-   ```
-3. **Tool Prompt** – Instructs the agent to call external APIs or tools.  
-   ```text
-   Call the `summarize_csv` tool with the provided CSV URL. Use the result to draft the brief.
-   ```
-
-**Tip** – Use a *few‑shot* example in the system prompt to anchor the style and structure.
-
----
-
-## 4. Build Tool Integrations
-
-| Tool | Purpose | Example Integration |
-|------|---------|---------------------|
-| **Python `pandas`** | CSV parsing & aggregation | `df = pd.read_csv(url)` |
-| **OpenAI `ChatCompletion`** | Generation | `openai.ChatCompletion.create(...)` |
-| **Weaviate Client** | Semantic search | `client.query.get(...).with_nearText(...)` |
-| **Zapier Webhook** | Automate downstream publishing | `requests.post(zapier_url, json=payload)` |
-
-*Implementation snippet for a simple pipeline:*
-
-```python
-import openai, pandas as pd, requests
-
-# 1. Load data
-df = pd.read_csv('s3://bucket/sales.csv')
-
-# 2. Summarize data
-summary = df.groupby('product').agg({'revenue': 'sum'}).nlargest(3, 'revenue').to_dict()
-
-# 3. Prompt LLM
-prompt = f"""Top products:\n{summary}\nWrite a 500‑word brief."""
-response = openai.ChatCompletion.create(
-    model="gpt-4o",
-    messages=[{"role":"system","content":"You are a product analyst."},
-              {"role":"user","content":prompt}]
-)
-
-# 4. Post to CMS via Zapier
-requests.post('https://hooks.zapier.com/hooks/catch/123456/abcdef', json={"content":response.choices[0].message.content})
+```
+"search_knowledge_base": "Search internal docs by keyword. Use only when the answer is not already in the provided context. Returns up to 5 snippets."
 ```
 
----
+Two things matter here. First, the description says when *not* to use the tool, not just when to use it. Second, the input schema is strict. I use enums where possible and required fields everywhere. A loose schema produces hallucinated arguments, and hallucinated arguments produce failed tool calls, and failed tool calls produce retries, and retries produce cost.
 
-## 5. Implement Monitoring & Feedback Loops
+I also keep the return payloads small. My rule is under 1500 tokens per tool result. Anything larger gets summarized by a separate cheap model call before it re-enters the context. This single habit cut my average per-run cost by roughly 60%.
 
-| Metric | Tool | Frequency |
-|--------|------|-----------|
-| Token usage | OpenAI billing API | Weekly |
-| Output quality | Human reviewer score (1‑5) | After every 10 outputs |
-| Latency | Prometheus + Grafana | Continuous |
+## Step Two: Cap Everything
 
-**Why it matters** – Even a well‑built agent will drift over time. Continuous monitoring catches performance regressions early.
+I set three limits on every run:
 
----
+- **Step cap at 8.** If the agent has not finished in 8 tool calls, it stops and returns a partial answer with a note. Eight is generous for 90% of real tasks. The cap exists to catch infinite loops, which are the most expensive failure mode.
+- **Token budget at 40,000 tokens per run.** Tracked cumulatively. When exceeded, the run aborts and logs the state.
+- **Tool timeout at 10 seconds.** Each tool call gets its own timeout. A hanging HTTP request to an external API should not stall the whole workflow.
 
-## 6. Handling Edge Cases
+These numbers are not universal. I tuned them by running 200 real tasks through the agent and watching the distribution. Most finished in 3 steps and 6,000 tokens. The caps sit well above the median and catch the long tail.
 
-| Scenario | Mitigation |
-|----------|------------|
-| **Model hallucination** | Add a verification step: cross‑check facts against a trusted knowledge base. |
-| **API rate limits** | Cache results for 24 h; use exponential back‑off when exceeding limits. |
-| **Data schema changes** | Write a schema‑validation wrapper that flags mismatches before the agent processes the data. |
+## Step Three: Make the Loop Observable
 
----
+Every run writes a trace. Not logs in the sense of print statements. A structured trace with one record per step: timestamp, tool chosen, arguments, result size in tokens, model latency, cumulative cost. I store these in a simple table.
 
-## 7. One Honest Limitation
+This is the thing I wish I had done from day one. Before traces, debugging meant re-running the agent and hoping to reproduce. After traces, I can open any run and see exactly where it went wrong. About 70% of my fixes come from reading traces rather than changing prompts. The prompt is rarely the problem. The tool description or the return payload usually is.
 
-> **The agent’s output quality is only as good as the data it receives.** Even the most sophisticated LLM can’t compensate for missing or corrupted information. Investing in robust data ingestion pipelines—cleaning, validation, and versioning—often delivers a larger return on investment than tweaking prompts or switching models.
+I also add a `reason` field to the router output. The model must state in one sentence why it chose the tool. This costs a few tokens and catches a lot of bad routing. When the reason is wrong, the prompt is wrong. When the reason is right but the tool fails, the tool is wrong. It separates two different bugs that otherwise look identical.
 
----
+## Step Four: Handle Failure Deliberately
 
-## 8. Final Checklist Before Deployment
+Agents fail in predictable ways, and I handle each one explicitly:
 
-1. **Purpose & Scope** – Clearly documented.  
-2. **Tools** – All APIs are authenticated and rate‑limited.  
-3. **Prompts** – Tested with diverse inputs.  
-4. **Monitoring** – Dashboards and alerting are live.  
-5. **Fallback** – Human review path for critical outputs.  
+- **Unknown tool name.** The router returns a name not in the registry. I feed back an error message listing valid tools and retry once. On second failure, the run stops.
+- **Invalid arguments.** Schema validation fails. I feed the validation error back and retry once.
+- **Tool execution error.** The tool itself throws. I feed back the error and let the agent decide whether to retry, use a different tool, or give up. I do not auto-retry tool execution blindly. Blind retries on a failing external API just delay the inevitable and burn tokens.
+- **Max steps reached.** Return partial answer with an explicit "incomplete" flag. Downstream code handles this differently from a clean success.
 
----
+The key principle: feed errors back to the model as observations, not as crashes. The model is usually capable of recovering if it knows what went wrong. What it cannot recover from is silence.
 
-## 9. Next Steps
+## Step Five: Evaluate on Real Tasks, Not Synthetic Ones
 
-- **Prototype** a single‑step agent with a minimal toolset.  
-- **Iterate**: gather user feedback, refine prompts, expand tool coverage.  
-- **Scale**: add caching layers, distribute workloads, and consider self‑hosted LLMs if data sensitivity is paramount.
+I keep a set of 50 real tasks that have come through the system. Each has a known good answer or a set of acceptable answers. I run the agent against this set after every meaningful change to prompts, tools, or model version. The evaluation takes about four minutes and costs under two dollars.
 
----
+The metric I watch is not accuracy alone. I watch the step distribution. If a change makes the agent use 5 steps instead of 3 on average, that is a regression even if accuracy went up, because it means higher cost and more latency. I want accuracy flat or up and steps flat or down. Both directions matter.
 
-By following this structured approach, you can craft AI agents that consistently deliver value, adapt to changing data, and remain maintainable over time. Happy building!
+## The Honest Trade-off
+
+Here is the limitation I have

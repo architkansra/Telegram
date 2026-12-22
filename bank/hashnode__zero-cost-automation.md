@@ -1,129 +1,86 @@
 # Zero-cost automation
 
-# Zero‑Cost Automation: How to Build Workflows Without Spending a Dime
+# How I Run a Full Automation Stack for $0 a Month
 
-I’ve spent a lot of time wrestling with repetitive tasks—copying files, sending follow‑up emails, updating spreadsheets, posting on social media. Every time I thought, “I could do this faster,” I’d find the only way to automate was to buy a subscription. That changed when I realized that the most powerful automation tools are free if you’re willing to invest a bit of time and a little technical curiosity.
+I run most of the boring parts of my work on zero-cost automation. Not "free trial" automation that expires in 14 days — actual $0/month that stays $0. Over the last couple of years I've converged on a small set of tools and patterns that have survived every bill review I've done, and this is the stack I'd rebuild tomorrow if everything disappeared.
 
-Below is a step‑by‑step guide that shows you how to set up fully functional, zero‑cost automation pipelines. I’ll walk through real examples, the exact tools I use, and the one trade‑off that comes with keeping everything free.
+## The principle I actually use
 
----
+Free tiers are not gifts. They're constraints. The mistake I made early on was treating a free tier like a budget and then being surprised when the bill arrived after I crossed the threshold "just this once." Now I design every automation so that even in a bad month — when something retries in a loop or a feed goes haywire — the hard cap on the free tier stops the bleeding before my card gets touched.
 
-## 1. Identify the Repetitive Loop
+That means preferring tools with *hard* limits (runs per month, executions per day, minutes of compute) over tools with *soft* limits (credits that convert to paid overage silently).
 
-The first step is to map out the exact steps you repeat each day or week. Write them down in a simple flowchart:
+## The stack
 
-1. **Trigger** – e.g., a new email arrives, a new row is added to a Google Sheet, a file appears in a Dropbox folder.
-2. **Action 1** – e.g., copy the attachment to Google Drive.
-3. **Action 2** – e.g., post a summary on Slack.
-4. **Action 3** – e.g., update a status column in the sheet.
+**1. Google Apps Script — for anything living inside Google Workspace**
 
-By visualizing the loop, you’ll know which tools can hook into each step.
+Apps Script is the single most underrated free automation tool, and I say that with full awareness that it's clunky. It runs inside your Google account, reads and writes to Sheets, Docs, Gmail, Drive, and Calendar, and costs nothing. The limits are generous for real work: 6 minutes per execution, 20,000 simple triggers per day, 50,000 URL fetches per day.
 
----
+I use it for:
+- A daily digest that reads a Sheet of RSS items and emails me a summary.
+- Auto-labeling incoming Gmail by sender domain.
+- Writing form responses into a structured Sheet with deduplication.
 
-## 2. Pick a Free Automation Platform
+The honest catch: the editor is a 2012-era web IDE and debugging is printf-style. I keep a `console.log` heavy mental model and test in small chunks.
 
-| Platform | Free Tier | Typical Use Case |
-|----------|-----------|------------------|
-| **IFTTT** | Unlimited applets, limited to 3 per account | Simple “if‑this‑then‑that” triggers, like posting a tweet when a new blog post is published. |
-| **Zapier** | 5 Zaps, 100 tasks/month | More complex multi‑step workflows, such as syncing Airtable to Gmail. |
-| **Microsoft Power Automate** | 200 runs/month | Integrates well with Office 365 and SharePoint. |
-| **Google Apps Script** | Unlimited runs (subject to quota) | Custom scripts for Google Workspace apps (Sheets, Docs, Drive). |
+**2. n8n self-hosted on a free-tier VM — for branching workflows**
 
-I prefer **Google Apps Script** for anything that lives inside Google Workspace because it’s script‑based, highly customizable, and completely free. For cross‑platform triggers (e.g., a webhook from a form), I pair it with **IFTTT**.
+n8n is open source. Self-host it on a free Oracle Cloud Always Free instance (2 ARM CPUs, 12GB RAM — genuinely enough) or a Hetzner €4 box if you want to stop thinking about it. The free tier of n8n cloud is fine for light use, but self-hosting removes every ceiling.
 
----
+I use n8n for workflows with real logic: if-this-then-that chains, webhook receivers, retry logic with exponential backoff, and anything that calls multiple APIs in sequence. The visual editor is the reason I picked it over writing Python for every job.
 
-## 3. Example Workflow: Auto‑Save Email Attachments to Google Drive & Notify Slack
+**3. GitHub Actions — for scheduled and event-driven jobs**
 
-### 3.1 Trigger: New Email in Gmail
+Free for public repos; private repos get 2,000 minutes/month free, which is more than enough if you're not running a build farm. I use it for:
 
-1. Open Gmail, click the gear icon → **See all settings** → **Filters and Blocked Addresses** → **Create a new filter**.
-2. Set a filter for **Has attachment** and any other criteria (e.g., from a specific sender).
-3. Click **Create filter** → check **Forward it to** → add a Gmail alias that will forward to a dedicated **Google Apps Script** inbox. (Create the alias in Gmail → Settings → Accounts and Import → **Add a mail address**.)
+- Cron jobs that fetch data and commit results back to a repo (a poor man's database that versions itself).
+- Webhook receivers via `repository_dispatch`.
+- Running a Python script that would otherwise need a server.
 
-### 3.2 Action 1: Apps Script to Save Attachments
+The trick: keep jobs under a minute, use caching aggressively, and never run tests on every push if you don't need to. My typical monthly usage is around 80 minutes.
 
-```javascript
-function saveAttachments() {
-  var threads = GmailApp.search('has:attachment from:example@domain.com is:unread');
-  threads.forEach(function(thread) {
-    var messages = thread.getMessages();
-    messages.forEach(function(msg) {
-      var attachments = msg.getAttachments();
-      attachments.forEach(function(file) {
-        DriveApp.getFolderById('YOUR_DRIVE_FOLDER_ID')
-          .createFile(file);
-      });
-      msg.markRead();
-    });
-  });
-}
-```
+**4. Cloudflare Workers — for edge HTTP endpoints**
 
-- **Schedule**: `Triggers` → `Current project's triggers` → `+ Add Trigger` → choose `Time-driven` → `Every 5 minutes`.  
-- This script runs on the free Apps Script quota (up to 90 minutes of CPU time per day), which is more than enough for a handful of emails.
+The free tier gives 100,000 requests per day and 10ms CPU time per request. That's a lot of webhook endpoints. I use Workers as the front door for anything that needs a public URL: receiving a Stripe webhook, a form submission, a Slack slash command. The handler does the minimum (validate, enqueue, respond 200) and pushes the heavy work to n8n or GitHub Actions.
 
-### 3.3 Action 2: Post a Summary to Slack
+**5. Make (Integromat) free tier — for the last 5% I can't be bothered to code**
 
-1. Create a **Slack Incoming Webhook**: Settings → **Incoming Webhooks** → **Add New Webhook to Workspace** → copy the URL.
-2. Extend the script:
+1,000 operations per month. I use it for one-off glue between SaaS tools that don't have APIs worth writing code for. When I hit the limit, I don't upgrade — I move that scenario into n8n. The free tier is a forcing function, not a lifestyle.
 
-```javascript
-function postToSlack(file) {
-  var webhookUrl = 'YOUR_SLACK_WEBHOOK_URL';
-  var payload = {
-    text: `New attachment saved: ${file.getName()}`,
-    attachments: [
-      {
-        title: file.getName(),
-        title_link: file.getUrl()
-      }
-    ]
-  };
-  UrlFetchApp.fetch(webhookUrl, {
-    method: 'post',
-    contentType: 'application/json',
-    payload: JSON.stringify(payload)
-  });
-}
-```
+## How I wire them together
 
-3. Call `postToSlack(file)` right after `createFile(file)` in the previous loop.
+The architecture that's held up:
 
----
+1. **Trigger** arrives at a Cloudflare Worker (webhook) or GitHub Actions (cron).
+2. Worker validates and pushes to an n8n webhook with a shared secret.
+3. n8n does the logic, calls APIs, and writes results to a Google Sheet or a file in a GitHub repo.
+4. On failure, n8n retries with backoff, then emails me via Gmail through Apps Script.
 
-## 4. Scaling to Multiple Triggers
+No database. The Sheet *is* the database for small data; the Git repo is the database for append-only logs. Both are free, both are versioned, both are readable by a human at 2am without a SQL client.
 
-If you need to handle more complex chains—say, an incoming webhook from a form, a database update, and a notification—use **IFTTT** as the glue:
+## A concrete example: the RSS digest
 
-1. **IFTTT Trigger**: Webhook → Google Sheet append row.
-2. **IFTTT Action**: Send the row data to a **Google Apps Script Web App** that processes the data and pushes it to a database or another service.
+This is a real workflow I run daily:
 
-The free tier of IFTTT supports up to 3 applets, which is usually enough for personal projects. If you exceed that, consider using **Google Apps Script** alone; you can trigger scripts via HTTP requests.
+- GitHub Actions cron at 06:00 UTC fetches 12 RSS feeds with a 40-line Python script.
+- It deduplicates against `seen.json` committed in the same repo, appends new items, commits.
+- The commit triggers a second job that POSTs the new items to an n8n webhook.
+- n8n summarizes them with an LLM API call, formats an email, sends via Gmail.
+- If the LLM call fails, n8n retries twice, then falls back to sending the raw links with no summary.
 
----
+Total cost: $0. Total moving parts: 4. Failure mode I've actually hit: the LLM provider rate-limited me during a batch job, and the retry-plus-fallback handled it without me noticing for two days.
 
-## 5. One Honest Limitation
+## The honest limitation
 
-> **Reliability vs. Cost** – Free tiers come with limits on the number of tasks, the frequency of runs, and the amount of storage. While I’ve successfully kept all my automations under the free quotas, the moment you need more than 100 tasks a month or a higher trigger frequency, you’ll hit a wall. The trade‑off is that you either pay a small fee or refactor your workflow to stay within the limits.
+Free-tier automation is a false economy the moment you need reliability guarantees. Everything I described has no SLA, no support, and failure modes that are entirely your problem. When a GitHub Actions runner is slow, your cron drifts. When Cloudflare Workers has a region hiccup, your webhook drops. When Google changes an Apps Script quota, your digest silently stops.
 
----
+I accept this because my automations are "nice to have" — digests, summaries, label sorting. The moment an automation becomes load-bearing (billing, customer-facing, compliance), I move it to paid infrastructure with monitoring. The free stack is for the 80% of work that's valuable but not critical. That boundary is the discipline that keeps the $0 honest.
 
-## 6. Tips for Keeping It Zero‑Cost
+## If you're starting from zero
 
-| Tip | Why It Matters |
-|-----|----------------|
-| **Use native integrations** | Google Workspace tools (Sheets, Drive, Docs) have built‑in triggers that avoid external services. |
-| **Batch operations** | Loop through multiple items at once to stay under task limits. |
-| **Clean up old data** | Delete temporary files or archive old rows to avoid hitting storage limits. |
-| **Monitor quotas** | Google Apps Script dashboard shows CPU time and URL fetch limits; adjust schedule accordingly. |
-| **Document everything** | Keep a README in the script project so you remember why each step exists. |
+Build in this order, one workflow at a time:
 
----
-
-## 7. Wrap‑Up
-
-Zero‑cost automation is entirely achievable with the right combination of free tools and a willingness to write a few lines of code. By starting with a clear map of your repetitive tasks, choosing the right platform, and respecting the limits, you can build a robust, cost‑free workflow that saves hours each week.
-
-Feel free to adapt these examples to your own use case—whether you’re a freelancer managing client emails, a small business owner syncing orders, or a hobbyist organizing photos. The key is to keep the system simple, test often, and iterate as your needs grow. Happy automating!
+1. One Apps Script job you actually use daily. Get comfortable with quotas.
+2. One GitHub Actions cron that commits to a repo. Learn the minutes budget.
+3. One Cloudflare Worker endpoint. Learn the request shape.
+4.

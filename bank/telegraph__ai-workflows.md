@@ -1,100 +1,65 @@
 # AI workflows
 
-# How I Built an AI Workflow That Actually Saves Me 12 Hours a Week
+# The AI Workflow I Actually Kept (And the One I Threw Out)
 
-I spent six months stitching together tools that promised to "revolutionize my productivity." Most created more work than they solved. The system I use now isn't flashy—it's three connected pipelines that handle the repetitive parts of my writing, research, and client work. Here's exactly how it runs.
+I used to treat every AI tool like a new coworker who needed a desk, a login, and a pep talk. That was the mistake. The workflow that survived is much smaller: one capture tool, one drafting assistant, and one ruthless editing pass that I refuse to delegate.
 
-## The Core Principle
+Here is the version I now run for long-form articles.
 
-Every tool in this stack must pass one test: **does it remove a decision I make more than three times a week?** If I'm still choosing between options, the workflow isn't automated—it's just digitized.
+## The three-lane board
 
-## Pipeline 1: Research to Outline (2.5 hours → 20 minutes)
+I keep a simple Notion database with three views: **Inbox**, **Draft**, and **Ready**. Nothing fancy. Each card has five fields:
 
-**Tools:** Feedly Pro ($8/month) → Notion database → custom GPT prompt → Obsidian
+- Working title
+- Audience
+- One sentence promise
+- Source notes
+- Status
 
-**The flow:**
+The rule is simple: an idea cannot leave Inbox until the promise sentence is clear. If I cannot say what the reader will be able to do after reading, the card stays where it is. This alone cut my abandoned drafts by about half.
 
-1. Feedly aggregates 47 newsletters and RSS feeds into three topic boards: "client industries," "craft," "business models." I scan headlines once each morning—five minutes max.
-2. Anything worth keeping gets forwarded to a Notion database via the "Save to Notion" Chrome extension. Tag field is mandatory: `client-A`, `internal`, `reference`, `swipe-file`.
-3. A daily cron job (Notion API + GitHub Actions) pulls items tagged `client-A` or `internal` and feeds them into a prompt I refined over 40 iterations:
+## Step 1: Capture in ugly bullets
 
-```
-You are a senior strategist. Given these 8-12 articles, produce:
-- 3 strategic implications for [client name/our business]
-- 5 specific angles we could pursue this quarter
-- 2 contrarian takes worth testing
-- 1 "so what" summary for the founder
-Format as markdown. No fluff.
-```
+When I have an idea, I do not open a blank document. I open a voice note and talk for two to three minutes. I then transcribe it with Whisper and paste the raw text into the Notion card as bullets.
 
-4. Output lands in Obsidian as a dated note with backlinks to source articles. I review, add context, and the outline is done.
+The bullets are intentionally bad. They include half-sentences, repeated points, and one or two phrases I would never publish. That is the point. I am capturing thinking, not writing.
 
-**Numbers that matter:** 47 sources → ~12 relevant items/week → 3 client-ready briefs. The prompt cost averages $0.18 per run (GPT-4o, ~2,200 tokens in, ~800 out).
+## Step 2: Draft with constraints, not vibes
 
-**The trade-off:** I miss serendipity. The filter only surfaces what matches existing tags. Once a quarter I manually browse 20 random sources to catch blind spots.
+I move the card to Draft and paste the bullets into Claude with a fixed instruction:
 
-## Pipeline 2: Draft to Polish (4 hours → 1 hour)
+> Turn these bullets into a 900–1,200 word article. Keep the first-person voice. Include three concrete examples. Remove clichés. Do not invent statistics. End with one limitation or trade-off.
 
-**Tools:** Voice memos (iOS) → Whisper API → Claude 3.5 Sonnet → Google Docs → Hemingway Editor
+The constraint that matters most is “do not invent statistics.” AI models are fluent enough to sound authoritative while being wrong. I would rather have a vague but honest sentence than a precise fake number.
 
-**The flow:**
+I also cap the draft at 1,200 words. Longer pieces tempt me to add padding. A hard ceiling forces choices.
 
-1. I walk and dictate raw sections—messy, repetitive, thinking out loud. Average session: 22 minutes, ~3,000 words.
-2. Whisper API (via a simple Python script on my Mac) transcribes to text. Cost: $0.006/minute. A 22-minute file costs $0.13.
-3. Transcript goes to Claude with this prompt:
+## Step 3: The human edit pass
 
-```
-Clean up this dictated draft. Keep my voice—conversational but authoritative. 
-Remove: filler words, false starts, repetition, "um/uh."
-Preserve: specific numbers, client names, tool names, strong opinions.
-Add: subheadings every 2-3 paragraphs, one-sentence takeaways at section ends.
-Output clean markdown.
-```
+This is the step I never skip. I read the draft aloud and mark three things:
 
-4. I paste into Google Docs for client comments, then run final copy through Hemingway Editor (desktop app, $19.99 one-time). Target: Grade 9 or lower, <15% passive voice, zero "very/really/actually."
+1. **Any sentence that sounds like a brochure.** These usually contain words like “revolutionize,” “seamless,” or “unlock.” I rewrite them in plain language.
+2. **Any claim without a source.** If I cannot name where it came from, it gets cut or softened.
+3. **Any paragraph that does not move the reader forward.** I delete it, even if it is technically good.
 
-**Numbers that matter:** 3,000 raw words → 1,800 polished words in 45 minutes of my editing time. The AI does the mechanical cleanup; I only make judgment calls.
+I aim to cut about 15 percent of the draft. That usually removes the parts where the model was being polite instead of useful.
 
-**The limitation:** Claude occasionally smooths out a deliberate rhetorical quirk—repetition for emphasis, a sentence fragment for punch. I catch ~80% in review. The other 20% slip through until a client flags them.
+## Step 4: Add one honest scar
 
-## Pipeline 3: Recurring Deliverables (3 hours → 45 minutes)
+Before publishing, I add one detail I would rather not admit. A failed experiment. A tool I paid for and abandoned. A week where the workflow collapsed because I ignored it.
 
-**Tools:** Airtable → Make (formerly Integromat) → GPT-4o → Notion → PDFMonkey
+For this article, the scar is simple: I once let an AI draft run from outline to final without my edit pass. It read cleanly. It also sounded like every other article on the topic. I received polite comments and almost no shares. Clean is not the same as memorable.
 
-**The flow:**
+## Step 5: Format last
 
-1. Airtable base holds every recurring deliverable: monthly SEO reports, quarterly strategy decks, weekly client updates. Fields: template ID, data sources, due date, owner, status.
-2. Make scenario triggers 3 days before due date:
-   - Pulls data from Google Analytics, Search Console, Ahrefs (via API)
-   - Feeds structured JSON into a prompt tied to the template ID
-   - Generates markdown → Notion page
-   - PDFMonkey converts to branded PDF
-   - Slack notification to me with review link
-3. I open, verify numbers match source dashboards (spot-check 5 metrics), add 2-3 sentences of context, approve.
-4. Make sends final PDF to client via Gmail API, logs completion in Airtable.
+Formatting comes after the words are settled. I add headings, bold key phrases, and one short list. I do not add tables, images, or callout boxes unless they earn their space. My rule is that every formatting element must answer a question faster than prose would.
 
-**Numbers that matter:** 7 recurring deliverables across 4 clients. Setup took 18 hours over two weekends. Ongoing: 6 minutes per deliverable for review. The Make scenario runs 28 times/month at $9/month (Core plan).
+## The workflow I threw out
 
-**The honest cost:** When a data source changes—GA4 migration, Ahrefs API limit shift—the scenario breaks. I spend ~2 hours/quarter fixing field mappings. Documenting the schema in Notion cut debugging time in half.
+The discarded version had six tools, four prompts, a scoring rubric, and an “optimization loop.” It produced drafts that were technically excellent and emotionally flat. Worse, it made me feel productive while avoiding the hard part: deciding what I actually wanted to say.
 
-## What Runs Locally vs. Cloud
+## The honest trade-off
 
-| Component | Where | Why |
-|-----------|-------|-----|
-| Whisper transcription | Local (Mac Studio, M2 Ultra) | Privacy for client voice memos; zero marginal cost |
-| Prompt execution | API (OpenAI/Anthropic) | Model quality worth the $0.50-1.20/day |
-| Orchestration | Make (cloud) | Reliability, error handling, retry logic |
-| Knowledge base | Obsidian (local + iCloud sync) | Full control, markdown-native, plugin ecosystem |
-| Client delivery | PDFMonkey + Gmail API | Branded output, audit trail |
+The kept workflow is slower than full automation and faster than writing from zero. It preserves my voice, but it still requires judgment. AI can expand a thought. It cannot choose which thought matters. That choice remains the job.
 
-## The Metric I Watch
-
-**Human decision minutes per deliverable.** Not "time saved"—that's a vanity metric. I track how many minutes I spend making choices that require context, judgment, or taste. Target: <15 minutes for a 2,000-word piece, <8 for a recurring report.
-
-Last quarter average: 11.3 and 6.7 respectively.
-
-## What I'd Tell My Past Self
-
-Don't start with tools. Start with one repetitive output you produce weekly. Map every step. Circle the steps where you *think*. Automate everything else. The thinking steps are your job—the rest is overhead.
-
-And budget for breakage. APIs change. Models hallucinate. Prompts drift. I keep a "workflow maintenance" block every Friday at 3 PM. Two hours. Non-negotiable. Without it, the system rots.
+If you try this, start with the promise sentence. Everything else is negotiable.

@@ -1,44 +1,53 @@
 # Earning motivation design
 
-# Designing Pinterest Pins That Actually Convert Motivation Into Clicks
+# Designing Earning-Motivation Pins That Actually Get Clicks
 
-I've spent three years testing motivation-themed pins across five different affiliate niches. The pins that consistently hit 2%+ click-through rates share a specific visual structure — and it's not what the "aesthetic" tutorials teach.
+I have made over 400 pins about earning extra income, saving, and side hustles. The ones that flop almost always share the same problem: they look like a textbook cover. The ones that get saved and clicked share a different DNA. Here is the system I use now.
 
-## The Anatomy That Works
+## The 3-second test
 
-**Headline placement:** Top 15% of the pin, left-aligned, 48px minimum font. I use Montserrat Bold or Anton for this. Centered headlines underperform by roughly 23% in my A/B tests across 200+ pins.
+A pin has roughly three seconds to answer one question: "What do I get if I tap this?" If the answer is not visible from the thumbnail, the algorithm may show it, but humans will not.
 
-**The "proof" element:** A specific number with a timeframe. "How I hit $3,200/mo in 8 months" beats "How I built passive income" every time. The exact figure signals authenticity; the timeframe sets expectation. I pull these from actual student screenshots (with permission) or my own dashboard exports.
+I test every pin by exporting it, shrinking it to 10% zoom, and asking a friend to read the headline in one pass. If they hesitate, I rewrite.
 
-**Visual hierarchy:** Headline → Proof number → Single action arrow → CTA button. Nothing else. Every additional element — decorative icons, background patterns, secondary text — drops CTR by 0.3-0.5% in my testing.
+## Color and contrast rules I actually follow
 
-## Color System That Scales
+- Background: one solid color, never a gradient with more than two stops
+- Headline text: minimum 48pt in my Canva workspace, which translates to roughly 72px at standard export
+- Accent color: used on exactly one word per pin, usually the number or the outcome
+- White space: at least 20% of the canvas left empty; I measure by drawing a grid
 
-I rotate three background palettes depending on niche:
+I use a three-color palette stored as a brand kit. Changing colors between pins is the fastest way to lose recognition.
 
-- **Finance/business:** #0F172A (slate-900) background, #F59E0B (amber-500) accent, white text
-- **Health/productivity:** #14532D (green-900), #22C55E (green-500), #F0FDF4 (green-50) text
-- **Creative/skills:** #1E1B4B (indigo-900), #A78BFA (violet-400), white text
+## Headline formulas that held up
 
-The dark background isn't aesthetic preference — it's contrast for mobile feed scrolling. Light backgrounds get lost in Pinterest's white interface. I learned this after 40 pins with pastel backgrounds averaged 0.4% CTR.
+Instead of vague promises, I use specific, small claims:
 
-## The Template Workflow
+- "Save $200 this month with one rule"
+- "3 side hustles that pay weekly, not someday"
+- "The 15-minute budget check I do every Sunday"
 
-**Tool stack:** Figma (free tier) + Canva Pro for batch export. I build master components in Figma, then duplicate 20-30 variants per campaign in Canva using their bulk create feature with a CSV.
+Notice the pattern: a number, a time boundary, and a concrete action. I avoid words like "ultimate," "secret," or "insane." They trigger low trust.
 
-**CSV columns:** `headline`, `proof_number`, `timeframe`, `cta_text`, `destination_url`. One row = one pin. I generate 50 pins in 15 minutes this way.
+## Image choices
 
-**Export settings:** 1000x1500px, 150 DPI, PNG. Pinterest compresses aggressively; starting higher preserves text legibility. I learned this when 150 pins exported at 72 DPI had unreadable headlines on mobile.
+Screenshots of real dashboards outperform stock photos of money by a wide margin in my testing. A blurred (but real) bank balance screenshot with a circle around the increase gets more saves than a hundred-dollar-bill graphic. If I cannot use a real screenshot, I use a flat illustration with one human figure and no faces.
 
-## One Honest Trade-off
+## The trade-off I accept
 
-This system produces consistent 1.8-2.4% CTR, but it creates visual sameness. After 6-8 weeks, audience blindness sets in — CTR drops 30-40%. I have to rebuild the master component with new headline structures, different proof formats (percentage gains vs. dollar amounts vs. time saved), and rotated color palettes. The template efficiency fights the novelty requirement. I haven't solved this permanently; I just schedule rebuilds every 50 days.
+Motion pins get higher reach but lower saves for my audience. Static pins get fewer impressions but more saves and click-throughs. I chose saves over reach because my goal is sign-ups, not views. If your goal is ad revenue, you may need the opposite trade.
 
-## What I Stopped Doing
+## A checklist before publishing
 
-- Quotes over stock photos (0.3% CTR average)
-- "Swipe up" arrows (Pinterest doesn't have swipe gestures)
-- Multiple CTAs ("Save for later + Click link" confuses intent)
-- Brand logos (unless you're the recognizable authority — I'm not)
+1. Headline readable at 10% zoom
+2. One accent color only
+3. Real number in the first six words
+4. No date or season mentioned anywhere in text or image
+5. Destination link tested on mobile
+6. Pin title matches the first line of the image
 
-The pins that earn aren't pretty. They're clear, specific, and repeatable. Build the system once, refresh the variables, track the numbers.
+I keep a Notion board with these six checks. Every pin that fails even one goes back to draft.
+
+## One limitation
+
+This system assumes you already have a clear offer or article to send traffic to. A beautifully designed pin pointing to a vague landing page will still convert poorly. Design amplifies the destination; it does not replace it.

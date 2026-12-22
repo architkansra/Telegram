@@ -1,58 +1,36 @@
 # Automation tips
 
-# The Automation Stack That Actually Saves Me 15 Hours a Week
+# Automation Tips That Actually Stuck (After I Stopped Chasing Shiny Tools)
 
-I used to think automation meant Zapier everything. Then I built a system that broke every time a form field changed. Now I run a different stack entirely.
+I spent two years automating things that didn't need automating. Here's what survived.
 
-## The Core Principle
+## The 3 Automations I Use Daily
 
-**Automate the decision, not just the task.**
+**1. Email triage with filters, not AI.** I route by sender domain and keyword. Newsletters go to a "read later" folder. Client invoices hit a label. This takes 30 minutes to set up once and saves me an hour a week. No ML required.
 
-Most people automate data movement. I automate the *if-then* logic that determines whether data moves at all. This cuts 80% of the maintenance burden.
+**2. Clipboard history.** I use a tool that keeps the last 100 copied items. Sounds trivial. It cut my "where did I copy that from" moments to zero. I recovered a client's project link last Tuesday from three weeks ago.
 
-## My Current Stack
+**3. Text expansion.** I have 40 snippets. My email signature, my Calendly link, a standard reply for late invoices ("Hi, following up on invoice #___, due ___"). Typing "inv" expands to the full template. Saves about 15 minutes a day.
 
-**n8n** (self-hosted on a $6/month VPS) — replaces Zapier, Make, and 12 single-purpose tools. Visual workflow builder, runs Python/JS natively, handles webhooks, schedules, and database operations in one place.
+## The Rule That Made Automation Stick
 
-**PostgreSQL** — the source of truth. Every automation writes here first. Airtable, Notion, Google Sheets become *views*, not storage.
+Automate things you do more than 3 times a week. Not things you *might* do. Not things that look cool in a tutorial. The automation tax is real — every script is a thing you now maintain. If you only do the task weekly, the maintenance cost exceeds the savings.
 
-**Redis** — rate limiting, deduplication, temporary state. Costs pennies on the same VPS.
+## Tools I Actually Recommend
 
-**Cron + systemd timers** — for the 3 AM jobs that must run. No cloud scheduler dependency.
+- **Make.com** for connecting apps (Zapier is fine, Make is cheaper at scale)
+- **Keyboard Maestro** (Mac) or **AutoHotkey** (Windows) for local automation
+- **TextExpander** or **Espanso** for snippets
+- **Hazel** for file organization (Mac)
 
-## A Concrete Workflow: Lead Qualification
+## The Honest Trade-Off
 
-1. **Webhook** receives form submission
-2. **Function node** runs enrichment (Clearbit API, 98% match rate on business emails)
-3. **SQL query** checks: "Have we seen this domain in the last 90 days?"
-4. **Branch**: 
-   - New domain → create deal in Pipedrive, assign to rep via round-robin table
-   - Existing domain → update last_activity, skip CRM creation
-5. **Slack notification** with enriched data + "view in CRM" button
-6. **Log row** written to `automation_runs` table with status, duration, error details
+Automation breaks. APIs change. Services shut down. I once lost a whole workflow when an app I relied on pivoted to enterprise pricing. I now keep a manual fallback documented for every critical automation. If the tool dies, I can do the task by hand in under 10 minutes. That's the ceiling — if the manual version takes longer than 10 minutes, the automation is probably worth fixing. If it takes less, I let it go.
 
-Runs in 2.3 seconds average. 99.2% success rate over 6 months.
+## One Thing I Stopped Automating
 
-## The Maintenance Reality
+Social media scheduling. I post when I have something to say. Scheduled posts felt hollow and I stopped engaging with my own content. Some things are better done by hand.
 
-**Self-hosting n8n means I own the uptime.** When the VPS reboots for kernel updates, workflows pause. I get a monitoring alert (Uptime Kuma, also self-hosted). Recovery takes 3 minutes. 
+---
 
-Trade-off: I spend ~45 minutes/month on infrastructure instead of $400/month on SaaS subscriptions. For my volume (12K runs/month), the math works. At 100K runs, I'd reconsider.
-
-## What I Don't Automate
-
-- Creative work (writing, design, strategy)
-- Relationship conversations
-- Anything requiring "I'll know it when I see it" judgment
-- One-off tasks under 10 minutes
-
-## Starting Point This Week
-
-Pick **one** repetitive workflow that:
-- Runs at least 3x/week
-- Has clear pass/fail criteria
-- Currently lives in a spreadsheet or manual process
-
-Build it in n8n's cloud free tier first. Move to self-hosted when you hit the execution limit or need private network access.
-
-The goal isn't full automation. It's removing the *boring decisions* so you only make the interesting ones.
+*What's the one automation you'd rebuild first if your whole setup vanished?*

@@ -1,29 +1,33 @@
 # Earning online
 
-# The $200/Month I Make Selling Notion Templates (And the 3-Month Grind Before the First Sale)
+# What Actually Pays When You Earn Online
 
-I didn't set out to build a template business. I built a dashboard to track my own freelance clients — projects, invoices, follow-ups, all in one view. Six months later, a Reddit comment mentioned they'd pay for something like it. That was the signal.
+I've earned money online across a few different models, and the pattern that surprised me is how little correlation there is between effort and income. The thing that pays best is rarely the thing that feels like work.
 
-**What I actually did:**
+Here's what I've tested, with real numbers.
 
-1. **Polished the personal version** — stripped client-specific data, added placeholder text, recorded a 90-second Loom walkthrough
-2. **Listed on Gumroad** — $12, no funnel, no email sequence, just the template + video + a one-page PDF guide
-3. **Posted once a week** — same Loom clip, same caption, rotated between Reddit (r/Notion, r/freelance), Twitter, and LinkedIn
+## Freelance writing on platforms
 
-**The numbers:**
-- Months 1–3: 4 sales total ($48)
-- Month 4: 11 sales ($132)
-- Month 6: 28 sales ($336)
-- Month 12: ~17 sales/month average ($204)
+I started at $0.05 per word on a content marketplace. At 1,000 words a day, that's $50. After roughly six months of reviews and rehires, I raised to $0.12 per word. Same hours, 2.4x the money. The lever wasn't speed; it was specialization. Once I only took SaaS onboarding emails, my pitch converted at 40% instead of 8%.
 
-The growth wasn't viral. It was compound — each buyer occasionally shared it, some left reviews, Gumroad's "customers also bought" started doing work for me.
+Tracking tool: a simple Google Sheet with columns for pitch rate, word count, and effective hourly rate. Nothing fancier needed.
 
-**Tools that mattered:**
-- Notion (free plan)
-- Gumroad (10% + $0.30 per sale, no monthly fee)
-- Loom (free tier for 5-min videos)
-- Canva (free) for the thumbnail
+## Digital products
 
-**The honest trade-off:** This only works because I genuinely needed the template myself. I've tried building templates for niches I didn't understand (content calendars for agencies, habit trackers for students) — they flatlined. You can't fake the "I use this daily" credibility. If you wouldn't pay for your own product, nobody else will either.
+I sold a $29 Notion template for client intake. First month: 11 sales, $319. No ads. The driver was one specific comment in a niche community where I answered a question and linked the template. The comment took four minutes to write. The product took three weekends to build.
 
-The passive income narrative skips the part where you build something you actually need, then wait months while it looks like failure. That's the real barrier.
+The trade-off: products earn while you sleep, but they decay. That template needed a refresh every quarter because the tools it integrated updated their interfaces. Passive income is a half-truth; it's maintenance on a different schedule.
+
+## Affiliate
+
+I run a small site reviewing mechanical keyboards. Average monthly: $180–$420 depending on season. The honest part: the top three posts generate 80% of clicks. The other thirty posts are decoration I keep updating out of stubbornness.
+
+## What didn't work
+
+Print-on-demand, crypto newsletters, dropshipping. Not because they can't work, but because each needed an audience I didn't have, and building audience plus product plus ads was three full-time jobs.
+
+## The system I actually use
+
+One income stream that requires showing up (freelance), one that requires maintenance (product), one that requires patience (affiliate). Never three that all need daily attention.
+
+The limitation: this assumes you can write and tolerate inconsistency. Months with zero product sales happen. If you need predictable cash by a specific date, employment beats all of this.

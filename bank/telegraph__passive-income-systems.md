@@ -1,52 +1,40 @@
 # Passive income systems
 
-# How I Built Three Passive Income Systems That Run Without Me
+# How a $9 Spreadsheet Template Became My Simplest Income Stream
 
-I spent two years trading hours for dollars before I built systems that earn while I sleep. The first check arrived while I was hiking. It was $87. Not life-changing, but proof that the machine could turn on without me.
+I didn't want another side hustle that ate my evenings. I wanted something that worked after I closed my laptop. So I turned a budgeting spreadsheet I'd used for years into a product.
 
-Here are the three systems I run, the tools I use, and the exact numbers behind them.
+Here's the exact system.
 
-## System 1: Digital templates sold on autopilot
+## The product
 
-I build Notion templates and Google Sheets that solve one specific problem—tracking freelance invoices, for example, or planning content calendars. I list them on Gumroad and connect an email sequence through ConvertKit.
+A Google Sheets template with automated categories, a monthly summary dashboard, and one-click expense logging. I built it in an afternoon. No code. Just formulas and formatting.
 
-The setup took one weekend per template. I price each at $18. My email list converts at roughly 1.8 percent. When someone buys, Gumroad delivers the file instantly and deposits the money into my bank account. I do not touch the order.
+## The stack
 
-Steps I follow:
-1. Pick a narrow task people repeat weekly.
-2. Build the template in Notion or Sheets.
-3. Record a two-minute Loom video showing how it works.
-4. List it on Gumroad with a clear sales page.
-5. Drive traffic from search-optimized blog posts and Pinterest pins.
+- Google Sheets for the product
+- Canva for the cover image
+- Gumroad for checkout and delivery
+- A free ConvertKit account for a one-email welcome sequence
+- Pinterest for traffic
 
-## System 2: Automated dividend investing
+## The numbers
 
-I set up automatic monthly contributions of $200 into a broad dividend ETF through a brokerage account. The dividends reinvest automatically until I flip the switch to cash payouts.
+I priced it at $9. Gumroad takes a small cut plus payment processing, so I net roughly $8 per sale. In my best month I cleared about $340 from this one file. Most months it's closer to $120. That's not life-changing money, but it is money that arrives without me shipping anything.
 
-I use Vanguard because the expense ratio is low and the interface does not change often. I do not pick individual stocks. I do not check the price daily. I treat the contribution like a utility bill that pays me instead.
+## The steps
 
-Steps I follow:
-1. Open a brokerage account with automatic recurring deposits.
-2. Choose a low-cost dividend ETF with a long track record.
-3. Set the deposit to match a payday so it never overdrafts.
-4. Enable dividend reinvestment until you want income.
-5. Leave it alone.
+1. Pick one workflow you already use and would pay to skip building. Mine was monthly budgeting.
+2. Build it cleanly. Name every tab. Add instructions on a first tab.
+3. Export a preview as a PDF so buyers see what they're getting.
+4. Upload to Gumroad with a clear title, three screenshots, and a FAQ.
+5. Write three Pinterest pins linking to the listing. Use a consistent cover style so people recognize the brand.
+6. Set up one automated email that delivers a bonus tip and asks for a review.
 
-## System 3: A small content library with affiliate links
+## The honest trade-off
 
-I wrote twenty-four articles reviewing software tools I actually use. Each article targets a specific search question, such as “best invoice software for solo consultants.” I place affiliate links inside the tutorials.
+The system is only passive after the setup work, and the setup work is front-loaded. I spent roughly twelve hours building, writing, and pinning before the first sale. Also, income stalls if I stop pinning. It's not a fire-and-forget machine; it's a small shop that needs occasional restocking of attention.
 
-When someone clicks and signs up, I earn between $15 and $50 per referral. The oldest article still generates commissions three years after I published it. I update the screenshots only when the software changes its interface.
+## What I'd do differently
 
-Steps I follow:
-1. List ten tools you already pay for and trust.
-2. Write one honest tutorial per tool, including pros and cons.
-3. Insert your affiliate link where the reader would naturally sign up.
-4. Publish on a simple WordPress site with fast hosting.
-5. Share each article once on relevant forums and Reddit threads where self-promotion is allowed.
-
-## The honest limitation
-
-None of these systems are passive at the start. The first six months of each required nights and weekends. More importantly, they are not “set it and forget it.” A platform can change its commission terms, a search algorithm can bury an article, and a template can become obsolete. I spend about four hours per month checking links, answering customer emails, and verifying that automated deposits still clear. If you are not willing to do maintenance, the income stops.
-
-The goal is not to stop working. It is to stop trading every hour for a fixed wage.
+I'd niche harder. "Budget template" is vague. A template for freelancers with irregular income would convert better and let me charge $14.

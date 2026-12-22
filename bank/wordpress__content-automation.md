@@ -1,108 +1,33 @@
 # Content automation
 
-# How I Automate Content Production for My Niche Sites  
+# The Content Automation Stack I Actually Use (And Where It Breaks)
 
-I run a handful of micro‑sites that each need 20‑30 fresh articles a month. Writing every piece by hand used to eat 40‑50 hours of my week. After a few months of trial and error I built a repeatable pipeline that cuts the hands‑on time to roughly 8‑10 hours while still delivering search‑ready copy. Below is the exact system I use, the tools that make it work, and the one trade‑off I still live with.
+I publish across four channels with roughly twelve hours of writing time per week. That math doesn't work unless most of the logistics happen without me. Over the last two years I've settled on a small stack of automations that handle about seventy percent of the distribution work. The remaining thirty percent — the actual writing and editing — still has to be human.
 
----
+Here's the pipeline, in the order content flows through it.
 
-## 1. Capture ideas in a single source of truth  
+## 1. Drafting: templated skeletons, not blank pages
 
-**Tool:** Airtable (free tier)  
-**Structure:**  
-| Field | Type | Example |
-|-------|------|---------|
-| Title | Single line text | “Best budget espresso machines under $200” |
-| Keyword | Single line text | “budget espresso machine” |
-| Search volume | Number | 1,200 |
-| Competition | Single select (Low/Med/High) | Low |
-| Status | Single select (Idea → Outline → Draft → Review → Published) | Idea |
-| Assigned to | Collaborator | Me / VA |
+I keep seven post templates in a folder, each a markdown file with front matter already filled in: title pattern, category, tags, featured image placeholder, and a skeleton outline with heading structure. When I start a post, I duplicate the closest template rather than opening a blank document. This saves roughly fifteen minutes per post because the metadata decisions are already made. I type the body from scratch — I don't automate generation — but the container is always ready.
 
-Every time I spot a keyword (via Ahrefs, Ubersuggest, or a competitor gap analysis) I add a row. The board view lets me drag cards through the workflow without opening a separate project manager.
+## 2. Scheduling: one calendar, one source of truth
 
----
+Everything goes through a single editorial calendar. I've tried spreading across three tools and it always collapsed within a month. Mine is a simple spreadsheet: columns for publish date, channel, status, URL, and repurpose flags. A Zapier trigger watches the status column; when it flips to "ready," the post is queued to the CMS via its API. I publish two long posts per week and one short update. That cadence is the most my audience tolerates without unsubscribes climbing.
 
-## 2. Generate outlines automatically  
+## 3. Repurposing: the rule of three
 
-**Tool:** Zapier + OpenAI API (GPT‑4)  
+Every long post becomes three derivative pieces, no more. One becomes a short-form thread on the platform where my audience is most active. One becomes a newsletter section. One becomes a short video script. I do not attempt to spin every post into ten formats — that produces thin content and burns out the writer. The three derivatives are outlined during the original drafting session, not invented afterward. This is the single biggest time saver in the whole system: roughly three hours saved per post.
 
-1. **Trigger:** New record in Airtable with Status = “Idea”.  
-2. **Action:** Send a prompt to GPT‑4:  
+## 4. Distribution: queued, not real-time
 
-   ```
-   You are an SEO content strategist. Create a detailed outline for a 1,500‑word article targeting the keyword “{{Keyword}}”. Include H2/H3 headings, bullet points for each section, and a list of 5‑7 LSI terms to weave in.
-   ```
+Social distribution runs through a scheduler set to post at fixed times each day — morning, midday, evening in the audience's primary timezone. I do not post in real time except for replies. Batched queueing means I can load a week of social content in forty-five minutes on Monday. The scheduler also pulls the featured image and first paragraph automatically, so I only write a custom hook line.
 
-3. **Result:** Zapier writes the outline back into the “Outline” long‑text field and moves Status to “Outline”.
+## 5. Analytics feedback: weekly, not daily
 
-The prompt is saved as a Zapier “Code” step so I can tweak it once and have it apply to every new idea. On average the API returns a usable outline in 12‑15 seconds.
+I check analytics once per week, same day, same time. Daily checking is a trap — it encourages reacting to noise. The weekly review looks at three numbers: click-through rate on the newsletter, average read time on long posts, and which repurposed format drove the most traffic back. Those three numbers decide the next week's template choice and topic angle.
 
----
+## The honest limitation
 
-## 3. Produce a first draft  
+Automation handles logistics beautifully and writing not at all. I've tried every AI drafting tool available and none of them produce something I'd publish under my name without a full rewrite — at which point I've spent more time than writing from scratch. The system above assumes the writing itself remains manual. If you automate the prose, you will get volume and lose the voice that made the audience show up in the first place. The trade-off is real: this stack gives me back roughly eight hours per week, but only because I refuse to automate the part that actually matters.
 
-**Tool:** Custom Python script (run on a $5/mo DigitalOcean droplet)  
-
-The script pulls every record where Status = “Outline”, feeds the outline plus the keyword into the same GPT‑4 endpoint with a second prompt:
-
-```
-Write a 1,500‑word article following this outline. Use a conversational, practitioner tone. Insert the LSI terms naturally. Keep paragraphs under 4 sentences. Add a table of contents at the top.
-```
-
-The script writes the raw markdown into the “Draft” field and flips Status to “Draft”.  
-**Performance:** ~30 seconds per article, 30 articles ≈ 15 minutes of compute time.
-
----
-
-## 4. Human‑in‑the‑loop edit  
-
-I (or a part‑time editor) open the Airtable record, copy the markdown into VS Code, and run a quick checklist:
-
-- **Fact check** any stats or product specs (≈ 2 minutes).  
-- **Tone pass** – replace any overly “AI‑sounding” transitions with my own voice (≈ 3 minutes).  
-- **SEO pass** – verify keyword density (target 1‑1.5 %), add internal links to existing posts (≈ 2 minutes).  
-
-Total edit time per piece: **7‑9 minutes**. After the pass I change Status to “Review”.
-
----
-
-## 5. Push to WordPress automatically  
-
-**Tool:** WordPress REST API + Zapier  
-
-1. **Trigger:** Status = “Review”.  
-2. **Action:** POST to `/wp/v2/posts` with:  
-
-   - `title` ← Airtable Title  
-   - `content` ← Markdown converted to HTML via a small `markdown-it` step in Zapier  
-   - `status` = “draft” (so I can do a final preview)  
-   - `categories` / `tags` pulled from a lookup table in Airtable  
-
-3. **Follow‑up:** Zapier adds the returned post ID back to Airtable and sets Status = “Published” once I hit “Publish” in the WP admin.
-
-The whole publish step takes < 5 seconds per article.
-
----
-
-## 6. Numbers that matter  
-
-| Metric | Before automation | After automation |
-|--------|-------------------|------------------|
-| Articles / month | 12‑15 (hand‑written) | 30‑35 |
-| Hands‑on hours / month | 45‑55 | 8‑10 |
-| Average cost per article (tools + VA) | $0 (my time) | $1.20 (API + VA) |
-| Organic traffic growth (6‑month window) | +12 % | +38 % |
-
-The traffic lift comes from sheer volume plus the ability to target long‑tail keywords I previously ignored.
-
----
-
-## 7. The honest limitation  
-
-**Quality control still needs a human eye.**  
-Even with a tight prompt, GPT‑4 occasionally hallucinates a spec (e.g., “15‑bar pressure pump” on a machine that only has 9 bars) or produces a paragraph that feels like a textbook definition rather than a practitioner’s tip. If I skip the 7‑minute edit, the error rate climbs to ~4 % of published posts, which shows up as higher bounce rates and occasional manual penalties. The trade‑off is clear: **speed vs. absolute factual accuracy**. I accept the extra edit time because it protects the site’s authority.
-
----
-
-## 8. Quick start checklist (copy‑paste into your own
+Start with the calendar and the templates. Add repurposing second. Distribution third. Analytics last. Trying to build all four at once is how automation projects die before they ship.

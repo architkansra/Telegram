@@ -1,63 +1,61 @@
 # Agent pipelines
 
-# Building Agent Pipelines That Don't Collapse Under Their Own Weight
+# How I Chain AI Agents Into Pipelines That Actually Ship Work
 
-I spent six months last year debugging a pipeline that worked perfectly in testing but fell apart the moment real traffic hit it. The problem wasn't the agents—it was the plumbing between them.
+I used to run agents one at a time. Open a chat, paste a prompt, copy the output, paste it somewhere else, run the next step manually. It worked for a week. Then the friction killed it. Every handoff was a context switch, and half the time I'd lose a piece of output in a browser tab.
+
+The fix was pipelining: treating agents like stages in a build process, where the output of one becomes the input of the next, with no human in the middle unless something breaks.
 
 ## What an Agent Pipeline Actually Is
 
-An agent pipeline chains multiple specialized agents together, where each agent's output becomes the next agent's input. Think of it like a factory assembly line, except the "parts" are text, structured data, or function calls, and the "workers" are LLMs with specific prompts, tools, and memory configurations.
+An agent pipeline is a sequence of specialized agents where each stage has one job and passes structured output to the next. Not one giant prompt that does everything. That's the common mistake. One giant prompt hallucinates, drifts, and produces mush. Small stages with narrow contracts produce reliable output.
 
-My current production pipeline runs four stages:
+Think of it like a factory line. Stage one gathers raw material. Stage two shapes it. Stage three checks it. Stage four packages it. Each station only knows its own operation.
 
-1. **Classifier** — Routes incoming requests to the right specialist (billing, technical, account, other)
-2. **Context Builder** — Pulls relevant docs from Pinecone, formats conversation history, constructs the prompt
-3. **Specialist** — The actual problem-solving agent with tool access (refund API, account lookup, knowledge base)
-4. **Validator** — Checks the response against policy rules, formats for the channel (chat, email, SMS)
+## A Pipeline I Run Weekly
 
-Each stage is a separate LangChain runnable with its own prompt template, model parameters, and error handling.
+Here's a concrete one. It produces a draft brief from a topic. Four stages.
 
-## The Architecture That Survived Load Testing
+**Stage 1: Research agent.** Input: a topic string. Output: a JSON object with `sources` (list of URLs plus one-line summaries), `key_claims` (list of factual statements), and `gaps` (what the research didn't answer). I cap research at 8 sources. More than that and the next stage drowns.
 
-```
-Request → Classifier (gpt-3.5-turbo, temp=0) 
-        → Context Builder (retrieves top-5 chunks, 2k token budget)
-        → Specialist (gpt-4-turbo, temp=0.3, 4 tools)
-        → Validator (gpt-3.5-turbo, structured output schema)
-        → Response
-```
+**Stage 2: Outline agent.** Input: the JSON from stage 1. Output: a heading structure with a one-sentence purpose under each H2. I enforce a rule: no heading without a stated purpose. This kills filler sections.
 
-Key numbers from our load test at 200 concurrent users:
-- **P95 latency**: 3.2 seconds end-to-end
-- **Error rate**: 0.8% (mostly validator rejections, not failures)
-- **Cost per resolution**: $0.034 average
+**Stage 3: Draft agent.** Input: outline plus the `key_claims` array. Output: prose, with inline claim tags like `[claim-3]` so I can trace any sentence back to source material. This tagging is the single most useful thing in the whole pipeline. Without it, I can't fact-check efficiently.
 
-The classifier uses a 12-example few-shot prompt that I refined over three weeks. It handles 94% of routing correctly. The 6% it misses get caught by the validator, which sends them back to the classifier with a "retry with different category" signal—max two retries before human escalation.
+**Stage 4: Critic agent.** Input: the draft. Output: a list of objections with severity scores 1-5. Anything scoring 4 or 5 blocks publication until I address it. The critic is instructed to be hostile. Polite critics are useless.
 
-## Where Pipelines Usually Break
+Total runtime: about 90 seconds. Manual version: 45 minutes and a worse product.
 
-**Context window pressure.** The context builder pulls 5 chunks at ~400 tokens each, plus conversation history (capped at 8 turns), plus the specialist's system prompt (~1,200 tokens). That's ~4,500 tokens before the specialist even generates. On gpt-4-turbo's 128k window this is fine, but on 3.5-turbo's 16k it leaves almost no room for the actual response. I learned this the hard way when a customer pasted a 3,000-token error log and the pipeline silently truncated the specialist's instructions.
+## The Contract Between Stages
 
-**Cascading failures.** If the classifier misroutes, the context builder pulls irrelevant docs, the specialist hallucinates confidently, and the validator—trained on correct outputs—flags the hallucination as a policy violation. The request bounces between stages until it hits the retry limit. We added a "confidence threshold" on the classifier: anything below 0.82 goes straight to human review. This added 12% to human queue volume but cut cascading failures by 87%.
+The whole thing falls apart without strict contracts. Each stage must output only the agreed schema. No chatty preamble. No "Here is your outline:" wrapper. Just the structure.
 
-**State management.** Early versions passed the entire conversation object between stages. Stage 3 would modify it, stage 4 would read the modification, and debugging became impossible. Now each stage receives an immutable input and returns a new object. The pipeline orchestrator (a simple Python class) handles the passing. This added ~15ms overhead per stage but made replay debugging trivial.
+I enforce this three ways:
 
-## The Tool That Saved Us
+1. A system prompt that says "Output only valid JSON matching this schema. No markdown fences. No commentary."
+2. A JSON schema validator between stages. If validation fails, the pipeline halts and logs the raw output. It never passes garbage forward.
+3. A retry with the validation error appended to the prompt. One retry. If it fails again, I get an alert and fix it by hand.
 
-LangSmith tracing. Not sponsored—just practical. Every pipeline run gets a trace ID logged to our database. When a customer complains "the bot gave me wrong info," I pull the trace, see exactly which chunk the retriever pulled, what the specialist generated, and why the validator passed it. Without this, debugging a 4-stage pipeline is guessing in the dark.
+The validator is the unsung hero. Most pipeline failures I've debugged traced back to a stage that quietly output malformed structure and broke the next stage in a confusing way.
 
-We also log the classifier's confidence scores, retriever similarity scores, and validator pass/fail reasons to a Postgres table. A daily cron job aggregates these into a dashboard. Last month it caught a drift: the "billing" category confidence dropped from 0.91 to 0.73 over two weeks because Stripe changed their invoice format and our few-shot examples didn't cover the new fields.
+## Where Pipelines Break
 
-## One Honest Trade-off
+Three failure modes I've hit repeatedly:
 
-**Latency vs. quality.** The validator stage adds 800-1,200ms. We could skip it and drop P95 to ~2 seconds, but we'd lose the policy enforcement that prevents the specialist from promising refunds we can't honor, or citing deprecated API endpoints. For our use case (B2B SaaS support), the latency cost is worth the risk reduction. If you're building a consumer chatbot where speed matters more than precision, you might make the opposite call—and that's fine, as long as it's deliberate.
+**Context bloat.** Early on I passed the entire conversation history forward. By stage three the prompt was 12,000 tokens and the model started ignoring instructions. Fix: each stage receives only what it needs. Research output goes forward, not the research conversation.
 
-## What I'd Do Differently Next Time
+**Silent quality drift.** The critic agent started approving weak drafts after I changed its prompt slightly. I didn't notice for two weeks. Fix: I keep a holdout set of 15 drafts with known flaws and run the critic against them monthly. If it misses any, the prompt is broken.
 
-Build the validator first. Write the policy rules as executable checks (regex for "no refund promises," schema validation for required fields, function calls to verify API endpoints exist). Then build the specialist to satisfy those checks. We did it backward—built a clever specialist, then tried to constrain it with a validator that became a patchwork of prompts. The validator-as-spec approach forces clarity upfront.
+**Cost creep.** My first version used the most capable model for every stage. Monthly bill: unpleasant. Research and outlining run fine on a mid-tier model. Only drafting and critique need the heavy model. That cut costs by roughly 60% with no quality drop on a blind comparison I ran on 40 samples.
 
-Also: invest in synthetic test generation earlier. We have 200 hand-crafted test cases. A script that generates 5,000 variations (typos, missing context, adversarial injections, multi-issue requests) would have caught the Stripe invoice drift before customers did.
+## The Honest Limitation
 
----
+Pipelines are great at consistent, repeatable, narrow tasks. They are bad at judgment calls that require taste. I tried pipelining headline selection once. Five agents, elaborate scoring rubric, weighted vote. The winner was technically optimal and boring. A human picks better headlines in 30 seconds. Now the pipeline drafts, I pick the headline.
 
-The pipeline isn't magic. It's prompt engineering, retrieval tuning, error handling, and observability wired together with disciplined interfaces. Treat each stage like a microservice: clear contract, independent deployability, dedicated monitoring. The agents are the easy part. The plumbing is where the work lives.
+That's the trade-off to accept. Agents extend your reach, they don't replace your taste. The pipeline gets you 90% of the way to shippable. The last 10% is where your taste and judgment live, and that part stays manual.
+
+## Getting Started
+
+Don't build a four-stage pipeline first. Build one stage that does one thing well. Validate its output against a schema. Then add a second stage that consumes it. Measure each addition against a real task before expanding. Most pipelines that fail fail because someone designed the whole thing on a whiteboard and never tested a single stage in isolation.
+
+Start small. Contract strictly. Trust nothing a stage outputs until a validator says so.
