@@ -1,5 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 1)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T08:43:20Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 2)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T08:44:05Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 3)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-20T08:44:44Z"}
 {"type": "error", "work": "article", "detail": "overdue: 14h se nahi chala (interval 14400s)", "heal": "timer reset", "ts": "2026-12-20T08:49:30Z"}
 {"type": "error", "work": "report", "detail": "overdue: 6h se nahi chala (interval 3600s)", "heal": "timer reset", "ts": "2026-12-20T08:49:30Z"}
@@ -398,3 +396,5 @@
 {"type": "error", "work": "state_sync", "detail": "poster sync failed: bluesky tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:13:38Z"}
 {"type": "error", "work": "state_sync", "detail": "poster sync failed: mastodon tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:13:39Z"}
 {"type": "error", "work": "state_sync", "detail": "poster sync failed: nostr tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:13:39Z"}
+{"type": "error", "work": "brain", "detail": "nim: ReadTimeout", "heal": "", "ts": "2026-12-22T05:47:27Z"}
+{"type": "error", "work": "state_sync", "detail": "poster sync failed: telegraph tick", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T05:47:32Z"}
