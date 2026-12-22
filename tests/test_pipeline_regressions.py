@@ -7,6 +7,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import AsyncMock, patch
 
+import campaign_compliance
 import clip_pipeline
 import executors
 import llm
@@ -124,6 +125,112 @@ class PipelineRegressionTest(unittest.TestCase):
             result = clip_pipeline._run_yt_dlp(["yt-dlp", "-f", "best", "https://example.com/v"])
         self.assertEqual(result.returncode, 1)
         run.assert_called_once()
+
+    def test_clip_defaults_and_encoding_improve_duration_and_quality(self):
+        commands = {}
+        with tempfile.TemporaryDirectory() as tmp:
+            def download(cmd, **kwargs):
+                commands["download"] = cmd
+                output = cmd[cmd.index("-o") + 1]
+                with open(output, "wb") as handle:
+                    handle.write(b"download")
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+            def cut(cmd, **kwargs):
+                commands["cut"] = cmd
+                with open(cmd[-1], "wb") as handle:
+                    handle.write(b"clip")
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+            with (
+                patch.object(clip_pipeline, "CLIPS_DIR", tmp),
+                patch.object(clip_pipeline, "_run_yt_dlp", side_effect=download),
+                patch.object(clip_pipeline, "_compliance_drawtext", return_value=[]),
+                patch.object(clip_pipeline, "_ffmpeg_bin", return_value="ffmpeg"),
+                patch.object(clip_pipeline.subprocess, "run", side_effect=cut),
+                patch.object(clip_pipeline.campaign_compliance, "validate_clip", return_value=([], [])),
+            ):
+                result = clip_pipeline.make_clip(
+                    {"brand": "Test"},
+                    {"video_id": "v1", "title": "Title", "url": "https://example.com/v"},
+                )
+            self.assertIsNotNone(result)
+            download_cmd = commands["download"]
+            self.assertEqual(
+                download_cmd[download_cmd.index("--download-sections") + 1],
+                "*00:00:00-00:02:15",
+            )
+            self.assertIn("height<=1080", download_cmd[download_cmd.index("-f") + 1])
+            cut_cmd = commands["cut"]
+            self.assertEqual(cut_cmd[cut_cmd.index("-crf") + 1], "18")
+            self.assertEqual(cut_cmd[cut_cmd.index("-preset") + 1], "fast")
+            self.assertIn("flags=lanczos", cut_cmd[cut_cmd.index("-vf") + 1])
+        self.assertEqual(
+            clip_pipeline._download_section({"clip_start": "00:01:00", "clip_end": "00:02:00"}),
+            "00:01:00-00:02:00",
+        )
+
+    def test_clip_qa_rejects_one_second_video(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            caption_path = os.path.join(tmp, "caption.txt")
+            with open(caption_path, "w", encoding="utf-8") as handle:
+                handle.write("#ad\nhello")
+            probe = subprocess.CompletedProcess(
+                [],
+                0,
+                stdout=json.dumps({
+                    "streams": [{"width": 1080, "height": 1920, "duration": "1.02"}],
+                    "format": {"duration": "1.02"},
+                }),
+                stderr="",
+            )
+            with patch("campaign_compliance.subprocess.run", return_value=probe):
+                errors, _ = campaign_compliance.validate_clip({}, "clip.mp4", caption_path)
+        self.assertTrue(any("duration" in error for error in errors))
+
+    def test_clip_qa_accepts_full_length_video(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            caption_path = os.path.join(tmp, "caption.txt")
+            with open(caption_path, "w", encoding="utf-8") as handle:
+                handle.write("#ad\nhello")
+            probe = subprocess.CompletedProcess(
+                [],
+                0,
+                stdout=json.dumps({
+                    "streams": [{"width": 1080, "height": 1920, "duration": "60.02"}],
+                    "format": {"duration": "60.02"},
+                }),
+                stderr="",
+            )
+            with patch("campaign_compliance.subprocess.run", return_value=probe):
+                errors, _ = campaign_compliance.validate_clip({}, "clip.mp4", caption_path)
+        self.assertEqual(errors, [])
+
+    def test_invalid_ready_clip_is_skipped_and_retried_without_reposting(self):
+        manifest = [
+            {"campaign": "Brand", "video_id": "bad", "status": "ready_to_post"},
+            {"campaign": "Brand", "video_id": "good", "status": "ready_to_post"},
+            {"campaign": "Brand", "video_id": "posted", "status": "posted"},
+        ]
+        videos = [
+            {"campaign": "Brand", "video_id": video_id, "title": video_id, "url": "https://example.com/v"}
+            for video_id in ("bad", "good", "posted")
+        ]
+        with (
+            patch.object(clip_pipeline, "_load_manifest", return_value=manifest),
+            patch.object(
+                clip_pipeline,
+                "_clip_entry_errors",
+                side_effect=lambda entry: ["duration"] if entry["video_id"] == "bad" else [],
+            ),
+            patch.object(clip_pipeline, "_recent_failures", return_value=set()),
+            patch("campaign_radar.eligible_joined_campaigns", return_value=[{"brand": "Brand"}]),
+            patch("source_capture.ready_videos", return_value=videos),
+        ):
+            targets = clip_pipeline.targets()
+            ready = clip_pipeline.ready_clips()
+        self.assertEqual([target["video"]["video_id"] for target in targets], ["bad"])
+        self.assertEqual([clip["video_id"] for clip in ready], ["good"])
 
     def test_recent_instagram_failure_skips_until_cooldown(self):
         source = "https://www.instagram.com/test.user"

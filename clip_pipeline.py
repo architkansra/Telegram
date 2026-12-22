@@ -1,7 +1,7 @@
 """CLIP PIPELINE — Part C ka engine.
 
 Joined campaigns ke ready source videos se clips banata hai:
-  yt-dlp (partial download, 30s-2min section) → ffmpeg center-crop 9:16 →
+  yt-dlp (partial download, 0s-2min default section) → ffmpeg center-crop 9:16 →
   drafts/clips/<campaign>/<video_id>.mp4 + caption file (#ad disclosure).
 
 Har (campaign, video) pair sirf EK baar banta hai (manifest me tracked).
@@ -104,6 +104,12 @@ def _run_yt_dlp(dl_cmd: list[str]):
     return subprocess.run(fallback_cmd, capture_output=True, text=True, timeout=300)
 
 
+def _download_section(video: dict) -> str:
+    start = video.get("clip_start") or "00:00:00"
+    end = video.get("clip_end") or "00:02:15"
+    return f"{start}-{end}"
+
+
 def _ffmpeg_bin() -> str:
     found = shutil.which("ffmpeg")
     if found:
@@ -158,6 +164,17 @@ def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (text or "campaign").lower()).strip("-")[:40] or "campaign"
 
 
+def _clip_entry_errors(entry: dict) -> list[str]:
+    out = entry.get("out") or ""
+    caption = entry.get("caption") or ""
+    if not out or not os.path.exists(out):
+        return ["clip file missing"]
+    if not caption or not os.path.exists(caption):
+        return ["caption file missing"]
+    errors, _ = campaign_compliance.validate_clip(entry, out, caption)
+    return errors
+
+
 def targets() -> list[dict]:
     """(campaign, ready-video) jodi — clip abhi tak nahi bani."""
     try:
@@ -169,8 +186,12 @@ def targets() -> list[dict]:
     except Exception:
         return []
     manifest_entries = _load_manifest()
-    manifest = {(m.get("campaign"), m.get("video_id")) for m in manifest_entries}
-    manifest_video_ids = {m.get("video_id") for m in manifest_entries if m.get("status") in ("ready_to_post", "posted")}
+    valid_entries = [
+        m for m in manifest_entries
+        if m.get("status") != "ready_to_post" or not _clip_entry_errors(m)
+    ]
+    manifest = {(m.get("campaign"), m.get("video_id")) for m in valid_entries}
+    manifest_video_ids = {m.get("video_id") for m in valid_entries if m.get("status") in ("ready_to_post", "posted")}
     failed = _recent_failures()
     joined_brands = {j.get("brand", "").lower(): j for j in joined}
     out = []
@@ -219,7 +240,9 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
     out_path = os.path.join(out_dir, f"{vid}.mp4")
     caption_path = os.path.join(out_dir, f"{vid}.txt")
     if os.path.exists(out_path) and os.path.exists(caption_path):
-        return {"out": out_path, "caption": caption_path, "cached": True}
+        cached_errors, _ = campaign_compliance.validate_clip(campaign, out_path, caption_path)
+        if not cached_errors:
+            return {"out": out_path, "caption": caption_path, "cached": True}
     title = video.get("title") or vid
     import re as _re
 
@@ -249,11 +272,11 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
     with open(caption_path, "w", encoding="utf-8") as handle:
         handle.write(caption)
     tmp = os.path.join(tempfile.gettempdir(), f"dl_{vid}.mp4")
-    section = f"{video.get('clip_start') or '00:00:30'}-{video.get('clip_end') or '00:02:15'}"
+    section = _download_section(video)
     dl_cmd = [
         "yt-dlp",
         "-f",
-        "best[height<=720][ext=mp4]/best[height<=720]/best",
+        "best[height<=1080][ext=mp4]/best[height<=1080]/best",
         "--download-sections",
         f"*{section}",
         "--force-keyframes-at-cuts",
@@ -292,7 +315,7 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
             _discover_skill_help("yt-dlp download fail", campaign, video, _team_retry)
             return None
         tmp = actual
-    base_filter = "crop='min(iw,ih*9/16)':'min(ih,iw*16/9)',scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2"
+    base_filter = "crop='min(iw,ih*9/16)':'min(ih,iw*16/9)',scale=1080:1920:force_original_aspect_ratio=decrease:flags=lanczos,pad=1080:1920:(ow-iw)/2:(oh-ih)/2"
     drawtext = _compliance_drawtext(campaign, video)
     video_filter = base_filter + ("," + ",".join(drawtext) if drawtext else "")
     cut_cmd = [
@@ -307,9 +330,9 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
         "-c:v",
         "libx264",
         "-preset",
-        "veryfast",
+        "fast",
         "-crf",
-        "26",
+        "18",
         "-c:a",
         "aac",
         "-b:a",
@@ -351,7 +374,7 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
 def ready_clips(limit: int = 10) -> list[dict]:
     out = []
     for m in reversed(_load_manifest()):
-        if m.get("status") == "ready_to_post":
+        if m.get("status") == "ready_to_post" and not _clip_entry_errors(m):
             out.append(m)
             if len(out) >= limit:
                 break
