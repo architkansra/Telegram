@@ -1,55 +1,105 @@
 # Agent pipelines
 
-# Agent Pipelines I Actually Trust in Production
+# How I Build Agent Pipelines That Don't Fall Apart
 
-I built my first agent pipeline because I was tired of one giant prompt that did everything and failed silently. Six agents, one shared context store, and a queue in front. It took me three weekends to get it stable, and most of that work was not the AI part. It was the plumbing. Here is what I kept.
+I build agent pipelines for boring operational work: triage, extraction, routing, and follow-up drafting. The useful ones are not “one giant prompt with tools.” They are small chains of specialized steps where each step has a narrow job, a strict output shape, and a clear failure path.
 
-## What I Mean by a Pipeline
+My default shape is six stages:
 
-An agent pipeline is a sequence of small, specialized agents where the output of one becomes the input of the next, with a deterministic orchestrator in between. Not a single agent "thinking harder." Each agent has one job, a strict output schema, and a retry policy. The orchestrator decides routing, retries, and when to stop. Models can be swapped per stage.
+1. Intake and normalization
+2. Classification or routing
+3. Retrieval or tool use
+4. Drafting or transformation
+5. Verification
+6. Escalation or delivery
 
-I run mine with LangGraph for state and routing, Pydantic for schemas, Redis for the task queue, and Postgres for run logs. I have used CrewAI and AutoGen on smaller projects; LangGraph won once I needed branching and human-in-the-loop steps.
+That is enough structure for most business workflows. Beyond six stages, I usually find duplicated reasoning, hidden latency, and a pipeline that is harder to debug than the problem it solves.
 
-## The Shape That Survived
+## A Concrete Example: Support Ticket Triage
 
-My current production pipeline has five stages:
+Imagine a pipeline that reads a new support ticket, classifies urgency, finds relevant policy text, drafts a response, and decides whether a human should review it.
 
-1. **Intake agent** — classifies the request into one of nine categories and extracts entities. Small model, fast. Outputs JSON only.
-2. **Planner agent** — given the category and entities, produces a numbered plan with a tool budget (max calls, max tokens).
-3. **Executor agent** — runs the plan, calling tools. Runs in a loop capped at 8 iterations.
-4. **Critic agent** — checks the executor output against the original request and a rubric. Returns pass or a list of specific defects.
-5. **Formatter agent** — turns the approved result into the final artifact (markdown, JSON, email draft).
+### Stage 1: Intake
 
-Between each stage, the orchestrator validates the schema. If validation fails twice, the run goes to a dead-letter queue and a human reviews it. That single rule removed most of my "mystery failures."
+I normalize the input before any model sees it. That means trimming whitespace, stripping signatures, removing quoted email chains, and hashing the cleaned body for deduplication.
 
-## Numbers That Matter to Me
+Output schema:
 
-- Median end-to-end run: 14 seconds
-- P95: 47 seconds
-- Tool calls per run, median: 3, cap: 8
-- Cost per run: roughly $0.04 with a mix of a cheap model for intake/formatting and a stronger one for planning/execution
-- Failure rate after schema validation and retries: under 2%, down from about 19% with the single-prompt version
+```json
+{
+  "ticket_id": "string",
+  "subject": "string",
+  "body_clean": "string",
+  "customer_tier": "free | pro | enterprise",
+  "attachments_count": "integer"
+}
+```
 
-The cost drop surprised me. Splitting the work let me use a small model for two stages, and the critic caught enough errors that I stopped over-engineering the executor prompt.
+I keep this stage deterministic. No model here.
 
-## The Details That Actually Mattered
+### Stage 2: Classifier
 
-**Idempotency keys.** Every run gets a key derived from the request hash plus a version string. If the same request arrives twice, the second one returns the cached result instead of re-running. This alone cut duplicate work by about 30% on my workload.
+The classifier gets only the cleaned subject and body. It returns one of four labels:
 
-**Bounded context.** Each stage gets only what it needs. The executor never sees the full conversation history, just the plan and the tool outputs. Smaller context windows meant fewer hallucinations and cheaper calls.
+- `billing`
+- `technical`
+- `account_access`
+- `other`
 
-**Explicit tool budgets.** The planner sets `max_tool_calls: 5` and the executor enforces it. Before this, an agent would happily loop 20 times calling the same search tool. Budgets are a safety feature, not just a cost feature.
+I also ask for a confidence score from 0.0 to 1.0. If confidence is below 0.75, the pipeline routes to `other` and flags the ticket for human review.
 
-**Deterministic routing.** The orchestrator, not an LLM, decides which agent runs next. LLMs are bad at state machines. I learned this the expensive way.
+I use a short prompt with three examples per label. More examples usually helped less than better examples. My eval set has 150 labeled tickets, and I want at least 92% accuracy before I trust the classifier in production.
 
-**Structured outputs everywhere.** Every agent returns JSON conforming to a Pydantic model. If it does not parse, retry once with the error appended, then fail. No free-text handoffs.
+### Stage 3: Retrieval
 
-## The Honest Limitation
+For `billing` and `account_access`, I retrieve policy snippets from a vector store. For `technical`, I retrieve from a troubleshooting knowledge base. I limit retrieval to five chunks and reject chunks below a similarity threshold of 0.72.
 
-Here is the trade-off I cannot engineer away: pipelines compound latency. Five sequential stages means five sequential LLM calls minimum, and the executor loop adds more. For anything needing a response under about 5 seconds, this architecture is the wrong choice. I have a separate fast path — a single agent with two tools — for those cases, and I accept the higher error rate there.
+This stage is where many pipelines waste money. I do not retrieve for every ticket. If the classifier says `other`, I skip retrieval and go straight to escalation.
 
-Also, debugging is harder than with a single prompt. A bad final output could be the planner's plan, the executor's tool use, the critic's missed defect, or the formatter mangling a good result. I now log every stage's input and output with the run ID, and I built a small replay tool that re-runs one stage against saved inputs. Without that, I would have abandoned the whole approach.
+### Stage 4: Draft
 
-## If You Are Starting
+The draft step receives:
 
-Start with two agents, not five: one that does the work, one that checks it. Add stages only when you can name the failure mode the new stage prevents. Measure cost and failure rate from day one, and keep a dead-letter queue. The pipeline is only worth it if the numbers improve. Mine did, but it took longer than I expected, and most of the value came from boring parts: schemas, retries, and logs.
+- original ticket
+- classification label
+- confidence
+- retrieved snippets
+- customer tier
+
+It produces a reply draft, not a final answer. I force JSON output:
+
+```json
+{
+  "reply_draft": "string",
+  "needs_human_review": "boolean",
+  "review_reason": "string | null",
+  "cited_chunk_ids": ["string"]
+}
+```
+
+The draft model is instructed to cite only retrieved chunk IDs. If it cites something not in the retrieved set, the verifier fails the run.
+
+### Stage 5: Verifier
+
+The verifier checks four things:
+
+1. Required fields exist and match the schema.
+2. The draft does not promise refunds, credits, or account changes unless the retrieved snippets explicitly support it.
+3. The tone is neutral and contains no internal system language.
+4. Every cited chunk ID exists in the retrieved set.
+
+I run the verifier as a separate model call with a checklist-style prompt. It returns `pass`, `fail`, or `needs_review`, plus a one-sentence reason.
+
+If the verifier fails, I retry the draft once with the verifier’s reason appended. After one retry, I stop and escalate.
+
+### Stage 6: Escalation or Delivery
+
+If `needs_human_review` is true, or the verifier fails twice, the ticket goes to a human queue with the draft attached as a suggestion. Otherwise, the draft is posted as a pending reply for an agent to send.
+
+## Guardrails That Actually Matter
+
+These are the guardrails I add before I worry about clever prompting:
+
+- **Schema validation on every model output.** I validate with Pydantic or JSON Schema. If parsing fails, I retry once, then escalate.
+- **Idempotency keys.** Every run gets a deterministic key based on ticket ID and pipeline version. If the same key runs twice, the second run returns the stored result.
+- **Timeouts per stage.** I set a 10-second timeout for retrieval and 2
