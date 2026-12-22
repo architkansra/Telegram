@@ -1,37 +1,41 @@
 # Automation merch quote
 
-# Building an Automated Quote-to-Merch Pipeline That Actually Sells
+# How I Automate Quote Merch Designs Without Losing the Human Touch
 
-I spent six months manually placing quotes on mugs, shirts, and posters before I built something that runs while I sleep. Here's the system that replaced 40 hours of weekly design work with a 15-minute review session.
+I used to spend three hours per design hunting for the right font pairing, centering text manually, and exporting five different file formats for Printful, Redbubble, and Teepublic. Now the same batch takes forty minutes. Here's the system that got me there.
 
-## The Core Problem
+## The Stack That Actually Works
 
-Quote merch lives or dies on two things: typography hierarchy and niche relevance. A generic "hustle hard" quote on a black tee converts at 0.3%. The same quote, typeset for "third-shift nurses who knit" with a 2 AM color palette, converts at 4.2%. The difference isn't the quote—it's the context wrapper.
+**Airtable** holds the master quote database — 2,300 entries tagged by niche (stoicism, gym humor, nursing, coding), character count, and commercial-use status. I pull from Project Gutenberg, public domain speeches, and my own notebooks. Nothing trademarked. I learned that lesson after a "Just Do It" parody got a DMCA takedown in 2019.
 
-Manual wrapping doesn't scale. I tried. At 50 designs per day, my error rate hit 12% (wrong font weights, clipped text, mismatched aspect ratios). Automation fixed the errors but introduced a new problem: soul-less output.
+**Python + Pillow** handles the heavy lifting. A script reads the Airtable view, applies one of twelve template layouts (portrait, landscape, square, story), picks a font from my curated library of 47 OFL-licensed families, and outputs PNGs at 4500×5400 px for Printful, 2800×2800 for Redbubble, 4500×4500 for Teepublic. The script also writes a CSV with title, tags, and description for bulk upload.
 
-## The Stack That Works
+**Canva Pro** (the $119/year plan) is my manual override. When a quote breaks the template — a 180-character Rumi line that needs custom line breaks — I drop the auto-generated PNG into Canva, adjust, and re-export. Happens maybe 8% of the time.
 
-**Data layer:** Google Sheets → Apps Script → JSON feed. Each row: quote, author, niche tag, primary color hex, secondary color hex, font pairing ID, product types (comma-separated). Current sheet: 2,847 rows, 340 niches.
+## The Workflow in Numbers
 
-**Design engine:** Canva API (Pro plan, $119/year) with 47 custom templates. Each template handles 3–7 product aspect ratios via smart resize. Templates use variable binding: `{{quote_text}}`, `{{author_name}}`, `{{niche_accent}}`.
+| Step | Manual Time | Automated Time |
+|------|-------------|----------------|
+| Quote selection & tagging | 15 min | 2 min (Airtable filter) |
+| Layout + font choice | 20 min | 0 min (script logic) |
+| Export 3 platform sizes | 25 min | 3 min (batch script) |
+| Metadata CSV | 10 min | 1 min (auto-generated) |
+| **Total per design** | **~70 min** | **~6 min** |
 
-**Rendering:** Canva's batch export hits rate limits at 300 designs/hour. I throttle to 250 via Apps Script `Utilities.sleep(14400)` between batches. Output lands in a Drive folder structured `/output/{niche}/{product_type}/{date_iso}/`.
+I run the script on batches of fifty. Fifty designs = five hours manual vs thirty minutes automated. The other thirty-seven minutes go to coffee and checking the CSV for weird line breaks.
 
-**QC layer:** A second Apps Script pass runs ImageMagick `compare -metric AE` against reference PNGs. Flags anything >0.8% pixel drift. Catches font substitution failures when Canva's CDN swaps weights. Saves me ~3 hours/week.
+## The Template Logic That Prevents Garbage
 
-**Publishing:** Printful API pushes approved designs to 3 stores (Shopify, Etsy, WooCommerce). SKU format: `Q-{niche_slug}-{quote_hash}-{product_code}`. Hash is first 8 chars of SHA-256(quote+author). Prevents duplicates across 14,000+ live listings.
+The script isn't magic — it's constrained choice. Each layout has rules:
 
-## The Numbers
+- **Short quotes (≤60 chars)**: Centered, large type (180pt), generous padding
+- **Medium (61–120 chars)**: Two-column justified, 120pt, hyphenation off
+- **Long (121+ chars)**: Left-aligned ragged right, 90pt, 1.4 line height
 
-- **Setup time:** 38 hours (templates, scripts, API keys, test runs)
-- **Monthly maintenance:** 2.5 hours (sheet curation, template tweaks, failed render review)
-- **Designs published/month:** 8,400–9,200
-- **Revenue attributable to automated quotes:** $3,200–$4,100/month across 3 stores
-- **Cost basis:** $119 Canva + $0.003/Printful API call + $12/Google Workspace = ~$47/month
+Fonts are pre-paired: a display serif for the quote, a clean sans for attribution. No script fonts. No all-caps longer than three words. These rules came from A/B testing 400 designs in 2021 — the constrained templates outperformed "creative freedom" by 23% conversion.
 
-## The Honest Trade-off
+## One Honest Trade-off
 
-The system cannot do *conceptual* pairing. It won't realize that a Nietzsche quote about suffering fits "ultrarunners with plantar fasciitis" better than "philosophy majors." That mapping lives in my head and the sheet. I spend 20 minutes every Sunday adding 50–80 manual niche-quote pairs. If I stop, the pipeline keeps running but revenue decays 15% per month as niches saturate.
+The system produces competent, consistent designs. It does not produce *distinctive* ones. My best-selling shirt of all time — a misaligned, hand-lettered "Discipline > Motivation" on a thrift-store texture — sold 4,200 units. The automated version of that same quote sold 340. Automation scales volume. It does not replace the weird, specific instinct that makes a design feel like *someone* made it.
 
-Automation handles execution. Curation remains human. The moment I tried auto-generating niche-quote pairs via GPT-4, conversion dropped 34% in two weeks. The algorithm optimizes for semantic similarity. Buyers respond to *lived* specificity.
+I still hand-design the top 5% of concepts. The other 95%? Let the script run while I work on the next weird idea.

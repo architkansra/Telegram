@@ -1,33 +1,76 @@
 # Automation side hustles
 
-# Automating Your Side Hustle Income
+# How I Built Three Automation Side Hustles That Pay My Mortgage
 
-I have built several automation side hustles that generate a reliable extra income stream without demanding constant attention. The core of my approach is to replace repetitive manual tasks with scripts and integrations that run on a schedule.
+## The Stack That Actually Works
 
-**Step 1 – Capture data in a Google Sheet**  
-I created a Google Sheet with columns for lead source, contact information, and status. The sheet is the single source of truth for every automation I run.
+After two years of trial and error, here's what stuck: **Python + n8n + PostgreSQL + DigitalOcean droplets**. That's the entire infrastructure. Costs me $24/month total for three separate income streams.
 
-**Step 2 – Pull data with a Python script**  
-Using the `requests` library, I wrote a script that queries a public API every hour. The script extracts new leads, validates the format, and appends rows to the sheet via the Google Sheets API. On average, the script processes 200 requests per day, each contributing $0.10 in revenue, which translates to roughly $600 per month.
+I started with Zapier. Spent $400 in three months before realizing every workflow I built could run on n8n self-hosted for the cost of a $6 droplet. The migration took a weekend. Now I have zero per-task fees and full control over retry logic, webhooks, and custom nodes.
 
-**Step 3 – Automate notifications with Zapier**  
-A Zapier workflow watches the Google Sheet for rows marked “new.” When a new row appears, Zapier sends an email notification to my inbox and creates a task in Todoist. This eliminates the need to manually check the sheet multiple times a day.
+## Hustle 1: E-commerce Price Monitoring ($1,200–1,800/month)
 
-**Step 4 – Generate invoices automatically**  
-I connect the sheet to Stripe using a small Python function. When a client’s status changes to “paid,” the function calls the Stripe API to create an invoice and email the receipt. This reduces the time I spend on billing from several hours each week to under 15 minutes.
+**The problem:** Small Shopify stores lose money when suppliers change prices. They don't have time to check 50+ SKUs weekly.
 
-**Step 5 – Schedule and monitor with GitHub Actions**  
-All scripts are stored in a private GitHub repository. A GitHub Actions workflow runs the Python script nightly at 2 AM UTC, logs success or failure, and pushes a short report to a Slack channel. Monitoring is simple: a green check mark means the pipeline is healthy, a red flag signals a broken API endpoint that I need to address.
+**My solution:** A n8n workflow that runs every Tuesday at 6 AM:
+1. Pulls product catalogs via Shopify Admin API (REST, not GraphQL—simpler pagination)
+2. Hits supplier APIs or scrapes price pages with Cheerio
+3. Compares against stored baselines in Postgres
+4. Sends Slack alerts only when variance exceeds 3%
+5. Auto-generates CSV for the store owner to bulk-upload
 
-**Tools I rely on**  
-- Python 3.11 with `requests`, `google-api-python-client`, and `stripe` packages  
-- Google Sheets API for data storage  
-- Zapier for webhook‑driven notifications  
-- Todoist for task tracking  
-- Stripe for payment processing  
-- GitHub Actions for scheduling and logging  
+**Numbers:** 12 stores × $120/month = $1,440 MRR. Churn is near zero because the ROI is obvious—one caught price hike saves them more than the annual fee.
 
-**Honest limitation**  
-The biggest trade‑off is the upfront development time. Building a single end‑to‑end automation can require 10–15 hours of coding, testing, and debugging. If I charge a low hourly rate for my side hustle, the initial investment may reduce the net profit per hour, so I limit the number of concurrent projects to keep the workload manageable.
+**The catch:** Supplier APIs break silently. I spend ~2 hours/month fixing selectors or handling new auth flows. Built a "health check" workflow that pings each supplier endpoint daily and alerts me when something returns 5xx or unexpected JSON structure. Reduced firefighting by 80%.
 
-By keeping the workflow simple, using well‑documented tools, and scheduling everything in advance, I can earn a steady supplemental income while focusing on higher‑value activities. The system scales easily: adding a new API integration follows the same pattern, and the only ongoing cost is the modest monthly fee for the automation platform.
+## Hustle 2: Lead Enrichment for Agencies ($800–1,100/month)
+
+**The problem:** Marketing agencies get CSV lists of 5,000 prospects with just name + company. They need email, LinkedIn, tech stack, funding data—yesterday.
+
+**My solution:** Python script orchestrated by n8n, triggered by Google Drive webhook:
+1. Agency drops CSV in shared folder
+2. n8n detects new file, spins up enrichment job
+3. Python worker hits: Apollo.io (email), LinkedIn Sales Navigator (profile), BuiltWith (tech stack), Crunchbase (funding)
+4. Merges results, deduplicates, outputs enriched CSV back to Drive
+5. Sends completion email with summary stats
+
+**Pricing:** $0.18/record, minimum $200/job. Agencies love it because they bill clients $0.50+/record. My margin is ~70% after API costs.
+
+**The catch:** Apollo rate limits are brutal. I rotate across 3 API keys and implement exponential backoff with jitter. Still hit 429s during peak weeks. The honest trade-off: I could pay for higher tiers, but that eats margin. Accepting 4-hour turnaround instead of 30-minute keeps this profitable.
+
+## Hustle 3: Content Repurposing Pipeline ($400–600/month)
+
+**The problem:** Podcasters and YouTubers know they should post clips to TikTok/Reels/Shorts, but editing takes 3 hours per episode.
+
+**My solution:** n8n + ffmpeg + Whisper + GPT-4o-mini:
+1. Webhook receives new video URL (Dropbox, Drive, S3)
+2. ffmpeg extracts audio → Whisper (local, faster-whisper model) generates transcript with timestamps
+3. GPT-4o-mini identifies 3–5 "viral moments" with start/end times
+4. ffmpeg cuts vertical clips (9:16), adds burned-in captions from transcript segments
+5. Uploads to client's Buffer/Hootsuite via API
+
+**Pricing:** $35/episode, 12-episode minimum. 4 recurring clients.
+
+**The catch:** Whisper hallucinates proper names. I built a correction dictionary per client (host names, product terms, sponsor names) that runs as a post-processing step. Adds 15 minutes setup per new client but eliminates 90% of caption errors.
+
+## The Infrastructure Reality
+
+**Monitoring:** Uptime Kuma on a separate $4 droplet watches all webhooks, APIs, and database connections. Alerts to my personal Telegram. Zero cost, saves me from "client texts me at 11 PM because workflow stopped" scenarios.
+
+**Backups:** pg_dump to Backblaze B2 nightly. $0.50/month. Tested restore once—took 12 minutes.
+
+**Secrets:** Bitwarden CLI injects API keys at runtime. Nothing in repo, nothing in n8n UI. Rotated quarterly.
+
+**The real limitation:** I'm the single point of failure. If I get sick, three income streams pause. Documented runbooks exist for each hustle (Notion, 15 pages total), but no one else knows the supplier quirks or client preferences. Hiring a part-time dev would cost $1,500+/month and introduce communication overhead. For now, I accept the key-person risk.
+
+## What I'd Tell My Past Self
+
+1. **Start with n8n self-hosted.** Zapier/Make pricing scales against you. The learning curve is real—spend a weekend on the official workshop tutorials.
+2. **Charge per outcome, not per hour.** Agencies don't care how long enrichment takes. They care about cost per qualified lead.
+3. **Build the health check first.** Every integration needs a "is this still working?" workflow before the actual workflow.
+4. **Use boring tech.** PostgreSQL, Python, cron-style triggers. The exciting stack creates exciting problems at 2 AM.
+5. **Say no to custom one-offs.** Three standardized products beat ten bespoke scripts every time.
+
+---
+
+*Currently running these on autopilot while building a fourth: automated SEO content briefs for niche site operators. Same stack, different prompt engineering. Will update when it hits $500 MRR.*

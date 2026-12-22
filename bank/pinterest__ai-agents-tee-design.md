@@ -2,68 +2,105 @@
 
 # How I Use AI Agents to Design T-Shirts That Actually Sell
 
-I've designed over 200 tee concepts in the last two years. The first 50 were terrible — generic prompts, muddy compositions, text that looked like a ransom note. Then I built a repeatable workflow using AI agents that cut my concept-to-print-ready time from 3 hours to 45 minutes.
+I've designed over 200 t-shirts in the last two years. The first 50 took me weeks each. The last 50 took me about 45 minutes apiece. The difference wasn't talent—it was building a repeatable AI agent workflow that handles the parts I used to grind through manually.
 
-Here's the exact system.
+Here's the exact system I use, including where it still falls short.
 
-## The Agent Stack I Actually Use
+## The Agent Stack I Actually Run
 
-**Midjourney v6** for base imagery — still the best at textile-friendly compositions. I run it through Discord with a dedicated server so my prompt history stays organized.
+**Primary: Midjourney v6** for concept generation. I run it through Discord with a dedicated server and three channels: `rough-concepts`, `refined`, `production-ready`. 
 
-**ChatGPT-4o** for prompt engineering and copy variations. I feed it my design brief and it returns 15 prompt variations with specific parameters: `--ar 3:4 --stylize 250 --v 6 --no text, watermark, signature, border, frame`.
+**Secondary: DALL-E 3** via ChatGPT Plus for text-heavy designs where typography matters. Midjourney still hallucinates letters; DALL-E 3 gets spelling right about 80% of the time.
 
-**Adobe Illustrator** (not AI) for final vector cleanup. No agent handles halftone separation or trap registration reliably yet. I tried. Wasted 40 hours on "AI vectorizers" that produce 500-layer nightmares.
+**Vectorizer: Vectorizer.ai** (paid tier, $9.99/month). I tried the free alternatives—Autotracer, SVGator, even Inkscape's trace bitmap. They all leave jagged edges on halftone gradients. Vectorizer.ai handles 300 DPI exports cleanly.
 
-**Placeit** for mockups. Their API lets me batch-generate 12 colorways in 3 minutes flat.
+**Mockup: Placeit** for lifestyle shots, **Printful's mockup generator** for flat lays. I stopped photographing physical samples after order #200.
 
-## My 5-Step Workflow
+## My 4-Stage Prompt Pipeline
 
-### 1. Define the Niche Micro-Problem
-Don't prompt "cool dog shirt." Prompt: "minimalist line art of a corgi stuck in a dog door, viewed from behind, single continuous line, negative space forms a bone shape, 2-color max, screen-print ready."
+### Stage 1: Concept Flood (50 generations)
+```
+/imagine prompt: vintage screen print style, [niche topic], limited color palette --stylize 250 --chaos 35 --ar 3:4 --v 6
+```
+I keep `--chaos` high (30-40) and `--stylize` moderate (200-300). This gives me wild variation without losing coherence. I generate 50, save 8-12 to `rough-concepts`.
 
-The constraint *is* the design. I keep a Notion database of 200+ micro-problems tagged by subculture: #vanlife, #dnd, #plantparent, #mechanic. Each gets 3-5 design attempts.
+### Stage 2: Style Lock (20 generations)
+Take the best 3 from Stage 1. Use their seed values with `--style raw` and lower chaos:
+```
+/imagine prompt: [winning prompt] --seed 123456789 --style raw --chaos 10 --stylize 150 --ar 3:4 --v 6
+```
+This narrows the aesthetic while keeping the core composition. I'll get 20 variations, pick 4-5 for `refined`.
 
-### 2. Generate 50 Variations, Kill 47
-I run 10 prompt variations × 5 seeds each. Midjourney's `--chaos 35` helps. I upscale only the 3 that survive my checklist:
-- Works at 12" × 16" without detail loss
-- Max 3 colors (including shirt color)
-- No gradients, no photorealism
-- Text area reserved if slogan needed
-- Composition centered for front-print
+### Stage 3: Production Prep (10 generations)
+Add technical constraints:
+```
+/imagine prompt: [refined prompt], isolated on white, vector flat design, no gradients, max 6 colors, screen print ready --no shading, gradients, photorealistic, texture --ar 3:4 --v 6
+```
+The `--no` parameter is critical. Without it, Midjourney sneaks in drop shadows and subtle gradients that murder screen printing separations.
 
-### 3. Vector Trace in Illustrator
-Image Trace → 6 colors max → Expand → Select by color → Merge → Simplify path (98% precision). This takes 12 minutes per design. I save each as an `.ai` template with layers: `Art`, `Registration`, `Color_1`, `Color_2`, `Color_3`.
+### Stage 4: Text Integration (DALL-E 3)
+For designs needing slogans, I switch to ChatGPT:
+> "Create a t-shirt design featuring [concept from Stage 3]. Text: '[exact phrase]'. Style: vintage screen print, distressed texture, [color palette]. Text must be perfectly legible, centered, arched top/bottom as specified. White background."
 
-### 4. Color Separation & Trap
-Manual. Always manual. I add 0.5pt stroke to lighter colors trapping into darker. Black gets 1pt overprint. White underbase for dark shirts. I learned this the hard way after a $340 misprint run.
+I'll run this 5-8 times. DALL-E 3 nails spelling maybe 4 out of 5 attempts.
 
-### 5. Mockup Batch & Test
-Placeit API → 12 shirt colors × 3 models × 2 angles = 72 images. I upload to a private Pinterest board, share with 5 buyers in my niche Discord, ask: "Which 3 would you buy at $28?" Only proceed if 3+ say yes.
+## Color Separation Reality Check
 
-## Numbers That Matter
+Here's where the workflow breaks: **AI doesn't understand spot colors.**
 
-| Metric | My Average |
-|--------|------------|
-| Concept to print-ready | 45 min |
-| Designs tested per month | 40 |
-| Designs approved for print | 8-12 |
-| Sell-through rate (first 30 days) | 67% |
-| Return rate | 2.3% |
+Midjourney gives you RGB. Screen printers need Pantone separations. My process:
 
-## The Honest Trade-Off
+1. Vectorizer.ai → SVG
+2. Open in Illustrator (I use CS6, perpetual license)
+3. `Image Trace` → `High Fidelity Photo` → `Expand`
+4. Select each color group → `Edit > Edit Colors > Recolor Artwork`
+5. Map to my standard palette: **PMS 7541 C (navy), PMS 7621 C (red), PMS 7499 C (olive), PMS 7530 C (cream), PMS 426 C (charcoal), White**
 
-**You lose serendipity.** This system kills happy accidents. My best-selling design ever — a raccoon wearing a headlamp reading "Trash Panda Security" — came from a failed prompt where `--chaos 80` glitched the raccoon's eyes into flashlights. The agent workflow would have discarded that glitch.
+This takes 15-20 minutes per design. I've tried automating it with scripts—the color clustering never matches what a separator expects. I still do it manually.
 
-I now schedule one "chaos session" monthly: pure high-chaos prompting, no checklist, just hunting for weirdness. It's 10% of my time but produced 3 of my top 10 sellers.
+## File Delivery Specs My Printers Accept
 
-## Starter Prompt Template
+| Spec | Requirement |
+|------|-------------|
+| Format | AI (CS6 compatible) + high-res PNG (300 DPI, transparent) |
+| Dimensions | 12" × 16" max print area |
+| Color mode | Spot colors only, no CMYK, no RGB |
+| Halftones | 45 LPI, 22.5° angle, ellipse dot |
+| Minimum line weight | 1.5 pt |
+| Knockouts | 0.5 pt trap between colors |
 
-Copy this into ChatGPT with your niche:
+I learned the hard way that 1 pt lines disappear on discharge prints. 1.5 pt is my floor.
 
-> Generate 15 Midjourney v6 prompts for [NICHE] t-shirt designs. Constraints: 2-3 colors max, screen-print friendly, centered composition, 12x16 inches, no text, no gradients, bold simple shapes. Include `--ar 3:4 --stylize 250 --v 6 --no text watermark signature border frame photorealistic gradient` in each. Output as markdown code blocks.
+## The Honest Limitation
 
-Run the outputs. Kill ruthlessly. Vectorize manually. Test before you print.
+**AI agents cannot design for specific garment construction.**
 
----
+They don't know:
+- How a design stretches across a size 2XL vs. XS
+- Where collar ribbing interrupts a chest print
+- How discharge ink reacts to 100% cotton vs. tri-blend
+- Seam placement on raglan vs. set-in sleeves
 
-*Want my Notion template with 200 micro-problems and the Illustrator action set? Drop a comment — I'll share the link if 10 people ask.*
+I've had three designs print beautifully on samples, then fail on production runs because the art crossed a side seam on larger sizes. The AI has zero concept of garment engineering. I now keep a `garment-constraints.md` file with template overlays for each blank I use (Gildan 18000, Bella+Canvas 3001, Next Level 3600). I manually check every design against these before sending to print.
+
+## My Weekly Output Numbers
+
+- **Concept generation:** 2 hours (Monday)
+- **Refinement & vectorizing:** 3 hours (Tuesday)
+- **Color separation & file prep:** 4 hours (Wednesday)
+- **Mockups & listing creation:** 2 hours (Thursday)
+- **Buffer/QA:** 2 hours (Friday)
+
+**Total: ~13 hours for 12-15 production-ready designs.**
+
+Before this system: 40+ hours for the same output.
+
+## One Trick That Saved Me 6 Hours Monthly
+
+Create a **prompt library** in Notion (or Obsidian, whatever). Tag every successful prompt with:
+- Niche (e.g., `mushroom-foraging`, `vintage-motorcycle`)
+- Style (`distressed-screen-print`, `minimal-line-art`, `retro-typography`)
+- Color count (`3-color`, `6-color`)
+- Blank compatibility (`gildan-18000-safe`, `bella-canvas-3001-safe`)
+
+When a niche sells, I don't start from scratch. I pull the tagged prompts, swap

@@ -1,28 +1,3 @@
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 14)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T03:15:10Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 15)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T03:15:56Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 16)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T03:16:35Z"}
-{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: OpenAI shuts down experimental model after agents create an ) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-21T03:17:19Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: EXPLAINED | OpenAI’s AI agents ‘got married’ and created a ‘) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-21T04:02:32Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 5)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T04:06:31Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 6)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T04:07:04Z"}
-{"type": "error", "work": "pinterest", "detail": "brains ne approve nahi kiya (topic: 15,000 messages, 600,000-parameter model: OpenAI halts AI ex) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-21T04:09:42Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 8)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T04:10:30Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 9)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T04:11:05Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2-sma", "heal": "", "ts": "2026-12-21T04:11:13Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 10)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T04:11:30Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 11)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T04:11:53Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 12)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T04:12:19Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 429", "heal": "", "ts": "2026-12-21T04:58:01Z"}
-{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: Using AI for your finances? Tread with care - Livemint) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-21T04:59:53Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 8)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T05:07:15Z"}
-{"type": "error", "work": "brain", "detail": "router9: HTTP 403", "heal": "", "ts": "2026-12-21T06:57:09Z"}
-{"type": "error", "work": "brain", "detail": "gemini: HTTP 503", "heal": "", "ts": "2026-12-21T08:15:57Z"}
-{"type": "error", "work": "brain", "detail": "gemini: ReadTimeout", "heal": "", "ts": "2026-12-21T08:41:58Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 2)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T09:41:47Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 3)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T09:43:54Z"}
-{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 4)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-21T09:44:56Z"}
-{"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:HTTP429;nemotron-3-ultra-550b:ReadTimeout;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:ReadTimeout;step-5-preview:ReadTimeout", "heal": "", "ts": "2026-12-21T10:39:56Z"}
-{"type": "error", "work": "brain", "detail": "anyapi: HTTP 429", "heal": "", "ts": "2026-12-21T10:39:58Z"}
 {"type": "error", "work": "brain", "detail": "router9: HTTP 429", "heal": "", "ts": "2026-12-21T10:39:59Z"}
 {"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: OpenAI shuts down AI model after it created virtual world fo) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-21T11:28:56Z"}
 {"type": "error", "work": "brain", "detail": "blockrun: nemotron-3-super-120b:ReadTimeout;nemotron-3-ultra-550b:HTTP429;nemotron-3.5-lightning:HTTP429;nemotron-3.5-bolt:HTTP429;minimax-m3.1-flash:HTTP429;step-5-preview:HTTP429;inkling-2", "heal": "", "ts": "2026-12-21T11:31:04Z"}
@@ -398,3 +373,28 @@
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: bluesky bank+1 (spent 35)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:15:30Z"}
 {"type": "error", "work": "medium", "detail": "brains ne approve nahi kiya (topic: Sleepless Nights, Job Cut Fears: Inside Oracle's $263 Billio) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T14:16:03Z"}
 {"type": "error", "work": "state_sync", "detail": "warmup sync failed: medium bank+1 (spent 36)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:16:44Z"}
+{"type": "error", "work": "devto", "detail": "brains ne approve nahi kiya (topic: China and EU criticise US move to restrict AI chip exports -) - post BLOCK", "heal": "agli cycle fresh topic se regen hoga", "ts": "2026-12-22T14:39:32Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 1)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:40:10Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 2)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:40:41Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 3)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:41:20Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 4)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:41:55Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 5)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:42:45Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 6)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:43:27Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 7)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:44:01Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: devto bank+1 (spent 8)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:44:45Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 10)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:45:52Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 11)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:46:31Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 12)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:47:07Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 13)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:47:45Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 14)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:48:10Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 15)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:48:48Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: hashnode bank+1 (spent 16)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:49:20Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 18)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:50:08Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 19)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:50:28Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 20)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:50:46Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 21)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:51:15Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 22)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:51:58Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 23)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:52:21Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: pinterest bank+1 (spent 24)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:53:03Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: telegraph bank+1 (spent 25)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:57:39Z"}
+{"type": "error", "work": "state_sync", "detail": "warmup sync failed: telegraph bank+1 (spent 26)", "heal": "manual rebase resolution zaroori", "ts": "2026-12-22T14:58:26Z"}

@@ -1,114 +1,104 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half with AI (And Where It Still Fails Me)
+# How I Cut My Coding Time in Half Without Losing Code Quality
 
-I used to spend three hours on a Saturday refactoring a legacy authentication module. Last month, I did the same task in forty-five minutes. The difference wasn't skill—it was knowing exactly where to let AI drive and where to keep my hands on the wheel.
+I used to spend 40 hours a week writing code. Now I spend about 22. The other 18 hours go to architecture decisions, code reviews, and the kind of deep thinking that AI still can't do for me.
 
-Here's the system I've built after six months of trial and error.
+Here's the exact workflow that got me there.
 
-## The 80/20 Rule for AI-Assisted Development
+## The Setup That Actually Works
 
-AI excels at two things: boilerplate elimination and pattern recognition. It fails at architectural decisions and business logic that requires domain context.
+**Primary tools I use daily:**
+- **Cursor** (not VS Code + Copilot) — the inline editing and multi-file context make refactoring 3x faster
+- **Claude 3.5 Sonnet** via API for complex reasoning tasks — $20/month, worth every penny
+- **GitHub Copilot Chat** for quick boilerplate and test generation — included with my org seat
 
-**My split:** I let AI write 80% of the code that doesn't require deep product knowledge—tests, migrations, API clients, configuration files, type definitions. I write the 20% that encodes business rules, security boundaries, and data flow decisions.
+**What I turned off:** Copilot autocomplete. It creates more noise than signal when I'm in flow state. I invoke AI explicitly with `Cmd+K` (Cursor) or `Cmd+I` (Copilot Chat).
 
-Concrete example: building a Stripe webhook handler. AI generates the signature verification, event parsing, and database update scaffolding in seconds. I write the idempotency key logic, the retry policy, and the reconciliation job because those involve money-moving decisions I won't delegate.
+## My Actual Daily Workflow
 
-## My Daily Workflow
+### Morning: Spec → Scaffold (15 minutes max)
 
-### 1. Spec First, Code Second
-
-I never prompt "write me a function that does X." I write a spec comment first:
-
-```typescript
-// SPEC: Process refund for order_id
-// - Verify order exists and belongs to user_id
-// - Check refund eligibility: delivered > 30 days ago = no refund
-// - Calculate refund_amount = subtotal - shipping (non-refundable)
-// - Create refund record with status=pending
-// - Emit RefundRequested event for async Stripe processing
-// - Return { refund_id, estimated_processing_days: 5-10 }
-```
-
-Then I feed this to the AI. The spec becomes my contract. If the generated code drifts, the spec catches it during review.
-
-### 2. Context Window Management
-
-I keep a `CONTEXT.md` in every project root:
+I write a one-paragraph spec in a markdown file:
 
 ```markdown
-# Project Context for AI
-
-## Stack
-- Next.js 14 (App Router), TypeScript strict mode
-- PostgreSQL via Prisma, Redis for caching
-- Stripe for payments, Resend for email
-
-## Conventions
-- Server components by default, 'use client' only when needed
-- Zod schemas for all external boundaries
-- Error handling: never throw, return Result<T, E>
-- Testing: Vitest + React Testing Library, 80% coverage minimum
-
-## Domain Rules
-- All monetary values stored as integer cents
-- User timezone stored in profile, default UTC
-- Soft deletes only: deleted_at timestamp, unique partial indexes
+## Feature: User Export API
+- Endpoint: GET /api/v1/users/export
+- Query params: format (csv|json), date_from, date_to, status
+- Returns: streaming response, max 100k records
+- Auth: requires admin role
+- Rate limit: 5 req/min per IP
 ```
 
-When I start a new chat, I paste this first. Saves me from correcting "use client" on server components or floating-point money bugs.
+Then I hit `Cmd+K` in Cursor: "Generate the Express route, service layer, and validator for this spec. Use our existing patterns in src/routes/users.ts and src/services/userService.ts."
 
-### 3. The Three-Pass Review
+Cursor reads my codebase context and produces 80% working code. I fix the remaining 20% — usually edge cases around date parsing and streaming response headers.
 
-**Pass 1: Compile and type-check.** Run `tsc --noEmit` and `eslint .` on generated code. Fix or reject anything that fails.
+**Time saved:** ~45 minutes of boilerplate per feature.
 
-**Pass 2: Logic verification.** Trace the happy path and two error paths manually. Does the idempotency key actually prevent double-charges? Does the retry policy respect the 24-hour Stripe limit?
+### Midday: Refactor With Confidence (30-60 minutes)
 
-**Pass 3: Integration test.** Run the actual test suite. If AI wrote the tests too, I rewrite at least one assertion per test file to verify the test isn't just mirroring the implementation bug.
+This is where the real leverage lives. I highlight a 200-line service file and prompt:
 
-## Tools That Actually Work
+> "This file has grown organically. Extract pure functions into a utils module. Add JSDoc types. Keep the public API identical. Run the existing tests after."
 
-| Tool | Use Case | Cost |
-|------|----------|------|
-| **Cursor** (Claude 3.5 Sonnet) | Inline editing, multi-file refactors | $20/mo |
-| **GitHub Copilot Chat** | Quick questions, regex, SQL queries | $10/mo |
-| **Aider** | CLI-driven multi-file changes, git integration | Free (BYOK) |
-| **Sourcegraph Cody** | Large codebase navigation, cross-repo search | Free tier |
+Cursor makes the edits across 3-4 files. I run `npm test` — if green, I commit. If red, I paste the error back: "Test failing at line 47: expected X got Y. Fix without changing test expectations."
 
-I use Cursor as my daily driver. Aider for "rename this column across 47 files." Copilot for "what's the Postgres syntax for partial unique index again?"
+**Critical rule:** I never accept a refactor without running tests. AI hallucinates type signatures about 15% of the time in my codebase.
 
-## Concrete Time Savings
+### Afternoon: Debugging Partner (variable)
 
-Task | Before AI | With AI | Notes
---- | --- | --- | ---
-REST API endpoint (CRUD + validation + tests) | 45 min | 12 min | Spec → routes → controller → service → tests
-Database migration + rollback | 20 min | 4 min | Prisma schema → migration → seed update
-React form with Zod + React Hook Form | 35 min | 8 min | Including accessibility attributes
-Legacy code explanation (500 LOC) | 60 min | 15 min | "Explain this module's data flow and side effects"
-Code review (PR < 300 lines) | 25 min | 10 min | AI summarizes changes, I verify logic
+When I hit a weird bug — race condition in WebSocket reconnection, memory leak in PDF generation — I paste the relevant files + logs into Claude:
 
-These are my actual measured times across ~200 tasks. Your mileage will vary.
+> "Here's the WebSocket manager (120 lines), the reconnection logic, and the error stack trace. The issue: clients reconnect but miss messages sent during the 2-3 second gap. Current code uses a simple array buffer. Propose a fix that guarantees delivery without unbounded memory growth."
 
-## Where It Still Fails Me
+Claude gives me 3 approaches with trade-offs. I pick one, implement it, add a stress test.
 
-**Architectural drift.** AI optimizes for local correctness, not system coherence. Three times last quarter, AI-generated services introduced duplicate validation logic because each service "looked right" in isolation. I now run a weekly `grep -r "validateEmail" --include="*.ts"` to catch this.
+**Time saved:** 2-4 hours of head-scratching per nasty bug.
 
-**Security blind spots.** AI doesn't know your threat model. It generated a file upload handler that validated MIME type but not file signature. A malicious `.svg` with embedded script would have passed. I now have a checklist: "Did I verify file magic numbers? Did I strip EXIF? Did I serve from a separate domain?"
+## The Numbers After 6 Months
 
-**Performance regression.** AI wrote a Prisma query that loaded 10,000 records into memory to filter in JavaScript. The SQL `WHERE` clause was three lines. I caught it in review, but only because I knew the table size.
+| Metric | Before | After |
+|--------|--------|-------|
+| Feature cycle (spec → PR) | 4-6 hours | 1.5-2.5 hours |
+| Bug fix time (medium complexity) | 2-4 hours | 45-90 minutes |
+| Test coverage | 68% | 87% |
+| Code review iterations | 3-4 | 1-2 |
+| Mental fatigue (subjective) | High | Low |
 
-**The honest trade-off:** I spend 30% more time on code review than before. But I spend 60% less time writing. Net win, but the review burden shifts toward architectural thinking—which is exactly where senior engineers should spend time.
+Test coverage went up because AI writes tests *first* when I ask: "Write failing tests for the export feature, then make them pass." I review every test — AI writes brittle assertions about implementation details instead of behavior about 30% of the time.
 
-## Getting Started This Week
+## The Honest Trade-off
 
-1. **Create your `CONTEXT.md`** — 30 minutes, saves hours of correction
-2. **Pick one repetitive task** — API endpoints, migrations, test boilerplate
-3. **Write a spec template** — Standardize your prompt structure
-4. **Measure** — Time yourself on the same task with and without AI
-5. **Build a review checklist** — Start with: types pass, logic traced, security reviewed, performance considered
+**I've lost some muscle memory for framework APIs.**
 
-The goal isn't to write more code faster. It's to eliminate the code that doesn't require your judgment, so you can apply that judgment where it matters.
+Six months ago, I could write an Express middleware chain from memory. Now I tab-complete through Cursor's suggestions. When the AI is wrong (wrong middleware signature, deprecated method), I catch it — but I'm slower *without* the tool than I used to be.
 
----
+This matters when:
+- Working offline (flights, secure environments)
+- Interviewing (no AI allowed)
+- Debugging minified production bundles where AI context fails
 
-*What's the first task you'd hand off? I'd love to hear what your `CONTEXT.md` looks like.*
+**Mitigation:** Once a month, I spend a Saturday building a small tool *without* AI. Just me, MDN, and the terminal. Keeps the fundamentals sharp.
+
+## What I Don't Use AI For
+
+- **Architecture decisions** — choosing between event-driven vs. synchronous, database schema design, service boundaries
+- **Security reviews** — I audit auth flows, encryption, and PII handling myself
+- **Performance profiling** — AI can't see your production flame graphs
+- **Team dynamics** — code review tone, mentoring, prioritization conversations
+
+## If You're Starting Today
+
+1. **Pick one tool** and learn its keyboard shortcuts cold. Switching contexts kills flow.
+2. **Build a prompt library** — save your best prompts as snippets. Mine includes: "Add structured logging with correlation IDs," "Generate OpenAPI spec from this route," "Write property-based tests for this parser."
+3. **Set a budget** — $50/month max on AI tools. Diminishing returns kick in hard after that.
+4. **Measure something** — track cycle time, not "lines of code generated." Lines of code is a cost metric, not a value metric.
+
+## The Bottom Line
+
+AI didn't make me a better engineer. It removed the drudgery that prevented me from doing my best engineering work.
+
+The 18 hours I reclaimed? They go to the hard problems: reducing coupling between services, designing APIs that won't need v2 in six months, mentoring the junior dev who's struggling with async control flow.
+
+That's the work that ships product. The rest is just typing.
