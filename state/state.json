@@ -32,12 +32,11 @@
   "last_commit": "151a5d22ecf56c390a47eaf9e178a464e7ff24b7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Endometriosis: A cancer-like phenomenon",
+    "topic": "How I built a $3,200/mo micro-SaaS using n8n workflows that scrape competitor pr",
     "until": 0,
     "started_by": "hashnode",
     "used_by": [
-      "hashnode",
-      "devto"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -133,7 +132,8 @@
     "earning-online": 1797970284.8372345,
     "zero-cost-automation-playbooks": 1797970366.2004511,
     "ai-training-companies-are-buying-ai-agent-platforms-for-thei": 1797971469.946067,
-    "endometriosis-a-cancer-like-phenomenon": 1797972194.7657871
+    "endometriosis-a-cancer-like-phenomenon": 1797972194.7657871,
+    "how-i-built-a-3-200-mo-micro-saas-using-n8n-workflows-that-s": 1797972522.2882175
   },
   "warmup": {
     "last_run": "2026-12-22 20:39",

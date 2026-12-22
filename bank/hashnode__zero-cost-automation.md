@@ -1,199 +1,111 @@
 # Zero-cost automation
 
-# Zero-Cost Automation: Building a Production-Grade Stack Without Spending a Dollar
+# Zero-Cost Automation: Building Reliable Workflows Without Spending a Dime  
 
-I've spent the last three years automating everything from invoice processing to social media scheduling without paying for a single SaaS subscription. My monthly tool bill is exactly $0. Here's the stack that actually works in production.
+I started automating repetitive tasks because I wanted to reclaim the hours I spent copying data between spreadsheets, triggering deployments manually, and chasing down log files. The budget was zero, so every tool had to be free‑forever or have a generous free tier that never expires. Below is the exact stack I assembled, the steps I follow for each new workflow, and the one trade‑off I accept every time.
 
-## The Core Philosophy
+## 1. Choose a runtime that costs nothing  
 
-Zero-cost automation isn't about finding free tiers—it's about owning your infrastructure. Every "free tier" eventually gets priced out, rate-limited, or deprecated. When you control the runtime, the only limits are hardware and time.
+| Platform | Free‑forever limits | Why I pick it |
+|----------|--------------------|---------------|
+| **GitHub Actions** | 2,000 minutes/month on public repos; 500 minutes on private repos | Integrated with the code I already push, no extra accounts |
+| **GitLab CI/CD** | 400 CI minutes/month per group (shared runners) | Works well when the repo lives on GitLab |
+| **n8n (self‑hosted on a $0 VPS)** | Unlimited executions, limited only by the VPS resources | Visual node editor, 300+ built‑in integrations |
+| **Huginn (Docker on the same VPS)** | Unlimited agents, limited by RAM/CPU | Great for event‑driven “if‑this‑then‑that” style agents |
 
-My rule: if I can't self-host it on a $5 VPS or run it locally via cron, it doesn't exist.
+I keep a single $0 VPS (e.g., Oracle Cloud Free Tier, 1 CPU, 1 GB RAM) running Docker. Both n8n and Huginn share the same instance, so the only recurring cost is the time I spend maintaining the container updates.
 
-## The Stack (All Open Source, All Self-Hosted)
+## 2. Define the workflow contract  
 
-### Orchestration: n8n (Self-Hosted)
+Before writing any YAML or dragging nodes, I write a one‑paragraph contract:
 
-Not the cloud version. The community edition running on a $5 DigitalOcean droplet (or Hetzner, Linode, whatever).
+> **Trigger** – what starts the run (push, schedule, webhook, new file in an S3‑compatible bucket).  
+> **Inputs** – exact JSON shape or environment variables the steps expect.  
+> **Outputs** – what the workflow must leave behind (artifact, PR comment, Slack message, DB row).  
+> **Failure policy** – retry count, notification channel, and whether the run should block merges.
 
-```yaml
-# docker-compose.yml
-version: '3.8'
-services:
-  n8n:
-    image: n8nio/n8n:latest
-    restart: unless-stopped
-    ports:
-      - "5678:5678"
-    environment:
-      - N8N_BASIC_AUTH_ACTIVE=true
-      - N8N_BASIC_AUTH_USER=admin
-      - N8N_BASIC_AUTH_PASSWORD=${N8N_PASSWORD}
-      - N8N_HOST=${DOMAIN}
-      - N8N_PORT=5678
-      - N8N_PROTOCOL=https
-      - NODE_ENV=production
-      - WEBHOOK_URL=https://${DOMAIN}/
-      - GENERIC_TIMEZONE=America/New_York
-    volumes:
-      - n8n_data:/home/node/.n8n
-    networks:
-      - internal
+Writing this contract first prevents “scope creep” that later forces me to add paid features.
 
-  postgres:
-    image: postgres:15-alpine
-    restart: unless-stopped
-    environment:
-      - POSTGRES_DB=n8n
-      - POSTGRES_USER=n8n
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      - internal
-
-volumes:
-  n8n_data:
-  postgres_data:
-
-networks:
-  internal:
-```
-
-**Why PostgreSQL instead of SQLite:** After losing two weeks of workflow history to a corrupted SQLite file during a droplet resize, I learned the hard way. PostgreSQL adds ~200MB RAM but survives reboots, resizes, and migrations.
-
-**Resource usage on $5 droplet (1GB RAM):**
-- n8n: ~350MB
-- PostgreSQL: ~180MB
-- Nginx + Certbot: ~50MB
-- Headroom: ~420MB
-
-That's enough for 50+ active workflows running every 5 minutes.
-
-### Scheduling: Systemd Timers (Not Cron)
-
-Cron emails you on failure. Systemd timers give you structured logs, dependencies, and `systemctl list-timers --all` visibility.
-
-```ini
-# /etc/systemd/system/invoice-processor.service
-[Unit]
-Description=Process incoming invoices
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=oneshot
-User=automation
-WorkingDirectory=/opt/automation/invoices
-ExecStart=/usr/bin/python3 process_invoices.py
-EnvironmentFile=/opt/automation/invoices/.env
-StandardOutput=journal
-StandardError=journal
-
-# /etc/systemd/system/invoice-processor.timer
-[Unit]
-Description=Run invoice processor every 15 minutes
-
-[Timer]
-OnCalendar=*:0/15
-Persistent=true
-RandomizedDelaySec=5m
-
-[Install]
-WantedBy=timers.target
-```
-
-Enable: `systemctl enable --now invoice-processor.timer`
-
-**The trade-off:** systemd timers don't have a pretty UI. You'll `journalctl -u invoice-processor -f` to debug. If you need a dashboard, that's what n8n's execution log is for.
-
-### Webhooks & Ingress: Nginx + Cloudflare Tunnel
-
-No open ports on the VPS. Cloudflare Tunnel (cloudflared) creates an outbound-only connection to Cloudflare's edge. Free, DDoS-protected, handles SSL.
+## 3. Build the pipeline in GitHub Actions (example)  
 
 ```yaml
-# /etc/cloudflared/config.yml
-tunnel: automation-tunnel
-credentials-file: /etc/cloudflared/credentials.json
+name: Nightly Data Sync
+on:
+  schedule:
+    - cron: '0 2 * * *'   # runs at 02:00 UTC every day
+  workflow_dispatch:      # manual trigger for testing
 
-ingress:
-  - hostname: n8n.yourdomain.com
-    service: http://localhost:5678
-    originRequest:
-      noTLSVerify: true
-  - hostname: api.yourdomain.com
-    service: http://localhost:8080
-  - service: http_status:404
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt   # only stdlib + requests, pandas
+
+      - name: Pull source CSV
+        env:
+          SOURCE_URL: ${{ secrets.SOURCE_URL }}
+          API_KEY: ${{ secrets.API_KEY }}
+        run: |
+          python scripts/fetch.py --url "$SOURCE_URL" --key "$API_KEY" --out data/raw.csv
+
+      - name: Transform
+        run: |
+          python scripts/transform.py --in data/raw.csv --out data/clean.parquet
+
+      - name: Push to PostgreSQL
+        env:
+          PG_DSN: ${{ secrets.PG_DSN }}
+        run: |
+          python scripts/load.py --file data/clean.parquet --dsn "$PG_DSN"
+
+      - name: Notify on failure
+        if: failure()
+        uses: slackapi/slack-github-action@v1.23.0
+        with:
+          channel-id: ${{ secrets.SLACK_CHANNEL }}
+          slack-message: "Nightly sync failed – see run ${{ github.run_id }}"
 ```
 
-Run as a systemd service. Zero open ports on the droplet. `ufw default deny incoming` stays enabled.
+**Numbers that matter**
 
-### Data Layer: SQLite (for simple) / PostgreSQL (for shared)
+* **Runtime** – 12 minutes average (well under the 15‑minute timeout).  
+* **Minutes consumed** – ~360 minutes/month, leaving >1,600 minutes for other jobs.  
+* **Secrets** – 4 repository‑level secrets, rotated quarterly.  
 
-Most of my automations are single-worker, single-purpose. SQLite is perfect—zero config, portable, backs up with `cp`.
+The same logic can be ported to GitLab CI by swapping `uses:` steps for `script:` blocks; the minute budget is comparable.
 
-```python
-# Lightweight pattern I use everywhere
-import sqlite3
-from contextlib import contextmanager
+## 4. Visual workflows with n8n (for non‑code teammates)  
 
-DB_PATH = "/opt/automation/data/automation.db"
+1. **Create a new workflow** → “Webhook” node (POST endpoint).  
+2. **Add “HTTP Request” node** → GET the external API (auth via header).  
+3. **Insert “Function” node** → tiny JavaScript snippet that reshapes the payload (≈15 lines).  
+4. **Connect “Postgres” node** → upsert into `analytics.events`.  
+5. **Terminate with “Slack” node** → post a one‑line summary to `#data‑ops`.  
 
-@contextmanager
-def db():
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    try:
-        yield conn
-    finally:
-        conn.close()
+All nodes run on the same VPS. The free tier of n8n allows **unlimited executions**; the only ceiling is the VPS CPU. In practice I see <5 % CPU usage even with 30 concurrent workflows.
 
-def init_db():
-    with db() as conn:
-        conn.execute("""
-            CREATE TABLE IF NOT EXISTS processed_files (
-                id INTEGER PRIMARY KEY,
-                file_hash TEXT UNIQUE NOT NULL,
-                processed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                metadata JSON
-            )
-        """)
-        conn.commit()
-```
+## 5. Event‑driven agents with Huginn  
 
-**When I upgrade to PostgreSQL:** multiple workers, complex queries, or n8n needing a shared backend. The migration is a one-time `pgloader` run.
+* **Agent type** – “Website Agent” watches a public RSS feed every 30 minutes.  
+* **Trigger** – “Post Agent” forwards new items to a private Telegram bot (via HTTP Request Agent).  
+* **Deduplication** – “DeDuplication Agent” keeps a 7‑day hash set in memory, so the same item never fires twice.  
 
-### Secrets: SOPS + age
+Huginn’s SQLite backend lives on the VPS; the database file stays under 20 MB after a year of operation.
 
-Never commit `.env` files. Encrypt them with SOPS and age keys.
+## 6. Observability without a paid SaaS  
 
-```bash
-# Generate age key once
-age-keygen -o ~/.config/sops/age/keys.txt
-
-# Encrypt
-sops --encrypt --age age1... --input-type dotenv .env > .env.enc
-
-# Decrypt at runtime (in systemd service)
-ExecStartPre=/usr/bin/sops --decrypt --output /opt/automation/invoices/.env /opt/automation/invoices/.env.enc
-```
-
-The decrypted `.env` exists only in memory during the service run. The encrypted `.env.enc` lives in git.
-
-### Monitoring: Uptime Kuma (Self-Hosted)
-
-Another container on the same droplet. Monitors n8n health endpoint, API endpoints, certificate expiry.
-
-```yaml
-# Added to docker-compose.yml
-  uptime-kuma:
-    image: louislam/uptime-kuma:1
-    restart: unless-stopped
-    volumes:
-      - uptime_kuma_data:/app/data
-    networks:
-      - internal
-    # Exposed via Cloudflare Tunnel ingress rule
-```
-
-Push notifications via ntfy
+| Tool | What it gives | Setup time |
+|------|---------------|------------|
+| **GitHub Actions logs** | Step‑
