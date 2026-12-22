@@ -32,11 +32,11 @@
   "last_commit": "151a5d22ecf56c390a47eaf9e178a464e7ff24b7",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How a 43-year-old marathon runner's heart attack data trained an AI health monit",
+    "topic": "How I Built a $3K/Month Micro-SaaS Using Only AI Agents for Code, Copy, and Cust",
     "until": 0,
-    "started_by": "telegraph",
+    "started_by": "devto",
     "used_by": [
-      "telegraph"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -134,7 +134,8 @@
     "ai-training-companies-are-buying-ai-agent-platforms-for-thei": 1797971469.946067,
     "endometriosis-a-cancer-like-phenomenon": 1797972194.7657871,
     "how-i-built-a-3-200-mo-micro-saas-using-n8n-workflows-that-s": 1797972522.2882175,
-    "how-a-43-year-old-marathon-runner-s-heart-attack-data-traine": 1797973127.6326942
+    "how-a-43-year-old-marathon-runner-s-heart-attack-data-traine": 1797973127.6326942,
+    "how-i-built-a-3k-month-micro-saas-using-only-ai-agents-for-c": 1797974325.193484
   },
   "warmup": {
     "last_run": "2026-12-22 21:02",
