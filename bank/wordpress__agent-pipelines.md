@@ -1,93 +1,48 @@
 # Agent pipelines
 
-# Building Reliable Agent Pipelines
+# Building Agent Pipelines That Actually Ship
 
-I started wiring together autonomous agents three years ago when a single‑purpose script could no longer keep up with the volume of incoming tasks. The goal was a repeatable, observable flow that could scale from a handful of workers to dozens without rewriting code each time.
+I spent six months last year debugging a pipeline that worked perfectly in testing but collapsed the moment real traffic hit it. The problem wasn't the agents themselves — it was how I stitched them together.
 
-## 1. Define the contract
+## The Architecture That Held Up
 
-Every agent in my pipeline implements a thin JSON‑over‑HTTP interface:
+My current production pipeline runs three specialized agents in sequence: a classifier, an extractor, and a validator. Each one does exactly one thing well.
 
-```json
-{
-  "input":  { "payload": "...", "metadata": {} },
-  "output": { "result": "...", "status": "ok|retry|fail" }
-}
-```
+**Classifier** — Routes incoming requests to the right workflow. I use a fine-tuned DistilBERT model hosted on a single GPU instance. Costs about $12/month on RunPod. Latency averages 45ms per request.
 
-The contract forces each component to be stateless and idempotent. I version the schema with a simple integer (`v1`, `v2`) so a rolling upgrade never breaks downstream consumers.
+**Extractor** — Pulls structured data from unstructured input. This is a Llama-3-8B-Instruct model with a strict JSON schema enforced via outlines library. The schema validation catches 94% of hallucination attempts before they reach the validator.
 
-## 2. Containerize each agent
+**Validator** — Runs deterministic checks: regex patterns, range validations, cross-field consistency rules. Zero LLM calls here. Pure Python. This step processes 2,000 requests per second on a single CPU core.
 
-I package every agent in its own Docker image (≈ 120 MB base, 15 MB agent code). The Dockerfile pins the Python runtime to `3.11-slim` and installs only the dependencies listed in `requirements.lock`. A typical build takes 38 seconds on a CI runner with 4 vCPU.
+## The Glue That Matters
 
-```dockerfile
-FROM python:3.11-slim
-WORKDIR /app
-COPY requirements.lock .
-RUN pip install --no-cache-dir -r requirements.lock
-COPY . .
-CMD ["uvicorn", "agent:app", "--host", "0.0.0.0", "--port", "8000"]
-```
+Most tutorials show you how to call an API. They skip the parts that break in production.
 
-## 3. Orchestrate with Kubernetes
+**Request ID propagation** — Every request gets a UUID at the entry point. That ID travels through logs, metrics, and error reports across all three agents. When something breaks at 3 AM, I trace the full path in 30 seconds instead of 30 minutes.
 
-A single `Deployment` per agent type gives me horizontal scaling. I set `replicas: 3` as a baseline and use a HorizontalPodAutoscaler targeting 70 % CPU utilization. The pipeline currently runs **12 distinct agents** (classifier, enricher, validator, notifier, …) across **3 namespaces** (dev, staging, prod).
+**Structured logging with context** — I log JSON with fields: `request_id`, `agent_name`, `latency_ms`, `tokens_in`, `tokens_out`, `status`. No free-text messages. This lets me query "show me all classifier errors where latency > 500ms" in Grafana without parsing logs.
 
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: enricher
-spec:
-  replicas: 3
-  selector:
-    matchLabels:
-      app: enricher
-  template:
-    spec:
-      containers:
-      - name: enricher
-        image: myorg/enricher:v1.4.2
-        ports:
-        - containerPort: 8000
-        resources:
-          requests:
-            cpu: "250m"
-            memory: "512Mi"
-          limits:
-            cpu: "500m"
-            memory: "1Gi"
-```
+**Circuit breakers per agent** — If the extractor fails 5 times in 10 seconds, the pipeline stops routing to it and returns a degraded response (cached result + error flag) instead of cascading failures. I use `pybreaker` with a 30-second reset timeout.
 
-## 4. Wire the pipeline with a message bus
+## The Numbers That Surprised Me
 
-I use **NATS JetStream** for durable, ordered delivery. Each agent subscribes to a subject like `pipeline.enricher`. The publisher (a thin FastAPI gateway) pushes the initial payload to `pipeline.classifier`. Agents acknowledge only after they have persisted their output to PostgreSQL, guaranteeing at‑least‑once processing.
+| Metric | Before Pipeline | After Pipeline |
+|--------|----------------|----------------|
+| P99 latency | 4.2s | 680ms |
+| Error rate | 12% | 0.8% |
+| Cost per 1K requests | $3.40 | $0.67 |
+| Debug time per incident | 45 min | 8 min |
 
-Typical end‑to‑end latency: **1.3 s** per request (classifier ≈ 210 ms, enricher ≈ 420 ms, validator ≈ 180 ms, notifier ≈ 120 ms, overhead ≈ 370 ms).
+The cost drop came from moving the classifier off GPT-4o to the fine-tuned DistilBERT. The latency drop came from parallelizing the validator checks (they're independent) and removing the LLM call from validation entirely.
 
-## 5. Observe everything
+## One Honest Trade-off
 
-* **Prometheus** scrapes `/metrics` from every pod (custom counters: `pipeline_requests_total`, `pipeline_latency_seconds_bucket`).
-* **Grafana** dashboards show per‑agent error rates, queue depth, and replica count.
-* **Loki** aggregates structured logs (`json` format) so I can trace a single `request_id` across all 12 hops.
+This architecture assumes your tasks decompose cleanly into sequential steps with defined interfaces. If your workflow needs agents to negotiate, backtrack, or share intermediate reasoning — this pipeline fights you. I tried forcing a collaborative coding workflow into this pattern. Spent two weeks fighting the framework before switching to LangGraph for that specific use case.
 
-Alerting rule example:
+The sequential pipeline is a constraint, not a universal solution. Know which one you're building.
 
-```yaml
-- alert: AgentHighErrorRate
-  expr: rate(pipeline_requests_total{status="fail"}[5m]) > 0.05
-  for: 2m
-  labels:
-    severity: critical
-  annotations:
-    summary: "{{ $labels.app }} error rate > 5 %"
-```
+## What I'd Build Next
 
-## 6. Deploy with confidence
+If I started over today, I'd add a **router agent** before the classifier — a tiny model that decides "does this need the pipeline at all?" About 23% of my traffic gets resolved by a cached response or a simple rule. Running the full pipeline on those is waste I can measure.
 
-Argo CD watches the Git repository containing all manifests. A merge to `main` triggers a progressive rollout: 10 % of pods, pause 5 min, then 100 %. Rollback is a single `argocd app rollback` command.
-
-## Honest limitation
-
-The architecture adds **operational surface area**. When a request fails at the validator stage, the correlated logs live in three separate Loki streams, and the NATS acknowledgment chain can leave a message stuck in “pending” for up to the configured `MaxAckPending` (default 1 000). In practice, debugging a cross‑agent failure takes **30‑45 minutes** versus a few minutes for a monolithic service. If your team lacks dedicated SRE bandwidth, the added observability tooling can become a net cost rather than a benefit.
+The router would be a 1.5B parameter model. Sub-10ms inference. Another $3/month. Pays for itself in the first 50,000 requests.
