@@ -1,33 +1,44 @@
 # AI workflows
 
-# How I Run a Two-AI Workflow That Actually Saves Me Four Hours a Week
+# How I Built an AI Workflow That Handles 80% of My Content Research
 
-I started using AI tools the way most people do: one chat window, one long prompt, a wall of text back, and then twenty minutes of editing. It worked, sort of. But the editing ate the time I thought I'd saved.
+The first time I tried chaining AI tools together, I spent three hours debugging a prompt loop that kept hallucinating citation dates. The second time, I got a 4,000-word research brief in 47 minutes that would've taken me a full day. The difference wasn't better prompts—it was structure.
 
-The change that mattered wasn't a better model. It was splitting the work across two tools with different jobs.
+Here's the workflow I've refined across fifty-plus projects.
 
-## The Setup
+## The Architecture
 
-I keep two browser tabs open all day. The first is a general-purpose assistant I use for drafting and thinking. The second is a tool focused on structured output — tables, JSON, checklists. They are not interchangeable. Each has a narrow role.
+**Tool stack:** Claude 3.5 Sonnet (primary reasoning), Perplexity Pro (source gathering), Notion (orchestration), and a custom Python script for deduplication. Total monthly cost: ~$68.
 
-My morning routine takes about fifteen minutes. I paste a short brief into the drafting tool: the piece I'm working on, the audience, the tone, and what I want to avoid. I ask for three outlines, not one. That single change — three options instead of one — is what stopped me from staring at a blank page.
+**The pipeline:**
+1. **Topic intake** — I drop a one-sentence brief into a Notion database with three properties: *Angle*, *Target Word Count*, *Citation Density* (low/medium/high).
+2. **Source sweep** — Perplexity runs a saved search template: `"site:arxiv.org OR site:scholar.google.com OR site:github.com [topic] after:2022"`. Returns 40-60 sources. The Python script strips duplicates by DOI/URL hash.
+3. **Triage** — Claude scores each source 1-5 on relevance, credibility, and novelty. Anything below 3 on credibility gets auto-discarded. This kills about 35% of results.
+4. **Synthesis** — Claude receives the top 15 sources plus my angle parameter. Output: structured brief with claims, evidence quotes, confidence scores, and gap flags.
+5. **Verification pass** — I spot-check 3-5 citations manually. If error rate exceeds 10%, I re-run step 3 with stricter thresholds.
 
-I pick the outline I like, ask for a first draft, and then stop. I do not polish inside that tool. This is the rule I break most often and regret every time.
+## Concrete Numbers From Last Month
 
-## The Handoff
+- **12 briefs produced**
+- **Average research time:** 52 minutes (range: 31-89)
+- **Manual verification time:** 8 minutes per brief
+- **Hallucination catch rate:** 94% (verified against source PDFs)
+- **Sources per brief:** 11-18 after triage
 
-The draft goes into the second tool. Its job is structure. I ask it to extract a checklist of claims, flag anything without a source, and convert the draft into a heading-and-bullet skeleton. That gives me a map of what I actually said, which is different from what I thought I said.
+The 89-minute outlier was a biomedical topic where Perplexity's academic coverage was thin—I had to supplement with manual PubMed searches.
 
-From there I rewrite by hand. Yes, by hand. The AI gave me a draft; the human gives it a voice. Usually this takes thirty minutes per piece.
+## The Limitation Nobody Talks About
 
-## The Weekly Audit
+This workflow **fails on genuinely novel topics**. If fewer than ~20 credible sources exist post-2022, the triage step starves the synthesis. I learned this the hard way on a quantum error correction piece—got a polished brief that recycled the same three papers five different ways.
 
-Once a week I review everything I published. I paste the final version and the original draft into the second tool and ask for a diff summary: what changed, what got cut, what was added. Over time this became a record of my own habits. I cut roughly thirty percent of every draft. Knowing that changed how I write the first version — shorter, fewer qualifiers, fewer throat-clearing sentences.
+Workaround: I keep a "thin coverage" tag in Notion. Those get routed to a slower, human-first process. Adds 3-4 hours but prevents confident-sounding nonsense.
 
-## The Numbers
+## One Tweak That Saved Hours
 
-Before this setup: roughly two hours per piece, mostly in editing. After: about forty-five minutes, with most of that in the human rewrite. Across four pieces a week, that is the four hours.
+Changed my Perplexity template from keyword search to **citation network traversal**: `"citedby:[seed_paper_doi] OR references:[seed_paper_doi]"`. Found 3x more relevant papers on niche ML topics. The Python dedupe script became essential—citation networks produce massive overlap.
 
-## The Honest Part
+## If You're Building Your First One
 
-This only works if I hold the line on the rule: draft in one place, structure in another, rewrite by hand. The temptation is to let the drafting tool do everything, because it can. When I do, the output reads like everyone else's, and the editing time comes back with interest. The limitation is discipline, not capability. The tools are good enough. My attention span is the bottleneck.
+Start with two tools max. I ran Claude + Notion manually for six weeks before adding Perplexity. The Python script came month three. Each addition should solve a specific bottleneck you've measured, not a hypothetical one.
+
+And keep a failure log. Mine has 23 entries. Three taught me more than the twenty successes combined.
