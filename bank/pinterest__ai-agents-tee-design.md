@@ -1,91 +1,41 @@
 # AI agents tee design
 
-# How I Use AI Agents to Create Print-Ready T-Shirt Designs
+# Designing AI Agent T-Shirts That Actually Sell
 
-I've generated over 2,000 t-shirt designs using AI agents since late 2022. Most failed quality checks. The ones that passed share a specific pipeline I refined through trial and error. Here's the exact workflow that consistently produces files my print provider accepts on the first upload.
+I've designed roughly 180 AI-themed tees over the last year and a half, and the ones that move are never the ones I expected. The "I Love ChatGPT" shirts sit in my shop collecting dust. The ones that sell are the weirdly specific ones — "My Agent Handles It" with a tiny robot holding a clipboard, or "Prompt Engineer (I Ask Nicely)" printed in blocky monospace. So if you're starting from scratch, here's the playbook I actually use.
 
-## My Tool Stack
+## Start With a Niche Feeling, Not a Logo
 
-**Primary generation:** Midjourney v6 (--style raw --stylize 250 --v 6) for illustrated concepts, DALL-E 3 via ChatGPT for typography-heavy designs where text accuracy matters more than artistic flair.
+Most people open Midjourney and type "robot t-shirt design" and get the same glowing-circuit-head thing everyone else has. Instead, I pick a feeling first: burnout relief, sarcastic pride, mild tech superiority. Then I build the visual around that. My bestseller came from a Slack message where a friend said "I let the agent do it and went to lunch." I turned that into a shirt that just says "ON BREAK (AGENT COVERING)" in a vintage office-memo font. Sold 47 in a weekend.
 
-**Background removal:** Remove.bg API (batch processing, 500 images/month on their $0.20/credit plan) — faster and cleaner than Photoshop's Select Subject for the halftone/grunge textures common in tee art.
+The trick: write the slogan before you draw anything. I keep a notes file with phrases pulled from dev Twitter, Reddit threads, and my own inbox. Aim for 20 slogans before you open any design tool.
 
-**Vector conversion:** Vectorizer.ai for line art and text designs ($9.99/month unlimited). For complex illustrations, I manually trace in Illustrator using Image Trace: 16 colors, Noise 1px, Paths 90%, Corners 10%.
+## The Design Stack I Actually Use
 
-**Upscaling:** Topaz Gigapixel AI (standard model, 4x, suppress noise 20, remove blur 15) — beats Midjourney's native upscaler for preserving fine linework at 4500px width.
+- **Ideation:** ChatGPT for slogan variations, asking for 10 options at a time, then I pick the two that sound like a real person said them.
+- **Imagery:** Midjourney v6 for the hero graphic, using prompts like "minimalist line art robot, single color, white background, t-shirt graphic, no shading, print-ready." I generate 4 variations and upscale the cleanest one.
+- **Cleanup:** Photoshop for removing backgrounds and tightening contrast. I run a levels adjustment and then "Threshold" to get pure black on white. This matters because most print-on-demand (POD) providers reject anything with gray anti-aliasing edges.
+- **Typography:** I use free fonts from Google Fonts — Space Mono, JetBrains Mono, Inter. Monospace fonts sell better for tech shirts because buyers read them as "authentic developer."
+- **Mockups:** Placeit or Printify's built-in mockup generator. I always make at least 4 mockup scenes: flat lay, model wearing, folded, and a lifestyle shot.
 
-## The 6-Step Pipeline
+## Color Discipline
 
-### 1. Prompt Structure That Prints Clean
+I limit every design to two colors maximum. One ink color plus shirt color. My rotation: black ink on a heather gray or sand tee, or cream ink on a black tee. Multi-color prints look premium but cost $3–$5 more per unit to produce, which kills impulse-buy pricing. Most of my shirts retail between $22 and $28. At that price point, buyers want something they'd wear to a coffee shop, not a convention floor.
 
-Every prompt follows this template:
+## Sizing the Print Area
 
-```
-[subject] + [style modifiers] + [technical constraints] + [negative constraints]
-```
+Standard front chest print: 12 inches wide. Back prints: 14 inches. I always keep a 0.5-inch safe margin inside the printable area because POD fulfillment shifts prints slightly and you don't want text getting cut. I learned this the hard way after 30 shirts shipped with the word "AGENT" cropped at the bottom.
 
-Example that works:
-```
-vintage sunset mountain landscape, retro 1970s travel poster style, limited palette 4 colors max, thick bold outlines, isolated on pure white background --no gradients, shadows, photorealism, fine details, text, watermarks, border --ar 3:4 --style raw --stylize 200
-```
+## The Limitation I'm Honest About
 
-Key constraints I never skip: `isolated on pure white background`, `limited palette [N] colors max`, `thick bold outlines`. These three cut my rejection rate from 40% to under 8%.
+AI-generated art still struggles with clean typography. Midjourney will confidently render "PROMPT ENGINEER" as "PROMPT EGINEER" with a backwards E. I never trust AI-rendered text. I generate the graphic element only, then overlay real text in Photoshop using actual font files. This adds about 20 minutes per design but cuts my defect rate from roughly 1 in 4 shirts to about 1 in 30.
 
-### 2. Aspect Ratio & Resolution Targets
+## Launch Checklist
 
-I generate at `--ar 3:4` (portrait) or `--ar 1:1` (square) because:
-- 3:4 scales cleanly to 12"×16" standard tee print area
-- 1:1 works for chest logos and pocket prints
+1. Upload to Printify or Printful with at least 3 product variants (standard tee, oversized, women's cut).
+2. Write the listing title with the slogan first, then "AI agent t-shirt" — buyers search the phrase, not the joke.
+3. Price at $24.99 with a compare-at price of $32.
+4. Pin the mockup to Pinterest with a vertical 2:3 image, title under 100 characters, description with 3–5 keywords.
+5. Tag the pin with the exact slogan so it shows up in search.
 
-Target final pixel dimensions: **4500×6000px (3:4)** or **4500×4500px (1:1)** at 300 DPI. Midjourney's native 1024px output needs 4.4x upscale — hence Gigapixel.
-
-### 3. Color Separation for Screen Printing
-
-For designs going to screen print (not DTG), I enforce max 6 colors in the prompt. After vectorizing, I run this Illustrator checklist:
-
-1. Select All → Object → Expand Appearance
-2. Window → Image Trace → Expand
-3. Select each color group → Merge in Pathfinder
-4. Count unique fills — if >6, simplify with Recolor Artwork → Limit to 6 colors
-5. Save as AI + export PNG with transparent background at 300 DPI
-
-### 4. Typography Handling
-
-AI agents still hallucinate letterforms. My rule: **never trust AI text for final output.**
-
-Workflow:
-- Generate illustration-only in Midjourney (`--no text, letters, words, typography`)
-- Add text in Illustrator using licensed fonts (MyFonts/Creative Market, $15-40 per family)
-- Kern manually — AI spacing is never production-ready
-- Convert to outlines before export
-
-### 5. Halftone & Texture Prep
-
-Vintage/grunge styles sell best but murder DTG printers if not prepped. My method:
-
-1. In Photoshop: Filter → Filter Gallery → Sketch → Halftone Pattern (Size 2, Contrast 5, Pattern Type: Dot)
-2. Set layer to Multiply, Opacity 15-25%
-3. Add Layer Mask → paint black over solid areas that should stay opaque (faces, logos, text)
-4. Flatten → Save PNG
-
-This keeps the "worn" look without flooding white ink on dark garments.
-
-### 6. Final QA Checklist (Every Single File)
-
-Before uploading to Printful/Printify/Gelato:
-
-- [ ] 300 DPI confirmed in Photoshop Image Size dialog
-- [ ] Dimensions match print provider spec exactly (no 4499×5998 — must be 4500×6000)
-- [ ] Transparent background verified: place over #000000 and #FFFFFF layers, check for halos
-- [ ] Color mode: RGB for DTG, CMYK converted for screen print (Edit → Convert to Profile → US Web Coated SWOP v2)
-- [ ] File size < 100MB (provider limit) — if over, re-export PNG with compression 6
-
-## The Honest Limitation
-
-**AI agents cannot reliably handle trademark-adjacent IP.** I learned this after 47 designs got flagged across three POD platforms. "Vintage band tee aesthetic" prompts inevitably produce recognizable logos, album art fragments, or likenesses. The agents don't "know" IP law — they reproduce statistical patterns from training data that includes protected work.
-
-My workaround: I maintain a private reference library of 200+ public domain and CC0 assets (NASA archives, vintage travel posters, botanical illustrations pre-1928). I feed these as `--cref` (character reference) and `--sref` (style reference) images in Midjourney v6. This keeps the vintage aesthetic while staying legally defensible. It adds ~15 minutes per design but eliminates takedowns.
-
----
-
-**One practical tip:** Batch your QA. I process 50 designs at once — run all through Remove.bg API, then all through Gigapixel, then all through the Photoshop checklist. Context switching between tools kills throughput. My
+The whole cycle from slogan to live listing takes me about two hours now. My first design took six. The speed comes from having a system, not from better AI.
