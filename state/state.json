@@ -32,11 +32,11 @@
   "last_commit": "9277bdaf7897bf8c3326b5c0a86dcfece2017117",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Why Indian advertisers ignore Telegram's 500M users \u2014 and how an AI ad-bot can m",
+    "topic": "Bosch launches official heat pump APIs for local and remote access",
     "until": 0,
-    "started_by": "telegram_channel",
+    "started_by": "devto",
     "used_by": [
-      "telegram_channel"
+      "devto"
     ]
   },
   "topic_blocklist": {
@@ -151,7 +151,8 @@
     "the-47-minute-workflow-that-turns-reddit-threads-into-digita": 1797975458.7691824,
     "why-87-of-ai-course-affiliates-quit-at-month-three-the-payou": 1797975528.8106441,
     "building-a-no-code-ai-chatbot-that-sells-online-courses-and-": 1797975531.6593323,
-    "leveraging-generative-ai-to-create-high-converting-email-seq": 1797975534.1638308
+    "leveraging-generative-ai-to-create-high-converting-email-seq": 1797975534.1638308,
+    "bosch-launches-official-heat-pump-apis-for-local-and-remote-": 1797976554.7215276
   },
   "warmup": {
     "last_run": "2026-12-22 21:27",
