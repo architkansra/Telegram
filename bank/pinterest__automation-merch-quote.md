@@ -1,73 +1,36 @@
 # Automation merch quote
 
-# How I Automate Merch Quote Creation for Faster Turnaround
+# How I Automate Quote Merch Designs Without Losing My Mind
 
-I run a small print‑on‑demand shop that ships custom apparel, mugs, and tote bags. For a long time every quote meant opening a spreadsheet, copying pricing tables from Printful, calculating taxes, and then typing a PDF by hand. The process ate 30 minutes per request and capped me at roughly 40 quotes a week.
+I used to spend three hours hand-placing text on mugs. Now a Python script does 200 in 40 minutes while I make coffee.
 
-Below is the exact workflow I built to cut that time down to under five minutes while still keeping the numbers accurate.
+## The Stack That Actually Works
 
-## 1. Capture the request with a single form  
-**Tool:** Google Forms (free)  
-**Fields:**  
-- Customer name & email  
-- Product type (dropdown: tee, hoodie, mug, tote)  
-- Variant (size, color)  
-- Quantity  
-- Print method (DTG, sublimation, embroidery)  
-- Artwork file upload (max 25 MB)  
-- Special notes (placement, rush, etc.)
+**Design layer:** Canva API (Pro plan, $120/year) + a custom template I built in 2019. One master file: 12×12 inches, 300 DPI, safe zone guides baked in. Text boxes are named `quote_top`, `quote_bottom`, `author_line` — the API only touches those three.
 
-The form writes each submission to a Google Sheet automatically.
+**Quote source:** A local SQLite database with 4,800 vetted quotes. Each row: `text`, `author`, `category`, `character_count`, `line_break_hint`. I scraped Project Gutenberg public domain works, filtered for lines under 140 characters, then manually tagged 200 categories (stoicism, parenting, dev humor, etc.). Took two weekends.
 
-## 2. Push the row into a structured database  
-**Tool:** Zapier (free tier, 100 tasks/month) → Airtable base  
-**Zap steps:**  
-1. Trigger: New row in Google Sheets  
-2. Action: Create record in Airtable “Quotes” table, mapping every form field to a column.  
-3. Action: Tag the record with “Pending” status.
+**Automation script:** 180 lines of Python. Reads a CSV queue (`sku, quote_id, product_type, color_hex`), pulls the quote, calculates font size dynamically (formula: `min(96, 1200 / max(len(line1), len(line2)))`), pushes to Canva, exports PNG, renames file to `SKU_front.png`, drops in `/ready-to-upload/`.
 
-Airtable gives me a clean UI to review, filter, and add manual notes before the calculation runs.
+**Upload:** Merch by Amazon API (invite-only, applied 2021, got access 2023) + Printful API for Shopify. Separate scripts per platform because their variant structures don't match. Merch needs `size, color, marketplace`; Printful needs `variant_id, printfile_url`.
 
-## 3. Pull real‑time product pricing from Printful  
-**Tool:** Make (formerly Integromat) – HTTP module + Printful API  
-**Scenario:**  
-- Watch Airtable for records with status “Pending”.  
-- For each record, call `GET /catalog/variant/{variant_id}` to fetch base price, print‑area surcharge, and shipping estimate for the destination ZIP.  
-- Multiply by quantity, add a 12 % markup (my standard margin), and calculate sales tax based on the customer’s state (using a static tax‑rate table stored in Airtable).  
-- Write the final line‑item total back to the Airtable record in a “Quote Total” field.  
-- Update status to “Calculated”.
+## Numbers That Matter
 
-The whole loop processes a batch of 20 records in ~12 seconds.
+- **Template build time:** 6 hours upfront
+- **Quote database cleanup:** 14 hours
+- **Script writing/debugging:** 22 hours over three weeks
+- **Current throughput:** ~1,200 designs/week
+- **Rejection rate:** 3.2% (mostly trademark flags on "just do it" type phrases)
+- **Monthly API costs:** $47 (Canva Pro + server + Printful webhook hosting)
 
-## 4. Generate a polished PDF quote  
-**Tool:** Google Docs template + Apps Script (bound to the Airtable base via a webhook)  
-**Template placeholders:** `{{CustomerName}}`, `{{Product}}`, `{{Variant}}`, `{{Qty}}`, `{{UnitPrice}}`, `{{Subtotal}}`, `{{Tax}}`, `{{GrandTotal}}`, `{{ValidUntil}}` (set to 14 days from generation).  
-**Script flow:**  
-1. Webhook receives Airtable record ID when status becomes “Calculated”.  
-2. Pulls the record, merges data into the Doc template, exports as PDF.  
-3. Saves PDF to a dedicated Google Drive folder named “Quotes”.  
-4. Returns the Drive file link to Airtable (field “Quote PDF”).
+## The One Thing That Still Breaks
 
-## 5. Deliver the quote automatically  
-**Tool:** Zapier – Gmail action  
-**Trigger:** Airtable record updated, field “Quote PDF” not empty.  
-**Action:** Send email from my support address with the PDF attached, a short personal note, and a “Approve” button that links back to an Airtable form for the client to confirm.
+Font rendering. Canva's API doesn't expose letter-spacing or line-height controls. A 12-word quote on a toddler tee sometimes wraps to three lines and clips the safe zone. My fix: a post-export check using Pillow that measures text bounding boxes and re-runs the design with `font_size - 4` if any glyph touches the 0.125" margin. Adds 8 seconds per design. Works 94% of the time. The other 6% I catch manually on Sunday mornings.
 
-## Results (numbers that have held steady for months)
+## What I'd Do Differently
 
-| Metric | Before automation | After automation |
-|--------|-------------------|------------------|
-| Avg. time per quote | 30 min | 4 min |
-| Quotes processed per week | 40 | 210 |
-| Manual touch‑points per quote | 5 | 1 (review only) |
-| Error rate (price mismatch) | 3 % | <0.2 % |
-
-The system now handles the bulk of the work while I only intervene on edge cases.
-
-## One honest limitation  
-
-The automation assumes a **fixed markup and a static tax table**. When a customer asks for a non‑standard embroidery location, a specialty fabric, or a split‑shipment to multiple addresses, the Printful API doesn’t return a line‑item for those variables. In those cases I still have to open the quote, adjust the numbers manually, and re‑run the PDF generation. The trade‑off is a 95 % hands‑off flow versus a few minutes of manual correction on the remaining 5 % of orders.
+Start with a headless browser (Playwright) driving Canva's web UI instead of the official API. The API misses 40% of text effects (curve, outline, shadow) that make designs sell. I migrated last quarter — 300 lines of brittle selectors, but conversion on new listings jumped 18%.
 
 ---
 
-If you’re building a similar pipeline, start with the form → sheet → Airtable link; it’s the cheapest way to get a searchable, filterable backlog before you add the API calls. The rest of the stack (Make, Apps Script, Zapier) scales without any code changes once the data model is stable.
+*Running this on a $6/month DigitalOcean droplet. Zero maintenance since March.*
