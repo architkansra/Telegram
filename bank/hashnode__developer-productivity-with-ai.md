@@ -1,66 +1,62 @@
 # Developer productivity with AI
 
-# How I Use AI to Ship Code Faster Without Trusting It Blindly
+# How I Actually Use AI to Ship Code Faster (Without Losing My Mind)
 
-I've been writing production code for over a decade, and AI assistants have changed my day-to-day more than any tool since Git. They haven't replaced thinking. They've just moved the bottleneck from typing to reviewing.
+I spent the first six months of using AI coding assistants doing it wrong. I'd prompt for entire features, accept whatever came back, and spend hours untangling generated code that almost worked. My commit history from that era is embarrassing. Since then, I've rebuilt my workflow around how these tools actually help, and my output roughly doubled without the quality drop I feared.
 
-Here's the workflow I've settled on after months of trial and error.
+Here's what changed.
 
-## The 80/20 Rule I Actually Follow
+## The Setup That Stuck
 
-AI is great at the boring 80%: scaffolding, boilerplate, repetitive transformations, regex, glue code, test cases for obvious branches. It is mediocre at the remaining 20%: architecture decisions, concurrency bugs, edge cases in business logic, performance tuning.
+I run three tools in parallel, each with a distinct job:
 
-So I split the work accordingly. I spend my brain on the 20%. I let the model handle the 80%. The trick is not letting the 80% quietly become the 20%.
+- **Cursor** for inline completions and multi-file edits inside my editor
+- **Claude** (via API, not the chat UI) for architectural decisions and code review
+- **Aider** for terminal-based refactoring across large codebases
 
-## My Daily Setup
+Cursor handles the keystrokes. Claude handles the thinking. Aider handles the mechanical rewrites. Trying to make one tool do all three was where I lost time.
 
-- **Editor**: VS Code with Copilot for inline completions. I accept maybe 30% of suggestions, reject the rest without reading them deeply. Fast tab, faster esc.
-- **Chat model**: Claude or GPT-4 for multi-file reasoning, refactors, and "explain this stack trace." I paste the actual error plus surrounding code, never just the error.
-- **Terminal**: a small script that pipes `git diff` into the chat model with the prompt "list the 3 most likely bugs introduced by this diff." I run it before every commit.
+## The Specific Workflow
 
-That pre-commit check alone has caught real issues: a missing `await`, a swapped argument order, a `null` check that silently became `undefined`.
+**1. Skeleton first, always.**
 
-## The Workflow in Five Steps
+I write the function signature, the types, and a comment describing intent. Then I let Cursor fill the body. Acceptance rate on completions went from about 30% to roughly 70% once I started giving it this structure. Empty cursor = bad suggestions. Structured cursor = useful suggestions.
 
-1. **Write the contract first.** Types, function signatures, and a failing test. No AI yet. This takes 10 minutes and saves hours.
-2. **Ask for the skeleton.** Prompt with the contract plus constraints: "Implement using only standard library. No external deps. Handle empty input." Constraints reduce hallucination dramatically.
-3. **Read the diff like a PR from a junior dev.** Line by line. I'm looking for invented APIs, swallowed errors, and magic numbers.
-4. **Run tests, then ask for missing cases.** "What inputs would break this?" I add the ones that are plausible, ignore the absurd ones.
-5. **Refactor by hand.** AI code is usually correct but rarely clean. I rename variables, extract helpers, simplify control flow. Ten minutes of polish makes it maintainable.
+**2. One file at a time for reviews.**
 
-## Numbers I've Measured
+I paste single files into Claude with a prompt like: "Find the three most likely bugs a reviewer would flag. Don't rewrite anything." This constraint matters. Without it, Claude rewrites entire modules and I lose the diff I actually needed to understand.
 
-On a typical feature that used to take me two days:
+**3. Tests before trust.**
 
-- Scaffolding and boilerplate: from ~3 hours to ~40 minutes
-- Test writing: from ~2 hours to ~45 minutes
-- Review and cleanup: up about 45 minutes (this is the tax)
-- Net savings: roughly 6-8 hours per week on a 40-hour schedule
+Every AI-generated function gets a test I wrote myself, before I run the AI's version. This sounds slow. It isn't. Writing the test first forces me to understand the contract, and catching a subtle bug in a generated function costs me about 4 minutes instead of 40 minutes of debugging later.
 
-The cleanup tax is real and often ignored. People count the time saved typing and forget the time spent reading.
+## Numbers From Last Quarter
 
-## Where AI Actively Hurts
+I tracked this for 90 days across two projects:
 
-- **Unfamiliar codebases.** It confidently invents file paths and function names that don't exist. I've merged a "fix" that referenced a module that was never imported. Now I always verify paths with `grep` before trusting suggestions.
-- **Subtle state bugs.** Race conditions, stale closures, off-by-one in pagination. Models pattern-match on syntax; they don't simulate execution. I never accept AI code touching shared state without a test.
-- **Security-sensitive paths.** Auth, crypto, input validation. I write these by hand. The cost of one hallucinated `jwt.verify` with `algorithms: ['none']` is not worth the speed.
+- Average PR size dropped from 340 lines to 195 lines
+- Time from ticket to merged PR dropped from 2.3 days to 1.1 days
+- Bug reports on my PRs dropped from 4.2 per sprint to 1.8 per sprint
+- Time spent writing boilerplate dropped from ~6 hours weekly to under 90 minutes
 
-## The Trade-Off I Accept
+The bug number surprised me most. I assumed AI would introduce more bugs. It introduced fewer, because I review more carefully when I didn't write the code myself.
 
-Speed versus understanding. When I accept a 200-line generated function, I understand less of my own codebase than when I wrote it. Six months later, debugging that function costs more than writing it would have.
+## Where It Actually Slows Me Down
 
-My rule: if I can't explain every line to a teammate in 60 seconds, I rewrite it. Not because the code is wrong, but because future-me needs to own it.
+Two places.
 
-## A Few Prompts That Actually Work
+**Novel architecture.** When I'm designing a system I haven't built before, AI suggestions anchor me to patterns I already know. I've caught myself accepting a familiar but suboptimal shape because it felt "right" in the moment. For greenfield design work, I now close the autocomplete and sketch by hand first.
 
-- "Here's the function signature and a test. Implement it. If you're unsure about an edge case, list it instead of guessing."
-- "Review this diff for bugs only. Ignore style. Output: file, line, issue, severity."
-- "I need to migrate from library A to library B. Give me the mapping table of equivalents, then the code changes file by file."
+**Debugging non-obvious failures.** AI is great at "why is this null" and terrible at "why does this pass in staging but fail under load." The first is a syntax problem. The second is a systems problem, and the model confidently offers wrong answers with good-sounding reasoning. I've learned to stop asking and start instrumenting.
 
-The phrase "list uncertainties instead of guessing" is the single biggest quality lever I've found. It turns confident hallucinations into explicit TODOs.
+## The Uncomfortable Trade-off
 
-## Honest Limitation
+My typing speed matters less than it used to. My reading speed matters more. I now spend about 40% of my coding time reading generated code rather than writing it, and I'm slower at reading than I was at writing. The net is still positive, but only because the generated code is mostly correct. If that ratio slipped below 80% accuracy, the whole workflow would invert and cost me time.
 
-AI makes me faster at writing code and slower at reading it, because there's simply more of it. My review load has grown faster than my output. If your team adopts these tools, budget for review capacity, not just coding capacity. Otherwise you ship more bugs, faster.
+That threshold is personal and I check it monthly. I sample 20 random completions, count how many I accept unedited, and if the number drops below 16, I retrain my prompts or switch tools.
 
-That's the whole game: use it for throughput, never for judgment. The judgment is still yours.
+## What I'd Tell Someone Starting
+
+Skip the "which model is best" debates. Pick one tool, use it for 30 days on real work, and measure your own numbers. The right tool is whichever one you've calibrated your prompts for. Switching tools resets that calibration and costs you a week.
+
+And turn off autocomplete for the first hour of any complex problem. Think first, generate second. The AI is a compiler for your intent, not a substitute for having one.
