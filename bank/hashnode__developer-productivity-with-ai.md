@@ -1,142 +1,128 @@
 # Developer productivity with AI
 
-# How I Cut My Coding Time in Half Using AI (And Where It Still Falls Short)
+# How I Cut My Coding Time in Half with AI (And Where It Still Falls Short)
 
-I used to spend three hours writing a GraphQL resolver with proper error handling, pagination, and TypeScript types. Last month I did the same task in 45 minutes. The difference wasn't skill—it was changing *where* I apply AI in my workflow.
+I used to spend 40% of my day on boilerplate, repetitive refactors, and looking up syntax I'd written a hundred times. Now that's down to maybe 15%. Here's the actual workflow that got me there, the tools I pay for, and the places where AI still wastes my time.
 
-Here's the system that actually works for me, with the specific tools, prompts, and the one place I still don't trust it.
+## The Baseline: What I Was Doing Before
 
-## The Workflow That Changed Everything
+Six months ago, a typical feature ticket looked like this:
 
-### 1. Spec First, Code Second
+- 30 minutes reading existing code to understand patterns
+- 45 minutes writing the skeleton: interfaces, types, test stubs, error handling
+- 60 minutes on the actual logic
+- 30 minutes fixing lint errors, adding missing imports, formatting
+- 20 minutes writing tests that mostly verify the happy path
 
-I stopped asking AI to "build me a feature." Instead, I write a detailed spec in a markdown file, then feed it to the model.
+Total: ~3 hours for a medium-complexity feature. The logic was maybe 30% of that.
 
-**My spec template:**
+## What Changed: My Current AI Loop
+
+### 1. Context Priming (2 minutes)
+
+I keep a `CONTEXT.md` in every repo root. It contains:
+
 ```markdown
-## Feature: User Export API
-### Input
-- userId: string (UUID)
-- format: 'csv' | 'json' | 'xlsx'
-- dateRange?: { start: Date, end: Date }
-- fields?: string[] // optional field selection
+# Project Context for AI
 
-### Output
-- Streamed response (not buffered)
-- Filename: `export-{userId}-{timestamp}.{ext}`
-- Headers: Content-Disposition, Content-Type
+## Stack
+- Next.js 14 (App Router), TypeScript strict mode
+- PostgreSQL via Prisma, Redis for caching
+- Tailwind CSS, shadcn/ui components
+- Jest + React Testing Library, Playwright for e2e
 
-### Error Cases
-- 404: user not found
-- 403: requesting user != target user (unless admin)
-- 400: invalid format, dateRange.start > dateRange.end
-- 500: database timeout > 30s
+## Conventions
+- Server components by default, 'use client' only when needed
+- Zod schemas for all external boundaries
+- Error boundaries per route segment
+- No barrel exports — explicit imports only
+- Tests co-located with source: `*.test.ts` next to `*.ts`
 
-### Constraints
-- Must not load entire dataset into memory
-- Use existing Prisma client from context
-- Follow existing error handling pattern in /src/errors
+## Patterns to Follow
+- See `lib/api/handlers.ts` for request validation pattern
+- See `components/forms/` for controlled input patterns
+- See `hooks/use-mutation.ts` for server action wrappers
 ```
 
-I save this as `specs/user-export.md`, then prompt:
+I paste this into the chat at the start of every session. It costs 2 minutes and saves 20 minutes of "no, not like that" corrections.
 
-> "Implement this spec exactly. Use the existing patterns in `/src/routes` and `/src/services`. Return only the new files and the minimal diffs to existing files."
+### 2. Skeleton Generation (5 minutes)
 
-This alone eliminated 80% of the back-and-forth where AI hallucinates APIs that don't exist in my codebase.
+Prompt template I use:
 
-### 2. Context Window Management
+> Create the TypeScript interfaces, Zod validation schema, Prisma model additions, and empty function signatures for: [feature description]. Follow the patterns in `lib/api/handlers.ts` and `components/forms/`. Return only the file paths and code blocks.
 
-I learned the hard way that dumping my entire codebase into the prompt produces worse results than surgical context.
+I get back 4-6 files with correct imports, naming, and structure. I review, adjust maybe 10% of it, and save. What used to take 45 minutes now takes 5.
 
-**What I include:**
-- The spec file
-- 3-5 most relevant existing files (route handler, service, types, error classes)
-- The `package.json` dependencies section
+### 3. Logic Implementation (25 minutes)
 
-**What I exclude:**
-- Test files (unless I'm asking for tests)
-- Config files (unless changing them)
-- Anything in `node_modules`
+This is where I actually think. I write the core algorithm, the business rules, the edge cases AI misses. I use Copilot inline for:
 
-I use a simple bash function to assemble context:
+- Completing repetitive conditionals
+- Suggesting variable names that match my codebase
+- Writing the boring middleware glue
 
-```bash
-# In my .zshrc
-ai-context() {
-  local spec="$1"
-  shift
-  cat "$spec"
-  echo -e "\n\n--- RELEVANT FILES ---\n"
-  for file in "$@"; do
-    echo -e "\n### $file\n\`\`\`typescript\n$(cat "$file")\n\`\`\`"
-  done
-}
+But I **don't** ask it to "implement the payment flow." That produces subtle bugs I spend hours debugging. I implement the payment flow. AI writes the retry wrapper around it.
 
-# Usage: ai-context specs/user-export.md src/routes/users.ts src/services/export.ts src/types/api.ts > context.txt
-```
+### 4. Test Generation (8 minutes)
 
-Then I paste `context.txt` into the chat. Takes 15 seconds. Saves hours of "no, that's not how we do auth here" corrections.
+Prompt:
 
-### 3. Incremental Implementation with Verification Gates
+> Write Jest tests for `lib/payments/process.ts`. Cover: happy path, insufficient funds, network timeout, idempotency key reuse, invalid currency. Use the test utilities in `test/utils.ts`. Follow the pattern in `lib/api/handlers.test.ts`.
 
-I never ask for the whole feature at once. I break it into steps with verification between each:
+Output needs ~30% edits — usually missing edge cases or wrong mock shapes. But it's faster than writing from scratch.
 
-| Step | Prompt | Verification |
-|------|--------|--------------|
-| 1 | "Create the TypeScript types and Zod schemas for the input/output" | `npm run typecheck` passes |
-| 2 | "Write the service function with streaming, no route handler yet" | Unit test with mocked Prisma passes |
-| 3 | "Add the route handler with auth middleware integration" | `curl` against local dev server returns 200 |
-| 4 | "Add integration test hitting real database" | Test passes in CI pipeline |
+### 5. Review & Polish (10 minutes)
 
-If any verification fails, I paste the error and the relevant file back to the model. Usually fixes in one round.
+- Run lint, typecheck, tests
+- Fix the 3-4 things AI got wrong (usually import paths or null handling)
+- Commit
 
-### 4. The "Explain Your Reasoning" Trick
+Total: ~50 minutes vs 3 hours. The logic portion stayed the same; everything around it compressed.
 
-When AI suggests something that feels off, I add: "Explain your reasoning for this approach, including trade-offs vs alternatives."
+## Tools I Actually Pay For
 
-This caught a memory leak once. The model wanted to buffer the entire CSV in memory before streaming. Its explanation revealed it didn't realize our export datasets routinely hit 500k rows. I corrected: "Use a transform stream, process in batches of 1000." Fixed.
+| Tool | Cost | What I Use It For |
+|------|------|-------------------|
+| GitHub Copilot (Business) | $19/mo | Inline completions, chat in IDE |
+| Cursor Pro | $20/mo | Multi-file edits, codebase indexing, `@codebase` references |
+| Claude Pro | $20/mo | Large context refactors, architecture discussions |
 
-## Concrete Time Savings
+Total: $59/month. My rate is $150/hr. If this saves me 2 hours a week, it pays for itself in one day.
 
-Tracking my last 20 features (mix of backend, frontend, infra):
+## The Honest Limitation
 
-| Task Type | Before AI | With This Workflow | Time Saved |
-|-----------|-----------|-------------------|------------|
-| CRUD API endpoint | 90 min | 25 min | 72% |
-| React form with validation | 120 min | 40 min | 67% |
-| Database migration + types | 45 min | 12 min | 73% |
-| Integration test suite | 60 min | 20 min | 67% |
-| Dockerfile + CI config | 40 min | 10 min | 75% |
-| **Weighted average** | **~75 min** | **~24 min** | **~68%** |
+**AI cannot maintain conceptual integrity across a codebase over time.**
 
-The 68% figure holds across complexity levels. Simple stuff goes faster proportionally; complex stuff still saves time but the absolute hours reclaimed are higher.
+I learned this the hard way on a 6-month project. I let AI generate several features independently. Each looked fine in isolation. Together they created:
 
-## Tools I Actually Use Daily
+- Three different error-handling patterns
+- Two incompatible validation approaches
+- Duplicate utility functions with subtle behavioral differences
+- Inconsistent naming across modules
 
-- **Claude 3.5 Sonnet** (via API) for implementation — best at following specs and existing patterns
-- **GPT-4o** for architecture discussions — better at "should I use X or Y" reasoning
-- **Cursor** (IDE) for inline edits and tab completion — ~30% of my AI interactions
-- **GitHub Copilot Chat** for quick "how do I..." questions without leaving the editor
+The code worked. But onboarding a new dev took twice as long because there was no "one way" to do things. I spent a sprint consolidating — work AI *could* have done if I'd given it the right constraints upfront, but didn't because I was moving fast.
 
-I pay for all three. The $60/month total pays for itself in the first feature.
+Now I enforce: **one canonical pattern per concern, documented in CONTEXT.md, enforced by lint rules.** AI follows the pattern. It doesn't invent new ones.
 
-## The Honest Limitation: Refactoring Legacy Code
+## What I Don't Use AI For
 
-Here's where this breaks down.
+- Architecture decisions (service boundaries, data models, trade-off analysis)
+- Security-sensitive code (auth, crypto, payment integrations)
+- Performance-critical paths (I profile, then optimize manually)
+- Code reviews — I read every line. AI misses logic bugs that pass tests.
 
-I tried using this workflow on a 2,000-line Express route handler that had grown organically over three years. No tests. Inconsistent patterns. Implicit dependencies on global state.
+## The Metric That Matters
 
-The AI produced code that *looked* correct but introduced three subtle bugs:
-1. Assumed `req.user` exists (sometimes it's `req.auth`)
-2. Used `async/await` in a middleware that expected callbacks
-3. Missed a side-effect in a nested callback that updated a cache
+Not "lines of code per hour." That's a vanity metric.
 
-The spec was clear. The context included the file. But the model couldn't infer the *unwritten rules* of a messy codebase.
+My metric: **time from ticket pickup to production deploy.**
 
-**My rule now:** AI writes new code in clean areas. I refactor legacy code manually, then add tests, *then* AI can extend it.
+Before: 3-4 hours for a typical feature.
+After: 1-1.5 hours.
 
-This limitation isn't going away soon. Models don't have the institutional knowledge that lives in a team's collective head. They only see what's in the files.
+The 2+ hours saved go to: deeper testing, documentation, mentoring juniors, and the architectural work AI can't do.
 
-## What I'd Tell My Past Self
+---
 
-1.
+*If you try this workflow, start with the CONTEXT.md file. That single artifact determines whether AI amplifies your expertise or amplifies your confusion.*
