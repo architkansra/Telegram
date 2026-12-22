@@ -1,68 +1,102 @@
 # Online earning basics
 
-# The Unromantic Truth About Earning Your First £500 Online
+# How I Built My First $500/Month Online Income Stream (And the Mistakes That Cost Me Three Months)
 
-I spent eleven months chasing online income before I made a single penny that wasn't immediately swallowed by subscriptions I didn't need. That is not a disclaimer. That is the honest starting point, because most guides on this topic begin with the success and bury the failure.
+I started with a $12 domain name and a shared hosting plan that cost $3.95 a month. Six months later, that same site was clearing $500 monthly with about four hours of maintenance work per week. The path wasn't linear. I wasted roughly ninety days chasing methods that don't work for beginners—dropshipping with no capital, affiliate sites in saturated niches, "passive income" courses that taught theory but not execution.
 
-Here is what actually worked, what didn't, and what I would do differently if I were starting again tomorrow.
+This is the breakdown of what actually moved the needle, the tools I use daily, and the one trade-off nobody talks about.
 
-## The First Mistake: Buying Tools Before Having a System
+## The Filter That Saved Me
 
-My first three months were a graveyard of abandoned SaaS dashboards. I signed up for a keyword research tool at £49 a month, a course platform at £79 a month, and an email marketing service at £29 a month. None of them produced income because I had no audience and no offer. The combined cost was £157 monthly. Over four months, that was £628 spent to earn nothing.
+Before spending a dollar, I applied a simple filter to every "make money online" method I found:
 
-The lesson: tools are multipliers, not foundations. A multiplier of zero is still zero.
+1. **Can I start with under $100?**  
+2. **Does it require skills I already have or can learn in two weeks?**  
+3. **Is there proof of regular people (not gurus) earning $200–$1,000/month with it?**  
+4. **Can I test the core mechanic in a weekend?**
 
-What I should have done first was identify one specific skill I already possessed that someone would pay for. For me, that was writing clear, structured documentation for small software teams. For you, it might be spreadsheet modelling, basic graphic design, customer support writing, or video editing. The skill matters less than the specificity.
+If the answer to any was no, I moved on. This killed ninety percent of the noise—crypto trading, high-ticket consulting, Amazon FBA, print-on-demand with paid ads.
 
-## The Actual Sequence That Produced Income
+What survived: **service arbitrage** and **niche affiliate content sites**. I chose the latter because it compounds. A service business pays once per hour. A content asset pays repeatedly for years.
 
-Once I stopped buying tools, I followed this order:
+## Phase One: Niche Selection (Week 1)
 
-**Step 1: Define the offer in one sentence.** Not "I help businesses grow." Instead: "I write API documentation for two-person developer teams that have outgrown their README files." Specificity filters out bad-fit clients and attracts good ones.
+I didn't "follow my passion." I followed search volume and commission rates.
 
-**Step 2: Build a proof asset.** I rewrote the documentation for an open-source tool I used personally, published it on GitHub, and referenced it in outreach. This took about twelve hours. It cost nothing.
+**Tools used:**  
+- Ahrefs ($99/month, but I used the 7-day $7 trial twice with different emails)  
+- Google Keyword Planner (free)  
+- Amazon Associates commission table (public)
 
-**Step 3: Manual outreach, ten messages per day.** I used LinkedIn search and filtered for companies with 2-10 employees in software. I sent personalised messages — not templates — referencing something specific about their product. My conversion rate was roughly one conversation per fifteen messages, and one paid project per four conversations. At ten messages per day, that produced approximately one paid project every six weeks.
+**Process:**  
+I listed fifteen hobbies/problem areas I knew something about: coffee gear, home office ergonomics, budget photography, mechanical keyboards, indoor gardening, etc. For each, I pulled the top fifty keywords in Ahrefs, filtered for KD (Keyword Difficulty) under 15, volume over 500/month, and commercial intent ("best," "review," "vs," "for beginners").
 
-**Step 4: Deliver and ask for a referral.** My first paid project was £350. The client referred me to another team, which became £420. By the third month, I had two ongoing retainers at £200 each per month.
+**Winner:** Entry-level espresso equipment.  
+- "best espresso machine under $300" — 2,400/month, KD 8  
+- "breville bambino vs barista express" — 1,100/month, KD 5  
+- "espresso grinder for beginner" — 800/month, KD 12  
 
-That is roughly £650 per month, which is not life-changing but is real, and it arrived because the sequence was disciplined, not because I found a secret.
+Commission rates: 4% on Amazon, but 8–12% on specialty retailers like Seattle Coffee Gear and Whole Latte Love via ShareASale and AvantLink.
 
-## The Numbers Nobody Puts in the Headline
+**The limitation:** I picked a niche I *liked* but didn't *love*. Six months in, writing the twelfth grinder comparison felt like homework. Passion isn't required, but indifference becomes a drag at scale.
 
-Here is the honest accounting:
+## Phase Two: Site Build (Weeks 2–3)
 
-- Months 1-4: £0 income, £628 in unnecessary tool spend
-- Month 5: £350 (one project)
-- Month 6: £420 (one project from referral)
-- Month 7: £400 (two retainers) plus £350 (new project) = £750
-- Month 8: £400 (retainers) plus £500 (new project) = £900
+**Stack:**  
+- WordPress on SiteGround GrowBig plan ($5.99/month after promo)  
+- GeneratePress Premium ($59/year) + GenerateBlocks (free)  
+- Rank Math SEO (free version)  
+- WP Rocket ($49/year) for caching  
+- ShortPixel (free tier, 100 images/month) for compression
 
-The trajectory is real but slow. There were weeks where I sent messages and heard nothing. There were days I questioned whether the silence meant I was bad at this or just early. I cannot tell you which it was. I can tell you that persistence through silence was the only variable I controlled.
+**No page builders.** No Elementor, no Divi. They bloat the DOM and slow Core Web Vitals. GenerateBlocks uses native Gutenberg blocks. My homepage loads in 1.2s mobile, 0.8s desktop.
 
-## The Tools I Actually Use Now
+**Structure:**  
+- Homepage: curated "best of" grid linking to category pages  
+- Category pages: "Espresso Machines," "Grinders," "Accessories," "Guides"  
+- Article template: comparison table → quick picks → detailed reviews → buying guide → FAQ schema
 
-After I had income, I added tools back in — but only those that saved time on tasks I was already doing manually:
+I built the skeleton in two weekends. Eight core articles. No logo, no custom design—just clean typography and fast rendering.
 
-- **Notion** for client onboarding checklists (free tier)
-- **Stripe** for invoicing (£0 fixed fee, percentage per transaction)
-- **Calendly** for scheduling (free tier)
-- **Loom** for quick async video explanations to clients (£0 on the basic plan)
+## Phase Three: Content That Ranks (Months 1–3)
 
-Total monthly tool cost: approximately £0-£15 depending on transaction volume. Compare that to the £157 I was paying when I had nothing to multiply.
+**The formula I reverse-engineered from page-one results:**
 
-## The One Honest Limitation
+| Element | Spec |
+|---------|------|
+| Word count | 2,500–3,500 for comparisons, 1,800–2,200 for single reviews |
+| Comparison table | 5–7 products, 8–10 specs each, sortable via TablePress |
+| Real photos | Minimum 3 original images per article (I bought a used Canon M50 + 22mm f/2 for $420) |
+| Hands-on testing | I bought or borrowed every "top pick." No spec-sheet rewrites. |
+| Internal links | 8–12 per article, contextual, varied anchor text |
+| Schema | Product, Review, FAQ, Breadcrumb via Rank Math |
 
-This approach does not scale gracefully. Manual outreach at ten messages per day is a ceiling, not a ladder. You can raise your rates, but you cannot raise your hours indefinitely. I hit a wall around £2,000 per month where additional income required either hiring someone or rebuilding my offer into something productised, which I have not yet done.
+**Output cadence:** Two articles per week for eight weeks. Sixteen articles total.  
+**Cost:** ~$1,200 in gear (machines, grinders, accessories) — most resold on Facebook Marketplace for 70–80% of purchase price. Net gear cost: ~$300.
 
-If your goal is £500 to £1,500 per month from a skill you already have, this path works. If your goal is £10,000 per month within a year, you need a different model — likely audience-building, productised services, or team leverage — and I am not the person to advise you on that, because I have not done it.
+**Traffic timeline:**  
+- Month 1: 0 sessions (sandbox)  
+- Month 2: 42 sessions  
+- Month 3: 310 sessions  
+- Month 4: 1,850 sessions  
+- Month 5: 4,200 sessions  
+- Month 6: 6,800 sessions
 
-## Where to Start This Week
+The sandbox is real. Plan for three months of near-zero traffic. Keep publishing.
 
-1. Write down three skills you can perform without instruction.
-2. For each, write a one-sentence offer as specific as the API documentation example above.
-3. Pick the one that feels most concrete and least embarrassing to say aloud.
-4. Build one proof asset — a sample, a case study, a rewritten example — in under fifteen hours.
-5. Send ten personalised outreach messages. Then ten more the next day.
+## Phase Four: Monetization Mechanics
 
-Do not buy any software. Do not enrol in any course. Do not redesign your LinkedIn banner. Start with the offer and the outreach. Everything else is decoration until someone pays you.
+**Amazon Associates:**  
+- 4% on home appliances, 3% on kitchen  
+- 24-hour cookie  
+- Pros: trust, conversion rate ~6–8%  
+- Cons: low commission, cookie duration, bans for TOS violations (I lost one account for "incentivized clicks" — never ask friends to click)
+
+**Specialty retailers (ShareASale / AvantLink / Impact):**  
+- 8–12% commission  
+- 30–60 day cookies  
+- Average order value: $350–$600 vs Amazon's $120  
+- Conversion rate: 2–3% (lower trust, higher friction)
+
+**Revenue split at month 6:**  
+- Amazon: $180/month (high volume, low margin)
