@@ -1,53 +1,33 @@
 # AI workflows
 
-# The AI Workflow I Rely On to Turn One Idea Into Ten Assets
+# How I Run a Two-AI Workflow That Actually Saves Me Four Hours a Week
 
-I used to treat AI like a fancy search box. I’d type a prompt, get a answer, then manually copy it into three different tools. That worked, but it was slow and the quality drifted because every step started from scratch. The shift came when I stopped asking AI for finished pieces and started chaining small, boring tasks into one repeatable workflow. Now one raw idea becomes a transcript, a summary, three social posts, a newsletter blurb, and a thumbnail prompt without me touching the keyboard between steps.
+I started using AI tools the way most people do: one chat window, one long prompt, a wall of text back, and then twenty minutes of editing. It worked, sort of. But the editing ate the time I thought I'd saved.
 
-Here is the exact workflow I run, the tools I use, and the one place it still breaks.
+The change that mattered wasn't a better model. It was splitting the work across two tools with different jobs.
 
-## The Stack
+## The Setup
 
-- **Transcription:** Whisper (local) for audio, or a hosted equivalent when I’m on mobile
-- **Orchestration:** n8n self-hosted on a cheap VPS; Zapier when I need a trigger that n8n doesn’t support natively
-- **Models:** GPT-4 for structure and reasoning, Claude for long-form drafting and tone correction
-- **Storage:** Notion database as the single source of truth; Google Sheets for anything numeric
-- **Delivery:** Buffer for scheduling, Mailchimp for the newsletter send
+I keep two browser tabs open all day. The first is a general-purpose assistant I use for drafting and thinking. The second is a tool focused on structured output — tables, JSON, checklists. They are not interchangeable. Each has a narrow role.
 
-Total monthly cost lands around $40–$60 depending on transcription volume. The VPS is $6, the rest is API usage.
+My morning routine takes about fifteen minutes. I paste a short brief into the drafting tool: the piece I'm working on, the audience, the tone, and what I want to avoid. I ask for three outlines, not one. That single change — three options instead of one — is what stopped me from staring at a blank page.
 
-## The Workflow, Step by Step
+I pick the outline I like, ask for a first draft, and then stop. I do not polish inside that tool. This is the rule I break most often and regret every time.
 
-**1. Capture.** I record a 5–10 minute voice memo on my phone. The file lands in a watched folder via Syncthing. No cloud upload delay, no manual export.
+## The Handoff
 
-**2. Transcribe.** A Whisper node runs locally and drops a raw transcript into Notion with a status of “raw.” This takes roughly 2 minutes for a 10-minute file on my hardware.
+The draft goes into the second tool. Its job is structure. I ask it to extract a checklist of claims, flag anything without a source, and convert the draft into a heading-and-bullet skeleton. That gives me a map of what I actually said, which is different from what I thought I said.
 
-**3. Clean.** A Claude prompt removes filler, fixes proper nouns, and adds speaker labels if needed. Output is a clean transcript with a word count. I keep this step separate from drafting because mixing cleanup and creation produces muddy copy.
+From there I rewrite by hand. Yes, by hand. The AI gave me a draft; the human gives it a voice. Usually this takes thirty minutes per piece.
 
-**4. Extract structure.** GPT-4 reads the clean transcript and returns a JSON object: title ideas (5), key claims (3), quotable lines (5), and a one-sentence thesis. I enforce JSON because freeform summaries drift.
+## The Weekly Audit
 
-**5. Draft assets in parallel.** Four separate prompts, each fed only the JSON from step 4, not the full transcript:
-- A 150-word newsletter blurb
-- Three short social posts, each under 280 characters
-- A long-form outline with H2s
-- A thumbnail prompt with subject, emotion, and text overlay
+Once a week I review everything I published. I paste the final version and the original draft into the second tool and ask for a diff summary: what changed, what got cut, what was added. Over time this became a record of my own habits. I cut roughly thirty percent of every draft. Knowing that changed how I write the first version — shorter, fewer qualifiers, fewer throat-clearing sentences.
 
-**6. Human gate.** Everything lands in a Notion view called “Review.” I spend 10–15 minutes editing. This is non-negotiable. The workflow saves drafting time; it does not remove my judgment.
+## The Numbers
 
-**7. Publish.** Approved items move to a “Ready” status and push to Buffer or Mailchimp via webhook. The original voice memo moves to an archive folder.
+Before this setup: roughly two hours per piece, mostly in editing. After: about forty-five minutes, with most of that in the human rewrite. Across four pieces a week, that is the four hours.
 
-## Numbers From a Typical Run
+## The Honest Part
 
-- Raw idea to review queue: 8–12 minutes
-- My editing time: 10–15 minutes
-- Total assets produced: 10 (transcript, summary, 3 social posts, newsletter blurb, long-form outline, thumbnail prompt, 2 quote cards)
-- Cost per full run: roughly $0.15–$0.30 in API calls
-- Before this workflow, the same output took me 2–3 hours of scattered work
-
-The biggest gain wasn’t speed. It was consistency. Because every asset derives from the same JSON structure, the messaging stays aligned across channels.
-
-## The Honest Limitation
-
-This workflow is terrible for anything requiring original research, legal precision, or deep emotional nuance. The models compress toward the average, so if my voice memo contains an unusual argument or a personal story with specific details, the parallel drafting step tends to flatten it. I catch this in review, but it means I still write the most personal pieces by hand. I also would not run client-facing or medical-adjacent copy through it unsupervised. The human gate is a feature, not a formality.
-
-If you build one of these, start with the capture step and add one transformation at a time. The temptation is to automate everything on day one. I did that and spent a week debugging prompts instead of publishing. Build the pipe, then widen it.
+This only works if I hold the line on the rule: draft in one place, structure in another, rewrite by hand. The temptation is to let the drafting tool do everything, because it can. When I do, the output reads like everyone else's, and the editing time comes back with interest. The limitation is discipline, not capability. The tools are good enough. My attention span is the bottleneck.
