@@ -16,7 +16,7 @@ import shutil
 import subprocess
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import config
 
@@ -42,6 +42,55 @@ def _append_manifest(entry: dict) -> None:
         os.makedirs(STATE_DIR, exist_ok=True)
         with open(MANIFEST_PATH, "a", encoding="utf-8") as handle:
             handle.write(json.dumps(entry) + "\n")
+    except OSError:
+        pass
+
+
+def _failures_path() -> str:
+    return os.path.join(STATE_DIR, "failures.jsonl")
+
+
+def _load_failures() -> list[dict]:
+    out = []
+    try:
+        with open(_failures_path(), encoding="utf-8") as handle:
+            for line in handle:
+                if not line.strip():
+                    continue
+                try:
+                    out.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+    except OSError:
+        pass
+    return out
+
+
+def _recent_failures() -> set[str]:
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=24)
+    failed = set()
+    for entry in _load_failures():
+        video_id = entry.get("video_id")
+        if not video_id:
+            continue
+        try:
+            ts = datetime.fromisoformat(str(entry.get("ts", "")).replace("Z", "+00:00"))
+            if ts >= cutoff:
+                failed.add(video_id)
+        except (TypeError, ValueError):
+            continue
+    return failed
+
+
+def _record_failure(video_id: str, reason: str) -> None:
+    try:
+        os.makedirs(STATE_DIR, exist_ok=True)
+        with open(_failures_path(), "a", encoding="utf-8") as handle:
+            handle.write(json.dumps({
+                "video_id": video_id,
+                "reason": reason[:200],
+                "ts": datetime.now(timezone.utc).isoformat(),
+            }) + "\n")
     except OSError:
         pass
 
@@ -113,6 +162,7 @@ def targets() -> list[dict]:
     manifest_entries = _load_manifest()
     manifest = {(m.get("campaign"), m.get("video_id")) for m in manifest_entries}
     manifest_video_ids = {m.get("video_id") for m in manifest_entries if m.get("status") in ("ready_to_post", "posted")}
+    failed = _recent_failures()
     joined_brands = {j.get("brand", "").lower(): j for j in joined}
     out = []
     for v in vids:
@@ -121,6 +171,8 @@ def targets() -> list[dict]:
             continue
         key = (v.get("campaign"), v.get("video_id"))
         if key in manifest or v.get("video_id") in manifest_video_ids:
+            continue
+        if v.get("video_id") in failed:
             continue
         out.append({"campaign": j, "video": v})
     return out
@@ -202,7 +254,17 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
         "--quiet",
         video["url"],
     ]
-    result = subprocess.run(dl_cmd, capture_output=True, text=True, timeout=300)
+    try:
+        result = subprocess.run(dl_cmd, capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.SubprocessError) as exc:
+        _record_failure(vid, f"{type(exc).__name__}: {str(exc)[:120]}")
+        errorbox.record_error(
+            "clip_pipeline",
+            f"download fail ({vid}): {type(exc).__name__}: {str(exc)[:120]}",
+            heal="agle cycle me dobara try hoga",
+        )
+        _discover_skill_help("yt-dlp download fail", campaign, video, _team_retry)
+        return None
     if result.returncode != 0 or not os.path.exists(tmp):
         actual = tmp if os.path.exists(tmp) else None
         if not actual:
@@ -212,6 +274,7 @@ def make_clip(campaign: dict, video: dict, _team_retry: bool = False) -> dict | 
                     actual = guess
                     break
         if not actual:
+            _record_failure(vid, result.stderr[-120:])
             errorbox.record_error(
                 "clip_pipeline",
                 f"download fail ({vid}): {result.stderr[-120:]}",
@@ -357,10 +420,11 @@ def run_once(max_clips: int = 1, preferred_brand: str = "") -> dict:
         "made": made,
         "details": details,
     }
-    try:
-        os.makedirs(STATE_DIR, exist_ok=True)
-        with open(os.path.join(STATE_DIR, "state.json"), "w", encoding="utf-8") as handle:
-            json.dump(state, handle)
-    except OSError:
-        pass
+    if not preferred_brand:
+        try:
+            os.makedirs(STATE_DIR, exist_ok=True)
+            with open(os.path.join(STATE_DIR, "state.json"), "w", encoding="utf-8") as handle:
+                json.dump(state, handle)
+        except OSError:
+            pass
     return state
