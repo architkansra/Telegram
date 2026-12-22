@@ -1,41 +1,36 @@
 # Passive income systems
 
-## Passive Income Systems
+# How I Built Three Passive Income Systems That Run Without Me
 
-# Passive Income Systems
+I spent two years trading hours for dollars before I built my first system that paid me while I slept. It was not passive at the start. It took forty hours of setup to save two hours a week, and the first month it earned twelve dollars.
 
-I have built a diversified passive income system that generates cash flow without active work. The core of the system is a mix of dividend stocks, REITs, and peer‑to‑peer loans, each contributing a specific dollar amount and yield.
+Here are the three systems I actually run, with the numbers and tools attached.
 
-## Dividend Stocks
+## System 1: A digital product sold through an email sequence
 
-I allocate $8,000 to a basket of high‑quality dividend stocks through the Fidelity brokerage. My selection includes:
-- 40% in a large‑cap consumer staples ETF (e.g., VDC) with an average yield of 3.2%.
-- 30% in a health‑care ETF (e.g., VHT) with an average yield of 2.8%.
-- 30% in a technology ETF (e.g., VGT) with an average yield of 1.5%.
+I wrote a short guide on a technical skill I use in my day job. It is forty pages, priced at twenty-nine dollars, and hosted on Gumroad. I drive traffic to it from one evergreen article on my personal site. When someone joins my list, they get a three-email sequence on ConvertKit that introduces the problem and links to the product.
 
-With $8,000 invested, the expected annual dividend income is roughly $400. I set up automatic dividend reinvestment in the Fidelity account, so each dividend payment buys additional shares without manual effort.
+It makes between four hundred and seven hundred dollars a month. Maintenance is thirty minutes a month: I check Gumroad analytics, confirm the email sequence is still delivering, and occasionally swap the featured image.
 
-## REITs
+## System 2: Automatic index fund investing
 
-I invest $5,000 in a real‑estate investment trust ETF (e.g., VNQ) via the same brokerage. The ETF currently offers a distribution yield of about 4.0%. This position generates approximately $200 of yearly cash flow. I use the “auto‑reinvest” feature to compound the REIT distributions.
+I set up a recurring transfer from my checking account to a brokerage account on the first of every month. The money buys shares in a total stock market index fund through Vanguard. Dividends are set to reinvest automatically. The current yield averages around four percent annually.
 
-## Peer‑to‑Peer Lending
+Setup took one afternoon. Ongoing work is zero minutes per month. I log in once a quarter to confirm the transfer cleared.
 
-I allocate $7,000 to the LendingClub platform, spreading the capital across 140 individual loans with an average interest rate of 6.5% and an average term of 3 years. After accounting for platform fees, the net annual return is roughly $455. I enable the “auto‑invest” setting so that any principal repayments are immediately reinvested into new loans, keeping the cash flow steady.
+## System 3: A single-bedroom condo with a property manager
 
-## Tracking and Automation
+I bought one condo with twenty percent down and hired a property manager to handle leasing, repairs, and rent collection. After the mortgage, taxes, insurance, and management fee, it nets six hundred dollars monthly. I do not talk to tenants. I do not schedule plumbers.
 
-I maintain a Google Sheets workbook that pulls monthly statements from Fidelity, VNQ, and LendingClub via CSV imports. The sheet calculates:
-- Total cash received each month.
-- Cumulative dividend and interest income.
-- Reinvested amounts.
+The manager takes ten percent of collected rent. I review the annual statement once a year.
 
-I review the sheet every quarter and adjust allocations if a particular sector’s yield drops below my target of 3% annual return.
+## The framework I followed
 
-## Limitation and Trade‑off
+1. **Pick one asset that sells while you sleep.** A digital file, an investment position, or a physical unit. It must exist independently of your daily labor.
+2. **Build the distribution pipe once.** Write the email sequence. Set up the auto-transfer. Sign the management contract. Do it manually so you never have to do it again.
+3. **Remove yourself from the transaction.** If you still have to answer customer emails at midnight, you have a job, not a system.
+4. **Measure monthly, not daily.** Passive income lags. Checking it weekly tempts you to fix what is not broken.
 
-The main trade‑off is liquidity. While the dividend and REIT components provide relatively stable cash flow, the peer‑to‑peer loans lock up capital for several years. If I need cash quickly, I must sell shares or REIT units, which may incur market penalties. To mitigate this, I keep a separate $3,000 high‑yield savings account as an emergency buffer, which limits the amount I can allocate to higher‑yield but less liquid assets.
+## The honest limitation
 
-## Summary
-
-My passive income system delivers a combined annual cash flow of about $1,055 on a total invested capital of $20,000, yielding an overall net return of roughly 5.3% after fees and taxes. The structure is simple, uses well‑known financial tools, and can be maintained with minimal ongoing effort. The only drawback is reduced liquidity in the loan portion, which I balance by maintaining a cash reserve. This approach remains effective regardless of market cycles, making it a reliable evergreen strategy.
+Nothing is passive until it has been fed. My first digital product earned twelve dollars in month one. The condo sat vacant for eight weeks before the first lease signed. You either front-load money or front-load time. I traded forty hours of writing and forty hours of landlord research before any of this ran without me. The trade-off is simple: passive income is active income delayed, not eliminated.

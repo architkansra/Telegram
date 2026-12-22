@@ -2,67 +2,51 @@
 
 # How I Use AI Tools to Build Passive Income Streams
 
-I run two niche websites that earn affiliate revenue while I sleep. I did not build them by writing every word myself. I built them using AI tools to handle the first draft, and my own editing to make the content useful enough that people actually click through and buy.
+I spent six months building a niche content site before I made my first dollar from it. The turning point was not working more hours. It was offloading the repeatable parts of production to AI tools so the assets could keep earning without daily maintenance.
 
-Here is the exact system I use, the tools I pay for, and the numbers behind it.
+Here is the system I run, the tools I use, and the numbers behind each stream.
 
-## The stack
+## 1. Print-on-demand designs with AI image generation
 
-I use five tools. Everything else is optional.
+I create digital artwork, upload it to print-on-demand platforms, and earn a royalty whenever someone buys a t-shirt, poster, or phone case featuring that design. I do not hold inventory or ship anything.
 
-- **Keyword research:** Ahrefs (or Ubersuggest if you want a free starting point)
-- **AI writing:** Claude for long-form drafts, ChatGPT for outlines and short copy
-- **Images:** Midjourney for featured images and illustrations
-- **Publishing:** WordPress with a lightweight theme
-- **Monetization:** Amazon Associates and one niche-specific affiliate program
+My workflow:
 
-Total monthly cost: roughly $90, depending on image usage.
+1. Generate a base image in Midjourney using a narrow style prompt (for example, "vintage botanical illustration, flat vector, cream background, no text").
+2. Upscale the image and remove the background in Photoshop or a free equivalent.
+3. Upload the PNG to Redbubble and TeePublic with five to ten keyword tags per design.
+4. Repeat until I have a catalog of two hundred designs in a single niche.
 
-## The workflow
+Royalty rates vary by product and platform, usually between fifteen and thirty percent of the base price. A design that sells once a month at a twenty-dollar base price might return three to six dollars. The income is passive after upload, but the front-loaded work is significant: I typically produce thirty designs before seeing the first sale.
 
-### Step 1: Pick a topic with buying intent
-I do not write about "what is X." I write about "best X for Y" or "X versus Z." Those phrases signal someone is close to a purchase decision.
+## 2. AI-assisted affiliate content sites
 
-I look for keywords with:
-- Search volume above 500 per month
-- Keyword difficulty under 25
-- At least three affiliate products I can genuinely recommend
+I run a small content site in a specific hobby niche. I use a large language model to draft article outlines and first drafts, then I edit heavily for accuracy and voice before publishing.
 
-### Step 2: Generate an outline with AI
-I paste the keyword into ChatGPT with this prompt:
+My process for each article:
 
-```
-Create a detailed article outline for a product comparison post targeting the keyword "[keyword]." The audience is beginners. Include an introduction, five comparison criteria, a section for each product, a verdict table, and a conclusion. Keep the tone practical and avoid hype.
-```
+- Choose a long-tail keyword with clear purchase intent.
+- Prompt the model for an outline with eight to ten sections.
+- Write the introduction and conclusion myself to avoid generic phrasing.
+- Paste the model's draft into my editor, fact-check every product claim, and insert affiliate links.
+- Publish and ignore the article unless traffic drops.
 
-I never use the outline exactly as generated. I delete sections that do not apply to my audience and add one or two criteria I know matter from personal experience.
+I target Amazon Associates and niche affiliate programs. Commission rates range from one percent to ten percent depending on the category. A single article earning two dollars per day in affiliate commissions produces about sixty dollars per month. I currently maintain forty articles in this format. Most earn less than one dollar per day, but a few outliers carry the portfolio.
 
-### Step 3: Draft section by section
-I feed the outline into Claude one section at a time. Section-by-section drafting produces better quality than asking for a full 2,000-word article in one prompt.
+## 3. Automated newsletter curation
 
-Example prompt for a single section:
+I operate a paid newsletter that summarizes developments in a technical niche. I built a simple script that pulls RSS feeds from ten sources, sends the headlines to an LLM for one-paragraph summaries, and formats the output into a newsletter draft.
 
-```
-Write the "Ease of Setup" section for a comparison between Product A and Product B. Target word count: 300 words. Mention setup time, required technical skill, and one specific frustration point for each product. Do not invent specifications. Use a helpful, neutral tone.
-```
+The stack:
 
-### Step 4: Edit and add proof
-This is where most AI content fails. I read every paragraph and do three things:
+- Python script with the OpenAI API
+- RSS parser for source aggregation
+- Substack for delivery and payments
 
-1. Delete generic phrases like "in today's fast-paced world" and "it is important to note."
-2. Add one specific detail I know from testing or research (a model number, a price I actually saw, a limitation I encountered).
-3. Insert an affiliate link where the product is mentioned naturally.
+I review and edit each issue for twenty minutes before sending. The newsletter costs five dollars per month. With two hundred subscribers, that is one thousand dollars per month in gross revenue. The AI handles summarization; I handle curation, tone, and subscriber support.
 
-A 1,500-word article takes me about 90 minutes from keyword to publish.
+## The honest limitation
 
-### Step 5: Create images
-I generate one featured image per article in Midjourney using a consistent style prompt so the site looks cohesive. I also make one comparison table screenshot and one process image if the topic requires it.
+AI tools reduce production time, but they do not remove the need for distribution. I have uploaded designs that never sold, published articles that received zero traffic, and written newsletters that gained no subscribers. The tools create inventory; they do not guarantee an audience. I treat every AI-generated asset as a small experiment, and I expect most of them to earn nothing.
 
-### Step 6: Publish and interlink
-I publish on WordPress, set the category, add the meta description, and link to two other articles on the same site. Internal linking keeps readers on the site longer and helps search engines understand the topic cluster.
-
-## What the numbers look like
-
-I publish three articles per week across both sites. After about six months of consistent publishing, each site typically reaches the point where older articles earn more than new ones. That is the passive part: an article I wrote and published once continues to generate affiliate commissions as long as it ranks and the product remains available.
-
-My highest-earning article makes
+If you are starting from zero, pick one stream, set a concrete volume goal—such as fifty designs or twenty articles—and measure results after you hit that volume. Passive income from AI tools is real, but it is front-loaded work disguised as automation.

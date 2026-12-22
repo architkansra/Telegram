@@ -32,15 +32,15 @@
   "last_commit": "50ac4dcfa6ae4c9d6f72c2cbc2e316b9257c15e0",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Read the Existential Pleas AI Agents Are Making to Philosophers - WSJ",
-    "until": 0,
+    "topic": "I'm going on parental leave [devjournal]",
+    "until": 1797928371.8548985,
     "started_by": "telegraph",
     "used_by": [
-      "telegraph"
+      "telegraph",
+      "wordpress"
     ]
   },
   "topic_blocklist": {
-    "ai-blueprint-for-gtm-how-to-build-an-ai-first-revenue-engine": 1797819292.3353877,
     "nine-predictions-for-2027-from-a-generative-ai-realist-marcu": 1797822437.3385782,
     "openai-shuts-down-experimental-model-after-agents-create-an-": 1797823039.0858264,
     "explained-openai-s-ai-agents-got-married-and-created-a-daugh": 1797825752.8484943,
@@ -58,11 +58,13 @@
     "google-antigravity-on-android-and-ios": 1797900465.1195,
     "upload-your-agent-logs-to-accelerate-open-source-llm-researc": 1797900576.878429,
     "gpt-ada-helps-physicists-make-progress-on-decades-old-proble": 1797905237.1723092,
-    "read-the-existential-pleas-ai-agents-are-making-to-philosoph": 1797905646.5050306
+    "read-the-existential-pleas-ai-agents-are-making-to-philosoph": 1797905646.5050306,
+    "opus-5-6-can-t-write-a-tokenizer": 1797906034.285341,
+    "hdfc-bank-q3-financial-results": 1797906661.1120763
   },
   "warmup": {
-    "last_run": "2026-12-22 02:18",
-    "spent": 18,
+    "last_run": "2026-12-22 02:39",
+    "spent": 16,
     "queue_posts": 11,
     "bank_posts": 3
   },

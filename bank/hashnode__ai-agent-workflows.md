@@ -1,48 +1,52 @@
 # AI agent workflows
 
-## Building Reliable AI Agent Workflows  
+# Building Reliable AI Agent Workflows: A Step-by-Step Framework
 
-I have built a production‑grade AI agent pipeline that runs continuously without human intervention. Below is the exact setup I use, the concrete steps I follow, and the single trade‑off I accept.
+The first agent I built looped for 47 iterations before I killed the process. It was supposed to read three PDFs, extract pricing tables, and email a summary. Instead, it kept rewriting the same paragraph and burned through roughly $0.12 of API credits per minute. I learned that an agent is not just a chatbot with a longer prompt. It is a workflow with loops, guards, and exit conditions.
 
-### 1. Define the agent’s purpose and boundaries  
-I start by writing a short specification that lists the exact input fields (e.g., a JSON object with `query` and `context`) and the required output format (e.g., a JSON object containing `answer` and `citation`). This contract stays unchanged throughout the agent’s life.
+Here is how I structure AI agent workflows so they run unattended without becoming expensive infinite loops.
 
-### 2. Choose an orchestration framework  
-I use **LangChain** because it provides a clear chain‑of‑thought interface and built‑in memory handling. The library version I lock to is `0.2.12`, which pins the underlying dependencies and avoids surprise upgrades.
+## What I mean by an agent workflow
 
-### 3. Implement the core chain  
-```python
-from langchain import LLMChain
-from langchain.llms import OpenAI
+An AI agent workflow is a sequence of steps where a large language model decides which action to take next, rather than following a fixed script. The model has access to tools—search, database queries, email sends, code execution—and it chooses when to use them.
 
-llm = OpenAI(model="gpt-4", openai_api_key="YOUR_KEY", max_tokens=500)
-memory = {"type": "json", "json": {"query": "", "context": ""}}
-chain = LLMChain(llm=llm, memory=memory, prompt="Answer the question using the context.")
-```
-I limit the LLM to **500 tokens** per request to keep costs predictable. The prompt is static; I never modify it after deployment.
+The difference between a standard prompt chain and an agent workflow is the feedback loop. A chain runs linearly: input to model A, then to model B. An agent observes the result of its own action, decides if the task is complete, and either finishes or tries again.
 
-### 4. Add a message queue for asynchronous processing  
-I publish incoming requests to a **RabbitMQ** queue with a maximum depth of **1000** messages. Workers consume messages in batches of 10, which smooths spikes without overloading the LLM API.
+## The pattern I use
 
-### 5. Error handling and retries  
-Each worker wraps the chain call in a `try/except` block:
-- On network errors, I retry up to **3** times with exponential backoff (1 s, 2 s, 4 s).
-- If the LLM returns a structured error (e.g., token limit exceeded), I capture the error, log it, and return a generic fallback response.
+Every agent workflow I deploy follows six stages:
 
-### 6. Logging and monitoring  
-I write structured JSON logs to a file rotated every **10 MB**. Each log entry contains:
-- `request_id`
-- `step` (`"receive"`, `"queue"`, `"invoke"`, `"retry"`, `"log"`, `"response"`)
-- `duration_ms` (computed with `time.perf_counter`)
-- `error` (if any)
+1. **Trigger**: A webhook, cron schedule, or manual button starts the run.
+2. **Classifier**: A small, fast model categorizes the input. This keeps expensive models from working on irrelevant tasks.
+3. **Planner**: The main model breaks the goal into numbered subtasks and writes them to a scratchpad.
+4. **Worker**: Specialized prompts execute one subtask at a time, each with its own tool access.
+5. **Validator**: A separate model or rule-based check judges whether the output meets the acceptance criteria.
+6. **Output handler**: The result is written to a database, sent via email, or queued for human review.
 
-A simple Grafana dashboard reads the log file via a Prometheus exporter and alerts when average latency exceeds **500 ms** or when error rate climbs above **2 %**.
+If the validator fails, the workflow returns to the planner with the error message attached. I cap retries at three attempts. After that, the run fails and alerts me.
 
-### 7. Deployment container  
-I package the whole service in a **Docker** image based on `python:3.11-slim`. Resource limits are set to **2 CPU** and **8 GB RAM**, which matches the VM I rent. The container runs the worker script as the entrypoint.
+## A concrete example: support ticket triage
 
-### 8. One honest limitation / trade‑off  
-The biggest trade‑off is **latency versus cost**. Adding extra processing steps — such as a summarization chain before the LLM call — reduces token usage and therefore cost, but it adds **150 ms** of extra latency per request. I accept this because my users prioritize accurate, concise answers over ultra‑fast responses. If I removed those steps, I would see lower latency but higher API bills and occasional token‑limit failures.
+I run a workflow that processes incoming support emails. Here is the exact flow:
 
-### 9. Scaling considerations  
-When traffic grows, I increase the number of worker replicas behind a **Kubernetes** deployment. Each replica
+**Step 1 — Intake**  
+An email arrives via webhook. The payload includes sender, subject, body, and attachments.
+
+**Step 2 — Classification**  
+I send the subject and first 500 characters of the body to a small model with temperature set to 0. It returns one of four labels: billing, technical, feature-request, or spam. Spam is discarded immediately. This step costs less than $0.001 per email.
+
+**Step 3 — Knowledge retrieval**  
+For technical tickets, the workflow queries a vector database (I use Pinecone) with the ticket text. It retrieves the three most relevant documentation chunks, limited to a combined 4,000 tokens to stay inside context limits.
+
+**Step 4 — Drafting**  
+A planner model with temperature 0.7 writes a draft response and lists any missing information. It also assigns a priority: P1 for production outages, P4 for general questions.
+
+**Step 5 — Validation**  
+A validator model checks the draft against two rules: it must not promise features that do not exist, and it must not include the customer’s email address in the body. I run this validator on a local model to avoid API costs on every ticket.
+
+**Step 6 — Delivery**  
+If validation passes, the draft goes to a Slack channel for human approval. A teammate clicks “Approve” or “Reject.” Approved drafts are sent through SendGrid. Rejected drafts return to the planner with the reviewer’s comment attached.
+
+## Tools in my stack
+
+- **Orchestration**: LangGraph (Python)

@@ -1,61 +1,21 @@
 # AI agents tee design
 
-# AI Agents Tee Design  
+# How I Use AI Agents to Design T-Shirts for Print-on-Demand Pins
 
-I design AI agents that run on a compact tee, turning raw sensor data into actionable insights without relying on cloud connectivity. Below is the full workflow I follow, the tools I use, and a key trade‑off I manage.
+I design tee shirts using AI agents and list them on print-on-demand platforms, then drive traffic with Pinterest design pins. The workflow is repeatable, and I run it in batches so the system keeps producing listings without daily hands-on work.
 
-## 1. Define the Objective  
-My tee must classify three states: idle, moving, and error. The output is a single integer label sent to a downstream microcontroller.
+## My niche research process
 
-## 2. Gather and Preprocess Data  
-- **Hardware**: I use a Raspberry Pi 4 with a 12‑bit ADC to capture 10 kHz samples from a vibration sensor.  
-- **Software**: Python 3.11 with `numpy` for array handling and `pandas` for CSV organization.  
-- **Steps**:  
-  1. Record 30 minutes of each state (≈108 M samples total).  
-  2. Apply a 50 ms moving average filter to reduce high‑frequency noise.  
-  3. Segment the signal into 2‑second windows with 50 % overlap.  
-  4. Normalize each window to zero mean and unit variance using the training set statistics.  
+I start by searching Pinterest, Etsy, and Amazon Best Sellers for micro-niches with steady demand but limited competition. I look for terms that return fewer than 500 results but show consistent save counts on Pinterest. Examples I have used include "vintage hiking dad," "minimalist cat gardener," and "retro coffee shop barista." I save 10 to 15 reference images per niche to a private Pinterest board before I generate anything.
 
-## 3. Choose the Model Architecture  
-I select a 1‑D convolutional neural network (CNN) because it handles time‑series efficiently on low‑power CPUs.  
+## AI agent setup and generation
 
-- **Layers**:  
-  - Input: 128 samples (≈1 second of data)  
-  - Conv1: 32 filters, kernel size 5, stride 2, ReLU activation  
-  - Conv2: 64 filters, kernel size 3, stride 2, ReLU activation  
-  - GlobalAveragePooling  
-  - Fully connected layer: 16 units, ReLU  
-  - Output: 3 units, softmax  
+I use Midjourney for illustration-style art and Ideogram when a design needs legible text. I run prompts in batches of 20 to 40 variations per niche. My standard prompt structure includes subject, style, color palette, and composition, plus "--ar 4:5" or "--ar 1:1" so the art fits easily onto mockup templates. I keep a spreadsheet of prompt templates so I can swap variables without rewriting from scratch.
 
-## 4. Train the Model  
-- **Framework**: TensorFlow 2.12 with `tf.keras`.  
-- **Optimizer**: Adam, learning rate 0.001.  
-- **Loss**: Categorical cross‑entropy.  
-- **Training schedule**:  
-  1. Split data 80 % train / 20 % validation.  
-  2. Run 15 epochs with early stopping (patience = 3) based on validation loss.  
-- **Result**: Validation accuracy reaches 93.2 %.  
+## Cleanup and file preparation
 
-## 5. Optimize for Edge Deployment  
-- **Quantization**: Convert the trained model to 8‑bit integer using TensorFlow Lite’s post‑training quantization.  
-- **Model size**: 1.2 MB (down from 3.5 MB).  
-- **Inference time**: ~12 ms per window on the Pi 4, well within the 50 ms budget for real‑time response.  
+After generation, I upscale the best images using Topaz Gigapixel or Vectorizer.ai to convert them to SVG. I remove backgrounds in remove.bg or Photoshop. I check that line work stays clean at 4500 x 5400 pixels, which is the standard resolution for most print-on-demand printers. I save final files as transparent PNGs at 300 DPI.
 
-## 6. Integrate with the Tee Firmware  
-- **Language**: C++17 on the microcontroller (STM32F4).  
-- **Process**:  
-  1. Load the TFLite interpreter at boot.  
-  2. Copy the quantized model file into the firmware binary.  
-  3. Feed each new window to `interpreter->AllocateTensors()` and invoke `Invoke()` after preprocessing.  
-  4. Parse the softmax output, select the argmax index, and forward the label via UART.  
+## Mockups and Pinterest pins
 
-## 7. Verification and Testing  
-- **Hardware‑in‑the‑loop**: Run the tee for 48 hours continuous operation, logging misclassification events.  
-- **Metrics**: Overall accuracy 92.8 %, false‑positive rate 1.1 %, false‑negative rate 1.4 %.  
-
-## 8. Honest Limitation / Trade‑Off  
-I accept a modest drop in accuracy (≈0.4 % lower than the full‑precision model) to achieve faster inference and lower power consumption. This trade‑off is necessary because the tee operates on a battery‑powered platform with limited CPU cycles.  
-
----  
-
-This complete, reproducible pipeline lets anyone replicate the AI agents tee design using the same tools and steps, ensuring the solution remains effective long after its initial publication.
+I place the final art on canvas mockups using Placeit or Smartmockups. For Pinterest, I export vertical pins at 1000 x 1500 pixels because that ratio performs best in the feed. I add a short text overlay—three to five words maximum, high contrast, centered in the safe zone—and save the pin image as

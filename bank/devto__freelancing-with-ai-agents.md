@@ -1,47 +1,52 @@
 # Freelancing with AI agents
 
-# Freelancing with AI Agents
+# How I Freelance Using AI Agents
 
-I have built a freelance practice delivering code, copy, and data analysis for clients worldwide. By integrating an AI agent into my workflow I can automate repetitive tasks, scale my output, and focus on higher‑value creative decisions.
+I charge $175 per hour to build AI agents for small businesses. My first agent was a lead-qualification system that read website form submissions, searched company websites for basic details, scored the lead, and drafted a reply in Gmail. The client paid $2,100 for the build and $300 per month for maintenance. It took me about 14 hours to build and test.
 
-## The Core Setup
+Here is how I structure this work, the stack I use, and where it falls short.
 
-I use Python to call the OpenAI GPT‑4 API via the official `openai` client. The agent runs inside a lightweight Docker container, which keeps the environment consistent across client machines. My prompt engineering pipeline follows three steps:
+## What I actually build
 
-1. **Task Definition** – I write a concise brief in a Notion database, tagging the request with a project ID and desired deliverable type.
-2. **Agent Execution** – The Notion entry triggers a Zapier webhook that starts the Docker container. Inside, a LangChain agent reads the brief, calls the GPT‑4 API, and returns the result in JSON format.
-3. **Review & Delivery** – The JSON is parsed by a small script that populates a Google Sheet. I open the sheet, verify the output, and then use Stripe to generate an invoice automatically.
+I do not sell chatbots. I sell agents that take actions across tools. An agent in my workflow reads an input, decides what to do, uses a tool to act, and waits for my approval before anything irreversible happens.
 
-## Concrete Numbers
+A typical project follows this shape:
 
-- I charge $55 per hour for my services.
-- My average project size is $2,500, which translates to roughly 45 billable hours.
-- The AI agent processes about 300 API calls each week, costing me roughly $10 in compute fees.
-- I handle roughly 12 projects per month, which means the agent saves me an estimated 8 hours of manual data entry and research per week.
-- My client satisfaction score, measured via a post‑project survey, averages 4.8 out of 5.
+1. A form submission arrives on a client’s website.
+2. The agent pulls the email and company name.
+3. It searches a public business registry for the company size and industry.
+4. It scores the lead from 1 to 10 based on rules the client gave me.
+5. It drafts an email in Gmail and sends me a Slack message.
+6. I review the draft and hit send myself.
 
-## Tools I Rely On
+The human stays in the loop for sending, billing, and anything involving money or legal commitments.
 
-- **Python 3.11** with `openai`, `langchain`, and `requests` libraries.
-- **Docker** for containerizing the agent.
-- **Notion** for task tracking and client communication.
-- **Zapier** to glue Notion, Docker, and Google Sheets together.
-- **Google Sheets** for transparent time logging.
-- **Stripe** for automated invoicing and payment tracking.
-- **GitHub Actions** for continuous testing of the agent’s output against a suite of unit tests.
+## My stack
 
-## Workflow Steps in Detail
+I keep the toolbox small so I do not spend my week learning new platforms.
 
-1. **Create a client brief** in Notion, attaching any reference files.
-2. **Trigger the Zapier webhook**; the agent container spins up and fetches the brief.
-3. **Agent reads the brief**, constructs a prompt that includes the required format, and sends it to GPT‑4.
-4. **GPT‑4 returns structured data** (e.g., JSON) that matches a predefined schema.
-5. **Python script validates the schema** and writes the result to the Google Sheet.
-6. **I review the sheet**, make minor adjustments if needed, and click a button that calls Stripe to send the invoice.
-7. **Client pays**, and the Google Sheet automatically marks the project as “Completed”.
+- **Orchestration:** n8n, self-hosted on a $20-per-month VPS. I use it to connect webhooks, APIs, and logic branches without writing a custom backend for every client.
+- **Reasoning:** OpenAI API, GPT-4 class models. I keep temperature low, around 0.2, so the agent follows instructions consistently.
+- **Data store:** Google Sheets or Airtable, depending on what the client already uses. I treat a sheet as the agent’s memory for leads, tasks, or contact records.
+- **Communication:** Gmail API for drafts, Slack API for alerts, and Twilio for SMS when clients want text notifications.
+- **Authentication:** OAuth2 flows handled in n8n so clients connect their own accounts. I never ask for passwords.
 
-## One Honest Limitation
+Monthly tool costs for me run about $60 to $120, depending on API usage. I bill that separately or bake it into a retainer.
 
-The main trade‑off I face is the need to spend time refining prompts. While the agent dramatically reduces manual research, an ambiguous brief can cause the model to produce off‑target output, leading to extra revision cycles that eat into billable hours. I mitigate this by adding explicit formatting instructions to every brief, but that extra upfront effort is a constant balancing act.
+## Pricing model
 
-By keeping the system modular and focusing on clear, repeatable prompts, I can freelance with AI agents without sacrificing quality or consistency, even as the industry evolves.
+I use two models depending on the client.
+
+**Project build:** A flat fee based on estimated hours multiplied by my hourly rate. A simple inbound triage agent usually lands between $1,800 and $3,500. Complex multi-tool workflows with custom scrapers can reach $7,000 or more.
+
+**Maintenance retainer:** $250 to $500 per month. This covers API error fixes, prompt tuning, and adding one new tool connection per month. Most clients stay on retainer for at least six months because agents break when third-party APIs change or when the client updates their internal process.
+
+## Steps to get started
+
+If you want to freelance this way, here is the sequence I followed.
+
+**Pick one boring task.** Do not start with “automate my entire sales department.” Start with a single repetitive task that moves data between two apps. Examples: qualifying inbound leads, scheduling social media posts, or summarizing support tickets into a spreadsheet.
+
+**Map it manually first.** Record yourself doing the task three times. Write down every click, every copy-paste, and every decision point. If you cannot explain the logic in five steps, the agent will fail.
+
+**Build in n8n with a webhook trigger.** Connect the input source, add an OpenAI node for the decision step, and connect an output node such as Gmail
