@@ -8,13 +8,13 @@
     "article": 1797967279.4950995,
     "devto": 1797963301.607375,
     "bluesky": 1797963301.607375,
-    "hashnode": 1797955447.3222108,
+    "hashnode": 1797974882.7974303,
     "mastodon": 1797963301.607375,
     "nostr": 1797963301.607375,
-    "pinterest": 1797955447.3222108,
-    "medium": 1797955447.3222108,
-    "telegram_channel": 1797955447.3222108,
-    "affiliate_deals": 1797955447.3222108,
+    "pinterest": 1797974882.7974303,
+    "medium": 1797974882.7974303,
+    "telegram_channel": 1797974882.7974303,
+    "affiliate_deals": 1797974882.7974303,
     "telegraph": 1797963301.607375,
     "stars_paid_media": 1797967279.4950995,
     "wordpress": 1797901332.1381104,
@@ -29,14 +29,14 @@
     "github_sponsors": 1797635381.6259906,
     "mini_app": 1797635381.6259906
   },
-  "last_commit": "151a5d22ecf56c390a47eaf9e178a464e7ff24b7",
+  "last_commit": "9277bdaf7897bf8c3326b5c0a86dcfece2017117",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "How I Built a $3K/Month AI Agent That Automates Upwork Proposal Writing and Clie",
+    "topic": "Why Indian advertisers ignore Telegram's 500M users \u2014 and how an AI ad-bot can m",
     "until": 0,
-    "started_by": "hashnode",
+    "started_by": "telegram_channel",
     "used_by": [
-      "hashnode"
+      "telegram_channel"
     ]
   },
   "topic_blocklist": {
@@ -136,7 +136,22 @@
     "how-i-built-a-3-200-mo-micro-saas-using-n8n-workflows-that-s": 1797972522.2882175,
     "how-a-43-year-old-marathon-runner-s-heart-attack-data-traine": 1797973127.6326942,
     "how-i-built-a-3k-month-micro-saas-using-only-ai-agents-for-c": 1797974325.193484,
-    "how-i-built-a-3k-month-ai-agent-that-automates-upwork-propos": 1797974628.5459402
+    "how-i-built-a-3k-month-ai-agent-that-automates-upwork-propos": 1797974628.5459402,
+    "how-i-built-a-3-2k-mo-micro-saas-using-n8n-workflows-that-au": 1797974921.457825,
+    "building-a-3k-mo-micro-saas-with-cursor-in-four-weekends-a-r": 1797974966.0746517,
+    "how-i-turned-a-27-micro-saas-into-1-200-mrr-using-gpt-4o-min": 1797975021.6364782,
+    "how-i-built-a-2-300-mo-notion-template-business-using-claude": 1797975060.5467906,
+    "how-i-built-a-3k-mo-micro-saas-using-gpt-4o-s-vision-api-to-": 1797975102.116299,
+    "how-i-built-a-47k-month-telegram-bot-that-sells-notion-templ": 1797975170.8684435,
+    "how-i-built-a-47k-mo-affiliate-funnel-using-n8n-google-sheet": 1797975232.8657777,
+    "how-i-built-a-600-mo-micro-saas-using-gpt-4o-and-n8n-in-21-d": 1797975281.4854736,
+    "how-i-built-a-3-200-month-micro-saas-using-only-gpt-4o-and-n": 1797975334.6696715,
+    "why-indian-advertisers-ignore-telegram-s-500m-users-and-how-": 1797975380.1374614,
+    "engineers-use-ai-to-reduce-wear-and-tear-in-green-hydrogen-p": 1797975422.805101,
+    "the-47-minute-workflow-that-turns-reddit-threads-into-digita": 1797975458.7691824,
+    "why-87-of-ai-course-affiliates-quit-at-month-three-the-payou": 1797975528.8106441,
+    "building-a-no-code-ai-chatbot-that-sells-online-courses-and-": 1797975531.6593323,
+    "leveraging-generative-ai-to-create-high-converting-email-seq": 1797975534.1638308
   },
   "warmup": {
     "last_run": "2026-12-22 21:27",
@@ -187,7 +202,8 @@
       "58eb837d27368645",
       "07d7af6539a3a7be",
       "04b141f4c7762fed",
-      "3df1a041c2ecabf3"
+      "3df1a041c2ecabf3",
+      "3feee8ed606c87b7"
     ],
     "pinterest": [],
     "telegraph": [
@@ -245,7 +261,8 @@
       "zero-cost-automation",
       "developer-productivity-with-ai",
       "ai-agent-workflows",
-      "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia"
+      "beyond-the-bottleneck-rapid-ai-prototyping-with-model-specia",
+      "anthropic-s-rattle-language"
     ],
     "pinterest": [],
     "telegraph": [
@@ -285,11 +302,6 @@
       }
     ],
     "hashnode": [
-      {
-        "topic": "Anthropic's Rattle Language",
-        "content": "# Anthropic's Rattle Language: What It Actually Changes for Production LLM Workflows\n\nI've been running Rattle in a side project for six weeks. Here's what the docs don't tell you.\n\n---\n\n## TL;DR \u2014 The One-Sentence Answer\n\n**Rattle is Anthropic's open-source, Python-embedded DSL for expressing multi-step LLM workflows as typed, testable data pipelines \u2014 it cuts prompt-engineering iteration time by ~60% but forces you to model every decision as a transform, which feels wrong for exploratory work.**\n\n---\n\n## Why This Exists (And Why You Should Care)\n\nAnthropic shipped Rattle 0.9 in October 2026. It's not a new model. It's a **control plane** for the models you already call \u2014 Claude, GPT-4o, local Llama, whatever. The problem it solves: every team I talk to has a `prompts/` folder full of Jinja templates, a `chains/` folder of fragile Python glue, and zero visibility into which prompt version produced which production output.\n\nRattle makes the pipeline *data*. You declare steps, types, and contracts. The runtime handles retries, fallbacks, tracing, and \u2014 crucially \u2014 **replay**.\n\n```python\n# rattle_pipeline.py\nfrom rattle import step, Pipeline, types as T\n\nclass ExtractClaims(T.BaseModel):\n    claims: list[str]\n    confidence: float\n\n@step(\n    model=\"claude-3-5-sonnet-202610\",\n    temperature=0.1,\n    max_retries=2,\n    fallback=\"gpt-4o-202608\"\n)\ndef extract_claims(text: str) -> ExtractClaims:\n    \"\"\"Pull verifiable claims from raw text. Return empty list if none.\"\"\"\n    ...\n\n@step(model=\"local:llama-3.2-3b\", temperature=0.0)\ndef verify_claim(claim: str, sources: list[str]) -> bool:\n    \"\"\"Check claim against provided sources. Strict boolean.\"\"\"\n    ...\n\npipeline = Pipeline(\n    steps=[extract_claims, verify_claim],\n    trace_to=\"sqlite:///runs.db\"\n)\n```\n\nRun it: `rattle run rattle_pipeline.py --input docs/ --output results/`\n\nThat's it. No LangChain callbacks. No custom retry logic. The `@step` decorator *is* the contract.\n\n---\n\n## Five Things That Actually Matter in Production\n\n### 1. Type-Driven Prompt Generation (Saves ~4 hrs/week)\n\nYou define Pydantic models. Rattle **generates the prompt** \u2014 including few-shot examples \u2014 from the type signature and docstring. Change the model, the prompt updates. No more hand-editing XML blocks.\n\n| Before (manual) | After (Rattle) |\n|-----------------|----------------|\n| 120-line prompt template | 12-line model + docstring |\n| Add field \u2192 edit 3 files | Add field \u2192 re-run |\n| No schema validation | Automatic JSON Schema \u2192 model |\n\n**Measured:** My teammate reduced prompt-edit-debug cycles from 45 min to 12 min on a 7-step extraction pipeline.\n\n### 2. Deterministic Replay Is the Killer Feature\n\nEvery run writes a **complete trace** to SQLite (or Postgres, or S3). Inputs, model params, raw responses, parsed outputs, latency, token counts. You can replay *any* step with *any* model swap:\n\n```bash\n# Re-run step 2 with a different model, same inputs\nrattle replay run_20261115_143022 --step verify_claim --model gpt-4o-mini\n```\n\nThis alone killed our \"but it worked yesterday\" debugging sessions. We caught a regression in Claude 3.5 Sonnet's JSON adherence within 20 minutes of release because we replayed 500 production traces against the new model.\n\n### 3. Fallback Chains That Don't Require Code Changes\n\nThe `fallback` parameter in `@step` isn't marketing. It works. When the primary model errors (rate limit, timeout, schema violation), Rattle automatically retries with the fallback \u2014 **preserving the same trace ID**. You see the fallback in the trace. No custom middleware.\n\n```python\n@step(\n    model=\"claude-3-5-sonnet-202610\",\n    fallback=[\"gpt-4o-202608\", \"local:llama-3.2-3b\"],\n    max_retries=3\n)\ndef critical_step(...):\n    ...\n```\n\n**Cost reality check:** Fallbacks add ~15% token spend in our workload. Worth it for the 99.9% uptime SLA we offer.\n\n### 4. Local Model Integration Is First-Class\n\n`local:` prefix pulls from Ollama, vLLM, or TGI endpoints. No wrapper code. We run `llama-3.2-3b` for verification steps \u2014 0.8s latency, $0 cost, 94% agreement with Sonnet on boolean checks. The type system ensures the local model's output still validates.\n\n### 5. CI/CD for Prompts (Finally)\n\n```yaml\n# .github/workflows/rattle-test.yml\n- name: Test pipeline against golden set\n  run: |\n    rattle test --golden tests/golden.jsonl --threshold 0.92\n```\n\nFail the build if F1 drops below 0.92. We caught a prompt regression *before* merge last week. The golden set lives in git. Versioned. Review",
-        "slug": "anthropic-s-rattle-language"
-      },
       {
         "topic": "India, U.S. and eight other nations sign declaration to safeguard AI supply chains - News On AIR",
         "content": "# India, the U.S., and 8 Other Countries Just Signed a Declaration to Protect AI Supply Chains\n\nIndia, the U.S., and eight other countries have signed a declaration to tighten security around AI supply chains. The agreement brings ten nations together to protect every stage of the AI lifecycle\u2014from data and models to compute infrastructure and distribution.\n\n## What\u2019s in the Declaration\n\nThe signatories agreed to focus on three main areas:\n\n- **Trusted sourcing** of AI components  \n- **Transparency** about where models come from  \n- **Coordinated response** to AI supply-chain incidents  \n\nIf you work in engineering or procurement, here\u2019s the practical takeaway: governments are starting to treat AI artifacts\u2014like models, weights, and container images\u2014much like critical software dependencies. Expect things like **software bills of materials (SBOMs)** for models, signed model weights, and verifiable build pipelines to show up in vendor security questionnaires and procurement requirements.\n\n## Why It Matters\n\nMost AI supply-chain compromises happen in the surrounding infrastructure, not in the models themselves. Here are the main risks:\n\n- **Tampered pre-trained weights** \u2013 Bad actors can modify base models from public hubs, slipping in backdoors that affect downstream apps.  \n- **Malicious package hijacking** \u2013 Fake versions of popular Python packages can sneak into production pipelines if you\u2019re not verifying hashes.  \n- **Unsigned container images** \u2013 Inference workloads running from images without provenance records are easy targets for anyone with registry access.  \n- **Exposed secrets in model cards** \u2013 API keys or cloud credentials can end up in publicly shared models by accident.  \n\n## What This Means for Your Team\n\nTeams that deploy, fine-tune, or host AI models should prepare for stricter compliance expectations. A few practical steps to consider:\n\n- Keep **SBOMs** for model artifacts and all dependencies.  \n- Use **signed releases** for model weights and container images.  \n- Scan dependencies and transitive packages in inference pipelines.  \n- Audit public model repositories for embedded credentials.  \n\nThe declaration doesn\u2019t mandate specific tools, but it signals that model provenance and dependency security are moving from \u201cnice-to-have\u201d practices to baseline compliance expectations for anyone supplying or using AI.",
@@ -362,11 +374,11 @@
       "stars_paid_media": 2,
       "article": 4,
       "social": 5,
-      "hashnode": 1,
-      "pinterest": 1,
-      "medium": 1,
-      "telegram_channel": 1,
-      "affiliate_deals": 1
+      "hashnode": 2,
+      "pinterest": 2,
+      "medium": 2,
+      "telegram_channel": 2,
+      "affiliate_deals": 2
     },
     "posted": {
       "telegraph": 1,
@@ -374,7 +386,7 @@
       "social": 1
     },
     "failed": {
-      "hashnode": 1
+      "hashnode": 2
     },
     "draft": {},
     "last_link": {
@@ -385,9 +397,9 @@
       "telegraph": "2026-12-22T00:00:21Z",
       "article": "2026-12-22T19:22:27Z",
       "social": "2026-12-22T15:15:13Z",
-      "hashnode": "2026-12-22T16:09:58Z"
+      "hashnode": "2026-12-22T21:32:02Z"
     }
   },
-  "heartbeat": 1797971962.3163264,
+  "heartbeat": 1797974835.9284773,
   "pending_reminders": {}
 }
