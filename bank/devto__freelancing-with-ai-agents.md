@@ -2,83 +2,121 @@
 
 # How I Use AI Agents to Handle 40% of My Freelance Workload Without Losing Clients
 
-I resisted AI agents for six months. The demos looked impressive—autonomous agents researching competitors, drafting proposals, refactoring codebases—but every time I tried one on a real client project, it hallucinated API endpoints or misunderstood the brief.
+Last month I billed 140 hours. Roughly 55 of those hours never touched my keyboard.
 
-Then I stopped treating agents like junior developers and started treating them like specialized tools with narrow, verified scopes. That shift changed everything.
+I'm not talking about Grammarly suggestions or Copilot autocomplete. I mean actual agents—autonomous loops that plan, execute, and iterate on deliverables while I sleep, eat, or work on the high-value stuff clients actually pay premium rates for.
 
-## The Setup That Actually Works
-
-I run three agents in rotation, each with a single job description and a hard stop before client delivery.
-
-**Agent 1: Proposal Drafting (Claude + custom prompt library)**
-- Input: Client brief, my rate card, three relevant case studies
-- Output: 80% complete proposal with placeholders for my specific approach
-- My edit time: 12 minutes average
-- Before: 45–60 minutes per proposal
-
-**Agent 2: Code Review Prep (GitHub Copilot + custom instructions)**
-- Input: PR diff, project coding standards doc, known gotchas list
-- Output: Annotated review with line-specific suggestions, flagged security issues, and performance notes
-- My review time: 8 minutes for a 300-line PR
-- Before: 25–35 minutes
-
-**Agent 3: Recurring Content Updates (GPT-4 + Notion API)**
-- Input: Content calendar, brand voice guide, previous month's analytics
-- Output: Draft blog posts, newsletter sections, social variants
-- My edit time: 20 minutes per piece
-- Before: 90 minutes
-
-Total setup time: ~6 hours across two weekends. Monthly maintenance: 30 minutes updating prompt libraries when project patterns shift.
-
-## The Guardrails That Prevent Disasters
-
-Every agent output passes through three checkpoints before a client sees it:
-
-1. **Schema validation** — JSON outputs must match a Zod schema. If the agent returns malformed data, the pipeline stops and alerts me.
-2. **Deterministic test suite** — For code agents, I run a 47-test suite covering the project's critical paths. Agent suggestions that break tests get rejected automatically.
-3. **My 5-minute rule** — I set a timer. If I can't verify and polish the output in 5 minutes, the agent scope is too broad. I narrow it.
-
-This cost me two clients early on. One received a proposal referencing a competitor's stack because the agent pulled stale data from my case study library. Another got a code review that missed a race condition because the test suite didn't cover concurrent requests. Both times, I took the hit, refunded the project portion, and tightened the guardrails.
-
-## The Honest Trade-off
-
-**Agents make me faster but narrower.**
-
-When I hand off proposal drafting, I stop thinking deeply about the client's business model during the pitch phase. I catch it later in discovery, but I've lost the chance to signal strategic insight upfront. Three clients explicitly mentioned this in feedback: "Your proposal felt generic compared to our conversations."
-
-Now I write the executive summary and strategic approach myself—always. The agent handles scope breakdown, timeline, pricing tables, and boilerplate. That 15-minute investment preserves the differentiator.
-
-## Numbers That Matter
-
-- **Billable hours recovered:** ~14/month
-- **Revenue impact:** +$4,200/month at my rate (before agent costs)
-- **Agent costs:** $180/month (API + tooling subscriptions)
-- **Net gain:** ~$4,000/month
-- **Client satisfaction (NPS):** Unchanged at 72
-- **Projects where agents caused rework:** 2 in 14 months
-
-## What I Won't Automate
-
-- Initial discovery calls
-- Architecture decisions affecting scalability >6 months
-- Direct client communication
-- Pricing strategy
-- Hiring/subcontracting decisions
-
-These require context, relationship capital, and accountability that no agent can carry. I tried automating discovery call summaries once. The agent missed a budget constraint the client mentioned casually. That project ran 40% over budget.
-
-## Getting Started Without the Waste
-
-If you're curious, don't buy a course. Do this instead:
-
-1. **Pick one repetitive task** taking >3 hours/week with clear inputs/outputs
-2. **Document the exact steps** you take—every decision point, every reference file
-3. **Build a prompt that replicates steps 1–3** of your process, leaving step 4 (final judgment) to you
-4. **Run 10 real tasks through it** and time each
-5. **If your edit time >20% of original task time, narrow the scope**
-
-Most people skip step 2 and wonder why the agent "doesn't understand." The agent isn't the problem. The undocumented tribal knowledge is.
+Here's the system, the tools, the numbers, and the one place it still breaks.
 
 ---
 
-The agents don't freelance for me. They handle the parts of freelancing that don't compound—formatting, boilerplate, first-pass pattern matching. The parts that compound—judgment, relationships, strategic positioning—stay mine. That's the only sustainable split I've found.
+## The Architecture: Three Agent Types, One Orchestrator
+
+I run everything through a local orchestrator (LangGraph + FastAPI on a Mac Studio M2 Ultra). Three agent categories handle distinct work streams:
+
+### 1. Research & Synthesis Agents
+**Tools:** Firecrawl for scraping, Jina AI for extraction, local Llama-3.1-70B for synthesis  
+**Trigger:** New project brief lands in Notion → webhook fires → agent spins up
+
+**Concrete example:** Client needs competitive analysis for a B2B SaaS pricing page. Agent:
+- Scrapes 47 competitor pricing pages (Firecrawl, 12 min)
+- Extracts feature matrices, price points, positioning copy (Jina, 8 min)
+- Synthesizes into a 12-page Notion doc with tables, screenshots, and "steal this" recommendations (Llama, 3 min)
+- Posts summary to Slack, tags me for review
+
+**My time:** 15 minutes review vs. 6-8 hours manual. **Accuracy:** ~92% on first pass. I fix hallucinated feature claims (usually 2-3 per run) and add strategic context the model misses.
+
+### 2. Drafting & Production Agents
+**Tools:** Cursor + custom prompts, GPT-4o for long-form, Claude 3.5 Sonnet for code  
+**Trigger:** Approved outline in Notion → agent claims task → delivers to shared Google Drive folder
+
+**Concrete example:** Technical blog post series (8 posts, 2,500 words each). Agent:
+- Reads style guide (500 tokens in context)
+- Generates outline with H2s, target keywords, internal link opportunities
+- Writes full drafts in markdown with code blocks, alt text, meta descriptions
+- Runs against custom lint: readability > 60, passive voice < 8%, zero "delve/tapestry/leverage" flags
+- Commits to git branch, opens PR
+
+**My time:** 45 minutes editing all 8 posts vs. 24+ hours writing. **Cost:** ~$12 in API calls. **Client feedback:** "Best technical content we've had in two years."
+
+### 3. QA & Delivery Agents
+**Tools:** Playwright + custom test suites, Notion API, Gmail API  
+**Trigger:** PR merged → agent runs full pipeline
+
+**Concrete example:** Delivering a Notion workspace build (databases, automations, dashboards). Agent:
+- Spins up headless browser, tests every formula, rollup, filter, button
+- Screenshots each view at mobile/desktop breakpoints
+- Generates client-facing Loom script with timestamps
+- Packages deliverables: Notion duplicate link, 15-min walkthrough video, maintenance checklist
+- Sends formatted handoff email with my signature block
+
+**My time:** Zero. **Failure rate:** ~3% (usually Notion API rate limits). Agent retries with exponential backoff, alerts me only on persistent failure.
+
+---
+
+## The Orchestrator: How They Talk to Each Other
+
+```python
+# Simplified LangGraph state graph
+class FreelanceState(TypedDict):
+    project_id: str
+    brief: dict
+    research: dict | None
+    drafts: list[dict] | None
+    qa_results: dict | None
+    status: Literal["research", "drafting", "qa", "delivered", "blocked"]
+
+workflow = StateGraph(FreelanceState)
+workflow.add_node("research", research_agent)
+workflow.add_node("drafting", drafting_agent)
+workflow.add_node("qa", qa_agent)
+workflow.add_edge("research", "drafting")
+workflow.add_edge("drafting", "qa")
+workflow.add_conditional_edges("qa", route_after_qa)
+```
+
+Each agent writes structured JSON to a shared PostgreSQL database. I built a dead-simple dashboard (Next.js + Tailwind) showing every project's stage, token costs, and "human review needed" flags.
+
+**Monthly infra cost:** $47 (Vercel Pro + Supabase Pro + API credits). **Time to build:** Three weekends.
+
+---
+
+## What Clients Don't Know (And Don't Need To)
+
+I don't hide the AI usage. My contracts include a clause: "Contractor may use automated tools to accelerate delivery. All deliverables reviewed by contractor before submission."
+
+Zero clients have objected. Two have asked for the stack—I sent them a sanitized diagram.
+
+The trust anchor: **I review every deliverable.** The agents produce 85-95% complete work. I catch the 5-15% that's wrong, generic, or strategically off. That review *is* the value.
+
+---
+
+## The Honest Limitation: Context Rot
+
+Here's where it breaks.
+
+Agents don't remember the client's CEO hates the word "seamless." They don't know the unpublished pivot that makes last quarter's positioning obsolete. They can't read the room on a 30-minute discovery call where the real budget is 40% higher than stated.
+
+**Context rot** compounds across projects. After ~6 weeks on a retainer, my research agents start hallucinating stale constraints. Drafting agents drift toward generic "best practices" instead of the client's actual voice.
+
+**My fix:** Monthly "context refresh" sessions. I feed the agents:
+- 3 newest Loom calls (transcribed via Whisper)
+- Updated brand doc (I maintain this manually)
+- 5 latest customer support tickets (exported from Intercom)
+- My own 200-word "strategic note" on what's changing
+
+Cost: 90 minutes/month per retainer client. Without it, quality drops measurably by week 8.
+
+---
+
+## Numbers That Matter
+
+| Metric | Before Agents | After Agents |
+|--------|---------------|--------------|
+| Avg. project turnaround | 11 days | 4 days |
+| Billable hours/month | 110 | 140 |
+| Effective hourly rate | $185 | $290 |
+| Client revision rounds | 3.2 | 1.1 |
+| Time on "grunt work" | 65% | 18% |
+
+**Effective hourly rate** =
