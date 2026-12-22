@@ -1,101 +1,155 @@
 # AI agent workflows
 
-# Building AI Agent Workflows That Actually Work in Production
+# Building Reliable AI Agent Workflows: What Actually Works in Production
 
-I've spent the last eighteen months moving AI agents from notebook experiments into systems that handle real traffic. The gap between "it works on my machine" and "it handles 500 requests a day without hallucinating a refund policy" is wider than most tutorials suggest.
+I've spent the last two years putting agent-based systems into production across three different companies. Most tutorials show you a clean LangChain diagram with three boxes and arrows. Reality looks different. Here's what I've learned the hard way.
 
-## The Architecture That Held Up
+## The Architecture That Survives Contact with Reality
 
-My production setup runs on three layers:
+**Single-agent loops fail.** They get stuck, hallucinate tool calls, or spiral into infinite retries. The pattern that works: a lightweight orchestrator coordinating specialized sub-agents, each with a single responsibility and a hard timeout.
 
-**Orchestration layer**: LangGraph (not LangChain's older AgentExecutor). The state machine approach means I can pause, inspect, and resume workflows mid-execution. Critical when a payment API times out at step four of seven.
-
-**Execution layer**: A pool of eight workers pulling from a Redis queue. Each worker runs a single agent instance with its own memory context. I learned the hard way that sharing a single agent instance across requests leaks context between users—cost me a week debugging why User A saw User B's order history.
-
-**Observability layer**: LangSmith for tracing, plus custom metrics pushed to Datadog. Every agent decision logs: tool called, input tokens, output tokens, latency, success/failure. Without this, you're flying blind when the agent starts looping.
-
-## Concrete Patterns That Survived Contact with Reality
-
-### 1. Explicit State Schemas
-
-```python
-class OrderState(TypedDict):
-    user_id: str
-    order_id: Optional[str]
-    items: List[LineItem]
-    shipping_address: Optional[Address]
-    payment_intent_id: Optional[str]
-    current_step: Literal["collect_items", "validate_address", "process_payment", "confirm"]
-    retry_count: int
-    error: Optional[str]
+```
+┌─────────────────────────────────────┐
+│         Orchestrator (LLM)          │
+│  - Receives user intent             │
+│  - Delegates to sub-agents          │
+│  - Aggregates results               │
+│  - Handles fallbacks                │
+└──────────────┬──────────────────────┘
+               │
+    ┌──────────┼──────────┐
+    ▼          ▼          ▼
+┌───────┐ ┌─────────┐ ┌────────┐
+│Search │ │ Analysis│ │ Writer │
+│Agent  │ │ Agent   │ │ Agent  │
+└───┬───┘ └────┬────┘ └────┬───┘
+    │          │          │
+    └──────────┴──────────┘
+         Shared Context Store
 ```
 
-Every workflow step receives and returns this exact schema. No loose dictionaries. The type checker catches missing fields before deployment.
+## Concrete Implementation Details
 
-### 2. Tool Contracts with Retry Logic
+### 1. Context Management That Doesn't Explode
 
-Each external call wraps in a standardized tool:
-
-```python
-@tool(args_schema=PaymentInput)
-def charge_customer(input: PaymentInput) -> PaymentResult:
-    for attempt in range(3):
-        try:
-            return stripe.charge(input.amount_cents, input.payment_method_id)
-        except StripeError as e:
-            if attempt == 2:
-                raise ToolError(f"Payment failed after 3 attempts: {e}")
-            sleep(2 ** attempt)  # exponential backoff
-```
-
-The agent never sees raw exceptions—only structured `ToolError` objects it can reason about.
-
-### 3. Human-in-the-Loop Gates
-
-High-stakes steps (refunds over $100, account deletions, shipping address changes) pause the workflow and create a review task in Linear. The agent summarizes context: "User requests refund for order #8472. Reason: 'item damaged.' Order value: $147. Policy allows refund within 30 days. Awaiting approval." A human clicks approve/deny, the workflow resumes.
-
-This added 4 hours of development but prevented three catastrophic errors in the first month.
-
-### 4. Memory Scoping
-
-Each user gets a dedicated conversation buffer (last 20 turns) plus a persistent profile (preferences, order history, open tickets). The agent *cannot* access other users' buffers. Implemented via a simple wrapper:
+Each sub-agent writes to a structured context object—not a conversation history. I use a Pydantic model that gets passed by reference:
 
 ```python
-def get_user_memory(user_id: str) -> ConversationBufferMemory:
-    key = f"memory:{user_id}"
-    data = redis.get(key)
-    return ConversationBufferMemory(messages=data) if data else ConversationBufferMemory()
+class AgentContext(BaseModel):
+    user_query: str
+    search_results: List[SearchResult] = []
+    extracted_facts: List[Fact] = []
+    draft_sections: Dict[str, str] = {}
+    citations: Dict[str, List[str]] = {}
+    errors: List[str] = []
+    iteration: int = 0
 ```
 
-### 5. Deterministic Fallbacks
+The orchestrator increments `iteration` on each loop. Hard stop at 5 iterations. This prevents the "agent keeps researching forever" problem.
 
-When the agent fails to parse a tool result or exceeds token limits, it doesn't retry the same approach. It falls back to a deterministic rule-based handler. Example: if the LLM can't extract a tracking number from a messy carrier response, a regex pattern extracts it 94% of the time. The agent only handles the happy path.
+### 2. Tool Calling With Retry Budgets
 
-## Numbers from Production
+Every tool gets a retry budget, not infinite retries. My wrapper:
 
-- **Average workflow latency**: 3.2 seconds (p50), 8.7 seconds (p95)
-- **Token cost per completed workflow**: $0.018 average, $0.047 p95
-- **Human escalation rate**: 2.3% of workflows
-- **Agent loop detection triggers**: 0.8% of runs (max 5 iterations before forced exit)
-- **Uptime**: 99.91% over six months (excluding scheduled maintenance)
+```python
+class ToolWithBudget:
+    def __init__(self, tool, max_retries=2, timeout=30):
+        self.tool = tool
+        self.max_retries = max_retries
+        self.timeout = timeout
+    
+    async def __call__(self, **kwargs):
+        for attempt in range(self.max_retries + 1):
+            try:
+                return await asyncio.wait_for(
+                    self.tool(**kwargs), 
+                    timeout=self.timeout
+                )
+            except Exception as e:
+                if attempt == self.max_retries:
+                    raise ToolExhaustedError(
+                        f"{self.tool.__name__} failed after {self.max_retries} retries"
+                    ) from e
+                await asyncio.sleep(2 ** attempt)  # exponential backoff
+```
 
-## The Honest Trade-off
+Search agent gets 2 retries, 30-second timeout. Analysis agent gets 1 retry, 45-second timeout. Writer gets 0 retries—if it fails, the orchestrator falls back to a template.
 
-**Debugging agent reasoning is exponentially harder than debugging code.**
+### 3. Structured Outputs, Not Prompt Engineering
 
-When a deterministic function fails, you read the stack trace. When an agent decides to call `update_shipping_address` instead of `validate_address` because the user said "change my address" in a frustrated tone, you're reading a 40-step trace trying to understand *why*. The LLM's reasoning is opaque. I've added `reasoning` fields to every tool call log, but it's post-hoc rationalization, not ground truth.
+Stop asking the LLM to "return JSON." Use function calling / tool use with strict schemas. Example for the search agent:
 
-We mitigate this by:
-- Constraining the agent's tool set to 12 functions max per workflow
-- Writing integration tests that simulate 200 common user paths
-- Keeping a "golden set" of 50 traced successful runs for regression comparison
+```python
+class SearchPlan(BaseModel):
+    queries: List[str] = Field(
+        min_items=2, max_items=5,
+        description="Distinct search queries covering different angles"
+    )
+    reasoning: str = Field(description="Why these queries")
 
-But fundamentally, you trade debuggability for flexibility. If your workflow never changes, write it as code. Agents earn their keep only when the decision tree is too large or too fluid to hardcode.
+search_tool = {
+    "name": "plan_searches",
+    "description": "Plan search queries for the research topic",
+    "parameters": SearchPlan.model_json_schema()
+}
+```
 
-## What I'd Build Differently
+The model *must* conform. No parsing failures. No "here's my thinking:" preamble in the output.
 
-If starting over, I'd invest earlier in **eval-driven development**. Not "vibe checks"—a test suite that runs 500 synthetic conversations against the agent nightly, scoring each turn against expected tool calls and final outcomes. We built this at month eight. It caught a regression where a model update made the agent skip address validation 12% of the time. Would have caught it at month one.
+## The Orchestrator Prompt (Actual Text I Use)
 
----
+```
+You are an orchestrator coordinating specialized agents. You have access to:
+- plan_searches: Create 2-5 search queries
+- execute_search: Run queries and return top 10 results each
+- extract_facts: Pull verifiable claims with citations from results
+- write_section: Draft one section using extracted facts
+- finalize: Assemble sections into final output
 
-The workflows above handle ~15,000 user requests monthly across support, billing, and order management. They're not magic. They're careful engineering around a probabilistic core. The probabilistic part is the smallest, most contained piece of the system—and that's the only way I sleep at night.
+Rules:
+1. Never call the same tool twice in a row
+2. Maximum 5 total tool calls
+3. If extract_facts returns < 3 facts, you MUST call plan_searches again with new angles
+4. If any tool fails, note the error and continue with available data
+5. Call finalize only when you have ≥ 3 sections with ≥ 2 citations each
+
+Context: {{context_json}}
+```
+
+The "never call the same tool twice" rule prevents loops. The minimum-facts threshold forces breadth. The error-handling rule means partial results still produce output.
+
+## Observability That Catches Silent Failures
+
+I log every tool call with: agent name, tool name, input hash, latency_ms, success/error, output token count. A daily query catches regressions:
+
+```sql
+SELECT 
+  agent_name,
+  tool_name,
+  COUNT(*) as calls,
+  AVG(latency_ms) as avg_latency,
+  SUM(CASE WHEN success THEN 0 ELSE 1 END) as failures,
+  AVG(output_tokens) as avg_output_tokens
+FROM agent_logs
+WHERE timestamp > NOW() - INTERVAL '24 hours'
+GROUP BY agent_name, tool_name
+HAVING failures > 0 OR avg_latency > 10000
+```
+
+This caught a case where the search API started returning 500s but the agent kept retrying with the same query—burning budget without progress.
+
+## Cost Control in Practice
+
+| Agent | Model | Avg Tokens/Run | Cost/Run (USD) |
+|-------|-------|----------------|----------------|
+| Orchestrator | GPT-4o | ~2,800 | $0.014 |
+| Search Planner | GPT-4o-mini | ~600 | $0.0003 |
+| Fact Extractor | GPT-4o-mini | ~1,200 | $0.0006 |
+| Section Writer | GPT-4o | ~3,500 | $0.0175 |
+| **Total** | | **~8,100** | **~$0.032** |
+
+At 1,000 runs/day: ~$960/month. The orchestrator and writer use the expensive model; planners and extractors run on mini. This split matters.
+
+## One Honest Limitation
+
+**The system degrades gracefully but silently.** If the search API returns garbage results, the fact extractor still extracts "facts" from them, the writer cites them confidently, and the output looks authoritative. I

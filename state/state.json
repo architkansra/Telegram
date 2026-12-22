@@ -32,11 +32,11 @@
   "last_commit": "3714ff768efb134a1256ded350fb9cf33a651834",
   "next_action": "Read CHECKPOINT.md pending section",
   "campaign": {
-    "topic": "Zero-cost automation playbooks",
-    "until": 0,
-    "started_by": "medium",
+    "topic": "Endometriosis: A cancer-like phenomenon",
+    "until": 1797993172.2678726,
+    "started_by": "hashnode",
     "used_by": [
-      "medium"
+      "hashnode"
     ]
   },
   "topic_blocklist": {
@@ -130,13 +130,14 @@
     "dawood-ibrahim-karachi": 1797969788.542823,
     "claude-opus-5-6-requires-data-retention-by-default": 1797970078.694027,
     "earning-online": 1797970284.8372345,
-    "zero-cost-automation-playbooks": 1797970366.2004511
+    "zero-cost-automation-playbooks": 1797970366.2004511,
+    "ai-training-companies-are-buying-ai-agent-platforms-for-thei": 1797971469.946067
   },
   "warmup": {
-    "last_run": "2026-12-22 20:13",
-    "spent": 36,
-    "queue_posts": 13,
-    "bank_posts": 11
+    "last_run": "2026-12-22 20:39",
+    "spent": 6,
+    "queue_posts": 5,
+    "bank_posts": 0
   },
   "posting_pause": false,
   "initial_fill_done": true,
